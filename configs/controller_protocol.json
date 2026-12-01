@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "scope": "Host replay of the archived educational command-state model, not ESP32 firmware or a Wi-Fi/electrical/vehicle simulation",
+  "tick_ms": 50,
+  "expected_contract": {
+    "neutral_window_ms": 3000,
+    "freshness_ms": 250,
+    "neutral_us": 1500,
+    "maximum_forward_us": 1600
+  },
+  "scenarios": ["startup", "neutral-synchronization", "throttle-and-release", "link-loss", "late-receive", "physical-stop", "soft-stop", "invalid-traffic"]
+}

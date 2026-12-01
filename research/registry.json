@@ -2442,6 +2442,42 @@
       "artifacts": [],
       "links": [],
       "metadata_notes": "Tool/instrument versions and actual hardware revisions must be captured when selected. Referenced parts are candidates; no physical build is claimed."
+    },
+    {
+      "id": "controller-platform-baseline",
+      "title": "Controller-centered rover interface baseline",
+      "stage": "design",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T23:27:26.588870Z",
+      "updated_at": "2026-12-01T23:27:26.588870Z",
+      "question": "Which controller owns actuation, position and optional perception/power requests?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/controller-platform-baseline.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "controller-command-replay-001",
+      "title": "EXP-001: controller command freshness and stop-state replay",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T23:27:26.623038Z",
+      "updated_at": "2026-12-01T23:27:26.623038Z",
+      "question": "Does the published command-state model inhibit startup, expire stale requests and prevent automatic restart?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/controller-command-replay-001.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -2588,6 +2624,12 @@
       "to": "supervised-route-trial",
       "relation": "prerequisite_for",
       "rationale": "The planned measurement addresses assumptions or evidence gaps in this earlier stage."
+    },
+    {
+      "from": "controller-platform-baseline",
+      "to": "controller-command-replay-001",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
     }
   ]
 }
