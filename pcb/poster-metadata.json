@@ -1,0 +1,166 @@
+{
+  "source_glb": "pcb/carrier.glb",
+  "source_glb_sha256": "8ada857ec2058c85a969006b3840901104a39432294038a570d6cae7a166307f",
+  "native_pcb_sha256": "65d3189dd916affc7f2580dac16fe8190fa958f66bf15756633162752fd7fef3",
+  "rendered_image": "pcb/carrier-3d.png",
+  "rendered_image_sha256": "798b12e8106270f5d31444edecec31274af2856e8cc88d42fdd5e530d2383ccf",
+  "renderer": "Matplotlib Poly3DCollection with actual-height CAD layer ordering",
+  "renderer_version": "3.11.2",
+  "image_size_px": [
+    1600,
+    1000
+  ],
+  "triangle_count": 75123,
+  "glb_world_bounds_m": {
+    "min_m": [
+      0.009999999776482582,
+      -4.999999873689376e-05,
+      0.009999999776482582
+    ],
+    "max_m": [
+      0.17499999701976776,
+      0.0015849999617785215,
+      0.10999999940395355
+    ],
+    "size_m": [
+      0.16499999724328518,
+      0.0016349999605154153,
+      0.09999999962747097
+    ],
+    "center_m": [
+      0.09249999839812517,
+      0.0007674999815208139,
+      0.05999999959021807
+    ]
+  },
+  "native_material_count": 6,
+  "materials": [
+    {
+      "name": "mat_0",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.699999988079071,
+          0.6100000143051147,
+          0.0,
+          1.0
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 0.4000000059604645
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "mat_1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.5,
+          0.5,
+          0.5,
+          1.0
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 0.4000000059604645
+      },
+      "doubleSided": true
+    },
+    {
+      "name": "mat_2",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          0.8999999761581421
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8999999761581421
+      },
+      "doubleSided": true,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "mat_3",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.07999999821186066,
+          0.20000000298023224,
+          0.14000000059604645,
+          0.8299999833106995
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.6000000238418579
+      },
+      "doubleSided": true,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "mat_4",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.07999999821186066,
+          0.20000000298023224,
+          0.14000000059604645,
+          0.8299999833106995
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.6000000238418579
+      },
+      "doubleSided": true,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "mat_5",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.41999998688697815,
+          0.44999998807907104,
+          0.28999999165534973,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.800000011920929
+      },
+      "doubleSided": true
+    }
+  ],
+  "model_transform": "subtract GLB world center; rotate XYZ to X,-Z,Y; multiply by1000 for millimetres; no thickness exaggeration",
+  "camera": {
+    "projection": "perspective",
+    "elevation_deg": 43,
+    "azimuth_deg": -62,
+    "roll_deg": 0,
+    "focal_length": 1.2,
+    "box_aspect_mm": [
+      180,
+      118,
+      16
+    ],
+    "zoom": 1.45
+  },
+  "lighting": {
+    "model": "ambient plus absolute diffuse face-normal cue",
+    "ambient": 0.67,
+    "diffuse": 0.33,
+    "direction_plot_xyz": [
+      -0.35045588917675863,
+      -0.45058614322726115,
+      0.8210680832141203
+    ]
+  },
+  "annotations": "dimension lines and editorial text outside actual board mesh",
+  "assembled_component_meshes_added": false,
+  "display_overrides": {
+    "soldermask_material_indices": [
+      3,
+      4
+    ],
+    "soldermask_display_opacity": 0.35,
+    "reason": "inspection view reveals real routing beneath native mask surfaces"
+  },
+  "limitations": [
+    "scientific rendition, not photograph or physically based renderer",
+    "Matplotlib painter sorting can differ from per-pixel depth for translucent soldermask",
+    "native material base colours retained; mask display opacity35%; metallic/roughness BRDF is not simulated",
+    "connector-only carrier; active modules remain off board; not fabrication ready"
+  ]
+}

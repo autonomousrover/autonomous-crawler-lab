@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "renderer": "Matplotlib Agg: 3-D renditions of recorded geometry and poses",
+  "matplotlib_version": "3.11.2",
+  "size_px": [
+    1440,
+    900
+  ],
+  "cylinder_segments": 48,
+  "native_gl_attempt": {
+    "backend": "MuJoCo 4.0.1 CGL",
+    "successful": false,
+    "requested_size_px": [
+      1440,
+      900
+    ],
+    "error": "mujoco.cgl.cgl.CGLError: invalid CoreGraphics connection (CGLChoosePixelFormat)",
+    "fallback": "Headless Matplotlib Agg; exported native world transforms retained."
+  },
+  "renderer_source": {
+    "path": "experiments/render_visual_posters.py",
+    "sha256": "0fdb8908e2d76d50bf87ef98e2e96b899750f20e8537d488d87b832b800fd4ad"
+  },
+  "posters": {
+    "crawler": {
+      "file": "crawler.png",
+      "case": "root_0.02",
+      "requested_time_s": 1.6,
+      "frame_index": 81,
+      "t_label_s": 1.6020000000000012,
+      "pose_time_s": 1.6000000000000012,
+      "camera": {
+        "lookat": [
+          0.38973275184474004,
+          -2.6766271786414115e-05,
+          0.0518808278544111
+        ],
+        "matplotlib_elevation_deg": 25,
+        "azimuth_deg": 135,
+        "extent_m": 0.24,
+        "projection": "perspective"
+      },
+      "sources": [
+        {
+          "path": "results/visuals/mechanics/root_0.02.json",
+          "sha256": "cbe81dee108ec9efd4d79fef4e5d134357d143dc4fdb522b432806ee3a9778c9"
+        },
+        {
+          "path": "results/mechanics/root_0.02.csv",
+          "sha256": "65dc9251daabdc423de2790adeee474ae35f9a3b7acb649d4d62016087f499f0"
+        },
+        {
+          "path": "experiments/mechanics.py",
+          "sha256": "6f96ca661220a7cb92de8a6abc55fe1989af1ea0224f73b8af2aa7851fde4364"
+        }
+      ],
+      "limitations": "Uncalibrated generic rigid-body model; independent slide springs and wheel motors, rigid-cylinder tires, no stock live-axle/steering replica. Suspension carriers have no native visual geometry; wheel transforms include their motion. Ground collision plane is infinite; its native size is rendering extent only.",
+      "image_sha256": "a0c19aba8abe4cb5aa63fb48d1be2f9d09cf592505a091d11a84d8bf3f7c790b"
+    },
+    "rollover": {
+      "file": "rollover.png",
+      "case": "cross_25_payload_0.14",
+      "requested_time_s": 2.4,
+      "frame_index": 121,
+      "t_label_s": 2.401999999999957,
+      "pose_time_s": 2.3999999999999573,
+      "camera": {
+        "lookat": [
+          -6.000977198964443e-17,
+          -0.2347662287938403,
+          -0.03896299424115419
+        ],
+        "matplotlib_elevation_deg": 25,
+        "azimuth_deg": 135,
+        "extent_m": 0.24,
+        "projection": "perspective"
+      },
+      "sources": [
+        {
+          "path": "results/visuals/mechanics/cross_25_payload_0.14.json",
+          "sha256": "19f637b2257347ba8825eebf4150f7db58635d207ec9dacc03df3b1e23bdaa0f"
+        },
+        {
+          "path": "results/mechanics/cross_25_payload_0.14.csv",
+          "sha256": "03b47460b1110ebdd98a3f565af51619dc354f98996b6eb84a3c946a7c5df5ef"
+        },
+        {
+          "path": "experiments/mechanics.py",
+          "sha256": "6f96ca661220a7cb92de8a6abc55fe1989af1ea0224f73b8af2aa7851fde4364"
+        }
+      ],
+      "limitations": "Uncalibrated generic rigid-body model; independent slide springs and wheel motors, rigid-cylinder tires, no stock live-axle/steering replica. Suspension carriers have no native visual geometry; wheel transforms include their motion. Ground collision plane is infinite; its native size is rendering extent only.",
+      "image_sha256": "2c7892bd7d8ac20aff9247582a152bd106e644612afb155681148eb665b8b5f2"
+    },
+    "navigation": {
+      "file": "navigation.png",
+      "case": "nav_sigma_0.5_drop_True",
+      "requested_time_s": 16.0,
+      "frame_index": 800,
+      "t_label_s": 16.0,
+      "camera": {
+        "lookat": [
+          2.792872614645071,
+          -0.42476633703390254,
+          0.055
+        ],
+        "matplotlib_elevation_deg": 25,
+        "azimuth_deg": 135,
+        "extent_m": 0.55,
+        "projection": "perspective"
+      },
+      "sources": [
+        {
+          "path": "results/visuals/navigation/nav_sigma_0.5_drop_True.json",
+          "sha256": "1881a87f6992c5a2f816085d3c7c77ae378b91c0b630705e08206796bb0dfe2c"
+        },
+        {
+          "path": "results/drive_navigation/nav_sigma_0.5_drop_True.csv",
+          "sha256": "ed4c0d66c278d2c1ce00569cd6201d245e7d9ee1e2e5259c2e105e24606965b9"
+        },
+        {
+          "path": "experiments/drive_navigation.py",
+          "sha256": "95aee989b82ba6acb0e97278fc30b7de69e97580a6137110ab54dd79439f9469"
+        }
+      ],
+      "limitations": "Kinematic recorded-state replay, not browser contact physics or hardware data. Ideal yaw/odometry, illustrative per-axis Gaussian GNSS sigma, instantaneous commanded stops. Vertical curve residual is not perpendicular route distance. Wheel spin, chassis pitch/roll, suspension and tire contact were not recorded; any displayed vehicle solids are explanatory rendering geometry only.",
+      "wheel_roll": "not recorded; not estimated or animated",
+      "image_sha256": "f08e7d3e52267be24ba7f95dbfd56b04644a6d662f0717fc4eda747d64865cbf"
+    }
+  }
+}
