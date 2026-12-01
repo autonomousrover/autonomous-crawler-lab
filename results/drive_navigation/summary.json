@@ -1,0 +1,278 @@
+{
+  "drive_parameters_assumed": {
+    "mass_kg": 1.04,
+    "radius_m": 0.03,
+    "gear": 90.0,
+    "gear_efficiency": 0.55,
+    "resistance_ohm": 2.4,
+    "inductance_h": 0.001,
+    "kt_nm_a": 0.002,
+    "ke_vs_rad": 0.002,
+    "motor_inertia_kg_m2": 2e-06,
+    "motor_drag_nm_s": 2e-07,
+    "battery_v": 7.4,
+    "rolling": 0.03,
+    "kp": 2.0,
+    "ki": 1.0
+  },
+  "drive": [
+    {
+      "name": "flat",
+      "grade_deg": 0,
+      "friction": 0.8,
+      "cut_power": false,
+      "battery_v": 7.4,
+      "final_speed_m_s": 0.1975801018068977,
+      "peak_current_a": 1.2155895091768933,
+      "distance_m": 1.3936001995270026,
+      "electrical_energy_j": 3.181622661495557,
+      "copper_heat_j": 1.5525275504595806,
+      "peak_slip_m_s": 0.0014927326935385947,
+      "post_cut_displacement_m": null
+    },
+    {
+      "name": "grade15",
+      "grade_deg": 15,
+      "friction": 0.8,
+      "cut_power": false,
+      "battery_v": 7.4,
+      "final_speed_m_s": 0.19249666599683143,
+      "peak_current_a": 1.264966943068904,
+      "distance_m": 1.141254172646686,
+      "electrical_energy_j": 27.098260718700093,
+      "copper_heat_j": 19.906586193423625,
+      "peak_slip_m_s": 0.008069567683794715,
+      "post_cut_displacement_m": null
+    },
+    {
+      "name": "grade30",
+      "grade_deg": 30,
+      "friction": 0.8,
+      "cut_power": false,
+      "battery_v": 7.4,
+      "final_speed_m_s": 0.1874208224918576,
+      "peak_current_a": 1.8267745705546188,
+      "distance_m": 0.9040149382089535,
+      "electrical_energy_j": 69.05738012767789,
+      "copper_heat_j": 57.95205334913985,
+      "peak_slip_m_s": 0.02027083073653481,
+      "post_cut_displacement_m": null
+    },
+    {
+      "name": "low_traction",
+      "grade_deg": 30,
+      "friction": 0.3,
+      "cut_power": false,
+      "battery_v": 7.4,
+      "final_speed_m_s": -16.82133849237281,
+      "peak_current_a": 2.938829743195966,
+      "distance_m": -67.32535901037225,
+      "electrical_energy_j": 77.52551238557014,
+      "copper_heat_j": 36.99204626344164,
+      "peak_slip_m_s": 17.63517388680736,
+      "post_cut_displacement_m": null
+    },
+    {
+      "name": "low_battery",
+      "grade_deg": 0,
+      "friction": 0.8,
+      "cut_power": false,
+      "battery_v": 6.0,
+      "final_speed_m_s": 0.19643792805751475,
+      "peak_current_a": 0.9879023802848097,
+      "distance_m": 1.3473628998633695,
+      "electrical_energy_j": 2.9414796064625617,
+      "copper_heat_j": 1.3682929835464024,
+      "peak_slip_m_s": 0.0013314552082802737,
+      "post_cut_displacement_m": null
+    },
+    {
+      "name": "kill_flat",
+      "grade_deg": 0,
+      "friction": 0.8,
+      "cut_power": true,
+      "battery_v": 7.4,
+      "final_speed_m_s": 0.0544676276116962,
+      "peak_current_a": 1.2155895091768933,
+      "distance_m": 1.1279813491935866,
+      "electrical_energy_j": 2.320046464714741,
+      "copper_heat_j": 1.3414680337097835,
+      "peak_slip_m_s": 0.0014927326935385947,
+      "post_cut_displacement_m": 0.415720902340767
+    },
+    {
+      "name": "kill_downhill",
+      "grade_deg": -15,
+      "friction": 0.8,
+      "cut_power": true,
+      "battery_v": 7.4,
+      "final_speed_m_s": 0.7977410732391139,
+      "peak_current_a": 1.1666716269586674,
+      "distance_m": 2.7450431840632596,
+      "electrical_energy_j": 1.11915220239267,
+      "copper_heat_j": 4.150715102391448,
+      "peak_slip_m_s": 0.006157712532034315,
+      "post_cut_displacement_m": 1.8179507989443788
+    }
+  ],
+  "navigation": [
+    {
+      "noise_sigma_m": 0.0,
+      "seed": 19,
+      "dropout": false,
+      "rate_hz": 3.0,
+      "rms_cross_track_m": 0.003255370217208243,
+      "max_cross_track_m": 0.016940881553074567,
+      "outside_35mm_fraction": 0.0,
+      "stopped_s": 0.0,
+      "distance_x_m": 7.927061556908913
+    },
+    {
+      "noise_sigma_m": 0.0,
+      "seed": 19,
+      "dropout": true,
+      "rate_hz": 3.0,
+      "rms_cross_track_m": 0.0032754252372111056,
+      "max_cross_track_m": 0.016940881553074567,
+      "outside_35mm_fraction": 0.0,
+      "stopped_s": 2.36,
+      "distance_x_m": 7.462768799522413
+    },
+    {
+      "noise_sigma_m": 0.02,
+      "seed": 19,
+      "dropout": false,
+      "rate_hz": 3.0,
+      "rms_cross_track_m": 0.006516873097979799,
+      "max_cross_track_m": 0.018752021129508002,
+      "outside_35mm_fraction": 0.0,
+      "stopped_s": 0.0,
+      "distance_x_m": 7.921208031462472
+    },
+    {
+      "noise_sigma_m": 0.02,
+      "seed": 19,
+      "dropout": true,
+      "rate_hz": 3.0,
+      "rms_cross_track_m": 0.006490758124214407,
+      "max_cross_track_m": 0.018752021129508002,
+      "outside_35mm_fraction": 0.0,
+      "stopped_s": 2.36,
+      "distance_x_m": 7.455580482471898
+    },
+    {
+      "noise_sigma_m": 0.5,
+      "seed": 19,
+      "dropout": false,
+      "rate_hz": 3.0,
+      "rms_cross_track_m": 0.15029027812096632,
+      "max_cross_track_m": 0.37701414953695916,
+      "outside_35mm_fraction": 0.838,
+      "stopped_s": 0.0,
+      "distance_x_m": 7.432395747179568
+    },
+    {
+      "noise_sigma_m": 0.5,
+      "seed": 19,
+      "dropout": true,
+      "rate_hz": 3.0,
+      "rms_cross_track_m": 0.17555269137866922,
+      "max_cross_track_m": 0.3824111780523392,
+      "outside_35mm_fraction": 0.7675,
+      "stopped_s": 2.36,
+      "distance_x_m": 6.968396063386907
+    },
+    {
+      "noise_sigma_m": 1.5,
+      "seed": 19,
+      "dropout": false,
+      "rate_hz": 3.0,
+      "rms_cross_track_m": 0.5419425218620016,
+      "max_cross_track_m": 1.045228545456764,
+      "outside_35mm_fraction": 0.9205,
+      "stopped_s": 0.0,
+      "distance_x_m": 6.950815246826803
+    },
+    {
+      "noise_sigma_m": 1.5,
+      "seed": 19,
+      "dropout": true,
+      "rate_hz": 3.0,
+      "rms_cross_track_m": 0.6204064723738979,
+      "max_cross_track_m": 1.1656868074530877,
+      "outside_35mm_fraction": 0.9195,
+      "stopped_s": 2.36,
+      "distance_x_m": 6.413583405742223
+    }
+  ],
+  "monte_carlo": [
+    {
+      "sigma_m": 0.02,
+      "n": 20,
+      "rms_median_m": 0.008118467653934952,
+      "rms_p95_m": 0.009800582339704156
+    },
+    {
+      "sigma_m": 0.5,
+      "n": 20,
+      "rms_median_m": 0.14932260929785335,
+      "rms_p95_m": 0.20952385580852345
+    },
+    {
+      "sigma_m": 1.5,
+      "n": 20,
+      "rms_median_m": 0.3420042601865913,
+      "rms_p95_m": 0.5998673729305929
+    }
+  ],
+  "watchdog": [
+    {
+      "timeout_s": 0.1,
+      "speed_m_s": 0.2,
+      "worst_detection_s": 0.12000000000000001,
+      "travel_before_brake_m": 0.024000000000000004,
+      "total_stop_distance_m": 0.06400000000000002
+    },
+    {
+      "timeout_s": 0.1,
+      "speed_m_s": 0.5,
+      "worst_detection_s": 0.12000000000000001,
+      "travel_before_brake_m": 0.060000000000000005,
+      "total_stop_distance_m": 0.31
+    },
+    {
+      "timeout_s": 0.3,
+      "speed_m_s": 0.2,
+      "worst_detection_s": 0.32,
+      "travel_before_brake_m": 0.064,
+      "total_stop_distance_m": 0.10400000000000001
+    },
+    {
+      "timeout_s": 0.3,
+      "speed_m_s": 0.5,
+      "worst_detection_s": 0.32,
+      "travel_before_brake_m": 0.16,
+      "total_stop_distance_m": 0.41000000000000003
+    },
+    {
+      "timeout_s": 1.0,
+      "speed_m_s": 0.2,
+      "worst_detection_s": 1.02,
+      "travel_before_brake_m": 0.20400000000000001,
+      "total_stop_distance_m": 0.24400000000000002
+    },
+    {
+      "timeout_s": 1.0,
+      "speed_m_s": 0.5,
+      "worst_detection_s": 1.02,
+      "travel_before_brake_m": 0.51,
+      "total_stop_distance_m": 0.76
+    }
+  ],
+  "limitations": [
+    "No measured motor/ESC constants",
+    "Motor model and rigid-body model are separate experiments, not co-simulation",
+    "Navigation assumes ideal yaw and wheel odometry; GNSS sigma is illustrative and not receiver CEP",
+    "Stop-distance formula assumes 0.5m/s2 deceleration; downhill freewheeling has no guaranteed stop"
+  ]
+}
