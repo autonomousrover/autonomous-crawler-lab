@@ -6,6 +6,20 @@ Reproducible engineering experiments for a solar-assisted mini trail rover. Read
 
 Version one assumes an **ESP32 primary controller, Wi-Fi, UART GNSS, and an externally switched Raspberry Pi secondary computer**. Cellular can later replace the transport while local control and freshness timeouts remain independent. No physical vehicle or electronics have been validated.
 
+## Research organization
+
+Use the [research register](research/README.md) for the historical stage notebooks,
+commit-pinned evidence, exact tool versions, parts/manuals and the
+[next measurement plan](research/roadmap.md). The
+[directed research graph](https://pwdel.github.io/autonomous-crawler-docs/history/graph.html)
+connects earlier evidence to later experiments and decisions. Original detailed
+notes and executable models retain their established paths.
+
+Run `python3 scripts/check_research.py` to audit stage coverage, immutable Git
+artifacts, the recorded input hashes and the vendored plugin runtime. The
+`research-workflow` plugin and five project agents support planning, notebook
+recording, graph curation, Pages organization and evidence review.
+
 ## Interactive views
 
 Open the [3-D simulation gallery](https://pwdel.github.io/autonomous-crawler-docs/visuals/) for recorded MuJoCo replay, kinematic navigation replay and an orbitable native KiCad board. Static rendered screenshots accompany each view. Export verification, source hashes and timing conventions are in [visual-replays](notes/visual-replays.md) and [PCB GLB](notes/pcb-3d.md). These are recorded model outputs, not browser physics or validated hardware.

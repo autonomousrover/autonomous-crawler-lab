@@ -1,0 +1,19 @@
+name: Validate research history
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_research_history.py -v
+      - run: python scripts/check_research.py
+      - run: python tools/research-workflow/scripts/research.py --root . build

@@ -1,5 +1,13 @@
 # Engineering experiments
 
+For research planning, recording, graph updates or publication, start with
+`research/README.md`, `research/registry.json` and `research/roadmap.md`; use the
+installed `research-workflow` skills and the project roles in `.codex/agents/`.
+Keep stable stage IDs and exact historical tool versions. New runs get new nodes;
+one integration owner serializes registry changes. Verify snapshot hashes with
+`python3 scripts/check_research.py` before publishing. Original `notes/` paths
+remain the detailed subsystem reports.
+
 Before changing a subsystem, read its report in `notes/`, its input configuration and the corresponding tests. The current scope is ESP32 primary, Wi-Fi plus GNSS, and an externally switched secondary Pi; source requirements and manufacturer research are in the sibling `autonomous-crawler-docs` repository or its public GitHub copy.
 
 Keep measured values, manufacturer specifications and modeling assumptions distinct. Preserve failed cases and raw traces. New model behavior needs limiting-case or conservation tests appropriate to that subsystem. Run `run_all.py` after related inputs change and inspect its version/input-hash manifest. Treat generated success metrics as evidence about the stated model, not proof of a real vehicle's capability.
