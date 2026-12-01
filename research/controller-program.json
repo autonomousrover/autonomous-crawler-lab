@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "root": "controller-platform-baseline",
+  "first_experiment": "controller-command-replay-001",
+  "execution_policy": "Execute, inspect and review one experiment at a time. Registration is not execution. Pi/GNSS branches may be prepared independently after the controller contract.",
+  "experiments": [
+    {
+      "id": "pi-lifecycle-002",
+      "title": "EXP-002: scheduled and requested Pi power lifecycle",
+      "stage": "simulation",
+      "question": "Can the always-on controller start a fully powered-off Pi on a schedule or request, then shut it down and remove power in the correct order?",
+      "hypothesis": "The ESP32 can supervise an external switch/latch with separate application-ready, heartbeat and shutdown-complete signals; loss of heartbeat alone never establishes a clean shutdown.",
+      "acceptance": "No normal supply cut before poweroff-complete; no camera result accepted before application-ready; at most three failed boot attempts; every forced cut is fault-labeled. Sweep capture periods of 5, 30 and 180 seconds with explicitly assumed boot/shutdown timing, then replace assumptions with measurements.",
+      "cases": [
+        "scheduled wake",
+        "external request",
+        "boot never ready",
+        "shutdown never acknowledged",
+        "stale heartbeat",
+        "stuck-on supply switch",
+        "ESP32 reset while Pi runs",
+        "startup glitch on completion input"
+      ],
+      "tools": [
+        "Python state model",
+        "existing supervisor traces",
+        "ngspice for selected supply/ramp question"
+      ],
+      "parents": [
+        "controller-command-replay-001",
+        "lab-energy-compute-v1",
+        "lab-electrical-v1"
+      ],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        }
+      ],
+      "decision": "Choose lifecycle signals, timing contract and the next focused power-circuit model; do not select a physical power module from a software-only pass."
+    },
+    {
+      "id": "gnss-uart-breadboard-003",
+      "title": "EXP-003: direct ESP32 GNSS UART and breadboard workbench",
+      "stage": "simulation",
+      "question": "Can the existing primary ESP32 acquire timestamped GNSS fixes without a second controller or a running Pi?",
+      "hypothesis": "A compatible 3.3 V breakout can feed the primary ESP32 UART while actuation timing remains bounded; stale or invalid fixes cannot authorize navigation.",
+      "acceptance": "Pin-map/net checks show no supply short or GPIO conflict; replay rejects invalid checksums, no-fix records and stale timestamps; a missing receiver leaves actuator permission inhibited in autonomous mode. Pin the freshness budget before execution and report all units/coordinate frames.",
+      "cases": [
+        "valid fix",
+        "no fix",
+        "bad checksum",
+        "stale fix",
+        "UART unplugged",
+        "receiver restart",
+        "shared-rail disturbance",
+        "PPS present without usable position"
+      ],
+      "tools": [
+        "Python serial/NMEA replay",
+        "KiCad/net-map checks",
+        "generated breadboard SVG",
+        "ngspice for supply coupling"
+      ],
+      "parents": [
+        "controller-command-replay-001",
+        "lab-drive-navigation-v1"
+      ],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
+      "decision": "Document a primary-ESP32 workbench with GNSS TX to GPIO4 RX, optional GPIO5 TX to GNSS RX, optional GPIO6 PPS and common reference. Verify exact board revision, 3.3 V supply and default receiver configuration before physical wiring."
+    },
+    {
+      "id": "camera-capture-options-004",
+      "title": "EXP-004: Pi camera versus ESP32 camera capture",
+      "stage": "research",
+      "question": "Which camera capture path provides usable, timestamped rover images with an acceptable resource and energy budget?",
+      "hypothesis": "Pi CSI capture and a separate ESP32-S3 camera node can supply comparable test images, but cold-start time, PSRAM, pin use, compression and radio load can change the useful capture cadence.",
+      "acceptance": "Version the same scene/image set and image sizes, record capture age and JPEG settings, account for memory/pins and boot/capture energy, and retain failed/blurred/missing frames. Do not infer capture power or image quality from processor labels.",
+      "cases": [
+        "Pi CSI/rpicam capture",
+        "separate ESP32 camera capture",
+        "camera sharing the primary MCU resource budget",
+        "cold start",
+        "low light",
+        "large JPEG",
+        "missing frame",
+        "radio busy"
+      ],
+      "tools": [
+        "rpicam-apps/Picamera2",
+        "esp32-camera",
+        "OpenCV",
+        "captured images and timing model"
+      ],
+      "parents": [
+        "controller-command-replay-001",
+        "pi-lifecycle-002"
+      ],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        }
+      ],
+      "decision": "Select an actual sensor/board and determine whether a separate camera node is justified; a bare controller board is not assumed to include a camera."
+    },
+    {
+      "id": "edge-cloud-hybrid-005",
+      "title": "EXP-005: local, offboard and hybrid perception tradeoff",
+      "stage": "simulation",
+      "question": "When is Pi-local perception, camera-to-server processing or a hybrid preferable after upload, wake and idle energy are included?",
+      "hypothesis": "Offloading can reduce onboard compute demand only when capture/radio/retry energy and response age remain acceptable; intermittent links can make local processing or a stopped state preferable.",
+      "acceptance": "Use identical versioned images and scoring; compare end-to-end observation age, deadline misses, joules per accepted frame, idle/boot/shutdown energy and outage response. Declare frame-age limits before execution. Return timestamped observations/requests to the local supervisor; reject stale responses.",
+      "cases": [
+        "Pi-local inference",
+        "ESP32-camera upload to user-owned server",
+        "hybrid local gate/server inference",
+        "bandwidth sweep",
+        "latency jitter",
+        "response reordering",
+        "outage",
+        "retries",
+        "cold Pi boot"
+      ],
+      "tools": [
+        "Python event/energy model",
+        "OpenCV/ONNX Runtime or selected model runtime",
+        "optional ns-3 after simpler replay proves insufficient"
+      ],
+      "parents": [
+        "camera-capture-options-004",
+        "pi-lifecycle-002",
+        "lab-energy-compute-v1"
+      ],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        }
+      ],
+      "decision": "Choose a provisional processing policy from the measured/declared tradeoffs. No cloud account is provisioned and no paid inference is invoked by this plan."
+    },
+    {
+      "id": "fresh-observation-fusion-006",
+      "title": "EXP-006: fresh position and perception at the local controller",
+      "stage": "simulation",
+      "question": "Can local control reject stale/conflicting GNSS and camera/server observations while preserving its actuator deadlines?",
+      "hypothesis": "Explicit capture/fix times, coordinate frames and sequence IDs let the local supervisor distinguish useful observations from delayed requests without delegating raw actuator authority.",
+      "acceptance": "Reject stale/future/replayed observations under a declared clock-error budget; preserve command freshness on camera/server loss; log every stop and recovery transition. Report coordinate-frame conversion tests and separate position uncertainty from heading.",
+      "cases": [
+        "fresh matching observations",
+        "camera stale",
+        "GNSS stale",
+        "server reconnect",
+        "clock skew",
+        "frame mismatch",
+        "contradictory observations",
+        "manual takeover"
+      ],
+      "tools": [
+        "Python/Node event replay",
+        "optional ROS 2 message interfaces after the simple contract is tested"
+      ],
+      "parents": [
+        "gnss-uart-breadboard-003",
+        "edge-cloud-hybrid-005"
+      ],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
+      "decision": "Specify the observation/control interface and failure behavior before integrating navigation algorithms."
+    },
+    {
+      "id": "controller-power-layout-007",
+      "title": "EXP-007: integrated power, wake and sensor wiring workbench",
+      "stage": "layout",
+      "question": "Can the selected controller, GNSS, capture node and external compute switch be connected without conflicting voltage domains, pins or off-domain paths?",
+      "hypothesis": "A versioned net map plus sequencing/circuit checks can expose conflicts before a breadboard or PCB is assembled.",
+      "acceptance": "Produce native schematic, pin/net map, annotated breadboard view and matching tool/version manifest. Check current-carrying paths separately from GPIO signals, off-domain buffering, reset defaults and supply ramp/discharge assumptions; report every ERC/DRC and circuit-model limitation.",
+      "cases": [
+        "normal domains",
+        "Pi off with GPIO attached",
+        "USB/debug cable attached",
+        "ESP32 reset",
+        "switch stuck on/off",
+        "GNSS/camera peaks",
+        "physical stop",
+        "pin-map conflict"
+      ],
+      "tools": [
+        "KiCad",
+        "ngspice",
+        "generated SVG/net tables"
+      ],
+      "parents": [
+        "pi-lifecycle-002",
+        "gnss-uart-breadboard-003",
+        "camera-capture-options-004",
+        "lab-carrier-layout-v1"
+      ],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
+      "decision": "Choose the next schematic/protection revision and a bounded bench protocol. A connectivity or DRC pass is not physical qualification."
+    },
+    {
+      "id": "controller-integration-review-008",
+      "title": "EXP-008: controller-centered integration decision",
+      "stage": "decision",
+      "question": "Which tested interfaces and remaining measurements support a first integrated rover bench build?",
+      "hypothesis": "The controller, lifecycle, location, perception and power-layout evidence can support one bounded integration decision while preserving unresolved assumptions.",
+      "acceptance": "Trace every accepted interface to an experiment and manual, list exact selected revisions, resolve pin/power conflicts, and define the next bench measurements with quantitative limits. Preserve alternatives and failed cases; no autonomous ground trial is implied.",
+      "cases": [
+        "local perception alternative",
+        "offboard alternative",
+        "hybrid alternative",
+        "missing evidence",
+        "conflicting revisions"
+      ],
+      "tools": [
+        "research registry/evidence audit"
+      ],
+      "parents": [
+        "fresh-observation-fusion-006",
+        "controller-power-layout-007"
+      ],
+      "parts": [
+        {
+          "name": "Redcat Ascent-18 HS brushed candidate",
+          "revision": "Received model/revision unconfirmed",
+          "product_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+          "manual_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf"
+        },
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
+      "decision": "Issue an evidence-linked provisional integration choice and a new physical-bench experiment ID, or record why the decision remains unresolved."
+    }
+  ]
+}

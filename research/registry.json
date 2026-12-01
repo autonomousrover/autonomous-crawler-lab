@@ -2447,37 +2447,655 @@
       "id": "controller-platform-baseline",
       "title": "Controller-centered rover interface baseline",
       "stage": "design",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "completed",
+      "evidence_kind": "documentation",
       "created_at": "2026-12-01T23:27:26.588870Z",
-      "updated_at": "2026-12-01T23:27:26.588870Z",
+      "updated_at": "2026-12-01T23:31:56.606931Z",
       "question": "Which controller owns actuation, position and optional perception/power requests?",
-      "outcome": "Planned; no execution or physical validation claimed.",
+      "outcome": "Registered a controller-owned interface baseline and separate perception/power/location research branches; no new hardware behavior is established.",
       "notebook": "research/notebooks/controller-platform-baseline.md",
       "software": [],
-      "parts": [],
-      "sources": [],
+      "parts": [
+        {
+          "name": "Redcat Ascent-18 HS brushed candidate",
+          "revision": "Received model/revision unconfirmed",
+          "product_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+          "manual_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf"
+        },
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        }
+      ],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "c17bbfbe4dd4fd5e4045e8684c29ce6ef279fb0c",
+          "path": "fixtures/controller/SOURCE.json"
+        }
+      ],
       "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "metadata_notes": "Controller-centered research baseline; actual rover/ESC/board compatibility remains unverified.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution.",
+      "links": [
+        {
+          "label": "Original controller design",
+          "url": "https://pwdel.github.io/autonomous-crawler-docs/controller/"
+        }
+      ],
+      "series": "controller-centered-v1",
+      "study_order": 0
     },
     {
       "id": "controller-command-replay-001",
       "title": "EXP-001: controller command freshness and stop-state replay",
       "stage": "simulation",
+      "status": "completed",
+      "evidence_kind": "simulation",
+      "created_at": "2026-12-01T23:27:26.623038Z",
+      "updated_at": "2026-12-01T23:31:56.639764Z",
+      "question": "Does the published command-state model inhibit startup, expire stale requests and prevent automatic restart?",
+      "outcome": "Eight host-model scenarios met declared acceptance checks; 466 event rows preserve timing, rejected traffic and stop/reconnect behavior. No Wi-Fi, firmware, electrical or braking performance is established.",
+      "notebook": "research/notebooks/controller-command-replay-001.md",
+      "software": [
+        {
+          "name": "Node.js",
+          "version": "26.13.1",
+          "role": "host command-state replay",
+          "evidence": "results/controller_protocol/run-manifest.json"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Redcat Ascent-18 HS brushed candidate",
+          "revision": "Received model/revision unconfirmed",
+          "product_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+          "manual_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf"
+        },
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        }
+      ],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "c17bbfbe4dd4fd5e4045e8684c29ce6ef279fb0c",
+          "path": "experiments/controller_protocol.mjs"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "c17bbfbe4dd4fd5e4045e8684c29ce6ef279fb0c",
+          "path": "research/notebooks/controller-command-replay-001.md"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "results/controller_protocol/events.csv",
+          "sha256": "f914bd1171aa0b36f2a89715d36893c059d01a4ca861b5b69a778a41cdf2b54b",
+          "description": "events.csv"
+        },
+        {
+          "path": "results/controller_protocol/run-manifest.json",
+          "sha256": "2e4ee9ada5296e30d99d5cf82af76daa4e11a756e146688eb2364ec149f17297",
+          "description": "run-manifest.json"
+        },
+        {
+          "path": "results/controller_protocol/summary.json",
+          "sha256": "a4d41828f3ac0b2046559cc21e31a8f475cd6ac678617b87d934d68467241dd9",
+          "description": "summary.json"
+        }
+      ],
+      "metadata_notes": "Preregistered before execution at c17bbfbe4dd4fd5e4045e8684c29ce6ef279fb0c. Exact archived model hash and Node runtime are recorded. Parts are contextual candidates, not physically exercised.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution.",
+      "links": [
+        {
+          "label": "Controller experiment workbench",
+          "url": "https://pwdel.github.io/autonomous-crawler-docs/controller/"
+        }
+      ],
+      "series": "controller-centered-v1",
+      "study_order": 1,
+      "result_summary": {
+        "schema_version": 1,
+        "scope": "Host replay of the archived educational command-state model, not ESP32 firmware or a Wi-Fi/electrical/vehicle simulation",
+        "all_acceptance_checks_passed": true,
+        "assumptions": [
+          "Simulated monotonic milliseconds; 50 ms host tick, not measured MCU scheduling",
+          "Packets are function calls; no RF, network queue, authentication, ESC, GPIO or electrical behavior is modeled",
+          "Neutral/permit outputs are model requests, not measured braking or independent hardware stops"
+        ],
+        "scenarios": [
+          {
+            "id": "startup",
+            "checks": {
+              "boot_inhibited": true,
+              "non_neutral_rejected": true
+            },
+            "passed": true,
+            "result": {
+              "state": "disarmed",
+              "permit": false
+            }
+          },
+          {
+            "id": "neutral-synchronization",
+            "checks": {
+              "required_neutral_window": true,
+              "armed_at_end": true,
+              "neutral_output": true
+            },
+            "passed": true,
+            "result": {
+              "first_armed_at_ms": 3000,
+              "state": "armed"
+            }
+          },
+          {
+            "id": "throttle-and-release",
+            "checks": {
+              "bounded_forward": true,
+              "release_immediately_neutral": true
+            },
+            "passed": true,
+            "result": {
+              "peak_esc_us": 1600,
+              "released_esc_us": 1500
+            }
+          },
+          {
+            "id": "link-loss",
+            "checks": {
+              "expires_at_boundary": true,
+              "reconnect_latched": true,
+              "neutral_after_reconnect": true
+            },
+            "passed": true,
+            "result": {
+              "timeout_at_ms": 3250,
+              "state": "timeout"
+            }
+          },
+          {
+            "id": "late-receive",
+            "checks": {
+              "expiry_before_renewal": true,
+              "late_packet_cannot_drive": true
+            },
+            "passed": true,
+            "result": {
+              "state": "timeout",
+              "esc_us": 1500
+            }
+          },
+          {
+            "id": "physical-stop",
+            "checks": {
+              "open_inhibits_model_outputs": true,
+              "reclosure_requires_rearm": true
+            },
+            "passed": true,
+            "result": {
+              "state": "disarmed",
+              "permit_after_reclose": false
+            }
+          },
+          {
+            "id": "soft-stop",
+            "checks": {
+              "software_stop_is_neutral": true,
+              "does_not_claim_power_cut": true
+            },
+            "passed": true,
+            "result": {
+              "state": "stopped",
+              "permit": true,
+              "esc_us": 1500
+            }
+          },
+          {
+            "id": "invalid-traffic",
+            "checks": {
+              "invalid_packets_rejected": true,
+              "rejected_traffic_cannot_renew": true
+            },
+            "passed": true,
+            "result": {
+              "rejected_packets": 3,
+              "state": "timeout"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pi-lifecycle-002",
+      "title": "EXP-002: scheduled and requested Pi power lifecycle",
+      "stage": "simulation",
       "status": "planned",
       "evidence_kind": "planned",
-      "created_at": "2026-12-01T23:27:26.623038Z",
-      "updated_at": "2026-12-01T23:27:26.623038Z",
-      "question": "Does the published command-state model inhibit startup, expire stale requests and prevent automatic restart?",
+      "created_at": "2026-12-01T23:31:55.763715Z",
+      "updated_at": "2026-12-01T23:31:55.796058Z",
+      "question": "Can the always-on controller start a fully powered-off Pi on a schedule or request, then shut it down and remove power in the correct order?",
       "outcome": "Planned; no execution or physical validation claimed.",
-      "notebook": "research/notebooks/controller-command-replay-001.md",
+      "notebook": "research/notebooks/pi-lifecycle-002.md",
       "software": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        }
+      ],
       "sources": [],
       "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "metadata_notes": "Preregistered planned experiment. Tool versions, actual component/camera revisions and measured timing/power remain unselected; referenced parts are evaluation candidates.",
+      "next_steps": "Choose lifecycle signals, timing contract and the next focused power-circuit model; do not select a physical power module from a software-only pass.",
+      "owner": "experiment_recorder",
+      "series": "controller-centered-v1",
+      "study_order": 2,
+      "protocol": {
+        "hypothesis": "The ESP32 can supervise an external switch/latch with separate application-ready, heartbeat and shutdown-complete signals; loss of heartbeat alone never establishes a clean shutdown.",
+        "acceptance": "No normal supply cut before poweroff-complete; no camera result accepted before application-ready; at most three failed boot attempts; every forced cut is fault-labeled. Sweep capture periods of 5, 30 and 180 seconds with explicitly assumed boot/shutdown timing, then replace assumptions with measurements.",
+        "cases": [
+          "scheduled wake",
+          "external request",
+          "boot never ready",
+          "shutdown never acknowledged",
+          "stale heartbeat",
+          "stuck-on supply switch",
+          "ESP32 reset while Pi runs",
+          "startup glitch on completion input"
+        ],
+        "tools": [
+          "Python state model",
+          "existing supervisor traces",
+          "ngspice for selected supply/ramp question"
+        ],
+        "parents": [
+          "controller-command-replay-001",
+          "lab-energy-compute-v1",
+          "lab-electrical-v1"
+        ],
+        "decision": "Choose lifecycle signals, timing contract and the next focused power-circuit model; do not select a physical power module from a software-only pass."
+      }
+    },
+    {
+      "id": "gnss-uart-breadboard-003",
+      "title": "EXP-003: direct ESP32 GNSS UART and breadboard workbench",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T23:31:55.896131Z",
+      "updated_at": "2026-12-01T23:31:55.928014Z",
+      "question": "Can the existing primary ESP32 acquire timestamped GNSS fixes without a second controller or a running Pi?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/gnss-uart-breadboard-003.md",
+      "software": [],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Preregistered planned experiment. Tool versions, actual component/camera revisions and measured timing/power remain unselected; referenced parts are evaluation candidates.",
+      "next_steps": "Document a primary-ESP32 workbench with GNSS TX to GPIO4 RX, optional GPIO5 TX to GNSS RX, optional GPIO6 PPS and common reference. Verify exact board revision, 3.3 V supply and default receiver configuration before physical wiring.",
+      "owner": "experiment_recorder",
+      "series": "controller-centered-v1",
+      "study_order": 3,
+      "protocol": {
+        "hypothesis": "A compatible 3.3 V breakout can feed the primary ESP32 UART while actuation timing remains bounded; stale or invalid fixes cannot authorize navigation.",
+        "acceptance": "Pin-map/net checks show no supply short or GPIO conflict; replay rejects invalid checksums, no-fix records and stale timestamps; a missing receiver leaves actuator permission inhibited in autonomous mode. Pin the freshness budget before execution and report all units/coordinate frames.",
+        "cases": [
+          "valid fix",
+          "no fix",
+          "bad checksum",
+          "stale fix",
+          "UART unplugged",
+          "receiver restart",
+          "shared-rail disturbance",
+          "PPS present without usable position"
+        ],
+        "tools": [
+          "Python serial/NMEA replay",
+          "KiCad/net-map checks",
+          "generated breadboard SVG",
+          "ngspice for supply coupling"
+        ],
+        "parents": [
+          "controller-command-replay-001",
+          "lab-drive-navigation-v1"
+        ],
+        "decision": "Document a primary-ESP32 workbench with GNSS TX to GPIO4 RX, optional GPIO5 TX to GNSS RX, optional GPIO6 PPS and common reference. Verify exact board revision, 3.3 V supply and default receiver configuration before physical wiring."
+      }
+    },
+    {
+      "id": "camera-capture-options-004",
+      "title": "EXP-004: Pi camera versus ESP32 camera capture",
+      "stage": "research",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T23:31:55.995974Z",
+      "updated_at": "2026-12-01T23:31:56.028230Z",
+      "question": "Which camera capture path provides usable, timestamped rover images with an acceptable resource and energy budget?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/camera-capture-options-004.md",
+      "software": [],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        }
+      ],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Preregistered planned experiment. Tool versions, actual component/camera revisions and measured timing/power remain unselected; referenced parts are evaluation candidates.",
+      "next_steps": "Select an actual sensor/board and determine whether a separate camera node is justified; a bare controller board is not assumed to include a camera.",
+      "owner": "experiment_recorder",
+      "series": "controller-centered-v1",
+      "study_order": 4,
+      "protocol": {
+        "hypothesis": "Pi CSI capture and a separate ESP32-S3 camera node can supply comparable test images, but cold-start time, PSRAM, pin use, compression and radio load can change the useful capture cadence.",
+        "acceptance": "Version the same scene/image set and image sizes, record capture age and JPEG settings, account for memory/pins and boot/capture energy, and retain failed/blurred/missing frames. Do not infer capture power or image quality from processor labels.",
+        "cases": [
+          "Pi CSI/rpicam capture",
+          "separate ESP32 camera capture",
+          "camera sharing the primary MCU resource budget",
+          "cold start",
+          "low light",
+          "large JPEG",
+          "missing frame",
+          "radio busy"
+        ],
+        "tools": [
+          "rpicam-apps/Picamera2",
+          "esp32-camera",
+          "OpenCV",
+          "captured images and timing model"
+        ],
+        "parents": [
+          "controller-command-replay-001",
+          "pi-lifecycle-002"
+        ],
+        "decision": "Select an actual sensor/board and determine whether a separate camera node is justified; a bare controller board is not assumed to include a camera."
+      }
+    },
+    {
+      "id": "edge-cloud-hybrid-005",
+      "title": "EXP-005: local, offboard and hybrid perception tradeoff",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T23:31:56.097081Z",
+      "updated_at": "2026-12-01T23:31:56.130070Z",
+      "question": "When is Pi-local perception, camera-to-server processing or a hybrid preferable after upload, wake and idle energy are included?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/edge-cloud-hybrid-005.md",
+      "software": [],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        }
+      ],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Preregistered planned experiment. Tool versions, actual component/camera revisions and measured timing/power remain unselected; referenced parts are evaluation candidates.",
+      "next_steps": "Choose a provisional processing policy from the measured/declared tradeoffs. No cloud account is provisioned and no paid inference is invoked by this plan.",
+      "owner": "experiment_recorder",
+      "series": "controller-centered-v1",
+      "study_order": 5,
+      "protocol": {
+        "hypothesis": "Offloading can reduce onboard compute demand only when capture/radio/retry energy and response age remain acceptable; intermittent links can make local processing or a stopped state preferable.",
+        "acceptance": "Use identical versioned images and scoring; compare end-to-end observation age, deadline misses, joules per accepted frame, idle/boot/shutdown energy and outage response. Declare frame-age limits before execution. Return timestamped observations/requests to the local supervisor; reject stale responses.",
+        "cases": [
+          "Pi-local inference",
+          "ESP32-camera upload to user-owned server",
+          "hybrid local gate/server inference",
+          "bandwidth sweep",
+          "latency jitter",
+          "response reordering",
+          "outage",
+          "retries",
+          "cold Pi boot"
+        ],
+        "tools": [
+          "Python event/energy model",
+          "OpenCV/ONNX Runtime or selected model runtime",
+          "optional ns-3 after simpler replay proves insufficient"
+        ],
+        "parents": [
+          "camera-capture-options-004",
+          "pi-lifecycle-002",
+          "lab-energy-compute-v1"
+        ],
+        "decision": "Choose a provisional processing policy from the measured/declared tradeoffs. No cloud account is provisioned and no paid inference is invoked by this plan."
+      }
+    },
+    {
+      "id": "fresh-observation-fusion-006",
+      "title": "EXP-006: fresh position and perception at the local controller",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T23:31:56.234430Z",
+      "updated_at": "2026-12-01T23:31:56.267388Z",
+      "question": "Can local control reject stale/conflicting GNSS and camera/server observations while preserving its actuator deadlines?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/fresh-observation-fusion-006.md",
+      "software": [],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Preregistered planned experiment. Tool versions, actual component/camera revisions and measured timing/power remain unselected; referenced parts are evaluation candidates.",
+      "next_steps": "Specify the observation/control interface and failure behavior before integrating navigation algorithms.",
+      "owner": "experiment_recorder",
+      "series": "controller-centered-v1",
+      "study_order": 6,
+      "protocol": {
+        "hypothesis": "Explicit capture/fix times, coordinate frames and sequence IDs let the local supervisor distinguish useful observations from delayed requests without delegating raw actuator authority.",
+        "acceptance": "Reject stale/future/replayed observations under a declared clock-error budget; preserve command freshness on camera/server loss; log every stop and recovery transition. Report coordinate-frame conversion tests and separate position uncertainty from heading.",
+        "cases": [
+          "fresh matching observations",
+          "camera stale",
+          "GNSS stale",
+          "server reconnect",
+          "clock skew",
+          "frame mismatch",
+          "contradictory observations",
+          "manual takeover"
+        ],
+        "tools": [
+          "Python/Node event replay",
+          "optional ROS 2 message interfaces after the simple contract is tested"
+        ],
+        "parents": [
+          "gnss-uart-breadboard-003",
+          "edge-cloud-hybrid-005"
+        ],
+        "decision": "Specify the observation/control interface and failure behavior before integrating navigation algorithms."
+      }
+    },
+    {
+      "id": "controller-power-layout-007",
+      "title": "EXP-007: integrated power, wake and sensor wiring workbench",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T23:31:56.338090Z",
+      "updated_at": "2026-12-01T23:31:56.371560Z",
+      "question": "Can the selected controller, GNSS, capture node and external compute switch be connected without conflicting voltage domains, pins or off-domain paths?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/controller-power-layout-007.md",
+      "software": [],
+      "parts": [
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Preregistered planned experiment. Tool versions, actual component/camera revisions and measured timing/power remain unselected; referenced parts are evaluation candidates.",
+      "next_steps": "Choose the next schematic/protection revision and a bounded bench protocol. A connectivity or DRC pass is not physical qualification.",
+      "owner": "experiment_recorder",
+      "series": "controller-centered-v1",
+      "study_order": 7,
+      "protocol": {
+        "hypothesis": "A versioned net map plus sequencing/circuit checks can expose conflicts before a breadboard or PCB is assembled.",
+        "acceptance": "Produce native schematic, pin/net map, annotated breadboard view and matching tool/version manifest. Check current-carrying paths separately from GPIO signals, off-domain buffering, reset defaults and supply ramp/discharge assumptions; report every ERC/DRC and circuit-model limitation.",
+        "cases": [
+          "normal domains",
+          "Pi off with GPIO attached",
+          "USB/debug cable attached",
+          "ESP32 reset",
+          "switch stuck on/off",
+          "GNSS/camera peaks",
+          "physical stop",
+          "pin-map conflict"
+        ],
+        "tools": [
+          "KiCad",
+          "ngspice",
+          "generated SVG/net tables"
+        ],
+        "parents": [
+          "pi-lifecycle-002",
+          "gnss-uart-breadboard-003",
+          "camera-capture-options-004",
+          "lab-carrier-layout-v1"
+        ],
+        "decision": "Choose the next schematic/protection revision and a bounded bench protocol. A connectivity or DRC pass is not physical qualification."
+      }
+    },
+    {
+      "id": "controller-integration-review-008",
+      "title": "EXP-008: controller-centered integration decision",
+      "stage": "decision",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-01T23:31:56.507347Z",
+      "updated_at": "2026-12-01T23:31:56.540094Z",
+      "question": "Which tested interfaces and remaining measurements support a first integrated rover bench build?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/controller-integration-review-008.md",
+      "software": [],
+      "parts": [
+        {
+          "name": "Redcat Ascent-18 HS brushed candidate",
+          "revision": "Received model/revision unconfirmed",
+          "product_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+          "manual_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf"
+        },
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi secondary compute candidate",
+          "revision": "Zero/4B alternatives; no board selected",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Preregistered planned experiment. Tool versions, actual component/camera revisions and measured timing/power remain unselected; referenced parts are evaluation candidates.",
+      "next_steps": "Issue an evidence-linked provisional integration choice and a new physical-bench experiment ID, or record why the decision remains unresolved.",
+      "owner": "experiment_recorder",
+      "series": "controller-centered-v1",
+      "study_order": 8,
+      "protocol": {
+        "hypothesis": "The controller, lifecycle, location, perception and power-layout evidence can support one bounded integration decision while preserving unresolved assumptions.",
+        "acceptance": "Trace every accepted interface to an experiment and manual, list exact selected revisions, resolve pin/power conflicts, and define the next bench measurements with quantitative limits. Preserve alternatives and failed cases; no autonomous ground trial is implied.",
+        "cases": [
+          "local perception alternative",
+          "offboard alternative",
+          "hybrid alternative",
+          "missing evidence",
+          "conflicting revisions"
+        ],
+        "tools": [
+          "research registry/evidence audit"
+        ],
+        "parents": [
+          "fresh-observation-fusion-006",
+          "controller-power-layout-007"
+        ],
+        "decision": "Issue an evidence-linked provisional integration choice and a new physical-bench experiment ID, or record why the decision remains unresolved."
+      }
     }
   ],
   "edges": [
@@ -2628,8 +3246,116 @@
     {
       "from": "controller-platform-baseline",
       "to": "controller-command-replay-001",
-      "relation": "informs",
-      "rationale": "Explicitly selected predecessor for this planned stage."
+      "relation": "prerequisite_for",
+      "rationale": "The earlier controller/interface result is a declared prerequisite for this registered protocol."
+    },
+    {
+      "from": "controller-command-replay-001",
+      "to": "pi-lifecycle-002",
+      "relation": "prerequisite_for",
+      "rationale": "The earlier controller/interface result is a declared prerequisite for this registered protocol."
+    },
+    {
+      "from": "lab-energy-compute-v1",
+      "to": "pi-lifecycle-002",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "lab-electrical-v1",
+      "to": "pi-lifecycle-002",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "controller-command-replay-001",
+      "to": "gnss-uart-breadboard-003",
+      "relation": "prerequisite_for",
+      "rationale": "The earlier controller/interface result is a declared prerequisite for this registered protocol."
+    },
+    {
+      "from": "lab-drive-navigation-v1",
+      "to": "gnss-uart-breadboard-003",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "controller-command-replay-001",
+      "to": "camera-capture-options-004",
+      "relation": "prerequisite_for",
+      "rationale": "The earlier controller/interface result is a declared prerequisite for this registered protocol."
+    },
+    {
+      "from": "pi-lifecycle-002",
+      "to": "camera-capture-options-004",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "camera-capture-options-004",
+      "to": "edge-cloud-hybrid-005",
+      "relation": "prerequisite_for",
+      "rationale": "The earlier controller/interface result is a declared prerequisite for this registered protocol."
+    },
+    {
+      "from": "pi-lifecycle-002",
+      "to": "edge-cloud-hybrid-005",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "lab-energy-compute-v1",
+      "to": "edge-cloud-hybrid-005",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "gnss-uart-breadboard-003",
+      "to": "fresh-observation-fusion-006",
+      "relation": "prerequisite_for",
+      "rationale": "The earlier controller/interface result is a declared prerequisite for this registered protocol."
+    },
+    {
+      "from": "edge-cloud-hybrid-005",
+      "to": "fresh-observation-fusion-006",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "pi-lifecycle-002",
+      "to": "controller-power-layout-007",
+      "relation": "prerequisite_for",
+      "rationale": "The earlier controller/interface result is a declared prerequisite for this registered protocol."
+    },
+    {
+      "from": "gnss-uart-breadboard-003",
+      "to": "controller-power-layout-007",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "camera-capture-options-004",
+      "to": "controller-power-layout-007",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "lab-carrier-layout-v1",
+      "to": "controller-power-layout-007",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
+    },
+    {
+      "from": "fresh-observation-fusion-006",
+      "to": "controller-integration-review-008",
+      "relation": "prerequisite_for",
+      "rationale": "The earlier controller/interface result is a declared prerequisite for this registered protocol."
+    },
+    {
+      "from": "controller-power-layout-007",
+      "to": "controller-integration-review-008",
+      "relation": "prerequisite_for",
+      "rationale": "This earlier evidence or planned result is an explicit input to the registered protocol."
     }
   ]
 }

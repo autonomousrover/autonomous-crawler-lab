@@ -4,8 +4,11 @@ Start with the [stage register](registry.json), [forward work plan](roadmap.md)
 and [notebook summaries](notebooks/). The public site presents the same stable
 IDs in its [directed research history](https://pwdel.github.io/autonomous-crawler-docs/history/graph.html).
 
-The register imports ten committed infrastructure/simulation/CAD/export stages
-and six planned measurement stages. Original detailed reports stay in `notes/`;
+The register preserves the original infrastructure/simulation/CAD/export stages
+and planned measurement tracks. A new [controller-centered program](controller-program.json)
+starts with [EXP-001](notebooks/controller-command-replay-001.md), then queues
+Pi lifecycle, direct GNSS wiring, camera capture, edge/cloud tradeoffs and integration.
+Original detailed reports stay in `notes/`;
 executable models stay in `experiments/`; inputs, raw traces and native CAD stay
 in their existing directories. `source-map.json` assigns ownership to every
 research module, note and PCB helper. This preserves reproducibility and old links.

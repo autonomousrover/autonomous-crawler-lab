@@ -15,5 +15,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p test_research_history.py -v
+      - run: node --version
+      - run: python -m unittest discover -s tests -p test_controller_protocol.py -v
       - run: python scripts/check_research.py
       - run: python tools/research-workflow/scripts/research.py --root . build

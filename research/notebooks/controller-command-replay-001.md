@@ -13,7 +13,7 @@ Use the unmodified archived command model, fixtures/controller/SOURCE.json and c
 Run `node experiments/controller_protocol.mjs --output results/controller_protocol` from the lab root. Capture the Node version, source hashes and base Git commit. Preserve all eight scenarios and every recorded output row.
 
 ## Observations and raw results
-Preregistered before execution. Write summary.json, events.csv and run-manifest.json; publish observed values only after running and checking them.
+Executed with Node 26.13.1 from preregistration/source commit c17bbfbe4dd4fd5e4045e8684c29ce6ef279fb0c. All eight cases met their acceptance checks; 466 raw output rows are preserved in events.csv. First arming occurred at 3000 ms, no-packet timeout at 3250 ms (250 ms after the last fresh request), and receive-first after a long gap remained latched in timeout. Reclosing the modeled physical stop left permit false. Software stop retained permit with a 1500 microsecond neutral request.
 
 ## Failures and exclusions
 Eight required cases: startup, neutral synchronization, throttle/release, link loss, receive-first after a stale gap, physical stop/reclosure, software stop, and invalid/duplicate traffic. Exclude none. A failed assertion is an experimental result to investigate, not a reason to remove a scenario.

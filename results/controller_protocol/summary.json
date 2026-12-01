@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "scope": "Host replay of the archived educational command-state model, not ESP32 firmware or a Wi-Fi/electrical/vehicle simulation",
+  "all_acceptance_checks_passed": true,
+  "assumptions": [
+    "Simulated monotonic milliseconds; 50 ms host tick, not measured MCU scheduling",
+    "Packets are function calls; no RF, network queue, authentication, ESC, GPIO or electrical behavior is modeled",
+    "Neutral/permit outputs are model requests, not measured braking or independent hardware stops"
+  ],
+  "scenarios": [
+    {
+      "id": "startup",
+      "checks": {
+        "boot_inhibited": true,
+        "non_neutral_rejected": true
+      },
+      "passed": true,
+      "result": {
+        "state": "disarmed",
+        "permit": false
+      }
+    },
+    {
+      "id": "neutral-synchronization",
+      "checks": {
+        "required_neutral_window": true,
+        "armed_at_end": true,
+        "neutral_output": true
+      },
+      "passed": true,
+      "result": {
+        "first_armed_at_ms": 3000,
+        "state": "armed"
+      }
+    },
+    {
+      "id": "throttle-and-release",
+      "checks": {
+        "bounded_forward": true,
+        "release_immediately_neutral": true
+      },
+      "passed": true,
+      "result": {
+        "peak_esc_us": 1600,
+        "released_esc_us": 1500
+      }
+    },
+    {
+      "id": "link-loss",
+      "checks": {
+        "expires_at_boundary": true,
+        "reconnect_latched": true,
+        "neutral_after_reconnect": true
+      },
+      "passed": true,
+      "result": {
+        "timeout_at_ms": 3250,
+        "state": "timeout"
+      }
+    },
+    {
+      "id": "late-receive",
+      "checks": {
+        "expiry_before_renewal": true,
+        "late_packet_cannot_drive": true
+      },
+      "passed": true,
+      "result": {
+        "state": "timeout",
+        "esc_us": 1500
+      }
+    },
+    {
+      "id": "physical-stop",
+      "checks": {
+        "open_inhibits_model_outputs": true,
+        "reclosure_requires_rearm": true
+      },
+      "passed": true,
+      "result": {
+        "state": "disarmed",
+        "permit_after_reclose": false
+      }
+    },
+    {
+      "id": "soft-stop",
+      "checks": {
+        "software_stop_is_neutral": true,
+        "does_not_claim_power_cut": true
+      },
+      "passed": true,
+      "result": {
+        "state": "stopped",
+        "permit": true,
+        "esc_us": 1500
+      }
+    },
+    {
+      "id": "invalid-traffic",
+      "checks": {
+        "invalid_packets_rejected": true,
+        "rejected_traffic_cannot_renew": true
+      },
+      "passed": true,
+      "result": {
+        "rejected_packets": 3,
+        "state": "timeout"
+      }
+    }
+  ]
+}

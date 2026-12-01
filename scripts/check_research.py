@@ -40,7 +40,7 @@ def check(root=ROOT,source_repos=None):
     ids={n['id'] for n in registry['nodes']}
     tracked=subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split('\0')
     required={p for p in tracked if (p.startswith('notes/') and p.endswith('.md')) or
-              (p.startswith(('experiments/','pcb/')) and p.endswith('.py'))}
+              (p.startswith(('experiments/','pcb/')) and p.endswith(('.py','.mjs')))}
     if required-set(source_map):
         raise ValueError('Unregistered research sources: '+str(sorted(required-set(source_map))))
     for path,owners in source_map.items():

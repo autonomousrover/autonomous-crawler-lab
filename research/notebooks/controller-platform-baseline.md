@@ -1,31 +1,28 @@
 # Controller-centered rover interface baseline
 
 ## Question
-Which controller owns actuation, position and optional perception/power requests?
+Which component owns actuation, position and optional perception/power requests when adapting an existing rover?
 
 ## Hypothesis
-Planned: state the predicted outcome and numerical acceptance criteria before running.
+An always-on ESP32-S3 can own the local control/freshness contract and GNSS acquisition; optional Pi/camera/server processing supplies observations or bounded requests. Hardware compatibility remains an assumption to verify.
 
 ## Inputs and assumptions
-Planned: record units, measured inputs, manufacturer specifications and modeled assumptions separately.
-Record input paths/hashes, random seeds, dataset revisions, hardware revision and environmental conditions.
+Use the archived controller model and SOURCE.json, existing rover/ESC/ESP32 manufacturer references and the earlier power-interface proposal. The owned rover and exact electronics revision remain unconfirmed. No camera is assumed to be fitted to the current board.
 
 ## Procedure
-Planned: record the exact reproduction command, working directory, operating system,
-runtime/package versions, simulator, layout/CAD/3-D software and export versions.
-Attach version-command output or the committed execution manifest as evidence.
+Preserve the original controller design entry, register a separate host command-state experiment, and fan out into power lifecycle, direct GNSS wiring, capture options, processing tradeoffs, fresh-observation integration and a power/interface workbench.
 
 ## Observations and raw results
-Not executed. Link raw data and figures with units, hashes, run IDs and timestamps when available.
+The original controller design exists in the documentation repository; this entry establishes a research interface baseline, not a new hardware result. See fixtures/controller/SOURCE.json for the pinned original model and its hash.
 
 ## Failures and exclusions
-Not executed. Retain failed runs and explain every exclusion.
+No physical test or full-board emulation is claimed. Existing rollback, stop and power-domain gaps are retained as constraints on the new program.
 
 ## Interpretation
-No result claimed. Distinguish numerical/model findings from bench or field validation.
+The ESP32 is the local actuator owner. A switched Pi is an optional perception computer; a server can process images but still needs a bounded observation interface. Direct GNSS-to-ESP32 communication does not require an additional controller.
 
 ## Limitations
-Planned: state uncertain parameters, unmodeled effects and what this stage cannot establish.
+No board has been fabricated, flashed or electrically validated by this baseline. Candidate ESC endpoints, camera selection, RF behavior and exact power-switch/latch circuitry need their own evidence.
 
 ## Next steps
-Specify the next experiment or decision and register its relationship to this stage.
+Execute EXP-001, review its traces, then take EXP-002 Pi lifecycle and EXP-003 direct-GNSS workbench in the registered dependency order.

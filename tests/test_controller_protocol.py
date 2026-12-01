@@ -29,7 +29,7 @@ class ControllerProtocolTests(unittest.TestCase):
             manifest=json.loads((output/'run-manifest.json').read_text())
             for path,digest in manifest['input_sha256'].items():
                 self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),digest,path)
-            rows=list(csv.DictReader((output/'events.csv').open()))
+            rows=list(csv.DictReader((output/'events.csv').read_text().splitlines()))
             self.assertTrue(any(r['scenario']=='link-loss' and r['state']=='timeout' for r in rows))
 
     def test_archived_model_matches_recorded_origin_hash(self):

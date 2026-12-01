@@ -26,6 +26,14 @@ Open the [3-D simulation gallery](https://pwdel.github.io/autonomous-crawler-doc
 
 ## Executed experiments
 
+The controller-centered program now starts with [EXP-001: command-state replay](research/notebooks/controller-command-replay-001.md):
+eight scenarios and 466 event rows from an archived educational model. It is a
+host software experiment, not a firmware or hardware test. Run
+`node experiments/controller_protocol.mjs --output results/controller_protocol`
+and `python3 -m unittest discover -s tests -p test_controller_protocol.py -v`.
+The [next registered protocols](research/controller-program.json) cover Pi wake/power,
+GNSS wiring, camera capture, edge/cloud processing and integrated interfaces.
+
 | System | Tools and artifacts |
 | --- | --- |
 | Mechanics and terrain | MuJoCo rigid-body crawler; 21 grade/friction/root/payload cases; native MJCF, CSV and plots |
