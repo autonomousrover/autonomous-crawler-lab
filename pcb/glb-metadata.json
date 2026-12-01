@@ -1,0 +1,81 @@
+{
+  "self_contained": true,
+  "mesh_count": 7,
+  "node_count": 8,
+  "material_count": 6,
+  "primitive_count": 2048,
+  "triangle_count": 75123,
+  "position_vertex_count": 77597,
+  "geometry_bounds_verified_from_binary": true,
+  "world_bounds": {
+    "min_m": [
+      0.009999999776482582,
+      -4.999999873689376e-05,
+      0.009999999776482582
+    ],
+    "max_m": [
+      0.17499999701976776,
+      0.0015849999617785215,
+      0.10999999940395355
+    ],
+    "size_m": [
+      0.16499999724328518,
+      0.0016349999605154153,
+      0.09999999962747097
+    ],
+    "center_m": [
+      0.09249999839812517,
+      0.0007674999815208139,
+      0.05999999959021807
+    ]
+  },
+  "tool_version": "10.0.8",
+  "command": [
+    ".tools/KiCad.app/Contents/MacOS/kicad-cli",
+    "pcb",
+    "export",
+    "glb",
+    "--board-only",
+    "--include-tracks",
+    "--include-pads",
+    "--include-silkscreen",
+    "--include-soldermask",
+    "-f",
+    "-o",
+    "pcb/carrier.glb",
+    "pcb/crawler-carrier.kicad_pcb"
+  ],
+  "source_pcb": "pcb/crawler-carrier.kicad_pcb",
+  "source_pcb_sha256": "65d3189dd916affc7f2580dac16fe8190fa958f66bf15756633162752fd7fef3",
+  "source_board_size_mm": [
+    165,
+    100
+  ],
+  "glb_sha256": "8ada857ec2058c85a969006b3840901104a39432294038a570d6cae7a166307f",
+  "file_size_bytes": 3197876,
+  "asset": {
+    "generator": "Open CASCADE Technology 7.9 [dev.opencascade.org]",
+    "version": "2.0",
+    "extras": {
+      "pcb_name": "carrier",
+      "source_pcb_file": "carrier.glb",
+      "generator": "KiCad 10.0.8",
+      "generated_at": "2026-12-01T05:08:35"
+    }
+  },
+  "units": "metres",
+  "axes": {
+    "board_width": "+X",
+    "board_height": "+Z",
+    "board_normal": "+Y"
+  },
+  "assembled_component_models": false,
+  "warnings": [
+    "2026-12-01 05:08:35.993 kicad-cli[26402:923555] Error retrieving source file attributes: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201ccarrier.glb\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=pcb/carrier.glb, NSURL=pcb/carrier.glb -- file:///Users/patrick/Documents/ChatGPT/SocialPredict/autonomous-crawler-lab/pcb/, NSUnderlyingError=0x890c08780 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}"
+  ],
+  "limitations": [
+    "connector-only carrier; modules are off board",
+    "not fabrication ready",
+    "native CAD face primitives may produce many draw calls"
+  ]
+}

@@ -1,0 +1,6 @@
+Command: .tools/KiCad.app/Contents/MacOS/kicad-cli pcb export glb --board-only --include-tracks --include-pads --include-silkscreen --include-soldermask -f -o pcb/carrier.glb pcb/crawler-carrier.kicad_pcb
+KiCad: 10.0.8
+2026-12-01 05:08:35.993 kicad-cli[26402:923555] Error retrieving source file attributes: Error Domain=NSCocoaErrorDomain Code=260 "The file “carrier.glb” couldn’t be opened because there is no such file." UserInfo={NSFilePath=pcb/carrier.glb, NSURL=pcb/carrier.glb -- file:///Users/patrick/Documents/ChatGPT/SocialPredict/autonomous-crawler-lab/pcb/, NSUnderlyingError=0x890c08780 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+Binary GLTF file 'pcb/carrier.glb' created.
+
+Export time 0.736 s
