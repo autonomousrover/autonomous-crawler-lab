@@ -1,0 +1,22 @@
+Crawler behavioral experiment: rails_separate
+* Same assumed battery pulse, independent logic and compute regulators.
+Vpack pack 0 7.4
+Rpack pack battery 0.08
+Ipack battery 0 PULSE(0.5 8.5 0.03 0.0002 0.0002 0.03 1)
+Breg5 ideal5 0 V=max(0,min(5.1,v(battery)-0.5))
+Rcompute ideal5 rail5 0.05
+Ccompute rail5 0 470u
+Icompute rail5 0 1
+Breg3 ideal3 0 V=max(0,min(3.3,v(battery)-0.5))
+Rlogic ideal3 logic 0.05
+Clogic logic 0 100u
+Ilogic logic 0 0.3
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 1e-05 0.1
+wrdata rails_separate.dat v(logic) v(rail5) v(battery)
+quit
+.endc
+.end

@@ -26,7 +26,7 @@ def traction_margin(mass_kg, slope_deg, friction, rolling_coefficient=.03):
 def model_xml(config):
     c=BASE|config
     pitch=-math.radians(c['slope_deg']); roll=math.radians(c['side_slope_deg'])
-    contact_height=.055/(math.cos(pitch)*math.cos(roll))
+    contact_height=(.025+c['tire_radius_m'])/(math.cos(pitch)*math.cos(roll))
     wheels=[]; actuators=[]
     for n,(x,y) in enumerate([(1,1),(1,-1),(-1,1),(-1,-1)]):
         wheels.append(f'''<body name="susp{n}" pos="{x*c['wheelbase_m']/2} {y*c['track_m']/2} -.025">
@@ -84,7 +84,7 @@ def run(output_dir:Path):
     for case in cases:
         result,rows=simulate_case(case); results.append(result)
         with (output_dir/(case['name']+'.csv')).open('w') as f:
-            w=csv.writer(f); w.writerow(['t_s','x_m','y_m','z_m','tilt_deg','wheel_rad_s','shaft_power_w']); w.writerows(rows)
+            w=csv.writer(f,lineterminator="\n"); w.writerow(['t_s','x_m','y_m','z_m','tilt_deg','wheel_rad_s','shaft_power_w']); w.writerows(rows)
     (output_dir/'crawler.xml').write_text(model_xml({}))
     (output_dir/'summary.json').write_text(json.dumps(results,indent=2))
     fig,axes=plt.subplots(1,2,figsize=(11,4))

@@ -25,8 +25,7 @@ def motor_case(name,grade_deg=0,target_m_s=.2,friction=.8,cut_power=False,batter
         di=-current/.002 if cut else (p['battery_v']*duty-p['resistance_ohm']*current-p['ke_vs_rad']*omega)/p['inductance_h']
         slip=omega/p['gear']*p['radius_m']-v
         force=max_force*np.tanh(slip/.02)
-        # Symmetric efficiency approximation is for forward motoring; no regen credit.
-        shaft_load=force*p['radius_m']/(p['gear']*p['gear_efficiency'])
+        shaft_load=gearbox_load(force,omega,p['radius_m'],p['gear'],p['gear_efficiency'])
         dw=(p['kt_nm_a']*current-shaft_load-p['motor_drag_nm_s']*omega)/p['motor_inertia_kg_m2']
         road=p['mass_kg']*9.81*(math.sin(theta)+p['rolling']*math.cos(theta)*np.tanh(v/.01))
         dv=(force-road)/p['mass_kg']
@@ -51,7 +50,7 @@ def watchdog_latency(timeout_s,control_period_s):
 
 def navigate(noise_m=0.,seed=19,dropout=False,rate_hz=3.):
     """Planar bicycle with ideal yaw/velocity; sigma is per-axis Gaussian, not CEP."""
-    rng=np.random.default_rng(seed); dt=.02; x=y=yaw=0.; measured=np.zeros(2); fix_age=0.; rows=[]
+    rng=np.random.default_rng(seed); dt=.02; x=y=yaw=0.; measured=np.zeros(2); fix_age=0.; rows=[]; previous_speed=0.
     tx=np.linspace(0,9,1801); ty=.15*np.sin(tx/.8)
     for step in range(2000):
         t=step*dt; unavailable=dropout and 15<=t<18
@@ -59,7 +58,7 @@ def navigate(noise_m=0.,seed=19,dropout=False,rate_hz=3.):
             measured=np.array([x,y])+rng.normal(0,noise_m,2); fix_age=0
         else:
             # Ideal-heading/wheel-odometry propagation between fixes, not GNSS heading.
-            measured+=.2*np.array([math.cos(yaw),math.sin(yaw)])*dt
+            measured=odometry_step(measured,previous_speed,yaw,dt)
             fix_age+=dt
         v=0 if fix_age>.7 else .2
         closest=int(np.argmin((tx-measured[0])**2+(ty-measured[1])**2))
@@ -71,6 +70,7 @@ def navigate(noise_m=0.,seed=19,dropout=False,rate_hz=3.):
         previous=rows[-1][5] if rows else 0.
         delta=previous+float(np.clip((desired-previous)*dt/.09,-2.618*dt,2.618*dt))
         x+=v*math.cos(yaw)*dt; y+=v*math.sin(yaw)*dt; yaw+=v/.155*math.tan(delta)*dt
+        previous_speed=v
         error=y-.15*math.sin(x/.8)
         rows.append([t,x,y,yaw,error,delta,fix_age,v])
     arr=np.array(rows)
@@ -92,23 +92,25 @@ def run(output_dir:Path):
                       ('kill_flat',{'cut_power':True}),('kill_downhill',{'cut_power':True,'grade_deg':-15})]:
         result,trace=motor_case(name,**args); drives.append(result);drive_traces[name]=trace
         with (output_dir/(name+'.csv')).open('w') as f:
-            w=csv.writer(f);w.writerow(['t_s','current_a','motor_rad_s','speed_m_s','distance_m','input_energy_j','copper_heat_j','wheel_slip_m_s']);w.writerows(trace)
+            w=csv.writer(f,lineterminator="\n");w.writerow(['t_s','current_a','motor_rad_s','speed_m_s','distance_m','input_energy_j','copper_heat_j','wheel_slip_m_s']);w.writerows(trace)
     navs=[]; nav_traces={}
     for noise in (0.,.02,.5,1.5):
         for dropout in (False,True):
             result,trace=navigate(noise_m=noise,dropout=dropout);navs.append(result);nav_traces[(noise,dropout)]=trace
             np.savetxt(output_dir/f'nav_sigma_{noise}_drop_{dropout}.csv',trace,delimiter=',',header='t_s,x_m,y_m,yaw_rad,cross_track_m,steer_rad,fix_age_s,speed_m_s',comments='')
     # Monte Carlo sensitivity (20 reproducible independent seeds per assumed noise).
-    mc=[]
+    mc=[]; mc_trials=[]
     for noise in (.02,.5,1.5):
-        trials=[navigate(noise_m=noise,seed=s)[0]['rms_cross_track_m'] for s in range(20)]
+        trial_results=[navigate(noise_m=noise,seed=s)[0] for s in range(20)]
+        mc_trials.extend(trial_results)
+        trials=[r['rms_cross_track_m'] for r in trial_results]
         mc.append(dict(sigma_m=noise,n=20,rms_median_m=float(np.median(trials)),rms_p95_m=float(np.percentile(trials,95))))
     timeout=[]
     for tau in (.1,.3,1.):
         for v in (.2,.5):
             delay=watchdog_latency(tau,.02);timeout.append(dict(timeout_s=tau,speed_m_s=v,worst_detection_s=delay,
                 travel_before_brake_m=v*delay,total_stop_distance_m=v*delay+v*v/(2*.5)))
-    summary=dict(drive_parameters_assumed=DRIVE,drive=drives,navigation=navs,monte_carlo=mc,watchdog=timeout,
+    summary=dict(drive_parameters_assumed=DRIVE,drive=drives,navigation=navs,monte_carlo=mc,monte_carlo_trials=mc_trials,watchdog=timeout,
         limitations=['No measured motor/ESC constants','Motor model and rigid-body model are separate experiments, not co-simulation',
                      'Navigation assumes ideal yaw and wheel odometry; GNSS sigma is illustrative and not receiver CEP',
                      'Stop-distance formula assumes 0.5m/s2 deceleration; downhill freewheeling has no guaranteed stop'])
@@ -123,5 +125,18 @@ def run(output_dir:Path):
     axs[1].set(xlabel='x (m)',ylabel='y (m)',title='GNSS noise / steering sensitivity');axs[1].legend()
     fig.tight_layout();fig.savefig(output_dir/'drive-navigation.png',dpi=150);plt.close(fig)
     return summary
+
+
+def gearbox_load(force_n, omega_rad_s, radius_m=.03, gear=90., efficiency=.55):
+    ideal=force_n*radius_m/gear
+    # Smooth passive loss: gearbox loss power is nonnegative in either direction.
+    # 1rad/s velocity smoothing and 1mW power smoothing are numerical assumptions.
+    a=1/efficiency-1
+    b=1-efficiency
+    coefficient=(a+b)/2+(a-b)/2*math.tanh(ideal*omega_rad_s/.001)
+    return ideal+abs(ideal)*coefficient*math.tanh(omega_rad_s/1.)
+
+def odometry_step(position, speed_m_s, yaw_rad, dt_s):
+    return np.asarray(position)+speed_m_s*np.array([math.cos(yaw_rad),math.sin(yaw_rad)])*dt_s
 
 if __name__=='__main__':run(Path('results/drive_navigation'))

@@ -1,0 +1,26 @@
+Crawler behavioral experiment: watchdog_only
+* Functional equivalents only; capacitor-held Pi state represents an AON latch.
+* No claim of validated silicon reset, glitch filtering, or certified stop circuitry.
+Vaon aon 0 3.3
+Vrequest request 0 PULSE(0 3.3 0.01 1u 1u 0.03 1)
+Vesp esp_ok 0 PWL(0 3.3 0.02 3.3 0.020001 0 0.03 0 0.030001 3.3 0.06 3.3)
+Vkill kill_ok 0 3.3
+Vwatch watch_ok 0 PWL(0 3.3 0.038 3.3 0.038001 0 0.06 0)
+Rrequest request 0 100k
+Bpermit motor_permit 0 V=3.3*(v(request)>2)*(v(esp_ok)>2)*(v(kill_ok)>2)*(v(watch_ok)>2)
+Vset set 0 PULSE(0 3.3 0.005 1u 1u 0.002 1)
+Vclear clear 0 PULSE(0 3.3 0.045 1u 1u 0.005 1)
+Sset aon pi_latch set 0 control
+Sclear pi_latch 0 clear 0 control
+.model control SW(Ron=10 Roff=1e12 Vt=1.65 Vh=0.1)
+Clatch pi_latch 0 1u
+Rleak pi_latch 0 1G
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 1e-05 0.06
+wrdata watchdog_only.dat v(motor_permit) v(pi_latch)
+quit
+.endc
+.end

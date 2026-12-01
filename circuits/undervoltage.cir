@@ -1,0 +1,4 @@
+* Ideal threshold monitor, no hysteresis/delay; 6.2V is an assumption, not BMS advice.
+Vpack battery 0 PWL(0 7.4 0.02 7.4 0.08 3 0.1 3)
+Blogic logic 0 V=max(0,min(3.3,v(battery)-0.5))
+Binhibit inhibit 0 V=(v(battery)<6.2)*3.3

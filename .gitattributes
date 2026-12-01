@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.step text eol=lf
+
+# Preserve simulator-native formatting in raw evidence.
+results/** -whitespace
+pcb/carrier-routed.svg -whitespace
+pcb/carrier.step -whitespace
+pcb/drc-cli-help.txt -whitespace

@@ -1,0 +1,7 @@
+* Ramped ideal switch output, 80mOhm path, resistive 0.5A-at-5.1V Pi equivalent.
+* Deliberately excludes current limit and vendor load-switch physics.
+Vramp ramp 0 PWL(0 0 0.01 0 {SLEW_END} 5.1 0.1 5.1)
+Vsense ramp path 0
+Rpath path pi 0.08
+Cbulk pi 0 {BULK_C}
+Rpi pi 0 10.2

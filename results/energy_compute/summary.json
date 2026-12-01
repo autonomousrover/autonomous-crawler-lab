@@ -1,0 +1,796 @@
+{
+  "status": "assumption-driven software simulation; no hardware measurements",
+  "pvlib_version": "0.16.1",
+  "scenario_counts": {
+    "pv_points": 45,
+    "battery": 28,
+    "pi_cycle": 8,
+    "supervisor": 7,
+    "cpu": 4,
+    "offload": 2
+  },
+  "sleep_break_even_conservative_off_s": 52.63157894736842,
+  "sleep_break_even_same_wall_time_off_s": 12.531328320802004,
+  "battery": [
+    {
+      "scenario": "esp32_only_0W_none_5.55Wh",
+      "mode": "esp32_only",
+      "panel_w": 0,
+      "capacity_wh": 5.55,
+      "solar_input": "none",
+      "mean_pi_w": 0.009999999999999995,
+      "mean_load_w": 11.510000000000002,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 0.30833333333333335,
+      "final_soc": 0.2,
+      "load_wh": 276.24,
+      "unserved_wh": 272.6658000000063,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.31079999999999963
+    },
+    {
+      "scenario": "esp32_only_5W_synthetic_day_5.55Wh",
+      "mode": "esp32_only",
+      "panel_w": 5,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 0.009999999999999995,
+      "mean_load_w": 11.510000000000002,
+      "solar_bus_wh": 25.301815117905676,
+      "reserve_reached_h": 0.36944444444444446,
+      "final_soc": 0.2,
+      "load_wh": 276.24,
+      "unserved_wh": 248.0582296933954,
+      "curtailed_wh": 0.023482475880590197,
+      "battery_loss_wh": 0.9815623354190786
+    },
+    {
+      "scenario": "esp32_only_10W_synthetic_day_5.55Wh",
+      "mode": "esp32_only",
+      "panel_w": 10,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 0.009999999999999995,
+      "mean_load_w": 11.510000000000002,
+      "solar_bus_wh": 50.60363023581135,
+      "reserve_reached_h": 0.4166666666666667,
+      "final_soc": 0.204054054054054,
+      "load_wh": 276.24,
+      "unserved_wh": 232.1197877613985,
+      "curtailed_wh": 8.872929708006952,
+      "battery_loss_wh": 1.4729882892014068
+    },
+    {
+      "scenario": "esp32_only_20W_synthetic_day_5.55Wh",
+      "mode": "esp32_only",
+      "panel_w": 20,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 0.009999999999999995,
+      "mean_load_w": 11.510000000000002,
+      "solar_bus_wh": 101.2072604716227,
+      "reserve_reached_h": 0.55,
+      "final_soc": 0.204054054054054,
+      "load_wh": 276.24,
+      "unserved_wh": 205.42285820238396,
+      "curtailed_wh": 32.58356654606359,
+      "battery_loss_wh": 1.669052127943381
+    },
+    {
+      "scenario": "esp32_only_10W_constant_100Wm2_5.55Wh",
+      "mode": "esp32_only",
+      "panel_w": 10,
+      "capacity_wh": 5.55,
+      "solar_input": "constant_100Wm2",
+      "mean_pi_w": 0.009999999999999995,
+      "mean_load_w": 11.510000000000002,
+      "solar_bus_wh": 19.872000000000003,
+      "reserve_reached_h": 0.33611111111111114,
+      "final_soc": 0.2,
+      "load_wh": 276.24,
+      "unserved_wh": 252.7937999999812,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.3107999999999994
+    },
+    {
+      "scenario": "esp32_only_0W_none_22.2Wh",
+      "mode": "esp32_only",
+      "panel_w": 0,
+      "capacity_wh": 22.2,
+      "solar_input": "none",
+      "mean_pi_w": 0.009999999999999995,
+      "mean_load_w": 11.510000000000002,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 1.238888888888889,
+      "final_soc": 0.2,
+      "load_wh": 276.24,
+      "unserved_wh": 261.94320000000135,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 1.2432000000000019
+    },
+    {
+      "scenario": "esp32_only_0W_none_74Wh",
+      "mode": "esp32_only",
+      "panel_w": 0,
+      "capacity_wh": 74.0,
+      "solar_input": "none",
+      "mean_pi_w": 0.009999999999999995,
+      "mean_load_w": 11.510000000000002,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 4.138888888888889,
+      "final_soc": 0.2,
+      "load_wh": 276.24,
+      "unserved_wh": 228.58399999999943,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 4.143999999999834
+    },
+    {
+      "scenario": "pi_always_0W_none_5.55Wh",
+      "mode": "pi_always",
+      "panel_w": 0,
+      "capacity_wh": 5.55,
+      "solar_input": "none",
+      "mean_pi_w": 4.000694444444444,
+      "mean_load_w": 15.500694444444445,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 0.225,
+      "final_soc": 0.2,
+      "load_wh": 372.01666666666665,
+      "unserved_wh": 368.442466666659,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.31080000000000024
+    },
+    {
+      "scenario": "pi_always_5W_synthetic_day_5.55Wh",
+      "mode": "pi_always",
+      "panel_w": 5,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 4.000694444444444,
+      "mean_load_w": 15.500694444444445,
+      "solar_bus_wh": 25.301815117905676,
+      "reserve_reached_h": 0.25,
+      "final_soc": 0.2,
+      "load_wh": 372.01666666666665,
+      "unserved_wh": 343.1406515487556,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.3107999999999998
+    },
+    {
+      "scenario": "pi_always_10W_synthetic_day_5.55Wh",
+      "mode": "pi_always",
+      "panel_w": 10,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 4.000694444444444,
+      "mean_load_w": 15.500694444444445,
+      "solar_bus_wh": 50.60363023581135,
+      "reserve_reached_h": 0.2861111111111111,
+      "final_soc": 0.2,
+      "load_wh": 372.01666666666665,
+      "unserved_wh": 318.036809160822,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.5087727299717888
+    },
+    {
+      "scenario": "pi_always_20W_synthetic_day_5.55Wh",
+      "mode": "pi_always",
+      "panel_w": 20,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 4.000694444444444,
+      "mean_load_w": 15.500694444444445,
+      "solar_bus_wh": 101.2072604716227,
+      "reserve_reached_h": 0.4111111111111111,
+      "final_soc": 0.2022831657274055,
+      "load_wh": 372.01666666666665,
+      "unserved_wh": 283.1790577578876,
+      "curtailed_wh": 14.889969382579874,
+      "battery_loss_wh": 1.3520106104814795
+    },
+    {
+      "scenario": "pi_always_10W_constant_100Wm2_5.55Wh",
+      "mode": "pi_always",
+      "panel_w": 10,
+      "capacity_wh": 5.55,
+      "solar_input": "constant_100Wm2",
+      "mean_pi_w": 4.000694444444444,
+      "mean_load_w": 15.500694444444445,
+      "solar_bus_wh": 19.872000000000003,
+      "reserve_reached_h": 0.2388888888888889,
+      "final_soc": 0.2,
+      "load_wh": 372.01666666666665,
+      "unserved_wh": 348.57046666670686,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.3107999999999995
+    },
+    {
+      "scenario": "pi_always_0W_none_22.2Wh",
+      "mode": "pi_always",
+      "panel_w": 0,
+      "capacity_wh": 22.2,
+      "solar_input": "none",
+      "mean_pi_w": 4.000694444444444,
+      "mean_load_w": 15.500694444444445,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 0.9138888888888889,
+      "final_soc": 0.2,
+      "load_wh": 372.01666666666665,
+      "unserved_wh": 357.71986666665924,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 1.2432000000000023
+    },
+    {
+      "scenario": "pi_always_0W_none_74Wh",
+      "mode": "pi_always",
+      "panel_w": 0,
+      "capacity_wh": 74.0,
+      "solar_input": "none",
+      "mean_pi_w": 4.000694444444444,
+      "mean_load_w": 15.500694444444445,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 3.0722222222222224,
+      "final_soc": 0.2,
+      "load_wh": 372.01666666666665,
+      "unserved_wh": 324.36066666666244,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 4.143999999999855
+    },
+    {
+      "scenario": "pi_10pct_0W_none_5.55Wh",
+      "mode": "pi_10pct",
+      "panel_w": 0,
+      "capacity_wh": 5.55,
+      "solar_input": "none",
+      "mean_pi_w": 0.6418888888888888,
+      "mean_load_w": 12.141888888888891,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 0.2777777777777778,
+      "final_soc": 0.2,
+      "load_wh": 291.4053333333334,
+      "unserved_wh": 287.831133333344,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.3107999999999997
+    },
+    {
+      "scenario": "pi_10pct_5W_synthetic_day_5.55Wh",
+      "mode": "pi_10pct",
+      "panel_w": 5,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 0.6418888888888888,
+      "mean_load_w": 12.141888888888891,
+      "solar_bus_wh": 25.301815117905676,
+      "reserve_reached_h": 0.33611111111111114,
+      "final_soc": 0.2,
+      "load_wh": 291.4053333333334,
+      "unserved_wh": 263.1232387824693,
+      "curtailed_wh": 0.020084750459543842,
+      "battery_loss_wh": 0.8846358165811983
+    },
+    {
+      "scenario": "pi_10pct_10W_synthetic_day_5.55Wh",
+      "mode": "pi_10pct",
+      "panel_w": 10,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 0.6418888888888888,
+      "mean_load_w": 12.141888888888891,
+      "solar_bus_wh": 50.60363023581135,
+      "reserve_reached_h": 0.38333333333333336,
+      "final_soc": 0.204054054054054,
+      "load_wh": 291.4053333333334,
+      "unserved_wh": 245.865114758811,
+      "curtailed_wh": 7.5949520539974955,
+      "battery_loss_wh": 1.330959607290572
+    },
+    {
+      "scenario": "pi_10pct_20W_synthetic_day_5.55Wh",
+      "mode": "pi_10pct",
+      "panel_w": 20,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 0.6418888888888888,
+      "mean_load_w": 12.141888888888891,
+      "solar_bus_wh": 101.2072604716227,
+      "reserve_reached_h": 0.5138888888888888,
+      "final_soc": 0.204054054054054,
+      "load_wh": 291.4053333333334,
+      "unserved_wh": 217.79830542047122,
+      "curtailed_wh": 29.844599271397612,
+      "battery_loss_wh": 1.618133287362726
+    },
+    {
+      "scenario": "pi_10pct_10W_constant_100Wm2_5.55Wh",
+      "mode": "pi_10pct",
+      "panel_w": 10,
+      "capacity_wh": 5.55,
+      "solar_input": "constant_100Wm2",
+      "mean_pi_w": 0.6418888888888888,
+      "mean_load_w": 12.141888888888891,
+      "solar_bus_wh": 19.872000000000003,
+      "reserve_reached_h": 0.30277777777777776,
+      "final_soc": 0.2,
+      "load_wh": 291.4053333333334,
+      "unserved_wh": 267.95913333332766,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.31079999999999947
+    },
+    {
+      "scenario": "pi_10pct_0W_none_22.2Wh",
+      "mode": "pi_10pct",
+      "panel_w": 0,
+      "capacity_wh": 22.2,
+      "solar_input": "none",
+      "mean_pi_w": 0.6418888888888888,
+      "mean_load_w": 12.141888888888891,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 1.1722222222222223,
+      "final_soc": 0.2,
+      "load_wh": 291.4053333333334,
+      "unserved_wh": 277.1085333333399,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 1.2432000000000003
+    },
+    {
+      "scenario": "pi_10pct_0W_none_74Wh",
+      "mode": "pi_10pct",
+      "panel_w": 0,
+      "capacity_wh": 74.0,
+      "solar_input": "none",
+      "mean_pi_w": 0.6418888888888888,
+      "mean_load_w": 12.141888888888891,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 3.9138888888888888,
+      "final_soc": 0.2,
+      "load_wh": 291.4053333333334,
+      "unserved_wh": 243.74933333333317,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 4.14399999999985
+    },
+    {
+      "scenario": "pi_25pct_0W_none_5.55Wh",
+      "mode": "pi_25pct",
+      "panel_w": 0,
+      "capacity_wh": 5.55,
+      "solar_input": "none",
+      "mean_pi_w": 1.2403888888888888,
+      "mean_load_w": 12.740388888888889,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 0.2722222222222222,
+      "final_soc": 0.2,
+      "load_wh": 305.76933333333335,
+      "unserved_wh": 302.19513333334476,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.3107999999999997
+    },
+    {
+      "scenario": "pi_25pct_5W_synthetic_day_5.55Wh",
+      "mode": "pi_25pct",
+      "panel_w": 5,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 1.2403888888888888,
+      "mean_load_w": 12.740388888888889,
+      "solar_bus_wh": 25.301815117905676,
+      "reserve_reached_h": 0.3055555555555556,
+      "final_soc": 0.2,
+      "load_wh": 305.76933333333335,
+      "unserved_wh": 277.3793091339815,
+      "curtailed_wh": 0.016466340006262212,
+      "battery_loss_wh": 0.7803245785480414
+    },
+    {
+      "scenario": "pi_25pct_10W_synthetic_day_5.55Wh",
+      "mode": "pi_25pct",
+      "panel_w": 10,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 1.2403888888888888,
+      "mean_load_w": 12.740388888888889,
+      "solar_bus_wh": 50.60363023581135,
+      "reserve_reached_h": 0.35,
+      "final_soc": 0.204054054054054,
+      "load_wh": 305.76933333333335,
+      "unserved_wh": 258.7411532113503,
+      "curtailed_wh": 6.2513938109205025,
+      "battery_loss_wh": 1.18655630290809
+    },
+    {
+      "scenario": "pi_25pct_20W_synthetic_day_5.55Wh",
+      "mode": "pi_25pct",
+      "panel_w": 20,
+      "capacity_wh": 5.55,
+      "solar_input": "synthetic_day",
+      "mean_pi_w": 1.2403888888888888,
+      "mean_load_w": 12.740388888888889,
+      "solar_bus_wh": 101.2072604716227,
+      "reserve_reached_h": 0.5055555555555555,
+      "final_soc": 0.204054054054054,
+      "load_wh": 305.76933333333335,
+      "unserved_wh": 229.4552955114486,
+      "curtailed_wh": 27.18535420853784,
+      "battery_loss_wh": 1.5703684412006302
+    },
+    {
+      "scenario": "pi_25pct_10W_constant_100Wm2_5.55Wh",
+      "mode": "pi_25pct",
+      "panel_w": 10,
+      "capacity_wh": 5.55,
+      "solar_input": "constant_100Wm2",
+      "mean_pi_w": 1.2403888888888888,
+      "mean_load_w": 12.740388888888889,
+      "solar_bus_wh": 19.872000000000003,
+      "reserve_reached_h": 0.28055555555555556,
+      "final_soc": 0.2,
+      "load_wh": 305.76933333333335,
+      "unserved_wh": 282.3231333333422,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 0.31079999999999963
+    },
+    {
+      "scenario": "pi_25pct_0W_none_22.2Wh",
+      "mode": "pi_25pct",
+      "panel_w": 0,
+      "capacity_wh": 22.2,
+      "solar_input": "none",
+      "mean_pi_w": 1.2403888888888888,
+      "mean_load_w": 12.740388888888889,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 1.1055555555555556,
+      "final_soc": 0.2,
+      "load_wh": 305.76933333333335,
+      "unserved_wh": 291.47253333334163,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 1.2432000000000019
+    },
+    {
+      "scenario": "pi_25pct_0W_none_74Wh",
+      "mode": "pi_25pct",
+      "panel_w": 0,
+      "capacity_wh": 74.0,
+      "solar_input": "none",
+      "mean_pi_w": 1.2403888888888888,
+      "mean_load_w": 12.740388888888889,
+      "solar_bus_wh": 0.0,
+      "reserve_reached_h": 3.738888888888889,
+      "final_soc": 0.2,
+      "load_wh": 305.76933333333335,
+      "unserved_wh": 258.1133333333334,
+      "curtailed_wh": 0.0,
+      "battery_loss_wh": 4.143999999999857
+    }
+  ],
+  "supervisor": [
+    {
+      "scenario": "normal",
+      "final_state": "RUNNING",
+      "boot_attempts": 4,
+      "clean_cuts": 3,
+      "forced_cuts": 0,
+      "pi_wh": 0.45789166666666603,
+      "physical_power_at_end": true,
+      "events": [
+        {
+          "time_s": 1,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 31,
+          "event": "boot_ready"
+        },
+        {
+          "time_s": 91,
+          "event": "scheduled_shutdown"
+        },
+        {
+          "time_s": 101,
+          "event": "clean_cut"
+        },
+        {
+          "time_s": 111,
+          "event": "cooldown_complete"
+        },
+        {
+          "time_s": 181,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 211,
+          "event": "boot_ready"
+        },
+        {
+          "time_s": 271,
+          "event": "scheduled_shutdown"
+        },
+        {
+          "time_s": 281,
+          "event": "clean_cut"
+        },
+        {
+          "time_s": 291,
+          "event": "cooldown_complete"
+        },
+        {
+          "time_s": 361,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 391,
+          "event": "boot_ready"
+        },
+        {
+          "time_s": 451,
+          "event": "scheduled_shutdown"
+        },
+        {
+          "time_s": 461,
+          "event": "clean_cut"
+        },
+        {
+          "time_s": 471,
+          "event": "cooldown_complete"
+        },
+        {
+          "time_s": 541,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 571,
+          "event": "boot_ready"
+        }
+      ]
+    },
+    {
+      "scenario": "hung_boot",
+      "final_state": "FAULT",
+      "boot_attempts": 3,
+      "clean_cuts": 0,
+      "forced_cuts": 3,
+      "pi_wh": 0.2262916666666655,
+      "physical_power_at_end": false,
+      "events": [
+        {
+          "time_s": 1,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 46,
+          "event": "forced_boot_timeout"
+        },
+        {
+          "time_s": 56,
+          "event": "cooldown_complete"
+        },
+        {
+          "time_s": 57,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 102,
+          "event": "forced_boot_timeout"
+        },
+        {
+          "time_s": 112,
+          "event": "cooldown_complete"
+        },
+        {
+          "time_s": 113,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 158,
+          "event": "forced_boot_timeout"
+        }
+      ]
+    },
+    {
+      "scenario": "hung_shutdown",
+      "final_state": "FAULT",
+      "boot_attempts": 1,
+      "clean_cuts": 0,
+      "forced_cuts": 1,
+      "pi_wh": 0.1346944444444432,
+      "physical_power_at_end": false,
+      "events": [
+        {
+          "time_s": 1,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 31,
+          "event": "boot_ready"
+        },
+        {
+          "time_s": 91,
+          "event": "scheduled_shutdown"
+        },
+        {
+          "time_s": 111,
+          "event": "forced_shutdown_timeout"
+        }
+      ]
+    },
+    {
+      "scenario": "stale_heartbeat",
+      "final_state": "FAULT",
+      "boot_attempts": 1,
+      "clean_cuts": 1,
+      "forced_cuts": 0,
+      "pi_wh": 0.09978888888888757,
+      "physical_power_at_end": false,
+      "events": [
+        {
+          "time_s": 1,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 31,
+          "event": "boot_ready"
+        },
+        {
+          "time_s": 67,
+          "event": "stale_heartbeat"
+        },
+        {
+          "time_s": 77,
+          "event": "clean_cut"
+        }
+      ]
+    },
+    {
+      "scenario": "operator_kill",
+      "final_state": "FAULT",
+      "boot_attempts": 1,
+      "clean_cuts": 1,
+      "forced_cuts": 0,
+      "pi_wh": 0.11419722222222094,
+      "physical_power_at_end": false,
+      "events": [
+        {
+          "time_s": 1,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 31,
+          "event": "boot_ready"
+        },
+        {
+          "time_s": 80,
+          "event": "operator_kill"
+        },
+        {
+          "time_s": 90,
+          "event": "clean_cut"
+        }
+      ]
+    },
+    {
+      "scenario": "low_battery",
+      "final_state": "OFF",
+      "boot_attempts": 1,
+      "clean_cuts": 1,
+      "forced_cuts": 0,
+      "pi_wh": 0.11419722222222094,
+      "physical_power_at_end": false,
+      "events": [
+        {
+          "time_s": 1,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 31,
+          "event": "boot_ready"
+        },
+        {
+          "time_s": 80,
+          "event": "low_battery"
+        },
+        {
+          "time_s": 90,
+          "event": "clean_cut"
+        },
+        {
+          "time_s": 100,
+          "event": "cooldown_complete"
+        }
+      ]
+    },
+    {
+      "scenario": "switch_stuck_on",
+      "final_state": "FAULT",
+      "boot_attempts": 1,
+      "clean_cuts": 0,
+      "forced_cuts": 0,
+      "pi_wh": 0.6794472222222223,
+      "physical_power_at_end": true,
+      "events": [
+        {
+          "time_s": 1,
+          "event": "boot_requested"
+        },
+        {
+          "time_s": 31,
+          "event": "boot_ready"
+        },
+        {
+          "time_s": 80,
+          "event": "low_battery"
+        },
+        {
+          "time_s": 90,
+          "event": "switch_power_mismatch"
+        }
+      ]
+    }
+  ],
+  "panel_area": [
+    {
+      "rating_w": 5,
+      "required_stc_area_m2": 0.025,
+      "chassis_bounding_footprint_m2": 0.02834,
+      "panel_to_footprint_ratio": 0.8821453775582215
+    },
+    {
+      "rating_w": 10,
+      "required_stc_area_m2": 0.05,
+      "chassis_bounding_footprint_m2": 0.02834,
+      "panel_to_footprint_ratio": 1.764290755116443
+    },
+    {
+      "rating_w": 20,
+      "required_stc_area_m2": 0.1,
+      "chassis_bounding_footprint_m2": 0.02834,
+      "panel_to_footprint_ratio": 3.528581510232886
+    }
+  ],
+  "reserve_esp32_only_ideal_hours": 1.2014117647058824,
+  "cpu": [
+    {
+      "execution_scale": 1,
+      "utilization": 0.438,
+      "offered_utilization": 0.43800000000000006,
+      "deadline_misses": 0,
+      "eligible_jobs": 1220
+    },
+    {
+      "execution_scale": 2,
+      "utilization": 0.876,
+      "offered_utilization": 0.8760000000000001,
+      "deadline_misses": 0,
+      "eligible_jobs": 1220
+    },
+    {
+      "execution_scale": 4,
+      "utilization": 1.0,
+      "offered_utilization": 1.7520000000000002,
+      "deadline_misses": 1212,
+      "eligible_jobs": 1220
+    },
+    {
+      "execution_scale": 6,
+      "utilization": 1.0,
+      "offered_utilization": 2.6279999999999997,
+      "deadline_misses": 1212,
+      "eligible_jobs": 1220
+    }
+  ],
+  "offload": [
+    {
+      "pi_initially_ready": true,
+      "assumed_latency_s": 0.4,
+      "deadline_s": 1.0,
+      "meets_assumed_deadline": true
+    },
+    {
+      "pi_initially_ready": false,
+      "assumed_latency_s": 30.400000000000002,
+      "deadline_s": 1.0,
+      "meets_assumed_deadline": false
+    }
+  ],
+  "sources": [
+    "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.pvsystem.pvwatts_dc.html",
+    "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.irradiance.get_total_irradiance.html"
+  ]
+}

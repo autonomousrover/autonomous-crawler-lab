@@ -1,0 +1,151 @@
+{
+  "trace_sha256": {
+    "flat": "38d85deb80f976d6f4486a5a5ec5ae51a975f2cf4c551af69ec5211f97a10cdd",
+    "grade15": "d9bc74462f3bcf63dc1e0fbaece9513f95337bd9746c889c36ecf8283162df9d",
+    "grade30": "d235dff2c0bb5f2a37822d8a9292d2cf03fd1d0f9554afc8d11ea41ccf9d7e83"
+  },
+  "boundary": "DC motor input-energy replay + independent compute/PV model, not closed-loop co-simulation",
+  "assumptions": {
+    "capacity_wh": 5.55,
+    "primary_w": 0.85,
+    "other_w": 0.4,
+    "irradiance_w_m2": 600,
+    "cell_c": 45,
+    "panel_bus_efficiency": 0.9,
+    "dt_s": 10
+  },
+  "scenarios": [
+    {
+      "name": "mild_pi_0.0_panel_0.0",
+      "profile": "mild",
+      "pi_useful_duty": 0.0,
+      "panel_w": 0.0,
+      "mean_motor_w": 1.0456455514209981,
+      "mean_total_load_w": 2.3056455514209984,
+      "first_unserved_s": 5570,
+      "balance_error_wh": -6.38378239159465e-15,
+      "unserved_wh": 5.648382205683961
+    },
+    {
+      "name": "mild_pi_0.0_panel_5.0",
+      "profile": "mild",
+      "pi_useful_duty": 0.0,
+      "panel_w": 5.0,
+      "mean_motor_w": 1.0456455514209981,
+      "mean_total_load_w": 2.3056455514209984,
+      "first_unserved_s": null,
+      "balance_error_wh": 2.0305979120394113e-13,
+      "unserved_wh": 0
+    },
+    {
+      "name": "mild_pi_0.1_panel_0.0",
+      "profile": "mild",
+      "pi_useful_duty": 0.1,
+      "panel_w": 0.0,
+      "mean_motor_w": 1.0456455514209981,
+      "mean_total_load_w": 2.937534440309887,
+      "first_unserved_s": 4360,
+      "balance_error_wh": -1.609823385706477e-15,
+      "unserved_wh": 8.17593776123952
+    },
+    {
+      "name": "mild_pi_0.1_panel_5.0",
+      "profile": "mild",
+      "pi_useful_duty": 0.1,
+      "panel_w": 5.0,
+      "mean_motor_w": 1.0456455514209981,
+      "mean_total_load_w": 2.937534440309887,
+      "first_unserved_s": null,
+      "balance_error_wh": 7.771561172376096e-14,
+      "unserved_wh": 1.3877787807814457e-17
+    },
+    {
+      "name": "mild_pi_1.0_panel_0.0",
+      "profile": "mild",
+      "pi_useful_duty": 1.0,
+      "panel_w": 0.0,
+      "mean_motor_w": 1.0456455514209981,
+      "mean_total_load_w": 6.299812218087665,
+      "first_unserved_s": 2040,
+      "balance_error_wh": 7.105427357601002e-15,
+      "unserved_wh": 21.625048872350646
+    },
+    {
+      "name": "mild_pi_1.0_panel_5.0",
+      "profile": "mild",
+      "pi_useful_duty": 1.0,
+      "panel_w": 5.0,
+      "mean_motor_w": 1.0456455514209981,
+      "mean_total_load_w": 6.299812218087665,
+      "first_unserved_s": 3360,
+      "balance_error_wh": 1.0114131754335176e-13,
+      "unserved_wh": 11.689048872350606
+    },
+    {
+      "name": "hills_pi_0.0_panel_0.0",
+      "profile": "hills",
+      "pi_useful_duty": 0.0,
+      "panel_w": 0.0,
+      "mean_motor_w": 4.410100727116865,
+      "mean_total_load_w": 5.670100727116866,
+      "first_unserved_s": 2300,
+      "balance_error_wh": -8.881784197001252e-15,
+      "unserved_wh": 19.10620290846747
+    },
+    {
+      "name": "hills_pi_0.0_panel_5.0",
+      "profile": "hills",
+      "pi_useful_duty": 0.0,
+      "panel_w": 5.0,
+      "mean_motor_w": 4.410100727116865,
+      "mean_total_load_w": 5.670100727116866,
+      "first_unserved_s": 3930,
+      "balance_error_wh": -6.905587213168474e-14,
+      "unserved_wh": 9.534118083279386
+    },
+    {
+      "name": "hills_pi_0.1_panel_0.0",
+      "profile": "hills",
+      "pi_useful_duty": 0.1,
+      "panel_w": 0.0,
+      "mean_motor_w": 4.410100727116865,
+      "mean_total_load_w": 6.301989616005755,
+      "first_unserved_s": 1990,
+      "balance_error_wh": -4.551914400963142e-15,
+      "unserved_wh": 21.63375846402303
+    },
+    {
+      "name": "hills_pi_0.1_panel_5.0",
+      "profile": "hills",
+      "pi_useful_duty": 0.1,
+      "panel_w": 5.0,
+      "mean_motor_w": 4.410100727116865,
+      "mean_total_load_w": 6.301989616005755,
+      "first_unserved_s": 3270,
+      "balance_error_wh": -4.3298697960381105e-14,
+      "unserved_wh": 12.010789595830914
+    },
+    {
+      "name": "hills_pi_1.0_panel_0.0",
+      "profile": "hills",
+      "pi_useful_duty": 1.0,
+      "panel_w": 0.0,
+      "mean_motor_w": 4.410100727116865,
+      "mean_total_load_w": 9.664267393783533,
+      "first_unserved_s": 1340,
+      "balance_error_wh": -1.3877787807814457e-15,
+      "unserved_wh": 35.08286957513421
+    },
+    {
+      "name": "hills_pi_1.0_panel_5.0",
+      "profile": "hills",
+      "pi_useful_duty": 1.0,
+      "panel_w": 5.0,
+      "mean_motor_w": 4.410100727116865,
+      "mean_total_load_w": 9.664267393783533,
+      "first_unserved_s": 1810,
+      "balance_error_wh": 1.2467804566540508e-13,
+      "unserved_wh": 25.146869575134136
+    }
+  ]
+}

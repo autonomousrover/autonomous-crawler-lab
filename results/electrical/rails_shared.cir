@@ -1,0 +1,22 @@
+Crawler behavioral experiment: rails_shared
+* Assumed poor shared 5.1V supply: referred motor/servo pulse load.
+* Source is a behavioral regulated equivalent, not a buck switching model.
+Vpack pack 0 7.4
+Rpack pack battery 0.08
+Ipack battery 0 PULSE(0.5 8.5 0.03 0.0002 0.0002 0.03 1)
+Breg ideal5 0 V=max(0,min(5.1,v(battery)-0.5))
+Rshared ideal5 rail5 0.24
+Cshared rail5 0 470u
+Ibase rail5 0 0.3
+Idisturbance rail5 0 PULSE(0 8 0.03 0.0002 0.0002 0.03 1)
+* 0.4V assumed LDO dropout following the shared supply.
+Blogic logic 0 V=max(0,min(3.3,v(rail5)-0.4))
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 1e-05 0.1
+wrdata rails_shared.dat v(logic) v(rail5) v(battery)
+quit
+.endc
+.end

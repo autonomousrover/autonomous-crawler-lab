@@ -1,0 +1,49 @@
+{
+  "model": "behavioral equivalents; not vendor-validated switchers",
+  "assumed_pack_v": [
+    6.0,
+    8.4
+  ],
+  "rails": {
+    "shared": {
+      "logic_min_v": 2.708,
+      "compute_min_v": 3.108,
+      "battery_min_v": 6.72
+    },
+    "separate": {
+      "logic_min_v": 3.285,
+      "compute_min_v": 5.05,
+      "battery_min_v": 6.72
+    }
+  },
+  "inrush": {
+    "fast_large": {
+      "slew_s": 0.001,
+      "bulk_f": 0.0068,
+      "peak_a": 29.284502,
+      "final_pi_v": 5.06031128
+    },
+    "slow_large": {
+      "slew_s": 0.02,
+      "bulk_f": 0.0068,
+      "peak_a": 2.20322564,
+      "final_pi_v": 5.06031128
+    },
+    "slow_small": {
+      "slew_s": 0.02,
+      "bulk_f": 0.001,
+      "peak_a": 0.747155521,
+      "final_pi_v": 5.06031128
+    }
+  },
+  "undervoltage": {
+    "inhibit_time_s": 0.036365,
+    "logic_below_3v_time_s": 0.073185,
+    "assumed_inhibit_threshold_v": 6.2
+  },
+  "interlocks": {
+    "pi_retained_during_reset": true,
+    "motor_inhibited_during_reset": true,
+    "watchdog_independently_inhibits": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "started_utc": "2026-12-01T05:26:07.374581+00:00",
+  "python": "3.11.15 (main, Mar  3 2026, 00:52:57) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "base_commit_before_run": "e1b4e2fdc0c13b2f0e79f31ae722e8a79ad0894f",
+  "source_inventory_note": "Exact executed numerical inputs are identified by input_sha256; base commit may precede uncommitted new inputs.",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pvlib": "0.16.1",
+    "mujoco": "4.0.1",
+    "pytest": "9.2.0"
+  },
+  "modules": {
+    "mechanics": {
+      "summary": "results/mechanics/summary.json"
+    },
+    "drive_navigation": {
+      "summary": "results/drive_navigation/summary.json"
+    },
+    "energy_compute": {
+      "summary": "results/energy_compute/summary.json"
+    },
+    "electrical": {
+      "summary": "results/electrical/summary.json"
+    },
+    "mission": {
+      "summary": "results/mission/summary.json"
+    }
+  },
+  "input_sha256": {
+    "experiments/drive_navigation.py": "95aee989b82ba6acb0e97278fc30b7de69e97580a6137110ab54dd79439f9469",
+    "experiments/electrical.py": "8ca43a55776d3984fbdbf3676777e401339dbcbedb67a47885912a3354217f19",
+    "experiments/energy_compute.py": "4d6bca758896780514aec717dab098e4a45dfa42589ea47e95d90364bb95179d",
+    "experiments/mechanics.py": "6f96ca661220a7cb92de8a6abc55fe1989af1ea0224f73b8af2aa7851fde4364",
+    "experiments/mission.py": "b824ae585210943426d6ed142d7fca569ea1d0bcf54291c8c411f033a43a7dca",
+    "configs/energy_compute.json": "e9464e01bef35b9473eb45766ade4305d98f0a5bb85bdb68ac26dfe82b31e0fc",
+    "circuits/inrush.cir": "4ffd9d9cda2b5c34f91b1956f82fc3803c7d4d9bf49f2d64b5bb304530baf087",
+    "circuits/interlocks.cir": "3eb2667c8f2ea0a84423ad63fcd4449b94b23377b760231537b84f0805557cb2",
+    "circuits/rails_separate.cir": "011b691ac84217fa059d4902106872bee204881a5d9721abb418e969f5cffe90",
+    "circuits/rails_shared.cir": "5e951833b89e8657a68704361fbb9f582578d99b3c2ab93466d23f9fae42dae9",
+    "circuits/undervoltage.cir": "58e60071a94a1014d34c889ed359493487ce9d72aab6323ed8e2c5179090bd79",
+    "tests/test_drive_navigation.py": "b9f99eec36584fd9d30d4d92bed68a24ec364b52f9e5c87b76d73d7b0cca8e88",
+    "tests/test_electrical.py": "6387790d686198b9d3aaaf846c8a98ff5df9d19fdce14b96825bb1f1c244cc39",
+    "tests/test_energy_compute.py": "f4d96afbc507c12d5d9692f10a5e250569c78be9268d260778cfeca05b1dd2df",
+    "tests/test_mechanics.py": "c050554002ffa5581ad7536d233e5b25af321b1782316d0bfd73ce1553a59bc9",
+    "tests/test_mission.py": "6e3c43f56f23f2fdd6e40c54c3db5c6fbdb9b195ff35c1fa2191224a3a3d5a6d",
+    "run_all.py": "7500a0ca9cf26b7732f82e57a9f194492ed6a035d0bcb3d2bbae4673d43606e3",
+    "requirements.txt": "db801c4e547327620ddc6a7036fd5bc54d02f79fdfe784b2b58c19ec20899425",
+    "pcb/build_carrier.py": "72c0c7f329cfef7d499316e2aa0942630db37f24761141eed1fdf4e999cfcb7b"
+  },
+  "finished_utc": "2026-12-01T05:26:13.589878+00:00"
+}

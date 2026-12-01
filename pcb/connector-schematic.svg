@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1110" viewBox="0 0 1400 1110">
+<rect width="1400" height="1110" fill="#f8fafc"/>
+<style>text{font-family:monospace;fill:#142b42} .title{font-family:sans-serif;font-weight:700} .small{font-size:13px} .pin{font-size:14px}</style>
+<text x="36" y="42" class="title">Crawler V1 connector schematic / identical net labels are connected</text>
+<text x="36" y="66" class="small">Generated from pin-net-map.csv. 3.3V logic only. Switching power and protection modules remain off board.</text>
+<text x="36" y="91" class="small">No raw GNSS RF layout; no motor/servo/Pi load current crosses this board.</text>
+<rect x="35" y="125" width="510" height="654" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="49" y="151" class="title">J1: off-board ESP32 controller</text>
+<line x1="43" y1="173" x2="69" y2="173" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="178" class="pin"> 1  3V3_AON</text>
+<line x1="43" y1="198" x2="69" y2="198" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="203" class="pin"> 2  GND</text>
+<line x1="43" y1="223" x2="69" y2="223" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="228" class="pin"> 3  GNSS_TX_TO_ESP [ESP GPIO4]</text>
+<line x1="43" y1="248" x2="69" y2="248" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="253" class="pin"> 4  ESP_TX_TO_GNSS [ESP GPIO5]</text>
+<line x1="43" y1="273" x2="69" y2="273" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="278" class="pin"> 5  GNSS_PPS [ESP GPIO6]</text>
+<line x1="43" y1="298" x2="69" y2="298" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="303" class="pin"> 6  ESC_PWM_RAW [ESP GPIO7]</text>
+<line x1="43" y1="323" x2="69" y2="323" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="328" class="pin"> 7  STEER_PWM_RAW [ESP GPIO8]</text>
+<line x1="43" y1="348" x2="69" y2="348" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="353" class="pin"> 8  ACTUATOR_PERMIT_REQ [ESP GPIO9]</text>
+<line x1="43" y1="373" x2="69" y2="373" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="378" class="pin"> 9  PI_PWR_ON_REQ [ESP GPIO10]</text>
+<line x1="43" y1="398" x2="69" y2="398" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="403" class="pin">10  PI_SHUTDOWN_REQ_N [ESP GPIO11]</text>
+<line x1="43" y1="423" x2="69" y2="423" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="428" class="pin">11  PI_OFF_COMPLETE [ESP GPIO12]</text>
+<line x1="43" y1="448" x2="69" y2="448" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="453" class="pin">12  PI_APP_HEARTBEAT [ESP GPIO13]</text>
+<line x1="43" y1="473" x2="69" y2="473" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="478" class="pin">13  PI_5V_GOOD [ESP GPIO14]</text>
+<line x1="43" y1="498" x2="69" y2="498" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="503" class="pin">14  ESP_TX_TO_PI [ESP GPIO15]</text>
+<line x1="43" y1="523" x2="69" y2="523" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="528" class="pin">15  PI_TX_TO_ESP [ESP GPIO16]</text>
+<line x1="43" y1="548" x2="69" y2="548" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="553" class="pin">16  ESP_WATCHDOG_TICK [ESP GPIO17]</text>
+<line x1="43" y1="573" x2="69" y2="573" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="578" class="pin">17  MOTOR_KILL_LATCHED_N [ESP GPIO18]</text>
+<line x1="43" y1="598" x2="69" y2="598" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="603" class="pin">18  POWER_I2C_SDA [ESP GPIO21]</text>
+<line x1="43" y1="623" x2="69" y2="623" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="628" class="pin">19  POWER_I2C_SCL [ESP GPIO41]</text>
+<line x1="43" y1="648" x2="69" y2="648" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="653" class="pin">20  POWER_FAULT_N [ESP GPIO39]</text>
+<line x1="43" y1="673" x2="69" y2="673" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="678" class="pin">21  PI_PWR_OFF_REQ [ESP GPIO40]</text>
+<line x1="43" y1="698" x2="69" y2="698" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="703" class="pin">22  GND</text>
+<line x1="43" y1="723" x2="69" y2="723" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="728" class="pin">23  NC</text>
+<line x1="43" y1="748" x2="69" y2="748" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="753" class="pin">24  GND</text>
+<rect x="580" y="125" width="370" height="179" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="594" y="151" class="title">J2: UART GNSS module</text>
+<line x1="588" y1="173" x2="614" y2="173" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="178" class="pin"> 1  3V3_AON</text>
+<line x1="588" y1="198" x2="614" y2="198" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="203" class="pin"> 2  GND</text>
+<line x1="588" y1="223" x2="614" y2="223" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="228" class="pin"> 3  GNSS_TX_TO_ESP</text>
+<line x1="588" y1="248" x2="614" y2="248" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="253" class="pin"> 4  ESP_TX_TO_GNSS</text>
+<line x1="588" y1="273" x2="614" y2="273" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="278" class="pin"> 5  GNSS_PPS</text>
+<rect x="985" y="125" width="380" height="129" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="999" y="151" class="title">J3: safe PWM signals only</text>
+<line x1="993" y1="173" x2="1019" y2="173" stroke="#17808d" stroke-width="2"/>
+<text x="1027" y="178" class="pin"> 1  ESC_PWM_SAFE</text>
+<line x1="993" y1="198" x2="1019" y2="198" stroke="#17808d" stroke-width="2"/>
+<text x="1027" y="203" class="pin"> 2  STEER_PWM_SAFE</text>
+<line x1="993" y1="223" x2="1019" y2="223" stroke="#17808d" stroke-width="2"/>
+<text x="1027" y="228" class="pin"> 3  GND</text>
+<rect x="580" y="330" width="410" height="279" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="594" y="356" class="title">J4: external Pi latch + isolation</text>
+<line x1="588" y1="378" x2="614" y2="378" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="383" class="pin"> 1  GND</text>
+<line x1="588" y1="403" x2="614" y2="403" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="408" class="pin"> 2  PI_PWR_ON_REQ</text>
+<line x1="588" y1="428" x2="614" y2="428" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="433" class="pin"> 3  PI_PWR_OFF_REQ</text>
+<line x1="588" y1="453" x2="614" y2="453" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="458" class="pin"> 4  PI_SHUTDOWN_REQ_N</text>
+<line x1="588" y1="478" x2="614" y2="478" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="483" class="pin"> 5  PI_OFF_COMPLETE</text>
+<line x1="588" y1="503" x2="614" y2="503" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="508" class="pin"> 6  PI_APP_HEARTBEAT</text>
+<line x1="588" y1="528" x2="614" y2="528" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="533" class="pin"> 7  PI_5V_GOOD</text>
+<line x1="588" y1="553" x2="614" y2="553" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="558" class="pin"> 8  ESP_TX_TO_PI</text>
+<line x1="588" y1="578" x2="614" y2="578" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="583" class="pin"> 9  PI_TX_TO_ESP</text>
+<rect x="1015" y="330" width="350" height="279" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="1029" y="356" class="title">J5: external motor interlock</text>
+<line x1="1023" y1="378" x2="1049" y2="378" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="383" class="pin"> 1  3V3_AON</text>
+<line x1="1023" y1="403" x2="1049" y2="403" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="408" class="pin"> 2  GND</text>
+<line x1="1023" y1="428" x2="1049" y2="428" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="433" class="pin"> 3  ESC_PWM_RAW</text>
+<line x1="1023" y1="453" x2="1049" y2="453" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="458" class="pin"> 4  STEER_PWM_RAW</text>
+<line x1="1023" y1="478" x2="1049" y2="478" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="483" class="pin"> 5  ACTUATOR_PERMIT_REQ</text>
+<line x1="1023" y1="503" x2="1049" y2="503" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="508" class="pin"> 6  ESP_WATCHDOG_TICK</text>
+<line x1="1023" y1="528" x2="1049" y2="528" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="533" class="pin"> 7  MOTOR_KILL_LATCHED_N</text>
+<line x1="1023" y1="553" x2="1049" y2="553" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="558" class="pin"> 8  ESC_PWM_SAFE</text>
+<line x1="1023" y1="578" x2="1049" y2="578" stroke="#17808d" stroke-width="2"/>
+<text x="1057" y="583" class="pin"> 9  STEER_PWM_SAFE</text>
+<rect x="580" y="650" width="410" height="154" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="594" y="676" class="title">J6: external power monitor</text>
+<line x1="588" y1="698" x2="614" y2="698" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="703" class="pin"> 1  GND</text>
+<line x1="588" y1="723" x2="614" y2="723" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="728" class="pin"> 2  POWER_I2C_SDA</text>
+<line x1="588" y1="748" x2="614" y2="748" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="753" class="pin"> 3  POWER_I2C_SCL</text>
+<line x1="588" y1="773" x2="614" y2="773" stroke="#17808d" stroke-width="2"/>
+<text x="622" y="778" class="pin"> 4  POWER_FAULT_N</text>
+<rect x="35" y="850" width="420" height="104" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="49" y="876" class="title">R1: 100k pulldown</text>
+<line x1="43" y1="898" x2="69" y2="898" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="903" class="pin"> 1  ACTUATOR_PERMIT_REQ</text>
+<line x1="43" y1="923" x2="69" y2="923" stroke="#17808d" stroke-width="2"/>
+<text x="77" y="928" class="pin"> 2  GND</text>
+<rect x="485" y="850" width="420" height="104" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="499" y="876" class="title">R2: 100k pulldown</text>
+<line x1="493" y1="898" x2="519" y2="898" stroke="#17808d" stroke-width="2"/>
+<text x="527" y="903" class="pin"> 1  PI_PWR_ON_REQ</text>
+<line x1="493" y1="923" x2="519" y2="923" stroke="#17808d" stroke-width="2"/>
+<text x="527" y="928" class="pin"> 2  GND</text>
+<rect x="935" y="850" width="420" height="104" rx="5" fill="white" stroke="#466986" stroke-width="2"/>
+<text x="949" y="876" class="title">R3: 100k pulldown</text>
+<line x1="943" y1="898" x2="969" y2="898" stroke="#17808d" stroke-width="2"/>
+<text x="977" y="903" class="pin"> 1  PI_PWR_OFF_REQ</text>
+<line x1="943" y1="923" x2="969" y2="923" stroke="#17808d" stroke-width="2"/>
+<text x="977" y="928" class="pin"> 2  GND</text>
+<text x="36" y="1025" class="small">J5 external contract: watchdog + manual stop clear latched motor permit; PWM buffers default disabled.</text>
+<text x="36" y="1050" class="small">J4 external contract: AON Pi latch retains state during ESP reset; Pi UART/GPIO interfaces isolated while unpowered.</text>
+<text x="36" y="1075" class="small">R1 forces permit request low during ESP reset. R2/R3 prevent false Pi latch commands. Modules are not yet validated.</text>
+</svg>

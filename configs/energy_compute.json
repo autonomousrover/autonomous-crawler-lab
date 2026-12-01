@@ -1,0 +1,150 @@
+{
+  "provenance": "All numerical values are illustrative engineering assumptions, not hardware measurements or component specifications.",
+  "battery": {
+    "capacity_wh": 5.55,
+    "initial_wh": 4.995,
+    "reserve_wh": 1.11,
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.92,
+    "charge_limit_w": 1.5
+  },
+  "loads": {
+    "esp32_wifi_gnss_w": 0.85,
+    "drive_moving_w": 20.0,
+    "drive_idle_w": 0.5,
+    "moving_fraction": 0.5,
+    "other_w": 0.4,
+    "drive_cycle_s": 120
+  },
+  "pi": {
+    "run_w": 4.0,
+    "off_w": 0.01,
+    "boot_w": 6.0,
+    "boot_s": 30.0,
+    "shutdown_w": 3.0,
+    "shutdown_s": 10.0,
+    "cycle_s": 900,
+    "sensitivity_cycle_s": [
+      120,
+      300,
+      900,
+      1800
+    ],
+    "sensitivity_horizon_h": 12,
+    "duty_cases": [
+      0,
+      1,
+      0.1,
+      0.25
+    ]
+  },
+  "solar": {
+    "panel_ratings_w": [
+      5,
+      10,
+      20
+    ],
+    "poa_irradiances_w_m2": [
+      0,
+      100,
+      300,
+      600,
+      1000
+    ],
+    "cell_temperatures_c": [
+      25,
+      45,
+      60
+    ],
+    "gamma_pdc_per_c": -0.004,
+    "converter_efficiency": 0.9,
+    "tilt_deg": 0,
+    "albedo": 0.2,
+    "daylight_start_h": 6,
+    "daylight_end_h": 18,
+    "assumed_peak_ghi_w_m2": 800,
+    "mission_start_clock_h": 8,
+    "assumed_stc_efficiency": 0.2,
+    "mini_chassis_length_m": 0.218,
+    "mini_chassis_width_m": 0.13,
+    "assumed_cell_c": 45,
+    "constant_stress_poa_w_m2": 100,
+    "solar_azimuth_deg": 180,
+    "panel_azimuth_deg": 180,
+    "dni_peak_fraction": 0.8,
+    "dni_min_daylight_fraction": 0.01,
+    "constant_stress_panel_w": 10
+  },
+  "supervisor": {
+    "dt_s": 1,
+    "boot_s": 30,
+    "boot_timeout_s": 45,
+    "run_s": 60,
+    "shutdown_ack_s": 10,
+    "shutdown_timeout_s": 20,
+    "heartbeat_timeout_s": 8,
+    "cooldown_s": 10,
+    "max_failed_boots": 3,
+    "request_period_s": 180,
+    "low_battery_fraction": 0.25,
+    "duration_s": 600,
+    "initial_battery_fraction": 0.8,
+    "injected_low_fraction": 0.2,
+    "battery_drop_s": 80,
+    "operator_kill_s": 80,
+    "heartbeat_stall_s": 60
+  },
+  "cpu": {
+    "horizon_s": 10,
+    "tick_s": 0.001,
+    "tasks": [
+      {
+        "name": "control",
+        "period_ms": 20,
+        "execution_ms": 2,
+        "deadline_ms": 20
+      },
+      {
+        "name": "supervisor",
+        "period_ms": 20,
+        "execution_ms": 1,
+        "deadline_ms": 20
+      },
+      {
+        "name": "gnss_uart",
+        "period_ms": 100,
+        "execution_ms": 20,
+        "deadline_ms": 100
+      },
+      {
+        "name": "wifi",
+        "period_ms": 100,
+        "execution_ms": 8,
+        "deadline_ms": 100
+      },
+      {
+        "name": "telemetry",
+        "period_ms": 500,
+        "execution_ms": 4,
+        "deadline_ms": 500
+      }
+    ],
+    "offload_upload_s": 0.12,
+    "offload_inference_s": 0.25,
+    "offload_response_s": 0.03,
+    "perception_deadline_s": 1.0,
+    "execution_scales": [
+      1,
+      2,
+      4,
+      6
+    ]
+  },
+  "runtime_horizon_h": 24,
+  "energy_step_s": 10,
+  "battery_sensitivity_nominal_wh": [
+    22.2,
+    74.0
+  ],
+  "battery_interpretation": "5.55Wh is nominal 7.4V*0.75Ah candidate arithmetic, not measured usable energy; larger values are hypothetical capacity sensitivities."
+}

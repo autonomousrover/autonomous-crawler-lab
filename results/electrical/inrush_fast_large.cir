@@ -1,0 +1,17 @@
+Crawler behavioral experiment: inrush_fast_large
+* Ramped ideal switch output, 80mOhm path, resistive 0.5A-at-5.1V Pi equivalent.
+* Deliberately excludes current limit and vendor load-switch physics.
+Vramp ramp 0 PWL(0 0 0.01 0 0.011 5.1 0.1 5.1)
+Vsense ramp path 0
+Rpath path pi 0.08
+Cbulk pi 0 0.0068
+Rpi pi 0 10.2
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 1e-05 0.1
+wrdata inrush_fast_large.dat v(pi) i(vsense)
+quit
+.endc
+.end
