@@ -120,7 +120,7 @@ STAGES = [
       paths=['notes/electrical-pcb.md','pcb'], note='notes/electrical-pcb.md', report='experiments/electrical-pcb.html',
       parts=[ESP,GNSS,PI,SWITCH,WATCHDOG], kicad=True,
       outcome='Preserved native KiCad board, nine footprints, 23 nets, routed copper, net/pin map, DRC and STEP evidence. This is preliminary CAD.',
-      procedure='Use pcb/build_carrier.py with matching KiCad pcbnew Python; export SVG/STEP and run kicad-cli pcb drc as recorded in notes/electrical-pcb.md.',
+      procedure='KICAD_CONFIG_HOME=/private/tmp/crawler-kicad-config .tools/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3.9 pcb/build_carrier.py\n.venv/bin/python pcb/connectivity_visual.py\n.venv/bin/python pcb/render_carrier.py\n.tools/KiCad.app/Contents/MacOS/kicad-cli pcb drc -o pcb/drc-report.txt pcb/crawler-carrier.kicad_pcb',
       limitations='No assembled modules; no fabricated board; routing/DRC does not establish electrical safety, footprint compatibility or manufacturability.',
       failures='Keep console warnings and DRC report. GPIO38 was reserved and SCL moved to GPIO41 due to the selected DevKitC-1 v1.1 LED conflict.',
       next='Verify actual board revisions, connector pin maps and external watchdog/latch/isolation implementation before fabrication.'),

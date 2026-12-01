@@ -15,7 +15,10 @@ Manufacturer specifications and candidates are not measurements of the actual ve
 ## Procedure
 From the lab root, with the matching recorded environment:
 ```sh
-Use pcb/build_carrier.py with matching KiCad pcbnew Python; export SVG/STEP and run kicad-cli pcb drc as recorded in notes/electrical-pcb.md.
+KICAD_CONFIG_HOME=/private/tmp/crawler-kicad-config .tools/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3.9 pcb/build_carrier.py
+.venv/bin/python pcb/connectivity_visual.py
+.venv/bin/python pcb/render_carrier.py
+.tools/KiCad.app/Contents/MacOS/kicad-cli pcb drc -o pcb/drc-report.txt pcb/crawler-carrier.kicad_pcb
 ```
 The import verified artifacts against Git objects. It did not rerun or overwrite the original results.
 
