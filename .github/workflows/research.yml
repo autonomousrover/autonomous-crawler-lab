@@ -7,15 +7,22 @@ permissions:
 jobs:
   research:
     runs-on: ubuntu-latest
+    env:
+      CRAWLER_DOCS_REPO: ${{ github.workspace }}/.reference/autonomous-crawler-docs
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: pwdel/autonomous-crawler-docs
+          path: .reference/autonomous-crawler-docs
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - run: python -m unittest discover -s tests -p test_research_history.py -v
+      - run: python -m unittest discover -s tests -p 'test_research*.py' -v
       - run: node --version
       - run: python -m unittest discover -s tests -p test_controller_protocol.py -v
-      - run: python scripts/check_research.py
+      - run: python scripts/check_research.py --source-repo "https://github.com/pwdel/autonomous-crawler-docs=$CRAWLER_DOCS_REPO"
       - run: python tools/research-workflow/scripts/research.py --root . build

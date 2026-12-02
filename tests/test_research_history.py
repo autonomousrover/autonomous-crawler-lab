@@ -1,16 +1,25 @@
 """Integration checks for the source-backed imported research register."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
+DOCS_URL='https://github.com/pwdel/autonomous-crawler-docs'
+
+
+def docs_source_args():
+    checkout=Path(os.environ.get('CRAWLER_DOCS_REPO',ROOT.parent/'autonomous-crawler')).resolve()
+    if not checkout.is_dir():
+        raise FileNotFoundError('Documentation checkout required; set CRAWLER_DOCS_REPO: '+str(checkout))
+    return ['--source-repo',DOCS_URL+'='+str(checkout)]
 
 
 class ResearchHistoryTests(unittest.TestCase):
     def test_registered_history_and_snapshot_evidence(self):
-        result=subprocess.run([sys.executable,str(ROOT/'scripts/check_research.py')],cwd=ROOT,text=True,capture_output=True)
+        result=subprocess.run([sys.executable,str(ROOT/'scripts/check_research.py'),*docs_source_args()],cwd=ROOT,text=True,capture_output=True)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         report=json.loads(result.stdout)
         self.assertGreaterEqual(report['nodes'],16)

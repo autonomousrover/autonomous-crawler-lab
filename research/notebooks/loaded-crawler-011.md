@@ -13,13 +13,15 @@ Authoritative matrix: configs/packaging/physics-protocol.json; dynamic handoff r
 Commit source/protocol before execution. From lab root run `/private/tmp/crawler-execution-venv/bin/python -m experiments.loaded_crawler --payload-path results/packaging/payload-for-physics.json --output-dir results/loaded-crawler`. MuJoCo 4.0.1, 2 ms implicitfast, Newton solver 100 iterations/tolerance 1e-8, 4 s drive plus 2 s zero-torque coast. Expected 336 cases before mass dedup: 216 grade, 54 mirrored cross-slope/high-CG, 24 XY offset, 36 roots and 6 reverse. Preserve per-case XML and every 2 ms CSV. Check analytic mass/CG, positive inertia, mirror symmetry, normal load and zero-drive limits before interpretation. Poster is preselected conservative CAD 20° grade, not outcome-selected.
 
 ## Observations and raw results
-Not executed. Record source commit, exact engine/Python/NumPy/Matplotlib versions, raw input/output hashes, every outcome, plots and recorded preview. Commit raw preview before actual browser capture; later screenshots are not additional physics runs.
+Executed all336 cases using the original EXP-010 CAD payload: nominal0.4131757kg, conservative0.516469625kg; AABB155×90×94mm and weighted CG supplied dynamically. Outcomes234positive_progress,57sustained_inversion,45rollback_or_reverse. No execution errors. XML and every2ms CSV retained. The later opening revision was not rerun; this record retains its exact original payload.
+
+[Complete immutable raw result directory](https://github.com/pwdel/autonomous-crawler-lab/tree/0baa98518161f6707ed986f97c7d5c18bcfbc362/results/loaded-crawler). Figure and actual screenshot metadata accompany this stage; capture is a later inspection, not a rerun.
 
 ## Failures and exclusions
-No unfavorable cases excluded. Outcome precedence: invalid execution, sustained inversion (body up dot world up ≤ 0 for at least 0.5 s), rollback/reverse (command-end signed uphill progress ≤ 0), positive progress. Historical peak tilt >65° remains a separate proxy. Zero-torque coast is not a brake test.
+All57sustained-inversion and45rollback/reverse outcomes retained. Reverse-command cases belong to the rollback_or_reverse category and are not automatically failed drive tests. Positive progress is not a useful-distance acceptance threshold. No physical load/braking validation.
 
 ## Interpretation
-No model result yet. The study can expose payload sensitivity under declared assumptions; it cannot establish that a real crawler will carry the package.
+The completed model matrix exposes adverse cases. The study can expose payload sensitivity under declared assumptions; it cannot establish that a real crawler will carry the package.
 
 ## Limitations
 Generic rigid tires and suspension/contact/torque values are uncalibrated. Homogeneous cuboid inertia and full assembly AABB collision are conservative proxies. Unknown real CG/track/mass, soil, gearing, braking, roof structure, body and wire clearances require measurements.

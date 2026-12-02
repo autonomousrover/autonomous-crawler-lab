@@ -13,13 +13,15 @@ Authoritative inputs: configs/packaging/{parts-envelopes.json,sources.json,cad-c
 Commit all paths listed in cad-protocol.json before execution. From lab root run `.tools/cad-venv/bin/python -c "from experiments.packaging_cad import run; from pathlib import Path; run(Path('results/packaging-complete-openings'), Path('configs/packaging/cad-complete-opening-protocol.json'))"`. Pin build123d 0.13.0 and cadquery-ocp-novtk 8.0.1.1.0. Execute only the declared service-v3 case with corrected operation order and unchanged v2 dimensions. The camera opening changes from minimum [122,6,26] / size [4,34,14] mm to [120,6,24] / [6,34,19] mm; no component/envelope/mass allowance changes. Export closed native STEP solids/assembly, printable-part-only STL, GLB, mesh JSON and dimension SVG; verify bounding extents and mm-to-m axis conversion. Report all component pair clearances, shell/tray containment, ports and service/RF keepouts. Compute native plastic COM and weighted component CG, then emit payload-for-physics.json with separate AABB center and COM.
 
 ## Observations and raw results
-Corrective experiment not executed. EXP-010 and EXP-012 retained both cable-zone/ledge failures. Inspection identified that supports were added after the subtraction, filling the declared opening. A synthetic intersection test failed at 48 mm³ before the fix and passed after moving subtraction after support creation. After committing exports, capture an actual viewer screenshot and attach raw mesh/report/STEP evidence.
+Executed every frozen CAD case. custom-two-level-service-v3: hard envelopes True, represented keepouts True, allocated mass 412.39846g. STEP, printable-only STL, GLB, native mesh data and dimension SVG preserved. Real installation remains indeterminate.
+
+[Complete immutable raw result directory](https://github.com/pwdel/autonomous-crawler-lab/tree/0baa98518161f6707ed986f97c7d5c18bcfbc362/results/packaging-complete-openings). Figure and actual screenshot metadata accompany this stage; capture is a later inspection, not a rerun.
 
 ## Failures and exclusions
-Preserve the previous three cases unchanged and every new outcome. Unknown mass on legacy comparison is excluded explicitly, not assigned a measured zero. A hard-box pass never overrides a failed service/RF gate or an unknown vehicle-clearance gate.
+All model failures retained. EXP-010 compact legacy carrier fails; original custom service zones fail. EXP-012 retains the same two service intersections. EXP-013 changes operation order after a synthetic regression showed that later-added support ledges filled the declared opening. Its represented hard/service geometry passes, while full RF, cable/structural/thermal and actual chassis gates remain unknown.
 
 ## Interpretation
-No results yet. This is a carriage concept and mass allocation study; a full installation pass must remain false until physical interfaces and constraints are known.
+The geometry results remain conditional. This is a carriage concept and mass allocation study; a full installation pass must remain false until physical interfaces and constraints are known.
 
 ## Limitations
 No measured vehicle shell, roof mount, steering/suspension/body-hinge sweep, actual connector/cable bend radii, all-direction RF approval, strength, waterproofing or thermal test. Proxy boxes are not supplier-detailed CAD; safety-board size is a conceptual allocation, not a routed design.

@@ -13,13 +13,15 @@ Inputs are configs/integrated-electronics/{bom.csv,pin-net-map.csv,design.json,s
 Freeze source/config/protocol/tests in Git before execution. From lab root run `/private/tmp/crawler-execution-venv/bin/python -m experiments.integrated_electronics`. Use ngspice 47 with exact expanded decks and raw data. Exact Python, NumPy and Matplotlib versions and input hashes are captured in the run manifest. Run every circuit and host case defined by the committed protocol; keep failures. Publish overview and logical net-bus/breadboard wiring views, raw pin map and full BOM. These are connectivity plans, not a routed physical breadboard or current-qualified PCB.
 
 ## Observations and raw results
-Not executed. Figures and separate actual browser screenshots will be recorded after execution against a committed raw result preview. Capture provenance remains separate from simulation versions.
+Executed nine ngspice circuits, twenty host lifecycle scenarios and six observation checks. All20 lifecycle properties and6 observation contracts accepted. Rail tolerance-low, source-sag and6800µF passive discharge failed their declared criteria. The6800µF rail retained2.399V at5s; ideal RC time to0.3V is19.131s. Full132-reference BOM,429-pin map and81logical net buses preserved.
+
+[Complete immutable raw result directory](https://github.com/pwdel/autonomous-crawler-lab/tree/0baa98518161f6707ed986f97c7d5c18bcfbc362/results/integrated-electronics). Figure and actual screenshot metadata accompany this stage; capture is a later inspection, not a rerun.
 
 ## Failures and exclusions
-No cases may be excluded for unfavorable outcomes. A low 5 V tolerance plus eFuse/shunt/path drop and slow passive discharge are expected failure corners. A simulator execution error must retain its deck/log and be reported separately from a failed design threshold.
+Three circuit threshold failures retained; no simulator execution errors. Nominal converter/eFuse assumptions do not qualify purchased modules. The two CSV source files differed from preregistered Git objects only by CRLF/LF normalization; actual executed byte hashes and exact archive are documented in results/execution-context-20261202.json.
 
 ## Interpretation
-No observations yet. This stage will inform navigation/compute and power-distribution gates; it cannot pass physical acceptance.
+The observed circuit/model outcomes are bounded by the assumptions. This stage will inform navigation/compute and power-distribution gates; it cannot pass physical acceptance.
 
 ## Limitations
 No vendor transistor/macromodel, RF link, full switching converter, chemical battery, thermal design, physical breadboard or flashed firmware. Component suffixes, interfaces, off-domain leakage, USB backfeed, actual loads and emergency energy isolation require measured validation.
