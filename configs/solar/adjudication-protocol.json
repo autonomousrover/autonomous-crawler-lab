@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "stage_id": "solar-trace-adjudication-021",
+  "studies": [
+    "solar-dynamics",
+    "solar-dynamics-isolated"
+  ],
+  "hypothesis": "Correct original018/020 cross-slope gate fromforwardX-only togroundXYdrift<50mm. Reviewfound7fullgeometryfalsepasses. Preserve originalsummarylabels andrawtrajectories; analytical postprocessing only. Correct obstacle label to conservative allwheelboundsbeyondfarface, notjustrearwheelcenter.",
+  "limitations": [
+    "No reintegration or repaired geometry; originalfullgeometryrestrictswheels; counterfactual disablespayloadcontacts. Neither isinstalledhardwareproof.",
+    "GroundXY drift measured between firstandlast20msrecordedsample; originalintegrator2ms.",
+    "Wheelbound radius sqrt(30^2+10^2)mm conservativelybounds tiltedwheelcylinder; gateonlywheelclearance,notentirepanel/cableassembly.",
+    "Originalsummarylabelsremainraw; publicgatesmustusecorrectedlabels.",
+    "Torque fraction correctedfromwhole6s to4s poweredperiod; staticcrosscases0."
+  ],
+  "commit_required_paths": [
+    "experiments/solar_adjudication.py",
+    "tests/test_solar_adjudication.py",
+    "configs/solar/adjudication-protocol.json",
+    "results/solar-dynamics/summary.json",
+    "results/solar-dynamics/run-manifest.json",
+    "results/solar-dynamics-isolated/summary.json",
+    "results/solar-dynamics-isolated/run-manifest.json"
+  ]
+}

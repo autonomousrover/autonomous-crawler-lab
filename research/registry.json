@@ -5597,6 +5597,24 @@
       "artifacts": [],
       "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
       "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-trace-adjudication-021",
+      "title": "Correct cross-slope drift and obstacle clearance classifications",
+      "stage": "analysis",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:25:34.812708Z",
+      "updated_at": "2026-12-02T20:25:34.812708Z",
+      "question": "Which raw018/020 classifications change when side drift and rear wheel bounds are measured correctly?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-trace-adjudication-021.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -5947,6 +5965,12 @@
       "to": "solar-isolated-load-020",
       "relation": "informs",
       "rationale": "Retain zero-clearance mount/tire failure, preregister nonphysical mass-only control separately instead of tuning original geometry."
+    },
+    {
+      "from": "solar-isolated-load-020",
+      "to": "solar-trace-adjudication-021",
+      "relation": "informs",
+      "rationale": "Independent review found forward-axis-only drift gate; correct labels in a separate trace analysis while preserving original raw results."
     }
   ]
 }
