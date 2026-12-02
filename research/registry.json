@@ -12717,12 +12717,12 @@
       "id": "solar-mast-dynamics-024",
       "title": "Full revised solar assembly with elevated and folded camera dynamics",
       "stage": "simulation",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "superseded",
+      "evidence_kind": "documentation",
       "created_at": "2026-12-02T20:52:55.936156Z",
-      "updated_at": "2026-12-02T20:52:55.936156Z",
+      "updated_at": "2026-12-02T22:31:26.884581Z",
       "question": "How do corrected installation geometry, new antenna mass and mast pose affect loaded hills, obstacles and cross slopes?",
-      "outcome": "Planned; no execution or physical validation claimed.",
+      "outcome": "Not executed. Source draft retained; routed028 CAD is evaluated by420 cases in029 instead.",
       "notebook": "research/notebooks/solar-mast-dynamics-024.md",
       "software": [],
       "parts": [],
@@ -12778,6 +12778,42 @@
       "question": "What do corrected native geometry, complete revised mass,139 energy cases and420 full-load motion cases establish?",
       "outcome": "Planned; no execution or physical validation claimed.",
       "notebook": "research/notebooks/solar-revision-final-027.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-routed-clearance-028",
+      "title": "Routed solar cables and printed clearance repair",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T22:31:26.759452Z",
+      "updated_at": "2026-12-02T22:31:26.759452Z",
+      "question": "Do explicit printed passages and length-preserving cable routes resolve all six retained native clearance failures?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-routed-clearance-028.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-routed-dynamics-029",
+      "title": "Full-load motion with routed solar cables and camera mast",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T22:31:26.832095Z",
+      "updated_at": "2026-12-02T22:31:26.832095Z",
+      "question": "How do six routed CAD variants perform across420 frozen full-load hill, obstacle, coast and cross-slope cases?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-routed-dynamics-029.md",
       "software": [],
       "parts": [],
       "sources": [],
@@ -13200,6 +13236,24 @@
       "to": "solar-revision-final-027",
       "relation": "informs",
       "rationale": "Final chronological decision consumes revised energy as well as CAD and motion; preserves the earlier planned checkpoint."
+    },
+    {
+      "from": "solar-service-revision-023",
+      "to": "solar-routed-clearance-028",
+      "relation": "informs",
+      "rationale": "Preserve earlier geometry failures and evaluate the disclosed repair as a distinct frozen revision."
+    },
+    {
+      "from": "solar-routed-clearance-028",
+      "to": "solar-routed-dynamics-029",
+      "relation": "informs",
+      "rationale": "Preserve earlier geometry failures and evaluate the disclosed repair as a distinct frozen revision."
+    },
+    {
+      "from": "solar-mast-dynamics-024",
+      "to": "solar-routed-dynamics-029",
+      "relation": "superseded_by",
+      "rationale": "024 was not executed.029 evaluates the distinct repaired028 CAD."
     }
   ]
 }

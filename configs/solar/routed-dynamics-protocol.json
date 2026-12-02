@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "stage_id": "solar-routed-dynamics-029",
+  "status": "preregistered routed-clearance follow-up; no execution until committed source and root go-ahead",
+  "hypothesis": "The028native CAD repair should remove the represented FPC/PV material intersections disclosed by023 while retaining full cable lengths and wheel sweep. Full mass, CG and inertia may still fail grade, obstacle, coast or cross-slope criteria; low/folded camera can change CG without establishing a hardware load rating.",
+  "variants": [
+    {
+      "id": "revision-P126-camera100-upright",
+      "panel": "P126",
+      "mast_state": "camera100-upright",
+      "payload_path": "results/solar-routed-clearance/revision-P126-camera100-upright/payload-for-physics.json",
+      "mesh_path": "results/solar-routed-clearance/revision-P126-camera100-upright/assembly-meshes.json"
+    },
+    {
+      "id": "revision-P126-camera50-upright",
+      "panel": "P126",
+      "mast_state": "camera50-upright",
+      "payload_path": "results/solar-routed-clearance/revision-P126-camera50-upright/payload-for-physics.json",
+      "mesh_path": "results/solar-routed-clearance/revision-P126-camera50-upright/assembly-meshes.json"
+    },
+    {
+      "id": "revision-P126-camera100-folded",
+      "panel": "P126",
+      "mast_state": "camera100-folded",
+      "payload_path": "results/solar-routed-clearance/revision-P126-camera100-folded/payload-for-physics.json",
+      "mesh_path": "results/solar-routed-clearance/revision-P126-camera100-folded/assembly-meshes.json"
+    },
+    {
+      "id": "revision-P105-camera100-upright",
+      "panel": "P105",
+      "mast_state": "camera100-upright",
+      "payload_path": "results/solar-routed-clearance/revision-P105-camera100-upright/payload-for-physics.json",
+      "mesh_path": "results/solar-routed-clearance/revision-P105-camera100-upright/assembly-meshes.json"
+    },
+    {
+      "id": "revision-P105-camera50-upright",
+      "panel": "P105",
+      "mast_state": "camera50-upright",
+      "payload_path": "results/solar-routed-clearance/revision-P105-camera50-upright/payload-for-physics.json",
+      "mesh_path": "results/solar-routed-clearance/revision-P105-camera50-upright/assembly-meshes.json"
+    },
+    {
+      "id": "revision-P105-camera100-folded",
+      "panel": "P105",
+      "mast_state": "camera100-folded",
+      "payload_path": "results/solar-routed-clearance/revision-P105-camera100-folded/payload-for-physics.json",
+      "mesh_path": "results/solar-routed-clearance/revision-P105-camera100-folded/assembly-meshes.json"
+    }
+  ],
+  "expected_case_count": 420,
+  "base_mass_kg": 0.6,
+  "profiles": [
+    "nominal",
+    "conservative"
+  ],
+  "grades_deg": [
+    0,
+    10,
+    20,
+    30
+  ],
+  "friction": [
+    0.35,
+    0.6,
+    0.9
+  ],
+  "obstacles_m": [
+    0.01,
+    0.02,
+    0.03,
+    0.04
+  ],
+  "obstacle_friction": [
+    0.6,
+    0.9
+  ],
+  "combined_grades_deg": [
+    10,
+    20
+  ],
+  "combined_obstacles_m": [
+    0.02,
+    0.03
+  ],
+  "cross_slopes_deg": [
+    -30,
+    -20,
+    -10,
+    10,
+    20,
+    30
+  ],
+  "cross_friction": 0.6,
+  "step_s": 0.002,
+  "sample_s": 0.02,
+  "drive_s": 4,
+  "coast_s": 2,
+  "torque_nm": 0.08,
+  "target_rad_s": 9,
+  "chassis_origin_in_cad_mm": [
+    95,
+    65,
+    -28
+  ],
+  "box_bottom_world_mm": 83,
+  "collision_mode": "full",
+  "suspension_stroke_m": [
+    -0.012,
+    0.012
+  ],
+  "preflight_samples": 25,
+  "cad_manifest_path": "results/solar-routed-clearance/run-manifest.json",
+  "expected_tools": {
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2"
+  },
+  "acceptance": {
+    "mass_error_kg": 1e-09,
+    "cg_error_m": 1e-09,
+    "inertia_error_kg_m2": 1e-10,
+    "world_tilt_static_deg": 60,
+    "ground_relative_overturn_deg": 65,
+    "static_ground_xy_drift_m": 0.05,
+    "driven_travel_m": 0.5,
+    "coast_rollback_m": 0.025,
+    "obstacle_downstream_m": 0.385,
+    "wheel_support_bound_m": 0.03162277660168379,
+    "geometry_gate": "For loaded cases require native CAD hard_envelope_pass is true, represented_keepouts_pass is true, and continuous-stroke wheel clearance is positive. Missing/false/nonboolean CAD declarations fail the overall modeled case gate; physical installation remains unvalidated."
+  },
+  "limitations": [
+    "Uncalibrated glider mass, soil/friction, torque, suspension and mounting; no hardware capability or installation acceptance.",
+    "Payload mass/CG/full tensor and separated boxes come from exact six native CAD handoffs. Group cuboid inertia and collision boxes remain geometric approximations; no complete assembly-airspace collision cube.",
+    "Base600g includes modeled wheels/suspension/motor/ESC/servo but excludes battery and added payload. Battery and every inventory row countedonce in CAD mass.",
+    "Every pair sampled across\u00b112mm at1mm spacing; continuous-stroke clearance lower bound subtracts0.5mm from minimum sampled signed distance. Any nonpositive bound is interference-invalid; traces retained without attribution to mass.",
+    "Four seconds velocity drive then two seconds zero torque; no active brake. Motor electrical losses, battery sag, terrain deformation, panel wind, mast flex/impact, cable bend/fatigue and RF behavior not coupled.",
+    "Native mesh viewer displays recorded chassis/wheel poses only. Camera mast is rigid in each frozen pose, not a simulated hinge or camera image. Geometry and physical test evidence stay distinct.",
+    "Illustrative CAD lens viewpoint follows the declared lens center/axis transformed by recorded chassis pose; it is not recorded camera imagery or calibrated optics. Folded lens points down and is not a mission observation pose.",
+    "Native CAD hard/keepout checks and wheel stroke are jointly required by the modeled geometry gate. Pure motion metrics from invalid/unknown CAD remain conditional diagnostics and never yield overall model PASS. Even a passed modeled geometry gate is not physical installation acceptance."
+  ],
+  "commit_required_paths": [
+    "experiments/solar_revision_dynamics.py",
+    "tests/test_solar_revision_dynamics.py",
+    "configs/solar/routed-dynamics-protocol.json",
+    "experiments/solar_dynamics.py",
+    "experiments/solar_adjudication.py",
+    "experiments/loaded_crawler.py",
+    "experiments/mechanics.py",
+    "web/solar/revision-dynamics.html",
+    "web/solar/revision-dynamics.js",
+    "web/solar/vendor/three.module.js",
+    "web/solar/vendor/three.core.js",
+    "web/solar/vendor/OrbitControls.js",
+    "web/solar/vendor/vendor-provenance.json",
+    "experiments/solar_revision.py",
+    "tests/test_solar_revision.py",
+    "configs/solar/revision-cad-protocol.json",
+    "configs/solar/revision-assembly-groups.json",
+    "configs/solar/revision-inventory.json",
+    "configs/solar/revision-inventory.csv",
+    "experiments/solar_packaging.py",
+    "experiments/packaging_cad.py",
+    "configs/solar/source-cad/P126_3D.stp",
+    "configs/solar/source-cad/P105_3D.stp",
+    "web/solar/vendor/THREE-LICENSE.txt",
+    "experiments/solar_revision_clearance.py",
+    "tests/test_solar_revision_clearance.py",
+    "configs/solar/clearance-cad-protocol.json"
+  ],
+  "cad_study_id": "solar-routed-clearance-028",
+  "expected_cad_tools": {
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "trace_encoding": {
+    "format": "gzip-compressed UTF-8 JSON",
+    "filename_suffix": ".json.gz",
+    "gzip_mtime": 0,
+    "compression_level": 9,
+    "raw_json_separators": [
+      ",",
+      ":"
+    ],
+    "hash_basis": "SHA-256 of compressed bytes; uncompressed JSON SHA-256/bytes also recorded",
+    "browser_decoder": "DecompressionStream('gzip'); direct download fallback when unavailable"
+  },
+  "chassis_origin_world_mm": 55,
+  "shell_bottom_cad_mm": 0,
+  "default_output": "results/solar-routed-dynamics",
+  "history_boundary": {
+    "superseded_unexecuted_dynamics": "solar-mast-dynamics-024",
+    "preserved_draft_protocol": "configs/solar/revision-dynamics-protocol.json",
+    "failed_native_cad_study": "solar-service-camera-023",
+    "failed_native_cad_commit": "56893421ca50e148161197625d677ec9ca6e112a",
+    "reason": "023retained twelve wire/material intersections despite clear wheel sweep;024 was superseded before any dynamics execution."
+  }
+}

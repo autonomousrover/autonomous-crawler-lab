@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "study_id": "solar-routed-clearance-028",
+  "status": "planned_frozen_after_disclosed_engineering_regression",
+  "base_protocol_path": "configs/solar/revision-cad-protocol.json",
+  "case_ids": [
+    "revision-P126-camera100-upright",
+    "revision-P126-camera50-upright",
+    "revision-P126-camera100-folded",
+    "revision-P105-camera100-upright",
+    "revision-P105-camera50-upright",
+    "revision-P105-camera100-folded"
+  ],
+  "common_passages": [
+    {
+      "id": "FPC-roof-service-gland",
+      "targets": [
+        "base",
+        "lid"
+      ],
+      "min": [
+        55,
+        -6,
+        85
+      ],
+      "size": [
+        22,
+        37,
+        25
+      ],
+      "reason": "Front-edgeglandbeneathnativePV; ribboncrossesundersideatCAD98, conservative16mm twistmargin opensbase/lidlast; noPVcut"
+    },
+    {
+      "id": "PV-tray-channel",
+      "targets": [
+        "tray"
+      ],
+      "min": [
+        149,
+        50,
+        40
+      ],
+      "size": [
+        24,
+        28,
+        10
+      ],
+      "reason": "Known023factory/extensiontraycrossing; applyaftertrayandnotchconstruction"
+    },
+    {
+      "id": "PV-roof-slot",
+      "targets": [
+        "lid"
+      ],
+      "min": [
+        149,
+        29,
+        95
+      ],
+      "size": [
+        14,
+        44,
+        10
+      ],
+      "reason": "ExplicitfactoryleadpassageunderPVbeforecoil; weathersealedglandunselected"
+    }
+  ],
+  "panel_passages": {
+    "P126": [
+      {
+        "id": "PV-rail-arch",
+        "targets": [
+          "panel-support-2"
+        ],
+        "min": [
+          149,
+          60,
+          99
+        ],
+        "size": [
+          8,
+          10,
+          7
+        ],
+        "reason": "Lowerfactoryleadthrougharchbelowremaining2.9mmrailbridge; strengthunvalidated"
+      }
+    ],
+    "P105": []
+  },
+  "camera_rear_passage": {
+    "id": "rear-empty-mount-FPC-window",
+    "targets": [
+      "camera-rear-empty-mount"
+    ],
+    "min_x_y": [
+      74,
+      54
+    ],
+    "z_offset_from_camera_mm": 3,
+    "size": [
+      6,
+      22,
+      8
+    ],
+    "reason": "Known02314mmwindowundersizedfor16mmFPC; enlargewithoutaddingsecondcamera"
+  },
+  "coax_passthrough": {
+    "id": "antenna-bulkhead-axial-coax",
+    "targets": [
+      "gnss-stalk-bracket"
+    ],
+    "diameter_mm": 4,
+    "z_min_mm": 96,
+    "z_max_mm": 116,
+    "reason": "Coaxdescendsaxiallythroughboundedconnectorandprintedbracket beforeturning; arm/weatherstrengthunvalidated"
+  },
+  "repair_policy": "ApplydeclaredpassagecutsLASTtoPRINTEDparts only. No PV/electronics/CFcuts. Cablecontactsrequireexplicitboundedterminationregions; no blanketwireignore.",
+  "regression_disclosure": "Sourceandpassagesengineeredusingretained023failures andall6pre-freezeregressiongeometrychecks. Stage028isafrozenengineeringconfirmation,nothypothesisblindvalidation.",
+  "retained_failure_sources": {
+    "input_commit": "267ba0",
+    "summary": "results/solar-service-revision/summary.json",
+    "manifest": "results/solar-service-revision/run-manifest.json",
+    "known_failure_types": [
+      [
+        "base",
+        "camera-cable"
+      ],
+      [
+        "lid",
+        "camera-cable"
+      ],
+      [
+        "tray",
+        "pv-factory-lead"
+      ],
+      [
+        "tray",
+        "pv-extension-harness"
+      ],
+      [
+        "panel-support-2",
+        "pv-factory-lead"
+      ],
+      [
+        "camera-hinge-post-left",
+        "camera-cable"
+      ],
+      [
+        "camera-rotating-collar-left",
+        "camera-cable"
+      ],
+      [
+        "camera-corner-left",
+        "camera-cable"
+      ],
+      [
+        "camera-rear-empty-mount",
+        "camera-cable"
+      ],
+      [
+        "camera-frame-left",
+        "camera-cable"
+      ],
+      [
+        "camera-frame-crossbar",
+        "camera-cable"
+      ],
+      [
+        "gnss-stalk-bracket",
+        "gnss-coax"
+      ],
+      [
+        "camera-cable",
+        "hinge-hardware-left"
+      ]
+    ]
+  },
+  "unknown_gates": [
+    "Largerprintedpassagesneedactualsealedglands,retention,weather/EMIandstrengthvalidation.",
+    "Railarchandmountwindowmaterialremovalmayweakenloadpaths; no structure/hingerelease/impactproof.",
+    "FPC/coax/PVbend/twist/retentionandbetweenposeflexibilityunvalidated; forwardFoV/near-groundcoverageunvalidated.",
+    "Actualvehiclebody/mount/track/mass/CGunmeasured; modeled3mmwheelclearanceisnotrealfitacceptance."
+  ],
+  "commit_required_paths": [
+    "experiments/solar_revision.py",
+    "tests/test_solar_revision.py",
+    "experiments/solar_packaging.py",
+    "experiments/packaging_cad.py",
+    "configs/solar/revision-cad-protocol.json",
+    "configs/solar/revision-assembly-groups.json",
+    "configs/solar/revision-inventory.json",
+    "configs/solar/revision-inventory.csv",
+    "configs/solar/source-cad/P126_3D.stp",
+    "configs/solar/source-cad/P105_3D.stp",
+    "research/sources/solar-revision-2026-12-02/maxtena-100-00028-07.pdf",
+    "experiments/solar_revision_clearance.py",
+    "tests/test_solar_revision_clearance.py",
+    "configs/solar/clearance-cad-protocol.json",
+    "results/solar-service-revision/summary.json",
+    "results/solar-service-revision/run-manifest.json",
+    "results/solar-service-revision/revision-P126-camera100-upright/report.json",
+    "results/solar-service-revision/revision-P126-camera50-upright/report.json",
+    "results/solar-service-revision/revision-P126-camera100-folded/report.json",
+    "results/solar-service-revision/revision-P105-camera100-upright/report.json",
+    "results/solar-service-revision/revision-P105-camera50-upright/report.json",
+    "results/solar-service-revision/revision-P105-camera100-folded/report.json"
+  ],
+  "pre_freeze_regression": {
+    "case_count": 6,
+    "represented_hard_and_keepout_gates": "met in all6knownrepairtests",
+    "native_shapes": "valid in all6",
+    "wheel_aabb_goal_mm": 3,
+    "test_file": "tests/test_solar_revision_clearance.py",
+    "scope": "Engineeringbugfixchecks used to designroutes/passages beforefreeze; notblindvalidation."
+  }
+}

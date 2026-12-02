@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revised solar rover — recorded full-contact dynamics</title>
+<style>body{margin:0;background:#f4f1e8;color:#213942;font:16px system-ui}main{max-width:1300px;margin:auto;padding:24px}h1{font-size:clamp(27px,4vw,43px);max-width:23ch}.intro{max-width:960px;line-height:1.55}.selectors,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:1rem 0}label{display:flex;align-items:center;gap:7px;min-width:0}button,select,input{font:inherit;padding:7px;max-width:100%}select{min-width:0}.case-select{width:100%}.case-select select{flex:1}#view{height:560px;max-height:68vh;border:1px solid #82998d;background:#d9e3dd}#view canvas{display:block;width:100%;height:100%}#stats{padding:14px;background:#fff;white-space:pre-wrap;line-height:1.45}#seek{flex:1;min-width:180px}#status{font-weight:600}.boundary{border-left:4px solid #a67b35;padding:10px 16px;max-width:970px;background:#fffaf0}a{color:#125e76}details{margin:1.5rem 0;max-width:1000px}summary{cursor:pointer}@media(max-width:650px){main{padding:12px}#view{height:390px}.selectors label{flex:1 1 220px}}</style>
+</head><body><main>
+<p>EXPERIMENT029 · SIX NATIVE CAD ASSEMBLIES · FULL COLLISION GEOMETRY</p>
+<h1>Replay the revised solar rover.</h1>
+<p class="intro">Compare both panels with a100mm upright camera,50mm low camera, or folded100mm mast. Native assembly meshes show the cell-front-up panel, actual routed coils, compact antenna and camera structure. Chassis and wheel motion comes directly from saved MuJoCo poses. This page does not run physics.</p>
+<p id="status" role="status">Checking for an executed, hashed study. No trajectory is displayed until recorded outputs are available.</p>
+<div class="selectors">
+<label>Panel<select id="panel"><option value="P126">P126</option><option value="P105">P105</option><option value="none">Unladen control</option></select></label>
+<label>Camera mast<select id="mast"><option value="camera100-upright">100mm upright</option><option value="camera50-upright">50mm low upright</option><option value="camera100-folded">100mm folded</option></select></label>
+<label>Mass profile<select id="profile"><option value="nominal">Nominal allocation</option><option value="conservative">Conservative allocation</option></select></label>
+</div>
+<label class="case-select">Recorded condition<select id="case" aria-label="Recorded grade, obstacle or cross-slope condition"></select></label>
+<p id="stats">No executed case loaded.</p>
+<div id="view" role="img" aria-label="Interactive native CAD replay of recorded rover and wheel poses"></div>
+<div class="controls">
+<button id="play" type="button" disabled>Play</button><button id="reset" type="button">Reset view</button>
+<label>Speed<select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<label>View<select id="follow"><option value="chassis">Follow chassis pose</option><option value="free">Free orbit</option><option value="lens">CAD lens viewpoint</option></select></label>
+<input id="seek" type="range" min="0" max="0" value="0" aria-label="Recorded time" disabled><output id="time">0.00s</output>
+</div>
+<p><a id="trace-download" hidden download>Download selected raw trace (.json.gz)</a></p>
+<p class="boundary">Model evidence only. The600g glider excludes the battery and added payload, which the CAD handoff counts once. All payload collisions stay enabled. A nonpositive full-stroke wheel-clearance bound marks a case interference-invalid; its retained motion cannot establish a mass effect. CAD hard-clearance and keepout checks must also pass before the overall modeled case gate can pass. Missing/failed CAD checks leave motion conditional. Physical installation remains unvalidated even when all modeled checks pass. Numerical criteria are not a hardware load rating or field acceptance.</p>
+<details><summary>What is drawn and what remains unmodeled?</summary><p>The payload uses native executed assembly tessellation, transformed by the recorded chassis pose. The inherited glider chassis and wheel shapes are model geometry. Camera mast poses are separate rigid cases; hinge flex, impact, wind, cable fatigue, actual installed fit and motor/electrical calibration remain outside this study. The CAD lens viewpoint follows its declared lens center and optical axis with an illustrative field of view. It is not captured camera imagery; the folded camera points down and is not a mission observation pose.</p><p id="source">Execution source has not been loaded.</p></details>
+<p><a href="../../results/solar-routed-dynamics/summary.json">Every retained outcome</a> · <a href="../../results/solar-routed-dynamics/wheel-clearance-preflight.json">Every part/wheel stroke gap</a> · <a href="../../results/solar-routed-dynamics/run-manifest.json">Source, versions and artifact hashes</a> · <a href="../../configs/solar/routed-dynamics-protocol.json">Frozen420-case protocol</a></p>
+</main><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><script type="module" src="revision-dynamics.js"></script></body></html>
