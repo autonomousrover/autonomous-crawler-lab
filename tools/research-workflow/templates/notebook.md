@@ -17,6 +17,9 @@ Attach version-command output or the committed execution manifest as evidence.
 
 ## Observations and raw results
 Not executed. Link raw data and figures with units, hashes, run IDs and timestamps when available.
+Visual recorder: add a figure and a separate actual experiment/replay screenshot through
+the visual-evidence skill. Record capture source commit/path, time and capture tool
+separately from the original execution versions. Planned work shows diagrams only.
 
 ## Failures and exclusions
 Not executed. Retain failed runs and explain every exclusion.

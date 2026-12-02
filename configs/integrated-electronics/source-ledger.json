@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-01",
+  "method": "Primary manufacturer pages/manuals opened with web tool; live URLs are not immutable snapshots. No component or vehicle measured.",
+  "sources": [
+    {
+      "id": "ESP",
+      "title": "Espressif DevKitC-1 v1.1 guide",
+      "url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+      "revision": "v1.1 live guide; actual N8R8 board unconfirmed",
+      "verified_facts": "Header allocation; mutually exclusive power methods; GPIO38 LED; memory pins reserved",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "REG_AON",
+      "title": "Pololu D24V25F5 #2850",
+      "url": "https://www.pololu.com/product/2850/specs",
+      "revision": "reg15a / 0J8475; actual revision unconfirmed",
+      "verified_facts": "5V; typical 2.5A at24V; 6V minimum increases to6.4V at2.5A; thermal/load dependence; 0.7x0.7x0.35in;2.6g withoutheaders",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "REG_PI",
+      "title": "Pololu D24V50F5 #2851",
+      "url": "https://www.pololu.com/product/2851/specs",
+      "revision": "reg15d / 0J8511; actual revision unconfirmed",
+      "verified_facts": "5V; typical5A thermal limited; minimum6V rises to6.2V at5A; 0.7x0.8x0.35in;3.0g withoutheaders",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "REG_PI_USE",
+      "title": "Pololu D24V50F5 use",
+      "url": "https://www.pololu.com/product/2851",
+      "revision": "live manufacturer page",
+      "verified_facts": "5V output4% accuracy; integrated reverse-voltage protection; assembled inductor/capacitors/FETs",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "GNSS",
+      "title": "SparkFun GPS-18037 hardware",
+      "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_u-blox_MAX-M10S/main/docs/hardware_overview.md",
+      "revision": "live main; hardware revision unknown",
+      "verified_facts": "3.3V supply; UART and I2C; UART header labels",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "GNSS_PRODUCT",
+      "title": "SparkFun GPS-18037 product",
+      "url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+      "revision": "live page",
+      "verified_facts": "SMA antenna connector, not u.FL",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "ANT",
+      "title": "SparkFun GPS-14986 active antenna",
+      "url": "https://www.sparkfun.com/gps-gnss-magnetic-mount-antenna-3m-sma.html",
+      "revision": "live page; exact OEM revision unknown",
+      "verified_facts": "50x38x17mm;75g including3m cable; SMA;3\u20135V LNA10mA;bench choice",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "PI",
+      "title": "Pi Zero2W",
+      "url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+      "revision": "actual board revision unknown",
+      "verified_facts": "65x30mm footprint; CSI and40-pin footprint",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "PI_PWR",
+      "title": "Pi power supply recommendation",
+      "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply",
+      "revision": "live docs",
+      "verified_facts": "Zero models5V2.5A supply recommendation; not measured consumption",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "PI_OVERLAY",
+      "title": "Official gpio overlays",
+      "url": "https://raw.githubusercontent.com/raspberrypi/firmware/master/boot/overlays/README",
+      "revision": "live master; pin exact OS/kernel commit before bench",
+      "verified_facts": "gpio-shutdown and gpio-poweroff are separate roles; poweroff changes reboot behavior and requires external switching",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "CAM",
+      "title": "CameraModule3 standard",
+      "url": "https://www.raspberrypi.com/products/camera-module-3/",
+      "revision": "standard visible-light IMX708; actual revision unknown",
+      "verified_facts": "Pi CSI camera candidate",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "CSI",
+      "title": "Official camera cable",
+      "url": "https://www.raspberrypi.com/products/camera-cable/",
+      "revision": "200mm camera cable selected",
+      "verified_facts": "22way PiZero camera port; manufacturer cable supports Zero models; select camera rather than display cable",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "EFUSE",
+      "title": "TPS25947 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+      "revision": "SLVSFC9C May2026",
+      "verified_facts": "470A=adjustableOVLO activecurrentlimit autoretry AUXOFF+FLT; 470L=latchoff; noPG on470A. ILIM=3334/RILM; CdVdt(pF)=2000/SR(V/ms). ForCdVdt>10nF add100ohm. 0.1uF minimumlocal input bypass; QFN10RPW2x2mm",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "EFUSE_EVM",
+      "title": "TPS25947EVM manual",
+      "url": "https://www.ti.com/lit/ug/slvuc01/slvuc01.pdf",
+      "revision": "SLVUC01 Sep2020",
+      "verified_facts": "EVM contains470L/472A/474L rather than470A; defaultUVLOabout10.87V; not5V plug-and-play",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "WD",
+      "title": "TPS3431 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/tps3431.pdf",
+      "revision": "SNVSB66A Oct2021",
+      "verified_facts": "SDRBR VSON8 3x3mm; SET1high CWD10kohmtoVDD gives170\u2013230ms timeout; WDOopen-drain;100nFbypass recommended",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "WD_EVM",
+      "title": "TPS3431EVM manual",
+      "url": "https://www.ti.com/lit/ug/snvu614/snvu614.pdf",
+      "revision": "SNVU614 Jul2018",
+      "verified_facts": "Published BOM callsTPS3431WDRCR VSON10; mismatch with currentSDRBR VSON8; no silent substitution",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "INA",
+      "title": "INA226 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+      "revision": "SBOS547C Aug2026",
+      "verified_facts": "2.7\u20135.5Vsupply;0\u201336Vbus;VSSOP10DGS3.0x4.9mm;100nFbypass; addressesA0/A1; shuntfullscale81.92mV",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "LVC",
+      "title": "SN74LVC2G125 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g125.pdf",
+      "revision": "SCES204Q Mar2017",
+      "verified_facts": "1.65\u20135.5V; Ioffpartialpowerdown; OEpullup required; DCU8 body2.3x2.0mm",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "AHCT",
+      "title": "SN74AHCT125 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf",
+      "revision": "SCLS264R Feb2024",
+      "verified_facts": "4.5\u20135.5Vsupply; TTLcompatible input; OEpullup disableddefault",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "FF",
+      "title": "SN74HC74 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc74.pdf",
+      "revision": "SCLS094F Jun2021",
+      "verified_facts": "2\u20136V; dualposedgeDFF asynchronousactive-lowclear/preset; PDIP14body19.3x6.4mm",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "AND",
+      "title": "SN74HC08 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc08.pdf",
+      "revision": "SCLS081J Feb2025",
+      "verified_facts": "2\u20136V; quad2inputAND; PDIP14envelope19.3x9.4mm",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "SCHMITT",
+      "title": "SN74HC14 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf",
+      "revision": "SCLS085L Feb2025",
+      "verified_facts": "2\u20136V; Schmittinputs debounce; package NPDIP14",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "POR",
+      "title": "TPS3808 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+      "revision": "SBVS050N Aug2026",
+      "verified_facts": "Open-drainRESET; MRinput; CTopen20mstypdelay; G01adjustablesense0.405Vnom; DBVSOT236",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "NPN",
+      "title": "onsemi2N3904",
+      "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+      "revision": "2N3903/D Rev9 Aug2021",
+      "verified_facts": "2N3904GTO92 emitter1 base2 collector3; onlysignalcurrent here",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "BUCK3",
+      "title": "TPS54302 candidate",
+      "url": "https://www.ti.com/lit/ds/symlink/tps54302.pdf",
+      "revision": "SLVSDG6C Mar2026",
+      "verified_facts": "Unselectednativebuck:3.3Vtable7-2 L6.8uH Cout44uF R100k/22.1k Cff47pF; bootstrap100nF; layoutandinductorcurrentrequired",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "BUCK5",
+      "title": "TPS56637 candidate",
+      "url": "https://www.ti.com/lit/ds/symlink/tps56637.pdf",
+      "revision": "SLVSEG1A Sep2019",
+      "verified_facts": "Unselectednativebuck:5Vtable4 L3.3uH R73.2k/10k Cout20\u2013100uFeffective; lowVinheadroomandlayoutunvalidated",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null,
+      "limitations": "Actual delivered revision and dimensions/tolerances need inspection; unknown quantities are not zeros"
+    },
+    {
+      "id": "ESC",
+      "title": "INJORA MB100-G2",
+      "url": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "revision": "liveprimarypage;actualrevisionunknown",
+      "verified_facts": "Separate brushedESC candidate;2S;manual fromcontroller005 retained.40Alabel is not measuredcrawlerstallorvalidatedthermalcapability.",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null
+    },
+    {
+      "id": "SERVO",
+      "title": "Redcat RER21791",
+      "url": "https://www.redcatracing.com/products/rer21791",
+      "revision": "liveprimarypage;actualrevisionunknown",
+      "verified_facts": "HX-M4K6Vlisting;actualinstalledsurgeunknown",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null
+    },
+    {
+      "id": "VEHICLE",
+      "title": "RedcatAscent18HS",
+      "url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+      "revision": "liveprimarypage;actualrevisionunknown",
+      "verified_facts": "Referenceonly;actualvehicleunconfirmed",
+      "source_type": "manufacturer",
+      "snapshot_sha256": null
+    }
+  ]
+}

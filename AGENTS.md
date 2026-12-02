@@ -20,3 +20,10 @@ Before changing a subsystem, read its report in `notes/`, its input configuratio
 Keep measured values, manufacturer specifications and modeling assumptions distinct. Preserve failed cases and raw traces. New model behavior needs limiting-case or conservation tests appropriate to that subsystem. Run `run_all.py` after related inputs change and inspect its version/input-hash manifest. Treat generated success metrics as evidence about the stated model, not proof of a real vehicle's capability.
 
 Commit tested code, inputs, results and explanatory notes together. The documentation repository's `scripts/build_reports.py` publishes notes and figures from a committed lab snapshot. Keep `.venv` and `.tools` local. The PCB carrier routes external module interfaces; it is not a validated motor-stop or power-protection circuit.
+
+Use Research Workflow visual-evidence and experiment_visual_recorder for every new
+stage publication. Keep research/project.json visual_policy enabled; do not add
+new IDs to its legacy exemption list. Completed simulations require a result
+figure and a separate actual screenshot, hashed raw evidence and capture source,
+time and tool provenance. Audit legacy gaps with visual-audit; preserve historical
+software versions when capturing old results later.

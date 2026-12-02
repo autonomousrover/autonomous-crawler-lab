@@ -66,3 +66,10 @@ acceptance there after the documentation importer syncs newly committed lab node
 Use Engineering Story's milestone-mapping and optional epic-story-writing skills.
 The local vendored engine is under `tools/engineering-story/`; pass the docs root
 when validating that hierarchy. Lab run completion does not finish a system gate.
+
+Visual publication uses the visual-evidence skill and experiment_visual_recorder.
+The versioned visual_policy freezes the pre-migration IDs; selected old experiments
+are migrated and every new experiment is automatically gated. Run
+`python3 tools/research-workflow/scripts/research.py --root . visual-audit` before
+publishing. Actual captures and later renders retain separate provenance from
+historical execution versions.

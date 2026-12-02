@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 import re
 import shutil
+import textwrap
 from urllib.parse import urlsplit
 
-from model import LINK, heading_slug, notebook_links, source_url, within, write_json
+from model import LINK, heading_slug, notebook_links, raw_url, source_url, within, write_json
 
 STYLE = '''body{font:17px/1.6 system-ui,sans-serif;color:#1b2936;background:#fafbf9;
 max-width:1120px;margin:auto;padding:24px}a{color:#155b88}nav{display:flex;gap:24px;
@@ -15,7 +16,10 @@ table{border-collapse:collapse;width:100%;margin:20px 0}td,th{padding:10px;text-
 border:1px solid #ccd5d7;vertical-align:top}pre{white-space:pre-wrap;background:#eef2f1;
 padding:16px;overflow-wrap:anywhere}svg{max-width:none}svg text{font:14px system-ui}
 .graph{overflow:auto;border:1px solid #ccd5d7}small{color:#455561}.notice{border-left:4px
-solid #af6a16;padding:12px;background:#fff4dc}code{overflow-wrap:anywhere}'''
+solid #af6a16;padding:12px;background:#fff4dc}code{overflow-wrap:anywhere}
+figure{margin:24px 0;padding:16px;border:1px solid #ccd5d7;background:white}
+figure img{display:block;max-width:100%;height:auto;margin:auto}figcaption{margin-top:12px}
+.planned-diagram{max-width:100%;height:auto}'''
 
 
 def e(value):
@@ -77,6 +81,66 @@ def markdown(text, links):
     return '\n'.join(out)
 
 
+def context_diagram(node, predecessors, planned):
+    prerequisite = '; '.join(n['title'] for n in predecessors) or 'No prerequisite registered'
+    title = 'Planned experiment diagram' if planned else 'Documentation context diagram'
+    final_label = 'Planned next action' if planned else 'Recorded documentation outcome'
+    final_value = node['next_steps'] if planned else node['outcome']
+    boxes = [('Prerequisite evidence', prerequisite), ('Research question', node['question']),
+             (final_label, final_value)]
+    body = f'<figure><svg class="planned-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" role="img" aria-label="{title}">'
+    body += f'<desc>{e(prerequisite)} → {e(node["question"])} → {e(final_value)}</desc>'
+    for i, (label, content) in enumerate(boxes):
+        x = 10 + i * 300
+        body += f'<rect x="{x}" y="15" width="270" height="170" rx="4" fill="#edf3f4" stroke="#426579"/>'
+        body += f'<text x="{x+15}" y="45" font-weight="bold">{label}</text>'
+        lines = textwrap.wrap(content, width=30, max_lines=5, placeholder='…')
+        for row, line in enumerate(lines):
+            body += f'<text x="{x+15}" y="{75+row*21}">{e(line)}</text>'
+        if i < 2:
+            body += f'<text x="{x+275}" y="100">→</text>'
+    boundary = ('No execution or measured results.' if planned else
+                'Context and lineage only; no experiment result evidence.')
+    body += f'</svg><figcaption>{title}. {boundary} '
+    body += f'Question: {e(node["question"])}. {e(final_label)}: {e(final_value)}. '
+    body += 'Prerequisite evidence: ' + (', '.join(f'<a href="{e(n["id"])}.html">{e(n["title"])}</a>' for n in predecessors) or 'none registered')
+    if planned:
+        body += '. See the notebook for the proposed procedure and acceptance criteria'
+    return body + '.</figcaption></figure>'
+
+
+def visual_section(node, artifact_urls, predecessors):
+    body = '<h2>Visual evidence</h2>'
+    planned = node['status'] == 'planned' or node['evidence_kind'] == 'planned'
+    visuals = node.get('visuals', [])
+    if planned and not visuals:
+        return body + context_diagram(node, predecessors, planned=True)
+    if not visuals:
+        if node['evidence_kind'] == 'documentation' and node['status'] in ('completed', 'failed', 'superseded'):
+            body += context_diagram(node, predecessors, planned=False)
+            return body + '<p class="notice">No result figure or screenshot recorded. This documentation context diagram does not fill those evidence gaps.</p>'
+        return body + '<p class="notice">No visual evidence recorded. Historical coverage gap; no screenshot or result is inferred.</p>'
+    for visual in visuals:
+        artifact = next(a for a in node['artifacts'] if a['path'] == visual['artifact'])
+        image = raw_url(artifact) if 'repository' in artifact else artifact_urls[artifact['path']]
+        label = 'Planned diagram; no execution or measured results' if planned else visual['kind'].capitalize()
+        body += f'<figure><a href="{e(image)}"><img src="{e(image)}" alt="{e(visual["alt"])}" loading="lazy"></a>'
+        body += f'<figcaption><strong>{e(label)}.</strong> {e(visual["caption"])} '
+        body += f'<a href="{e(image)}">Full-size image</a> · SHA-256 <code>{e(artifact["sha256"])}</code>'
+        for path in visual.get('raw_artifacts', []):
+            body += f' · <a href="{e(artifact_urls[path])}">Raw evidence: {e(path)}</a>'
+        if visual['kind'] == 'screenshot':
+            capture = visual['capture']
+            tool = capture['tool']
+            version = tool.get('version') or ('Unexposed: ' + tool['unknown_reason'])
+            body += f'<p>Capture provenance: <a href="{e(source_url(capture["source"]))}">{e(capture["source"]["path"])}</a>'
+            body += f' · source commit <code>{e(capture["source"]["commit"])}</code>'
+            body += f' · captured {e(capture["captured_at"])} · {e(tool["name"])} {e(version)}'
+            body += f' · method: {e(capture["method"])}. {e(capture["context"])}</p>'
+        body += '</figcaption></figure>'
+    return body
+
+
 def stage_page(root, node, registry, output):
     by_id = {n['id']: n for n in registry['nodes']}
     notebooks = {within(root, n['notebook']): n['id'] for n in registry['nodes']}
@@ -113,6 +177,7 @@ def stage_page(root, node, registry, output):
         url = source_url(source)
         body += f'<li><a href="{e(url)}">{e(source["path"])}</a> · <code>{e(source["commit"])}</code></li>'
     body += '</ul><h2>Artifacts and input/result hashes</h2><ul>'
+    artifact_urls = {}
     for artifact in node['artifacts']:
         if 'repository' in artifact:
             url = source_url(artifact)
@@ -122,9 +187,12 @@ def stage_page(root, node, registry, output):
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(within(root, artifact['path']), destination)
             url = '../sources/' + relative.as_posix()
+        artifact_urls[artifact['path']] = url
         body += f'<li><a href="{e(url)}">{e(artifact["description"])}</a> '
         body += f'· SHA-256 <code>{e(artifact["sha256"])}</code></li>'
-    body += '</ul><h2>Related reports and views</h2><ul>'
+    predecessors = [by_id[edge['from']] for edge in registry['edges'] if edge['to'] == node['id']]
+    body += '</ul>' + visual_section(node, artifact_urls, predecessors)
+    body += '<h2>Related reports and views</h2><ul>'
     for link in node.get('links', []):
         body += f'<li><a href="{e(link["url"])}">{e(link["label"])}</a></li>'
     body += '</ul><h2>Research lineage</h2><ul>'

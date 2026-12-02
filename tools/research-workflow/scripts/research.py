@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from model import (ID, RELATIONS, STAGES, atomic_bytes, load, read_json, validate, within, write_json)
+from model import (ID, RELATIONS, STAGES, atomic_bytes, load, read_json, validate, visual_audit, within, write_json)
 from render import build
 
 PLUGIN = Path(__file__).resolve().parents[1]
@@ -162,6 +162,7 @@ def main():
     edge.add_argument('--rationale', required=True)
     commands.add_parser('validate', help='Validate records, notebooks, links, hashes and DAG')
     commands.add_parser('build', help='Validate and generate a static research site')
+    commands.add_parser('visual-audit', help='Read-only JSON coverage report, including legacy visual gaps')
     commands.add_parser('install-agents', help='Explicitly install project-scoped Codex custom agent TOMLs')
     args = parser.parse_args()
     root = args.root.resolve()
@@ -182,8 +183,10 @@ def main():
             install_agents(root)
         else:
             project, registry = load(root)
-            nodes = validate(root, project, registry)
-            if args.command == 'build':
+            nodes = validate(root, project, registry, enforce_visual_policy=args.command != 'visual-audit')
+            if args.command == 'visual-audit':
+                print(json.dumps(visual_audit(project, registry), indent=2))
+            elif args.command == 'build':
                 print(f'Built {len(nodes)} stage pages in {build(root, project, registry, nodes)}')
             else:
                 print(f'Valid: {len(nodes)} nodes, {len(registry["edges"])} edges')

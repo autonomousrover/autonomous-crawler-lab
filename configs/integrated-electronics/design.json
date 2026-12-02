@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "id": "integrated-electronics-reference-v1",
+  "status": "preregistration-input-not-executed",
+  "variant": "integrated-bench-pi-v1",
+  "execution_authority": "Root integration owner must register the experiment before any circuit/model execution",
+  "architecture": "Module-based workbench with custom soldered safety/eFuse reference subassemblies. Neither QFN power nor high current goes through solderless breadboard. Native TPS buck design is unselected alternative.",
+  "baseline_includes_pi_camera": true,
+  "system_pi_role": "Optional secondary at system level; this BOM variant populates onePi/camera. NoPi variant must regeneratecounts. ESP32soleactuatorowner;WiFiandGNSSdirect.",
+  "reference_crawler": "RedcatAscent18HSbrushedunconfirmed; notownedhardwareclaim",
+  "voltage_domains": {
+    "VBAT_IN": {
+      "nominal_v": 7.4,
+      "sweep_v": [
+        6.0,
+        7.4,
+        8.4
+      ],
+      "basis": "assumed2S;notbatterycutoffpolicy",
+      "source": "currentlimitedbenchsourcebeforeactualbattery"
+    },
+    "5V_AON": {
+      "nominal_v": 5.0,
+      "source": "REG1",
+      "consumers": [
+        "M1DevKit5V",
+        "U1"
+      ]
+    },
+    "3V3_AON": {
+      "nominal_v": 3.3,
+      "source": "M1onboardLDO",
+      "consumers": [
+        "GNSS1",
+        "U2-U7",
+        "U9",
+        "U11-U13"
+      ],
+      "budget_status": "unknownLDOthermal/currentmargin;measureworstradioburst"
+    },
+    "5V_COMPUTE": {
+      "nominal_v": 5.0,
+      "tolerance_fraction_assumed": 0.04,
+      "source": "REG2",
+      "consumers": [
+        "R_SHUNT->U8"
+      ]
+    },
+    "5V_PI": {
+      "nominal_v": 5.0,
+      "source": "U8",
+      "consumers": [
+        "PI1PWRIN",
+        "R_BLEED"
+      ],
+      "minimum_at_load_acceptance_v": 4.75,
+      "maximum_at_load_acceptance_v": 5.25,
+      "acceptance_basis": "proposedbenchcriterion; notqualification"
+    },
+    "3V3_PI": {
+      "nominal_v": 3.3,
+      "source": "PI1pin1",
+      "consumers": [
+        "U10",
+        "Pi-sidepullups"
+      ]
+    },
+    "SERVO_6V": {
+      "nominal_v": 6,
+      "source": "candidateESC BEC only",
+      "connection_to_5v_aon": false
+    },
+    "GND": {
+      "topology": "Externalstarhub;separatemotor/servo/compute/logicreturns;notgalvanicallyisolated"
+    }
+  },
+  "connectors": [
+    "J_PACK",
+    "J_CTRL",
+    "J_AUX",
+    "J_GNSS",
+    "J_ACT",
+    "J_PI",
+    "J_PI_PWR",
+    "CBL_CSI"
+  ],
+  "reserved_gpio": [
+    0,
+    2,
+    3,
+    19,
+    20,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+  ],
+  "gpio1_change": "PI_IF_ENABLE supersedes oldoptionalanalogreservation; GPIO2 remainsreserved",
+  "gpio18_change": "STOP_OK matches currentcontroller bench; old MOTOR_KILL_LATCHED_N name superseded, no longerclaimsindependentlatchstatus",
+  "gpio42_change": "J_CTRL23 formerNC nowACT_LATCH_Q; originalcarrierPCBmustnotbeusedunchanged",
+  "pi_handshake": {
+    "BCM17": "active-low shutdown request through Q2; ESPGPIO11high turnsQ2on",
+    "BCM26": "active-high gpio-poweroff completion",
+    "BCM27": "applicationheartbeat independentofcompletion",
+    "BCM14_15": "explicitlyconfigure3.3VUART;serialloginremoved",
+    "gpio1_esp": "IFenablelowuntilPiPGandvalidlifecycle;lowbeforecut",
+    "interface_recovery": "Before ready or completion can be observed, verify Pi rail-good/current generation and configure safe TX/control defaults, then explicitly set GPIO1 high. After reset or heartbeat loss, recover this electrical path without rearming motion before waiting for shutdown completion."
+  },
+  "logic_equations": {
+    "ACT_CLR_N": "STOP_OK & ACTUATOR_PERMIT_REQ & WDO_N & ESP_EN & AON_POR_N",
+    "ACT_LATCH_Q": "DFF D=1; localdebouncedrearmposedge; async clearACT_CLR_N",
+    "PWM_OE_N": "10kto5V;Q1sinkswhenACT_LATCH_Q=1",
+    "PI_LATCH_CLR_N": "AON_POR_N & !PI_PWR_OFF_REQ",
+    "PI_PWR_LATCH_Q": "DFF D=1; clockPI_PWR_ON_REQ; async clearPI_LATCH_CLR_N",
+    "EFUSE_EN": "PI_PWR_LATCH_Q through1k with100kpulldown"
+  },
+  "assumed_models": {
+    "switch": "genericcontrolledresistor/idealreverseblock,currentlimit3.031Anom,slew0.2439V/ms; notTIvendorSPICE",
+    "regulators": "5VThevenin+load/droop/efficiencyparameters; notswitching/thermalqualified",
+    "pi": "timevaryingcurrent+unknowninputcap22uF\u20136800uF; noconstantresistorclaim",
+    "watchdog": "170/200/230msfinite-stateedges; noTPS3431analogmodel",
+    "latch": "async-cleardominantbehavioralDFF; POR/recovery/glitchcasesrequired"
+  },
+  "unresolved_blocks": [
+    "Exactcrawler/battery/ESC/servo revision and harness polarity",
+    "Fuse/DCswitch/wire/contact sizing and shortcircuitinterrupt selection",
+    "Pi supplyheadroom at6V and4%module tolerance plus cable/eFuse/shuntdrop",
+    "REG1/REG2thermalderating and exactcapacitorESR/DCbias; noinstalledhardwaremeasurements",
+    "CustomeFuseislandPCB/layoutthermalcopper and QFNassembly notdesigned; noKiCad/ERCorDRCclaim",
+    "SMTadapter exactMPNs/padmaps and TPS3431EVM silicon mismatch",
+    "AONLDOcurrentbudget, GNSSantenna bias jumper, realPiinputcap/boot/shutdown timings",
+    "Published manufacturer datasheet URLs live; freezeactualPDF+OSversions beforephysicalbench"
+  ],
+  "no_claims": [
+    "purchase-ready",
+    "certifiedstop",
+    "measuredstall",
+    "ratedthermalperformance",
+    "vehiclefit",
+    "firmwarecompiled",
+    "nativePCBdone",
+    "executednewcircuitmodel"
+  ]
+}

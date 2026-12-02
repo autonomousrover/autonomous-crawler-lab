@@ -1,0 +1,696 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01",
+  "status": "proposed_inputs_not_executed",
+  "units": {
+    "length": "mm",
+    "mass": "g"
+  },
+  "evidence_rules": [
+    "null means unknown, never zero.",
+    "manufacturer_bbox is a published item/PCB envelope; it is not the installed keepout.",
+    "model_allocation values are assumptions awaiting CAD/measurements; no fitted layout asserted.",
+    "Axis order for each standalone part is localL,W,H; vehicle coordinates are+Xforward,+Yleft,+Zup."
+  ],
+  "vehicle": {
+    "name": "Redcat Ascent-18 HS brushed provisional",
+    "owned_model_confirmed": false,
+    "manufacturer_outer_mm": [
+      218,
+      130,
+      114
+    ],
+    "scale": "1/18",
+    "wheelbase_mm": 155,
+    "tire_diameter_mm": 60,
+    "published_ground_clearance_mm": 42,
+    "source_ids": [
+      "redcat-product"
+    ],
+    "track_mm": null,
+    "stock_box_internal_mm": null,
+    "body_internal_mm": null,
+    "roof_mount_surface_mm": null,
+    "vehicle_mass_with_battery_g": null,
+    "payload_rating_g": null,
+    "cg_mm": null,
+    "suspension_sweep_mm": null,
+    "steering_sweep_deg": null,
+    "body_hinge_sweep": null,
+    "caution": "130mm is exterior width, not wheel-center track or a usable payload width. Published ground clearance is not the clearance beneath every added part."
+  },
+  "parts": [
+    {
+      "id": "esp32",
+      "name": "Espressif ESP32-S3-DEVKITC-1-N8R8, PCB v1.1 proposed",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        62.74,
+        25.4,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "source_ids": [
+        "esp-v11-guide",
+        "esp-v11-mechanical",
+        "esp-antenna"
+      ],
+      "mounting": {
+        "type": "header sockets or insulated edge clips; no dedicated standoff holes established",
+        "header_pitch_mm": 2.54,
+        "header_row_spacing_mm": 22.86,
+        "row_spacing_status": "derived from25.40 minus2x1.27 drawing offsets",
+        "positions_per_row": 22
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          75,
+          30,
+          20
+        ],
+        "mass_allowance_g": 15,
+        "connector_keepout_mm": {
+          "usb_outward": 25,
+          "header_mating_above": 12
+        },
+        "antenna_clearance_mm": 15,
+        "antenna_clearance_source": "esp-antenna",
+        "caution": "75 mm length must be checked against actual module overhang; RF zone is additional and may conflict with shell or Pi."
+      },
+      "notes": [
+        "PCB outline dimensions only; module antenna and USB extend beyond outline; total assembly height/mass unknown.",
+        "Do not substitute clone USB-C board geometry for Espressif Micro-USB board."
+      ]
+    },
+    {
+      "id": "pi",
+      "name": "Raspberry Pi Zero 2 W without pre-soldered headers",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        65,
+        30,
+        null
+      ],
+      "manufacturer_mass_g": 12,
+      "source_ids": [
+        "pi-mechanical",
+        "pi-mass"
+      ],
+      "mounting": {
+        "type": "four standoffs",
+        "centers_mm": [
+          [
+            3.5,
+            3.5
+          ],
+          [
+            61.5,
+            3.5
+          ],
+          [
+            3.5,
+            26.5
+          ],
+          [
+            61.5,
+            26.5
+          ]
+        ],
+        "rectangle_mm": [
+          58,
+          23
+        ],
+        "coordinate_origin": "PCB lower-left",
+        "hole_diameter_mm": null
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          75,
+          45,
+          20
+        ],
+        "mass_allowance_g": 20,
+        "connector_keepout_mm": {
+          "micro_usb_outward": 25,
+          "micro_sd_service": 15,
+          "csi_cable_loop": 15
+        },
+        "antenna_keepout": "No numeric Pi-specific clearance verified; keep antenna at enclosure edge, away from grounded boards and antenna ground plate; test RF."
+      },
+      "notes": [
+        "12g is manufacturer editorial value; no mass tolerance/inclusion definition.",
+        "Board height, microSD projection and connector projections unmeasured."
+      ]
+    },
+    {
+      "id": "camera",
+      "name": "Raspberry Pi Camera Module 3 Standard visible light",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        25,
+        24,
+        11.5
+      ],
+      "manufacturer_mass_g": null,
+      "source_ids": [
+        "camera3-product",
+        "camera3-mechanical",
+        "camera3-brief"
+      ],
+      "mounting": {
+        "type": "four diameter2.2mm holes",
+        "hole_diameter_mm": 2.2,
+        "centers_mm": [
+          [
+            2,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            2,
+            14.5
+          ],
+          [
+            23,
+            14.5
+          ]
+        ],
+        "rectangle_mm": [
+          21,
+          12.5
+        ],
+        "coordinate_origin": "PCB lower-left as viewed in standard mechanical drawing"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          30,
+          30,
+          16
+        ],
+        "mass_allowance_g": 10,
+        "connector_keepout_mm": {
+          "rear_fpc_loop": 15
+        },
+        "optical_cone_deg": {
+          "horizontal": 66,
+          "vertical": 41
+        },
+        "optical_cone_source": "camera3-mechanical",
+        "caution": "Full cone must clear body/enclosure/antenna; cable bend radius is not verified."
+      },
+      "notes": [
+        "Drawing25x23.862x11.3 versus product rounded25x24x11.5; use larger product envelope plus tolerance until measured.",
+        "Camera mass and adapter-FPC mass unknown; PiZero-specific22-to15-way cable required, exact purchased cable unselected."
+      ]
+    },
+    {
+      "id": "gnss",
+      "name": "SparkFun GPS-18037 MAX-M10S Qwiic v10",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        44.196,
+        30.48,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "source_ids": [
+        "gnss-overview",
+        "gnss-cad",
+        "gnss-resources"
+      ],
+      "mounting": {
+        "type": "four holes",
+        "hole_diameter_mm": 3.302,
+        "centers_mm": [
+          [
+            35.56,
+            2.54
+          ],
+          [
+            2.54,
+            2.54
+          ],
+          [
+            2.54,
+            27.94
+          ],
+          [
+            35.56,
+            27.94
+          ]
+        ],
+        "rectangle_mm": [
+          33.02,
+          25.4
+        ],
+        "coordinate_origin": "Eagle board lower-left",
+        "head_keepout_radius_mm": 2.794,
+        "source": "gnss-cad"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          47,
+          34,
+          15
+        ],
+        "mass_allowance_g": 20,
+        "connector_keepout_mm": {
+          "sma_outward": 25,
+          "qwiic_outward": 15,
+          "coax_minimum_model_bend_radius": 15
+        },
+        "caution": "Model bend radius is provisional, not cable vendor minimum; include EMI separation as unverified gate."
+      },
+      "notes": [
+        "Overall horizontal envelope is approximate manufacturer inches converted to mm; bare PCB38.1x30.48mm.",
+        "SMA mating plug/coax, underside backup battery, soldered headers and cable loops are additional; assembled height/mass unknown.",
+        "Raw MAX-M10S module mass is not breakout mass."
+      ]
+    },
+    {
+      "id": "gnss-antenna",
+      "name": "SparkFun GPS-14986 SMA magnetic antenna bench baseline",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        50,
+        38,
+        17
+      ],
+      "manufacturer_mass_g": 75,
+      "source_ids": [
+        "antenna14986"
+      ],
+      "mounting": {
+        "status": "unknown"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          55,
+          43,
+          22
+        ],
+        "mass_allowance_g": 75,
+        "cable_length_mm": 3000,
+        "coiled_cable_envelope_mm": [
+          70,
+          70,
+          12
+        ],
+        "coiled_cable_status": "Unmeasured assumption; actual coil may be larger. Count75g once."
+      },
+      "notes": [
+        "75g includes3m cable, not a separate ground plate.",
+        "Housing bbox excludes coiled cable volume, SMA and strain relief; no compact vehicle routing demonstrated."
+      ]
+    },
+    {
+      "id": "gnss-antenna-alternative",
+      "name": "SparkFun GPS-14987 SMA embedded antenna alternative",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        45,
+        45,
+        9
+      ],
+      "manufacturer_mass_g": 45,
+      "source_ids": [
+        "antenna14987"
+      ],
+      "mounting": {
+        "status": "unknown"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          50,
+          50,
+          14
+        ],
+        "cable_length_mm": 1000,
+        "mass_allowance_g": 55
+      },
+      "notes": [
+        "Not selected; cannot silently substitute to obtain a fit or pass.",
+        "Bias voltage/current, EMI, weather protection and any ground plate must be resolved."
+      ]
+    },
+    {
+      "id": "logic-regulator",
+      "name": "Pololu D24V25F5 #2850",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        17.78,
+        17.78,
+        8.89
+      ],
+      "manufacturer_mass_g": 2.6,
+      "source_ids": [
+        "pololu2850",
+        "pololu2850-drawing"
+      ],
+      "mounting": {
+        "type": "two diameter2.18mm holes for#2-56",
+        "hole_diameter_mm": 2.18,
+        "centers_mm": null,
+        "status": "Drawing linked; coordinate orientation not yet visually verified"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          23,
+          23,
+          15
+        ],
+        "mass_allowance_g": 6,
+        "lead_keepout_mm": 10,
+        "thermal_clearance_mm": 5,
+        "caution": "Thermal space assumption is not a validated enclosure cooling design."
+      },
+      "notes": [
+        "Dimensions/mass exclude optional headers. Drawing roundsPCB to17.8mm; profile drawing and inch-table envelope differ, so use larger catalog envelope.",
+        "5V module is alternative to native3V3 converter and powers DevKit supported input; exact electrical baseline belongs to electronics sources."
+      ]
+    },
+    {
+      "id": "compute-regulator",
+      "name": "Pololu D24V50F5 #2851",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        17.78,
+        20.32,
+        8.89
+      ],
+      "manufacturer_mass_g": 3.0,
+      "source_ids": [
+        "pololu2851",
+        "pololu2851-drawing"
+      ],
+      "mounting": {
+        "type": "two diameter2.18mm holes for#2-56",
+        "hole_diameter_mm": 2.18,
+        "centers_mm": null,
+        "status": "Drawing linked; coordinate orientation not yet visually verified"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          23,
+          26,
+          15
+        ],
+        "mass_allowance_g": 6,
+        "lead_keepout_mm": 10,
+        "thermal_clearance_mm": 5
+      },
+      "notes": [
+        "Dimensions/mass exclude optional headers; exact inch conversion.",
+        "No physical-fit claim establishes low-pack output headroom or thermal capacity."
+      ]
+    },
+    {
+      "id": "safety-carrier",
+      "name": "Proposed compact Pi power latch/eFuse, watchdog, isolation and connector carrier",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        null,
+        null,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "source_ids": [],
+      "mounting": {
+        "status": "unknown"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "hard_envelope_mm": [
+          80,
+          55,
+          18
+        ],
+        "mass_allowance_g": 40,
+        "caution": "Packing placeholder only; not a routed/manufacturable or electrically verified design.",
+        "conceptual_pcb_target_mm": [
+          70,
+          50
+        ]
+      },
+      "notes": [
+        "NativeSMT implementation, finished board size/mass/thermal/connector envelopes unknown.",
+        "Do not use IC package dimensions as finished module size.",
+        "This allowance excludes two separate Pololu regulator bodies, which are budgeted separately.",
+        "70x50mm PCB is conceptual target only;80x55x18mm assembled allocation is deliberately larger."
+      ]
+    },
+    {
+      "id": "legacy-carrier",
+      "name": "Existing connector-only carrier, retained noncompact case",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        165,
+        100,
+        1.635
+      ],
+      "manufacturer_mass_g": null,
+      "source_ids": [],
+      "mounting": {
+        "status": "unknown"
+      },
+      "model_allocation": {
+        "kind": "existing_lab_geometry",
+        "hard_envelope_mm": [
+          165,
+          100,
+          null
+        ],
+        "mass_allowance_g": null
+      },
+      "notes": [
+        "Source notes/electrical-pcb.md, notes/pcb-3d.md andpcb/crawler-carrier.kicad_pcb; GLB1.635mm includes surface geometry and is not material thickness.",
+        "No assembled connectors or modules; no dedicated mounting holes; do not shrink export to claim fit.",
+        "Will not fit120x85mm modeled carriage even before component/cable additions."
+      ]
+    },
+    {
+      "id": "harness",
+      "name": "Additional wire, connectors, FPC, fuse and stop leads",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        null,
+        null,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "source_ids": [],
+      "mounting": {
+        "status": "unknown"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "mass_allowance_g": 35
+      },
+      "notes": [
+        "GNSS3m coax mass already in antenna75g, exclude double count.",
+        "Wire lengths/gauge, connectors, fuse/stop hardware physical parts unselected."
+      ]
+    },
+    {
+      "id": "enclosure",
+      "name": "Proposed printed enclosure/base/lid",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        null,
+        null,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "source_ids": [
+        "petg-prusament"
+      ],
+      "mounting": {
+        "status": "unknown"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "outer_envelope_mm": [
+          120,
+          85,
+          55
+        ],
+        "wall_mm": 2,
+        "mass_allowance_g": 60,
+        "material_density_g_cm3_sensitivity": [
+          1.1,
+          1.35
+        ],
+        "print_mass_method": "CAD volume*density plus slicer/process evidence; weigh final print.",
+        "reference_solid_material_density_g_cm3": 1.27
+      },
+      "notes": [
+        "No vehicle mounting surface or stock box is measured; candidate shell dimensions are design inputs only.",
+        "Weather seal, vents, lens hood, cable glands, print process and material not selected.",
+        "60g is initial allocation only. Replace with actual parametric enclosure+trayvolume*density and print/process evidence; do not add60g again to CADshellmass."
+      ]
+    },
+    {
+      "id": "mounting-hardware",
+      "name": "Standoffs, screws, roof straps/brackets and optional ground plate",
+      "selection_status": "provisional_reference",
+      "manufacturer_bbox_mm": [
+        null,
+        null,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "source_ids": [],
+      "mounting": {
+        "status": "unknown"
+      },
+      "model_allocation": {
+        "kind": "modeling_assumption",
+        "mass_allowance_g": 25
+      },
+      "notes": [
+        "No roof drilling/load-path design exists; load-bearing mount must attach to verified structure.",
+        "25g may be insufficient for a GNSS ground plate; expand budget if actual plate requires more."
+      ]
+    }
+  ],
+  "baseline_mass_budget": {
+    "kind": "conservative_modeling_allowance_not_measurement",
+    "included_part_ids": [
+      "esp32",
+      "pi",
+      "camera",
+      "gnss",
+      "gnss-antenna",
+      "logic-regulator",
+      "compute-regulator",
+      "safety-carrier",
+      "harness",
+      "enclosure",
+      "mounting-hardware"
+    ],
+    "item_allowances_total_g": 312,
+    "contingency_fraction": 0.25,
+    "contingency_g": 78.0,
+    "total_added_payload_g": 390.0,
+    "interpretation": "Design sensitivity input, not a payload rating or proof vehicle can carry it; includes enclosures/mounts/3m antenna cable; weighs all final items before real use.",
+    "replacement_rule": "This initial312gallowance/390gcontingency budget is not the final CADderived payload. Replace shell60g and any other CADderived line with nativevolume/material based values, then recompute total/contingency; do not doublecount."
+  },
+  "proposed_enclosure_cases": [
+    {
+      "id": "stock-box",
+      "available_internal_mm": null,
+      "result_before_measurement": "indeterminate",
+      "reason": "Manufacturer usable space absent; no fit inference from external vehicle size."
+    },
+    {
+      "id": "compact-carriage",
+      "outer_mm": [
+        120,
+        85,
+        55
+      ],
+      "wall_mm": 2,
+      "status": "hypothetical geometry to evaluate after preregistration",
+      "warnings": [
+        "Fit all parts, fullSMA/coaxcoil, RF keepouts and safetyboard allocation; failure is an admissible outcome.",
+        "Roof/chassis mount, bodyhinge, suspension and steering clearance remain unmeasured."
+      ]
+    },
+    {
+      "id": "legacy-carrier-in-compact",
+      "carrier_mm": [
+        165,
+        100
+      ],
+      "enclosure_outer_mm": [
+        120,
+        85
+      ],
+      "expected": "geometric_failure_without_execution",
+      "reason": "Carrier footprint exceeds outer shell in either orthogonal planar orientation; retain at actual scale."
+    },
+    {
+      "id": "larger-carriage",
+      "outer_mm": [
+        180,
+        115,
+        65
+      ],
+      "wall_mm": 2,
+      "status": "failure/sensitivity alternative, not recommended fit",
+      "warnings": [
+        "Vehicle width130mm is not mounting clearance; large shell may foul wheels/body and raiseCG."
+      ]
+    }
+  ],
+  "physics_sensitivity_inputs": {
+    "status": "planned_no_run",
+    "base_mass_kg": [
+      0.35,
+      0.6,
+      0.84
+    ],
+    "base_mass_status": "deliberate uncalibrated range; oldmechanicsassumption0.84kg excludes0.2kg payload",
+    "added_mass_kg": [
+      0,
+      0.2,
+      0.35,
+      0.39,
+      0.65
+    ],
+    "payload_com_z_m": [
+      0.07,
+      0.12,
+      0.17
+    ],
+    "payload_com_z_status": "world height above levelcontactplane aftersettling; not board-local or abovechassis coordinate",
+    "payload_com_offset_xy_m": [
+      [
+        0,
+        0
+      ],
+      [
+        0.025,
+        0
+      ],
+      [
+        0,
+        0.02
+      ]
+    ],
+    "mu": [
+      0.35,
+      0.6,
+      0.9
+    ],
+    "grade_deg": [
+      0,
+      10,
+      20,
+      30
+    ],
+    "cross_slope_deg": [
+      0,
+      15,
+      25,
+      35
+    ],
+    "root_height_m": [
+      0.01,
+      0.02,
+      0.03
+    ],
+    "execution_gate": "Integrationowner preregisters exact fullcasegrid, tools andacceptance before CAD/physics execution; this file is onlyproposedinputs."
+  }
+}

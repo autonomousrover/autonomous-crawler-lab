@@ -73,6 +73,133 @@ def source_url(source):
     return source['repository'].removesuffix('.git').rstrip('/') + '/blob/' + source['commit'] + '/' + source['path']
 
 
+def raw_url(artifact):
+    """Direct immutable image bytes, rather than a repository HTML viewer."""
+    repository = artifact['repository'].removesuffix('.git').rstrip('/')
+    parsed = urlsplit(repository)
+    if parsed.netloc == 'github.com':
+        return 'https://raw.githubusercontent.com' + parsed.path + '/' + artifact['commit'] + '/' + artifact['path']
+    if parsed.netloc == 'gitlab.com':
+        return repository + '/-/raw/' + artifact['commit'] + '/' + artifact['path']
+    raise ValueError('remote visuals require a GitHub/GitLab repository or a local artifact')
+
+
+def visual_policy(project, nodes):
+    if 'visual_policy' not in project:
+        return None
+    policy = project['visual_policy']
+    if not isinstance(policy, dict) or policy.get('schema_version') != 1:
+        raise ValueError('visual_policy requires schema_version 1')
+    for key in ('legacy_ids', 'required_ids'):
+        ids = policy.get(key)
+        if (not isinstance(ids, list) or any(not isinstance(i, str) or not ID.fullmatch(i) for i in ids)
+                or len(ids) != len(set(ids))):
+            raise ValueError(f'visual_policy {key} must be a unique array of IDs')
+    if set(policy['legacy_ids']) - {n.get('id') for n in nodes}:
+        raise ValueError('visual_policy legacy_ids must identify existing records')
+    return policy
+
+
+def visual_required(policy, node):
+    return bool(policy is not None and
+                (node['id'] not in policy['legacy_ids'] or node['id'] in policy['required_ids']))
+
+
+def visual_gaps(node):
+    if (node['status'] not in ('completed', 'failed', 'superseded') or
+            node['evidence_kind'] not in ('simulation', 'bench', 'field')):
+        return []
+    kinds = {v['kind'] for v in node.get('visuals', [])}
+    return [kind for kind in ('figure', 'screenshot') if kind not in kinds]
+
+
+def validate_visuals(root, node, policy, enforce_policy):
+    ident = node['id']
+    visuals = node.get('visuals', [])
+    if not isinstance(visuals, list):
+        raise ValueError(f'{ident}: visuals must be an array')
+    artifacts = {}
+    for artifact in node['artifacts']:
+        artifacts.setdefault(artifact['path'], []).append(artifact)
+
+    def reference(path, image=False, screenshot=False):
+        matches = artifacts.get(path, []) if isinstance(path, str) else []
+        if len(matches) != 1:
+            raise ValueError(f'{ident}: visual must reference one hashed artifact: {path}')
+        artifact = matches[0]
+        if image:
+            extension = Path(path).suffix.lower()
+            if extension not in (('.png', '.jpg', '.jpeg', '.webp') if screenshot else
+                                 ('.png', '.jpg', '.jpeg', '.webp', '.svg')):
+                raise ValueError(f'{ident}: visual image format unsupported: {path}')
+        if 'repository' in artifact:
+            if image:
+                raw_url(artifact)
+        elif image and screenshot:
+            data = within(root, path).read_bytes()
+            if not (data.startswith(b'\x89PNG\r\n\x1a\n') or data.startswith(b'\xff\xd8\xff') or
+                    (data.startswith(b'RIFF') and data[8:12] == b'WEBP')):
+                raise ValueError(f'{ident}: screenshot must contain actual raster image bytes')
+
+    for visual in visuals:
+        if not isinstance(visual, dict) or visual.get('kind') not in ('diagram', 'figure', 'screenshot'):
+            raise ValueError(f'{ident}: visual kind must be diagram, figure or screenshot')
+        for key in ('alt', 'caption'):
+            if not isinstance(visual.get(key), str) or not visual[key].strip():
+                raise ValueError(f'{ident}: visual {key} must be a nonempty string')
+        if (node['status'] == 'planned' or node['evidence_kind'] == 'planned') and visual['kind'] != 'diagram':
+            raise ValueError(f'{ident}: planned work permits diagrams only; no result visuals')
+        reference(visual.get('artifact'), image=True, screenshot=visual['kind'] == 'screenshot')
+        raw = visual.get('raw_artifacts', [])
+        if not isinstance(raw, list) or (visual['kind'] in ('figure', 'screenshot') and not raw):
+            raise ValueError(f'{ident}: result visual requires raw_artifacts array')
+        for path in raw:
+            if path == visual['artifact']:
+                raise ValueError(f'{ident}: visual raw evidence must differ from its image')
+            reference(path)
+        if visual['kind'] == 'screenshot':
+            capture = visual.get('capture')
+            if not isinstance(capture, dict):
+                raise ValueError(f'{ident}: screenshot capture provenance required')
+            validate_source(capture.get('source'), ident)
+            if not isinstance(capture.get('captured_at'), str):
+                raise ValueError(f'{ident}: capture timestamp required')
+            stamp(capture['captured_at'])
+            for key in ('method', 'context'):
+                if not isinstance(capture.get(key), str) or not capture[key].strip():
+                    raise ValueError(f'{ident}: capture {key} required')
+            if capture['method'] not in ('browser-screenshot', 'desktop-screenshot', 'application-screenshot'):
+                raise ValueError(f'{ident}: capture method must identify an actual screenshot')
+            tool = capture.get('tool')
+            if not isinstance(tool, dict) or not isinstance(tool.get('name'), str) or not tool['name'].strip():
+                raise ValueError(f'{ident}: capture tool name required')
+            version = tool.get('version')
+            if version is None:
+                if not isinstance(tool.get('unknown_reason'), str) or not tool['unknown_reason'].strip():
+                    raise ValueError(f'{ident}: unexposed capture tool version requires unknown_reason')
+            elif (not isinstance(version, str) or not version.strip() or
+                  version.lower() in ('unknown', 'latest', 'main', 'stable', 'tbd', 'nightly') or
+                  re.search(r'[<>~^*]|\b[xX]\b', version)):
+                raise ValueError(f'{ident}: capture tool version must be exact or explicitly unexposed')
+        elif 'capture' in visual:
+            raise ValueError(f'{ident}: capture provenance belongs to screenshots')
+    figure_hashes = {artifacts[v['artifact']][0]['sha256'] for v in visuals if v['kind'] == 'figure'}
+    screenshot_hashes = {artifacts[v['artifact']][0]['sha256'] for v in visuals if v['kind'] == 'screenshot'}
+    if figure_hashes & screenshot_hashes:
+        raise ValueError(f'{ident}: figure and screenshot must be distinct artifacts')
+    if enforce_policy and visual_required(policy, node) and visual_gaps(node):
+        raise ValueError(f'{ident}: visual policy requires figure and screenshot before publishing finished experiments')
+
+
+def visual_audit(project, registry):
+    policy = visual_policy(project, registry['nodes'])
+    return {'policy_enabled': policy is not None, 'nodes': [
+        {'id': n['id'], 'required': visual_required(policy, n), 'missing': visual_gaps(n),
+         'remote_hashes_require_audit': [v['artifact'] for v in n.get('visuals', [])
+            if any(a['path'] == v['artifact'] and 'repository' in a for a in n['artifacts'])]}
+        for n in registry['nodes']]}
+
+
 def heading_slug(title):
     return re.sub(r'[^a-z0-9 -]', '', title.lower()).replace(' ', '-')
 
@@ -136,7 +263,7 @@ def notebook_links(root, notebook):
         yield href, target
 
 
-def validate(root, project, registry):
+def validate(root, project, registry, enforce_visual_policy=True):
     errors = []
     if not isinstance(project, dict) or not isinstance(registry, dict):
         raise ValueError('project and registry must be JSON objects')
@@ -156,6 +283,11 @@ def validate(root, project, registry):
         raise ValueError('registry nodes and edges must be arrays')
     if any(not isinstance(node, dict) for node in nodes) or any(not isinstance(edge, dict) for edge in edges):
         raise ValueError('registry nodes and edges must contain JSON objects')
+    try:
+        policy = visual_policy(project, nodes)
+    except ValueError as error:
+        errors.append(str(error))
+        policy = None
     seen, notebooks = set(), set()
     for node in nodes:
         try:
@@ -225,7 +357,15 @@ def validate(root, project, registry):
                     raise ValueError(f'{ident}: artifact requires exact SHA-256 hash')
                 if 'repository' in artifact:
                     validate_source(artifact, ident)
+                    if 'local_mirror' in artifact:
+                        mirror = within(root, artifact['local_mirror'])
+                        if mirror.is_relative_to(output):
+                            raise ValueError(f'{ident}: local mirror must not be inside generated output')
+                        if not mirror.is_file() or sha256(mirror) != artifact['sha256']:
+                            raise ValueError(f'{ident}: artifact local mirror missing or hash mismatch: {artifact["local_mirror"]}')
                 else:
+                    if 'local_mirror' in artifact:
+                        raise ValueError(f'{ident}: local_mirror applies only to repository artifacts')
                     path = within(root, artifact['path'])
                     if path.is_relative_to(output):
                         raise ValueError(f'{ident}: artifact path must not be inside generated output')
@@ -233,6 +373,7 @@ def validate(root, project, registry):
                         raise ValueError(f'{ident}: artifact missing or hash mismatch: {artifact["path"]}')
                 if not artifact.get('description'):
                     raise ValueError(f'{ident}: artifact description required')
+            validate_visuals(root, node, policy, enforce_visual_policy)
         except (ValueError, KeyError, TypeError, OSError) as error:
             errors.append(str(error))
     registered = {p.resolve() for p in research.joinpath('notebooks').rglob('*.md')}

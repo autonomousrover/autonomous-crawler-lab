@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "status": "planned-not-executed",
+  "owner": "root-integration-owner",
+  "registration_required_before_execution": true,
+  "parents": [
+    "controller-command-replay-001",
+    "pi-lifecycle-002",
+    "gnss-uart-breadboard-003",
+    "controller-power-layout-007"
+  ],
+  "question": "Does the reconciled module/safety contract maintain reset inhibit and independent Pi sequencing under declared generic circuit and host-state assumptions?",
+  "hypothesis": "Independent actuator and Pi latches allow MCU reset to inhibit drive without immediately cutting Pi power; voltage-drop corners and external GPIO/USB paths can invalidate the power reference.",
+  "tool_policy": "Pin exact ngspice/runner versions; no TI vendor model inferred from generic equivalents. Native schematic/PCB and hardware remain future experiments.",
+  "parameters": {
+    "vbat_v": [
+      6.0,
+      7.4,
+      8.4
+    ],
+    "regulator_output_v": [
+      4.8,
+      5.0,
+      5.2
+    ],
+    "pi_capacitance_uF": [
+      22,
+      1000,
+      6800
+    ],
+    "pi_load_A": [
+      0.1,
+      0.5,
+      2.5
+    ],
+    "efuse_on_resistance_ohm": [
+      0.0282,
+      0.045
+    ],
+    "shunt_ohm": 0.01,
+    "path_resistance_ohm": [
+      0,
+      0.05,
+      0.2
+    ],
+    "efuse_nominal_current_limit_A": 3.030909,
+    "efuse_nominal_slew_V_per_ms": 0.2439024,
+    "watchdog_timeout_ms": [
+      170,
+      200,
+      230
+    ],
+    "boot_timeout_s": 60,
+    "shutdown_timeout_s": 30,
+    "heartbeat_age_limit_ms": 500,
+    "discharge_timeout_s": 5,
+    "max_failed_boot_attempts": 3,
+    "off_rail_limit_V": 0.3,
+    "unintended_off_current_limit_A": 0.0001,
+    "pi_load_voltage_limits_V": [
+      4.75,
+      5.25
+    ]
+  },
+  "parameter_evidence": "All loads/caps/path impedances/state timing/acceptance limits are assumptions; watchdogrange/efuseequations/ICRon bounds are manufacturer references, not validated board models.",
+  "cases": [
+    {
+      "id": "NET",
+      "case": "UniqueGPIO/componentpad map, separatepowerdomains",
+      "expected": "No conflicts; report legacy carrier incompatibility"
+    },
+    {
+      "id": "ACT",
+      "case": "Startup/reset/PERMITfloat/stop/WDI missing and held rearm",
+      "expected": "ACT latch low until new deliberate local edge underhealthyconditions"
+    },
+    {
+      "id": "PIRET",
+      "case": "ESP_EN reset while PiRUNNING,AONstable",
+      "expected": "ACTclear;Pi latch retained; interface disabled; subsequent graceful shutdown"
+    },
+    {
+      "id": "PISHUT",
+      "case": "Heartbeatloss/startupcompletionglitch/stalecompletion/noack",
+      "expected": "No normal cut without validrequestedcompletion; forcedcutsfaultlabeled"
+    },
+    {
+      "id": "PISTUCK",
+      "case": "Switchstuckon/off,3bootfailurelimit",
+      "expected": "Persistentfault; no navigationauthorization"
+    },
+    {
+      "id": "RAIL",
+      "case": "Voltage/ramp/load/capacitance/path sweep",
+      "expected": "Preserve failed4.8Vdropcorners; no blanketregulatorpass"
+    },
+    {
+      "id": "OFF",
+      "case": "Pi/AONoff,signalsconnected,USBbackfeed",
+      "expected": "0.3V/100uA futurebenchcriteria; external power source produces labeled violation"
+    },
+    {
+      "id": "PG",
+      "case": "U7PGhigh despite Pi connectorbelow4.75V",
+      "expected": "PG doesnotimply acceptedloadmargin"
+    }
+  ],
+  "deliverables": [
+    "Frozeninputhashes/toolversions",
+    "Exactexpandedngspicedecks/logs/rawtraces",
+    "Hoststateeventtraces/failedcases",
+    "Sourceattributionandlimitations",
+    "Decisiononnextnative schematic/poweredbench"
+  ],
+  "decision": "Proceed to native schematic and a bounded powered bench only if connectivity/sequencing meets declared assumptions; unresolved power margins or hardware selection remain explicit blockers.",
+  "exact_runner_inventory": {
+    "circuit_cases": [
+      "rail_nominal",
+      "rail_tolerance_low",
+      "rail_source_sag",
+      "inrush_22uF",
+      "discharge_22uF",
+      "inrush_1000uF",
+      "discharge_1000uF",
+      "inrush_6800uF",
+      "discharge_6800uF"
+    ],
+    "host_cases": [
+      "normal_shutdown",
+      "startup_completion_noise",
+      "stale_completion",
+      "esp_reset_pi_running",
+      "heartbeat_lost",
+      "watchdog_hardware_inhibit",
+      "physical_stop",
+      "observation_stale",
+      "recovery_requires_rearm",
+      "boot_never_ready",
+      "shutdown_never_complete",
+      "switch_stuck_on",
+      "switch_stuck_off",
+      "retry_limit",
+      "aon_power_loss_forced_cut",
+      "disabled_completion",
+      "reset_shutdown_interface_recovery",
+      "heartbeat_shutdown_interface_recovery",
+      "boot_retry_then_ready",
+      "six_normal_power_cycles"
+    ],
+    "observation_cases": [
+      "fresh",
+      "stale",
+      "future",
+      "wrong_frame",
+      "replayed",
+      "invalid"
+    ],
+    "scope": "Nine focused circuit cases, not full Cartesian parameter sweep. Host fault events are imposed, not measured analog/watchdog timing. OFF leakage with real buffers, USB backfeed, bounce/glitches and thermal performance remain future physical/native model cases."
+  },
+  "lifecycle_recovery_contract": {
+    "interface_recover": "Requires Pi power, current lifecycle generation, independently observed rail_good=true, and outputs_safe=true before GPIO1 enables the shared off-domain buffers. Does not rearm or clear fault labels. Required before accepting application-ready at cold boot and before observing completion after ESP reset or heartbeat loss.",
+    "completion": "Accepted only while SHUTTING_DOWN with powered Pi, interface enabled, and matching generation. First accepted completion is latched.",
+    "boot_budget": "attempts counts consecutive failed boots, incremented on a BOOTING boot_timeout; a valid ready received through the safely enabled interface resets the count to zero. Automatic retry may enter only from OFF/FAULT with no fault or forced_cut:boot_timeout; only that recoverable boot fault clears on successful ready. Other power/switch/shutdown faults stay latched.",
+    "normal_cycle_regression": "Six successful normal cycles must remain eligible for power-on; lifetime wake count is never the retry budget."
+  }
+}

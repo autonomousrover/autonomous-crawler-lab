@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01",
+  "status": "source-research-only",
+  "sources": [
+    {
+      "id": "redcat-product",
+      "publisher": "Redcat Racing",
+      "title": "Ascent-18 1/18 brushed HS product",
+      "url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+      "revision": "Undated current page; owned vehicle unconfirmed",
+      "verified": "Manufacturer text",
+      "claims": [
+        "Exterior 218 x 130 x 114 mm; 155 mm wheelbase; 60 mm tires; 42 mm published ground clearance; 1/18 scale.",
+        "Front hinged body; no internal enclosure, roof footprint, track, vehicle mass, payload or CG dimensions established."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "redcat-manual",
+      "publisher": "Redcat Racing, original manual hosted by dealer",
+      "title": "Ascent-18 HS brushed manual",
+      "url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf",
+      "revision": "Revision/date not established",
+      "verified": "Prior sibling research 005; not re-downloaded in this packaging research",
+      "claims": [
+        "Stock electronics and body parts identify the candidate; no usable electronics-box dimensions established here."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "esp-v11-guide",
+      "publisher": "Espressif",
+      "title": "ESP32-S3-DevKitC-1 v1.1 user guide",
+      "url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+      "revision": "v1.1; N8R8 SKU does not independently prove PCB revision",
+      "verified": "Manufacturer text",
+      "claims": [
+        "Two 22-position headers, USB service connectors and PCB antenna; actual assembly variant must be confirmed."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "esp-v11-mechanical",
+      "publisher": "Espressif",
+      "title": "ESP32-S3-DevKitC-1 dimensions",
+      "url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+      "revision": "1.1, 2022-04-29",
+      "verified": "Downloaded original PDF; visually inspected rendered drawing",
+      "claims": [
+        "PCB callouts 62.74 x 25.40 mm, header pitch 2.54 mm and 1.27 mm side offsets.",
+        "Antenna/module overhang extends outside the 62.74 mm PCB callout; complete assembled bounding box/height/mass are not dimensioned."
+      ],
+      "dxf_url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf",
+      "dxf_status": "Candidate same-stem source URL; not retrieved/verified; use linked manufacturer guide for authoritative source link",
+      "checked_at": "2026-12-01",
+      "retrieved_bytes": 124348,
+      "retrieved_sha256": "9d092400db6f677b491926a07455bec7874054ec65ef6ccbddb6aa7ed3892a17",
+      "archive_status": "Downloaded for inspection in temporary workspace; third-party original not vendored"
+    },
+    {
+      "id": "esp-antenna",
+      "publisher": "Espressif",
+      "title": "ESP32-S3 PCB layout design / antenna placement",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html",
+      "revision": "latest mutable documentation",
+      "verified": "Manufacturer text",
+      "claims": [
+        "Recommends antenna extending beyond base board and at least 15 mm clearance in all directions within final housing; end-product RF test required."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "pi-mechanical",
+      "publisher": "Raspberry Pi",
+      "title": "Zero 2 W mechanical drawing",
+      "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf",
+      "canonical_url": "https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008358-DS-1-raspberry-pi-zero-2-w-mechanical-drawing.pdf",
+      "revision": "RP-008358-DS-1; portal updated 2025-10-06",
+      "verified": "Downloaded original PDF; visually inspected rendered drawing",
+      "claims": [
+        "65 x 30 mm PCB; hole centers 3.5 mm from each corner edge, giving 58 x 23 mm rectangle.",
+        "Ports protrude beyond nominal PCB outline; thickness, hole diameter and populated assembly maximum height are not called out."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_bytes": 163618,
+      "retrieved_sha256": "58a9cb559ec2747af2581b0e0a95890fabc3d2c627c8192b7b485f612345692d",
+      "archive_status": "Downloaded for inspection in temporary workspace; third-party original not vendored"
+    },
+    {
+      "id": "pi-mass",
+      "publisher": "Raspberry Pi",
+      "title": "What can you build with Raspberry Pi Zero?",
+      "url": "https://www.raspberrypi.com/news/what-can-you-build-with-raspberry-pi-zero/",
+      "revision": "Published 2025-11-17",
+      "verified": "Manufacturer editorial specification, not toleranced production drawing",
+      "claims": [
+        "Lists Zero 2 W mass 12 g; header/SD/cable inclusion not defined."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "camera3-product",
+      "publisher": "Raspberry Pi",
+      "title": "Camera Module 3 product specification",
+      "url": "https://www.raspberrypi.com/products/camera-module-3/",
+      "revision": "Current page; standard visible-light candidate, not Wide/NoIR",
+      "verified": "Manufacturer text",
+      "claims": [
+        "Standard 25 x 24 x 11.5 mm; Wide height 12.4 mm; 15-way 1 mm-pitch camera FPC.",
+        "Pi Zero requires a separate compatible Zero camera cable; supplied standard ribbon cannot directly mate."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "camera3-mechanical",
+      "publisher": "Raspberry Pi",
+      "title": "Camera Module 3 Standard mechanical drawing",
+      "url": "https://datasheets.raspberrypi.com/camera/camera-module-3-standard-mechanical-drawing.pdf",
+      "canonical_url": "https://pip-assets.raspberrypi.com/categories/1207-design-files/documents/RP-008153-DS-1-camera-module-3-standard-mechanical-drawing.pdf",
+      "revision": "RP-008153-DS-1; product brief June 2024 states drawing tolerance 0.2 mm",
+      "verified": "Downloaded original PDF; visually inspected rendered drawing",
+      "claims": [
+        "Drawing 25 x 23.862 mm PCB and 11.3 mm depth; four diameter 2.2 mm holes, centers x=2/23 and y=2/14.5 mm from lower-left.",
+        "Standard optical field 66 degrees horizontal, 41 vertical; keep full view cone clear."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_bytes": 949985,
+      "retrieved_sha256": "bde27f5ab38dd46aa05713bbb17c6e8acc4cb1d48ff9109df511256f6fbc66ac",
+      "archive_status": "Downloaded for inspection in temporary workspace; third-party original not vendored"
+    },
+    {
+      "id": "camera3-brief",
+      "publisher": "Raspberry Pi",
+      "title": "Camera Module 3 product brief",
+      "url": "https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf",
+      "revision": "Published June 2024",
+      "verified": "Manufacturer PDF text",
+      "claims": [
+        "Drawing tolerances accurate to 0.2 mm; compatible Pi Zero generations need adapter FPC."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "gnss-overview",
+      "publisher": "SparkFun",
+      "title": "GPS-18037 MAX-M10S hardware overview",
+      "url": "https://docs.sparkfun.com/SparkFun_u-blox_MAX-M10S/hardware_overview/",
+      "revision": "Current guide; board CAD silkscreen v10",
+      "verified": "Manufacturer text",
+      "claims": [
+        "Approximate overall length including SMA 1.74 inches (44.196 mm), width 1.20 inches (30.48 mm); four mounting holes.",
+        "External SMA antenna required; neither breakout mass nor fully populated height is specified here."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "gnss-cad",
+      "publisher": "SparkFun",
+      "title": "MAX-M10S Eagle board source",
+      "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_u-blox_MAX-M10S/main/Hardware/SparkFun%20u-blox%20GNSS%20MAX-M10S.brd",
+      "repository_url": "https://github.com/sparkfun/SparkFun_u-blox_MAX-M10S/tree/main/Hardware",
+      "revision": "Silkscreen v10; Eagle9.6.2; mutable main, no commit pinned",
+      "verified": "Downloaded XML parsed; package and board elements inspected",
+      "claims": [
+        "Board outline 38.1 x 30.48 mm, excluding SMA extension.",
+        "Holes H1-H4 at [35.56,2.54],[2.54,2.54],[2.54,27.94],[35.56,27.94] mm; package drill3.302 mm, hole rectangle33.02 x25.4 mm, keepout ring radius2.794 mm."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_bytes": 291415,
+      "retrieved_sha256": "16289091aeac03e4db08def388cd192408334dce68e4334b51dc68b25a18fcd1",
+      "archive_status": "Downloaded for inspection in temporary workspace; third-party original not vendored"
+    },
+    {
+      "id": "gnss-resources",
+      "publisher": "SparkFun",
+      "title": "MAX-M10S CAD resources",
+      "url": "https://docs.sparkfun.com/SparkFun_u-blox_MAX-M10S/resources_and_going_further/",
+      "revision": "Current resources page, v10 download filename",
+      "verified": "Manufacturer links; CDN PNG/ZIP returned403",
+      "claims": [
+        "Official Eagle ZIP and dimension PNG are linked; GitHub raw Eagle source was accessible."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "antenna14986",
+      "publisher": "SparkFun",
+      "title": "GPS-14986 magnetic GNSS antenna",
+      "url": "https://www.sparkfun.com/gps-gnss-magnetic-mount-antenna-3m-sma.html",
+      "revision": "Current undated product",
+      "verified": "Manufacturer text",
+      "claims": [
+        "Housing50 x38 x17 mm;75 g includes3 m SMA cable;3-5 V LNA.",
+        "Coiled cable envelope/minimum bend radius and any ground plate mass are additional unknowns."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "antenna14987",
+      "publisher": "SparkFun",
+      "title": "GPS-14987 embedded GNSS antenna alternative",
+      "url": "https://www.sparkfun.com/gps-gnss-embedded-antenna-1m-sma.html",
+      "revision": "Current undated product; not selected",
+      "verified": "Manufacturer text",
+      "claims": [
+        "45 x45 x9 mm;45 g includes1 m SMA cable; LNA3.3-15 V, up to35 mA.",
+        "Not a bias/EMI/environment-validated replacement; ground plate size/mass not included."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "pololu2850",
+      "publisher": "Pololu",
+      "title": "D24V25F5 #2850 specs",
+      "url": "https://www.pololu.com/product/2850/specs",
+      "revision": "reg15a /0J8475; current product",
+      "verified": "Manufacturer text",
+      "claims": [
+        "0.7 x0.7 x0.35 inch and2.6 g without optional headers; exact inch conversion17.78 x17.78 x8.89 mm."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "pololu2850-drawing",
+      "publisher": "Pololu",
+      "title": "D24V25Fx dimension diagram and STEP",
+      "url": "https://www.pololu.com/file/0J1414/d24v25fx-step-down-voltage-regulator.pdf",
+      "step_url": "https://www.pololu.com/file/0J1415/d24v25fx-step-down-voltage-regulator.step",
+      "resources_url": "https://www.pololu.com/product/2850/resources",
+      "revision": "Drawing2017-12-19, reg15a",
+      "verified": "Manufacturer PDF text; STEP linked but web fetch timed out",
+      "claims": [
+        "PDF gives rounded17.8 mm sides,2.18 mm mounting holes, drill location tolerance0.1 mm and board edge tolerance0.3 mm.",
+        "Position/orientation of two mounting holes must be visually checked before standoff layout."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "pololu2851",
+      "publisher": "Pololu",
+      "title": "D24V50F5 #2851 specs",
+      "url": "https://www.pololu.com/product/2851/specs",
+      "revision": "reg15d /0J8511; current product",
+      "verified": "Manufacturer text",
+      "claims": [
+        "0.7 x0.8 x0.35 inch and3.0 g without optional headers; exact inch conversion17.78 x20.32 x8.89 mm."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "pololu2851-drawing",
+      "publisher": "Pololu",
+      "title": "D24V50F5 dimension diagram and STEP",
+      "url": "https://www.pololu.com/file/0J1436/d24v50f5-step-down-voltage-regulator-dimensions.pdf",
+      "step_url": "https://www.pololu.com/file/0J1437/d24v50f5-step-down-voltage-regulator.step",
+      "resources_url": "https://www.pololu.com/product/2851/resources",
+      "revision": "Drawing2018-01-02, reg15d",
+      "verified": "Manufacturer PDF text; STEP link present, not imported",
+      "claims": [
+        "PDF gives rounded17.8 x20.3 mm,2.18 mm mounting holes, drill location tolerance0.1 mm and board edge tolerance0.3 mm.",
+        "Position/orientation of two mounting holes must be visually checked before standoff layout."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "cadquery-io",
+      "publisher": "CadQuery project",
+      "title": "Importing and Exporting Files",
+      "url": "https://cadquery.readthedocs.io/en/latest/importexport.html",
+      "revision": "latest mutable docs; execution version must be pinned",
+      "verified": "Official software documentation",
+      "claims": [
+        "Supports STEP/STL and assembly glTF/GLB export; preserve parametric Python source."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "mujoco-mjcf",
+      "publisher": "MuJoCo project",
+      "title": "MJCF XML reference",
+      "url": "https://mujoco.readthedocs.io/en/stable/XMLreference.html",
+      "revision": "stable mutable docs; execution version must be pinned",
+      "verified": "Official software documentation",
+      "claims": [
+        "Declare body inertial properties and simplified collision geometry; a visual mesh alone does not establish physical calibration."
+      ],
+      "checked_at": "2026-12-01",
+      "retrieved_sha256": null
+    },
+    {
+      "id": "petg-prusament",
+      "publisher": "Prusa Polymers",
+      "title": "Prusament PETG technical data sheet",
+      "url": "https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf",
+      "revision": "Filename2021_10; page2; exact document version not yet inspected",
+      "checked_at": "2026-12-01",
+      "verified": "Manufacturer PDF indexed specification; not downloaded in this task",
+      "claims": [
+        "Typical density1.27g/cm3 per ISO1183. Applies to named filament, not all PETG or as-printed bulk/infill density."
+      ],
+      "retrieved_sha256": null
+    }
+  ]
+}

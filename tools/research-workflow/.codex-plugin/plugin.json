@@ -1,0 +1,22 @@
+{
+  "name": "research-workflow",
+  "version": "0.4.0",
+  "description": "Organize engineering research, preserve reproducible experiment notebooks, and build a navigable historical research graph for GitHub Pages.",
+  "author": {
+    "name": "Vehicle Research Project"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Vehicle Research Workflow",
+    "shortDescription": "Research notebooks, evidence and history",
+    "longDescription": "Coordinate lab and documentation work with exact tool versions, pinned evidence, registered notebook pages and a directed research history.",
+    "defaultPrompt": [
+      "Use $research-workflow:research-setup to connect my lab and documentation repositories.",
+      "Use $research-workflow:research-plan to structure the next research stage.",
+      "Use $research-workflow:experiment-notebook to record this simulation and its tool versions.",
+      "Use $research-workflow:research-graph to update the historical research graph.",
+      "Use $research-workflow:pages-curator to organize and validate research pages.",
+      "Use $research-workflow:visual-evidence to capture and validate figures and screenshots for every experiment stage."
+    ]
+  }
+}
