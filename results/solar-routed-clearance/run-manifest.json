@@ -1,0 +1,1617 @@
+{
+  "study_id": "solar-routed-clearance-028",
+  "tools": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "source_snapshot": {
+    "commit": "cd66ba550a02d31703a8947cefb9b8f8503d8df4",
+    "inputs": [
+      {
+        "path": "experiments/solar_revision.py",
+        "sha256": "d8356e77e979f89f2abbc0a16b705ed78e5e9b1f5f4329b07be86558d2b78807"
+      },
+      {
+        "path": "tests/test_solar_revision.py",
+        "sha256": "57ace8d519f99b5e1e81a816f3e7d5f7030daee0214a68c2b64e13e7ddb46c47"
+      },
+      {
+        "path": "experiments/solar_packaging.py",
+        "sha256": "cd9e30dc75fc8ea9b9b520b8eb66ab0204ad6dd8b971d1fa0e5fdf96e82eee67"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "82d828020e95623f580cfe1a498dbd572fe14a472396d4022272661207e3838e"
+      },
+      {
+        "path": "configs/solar/revision-cad-protocol.json",
+        "sha256": "f0daa9c832ec53676b53ead709fccb54796ae6388dcbcfc47ea25dfaab44c2c8"
+      },
+      {
+        "path": "configs/solar/revision-assembly-groups.json",
+        "sha256": "f552d8cd1edfa803761a1d6031da1739729af3fa18a9659882ce668c8e7c14cb"
+      },
+      {
+        "path": "configs/solar/revision-inventory.json",
+        "sha256": "b31bb5c90bf1e9bc3c8fbfe4b6cb483ed389da2f917461138029999c50264da1"
+      },
+      {
+        "path": "configs/solar/revision-inventory.csv",
+        "sha256": "ee5ad2b73020260377bbf9659d2abf3adceff9b5ab801fa11942d3b84bfaf7bc"
+      },
+      {
+        "path": "configs/solar/source-cad/P126_3D.stp",
+        "sha256": "a6aee577dab9c66c5f679ad6f324bc2c45dc0b6d53e6f80dd59b7176f5d505b9"
+      },
+      {
+        "path": "configs/solar/source-cad/P105_3D.stp",
+        "sha256": "831f743c6b58e2dfcb87ec837bc5c392923fef8a57a83069d96f4c5d32b19fe9"
+      },
+      {
+        "path": "research/sources/solar-revision-2026-12-02/maxtena-100-00028-07.pdf",
+        "sha256": "427623de6065df21064304b6dc9d846e623cd1e26f2c2e5ea08a08d16c45d1fb"
+      },
+      {
+        "path": "experiments/solar_revision_clearance.py",
+        "sha256": "772c4b0ca2535e34d11212341d23f2acb6a9485db12bfca60190940bdd8bdb23"
+      },
+      {
+        "path": "tests/test_solar_revision_clearance.py",
+        "sha256": "48425d9f3964ad8ea03744133945a8d51c8a6e5133f3fc4529cfc8f06dae9ce4"
+      },
+      {
+        "path": "configs/solar/clearance-cad-protocol.json",
+        "sha256": "833b506a3ac0b08837c8aff4a3ffbae151e84e58031d9a4f15cd42acbfa4f129"
+      },
+      {
+        "path": "results/solar-service-revision/summary.json",
+        "sha256": "e28e12750d44a1d7dd0f52312a7de240efd9486e58533e33fc375f5949ef9b9a"
+      },
+      {
+        "path": "results/solar-service-revision/run-manifest.json",
+        "sha256": "78e6b9dd3c09019e6eb77980f96851a218d80fd2d2057c85f26b70828980866f"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P126-camera100-upright/report.json",
+        "sha256": "b832a93c70a0a8e157b28747b27667d31ce91add69a767151f6c245c4e2091d4"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P126-camera50-upright/report.json",
+        "sha256": "0a087431307e44cf9be86c8af910bb418d1b03a9d9102e1bcb802a6caf6facfc"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P126-camera100-folded/report.json",
+        "sha256": "a9fa186ce8aa71d9bb8fab673afa85b28b472ff4788096436069015f30e29fbd"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P105-camera100-upright/report.json",
+        "sha256": "2bed66b42ac533a0b1fe3aab83f0a19adedcf0a88c5b82023331154bd11422fd"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P105-camera50-upright/report.json",
+        "sha256": "4be25924e7727eee3e7a07a1097044ee8ba30b09131b4d05e8f7c9b71b8decb9"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P105-camera100-folded/report.json",
+        "sha256": "3f6b8ae48f6013be37ac586d0a7396a4d97bf2912a054b770841cc841b254bc9"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "payload-for-physics.json",
+      "bytes": 145012,
+      "sha256": "2ab9dd7a85a0db7dc3eccaf1a9ff4151dbfe9ffad588565e9322d3b4ebd8f002"
+    },
+    {
+      "path": "revision-P105-camera100-folded/assembly-meshes.json",
+      "bytes": 11249701,
+      "sha256": "2c4dcaf7fb4e20bda89c58b394accd42885449b8e0b51b672642fac3d804f4a4"
+    },
+    {
+      "path": "revision-P105-camera100-folded/assembly.glb",
+      "bytes": 5876456,
+      "sha256": "d02046cec5802400989d5e7c68f0f66eedbd440737c17f4ee485ede191ef827f"
+    },
+    {
+      "path": "revision-P105-camera100-folded/assembly.step",
+      "bytes": 3568852,
+      "sha256": "4138b87a685bbdfe53ed0632dead35dd094ea8e0d8fd5e5e0b99cac9b4334e85"
+    },
+    {
+      "path": "revision-P105-camera100-folded/base.step",
+      "bytes": 221939,
+      "sha256": "5b3049902d0698b001d124b3dfb54b17915c0227cb652d433dae2efcdd08bb2e"
+    },
+    {
+      "path": "revision-P105-camera100-folded/base.stl",
+      "bytes": 12884,
+      "sha256": "b0c11c922aaf424ae4968ddb189d5d1dc1f46683a1385450e4536f93e4426b31"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-corner-left.step",
+      "bytes": 30787,
+      "sha256": "2ed9a0e5221f772e4f97ff82e159e6073ffbb70f36507b9513b5832001e3a993"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-corner-left.stl",
+      "bytes": 54084,
+      "sha256": "327d83063bb2f78cb6b681ef11d643fa9ec7b2601a97043d91a8b85704b04cfd"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-corner-right.step",
+      "bytes": 30791,
+      "sha256": "73cc1086e605ad42734430bdc6b57a7f7a6b22f006ddfee45cd56fce2bfa6efd"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-corner-right.stl",
+      "bytes": 54084,
+      "sha256": "4ed2ef5f4342fc0fcb241a873b7b555751b11d68cbce8c91a50c60a2e36ab69c"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-frame-crossbar.step",
+      "bytes": 12011,
+      "sha256": "740b309b296a6c0694ee33db6b9a47f8bb8a7efd52abdca31e08303d3af37153"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-frame-left.step",
+      "bytes": 12028,
+      "sha256": "52f6eb36719d9bf9842a66c47de4c77d3d4e2fabb56bb4aadedfa5bd620c940a"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-frame-right.step",
+      "bytes": 12034,
+      "sha256": "72966e54923592fc1a1fe01c5a568725508cdc1cbdc6b52c1ea313f735c3167c"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-hinge-post-left.step",
+      "bytes": 67409,
+      "sha256": "866520c71f14c7db5365666ee73e0d9fe7f15b86213d81a5895e54e42ee2dccf"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-hinge-post-left.stl",
+      "bytes": 110784,
+      "sha256": "7c082d829d5709a071c8f6733e24d44e2c0081124916cd909870f3e16070fb3a"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-hinge-post-right.step",
+      "bytes": 67401,
+      "sha256": "57116bb5943b40b4ee66b9080501883932ddab8e8103d3470a1f7da62305eaac"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-hinge-post-right.stl",
+      "bytes": 110784,
+      "sha256": "3458563ddd1f5d35f60784e7951ba7f2d5df716b48293e8284f45b20f719ed9a"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-outrigger-left.step",
+      "bytes": 17693,
+      "sha256": "51223ce4dba150ad4dbb2d01c557d49d3899b7f955c87e9ec3705c9ea041328e"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-outrigger-left.stl",
+      "bytes": 684,
+      "sha256": "e22d5c04f56433e536156053bf344a78133edd0b35f443ae0bb8aa5c9b226335"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-outrigger-right.step",
+      "bytes": 17702,
+      "sha256": "9f294f8542ddd07213d5ff9a479ec603dc9e84677773304409737836caca7dfa"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-outrigger-right.stl",
+      "bytes": 684,
+      "sha256": "ea7d58af0d7a939f82bee8a98f0503c35368bcc70cf4d0b080319f02ddd5ddd3"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-pitch-slot-bracket-0.step",
+      "bytes": 32993,
+      "sha256": "ec73b75eaf0491068894e5b359783a5fbe563b9882b48964cf9d90da26154ccd"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-pitch-slot-bracket-0.stl",
+      "bytes": 1684,
+      "sha256": "63d368b1ea50d00f3085cc6592dd6721b08d6d9071c84bcf5ea341f5548c1696"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-pitch-slot-bracket-1.step",
+      "bytes": 32993,
+      "sha256": "9a769ca0a92dc2fe5b0e5c8f7df45bdec0d006ab60a0156ab20baff3eef26ca0"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-pitch-slot-bracket-1.stl",
+      "bytes": 1684,
+      "sha256": "5e8cf8b6163ee68bb8c3526f4af27557263955ed5c4e25641b2bac46a1be9428"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-rear-empty-mount.step",
+      "bytes": 74573,
+      "sha256": "0bd2e04f288b77bca213b0e7208ef67667ca49bde342f47a1fd7f862b00bf6ec"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-rear-empty-mount.stl",
+      "bytes": 3884,
+      "sha256": "9536a8610e6135188d4582bc74e561aa02b9b5e4f4b822afd73262f85214de5a"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-rotating-collar-left.step",
+      "bytes": 119289,
+      "sha256": "cd935724be65fc7ee1be98cf408e0f9e3829d75f74bc5d765d1baa52faf40bcd"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-rotating-collar-left.stl",
+      "bytes": 122284,
+      "sha256": "88b3562f52d9b83dedf27704a4056a49c2b0b3cdbcf9d3fad0fa173df69bfede"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-rotating-collar-right.step",
+      "bytes": 119326,
+      "sha256": "eb3566b104a069c7b979ef240d27d81e0fd62d76ef1c5c24848d04ab061bcdd1"
+    },
+    {
+      "path": "revision-P105-camera100-folded/camera-rotating-collar-right.stl",
+      "bytes": 122284,
+      "sha256": "8dd4325afab5ad9972f998992fa642ceb32523da6fe21d4bad88a342a5d6046e"
+    },
+    {
+      "path": "revision-P105-camera100-folded/chassis-mount-1.step",
+      "bytes": 45259,
+      "sha256": "d5a8aa8923c2c951d6e92581e1a86bc988290a8b9e86f5ef710f2912c841569d"
+    },
+    {
+      "path": "revision-P105-camera100-folded/chassis-mount-1.stl",
+      "bytes": 2684,
+      "sha256": "28d24219a49ab0d408e30ab02082866dad512f34f70624dbad34f6370466b71b"
+    },
+    {
+      "path": "revision-P105-camera100-folded/chassis-mount-2.step",
+      "bytes": 45333,
+      "sha256": "2742734cfb8173473b8276717c71d58778cd7002ab99b1b866f8e1d70d25f058"
+    },
+    {
+      "path": "revision-P105-camera100-folded/chassis-mount-2.stl",
+      "bytes": 2684,
+      "sha256": "dfc470e518f49c2767bd225ea6bf88954ae929228461a48e470e2f1e3636c661"
+    },
+    {
+      "path": "revision-P105-camera100-folded/component-ledger.csv",
+      "bytes": 50504,
+      "sha256": "9bfc47ac14b7ca104f8affe6dc6f78bf3f2251cdaa090ed6eff443181075476f"
+    },
+    {
+      "path": "revision-P105-camera100-folded/component-ledger.json",
+      "bytes": 113498,
+      "sha256": "a58cca5362e2e7a95d839859b431703772753b8c407ef017358aaa3445a34f01"
+    },
+    {
+      "path": "revision-P105-camera100-folded/dimensions-top.svg",
+      "bytes": 4937,
+      "sha256": "2be18e26ab40a4b1c7ad2ddfdf54f758cee5ebbebfcb569eb0b604a69555cd56"
+    },
+    {
+      "path": "revision-P105-camera100-folded/export-coordinates.json",
+      "bytes": 6380,
+      "sha256": "98d4c9eb14660938b2855f2c5444f7b35d62634cc895817b8b1da78d0eb0638f"
+    },
+    {
+      "path": "revision-P105-camera100-folded/gnss-stalk-bracket.step",
+      "bytes": 41267,
+      "sha256": "0c8fdf9e7be246d253ab7a9eeaa523c883acde1f0793f5ff27aed34e09fa6a41"
+    },
+    {
+      "path": "revision-P105-camera100-folded/gnss-stalk-bracket.stl",
+      "bytes": 77084,
+      "sha256": "fa8fa44ab696c96f0f0b067b7d10de669ab92fccf386964749eab803e25d9ea5"
+    },
+    {
+      "path": "revision-P105-camera100-folded/lid.step",
+      "bytes": 75411,
+      "sha256": "37a42d9ae8d897b87ac8373ebc5b45c1e6e65a467b8db259ff7c329487c1244f"
+    },
+    {
+      "path": "revision-P105-camera100-folded/lid.stl",
+      "bytes": 4084,
+      "sha256": "3cbd8740e41b0e54d9157947ea17b68835bc1228ac9f0b36512a5cb25c0bf102"
+    },
+    {
+      "path": "revision-P105-camera100-folded/panel-support-1.step",
+      "bytes": 17668,
+      "sha256": "cc0eaa0db87e5b3ea3a7361c4e610c1b252ddbffcaca6cfae09a6e267e2c30aa"
+    },
+    {
+      "path": "revision-P105-camera100-folded/panel-support-1.stl",
+      "bytes": 684,
+      "sha256": "3424fb6c56ead2d3267638f44fe6509198100c96f626ffbbb2ca648b2e00eaa2"
+    },
+    {
+      "path": "revision-P105-camera100-folded/panel-support-2.step",
+      "bytes": 17669,
+      "sha256": "23708c8076578e422b22ed83afe43edca2b9d97737ff21e64d28e66ce086f1bd"
+    },
+    {
+      "path": "revision-P105-camera100-folded/panel-support-2.stl",
+      "bytes": 684,
+      "sha256": "a4a15d3e322bb26ee28b59870b9b449b79df416b028261a0178815c18e927837"
+    },
+    {
+      "path": "revision-P105-camera100-folded/payload-for-physics.json",
+      "bytes": 143359,
+      "sha256": "0e86a5d26ec4e0868d6e0de344be07dfb46d89e47077d8a316925a220a33841a"
+    },
+    {
+      "path": "revision-P105-camera100-folded/report.json",
+      "bytes": 239728,
+      "sha256": "df7a766f5197909c4c830858d4ceff3608339d2da7fab251ba1b6d2e5037f070"
+    },
+    {
+      "path": "revision-P105-camera100-folded/tray.step",
+      "bytes": 45681,
+      "sha256": "0962eb814294823890ae390e7061b62a3d6e4b62d303bbb01b313ebac9dfb333"
+    },
+    {
+      "path": "revision-P105-camera100-folded/tray.stl",
+      "bytes": 2484,
+      "sha256": "08c5e12bde9cfa9e28383ffeff01149fb5a670f6db1db36a51bd6dd4ba4f974a"
+    },
+    {
+      "path": "revision-P105-camera100-upright/assembly-meshes.json",
+      "bytes": 10426131,
+      "sha256": "86a09f6138c92218b5d4e2e840880aaedf7718a37b2d2d599375b4abbbacc059"
+    },
+    {
+      "path": "revision-P105-camera100-upright/assembly.glb",
+      "bytes": 5478932,
+      "sha256": "4605c34bc3853527b7ca3c9c25139b01937617c0cb9a3f7b6133512693b082ef"
+    },
+    {
+      "path": "revision-P105-camera100-upright/assembly.step",
+      "bytes": 3532981,
+      "sha256": "e01aa09595b16b150e25ef15436b0207b75f699bc3a46ddeba3cc1d5b47bd4f7"
+    },
+    {
+      "path": "revision-P105-camera100-upright/base.step",
+      "bytes": 221939,
+      "sha256": "f70e1ecc6a8d95eaba0de06cd7c7fa3e45b9ed0b88cc8f3033779ab4d9ec703e"
+    },
+    {
+      "path": "revision-P105-camera100-upright/base.stl",
+      "bytes": 12884,
+      "sha256": "b0c11c922aaf424ae4968ddb189d5d1dc1f46683a1385450e4536f93e4426b31"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-corner-left.step",
+      "bytes": 28532,
+      "sha256": "85a90ec351f7d6494812ad56b862ce63081465a329d50a7335c5d305d9ba2df8"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-corner-left.stl",
+      "bytes": 54084,
+      "sha256": "1c3b8c743a8b525e17e8f58aeb58e8c5a25c1d6c0f4473fe2317c637100ce6fe"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-corner-right.step",
+      "bytes": 28533,
+      "sha256": "381955c6c1321b1ba3ed3936c6a5540e252a63b2eb13e9b715ef40ff121242e5"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-corner-right.stl",
+      "bytes": 54084,
+      "sha256": "67f4d8689d086c390b7d334c26c43f7d31c53dd8a44700c0b2ac792718338794"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-frame-crossbar.step",
+      "bytes": 11993,
+      "sha256": "bb57ff57c0d5c1977f52148a1a9e8ad6599107eabdbcb24483404799490f5763"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-frame-left.step",
+      "bytes": 11962,
+      "sha256": "6ec1cca93e09c0631d59ef725adcc7e90e616d71a0bacd0f3fe05f78d71ec7a0"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-frame-right.step",
+      "bytes": 11968,
+      "sha256": "b6d5c3033332e6fe740a35914891671a42f275713dac8d698c8787c269c8dae0"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-hinge-post-left.step",
+      "bytes": 67409,
+      "sha256": "6cd6d99aeb4f6b4a11f509bc0466035ff299d16555a1be368ca06fcfb24bee06"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-hinge-post-left.stl",
+      "bytes": 110784,
+      "sha256": "7c082d829d5709a071c8f6733e24d44e2c0081124916cd909870f3e16070fb3a"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-hinge-post-right.step",
+      "bytes": 67401,
+      "sha256": "0b361c1085b987aff82490ef99f843299b61f4240c473a589465cf92e14e4240"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-hinge-post-right.stl",
+      "bytes": 110784,
+      "sha256": "3458563ddd1f5d35f60784e7951ba7f2d5df716b48293e8284f45b20f719ed9a"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-outrigger-left.step",
+      "bytes": 17693,
+      "sha256": "fc1f3b2d3b10156ca3f7536bd47177c0fdbfd2dcaa2d2688526e09a38c45af42"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-outrigger-left.stl",
+      "bytes": 684,
+      "sha256": "e22d5c04f56433e536156053bf344a78133edd0b35f443ae0bb8aa5c9b226335"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-outrigger-right.step",
+      "bytes": 17702,
+      "sha256": "3dbc6cc7c7dec42690720965a343e002472dfb5eb2516f33902e23c103ca3941"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-outrigger-right.stl",
+      "bytes": 684,
+      "sha256": "ea7d58af0d7a939f82bee8a98f0503c35368bcc70cf4d0b080319f02ddd5ddd3"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-pitch-slot-bracket-0.step",
+      "bytes": 30708,
+      "sha256": "987793956f5a3a073b5d2b814124b1f8e94d8abdd263bafa845258b851897517"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-pitch-slot-bracket-0.stl",
+      "bytes": 1684,
+      "sha256": "47f439c958f580dbeb0d8efae1f3ac2e6319b9a4889cf80e34a941dcd30d2687"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-pitch-slot-bracket-1.step",
+      "bytes": 30708,
+      "sha256": "75dde2c0c7ed581681b4d21a6eb44d1f1cb9341eee6abaae6f1f3a0d16e59be6"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-pitch-slot-bracket-1.stl",
+      "bytes": 1684,
+      "sha256": "acd7dd3a424a3c2f50819814c224a8eb8e033fc6eb74286cad94c137c56fd9a6"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-rear-empty-mount.step",
+      "bytes": 73255,
+      "sha256": "362d8ffc85645d21878f77576d466ea5a7ef60ddacb14cf6787c0b0d135daada"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-rear-empty-mount.stl",
+      "bytes": 3884,
+      "sha256": "6724344a02eb269d0b520405f5557f923123e4c994ab2ba963b42fb7f4261e3d"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-rotating-collar-left.step",
+      "bytes": 116930,
+      "sha256": "3676a50d6582819339d4bc0f8544058bf91d2ac6bbc2ce660f9733f587d0799b"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-rotating-collar-left.stl",
+      "bytes": 122284,
+      "sha256": "3c67608cb88b1a7de7b70ae6b57d624127090ed036b35615a6f8584e87982714"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-rotating-collar-right.step",
+      "bytes": 116964,
+      "sha256": "803fb4812fc2e01705a309dfdcbd796e101bc0fd7782f30d294f25c4421e9276"
+    },
+    {
+      "path": "revision-P105-camera100-upright/camera-rotating-collar-right.stl",
+      "bytes": 122284,
+      "sha256": "d6d4b9c0c51915d4cd00884528cc6a9d5e72db5398911b896ddf29cdc93a19b1"
+    },
+    {
+      "path": "revision-P105-camera100-upright/chassis-mount-1.step",
+      "bytes": 45259,
+      "sha256": "a0a2ea66a0d52bf4f1e78c8b788ffc50c5353e0d38ce5f324d164f1afe338b60"
+    },
+    {
+      "path": "revision-P105-camera100-upright/chassis-mount-1.stl",
+      "bytes": 2684,
+      "sha256": "28d24219a49ab0d408e30ab02082866dad512f34f70624dbad34f6370466b71b"
+    },
+    {
+      "path": "revision-P105-camera100-upright/chassis-mount-2.step",
+      "bytes": 45333,
+      "sha256": "2dcf5480dfd6c9096d4225e72384db34bde9c31b91f0b795b58dea3805d6c483"
+    },
+    {
+      "path": "revision-P105-camera100-upright/chassis-mount-2.stl",
+      "bytes": 2684,
+      "sha256": "dfc470e518f49c2767bd225ea6bf88954ae929228461a48e470e2f1e3636c661"
+    },
+    {
+      "path": "revision-P105-camera100-upright/component-ledger.csv",
+      "bytes": 50507,
+      "sha256": "de0dd10f50fffad234495637e131dcc61fd83851731077d689e7a3b98efecbae"
+    },
+    {
+      "path": "revision-P105-camera100-upright/component-ledger.json",
+      "bytes": 113501,
+      "sha256": "c75596c54c105925236e0a3fceb2a3b777cd5a0ba3a5066e7b16a00bcdf31ec3"
+    },
+    {
+      "path": "revision-P105-camera100-upright/dimensions-top.svg",
+      "bytes": 5128,
+      "sha256": "90b7236de27b8cb53bff0418ed668149a73a8a9c61605dd210efcdc2ca31866b"
+    },
+    {
+      "path": "revision-P105-camera100-upright/export-coordinates.json",
+      "bytes": 6611,
+      "sha256": "f61b8d9d8e96317335a7108d60471f14db4e0338991c0b32ee1bc5c8a2febb68"
+    },
+    {
+      "path": "revision-P105-camera100-upright/gnss-stalk-bracket.step",
+      "bytes": 41267,
+      "sha256": "e3d1ffc4599746ace01226ead00f19f833b947d3d7c411e8ff74e9799aa47368"
+    },
+    {
+      "path": "revision-P105-camera100-upright/gnss-stalk-bracket.stl",
+      "bytes": 77084,
+      "sha256": "fa8fa44ab696c96f0f0b067b7d10de669ab92fccf386964749eab803e25d9ea5"
+    },
+    {
+      "path": "revision-P105-camera100-upright/lid.step",
+      "bytes": 75411,
+      "sha256": "99c2316a3199a57c9d716071a1b9947a41ee684ba951a532cdf7c82a2aaee76a"
+    },
+    {
+      "path": "revision-P105-camera100-upright/lid.stl",
+      "bytes": 4084,
+      "sha256": "3cbd8740e41b0e54d9157947ea17b68835bc1228ac9f0b36512a5cb25c0bf102"
+    },
+    {
+      "path": "revision-P105-camera100-upright/panel-support-1.step",
+      "bytes": 17668,
+      "sha256": "0ea0a3a70107a9ccc6116d57e1d4f308099709fbfa879bbc1b32535311e365a0"
+    },
+    {
+      "path": "revision-P105-camera100-upright/panel-support-1.stl",
+      "bytes": 684,
+      "sha256": "3424fb6c56ead2d3267638f44fe6509198100c96f626ffbbb2ca648b2e00eaa2"
+    },
+    {
+      "path": "revision-P105-camera100-upright/panel-support-2.step",
+      "bytes": 17669,
+      "sha256": "ebfd332f8474377fcca2e8bbcc246d62e77dd7d6fa41f94e4fba1f2f92bc7bea"
+    },
+    {
+      "path": "revision-P105-camera100-upright/panel-support-2.stl",
+      "bytes": 684,
+      "sha256": "a4a15d3e322bb26ee28b59870b9b449b79df416b028261a0178815c18e927837"
+    },
+    {
+      "path": "revision-P105-camera100-upright/payload-for-physics.json",
+      "bytes": 143169,
+      "sha256": "4a62558e508a859b716440bd23cfa43c86b3ef36878895b8e8b2bf8ff0df1317"
+    },
+    {
+      "path": "revision-P105-camera100-upright/report.json",
+      "bytes": 236337,
+      "sha256": "44396d2ce91ff2a5baca16d30e86de8323585c5e60b5e6503ecf82b533b5c167"
+    },
+    {
+      "path": "revision-P105-camera100-upright/tray.step",
+      "bytes": 45681,
+      "sha256": "f0b70a54583d21a771c12b43be7b1d2c8120965e5d93ac58f229b3bd20c31740"
+    },
+    {
+      "path": "revision-P105-camera100-upright/tray.stl",
+      "bytes": 2484,
+      "sha256": "08c5e12bde9cfa9e28383ffeff01149fb5a670f6db1db36a51bd6dd4ba4f974a"
+    },
+    {
+      "path": "revision-P105-camera50-upright/assembly-meshes.json",
+      "bytes": 9994053,
+      "sha256": "a3b562b83b2d1b2ae44172a2e30b06356bf9a6de9d72b0abc91825f3ccbf2510"
+    },
+    {
+      "path": "revision-P105-camera50-upright/assembly.glb",
+      "bytes": 5311204,
+      "sha256": "3ca9e75cb1f3ad3847ccbd8148b1ec781c8b16d51d3d67a96b74f3098600a441"
+    },
+    {
+      "path": "revision-P105-camera50-upright/assembly.step",
+      "bytes": 3551780,
+      "sha256": "e19cb3d32450707b48a55dbbc40f6fdacbbf7d3a250cbae7c34a7f04c9a1d25f"
+    },
+    {
+      "path": "revision-P105-camera50-upright/base.step",
+      "bytes": 221939,
+      "sha256": "9d4d8a16b9a50847de7e10d9ef196291d5f188a7e80120379731829106cb63b9"
+    },
+    {
+      "path": "revision-P105-camera50-upright/base.stl",
+      "bytes": 12884,
+      "sha256": "b0c11c922aaf424ae4968ddb189d5d1dc1f46683a1385450e4536f93e4426b31"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-corner-left.step",
+      "bytes": 28719,
+      "sha256": "63bb0870acb7422750339aea4a8b50da16080741ada1163185eb2408d432338b"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-corner-left.stl",
+      "bytes": 54084,
+      "sha256": "e61b4ecb58f4576486dcb8d60a2f60189472a9ab142ecb09242a300dbd1dac30"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-corner-right.step",
+      "bytes": 28714,
+      "sha256": "02d9a9f84038af408371f5041f50853ba35f8cea3790d994ca18b7c59aef1ebc"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-corner-right.stl",
+      "bytes": 54084,
+      "sha256": "1e24fe1c99b56b0f958359610bcd3861229e7dfafaf391da24af3f17469fda34"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-frame-crossbar.step",
+      "bytes": 11993,
+      "sha256": "d4dd9bc3eca7a13d5c5f1a05b8e4d0d9707a332fbe203497129779dc1a2c50ab"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-frame-left.step",
+      "bytes": 11955,
+      "sha256": "32597d7b2b9abf58ab50f3b269c88f69706eaa18f06799b1f652c98ca638ac5c"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-frame-right.step",
+      "bytes": 11961,
+      "sha256": "d4f5ebc9d79d4b291b0e1ef5fd10be6e9376825203268c787c81f3f7c8e1ce79"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-hinge-post-left.step",
+      "bytes": 67409,
+      "sha256": "2870ce140141318f50a1dbcaccf08fe76081612658d29b30224700756475f103"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-hinge-post-left.stl",
+      "bytes": 110784,
+      "sha256": "7c082d829d5709a071c8f6733e24d44e2c0081124916cd909870f3e16070fb3a"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-hinge-post-right.step",
+      "bytes": 67401,
+      "sha256": "ad9caf5009a69f1e7441ef9d4836fa4b4b318fa6010cf5e4071d1359f1429a60"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-hinge-post-right.stl",
+      "bytes": 110784,
+      "sha256": "3458563ddd1f5d35f60784e7951ba7f2d5df716b48293e8284f45b20f719ed9a"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-outrigger-left.step",
+      "bytes": 17693,
+      "sha256": "83f5ff5a7f81bd591b10751b905415ad69323815314371ebf5c593d38e99a32e"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-outrigger-left.stl",
+      "bytes": 684,
+      "sha256": "e22d5c04f56433e536156053bf344a78133edd0b35f443ae0bb8aa5c9b226335"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-outrigger-right.step",
+      "bytes": 17702,
+      "sha256": "9d3f28afc7e10c19b13564ab078a8ee5257f6bbaf663084b3581a07dae68f4c2"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-outrigger-right.stl",
+      "bytes": 684,
+      "sha256": "ea7d58af0d7a939f82bee8a98f0503c35368bcc70cf4d0b080319f02ddd5ddd3"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-pitch-slot-bracket-0.step",
+      "bytes": 30708,
+      "sha256": "036f6a50f9ad234dd1c0269c80a42178fd371b1585b8db8c5f575af47da3286c"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-pitch-slot-bracket-0.stl",
+      "bytes": 1684,
+      "sha256": "6d6cb831a03a4a94dcd28244e7eebcbe9a73318961ca48c174de6f600a304624"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-pitch-slot-bracket-1.step",
+      "bytes": 30708,
+      "sha256": "c02732da8589590efca09cd374548b16586da4f7bd4454b238bbb6b50d877004"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-pitch-slot-bracket-1.stl",
+      "bytes": 1684,
+      "sha256": "211112503b8d4a0a3c7e08f18e200727f6e22eca5ae07bbd03b89aaba783917b"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-rear-empty-mount.step",
+      "bytes": 73255,
+      "sha256": "dadf2b9326c16ef88b850a11ec88e1645bf9436f0c84b162f66718b490f671dd"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-rear-empty-mount.stl",
+      "bytes": 3884,
+      "sha256": "97cc79925c2518c8314b86ce3bd62949720bec3d3e7dd0dbd9732abe866d0c1e"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-rotating-collar-left.step",
+      "bytes": 116930,
+      "sha256": "97a9c9abe19df062eb75d5561e2cec63d3e0f4123c405cdab6fd9f90c526d4e4"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-rotating-collar-left.stl",
+      "bytes": 122284,
+      "sha256": "3c67608cb88b1a7de7b70ae6b57d624127090ed036b35615a6f8584e87982714"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-rotating-collar-right.step",
+      "bytes": 116964,
+      "sha256": "356d58a9e1474bbcd3e818740b7f519396bce02d086b98e565d7dd974348b0d1"
+    },
+    {
+      "path": "revision-P105-camera50-upright/camera-rotating-collar-right.stl",
+      "bytes": 122284,
+      "sha256": "d6d4b9c0c51915d4cd00884528cc6a9d5e72db5398911b896ddf29cdc93a19b1"
+    },
+    {
+      "path": "revision-P105-camera50-upright/chassis-mount-1.step",
+      "bytes": 45259,
+      "sha256": "206b9374b706c0bac3c405487c5720ed1a07782ac5a1c3c9e140a9cc7f746672"
+    },
+    {
+      "path": "revision-P105-camera50-upright/chassis-mount-1.stl",
+      "bytes": 2684,
+      "sha256": "28d24219a49ab0d408e30ab02082866dad512f34f70624dbad34f6370466b71b"
+    },
+    {
+      "path": "revision-P105-camera50-upright/chassis-mount-2.step",
+      "bytes": 45333,
+      "sha256": "b41a068a5613ec10c328037623418ac501f8f09625338e2d75bd6f8a2a67942f"
+    },
+    {
+      "path": "revision-P105-camera50-upright/chassis-mount-2.stl",
+      "bytes": 2684,
+      "sha256": "dfc470e518f49c2767bd225ea6bf88954ae929228461a48e470e2f1e3636c661"
+    },
+    {
+      "path": "revision-P105-camera50-upright/component-ledger.csv",
+      "bytes": 50517,
+      "sha256": "252ede6bccea88d6e2458fbd2a10cbb8c79c78e03ca84c0e52bfa8a4878a1453"
+    },
+    {
+      "path": "revision-P105-camera50-upright/component-ledger.json",
+      "bytes": 113511,
+      "sha256": "6dc7c60f1dbae2271e95f72a787912ca8f78875fde5b27c82cb4e5fb15248f2e"
+    },
+    {
+      "path": "revision-P105-camera50-upright/dimensions-top.svg",
+      "bytes": 5101,
+      "sha256": "7449e45592451cd51a3d76f2ea72471fc4c87bcc5d9c7b5edc6887502696da8b"
+    },
+    {
+      "path": "revision-P105-camera50-upright/export-coordinates.json",
+      "bytes": 6611,
+      "sha256": "ee830066bf22ae0d0d3697a9765a4aa328306b75089a11925489bfbe610e150c"
+    },
+    {
+      "path": "revision-P105-camera50-upright/gnss-stalk-bracket.step",
+      "bytes": 41267,
+      "sha256": "5db71a2495fee5a3690ac40f7d5daffb4fe0390583e7dfe8edbcc35c8fc5df77"
+    },
+    {
+      "path": "revision-P105-camera50-upright/gnss-stalk-bracket.stl",
+      "bytes": 77084,
+      "sha256": "fa8fa44ab696c96f0f0b067b7d10de669ab92fccf386964749eab803e25d9ea5"
+    },
+    {
+      "path": "revision-P105-camera50-upright/lid.step",
+      "bytes": 75411,
+      "sha256": "9777024ecde8c74f0d4cdebbc798165f0eb16a4dd91f6ac97b359cd7cdadf651"
+    },
+    {
+      "path": "revision-P105-camera50-upright/lid.stl",
+      "bytes": 4084,
+      "sha256": "3cbd8740e41b0e54d9157947ea17b68835bc1228ac9f0b36512a5cb25c0bf102"
+    },
+    {
+      "path": "revision-P105-camera50-upright/panel-support-1.step",
+      "bytes": 17668,
+      "sha256": "5f19c23129ac25b20854ca1a98ec217c75182764c820d8e8bbab7398ffe86467"
+    },
+    {
+      "path": "revision-P105-camera50-upright/panel-support-1.stl",
+      "bytes": 684,
+      "sha256": "3424fb6c56ead2d3267638f44fe6509198100c96f626ffbbb2ca648b2e00eaa2"
+    },
+    {
+      "path": "revision-P105-camera50-upright/panel-support-2.step",
+      "bytes": 17669,
+      "sha256": "bd78410d29f47a0d2aae9bfd54c9f5caf708006dc55dbeb300a67984fcdbb661"
+    },
+    {
+      "path": "revision-P105-camera50-upright/panel-support-2.stl",
+      "bytes": 684,
+      "sha256": "a4a15d3e322bb26ee28b59870b9b449b79df416b028261a0178815c18e927837"
+    },
+    {
+      "path": "revision-P105-camera50-upright/payload-for-physics.json",
+      "bytes": 143118,
+      "sha256": "11523d0e3fb36a0cbb0b1bddf5c35028903759c63793fc6861cfe5bf4457ac96"
+    },
+    {
+      "path": "revision-P105-camera50-upright/report.json",
+      "bytes": 239330,
+      "sha256": "c18b65549b6c6a15adfa571f07c1c8987a9f95c98fb41763a0af7c6625095726"
+    },
+    {
+      "path": "revision-P105-camera50-upright/tray.step",
+      "bytes": 45681,
+      "sha256": "4da67c2a221f665e83125148accac55e098252d0a94f6388226d0131758c5590"
+    },
+    {
+      "path": "revision-P105-camera50-upright/tray.stl",
+      "bytes": 2484,
+      "sha256": "08c5e12bde9cfa9e28383ffeff01149fb5a670f6db1db36a51bd6dd4ba4f974a"
+    },
+    {
+      "path": "revision-P126-camera100-folded/assembly-meshes.json",
+      "bytes": 10796990,
+      "sha256": "2ea521b72626fbadb2b0b83ec07ca8267787f6b22d98f3ea09088aa1e3a60e9a"
+    },
+    {
+      "path": "revision-P126-camera100-folded/assembly.glb",
+      "bytes": 5700796,
+      "sha256": "62c95d35273abc6c6cc9b80d38bf29897ce536ed787c13ece51d403d8077ff47"
+    },
+    {
+      "path": "revision-P126-camera100-folded/assembly.step",
+      "bytes": 3689945,
+      "sha256": "fabfa4b5e7d810b6cd4e5c72f19ba0a46767b4e29be8064d07ad08467ed6a3c1"
+    },
+    {
+      "path": "revision-P126-camera100-folded/base.step",
+      "bytes": 221939,
+      "sha256": "742faedfd56745052cf6d39e894aff245426d47d7507240d8cb120326d471e1f"
+    },
+    {
+      "path": "revision-P126-camera100-folded/base.stl",
+      "bytes": 12884,
+      "sha256": "b0c11c922aaf424ae4968ddb189d5d1dc1f46683a1385450e4536f93e4426b31"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-corner-left.step",
+      "bytes": 30728,
+      "sha256": "570da30eb39056e226eb5fed00acf36189515bae95cb78a2d59048fe7b1c9cb3"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-corner-left.stl",
+      "bytes": 54084,
+      "sha256": "ccd0925e16ca1367f675ebbdaa155103ec23c31b4914b253c67034f9a25c51b6"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-corner-right.step",
+      "bytes": 30791,
+      "sha256": "4d3fd6ecad6c45998237b4001a48ca1af7bd44f24dae5debfc17a1868634aea9"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-corner-right.stl",
+      "bytes": 54084,
+      "sha256": "190f54e6ee9bf534996b1239f62f48799dda0565c743727f5710943e6c4e1b05"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-frame-crossbar.step",
+      "bytes": 12009,
+      "sha256": "29e7fa5ca0f3912adadd394d6daf7300c1d8b0d3e0503177cfa445d76d78585c"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-frame-left.step",
+      "bytes": 12094,
+      "sha256": "8c8e85724503bfdea07ad84b556acc356915644092e58aafffde33f2a29e4226"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-frame-right.step",
+      "bytes": 12034,
+      "sha256": "e7a8776cad8e89a138458e3c84dfcd041490869f116cfa4605c4361afc0fcd59"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-hinge-post-left.step",
+      "bytes": 67280,
+      "sha256": "2da2b619b5664abfae5f0deb6408108ca0b16f3d86a6da50ed3d2b394cfde3fc"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-hinge-post-left.stl",
+      "bytes": 110784,
+      "sha256": "c4aa1b4b1b79a21dd79019f77e537fc3dbebafe33070d898a21c362d65c4481e"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-hinge-post-right.step",
+      "bytes": 67402,
+      "sha256": "ff1ac2003bed7875f3512ca474a994e254f0d5390f3ea263cc8782cae3ba36ec"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-hinge-post-right.stl",
+      "bytes": 110784,
+      "sha256": "bc20df17d4eafb79b0f1dcb0311af65fd56efff8f68207668e2017bad47663ca"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-outrigger-left.step",
+      "bytes": 17692,
+      "sha256": "037905671792eef255ef982d8518766800b51b77264f2a7dc7f9cf23744a099c"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-outrigger-left.stl",
+      "bytes": 684,
+      "sha256": "48402519ef80e539906459f09e5d039d6ff79f10e5e3b75705f31bcb3daf277f"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-outrigger-right.step",
+      "bytes": 17702,
+      "sha256": "9335decd86ba5f9ae3914721a7faf2b59859ed48614d4703dcc126b42bbbd6c5"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-outrigger-right.stl",
+      "bytes": 684,
+      "sha256": "47c8b07629ae95873c7b5d6fc28b1cedbf2037f023202c94b2d98aa5750f5e07"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-pitch-slot-bracket-0.step",
+      "bytes": 32993,
+      "sha256": "c9c18c4ef79b5251ed52265893d9e19cf92d5e63cc3179402f3d3dc82e55a21c"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-pitch-slot-bracket-0.stl",
+      "bytes": 1684,
+      "sha256": "63d368b1ea50d00f3085cc6592dd6721b08d6d9071c84bcf5ea341f5548c1696"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-pitch-slot-bracket-1.step",
+      "bytes": 32993,
+      "sha256": "b1eccd8628ed01717c66cfebadb588d94f84e88ab0decb0c6643f13d550a6412"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-pitch-slot-bracket-1.stl",
+      "bytes": 1684,
+      "sha256": "5e8cf8b6163ee68bb8c3526f4af27557263955ed5c4e25641b2bac46a1be9428"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-rear-empty-mount.step",
+      "bytes": 74573,
+      "sha256": "a427ba31551db77dbb5ee3f23e4a0aed12ea4eb254bf43c2c5047d34a1f878a2"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-rear-empty-mount.stl",
+      "bytes": 3884,
+      "sha256": "9536a8610e6135188d4582bc74e561aa02b9b5e4f4b822afd73262f85214de5a"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-rotating-collar-left.step",
+      "bytes": 118994,
+      "sha256": "17d70121636fb4f04a3b9db9a8bfef415d94093701cda541892ebee08dcda176"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-rotating-collar-left.stl",
+      "bytes": 122284,
+      "sha256": "1ae3511ecf919ed9eefe694a1eb934c1326ea0fcec228bdba749583460b864ec"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-rotating-collar-right.step",
+      "bytes": 119308,
+      "sha256": "b2e7b8802b7fec7f4dbbb4a75e9f20b3d4209905bcf59b8f05a9a9b656a95794"
+    },
+    {
+      "path": "revision-P126-camera100-folded/camera-rotating-collar-right.stl",
+      "bytes": 122284,
+      "sha256": "4694d4b2743f9762961a93487c8cf2e1b7b3a44f024acb8c7dae06773daf3e3e"
+    },
+    {
+      "path": "revision-P126-camera100-folded/chassis-mount-1.step",
+      "bytes": 45259,
+      "sha256": "0524d68c28a0f9e06778c282a53e560a2cd1eb09e1de2e42508d4b5f98b5eb87"
+    },
+    {
+      "path": "revision-P126-camera100-folded/chassis-mount-1.stl",
+      "bytes": 2684,
+      "sha256": "28d24219a49ab0d408e30ab02082866dad512f34f70624dbad34f6370466b71b"
+    },
+    {
+      "path": "revision-P126-camera100-folded/chassis-mount-2.step",
+      "bytes": 45333,
+      "sha256": "75ca52593eeee3ea5bf882b816f06d7b51eef5ceb67661f2457fe5ae96205d55"
+    },
+    {
+      "path": "revision-P126-camera100-folded/chassis-mount-2.stl",
+      "bytes": 2684,
+      "sha256": "dfc470e518f49c2767bd225ea6bf88954ae929228461a48e470e2f1e3636c661"
+    },
+    {
+      "path": "revision-P126-camera100-folded/component-ledger.csv",
+      "bytes": 50494,
+      "sha256": "b4810e79c92e4b2aff077f87b4f624cd1cb73be9f03f2a3b976237954b91b3c8"
+    },
+    {
+      "path": "revision-P126-camera100-folded/component-ledger.json",
+      "bytes": 113488,
+      "sha256": "9a4d56c5e40a2c1b24ffc697dfd453b7e853c8b19cba282a7f55d44cb58100b6"
+    },
+    {
+      "path": "revision-P126-camera100-folded/dimensions-top.svg",
+      "bytes": 4940,
+      "sha256": "22f1b606dfd3f159b7e7461899e626c51a4c3f617bd258b06235637f3543cc81"
+    },
+    {
+      "path": "revision-P126-camera100-folded/export-coordinates.json",
+      "bytes": 7149,
+      "sha256": "2a0f07c7803c93f1cfe44a7600308a4df43b29368b90cbce8b7b2e1062458b23"
+    },
+    {
+      "path": "revision-P126-camera100-folded/gnss-stalk-bracket.step",
+      "bytes": 41267,
+      "sha256": "b4e3121d0133a03913b6cea64db02ba3d333469bd3e1bedaf4f48f13fde85df9"
+    },
+    {
+      "path": "revision-P126-camera100-folded/gnss-stalk-bracket.stl",
+      "bytes": 77084,
+      "sha256": "b96464473ff975f4b912e48093e9c2c532bf0ba345693489b329f1eff3167c50"
+    },
+    {
+      "path": "revision-P126-camera100-folded/lid.step",
+      "bytes": 75411,
+      "sha256": "beda7e676513359995770737104466896b54d3293a680f8136342638a672ec9b"
+    },
+    {
+      "path": "revision-P126-camera100-folded/lid.stl",
+      "bytes": 4084,
+      "sha256": "3cbd8740e41b0e54d9157947ea17b68835bc1228ac9f0b36512a5cb25c0bf102"
+    },
+    {
+      "path": "revision-P126-camera100-folded/panel-support-1.step",
+      "bytes": 17682,
+      "sha256": "a8317d877337ea90881a44524608d30f02cfa4acbe2f7d5e8838db1657f87384"
+    },
+    {
+      "path": "revision-P126-camera100-folded/panel-support-1.stl",
+      "bytes": 684,
+      "sha256": "0a5fe5ee3fad91eaa426b5e0c4fa774825ba5ac94b4eef16b291bdcd1fe7d29e"
+    },
+    {
+      "path": "revision-P126-camera100-folded/panel-support-2.step",
+      "bytes": 30574,
+      "sha256": "1fec81133dc0b56677e59356b1b4c8621688861c20682cb5cc5fed3aeffc6ec9"
+    },
+    {
+      "path": "revision-P126-camera100-folded/panel-support-2.stl",
+      "bytes": 1484,
+      "sha256": "974c187976eccd4e7c39feefc31c38b4a4215b06e33354d5a271629ab2a342e6"
+    },
+    {
+      "path": "revision-P126-camera100-folded/payload-for-physics.json",
+      "bytes": 145272,
+      "sha256": "0fdd28eeab97868a15da7b7b68f414e42e18ce27bc24b70b2e8adece437adcb4"
+    },
+    {
+      "path": "revision-P126-camera100-folded/report.json",
+      "bytes": 241989,
+      "sha256": "c4da37cf0fed4b602ee5c877100a02c22de9cb19b31c399bae52b420c1441965"
+    },
+    {
+      "path": "revision-P126-camera100-folded/tray.step",
+      "bytes": 45681,
+      "sha256": "0058c751e30d5cbe97aa38c815e755d061bdb183ad8023fb8f5d18d92878cc45"
+    },
+    {
+      "path": "revision-P126-camera100-folded/tray.stl",
+      "bytes": 2484,
+      "sha256": "08c5e12bde9cfa9e28383ffeff01149fb5a670f6db1db36a51bd6dd4ba4f974a"
+    },
+    {
+      "path": "revision-P126-camera100-upright/assembly-meshes.json",
+      "bytes": 10107426,
+      "sha256": "1d3d242821dfe886d8b1da64d24a2c44ca9447055aabc69f77276c8ae499c68b"
+    },
+    {
+      "path": "revision-P126-camera100-upright/assembly.glb",
+      "bytes": 5379324,
+      "sha256": "a3f3c0a1cf779959b56c86cee612be2cd976cd05dd3329a9699ea9945e23c9b6"
+    },
+    {
+      "path": "revision-P126-camera100-upright/assembly.step",
+      "bytes": 3656331,
+      "sha256": "a7731375d7e357eedde58748c25081623f180e33c1a17cae52452997b4b631da"
+    },
+    {
+      "path": "revision-P126-camera100-upright/base.step",
+      "bytes": 221939,
+      "sha256": "6e81b6d293b619df12eb2c7382e354369ab93a7a8aa444ceb070f75686e5ce45"
+    },
+    {
+      "path": "revision-P126-camera100-upright/base.stl",
+      "bytes": 12884,
+      "sha256": "b0c11c922aaf424ae4968ddb189d5d1dc1f46683a1385450e4536f93e4426b31"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-corner-left.step",
+      "bytes": 28473,
+      "sha256": "3cda76566105c18ff08a31f8a3cf1fff562223f23aa6d6a37ac9e1efa17f2be7"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-corner-left.stl",
+      "bytes": 54084,
+      "sha256": "cfed76bc79acc8d6efc64b659d26255ce03921feb99310a700d1e4029b407349"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-corner-right.step",
+      "bytes": 28533,
+      "sha256": "815b171d7f0001182d7be6e94cbc4daaa4e3b42958046135497999f0726b360e"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-corner-right.stl",
+      "bytes": 54084,
+      "sha256": "1d23559c5b53681ad62deaa82d5d4fa11de4610103629d247ecebf51123f4140"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-frame-crossbar.step",
+      "bytes": 11990,
+      "sha256": "78abfe5cacb47719895bc01ed8c0666bf1b342d58db5024de5715dd02a909196"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-frame-left.step",
+      "bytes": 12027,
+      "sha256": "124b063ecd1b48a5b40def616ddd0d2c4bb2e2b3e7c5099887d50b4beab14163"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-frame-right.step",
+      "bytes": 11967,
+      "sha256": "b85a4bf0a3dbd5d31be986218bb8164c9da2d053c38a3c39b0f5dd8f54b00415"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-hinge-post-left.step",
+      "bytes": 67280,
+      "sha256": "1ac3e53b211e93cd91d5946a2d7b71d024a007a3c15cbb8ba05bdd9c5438ea01"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-hinge-post-left.stl",
+      "bytes": 110784,
+      "sha256": "c4aa1b4b1b79a21dd79019f77e537fc3dbebafe33070d898a21c362d65c4481e"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-hinge-post-right.step",
+      "bytes": 67402,
+      "sha256": "46eaa100ae804340a61164f5c4565c3edfc495b8b808ead646879bedca40d0b5"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-hinge-post-right.stl",
+      "bytes": 110784,
+      "sha256": "bc20df17d4eafb79b0f1dcb0311af65fd56efff8f68207668e2017bad47663ca"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-outrigger-left.step",
+      "bytes": 17691,
+      "sha256": "83aa3c0518d875d8fb3e9ab7e853f4e5dd1359fd5d614fd1fe78510cdf758dd4"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-outrigger-left.stl",
+      "bytes": 684,
+      "sha256": "48402519ef80e539906459f09e5d039d6ff79f10e5e3b75705f31bcb3daf277f"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-outrigger-right.step",
+      "bytes": 17701,
+      "sha256": "83c65410a824e7054f6c6c8455480e8f2e85d5444082fafc53c31e59c747eeaf"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-outrigger-right.stl",
+      "bytes": 684,
+      "sha256": "47c8b07629ae95873c7b5d6fc28b1cedbf2037f023202c94b2d98aa5750f5e07"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-pitch-slot-bracket-0.step",
+      "bytes": 30708,
+      "sha256": "71f2575b0e0965beb7cf57cf05ebf79803d2fb563060e1d6395fa6e65b305487"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-pitch-slot-bracket-0.stl",
+      "bytes": 1684,
+      "sha256": "47f439c958f580dbeb0d8efae1f3ac2e6319b9a4889cf80e34a941dcd30d2687"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-pitch-slot-bracket-1.step",
+      "bytes": 30708,
+      "sha256": "bee17e8f85a03c68adfb9ea498ff6d8d86988cc18e42eb70afcad20bc32ac518"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-pitch-slot-bracket-1.stl",
+      "bytes": 1684,
+      "sha256": "acd7dd3a424a3c2f50819814c224a8eb8e033fc6eb74286cad94c137c56fd9a6"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-rear-empty-mount.step",
+      "bytes": 73255,
+      "sha256": "55fc774fbbe6796a1c7a0cff6958f6f1569cb66a407d0017be60edc692d2ad91"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-rear-empty-mount.stl",
+      "bytes": 3884,
+      "sha256": "6724344a02eb269d0b520405f5557f923123e4c994ab2ba963b42fb7f4261e3d"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-rotating-collar-left.step",
+      "bytes": 116633,
+      "sha256": "ac7eaeb4c3130091df75cb4c6a159df63955d57f27b39d10d3233db9ba03c3a9"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-rotating-collar-left.stl",
+      "bytes": 122284,
+      "sha256": "f91598868a431e5eefdf4b38ca8d5e22848c08a6247db5b4f984f5c6bf9a659e"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-rotating-collar-right.step",
+      "bytes": 116946,
+      "sha256": "2de19426a7e91dc56bd7b09304ce13a02d137bde759debdc0697e99273e2611c"
+    },
+    {
+      "path": "revision-P126-camera100-upright/camera-rotating-collar-right.stl",
+      "bytes": 122284,
+      "sha256": "733af42057c94fef2ae9e6974ef9c7ae24b3485b97bf9fce3c7aed74aa393761"
+    },
+    {
+      "path": "revision-P126-camera100-upright/chassis-mount-1.step",
+      "bytes": 45259,
+      "sha256": "4dfbf761eba474af41aab29bd3a13f6884759af79d7a465384b8763f24f65e54"
+    },
+    {
+      "path": "revision-P126-camera100-upright/chassis-mount-1.stl",
+      "bytes": 2684,
+      "sha256": "28d24219a49ab0d408e30ab02082866dad512f34f70624dbad34f6370466b71b"
+    },
+    {
+      "path": "revision-P126-camera100-upright/chassis-mount-2.step",
+      "bytes": 45333,
+      "sha256": "45a40809daaf2d475d623285a728de534408fe9c51a1b5aa82dc6830d9a4eb19"
+    },
+    {
+      "path": "revision-P126-camera100-upright/chassis-mount-2.stl",
+      "bytes": 2684,
+      "sha256": "dfc470e518f49c2767bd225ea6bf88954ae929228461a48e470e2f1e3636c661"
+    },
+    {
+      "path": "revision-P126-camera100-upright/component-ledger.csv",
+      "bytes": 50500,
+      "sha256": "84da5cf201c932b04aa5cbbf0494a008a6851c6b9b612c3d89b39fa3033eb7c8"
+    },
+    {
+      "path": "revision-P126-camera100-upright/component-ledger.json",
+      "bytes": 113494,
+      "sha256": "4a6f9e5d4819412ae5fc653b1b4a0ea1b38dfeaa6afd4496d95ac7064b5b845a"
+    },
+    {
+      "path": "revision-P126-camera100-upright/dimensions-top.svg",
+      "bytes": 5133,
+      "sha256": "8b96ee02548d74ac356cf9a0671cec28dc79e5c8a3e7d9532fe148a91937ffd7"
+    },
+    {
+      "path": "revision-P126-camera100-upright/export-coordinates.json",
+      "bytes": 7380,
+      "sha256": "57be7b4dbc1a7670567c3d1a425c7eb204bd565c1fcbbf042f79496ac3e2960e"
+    },
+    {
+      "path": "revision-P126-camera100-upright/gnss-stalk-bracket.step",
+      "bytes": 41267,
+      "sha256": "baf36e0238821e5f9130162afdff33c05f63fc0007a064b932f480c1ae6608d9"
+    },
+    {
+      "path": "revision-P126-camera100-upright/gnss-stalk-bracket.stl",
+      "bytes": 77084,
+      "sha256": "b96464473ff975f4b912e48093e9c2c532bf0ba345693489b329f1eff3167c50"
+    },
+    {
+      "path": "revision-P126-camera100-upright/lid.step",
+      "bytes": 75411,
+      "sha256": "79d03b6f442de89132ede60ffce9b9330313eb003e4a36d16fc698c3963e499a"
+    },
+    {
+      "path": "revision-P126-camera100-upright/lid.stl",
+      "bytes": 4084,
+      "sha256": "3cbd8740e41b0e54d9157947ea17b68835bc1228ac9f0b36512a5cb25c0bf102"
+    },
+    {
+      "path": "revision-P126-camera100-upright/panel-support-1.step",
+      "bytes": 17681,
+      "sha256": "fa10359dfa3e7e8882a6b9594abc470360b809f84ac3f044430da208b89cfe88"
+    },
+    {
+      "path": "revision-P126-camera100-upright/panel-support-1.stl",
+      "bytes": 684,
+      "sha256": "0a5fe5ee3fad91eaa426b5e0c4fa774825ba5ac94b4eef16b291bdcd1fe7d29e"
+    },
+    {
+      "path": "revision-P126-camera100-upright/panel-support-2.step",
+      "bytes": 30574,
+      "sha256": "73790f988867802bec27215c9f0714c2087ea22fe63148374bcf24e853453581"
+    },
+    {
+      "path": "revision-P126-camera100-upright/panel-support-2.stl",
+      "bytes": 1484,
+      "sha256": "974c187976eccd4e7c39feefc31c38b4a4215b06e33354d5a271629ab2a342e6"
+    },
+    {
+      "path": "revision-P126-camera100-upright/payload-for-physics.json",
+      "bytes": 145012,
+      "sha256": "2ab9dd7a85a0db7dc3eccaf1a9ff4151dbfe9ffad588565e9322d3b4ebd8f002"
+    },
+    {
+      "path": "revision-P126-camera100-upright/report.json",
+      "bytes": 238548,
+      "sha256": "52f08633db27bb21b46ca4d4891ca4f05c6c40e38bc747207f5dae3dde6b388e"
+    },
+    {
+      "path": "revision-P126-camera100-upright/tray.step",
+      "bytes": 45681,
+      "sha256": "4e77ba0f6a0a4b08c42d4ad710795115c81446cdeb200a6e9fb99359c7b9f49f"
+    },
+    {
+      "path": "revision-P126-camera100-upright/tray.stl",
+      "bytes": 2484,
+      "sha256": "08c5e12bde9cfa9e28383ffeff01149fb5a670f6db1db36a51bd6dd4ba4f974a"
+    },
+    {
+      "path": "revision-P126-camera50-upright/assembly-meshes.json",
+      "bytes": 10445180,
+      "sha256": "1e41554292ae2ffef461cf7cc19b18672152659961ef9325115b0f0850a8c675"
+    },
+    {
+      "path": "revision-P126-camera50-upright/assembly.glb",
+      "bytes": 5558028,
+      "sha256": "b882754e6337eae18ba0f164399d57755c60dd57cd26cf1f29eef66d8b96ad09"
+    },
+    {
+      "path": "revision-P126-camera50-upright/assembly.step",
+      "bytes": 3662812,
+      "sha256": "6003084cccc956ec036376cdf829e387232ae1027c296757786f00636815fc11"
+    },
+    {
+      "path": "revision-P126-camera50-upright/base.step",
+      "bytes": 221939,
+      "sha256": "8e93ab3a2ebd9cee69842179b3f532096dd39d4f1a224ea9e45bf60d7d900bd7"
+    },
+    {
+      "path": "revision-P126-camera50-upright/base.stl",
+      "bytes": 12884,
+      "sha256": "b0c11c922aaf424ae4968ddb189d5d1dc1f46683a1385450e4536f93e4426b31"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-corner-left.step",
+      "bytes": 28657,
+      "sha256": "21791270662c4d649722dd33ad83956e33fa475e514a1c11d26b11b27ba893d1"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-corner-left.stl",
+      "bytes": 54084,
+      "sha256": "d9505035b14c68f741df5a3b5a87bf3a5b379c8449959bc6a217e83530f68b56"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-corner-right.step",
+      "bytes": 28716,
+      "sha256": "8b8d8770350be1f48b8640104afddddd448c9edeac3b743e9d14788f0ffbf5f8"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-corner-right.stl",
+      "bytes": 54084,
+      "sha256": "3ce2746ea3a6a8067a69ade6350e39b3f8d650711bc0ebae7cb1307bcb99ed50"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-frame-crossbar.step",
+      "bytes": 11991,
+      "sha256": "832297b48df6d58828b7758094af57b5772c059fc015e53c25cd4e6d90bbed5e"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-frame-left.step",
+      "bytes": 12021,
+      "sha256": "5573b1fd01b9f2dff9c164f24edacc8761700e9a64fa6406b7c3ade79ae0fb9d"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-frame-right.step",
+      "bytes": 11961,
+      "sha256": "69566f9502b7ad9ac1764bba0d0b02457ebeb192e29ed86c9ea94c12c02af44f"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-hinge-post-left.step",
+      "bytes": 67280,
+      "sha256": "6aa83f7cc640bc5ef7741a42f4839cabac0c65d3368e2aa03ee6a9f0dbdfa071"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-hinge-post-left.stl",
+      "bytes": 110784,
+      "sha256": "c4aa1b4b1b79a21dd79019f77e537fc3dbebafe33070d898a21c362d65c4481e"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-hinge-post-right.step",
+      "bytes": 67402,
+      "sha256": "587eff9b0f4965d47e02a78fcfa8aea6a1b5590929550028b74e5e6296507d13"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-hinge-post-right.stl",
+      "bytes": 110784,
+      "sha256": "bc20df17d4eafb79b0f1dcb0311af65fd56efff8f68207668e2017bad47663ca"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-outrigger-left.step",
+      "bytes": 17692,
+      "sha256": "32cba71c505a200078ba0b561754558208a329fa6191ebd1a24ad633fa2465c3"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-outrigger-left.stl",
+      "bytes": 684,
+      "sha256": "48402519ef80e539906459f09e5d039d6ff79f10e5e3b75705f31bcb3daf277f"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-outrigger-right.step",
+      "bytes": 17702,
+      "sha256": "71e2cf82696fedcfaf14160423285a8f3a2c94b1f6de9fd625fc734a21d7c289"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-outrigger-right.stl",
+      "bytes": 684,
+      "sha256": "47c8b07629ae95873c7b5d6fc28b1cedbf2037f023202c94b2d98aa5750f5e07"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-pitch-slot-bracket-0.step",
+      "bytes": 30708,
+      "sha256": "14000f438d448edcfac2bd466fae23dd515a18471b472dfed374fcb435311417"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-pitch-slot-bracket-0.stl",
+      "bytes": 1684,
+      "sha256": "6d6cb831a03a4a94dcd28244e7eebcbe9a73318961ca48c174de6f600a304624"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-pitch-slot-bracket-1.step",
+      "bytes": 30708,
+      "sha256": "3172a5054a22dd93b9e9ca7a38616013d31463a069f5e59e134a4a1c8c53ad8e"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-pitch-slot-bracket-1.stl",
+      "bytes": 1684,
+      "sha256": "211112503b8d4a0a3c7e08f18e200727f6e22eca5ae07bbd03b89aaba783917b"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-rear-empty-mount.step",
+      "bytes": 73255,
+      "sha256": "7dfb9948c39a7872c2f5384e076fede1460c49abe2cbc4fe67c3114b28ea819b"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-rear-empty-mount.stl",
+      "bytes": 3884,
+      "sha256": "97cc79925c2518c8314b86ce3bd62949720bec3d3e7dd0dbd9732abe866d0c1e"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-rotating-collar-left.step",
+      "bytes": 116633,
+      "sha256": "91a2346fb60096672ceb4e671b58fb4b83dc4a33bac729b066dd6f577e4af39e"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-rotating-collar-left.stl",
+      "bytes": 122284,
+      "sha256": "f91598868a431e5eefdf4b38ca8d5e22848c08a6247db5b4f984f5c6bf9a659e"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-rotating-collar-right.step",
+      "bytes": 116946,
+      "sha256": "15df30a31757fa38b6157373f3fbfa0c4304b027b1e8b0676e03cebb979631d1"
+    },
+    {
+      "path": "revision-P126-camera50-upright/camera-rotating-collar-right.stl",
+      "bytes": 122284,
+      "sha256": "733af42057c94fef2ae9e6974ef9c7ae24b3485b97bf9fce3c7aed74aa393761"
+    },
+    {
+      "path": "revision-P126-camera50-upright/chassis-mount-1.step",
+      "bytes": 45259,
+      "sha256": "136e95f42b4df20254204c3ca31d96a1e7c384a205e22b5909e25c857e6fef23"
+    },
+    {
+      "path": "revision-P126-camera50-upright/chassis-mount-1.stl",
+      "bytes": 2684,
+      "sha256": "28d24219a49ab0d408e30ab02082866dad512f34f70624dbad34f6370466b71b"
+    },
+    {
+      "path": "revision-P126-camera50-upright/chassis-mount-2.step",
+      "bytes": 45333,
+      "sha256": "ad4506ab4dc12d7c922e74ed75851780e9bc5f469ad80f0d6a04a1dd5a17d5e2"
+    },
+    {
+      "path": "revision-P126-camera50-upright/chassis-mount-2.stl",
+      "bytes": 2684,
+      "sha256": "dfc470e518f49c2767bd225ea6bf88954ae929228461a48e470e2f1e3636c661"
+    },
+    {
+      "path": "revision-P126-camera50-upright/component-ledger.csv",
+      "bytes": 50510,
+      "sha256": "d648178fd5d96015c1631c19b406beda89a2721612cba6d2ac584a3051856395"
+    },
+    {
+      "path": "revision-P126-camera50-upright/component-ledger.json",
+      "bytes": 113504,
+      "sha256": "8ef7411ed91b552efe571f5d56154cf11c9a67e817f61f47b592e8296cc3c973"
+    },
+    {
+      "path": "revision-P126-camera50-upright/dimensions-top.svg",
+      "bytes": 5132,
+      "sha256": "042427a5f3c80e515d45a31526bfa095163c85b4469e3ef9c31911b6d660ddc6"
+    },
+    {
+      "path": "revision-P126-camera50-upright/export-coordinates.json",
+      "bytes": 7380,
+      "sha256": "4450c5c56565e1d8d6effbf7e56d8f659a30908f4bd388b52a02cdff55f9e11d"
+    },
+    {
+      "path": "revision-P126-camera50-upright/gnss-stalk-bracket.step",
+      "bytes": 41267,
+      "sha256": "675c1bc6ba998885236f205208c6382ef0639eecc86c352fe4d35eab503ab561"
+    },
+    {
+      "path": "revision-P126-camera50-upright/gnss-stalk-bracket.stl",
+      "bytes": 77084,
+      "sha256": "b96464473ff975f4b912e48093e9c2c532bf0ba345693489b329f1eff3167c50"
+    },
+    {
+      "path": "revision-P126-camera50-upright/lid.step",
+      "bytes": 75411,
+      "sha256": "0641cf2109bc4027fa8173cba50c741656c9c452a9a8d6e69bf6ccdf710de328"
+    },
+    {
+      "path": "revision-P126-camera50-upright/lid.stl",
+      "bytes": 4084,
+      "sha256": "3cbd8740e41b0e54d9157947ea17b68835bc1228ac9f0b36512a5cb25c0bf102"
+    },
+    {
+      "path": "revision-P126-camera50-upright/panel-support-1.step",
+      "bytes": 17682,
+      "sha256": "ceb758eac9c00fcb567541400563d180ab8f54856d4b4efc870e28064dd2869d"
+    },
+    {
+      "path": "revision-P126-camera50-upright/panel-support-1.stl",
+      "bytes": 684,
+      "sha256": "0a5fe5ee3fad91eaa426b5e0c4fa774825ba5ac94b4eef16b291bdcd1fe7d29e"
+    },
+    {
+      "path": "revision-P126-camera50-upright/panel-support-2.step",
+      "bytes": 30574,
+      "sha256": "eefc14868ab0e9e31cec620464dfd2037f3d1e3e75dc084ffdafc9567d978dd4"
+    },
+    {
+      "path": "revision-P126-camera50-upright/panel-support-2.stl",
+      "bytes": 1484,
+      "sha256": "974c187976eccd4e7c39feefc31c38b4a4215b06e33354d5a271629ab2a342e6"
+    },
+    {
+      "path": "revision-P126-camera50-upright/payload-for-physics.json",
+      "bytes": 145019,
+      "sha256": "f4274e231d2b7c46f5defe284db673a3f027f23716e99e662c4c6bf94d25f6d4"
+    },
+    {
+      "path": "revision-P126-camera50-upright/report.json",
+      "bytes": 241592,
+      "sha256": "bac9b684ca70285346ef39ac655aff7d84a23570598c0818d059590ecad97484"
+    },
+    {
+      "path": "revision-P126-camera50-upright/tray.step",
+      "bytes": 45681,
+      "sha256": "c976d37d3acf5318066819cafc0e4a557946e86fd425a5bdccdd87a8f37f07c3"
+    },
+    {
+      "path": "revision-P126-camera50-upright/tray.stl",
+      "bytes": 2484,
+      "sha256": "08c5e12bde9cfa9e28383ffeff01149fb5a670f6db1db36a51bd6dd4ba4f974a"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1673735,
+      "sha256": "9d4d499773201bb79704fa97039b4f3b3092c36f7ce3652e716ee5e37136c2b2"
+    }
+  ],
+  "command": [
+    "/private/tmp/crawler-network-qa/autonomous-crawler-lab/experiments/solar_revision_clearance.py",
+    "results/solar-routed-clearance"
+  ]
+}

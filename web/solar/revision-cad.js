@@ -15,7 +15,9 @@ let bounds=new THREE.Box3(),generation=0,report=null,selected=null,outline=null;
 const colors={base:'#93a9a0',lid:'#c4d1c7',tray:'#a6b5c4',pi:'#2c7a50',esp32:'#294e5f',gnss:'#b55e43',carrier:'#ad8b42',battery:'#495464',charger:'#bd8d38',bms:'#37887c','compute-reserve-bank':'#5b657e','compute-reserve':'#576d3e','gnss-antenna-housing':'#333e40','gnss-coax-coil':'#4d5758',camera:'#253a3a','pv-panel':'#284880','pv-panel-body':'#284880','pv-factory-lead':'#c45430','pv-extension-harness':'#d07a32','camera-cable':'#bf9f53','gnss-coax':'#39473d','camera-frame-left':'#27352f','camera-frame-right':'#27352f','camera-frame-crossbar':'#27352f','camera-body':'#263d35','camera-lens':'#182322','gnss-antenna':'#4d5850'};
 const fmt=(v,n=1)=>Number(v).toFixed(n);
 const vector=(values,n=1)=>values.map(v=>fmt(v,n)).join(', ');
-const resultRoot=new URL('../../results/solar-service-revision/',import.meta.url);
+const historical=new URLSearchParams(location.search).get('revision')==='023';
+const resultRoot=new URL(historical?'../../results/solar-service-revision/':'../../results/solar-routed-clearance/',import.meta.url);
+document.querySelector('.eyebrow').textContent=historical?'Retained first routing attempt · experiment023 · failed clearance':'Routed native model evidence · experiment028';
 
 function dispose(group){for(const mesh of group.children){mesh.geometry?.dispose();if(Array.isArray(mesh.material))mesh.material.forEach(m=>m.dispose());else mesh.material?.dispose();}group.clear();}
 function clearOutline(){if(outline){scene.remove(outline);outline.geometry.dispose();outline.material.dispose();outline=null;}}

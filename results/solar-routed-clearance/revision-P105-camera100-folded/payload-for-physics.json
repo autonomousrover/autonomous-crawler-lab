@@ -1,0 +1,6039 @@
+{
+  "case_id": "revision-P105-camera100-folded",
+  "nominal_payload_kg": 0.9098242414678702,
+  "conservative_payload_kg": 1.0675427193182072,
+  "payload_com_chassis_m": [
+    0.0011878700987820849,
+    -0.00033398578849131865,
+    0.08596080601855437
+  ],
+  "conservative_payload_com_chassis_m": [
+    0.0019452707897400217,
+    -0.000412126608424245,
+    0.0850171670290371
+  ],
+  "nominal_inertia_kg_m2": [
+    [
+      0.0030617806948689324,
+      -0.0002929105876071543,
+      -0.00011569337795154085
+    ],
+    [
+      -0.0002929105876071543,
+      0.004770037064644034,
+      -0.0001491107606282311
+    ],
+    [
+      -0.00011569337795154085,
+      -0.0001491107606282311,
+      0.004566681634206448
+    ]
+  ],
+  "conservative_inertia_kg_m2": [
+    [
+      0.0035506750702069536,
+      -0.0004009296814264309,
+      -0.00011008178623190229
+    ],
+    [
+      -0.0004009296814264309,
+      0.0055056802450655935,
+      -0.00017625270094693792
+    ],
+    [
+      -0.00011008178623190229,
+      -0.00017625270094693792,
+      0.005289522997744231
+    ]
+  ],
+  "inertia_basis": "Approximate uniform group AABB cuboids, native printed COM, parallel-axis aggregation; no measured internal inertia",
+  "collision_boxes": [
+    {
+      "id": "floor",
+      "size_m": [
+        0.19,
+        0.13,
+        0.002
+      ],
+      "center_chassis_m": [
+        0.0,
+        0.0,
+        0.029
+      ]
+    },
+    {
+      "id": "wall-x0",
+      "size_m": [
+        0.002,
+        0.13,
+        0.096
+      ],
+      "center_chassis_m": [
+        -0.094,
+        0.0,
+        0.078
+      ]
+    },
+    {
+      "id": "wall-x1",
+      "size_m": [
+        0.002,
+        0.13,
+        0.096
+      ],
+      "center_chassis_m": [
+        0.094,
+        0.0,
+        0.078
+      ]
+    },
+    {
+      "id": "wall-y0",
+      "size_m": [
+        0.186,
+        0.002,
+        0.096
+      ],
+      "center_chassis_m": [
+        0.0,
+        -0.064,
+        0.078
+      ]
+    },
+    {
+      "id": "wall-y1",
+      "size_m": [
+        0.186,
+        0.002,
+        0.096
+      ],
+      "center_chassis_m": [
+        0.0,
+        0.064,
+        0.078
+      ]
+    },
+    {
+      "id": "lid",
+      "size_m": [
+        0.19,
+        0.13,
+        0.002
+      ],
+      "center_chassis_m": [
+        0.0,
+        0.0,
+        0.127
+      ]
+    },
+    {
+      "id": "tray",
+      "size_m": [
+        0.185,
+        0.125,
+        0.002
+      ],
+      "center_chassis_m": [
+        0.0,
+        0.0,
+        0.073
+      ]
+    },
+    {
+      "id": "tray-ledge-0",
+      "size_m": [
+        0.002,
+        0.126,
+        0.003
+      ],
+      "center_chassis_m": [
+        -0.092,
+        0.0,
+        0.0705
+      ]
+    },
+    {
+      "id": "tray-ledge-1",
+      "size_m": [
+        0.002,
+        0.126,
+        0.003
+      ],
+      "center_chassis_m": [
+        0.092,
+        0.0,
+        0.0705
+      ]
+    },
+    {
+      "id": "flange-0",
+      "size_m": [
+        0.013,
+        0.11,
+        0.003
+      ],
+      "center_chassis_m": [
+        -0.1005,
+        0.0,
+        0.0295
+      ]
+    },
+    {
+      "id": "flange-1",
+      "size_m": [
+        0.013,
+        0.11,
+        0.003
+      ],
+      "center_chassis_m": [
+        0.1005,
+        0.0,
+        0.0295
+      ]
+    },
+    {
+      "id": "panel-support-1-0",
+      "size_m": [
+        0.004,
+        0.126,
+        0.009
+      ],
+      "center_chassis_m": [
+        -0.083,
+        0.0,
+        0.1325
+      ]
+    },
+    {
+      "id": "panel-support-2-0",
+      "size_m": [
+        0.004,
+        0.126,
+        0.009
+      ],
+      "center_chassis_m": [
+        0.075,
+        0.0,
+        0.1325
+      ]
+    },
+    {
+      "id": "chassis-mount-1-0",
+      "size_m": [
+        0.16,
+        0.008,
+        0.008
+      ],
+      "center_chassis_m": [
+        0.0,
+        -0.041,
+        0.024
+      ]
+    },
+    {
+      "id": "chassis-mount-2-0",
+      "size_m": [
+        0.16,
+        0.008,
+        0.008
+      ],
+      "center_chassis_m": [
+        0.0,
+        0.041,
+        0.024
+      ]
+    },
+    {
+      "id": "camera-hinge-post-left-0",
+      "size_m": [
+        0.010000000199999987,
+        0.010000000200000001,
+        0.03800000019999999
+      ],
+      "center_chassis_m": [
+        -0.014,
+        -0.082,
+        0.149
+      ]
+    },
+    {
+      "id": "camera-outrigger-left-0",
+      "size_m": [
+        0.008,
+        0.029,
+        0.002
+      ],
+      "center_chassis_m": [
+        -0.014,
+        -0.0715,
+        0.129
+      ]
+    },
+    {
+      "id": "camera-rotating-collar-left-0",
+      "size_m": [
+        0.011000000199999988,
+        0.006400000202719643,
+        0.006400000199999966
+      ],
+      "center_chassis_m": [
+        -0.0125,
+        -0.082,
+        0.164
+      ]
+    },
+    {
+      "id": "camera-corner-left-0",
+      "size_m": [
+        0.01,
+        0.008,
+        0.008
+      ],
+      "center_chassis_m": [
+        0.048,
+        -0.082,
+        0.16400000000000003
+      ]
+    },
+    {
+      "id": "camera-hinge-post-right-0",
+      "size_m": [
+        0.010000000199999987,
+        0.010000000199999987,
+        0.03800000019999999
+      ],
+      "center_chassis_m": [
+        -0.014,
+        0.082,
+        0.149
+      ]
+    },
+    {
+      "id": "camera-outrigger-right-0",
+      "size_m": [
+        0.008,
+        0.029,
+        0.002
+      ],
+      "center_chassis_m": [
+        -0.014,
+        0.0715,
+        0.129
+      ]
+    },
+    {
+      "id": "camera-rotating-collar-right-0",
+      "size_m": [
+        0.011000000199999988,
+        0.006400000202719639,
+        0.006400000199999966
+      ],
+      "center_chassis_m": [
+        -0.0125,
+        0.082,
+        0.164
+      ]
+    },
+    {
+      "id": "camera-corner-right-0",
+      "size_m": [
+        0.01,
+        0.008,
+        0.008
+      ],
+      "center_chassis_m": [
+        0.048,
+        0.082,
+        0.16400000000000003
+      ]
+    },
+    {
+      "id": "camera-pitch-slot-bracket-0-0",
+      "size_m": [
+        0.012,
+        0.005,
+        0.004
+      ],
+      "center_chassis_m": [
+        0.05,
+        -0.0145,
+        0.16000000000000003
+      ]
+    },
+    {
+      "id": "camera-pitch-slot-bracket-1-0",
+      "size_m": [
+        0.012,
+        0.005,
+        0.004
+      ],
+      "center_chassis_m": [
+        0.05,
+        0.0145,
+        0.16000000000000003
+      ]
+    },
+    {
+      "id": "camera-rear-empty-mount-0",
+      "size_m": [
+        0.018,
+        0.03,
+        0.004
+      ],
+      "center_chassis_m": [
+        0.05,
+        0.0,
+        0.16800000000000004
+      ]
+    },
+    {
+      "id": "camera-frame-left-0",
+      "size_m": [
+        0.056,
+        0.004,
+        0.004
+      ],
+      "center_chassis_m": [
+        0.018,
+        -0.082,
+        0.164
+      ]
+    },
+    {
+      "id": "camera-frame-right-0",
+      "size_m": [
+        0.056,
+        0.004,
+        0.004
+      ],
+      "center_chassis_m": [
+        0.018,
+        0.082,
+        0.164
+      ]
+    },
+    {
+      "id": "camera-frame-crossbar-0",
+      "size_m": [
+        0.004,
+        0.164,
+        0.004
+      ],
+      "center_chassis_m": [
+        0.05,
+        0.0,
+        0.16400000000000003
+      ]
+    },
+    {
+      "id": "camera-body-0",
+      "size_m": [
+        0.03,
+        0.03,
+        0.013
+      ],
+      "center_chassis_m": [
+        0.05,
+        0.0,
+        0.1515
+      ]
+    },
+    {
+      "id": "camera-lens-0",
+      "size_m": [
+        0.01,
+        0.01,
+        0.003
+      ],
+      "center_chassis_m": [
+        0.05,
+        0.0,
+        0.14350000000000002
+      ]
+    },
+    {
+      "id": "pv-panel-body-0",
+      "size_m": [
+        0.22100000000000003,
+        0.14600000000000005,
+        0.0020000000000000282
+      ],
+      "center_chassis_m": [
+        1.4210854715202004e-17,
+        1.4210854715202004e-17,
+        0.138
+      ]
+    },
+    {
+      "id": "pv-panel-body-1",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.05085,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-2",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.030509999999999992,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-3",
+      "size_m": [
+        0.019340000000000003,
+        0.12500000000000003,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.09152999999999997,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-4",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.010169999999999988,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-5",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.07119,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-6",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.030509999999999992,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-7",
+      "size_m": [
+        0.019340000000000003,
+        0.12500000000000003,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.05085000000000002,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-8",
+      "size_m": [
+        0.01934000000000003,
+        0.12500000000000003,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.07119,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-9",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.010169999999999988,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-10",
+      "size_m": [
+        0.01934000000000003,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.09153,
+        0.0,
+        0.13901
+      ]
+    },
+    {
+      "id": "pv-panel-body-11",
+      "size_m": [
+        0.22300000000000003,
+        0.14800000000000021,
+        0.0030000000000000283
+      ],
+      "center_chassis_m": [
+        1.4210854715202004e-17,
+        0.0,
+        0.1385
+      ]
+    },
+    {
+      "id": "pv-panel-body-12",
+      "size_m": [
+        0.030000000200000015,
+        0.030000000199999995,
+        0.0050000696287605
+      ],
+      "center_chassis_m": [
+        0.035,
+        8.149576309789097e-05,
+        0.13450003355863493
+      ]
+    },
+    {
+      "id": "pv-factory-lead-0",
+      "size_m": [
+        0.030600000100000073,
+        0.03328150019999988,
+        0.02820000019999989
+      ],
+      "center_chassis_m": [
+        0.06530000005000006,
+        -0.014959250000000061,
+        0.12250000000000004
+      ]
+    },
+    {
+      "id": "pv-factory-lead-1",
+      "size_m": [
+        0.006309509026663988,
+        0.009110042115227373,
+        0.0037594912567962525
+      ],
+      "center_chassis_m": [
+        0.07744524558666806,
+        -0.005546632421448479,
+        0.11028297798409958
+      ]
+    },
+    {
+      "id": "pv-input-connector-0",
+      "size_m": [
+        0.004,
+        0.008,
+        0.008
+      ],
+      "center_chassis_m": [
+        0.059,
+        -0.039,
+        0.042
+      ]
+    },
+    {
+      "id": "pv-extension-harness-0",
+      "size_m": [
+        0.023200003138354616,
+        0.02320000175500076,
+        0.008648475144054231
+      ],
+      "center_chassis_m": [
+        0.06900000088761976,
+        -0.009999999181531365,
+        0.11329342589592674
+      ]
+    },
+    {
+      "id": "pv-extension-harness-1",
+      "size_m": [
+        0.003696649834372721,
+        0.031443780678845026,
+        0.07760488885891947
+      ],
+      "center_chassis_m": [
+        0.05924832481718636,
+        -0.024121890239422527,
+        0.07944302016354277
+      ]
+    },
+    {
+      "id": "gnss-antenna-0",
+      "size_m": [
+        0.0185,
+        0.0185,
+        0.04184999999999999
+      ],
+      "center_chassis_m": [
+        0.085,
+        0.092,
+        0.16692500000000002
+      ]
+    },
+    {
+      "id": "gnss-stalk-bracket-0",
+      "size_m": [
+        0.01,
+        0.052,
+        0.014
+      ],
+      "center_chassis_m": [
+        0.085,
+        0.071,
+        0.135
+      ]
+    },
+    {
+      "id": "gnss-coax-0",
+      "size_m": [
+        0.031101319114916606,
+        0.06993981136837293,
+        0.03459431266785238
+      ],
+      "center_chassis_m": [
+        0.0700493405425417,
+        0.05763009441581354,
+        0.12870284366607382
+      ]
+    },
+    {
+      "id": "gnss-coax-1",
+      "size_m": [
+        0.005523721988207115,
+        0.006498410708682059,
+        0.0016342056409448702
+      ],
+      "center_chassis_m": [
+        0.052838139105896485,
+        0.026217418965188814,
+        0.11221794528555074
+      ]
+    },
+    {
+      "id": "gnss-coax-2",
+      "size_m": [
+        0.030328051799659222,
+        0.05476624481025619,
+        0.032900758988915466
+      ],
+      "center_chassis_m": [
+        0.035564025799829604,
+        0.0017831223051280745,
+        0.0998503793944577
+      ]
+    },
+    {
+      "id": "camera-cable-0",
+      "size_m": [
+        0.13133076485521875,
+        0.11152564280906024,
+        0.07824900073184893
+      ],
+      "center_chassis_m": [
+        -0.007334617672390635,
+        -0.04776282130453013,
+        0.147573251115439
+      ]
+    },
+    {
+      "id": "camera-cable-1",
+      "size_m": [
+        0.03599999390556155,
+        0.03600003011052398,
+        0.0021821166583650183
+      ],
+      "center_chassis_m": [
+        -0.05500000324851791,
+        -0.025000002032236453,
+        0.11099107646200766
+      ]
+    },
+    {
+      "id": "camera-cable-2",
+      "size_m": [
+        0.027666230749483402,
+        0.04045634599706391,
+        0.026962537133149347
+      ],
+      "center_chassis_m": [
+        -0.0423141351301657,
+        -0.027771827101468062,
+        0.10548126846657466
+      ]
+    },
+    {
+      "id": "battery-0",
+      "size_m": [
+        0.08,
+        0.04,
+        0.025
+      ],
+      "center_chassis_m": [
+        -0.049,
+        -0.039,
+        0.0455
+      ]
+    },
+    {
+      "id": "charger-0",
+      "size_m": [
+        0.06,
+        0.04,
+        0.018
+      ],
+      "center_chassis_m": [
+        0.027,
+        -0.039,
+        0.042
+      ]
+    },
+    {
+      "id": "bms-0",
+      "size_m": [
+        0.026,
+        0.045,
+        0.015
+      ],
+      "center_chassis_m": [
+        0.076,
+        -0.0365,
+        0.0405
+      ]
+    },
+    {
+      "id": "compute-reserve-bank-0",
+      "size_m": [
+        0.07,
+        0.04,
+        0.035
+      ],
+      "center_chassis_m": [
+        -0.054,
+        0.012,
+        0.0505
+      ]
+    },
+    {
+      "id": "compute-reserve-0",
+      "size_m": [
+        0.07,
+        0.045,
+        0.015
+      ],
+      "center_chassis_m": [
+        0.022,
+        0.0145,
+        0.0405
+      ]
+    },
+    {
+      "id": "pi-0",
+      "size_m": [
+        0.07,
+        0.035,
+        0.017
+      ],
+      "center_chassis_m": [
+        -0.054,
+        -0.0415,
+        0.0855
+      ]
+    },
+    {
+      "id": "esp32-0",
+      "size_m": [
+        0.075,
+        0.03,
+        0.02
+      ],
+      "center_chassis_m": [
+        0.0405,
+        0.038,
+        0.087
+      ]
+    },
+    {
+      "id": "carrier-0",
+      "size_m": [
+        0.08,
+        0.055,
+        0.018
+      ],
+      "center_chassis_m": [
+        -0.049,
+        0.0105,
+        0.086
+      ]
+    },
+    {
+      "id": "gnss-0",
+      "size_m": [
+        0.047,
+        0.036,
+        0.015
+      ],
+      "center_chassis_m": [
+        0.0205,
+        -0.003,
+        0.0845
+      ]
+    },
+    {
+      "id": "pv-harness-0",
+      "size_m": [
+        0.03,
+        0.024,
+        0.015
+      ],
+      "center_chassis_m": [
+        0.074,
+        0.047,
+        0.0405
+      ]
+    },
+    {
+      "id": "mount-hardware-0",
+      "size_m": [
+        0.06,
+        0.015,
+        0.012
+      ],
+      "center_chassis_m": [
+        0.035,
+        -0.0515,
+        0.083
+      ]
+    },
+    {
+      "id": "gnss-bulkhead-0",
+      "size_m": [
+        0.008,
+        0.008,
+        0.008
+      ],
+      "center_chassis_m": [
+        0.085,
+        0.092,
+        0.142
+      ]
+    },
+    {
+      "id": "hinge-hardware-left-0",
+      "size_m": [
+        0.005,
+        0.014,
+        0.005
+      ],
+      "center_chassis_m": [
+        -0.014,
+        -0.082,
+        0.164
+      ]
+    },
+    {
+      "id": "hinge-hardware-right-0",
+      "size_m": [
+        0.005,
+        0.014,
+        0.005
+      ],
+      "center_chassis_m": [
+        -0.014,
+        0.082,
+        0.164
+      ]
+    },
+    {
+      "id": "camera-tether-0",
+      "size_m": [
+        0.006,
+        0.006,
+        0.004
+      ],
+      "center_chassis_m": [
+        -0.014,
+        -0.072,
+        0.164
+      ]
+    }
+  ],
+  "group_mass_properties": [
+    {
+      "name": "base",
+      "mass_g": 214.84335999999996,
+      "mass_low_g": 214.84335999999996,
+      "mass_high_g": 214.84335999999996,
+      "volume_mm3": 169167.99999999997,
+      "com_mm": [
+        94.39752198997463,
+        63.92251489643415,
+        32.42159273621502
+      ],
+      "size_mm": [
+        214.0,
+        130.0,
+        98.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "lid",
+      "mass_g": 58.50127999999999,
+      "mass_low_g": 58.50127999999999,
+      "mass_high_g": 58.50127999999999,
+      "volume_mm3": 46063.999999999985,
+      "com_mm": [
+        93.69342653699202,
+        67.01775790204928,
+        99.00000000000001
+      ],
+      "size_mm": [
+        190.0,
+        130.0,
+        2.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "tray",
+      "mass_g": 56.60390000000001,
+      "mass_low_g": 56.60390000000001,
+      "mass_high_g": 56.60390000000001,
+      "volume_mm3": 44570.00000000001,
+      "com_mm": [
+        92.55746017500559,
+        65.24877720439757,
+        44.99999999999999
+      ],
+      "size_mm": [
+        185.0,
+        125.0,
+        2.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "panel-support-1",
+      "mass_g": 5.76072,
+      "mass_low_g": 5.76072,
+      "mass_high_g": 5.76072,
+      "volume_mm3": 4536.0,
+      "com_mm": [
+        12.0,
+        65.0,
+        104.5
+      ],
+      "size_mm": [
+        4.0,
+        126.0,
+        9.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "panel-support-2",
+      "mass_g": 5.76072,
+      "mass_low_g": 5.76072,
+      "mass_high_g": 5.76072,
+      "volume_mm3": 4536.0,
+      "com_mm": [
+        170.0,
+        65.0,
+        104.5
+      ],
+      "size_mm": [
+        4.0,
+        126.0,
+        9.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "chassis-mount-1",
+      "mass_g": 12.273280000000002,
+      "mass_low_g": 12.273280000000002,
+      "mass_high_g": 12.273280000000002,
+      "volume_mm3": 9664.0,
+      "com_mm": [
+        95.38741721854302,
+        24.0,
+        -4.0298013245033095
+      ],
+      "size_mm": [
+        160.0,
+        8.0,
+        8.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "chassis-mount-2",
+      "mass_g": 12.273280000000002,
+      "mass_low_g": 12.273280000000002,
+      "mass_high_g": 12.273280000000002,
+      "volume_mm3": 9664.0,
+      "com_mm": [
+        95.38741721854302,
+        106.00000000000001,
+        -4.0298013245033095
+      ],
+      "size_mm": [
+        160.0,
+        8.0,
+        8.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-hinge-post-left",
+      "mass_g": 1.5826845300446126,
+      "mass_low_g": 1.5826845300446126,
+      "mass_high_g": 1.5826845300446126,
+      "volume_mm3": 1246.2082913737106,
+      "com_mm": [
+        81.00000676345675,
+        -17.00000000002755,
+        117.88207472574908
+      ],
+      "size_mm": [
+        10.000000199999988,
+        10.0000002,
+        38.00000019999999
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-outrigger-left",
+      "mass_g": 0.5892799999999998,
+      "mass_low_g": 0.5892799999999998,
+      "mass_high_g": 0.5892799999999998,
+      "volume_mm3": 463.9999999999999,
+      "com_mm": [
+        81.0,
+        -6.5,
+        101.0
+      ],
+      "size_mm": [
+        8.0,
+        29.0,
+        2.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-rotating-collar-left",
+      "mass_g": 0.23211290956822273,
+      "mass_low_g": 0.23211290956822273,
+      "mass_high_g": 0.23211290956822273,
+      "volume_mm3": 182.76607052615964,
+      "com_mm": [
+        82.65351350348573,
+        -16.999999999574644,
+        135.99999276942614
+      ],
+      "size_mm": [
+        11.000000199999988,
+        6.400000202719642,
+        6.400000199999965
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-corner-left",
+      "mass_g": 0.5802371503764497,
+      "mass_low_g": 0.5802371503764497,
+      "mass_high_g": 0.5802371503764497,
+      "volume_mm3": 456.8796459657085,
+      "com_mm": [
+        142.89117684868722,
+        -17.000000000000025,
+        136.0
+      ],
+      "size_mm": [
+        10.0,
+        8.0,
+        8.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-hinge-post-right",
+      "mass_g": 1.582684530089584,
+      "mass_low_g": 1.582684530089584,
+      "mass_high_g": 1.582684530089584,
+      "volume_mm3": 1246.2082914091213,
+      "com_mm": [
+        81.00000676342778,
+        147.00000000000006,
+        117.88207472618951
+      ],
+      "size_mm": [
+        10.000000199999988,
+        10.000000199999988,
+        38.00000019999999
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-outrigger-right",
+      "mass_g": 0.5892799999999998,
+      "mass_low_g": 0.5892799999999998,
+      "mass_high_g": 0.5892799999999998,
+      "volume_mm3": 463.9999999999999,
+      "com_mm": [
+        81.0,
+        136.5,
+        101.0
+      ],
+      "size_mm": [
+        8.0,
+        29.0,
+        2.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-rotating-collar-right",
+      "mass_g": 0.23211290945197255,
+      "mass_low_g": 0.23211290945197255,
+      "mass_high_g": 0.23211290945197255,
+      "volume_mm3": 182.76607043462405,
+      "com_mm": [
+        82.65351350432863,
+        146.99999999996442,
+        135.9999927695266
+      ],
+      "size_mm": [
+        11.000000199999988,
+        6.400000202719639,
+        6.400000199999965
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-corner-right",
+      "mass_g": 0.5802371503764507,
+      "mass_low_g": 0.5802371503764507,
+      "mass_high_g": 0.5802371503764507,
+      "volume_mm3": 456.8796459657092,
+      "com_mm": [
+        142.89117684868722,
+        146.99999999999991,
+        136.00000000000003
+      ],
+      "size_mm": [
+        10.0,
+        8.0,
+        8.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-pitch-slot-bracket-0",
+      "mass_g": 0.23164800000000002,
+      "mass_low_g": 0.23164800000000002,
+      "mass_high_g": 0.23164800000000002,
+      "volume_mm3": 182.4,
+      "com_mm": [
+        145.00000000000003,
+        50.5,
+        132.00000000000003
+      ],
+      "size_mm": [
+        12.0,
+        5.0,
+        4.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-pitch-slot-bracket-1",
+      "mass_g": 0.23164799999999994,
+      "mass_low_g": 0.23164799999999994,
+      "mass_high_g": 0.23164799999999994,
+      "volume_mm3": 182.39999999999995,
+      "com_mm": [
+        144.99999999999997,
+        79.5,
+        132.0
+      ],
+      "size_mm": [
+        12.0,
+        5.0,
+        4.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-rear-empty-mount",
+      "mass_g": 0.8331199999999994,
+      "mass_low_g": 0.8331199999999994,
+      "mass_high_g": 0.8331199999999994,
+      "volume_mm3": 655.9999999999995,
+      "com_mm": [
+        142.92682926829266,
+        65.00000000000001,
+        140.80487804878055
+      ],
+      "size_mm": [
+        18.0,
+        30.0,
+        4.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "camera-frame-left",
+      "mass_g": 0.4926017280828808,
+      "mass_low_g": 0.4310265120725206,
+      "mass_high_g": 0.5541769440932408,
+      "volume_mm3": 307.87608005180044,
+      "com_mm": [
+        113.0,
+        -17.0,
+        136.0
+      ],
+      "size_mm": [
+        56.0,
+        4.0,
+        4.0
+      ],
+      "material": "carbon-fiber-tube",
+      "basis": "Native material volume times density 1.6g/cm3 once; low/high 1.4/1.8 sensitivity"
+    },
+    {
+      "name": "camera-frame-right",
+      "mass_g": 0.49260172808287916,
+      "mass_low_g": 0.43102651207251924,
+      "mass_high_g": 0.554176944093239,
+      "volume_mm3": 307.8760800517995,
+      "com_mm": [
+        112.99999999999999,
+        147.0,
+        136.0
+      ],
+      "size_mm": [
+        56.0,
+        4.0,
+        4.0
+      ],
+      "material": "carbon-fiber-tube",
+      "basis": "Native material volume times density 1.6g/cm3 once; low/high 1.4/1.8 sensitivity"
+    },
+    {
+      "name": "camera-frame-crossbar",
+      "mass_g": 1.442619346528435,
+      "mass_low_g": 1.2622919282123806,
+      "mass_high_g": 1.6229467648444895,
+      "volume_mm3": 901.6370915802719,
+      "com_mm": [
+        145.0,
+        65.0,
+        136.00000000000003
+      ],
+      "size_mm": [
+        4.0,
+        164.0,
+        4.0
+      ],
+      "material": "carbon-fiber-tube",
+      "basis": "Native material volume times density 1.6g/cm3 once; low/high 1.4/1.8 sensitivity"
+    },
+    {
+      "name": "gnss-stalk-bracket",
+      "mass_g": 2.5848334852688275,
+      "mass_low_g": 2.5848334852688275,
+      "mass_high_g": 2.5848334852688275,
+      "volume_mm3": 2035.3019569045887,
+      "com_mm": [
+        180.0,
+        139.76029761531603,
+        103.559951369753
+      ],
+      "size_mm": [
+        10.0,
+        52.0,
+        14.0
+      ],
+      "material": "PETG",
+      "basis": "Native material volume times density 1.27g/cm3 once; low/high 1.27/1.27 sensitivity"
+    },
+    {
+      "name": "pv-panel-body",
+      "mass_g": 185.15,
+      "mass_low_g": 166.635,
+      "mass_high_g": 203.665,
+      "com_mm": [
+        95,
+        65,
+        110.2
+      ],
+      "size_mm": [
+        223,
+        148,
+        3.6
+      ],
+      "inventory_ids": [
+        "pv-panel-P105"
+      ],
+      "mass_fraction_of_group": 0.9848404255319149,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Remaining manufacturer panel total allocated at laminate cuboid center, including unknown junction/internal-lead distribution; no homogeneous native-panel density or exact supplier inertia claimed"
+    },
+    {
+      "name": "pv-factory-lead",
+      "mass_g": 2.8499999999999996,
+      "mass_low_g": 2.5649999999999995,
+      "mass_high_g": 3.135,
+      "com_mm": [
+        162.19104130295375,
+        49.04785865739219,
+        92.63674181763922
+      ],
+      "size_mm": [
+        30.600000100000074,
+        33.28150019999988,
+        28.20000019999989
+      ],
+      "inventory_ids": [
+        "pv-panel-P105"
+      ],
+      "mass_fraction_of_group": 0.015159574468085104,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Same frozen inventory mass distributed over repaired route; never cablevolume*density"
+    },
+    {
+      "name": "camera-body",
+      "mass_g": 8.0,
+      "mass_low_g": 4.0,
+      "mass_high_g": 12.0,
+      "com_mm": [
+        145.0,
+        65.0,
+        123.5
+      ],
+      "size_mm": [
+        30.0,
+        30.0,
+        13.0
+      ],
+      "inventory_ids": [
+        "CAM1"
+      ],
+      "mass_fraction_of_group": 0.8,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Assumed80/20 body/lens split of one allocated camera row; no second camera"
+    },
+    {
+      "name": "camera-lens",
+      "mass_g": 2.0,
+      "mass_low_g": 1.0,
+      "mass_high_g": 3.0,
+      "com_mm": [
+        145.0,
+        65.0,
+        115.50000000000003
+      ],
+      "size_mm": [
+        10.0,
+        10.0,
+        3.0
+      ],
+      "inventory_ids": [
+        "CAM1"
+      ],
+      "mass_fraction_of_group": 0.2,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Assumed80/20 body/lens split of one allocated camera row; no second camera"
+    },
+    {
+      "name": "pv-extension-harness",
+      "mass_g": 8,
+      "mass_low_g": 5.6,
+      "mass_high_g": 11.2,
+      "com_mm": [
+        157.4361479548374,
+        46.98049409565125,
+        59.31149639628443
+      ],
+      "size_mm": [
+        23.600002456797085,
+        44.60000169596901,
+        80.2454645930025
+      ],
+      "inventory_ids": [
+        "pv-branch-harness"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Same frozen inventory mass distributed over repaired route; never cablevolume*density"
+    },
+    {
+      "name": "gnss-antenna",
+      "mass_g": 10.6,
+      "mass_low_g": 8.48,
+      "mass_high_g": 12.72,
+      "com_mm": [
+        180.00000000000003,
+        157.00000000000006,
+        140.60317264819227
+      ],
+      "size_mm": [
+        18.5,
+        18.5,
+        41.849999999999994
+      ],
+      "inventory_ids": [
+        "ANT1"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "gnss-coax",
+      "mass_g": 4,
+      "mass_low_g": 2,
+      "mass_high_g": 6,
+      "com_mm": [
+        148.6042895622916,
+        93.57122219057743,
+        86.93142657935198
+      ],
+      "size_mm": [
+        65.2000002,
+        118.20000020000003,
+        62.600000100000024
+      ],
+      "inventory_ids": [
+        "gnss-coax"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Same frozen inventory mass distributed over repaired route; never cablevolume*density"
+    },
+    {
+      "name": "camera-cable",
+      "mass_g": 5,
+      "mass_low_g": 3,
+      "mass_high_g": 7,
+      "com_mm": [
+        115.88133135514765,
+        55.93836013630099,
+        128.14719955185305
+      ],
+      "size_mm": [
+        131.3307649565174,
+        111.52564280906024,
+        94.69775158136349
+      ],
+      "inventory_ids": [
+        "CBL_CSI"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Same frozen inventory mass distributed over repaired route; never cablevolume*density"
+    },
+    {
+      "name": "battery",
+      "mass_g": 60,
+      "mass_low_g": 35,
+      "mass_high_g": 80,
+      "com_mm": [
+        45.99999999999999,
+        25.999999999999996,
+        17.5
+      ],
+      "size_mm": [
+        80.0,
+        40.0,
+        25.0
+      ],
+      "inventory_ids": [
+        "battery"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "charger",
+      "mass_g": 20,
+      "mass_low_g": 14.0,
+      "mass_high_g": 28.0,
+      "com_mm": [
+        122.0,
+        26.0,
+        14.0
+      ],
+      "size_mm": [
+        60.0,
+        40.0,
+        18.0
+      ],
+      "inventory_ids": [
+        "solar-charger"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "bms",
+      "mass_g": 14,
+      "mass_low_g": 9.799999999999999,
+      "mass_high_g": 19.599999999999998,
+      "com_mm": [
+        171.0,
+        28.5,
+        12.5
+      ],
+      "size_mm": [
+        26.0,
+        45.0,
+        15.0
+      ],
+      "inventory_ids": [
+        "cell-protection",
+        "temperature-sensors"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "compute-reserve-bank",
+      "mass_g": 35.0,
+      "mass_low_g": 29.619999999999997,
+      "mass_high_g": 41.32,
+      "com_mm": [
+        41.0,
+        77.0,
+        22.499999999999996
+      ],
+      "size_mm": [
+        70.0,
+        40.0,
+        35.0
+      ],
+      "inventory_ids": [
+        "reserve-cells",
+        "reserve-cell-support"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "compute-reserve",
+      "mass_g": 25,
+      "mass_low_g": 17.5,
+      "mass_high_g": 35.0,
+      "com_mm": [
+        117.0,
+        79.5,
+        12.5
+      ],
+      "size_mm": [
+        70.0,
+        45.0,
+        15.0
+      ],
+      "inventory_ids": [
+        "reserve-board"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "pi",
+      "mass_g": 16,
+      "mass_low_g": 8.0,
+      "mass_high_g": 24.0,
+      "com_mm": [
+        41.03130604924182,
+        23.501956628077615,
+        56.51108755910648
+      ],
+      "size_mm": [
+        70.0,
+        35.0,
+        17.0
+      ],
+      "inventory_ids": [
+        "PI1",
+        "SD1",
+        "HDR_PI40"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "esp32",
+      "mass_g": 15,
+      "mass_low_g": 7.5,
+      "mass_high_g": 22.5,
+      "com_mm": [
+        135.5,
+        103.0,
+        59.0
+      ],
+      "size_mm": [
+        75.0,
+        30.0,
+        20.0
+      ],
+      "inventory_ids": [
+        "M1"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "carrier",
+      "mass_g": 44.43000000000001,
+      "mass_low_g": 23.255000000000006,
+      "mass_high_g": 65.60499999999999,
+      "com_mm": [
+        46.0,
+        75.5,
+        58.0
+      ],
+      "size_mm": [
+        80.0,
+        55.0,
+        18.0
+      ],
+      "inventory_ids": [
+        "REG1",
+        "U1",
+        "U2",
+        "U3",
+        "U13",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11",
+        "U12",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "R_OE",
+        "R_Q1",
+        "R_Q1PD",
+        "R_ESCPD",
+        "R_STEERPD",
+        "R_PERMITPD",
+        "R_ONPD",
+        "R_OFFPD",
+        "R_WDIPD",
+        "R_STOPPD",
+        "R_IFPD",
+        "R_ESC",
+        "R_ESCOUTPD",
+        "R_STEER",
+        "R_STEEROUTPD",
+        "R_WDO",
+        "R_CWD",
+        "R_REARM",
+        "R_BUTTON",
+        "C_REARM",
+        "R_PI_OFF",
+        "R_Q2PD",
+        "R_PI_SD",
+        "R_OE_U10",
+        "R_BASE_Q3",
+        "R_BASEPD_Q3",
+        "R_OE_U11",
+        "R_BASE_Q4",
+        "R_BASEPD_Q4",
+        "R_OE_U12",
+        "R_BASE_Q5",
+        "R_BASEPD_Q5",
+        "R_PI_RXIDLE",
+        "R_PI_TXIDLE",
+        "R_HBPD",
+        "R_DONEPD",
+        "R_MR_U6",
+        "R_PU_U6",
+        "R_MR_U7",
+        "R_PU_U7",
+        "R_PGS_TOP",
+        "R_PGS_BOT",
+        "R_EN_SER",
+        "R_EN_PD",
+        "R_OV_TOP",
+        "R_OV_BOT",
+        "R_ILM",
+        "C_DVDT",
+        "R_FLT",
+        "C_EFIN",
+        "C_EFHF",
+        "C_EFOUT",
+        "R_BLEED",
+        "R_SHUNT",
+        "R_INAPLUS",
+        "R_INAMINUS",
+        "C_INAFILT",
+        "R_SDA",
+        "R_SCL",
+        "C_U1",
+        "C_U2",
+        "C_U3",
+        "C_U4",
+        "C_U5",
+        "C_U6",
+        "C_U7",
+        "C_U9",
+        "C_U10",
+        "C_U11",
+        "C_U12",
+        "C_U13",
+        "C_3V3BULK",
+        "C_REG1IN",
+        "C_REG2IN",
+        "S_REARM",
+        "S_RESET",
+        "S_STOP",
+        "F_MAIN",
+        "F_LOGIC",
+        "F_COMPUTE",
+        "F_DRIVE",
+        "J_PACK",
+        "J_PI_PWR",
+        "J_CTRL",
+        "J_AUX",
+        "J_GNSS",
+        "J_ACT",
+        "J_PI",
+        "PCB_POWER",
+        "R_PI_TXIN_PD",
+        "R_PI_HBIN_PD",
+        "R_PI_DONEIN_PD"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "gnss",
+      "mass_g": 20,
+      "mass_low_g": 10.0,
+      "mass_high_g": 30.0,
+      "com_mm": [
+        115.50117679548043,
+        62.9576353627049,
+        56.49882320451958
+      ],
+      "size_mm": [
+        47.0,
+        36.0,
+        15.0
+      ],
+      "inventory_ids": [
+        "GNSS1"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "pv-harness",
+      "mass_g": 38,
+      "mass_low_g": 20.6,
+      "mass_high_g": 56.2,
+      "com_mm": [
+        169.0,
+        112.0,
+        12.5
+      ],
+      "size_mm": [
+        30.0,
+        24.0,
+        15.0
+      ],
+      "inventory_ids": [
+        "WIRE_SIG",
+        "WIRE_PWR",
+        "branch-protect"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "mount-hardware",
+      "mass_g": 13,
+      "mass_low_g": 7.5,
+      "mass_high_g": 19.0,
+      "com_mm": [
+        130.0,
+        13.5,
+        55.0
+      ],
+      "size_mm": [
+        60.0,
+        15.0,
+        12.0
+      ],
+      "inventory_ids": [
+        "HW_MOUNT",
+        "solar-fasteners"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "gnss-bulkhead",
+      "mass_g": 2,
+      "mass_low_g": 1,
+      "mass_high_g": 3,
+      "com_mm": [
+        179.99999999999997,
+        157.00000000000003,
+        114.1280089745496
+      ],
+      "size_mm": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "inventory_ids": [
+        "gnss-bulkhead"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "hinge-hardware-left",
+      "mass_g": 1.5,
+      "mass_low_g": 0.9857142857142855,
+      "mass_high_g": 2.571428571428571,
+      "com_mm": [
+        81.0,
+        -17.0,
+        136.0
+      ],
+      "size_mm": [
+        5.0,
+        14.0,
+        5.0
+      ],
+      "inventory_ids": [
+        "camera-hinge-hardware",
+        "camera-tether"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "hinge-hardware-right",
+      "mass_g": 1.5,
+      "mass_low_g": 0.9857142857142855,
+      "mass_high_g": 2.571428571428571,
+      "com_mm": [
+        81.0,
+        147.0,
+        136.0
+      ],
+      "size_mm": [
+        5.0,
+        14.0,
+        5.0
+      ],
+      "inventory_ids": [
+        "camera-hinge-hardware",
+        "camera-tether"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    },
+    {
+      "name": "camera-tether",
+      "mass_g": 0.5,
+      "mass_low_g": 0.3285714285714285,
+      "mass_high_g": 0.8571428571428571,
+      "com_mm": [
+        81.0,
+        -7.0,
+        136.0
+      ],
+      "size_mm": [
+        6.0,
+        6.0,
+        4.0
+      ],
+      "inventory_ids": [
+        "camera-hinge-hardware",
+        "camera-tether"
+      ],
+      "mass_fraction_of_group": 1,
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform routed/model group volume gives allocated mass center; no density-derived electronics or cable mass"
+    }
+  ],
+  "coordinates": {
+    "cad_axes": "+X forward,+Y left,+Z up",
+    "chassis_origin_in_cad_mm": [
+      95,
+      65,
+      -28
+    ],
+    "mounting_pose": "Assumed shell center and deck height, unmeasured actual vehicle",
+    "shell_bottom_cad_mm": 0,
+    "shell_bottom_world_mm": 83,
+    "chassis_origin_world_mm": 55
+  },
+  "hard_envelope_pass": true,
+  "represented_keepouts_pass": true,
+  "installation_status": "indeterminate_real_vehicle",
+  "provenance": {
+    "study_id": "solar-routed-clearance-028",
+    "commit": "cd66ba550a02d31703a8947cefb9b8f8503d8df4",
+    "inputs": [
+      {
+        "path": "experiments/solar_revision.py",
+        "sha256": "d8356e77e979f89f2abbc0a16b705ed78e5e9b1f5f4329b07be86558d2b78807"
+      },
+      {
+        "path": "tests/test_solar_revision.py",
+        "sha256": "57ace8d519f99b5e1e81a816f3e7d5f7030daee0214a68c2b64e13e7ddb46c47"
+      },
+      {
+        "path": "experiments/solar_packaging.py",
+        "sha256": "cd9e30dc75fc8ea9b9b520b8eb66ab0204ad6dd8b971d1fa0e5fdf96e82eee67"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "82d828020e95623f580cfe1a498dbd572fe14a472396d4022272661207e3838e"
+      },
+      {
+        "path": "configs/solar/revision-cad-protocol.json",
+        "sha256": "f0daa9c832ec53676b53ead709fccb54796ae6388dcbcfc47ea25dfaab44c2c8"
+      },
+      {
+        "path": "configs/solar/revision-assembly-groups.json",
+        "sha256": "f552d8cd1edfa803761a1d6031da1739729af3fa18a9659882ce668c8e7c14cb"
+      },
+      {
+        "path": "configs/solar/revision-inventory.json",
+        "sha256": "b31bb5c90bf1e9bc3c8fbfe4b6cb483ed389da2f917461138029999c50264da1"
+      },
+      {
+        "path": "configs/solar/revision-inventory.csv",
+        "sha256": "ee5ad2b73020260377bbf9659d2abf3adceff9b5ab801fa11942d3b84bfaf7bc"
+      },
+      {
+        "path": "configs/solar/source-cad/P126_3D.stp",
+        "sha256": "a6aee577dab9c66c5f679ad6f324bc2c45dc0b6d53e6f80dd59b7176f5d505b9"
+      },
+      {
+        "path": "configs/solar/source-cad/P105_3D.stp",
+        "sha256": "831f743c6b58e2dfcb87ec837bc5c392923fef8a57a83069d96f4c5d32b19fe9"
+      },
+      {
+        "path": "research/sources/solar-revision-2026-12-02/maxtena-100-00028-07.pdf",
+        "sha256": "427623de6065df21064304b6dc9d846e623cd1e26f2c2e5ea08a08d16c45d1fb"
+      },
+      {
+        "path": "experiments/solar_revision_clearance.py",
+        "sha256": "772c4b0ca2535e34d11212341d23f2acb6a9485db12bfca60190940bdd8bdb23"
+      },
+      {
+        "path": "tests/test_solar_revision_clearance.py",
+        "sha256": "48425d9f3964ad8ea03744133945a8d51c8a6e5133f3fc4529cfc8f06dae9ce4"
+      },
+      {
+        "path": "configs/solar/clearance-cad-protocol.json",
+        "sha256": "833b506a3ac0b08837c8aff4a3ffbae151e84e58031d9a4f15cd42acbfa4f129"
+      },
+      {
+        "path": "results/solar-service-revision/summary.json",
+        "sha256": "e28e12750d44a1d7dd0f52312a7de240efd9486e58533e33fc375f5949ef9b9a"
+      },
+      {
+        "path": "results/solar-service-revision/run-manifest.json",
+        "sha256": "78e6b9dd3c09019e6eb77980f96851a218d80fd2d2057c85f26b70828980866f"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P126-camera100-upright/report.json",
+        "sha256": "b832a93c70a0a8e157b28747b27667d31ce91add69a767151f6c245c4e2091d4"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P126-camera50-upright/report.json",
+        "sha256": "0a087431307e44cf9be86c8af910bb418d1b03a9d9102e1bcb802a6caf6facfc"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P126-camera100-folded/report.json",
+        "sha256": "a9fa186ce8aa71d9bb8fab673afa85b28b472ff4788096436069015f30e29fbd"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P105-camera100-upright/report.json",
+        "sha256": "2bed66b42ac533a0b1fe3aab83f0a19adedcf0a88c5b82023331154bd11422fd"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P105-camera50-upright/report.json",
+        "sha256": "4be25924e7727eee3e7a07a1097044ee8ba30b09131b4d05e8f7c9b71b8decb9"
+      },
+      {
+        "path": "results/solar-service-revision/revision-P105-camera100-folded/report.json",
+        "sha256": "3f6b8ae48f6013be37ac586d0a7396a4d97bf2912a054b770841cc841b254bc9"
+      }
+    ]
+  },
+  "camera_view": {
+    "lens_center_mm": [
+      145.0,
+      65,
+      115.5
+    ],
+    "optical_axis_cad": [
+      6.123233995736766e-17,
+      0,
+      -1.0
+    ],
+    "up_axis_cad": [
+      1.0,
+      0,
+      6.123233995736766e-17
+    ],
+    "operational_view": false,
+    "scope": "Forward camera geometry only; field of view, image coverage and viewing near the ground unvalidated. Folded pose is parked."
+  },
+  "revision_pose": {
+    "panel": "P105",
+    "camera_height_above_lid_mm": 100,
+    "fold_angle_deg": 90
+  },
+  "wheel_clearance_geometry": {
+    "minimum_aabb_gap_mm": 3.0,
+    "clearance_goal_mm": 3,
+    "clearance_goal_met": true,
+    "samples": [
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "base",
+        "aabb_gap_mm": 35.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "lid",
+        "aabb_gap_mm": 133.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "tray",
+        "aabb_gap_mm": 79.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 135.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 180.95648648224798,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 27.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 86.33075929238663,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 140.4466089462469,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 138.18556364541124,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 170.9313603694257,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 190.38973186598068,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 185.6481886324238,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 171.75345702488787,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 210.60277760619235,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 226.29239934209016,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 190.73869560212478,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 197.09452047177774,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 196.62464240272635,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 173.75917241976035,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 213.5234179194404,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 194.11658867804167,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-body",
+        "aabb_gap_mm": 175.52848771638182,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-lens",
+        "aabb_gap_mm": 179.88121080312976,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 138.9999987442547,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 151.66730028005384,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 113.79477140888328,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 115.32658371773277,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 234.34936526476875,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 206.35224738296407,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 114.71237929909742,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-cable",
+        "aabb_gap_mm": 98.99999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "battery",
+        "aabb_gap_mm": 40.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "charger",
+        "aabb_gap_mm": 59.83519031473035,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "bms",
+        "aabb_gap_mm": 117.51702004390683,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 54.48853090330111,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 64.49224759612585,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "pi",
+        "aabb_gap_mm": 84.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "esp32",
+        "aabb_gap_mm": 119.29061153334742,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "carrier",
+        "aabb_gap_mm": 88.54377448471462,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "gnss",
+        "aabb_gap_mm": 98.04208280121348,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "pv-harness",
+        "aabb_gap_mm": 139.07641784285357,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 99.05680188659434,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 235.00265955941862,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 171.61949189995872,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 209.17277547520376,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 0,
+        "part": "camera-tether",
+        "aabb_gap_mm": 171.7767446425738,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "base",
+        "aabb_gap_mm": 35.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "lid",
+        "aabb_gap_mm": 133.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "tray",
+        "aabb_gap_mm": 79.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 135.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 180.95648648224798,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 86.33075929238663,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 27.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 185.6481886324238,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 171.75345702488787,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 210.60277760619235,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 226.29239934209016,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 140.4466089462469,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 138.18556364541124,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 170.9313603694257,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 190.38973186598068,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 197.09452047177774,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 190.73869560212478,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 196.62464240272635,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 213.5234179194404,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 173.75917241976035,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 194.11658867804167,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-body",
+        "aabb_gap_mm": 175.52848771638182,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-lens",
+        "aabb_gap_mm": 179.88121080312976,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 138.9999987442547,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 157.1620259811712,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 139.08720286208936,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 123.11455708434329,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 197.26790159577408,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 185.6912760470992,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 113.06002816353795,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-cable",
+        "aabb_gap_mm": 105.68822059624239,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "battery",
+        "aabb_gap_mm": 75.47184905645283,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "charger",
+        "aabb_gap_mm": 87.61421117604152,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "bms",
+        "aabb_gap_mm": 131.4961976636587,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 42.05948168962618,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 53.42518132865812,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "pi",
+        "aabb_gap_mm": 108.70602559196064,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "esp32",
+        "aabb_gap_mm": 98.01147891956329,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "carrier",
+        "aabb_gap_mm": 84.29116205154607,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "gnss",
+        "aabb_gap_mm": 99.68074036643186,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "pv-harness",
+        "aabb_gap_mm": 113.76401012622577,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 133.16624947786133,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 195.1057405613684,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 209.17277547520376,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 171.61949189995872,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 1,
+        "part": "camera-tether",
+        "aabb_gap_mm": 206.12435566909602,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "base",
+        "aabb_gap_mm": 35.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "lid",
+        "aabb_gap_mm": 133.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "tray",
+        "aabb_gap_mm": 79.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 186.37931752208988,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 135.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 27.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 86.33075929238663,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 148.67834394726088,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 146.73530590829188,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 176.96759577036264,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 167.5052237991401,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 191.95116550023863,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 178.7043648039969,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 215.53080970117315,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 207.4078108461685,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 167.35889578985638,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 174.5680383117139,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 175.58188972670277,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 169.67100518356105,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 210.210014033585,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 169.00000000000003,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-body",
+        "aabb_gap_mm": 154.9322432549145,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-lens",
+        "aabb_gap_mm": 154.2757271899893,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 138.9999987442547,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 116.17538454526425,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 45.044422518220834,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 47.91879646854662,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 199.32150536256745,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 162.24980739587951,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 92.45820665598049,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-cable",
+        "aabb_gap_mm": 98.99999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "battery",
+        "aabb_gap_mm": 69.22607890094599,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "charger",
+        "aabb_gap_mm": 40.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "bms",
+        "aabb_gap_mm": 40.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 85.9723792854426,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 54.48853090330111,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "pi",
+        "aabb_gap_mm": 107.13659505509777,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "esp32",
+        "aabb_gap_mm": 108.07404868885037,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "carrier",
+        "aabb_gap_mm": 105.03451813570622,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "gnss",
+        "aabb_gap_mm": 87.43140168154689,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "pv-harness",
+        "aabb_gap_mm": 89.44271909999159,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 84.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 196.7587355112855,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 178.8106540449981,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 215.1121800363708,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 2,
+        "part": "camera-tether",
+        "aabb_gap_mm": 178.88334187397103,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "base",
+        "aabb_gap_mm": 35.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "lid",
+        "aabb_gap_mm": 133.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "tray",
+        "aabb_gap_mm": 79.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 186.37931752208988,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 135.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 86.33075929238663,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 27.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 191.95116550023863,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 178.7043648039969,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 215.53080970117315,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 207.4078108461685,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 148.67834394726088,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 146.73530590829188,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 176.96759577036264,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 167.5052237991401,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 174.5680383117139,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 167.35889578985638,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 175.58188972670277,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 210.210014033585,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 169.67100518356105,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 169.00000000000003,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-body",
+        "aabb_gap_mm": 154.9322432549145,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-lens",
+        "aabb_gap_mm": 154.2757271899893,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 138.9999987442547,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 123.26253449652224,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 91.7877987534291,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 64.44520392600828,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 154.02617472364884,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 135.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 90.39999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-cable",
+        "aabb_gap_mm": 105.68822059624239,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "battery",
+        "aabb_gap_mm": 94.27751587732888,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "charger",
+        "aabb_gap_mm": 75.47184905645283,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "bms",
+        "aabb_gap_mm": 71.28113354878694,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 78.6844965669858,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 40.792156108742276,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "pi",
+        "aabb_gap_mm": 127.43331589502017,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "esp32",
+        "aabb_gap_mm": 84.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "carrier",
+        "aabb_gap_mm": 101.47536646891206,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "gnss",
+        "aabb_gap_mm": 89.26505475268584,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "pv-harness",
+        "aabb_gap_mm": 40.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 122.38055401083949,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 146.81280598094978,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 215.1121800363708,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 178.8106540449981,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": -12,
+        "wheel": 3,
+        "part": "camera-tether",
+        "aabb_gap_mm": 212.08312049760113,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "base",
+        "aabb_gap_mm": 23.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "lid",
+        "aabb_gap_mm": 121.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "tray",
+        "aabb_gap_mm": 67.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 123.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 172.189575758813,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 15.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 83.3606621854697,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 128.7682024682336,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 126.48814173668613,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 159.16761592780887,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 179.95624468186705,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 176.97810583487438,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 162.49076896857864,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 201.17238860699376,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 217.58733878606083,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 180.458443969796,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 187.16369840329617,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 186.15383423394752,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 162.11184410770238,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 204.15741475635903,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 183.7641151041193,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-body",
+        "aabb_gap_mm": 165.24602869660742,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-lens",
+        "aabb_gap_mm": 170.07424849165145,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 126.99999874425468,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 142.7493256608942,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 109.60497251493656,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 110.90918399476769,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 226.6972099519533,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 198.708958026557,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 105.51459598965441,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-cable",
+        "aabb_gap_mm": 86.99999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "battery",
+        "aabb_gap_mm": 28.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "charger",
+        "aabb_gap_mm": 52.576135270672,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "bms",
+        "aabb_gap_mm": 113.99232430299858,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 46.400431032480725,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 57.82084399245656,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "pi",
+        "aabb_gap_mm": 72.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "esp32",
+        "aabb_gap_mm": 111.16766616242333,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "carrier",
+        "aabb_gap_mm": 77.25283166331187,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "gnss",
+        "aabb_gap_mm": 87.97869060175879,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "pv-harness",
+        "aabb_gap_mm": 136.1111678004417,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 89.10808044167487,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 227.7943151178273,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 159.85383949095498,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 199.6327878881623,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 0,
+        "part": "camera-tether",
+        "aabb_gap_mm": 159.98515556138327,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "base",
+        "aabb_gap_mm": 23.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "lid",
+        "aabb_gap_mm": 121.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "tray",
+        "aabb_gap_mm": 67.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 123.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 172.189575758813,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 83.3606621854697,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 15.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 176.97810583487438,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 162.49076896857864,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 201.17238860699376,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 217.58733878606083,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 128.7682024682336,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 126.48814173668613,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 159.16761592780887,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 179.95624468186705,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 187.16369840329617,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 180.458443969796,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 186.15383423394752,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 204.15741475635903,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 162.11184410770238,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 183.7641151041193,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-body",
+        "aabb_gap_mm": 165.24602869660742,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-lens",
+        "aabb_gap_mm": 170.07424849165145,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 126.99999874425468,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 148.57423199500758,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 135.6806913307859,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 118.98663936953606,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 188.11333020283277,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 177.15882704511228,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 103.71581350372756,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-cable",
+        "aabb_gap_mm": 94.54099626722788,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "battery",
+        "aabb_gap_mm": 69.85699678629192,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "charger",
+        "aabb_gap_mm": 82.82662615367114,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "bms",
+        "aabb_gap_mm": 128.35595038797382,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 30.870698080866262,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 45.14698218042929,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "pi",
+        "aabb_gap_mm": 99.72462083156798,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "esp32",
+        "aabb_gap_mm": 87.94458482476337,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "carrier",
+        "aabb_gap_mm": 72.3394774656273,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "gnss",
+        "aabb_gap_mm": 89.80116925742114,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "pv-harness",
+        "aabb_gap_mm": 110.119253539061,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 125.94145465254877,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 186.36053766825208,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 199.6327878881623,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 159.85383949095498,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 1,
+        "part": "camera-tether",
+        "aabb_gap_mm": 196.4058298523748,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "base",
+        "aabb_gap_mm": 23.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "lid",
+        "aabb_gap_mm": 121.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "tray",
+        "aabb_gap_mm": 67.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 177.87987519671807,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 123.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 15.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 83.3606621854697,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 137.69985461611788,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 135.77647071565823,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 165.63311853353022,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 155.54420593516176,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 183.579001901906,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 169.82122953270596,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 206.32578591354817,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 197.8736970898356,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 155.54099138169335,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 163.27277789025337,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 163.77118183612163,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 157.72206567249873,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 200.6894366926172,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 157.00000000000003,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-body",
+        "aabb_gap_mm": 143.17821063276352,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-lens",
+        "aabb_gap_mm": 142.7200056053811,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 126.99999874425468,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 104.26466312533705,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 33.06055050963308,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 36.01162641947741,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 190.26576807192617,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 152.41062955056645,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 80.7645960829372,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-cable",
+        "aabb_gap_mm": 86.99999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "battery",
+        "aabb_gap_mm": 63.05751343020116,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "charger",
+        "aabb_gap_mm": 28.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "bms",
+        "aabb_gap_mm": 28.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 81.08791525252083,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 46.400431032480725,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "pi",
+        "aabb_gap_mm": 98.01147891956329,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "esp32",
+        "aabb_gap_mm": 99.03534722511958,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "carrier",
+        "aabb_gap_mm": 95.70919496056793,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "gnss",
+        "aabb_gap_mm": 75.97532494172039,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "pv-harness",
+        "aabb_gap_mm": 84.75848040166836,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 72.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 188.09040379562165,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 167.55073858386896,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 205.84763782953644,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 2,
+        "part": "camera-tether",
+        "aabb_gap_mm": 167.59251176589007,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "base",
+        "aabb_gap_mm": 23.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "lid",
+        "aabb_gap_mm": 121.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "tray",
+        "aabb_gap_mm": 67.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 177.87987519671807,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 123.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 83.3606621854697,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 15.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 183.579001901906,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 169.82122953270596,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 206.32578591354817,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 197.8736970898356,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 137.6998546161179,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 135.77647071565823,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 165.63311853353022,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 155.54420593516176,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 163.27277789025337,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 155.54099138169335,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 163.77118183612163,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 200.6894366926172,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 157.72206567249873,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 157.00000000000003,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-body",
+        "aabb_gap_mm": 143.17821063276352,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-lens",
+        "aabb_gap_mm": 142.7200056053811,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 126.99999874425468,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 112.10732542035926,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 86.53900854527974,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 56.1587970975768,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 142.1128512837597,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 123.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 78.39999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-cable",
+        "aabb_gap_mm": 94.54099626722788,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "battery",
+        "aabb_gap_mm": 89.84570106577165,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "charger",
+        "aabb_gap_mm": 69.85699678629192,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "bms",
+        "aabb_gap_mm": 65.30696746902278,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 73.31609645909963,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 29.120439557122072,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "pi",
+        "aabb_gap_mm": 119.8634639913264,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "esp32",
+        "aabb_gap_mm": 72.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "carrier",
+        "aabb_gap_mm": 91.78916058010336,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "gnss",
+        "aabb_gap_mm": 78.07848615335725,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "pv-harness",
+        "aabb_gap_mm": 28.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 114.47707194019246,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 134.97407158413796,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 205.84763782953644,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 167.55073858386896,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 0,
+        "wheel": 3,
+        "part": "camera-tether",
+        "aabb_gap_mm": 202.65056131183056,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "base",
+        "aabb_gap_mm": 11.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "lid",
+        "aabb_gap_mm": 109.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "tray",
+        "aabb_gap_mm": 55.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 111.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 163.8329942349831,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 3.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 82.05485969764375,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 117.15481197671737,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 114.85316713090675,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 147.44195455345292,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 169.72993253990296,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 168.71647799577846,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 153.60745424620512,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 192.02898203199254,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 209.20862792915594,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 170.403198326792,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 177.48873203671272,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 175.87850920450742,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 150.5199322349037,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 195.08011174899403,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 173.62387508634868,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-body",
+        "aabb_gap_mm": 155.21034115032413,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-lens",
+        "aabb_gap_mm": 160.56540723331415,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 114.99999874425468,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 134.31221083371392,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 106.60792653456872,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 107.65441596500926,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 219.43478530078133,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 191.51305438533427,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 96.93157364481398,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-cable",
+        "aabb_gap_mm": 74.99999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "battery",
+        "aabb_gap_mm": 16.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "charger",
+        "aabb_gap_mm": 47.28900506460249,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "bms",
+        "aabb_gap_mm": 111.65236226788934,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 40.311288741492746,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 53.05892950295925,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "pi",
+        "aabb_gap_mm": 60.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "esp32",
+        "aabb_gap_mm": 103.79908477438518,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "carrier",
+        "aabb_gap_mm": 66.2117814289874,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "gnss",
+        "aabb_gap_mm": 78.46177413237608,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "pv-harness",
+        "aabb_gap_mm": 134.15755662652776,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 79.72609359550987,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 221.0028280362041,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 148.12579113712778,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 190.37134763403867,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 0,
+        "part": "camera-tether",
+        "aabb_gap_mm": 148.22702182800543,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "base",
+        "aabb_gap_mm": 11.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "lid",
+        "aabb_gap_mm": 109.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "tray",
+        "aabb_gap_mm": 55.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 111.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 163.8329942349831,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 82.05485969764375,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 3.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 168.71647799577846,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 153.60745424620512,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 192.02898203199254,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 209.20862792915594,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 117.15481197671737,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 114.85316713090675,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 147.44195455345292,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 169.72993253990296,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 177.48873203671272,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 170.403198326792,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 175.87850920450742,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 195.08011174899403,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 150.5199322349037,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 173.62387508634868,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-body",
+        "aabb_gap_mm": 155.21034115032413,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-lens",
+        "aabb_gap_mm": 160.56540723331415,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 114.99999874425468,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 140.48737457617437,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 133.27133975465242,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 115.95881394201149,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 179.29479914375653,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 169.0480700865881,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 94.9703636569851,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-cable",
+        "aabb_gap_mm": 83.63013797429726,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "battery",
+        "aabb_gap_mm": 65.96969000988257,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "charger",
+        "aabb_gap_mm": 79.57543590832537,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "bms",
+        "aabb_gap_mm": 126.28242157956902,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 20.615528128088304,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 38.86193510364609,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "pi",
+        "aabb_gap_mm": 91.43850392476902,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "esp32",
+        "aabb_gap_mm": 78.42352963237501,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "carrier",
+        "aabb_gap_mm": 60.40695324215582,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "gnss",
+        "aabb_gap_mm": 80.5,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "pv-harness",
+        "aabb_gap_mm": 107.6951716652144,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 119.48744703942754,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 177.9950842017835,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 190.37134763403867,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 148.12579113712778,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 1,
+        "part": "camera-tether",
+        "aabb_gap_mm": 186.95253408285217,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "base",
+        "aabb_gap_mm": 11.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "lid",
+        "aabb_gap_mm": 109.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "tray",
+        "aabb_gap_mm": 55.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 169.80356297793048,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 111.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 3.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 82.05485969764375,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 126.90646147340175,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 125.00899967602332,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 154.399255042058,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 143.5896932234344,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 175.62815816861487,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 161.34202800262554,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 197.4211993055541,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 188.62131374794316,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 143.7532608325808,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 152.08550226763893,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 151.99013125857877,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 145.78151460318966,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 191.44777355717667,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 145.00000000000003,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-body",
+        "aabb_gap_mm": 131.46862743635836,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-lens",
+        "aabb_gap_mm": 131.2440474840669,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 114.99999874425468,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 92.37705331433786,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 21.095023109728988,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 24.19635137284154,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 181.55181767198036,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 142.90206436577463,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 69.17600727737903,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-cable",
+        "aabb_gap_mm": 74.99999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "battery",
+        "aabb_gap_mm": 58.72180174347514,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "charger",
+        "aabb_gap_mm": 16.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "bms",
+        "aabb_gap_mm": 16.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 77.7640662517078,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 40.311288741492746,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "pi",
+        "aabb_gap_mm": 89.56701401743837,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "esp32",
+        "aabb_gap_mm": 90.68627239003708,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "carrier",
+        "aabb_gap_mm": 87.0416566937923,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "gnss",
+        "aabb_gap_mm": 64.71669027383895,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "pv-harness",
+        "aabb_gap_mm": 81.58431221748455,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 60.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 179.8054504179448,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 156.40092710722658,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 196.8787698051773,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 2,
+        "part": "camera-tether",
+        "aabb_gap_mm": 156.4073208005303,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "base",
+        "aabb_gap_mm": 11.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "lid",
+        "aabb_gap_mm": 109.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "tray",
+        "aabb_gap_mm": 55.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "panel-support-1",
+        "aabb_gap_mm": 169.80356297793048,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "panel-support-2",
+        "aabb_gap_mm": 111.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "chassis-mount-1",
+        "aabb_gap_mm": 82.05485969764375,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "chassis-mount-2",
+        "aabb_gap_mm": 3.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-hinge-post-left",
+        "aabb_gap_mm": 175.62815816861487,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-outrigger-left",
+        "aabb_gap_mm": 161.34202800262554,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-rotating-collar-left",
+        "aabb_gap_mm": 197.4211993055541,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-corner-left",
+        "aabb_gap_mm": 188.62131374794316,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-hinge-post-right",
+        "aabb_gap_mm": 126.90646147340175,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-outrigger-right",
+        "aabb_gap_mm": 125.00899967602332,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-rotating-collar-right",
+        "aabb_gap_mm": 154.399255042058,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-corner-right",
+        "aabb_gap_mm": 143.5896932234344,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-pitch-slot-bracket-0",
+        "aabb_gap_mm": 152.08550226763893,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-pitch-slot-bracket-1",
+        "aabb_gap_mm": 143.7532608325808,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-rear-empty-mount",
+        "aabb_gap_mm": 151.99013125857877,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-frame-left",
+        "aabb_gap_mm": 191.44777355717667,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-frame-right",
+        "aabb_gap_mm": 145.78151460318966,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-frame-crossbar",
+        "aabb_gap_mm": 145.00000000000003,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-body",
+        "aabb_gap_mm": 131.46862743635836,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-lens",
+        "aabb_gap_mm": 131.2440474840669,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "pv-panel-body",
+        "aabb_gap_mm": 114.99999874425468,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "pv-factory-lead",
+        "aabb_gap_mm": 101.14569894615553,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "pv-input-connector",
+        "aabb_gap_mm": 82.71033792700887,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "pv-extension-harness",
+        "aabb_gap_mm": 49.42101449615141,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "gnss-antenna",
+        "aabb_gap_mm": 130.21544647237516,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "gnss-stalk-bracket",
+        "aabb_gap_mm": 111.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "gnss-coax",
+        "aabb_gap_mm": 66.39999989999998,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-cable",
+        "aabb_gap_mm": 83.63013797429726,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "battery",
+        "aabb_gap_mm": 86.85764215082055,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "charger",
+        "aabb_gap_mm": 65.96969000988257,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "bms",
+        "aabb_gap_mm": 61.1310068623117,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "compute-reserve-bank",
+        "aabb_gap_mm": 69.62219473702334,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "compute-reserve",
+        "aabb_gap_mm": 17.88854381999832,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "pi",
+        "aabb_gap_mm": 113.06303551559192,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "esp32",
+        "aabb_gap_mm": 60.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "carrier",
+        "aabb_gap_mm": 82.71184921158516,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "gnss",
+        "aabb_gap_mm": 67.17328337962944,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "pv-harness",
+        "aabb_gap_mm": 16.0,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "mount-hardware",
+        "aabb_gap_mm": 107.33592129385204,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "gnss-bulkhead",
+        "aabb_gap_mm": 123.1665539016173,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "hinge-hardware-left",
+        "aabb_gap_mm": 196.8787698051773,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "hinge-hardware-right",
+        "aabb_gap_mm": 156.40092710722658,
+        "intersection_mm3": 0.0
+      },
+      {
+        "spring_mm": 12,
+        "wheel": 3,
+        "part": "camera-tether",
+        "aabb_gap_mm": 193.5025839620753,
+        "intersection_mm3": 0.0
+      }
+    ],
+    "scope": "Same wheel cylinder radius30mm/width20mm and \u00b112mm spring geometry as frozen MuJoCo model; CAD static envelope, independent MuJoCo continuous preflight remains required"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "native_step_stl_and_mesh_json": "millimetres,+Zup",
+  "gltf": "metres,+Yup",
+  "gltf_transform_from_cad_mm": "[x,y,z] -> [x/1000,z/1000,-y/1000]",
+  "source": "installed build123d0.13.0export_gltf rotatesX-90degrees and writes Unit.MM",
+  "component_models": "Retained supplier panel-body solids; separately assumed native routed cables; other electronics are envelope allocations",
+  "keepout_boxes_mm": [
+    {
+      "id": "gnss-negative-y-SMA-service",
+      "owners": [
+        "gnss",
+        "gnss-coax"
+      ],
+      "kind": "assumed connectororientation/service",
+      "min": [
+        92,
+        21,
+        49
+      ],
+      "size": [
+        47,
+        25,
+        15
+      ]
+    },
+    {
+      "id": "pi-usb-service",
+      "owners": [
+        "pi"
+      ],
+      "kind": "connectorservice",
+      "min": [
+        8,
+        -18,
+        51
+      ],
+      "size": [
+        64,
+        24,
+        15
+      ]
+    },
+    {
+      "id": "esp-RF-directional",
+      "owners": [
+        "esp32"
+      ],
+      "kind": "partialRFproxy, not fullmanufacturer3Dclearance",
+      "min": [
+        98,
+        118,
+        49
+      ],
+      "size": [
+        75,
+        15,
+        20
+      ]
+    },
+    {
+      "id": "camera-forward-optical",
+      "owners": [
+        "camera"
+      ],
+      "kind": "rectangular sightlineproxy, notFOV",
+      "min": [
+        103,
+        45,
+        135
+      ],
+      "size": [
+        100,
+        40,
+        30
+      ]
+    }
+  ],
+  "camera_view": {
+    "lens_center_mm": [
+      101.5,
+      65,
+      150.0
+    ],
+    "optical_axis_cad": [
+      1.0,
+      0,
+      -0.0
+    ],
+    "up_axis_cad": [
+      0.0,
+      0,
+      1.0
+    ],
+    "operational_view": true,
+    "scope": "Forward camera geometry only; field of view, image coverage and viewing near the ground unvalidated. Folded pose is parked."
+  },
+  "chassis_origin_in_cad_mm": [
+    95,
+    65,
+    -28
+  ],
+  "panel_body_mapping": [
+    {
+      "panel": "P105",
+      "sha256": "831f743c6b58e2dfcb87ec837bc5c392923fef8a57a83069d96f4c5d32b19fe9",
+      "retained_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "removed_factory_lead_connector_indices": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "source_file_unchanged": true,
+      "orientation": {
+        "front_z_mm": 112,
+        "front_normal": [
+          0,
+          0,
+          1
+        ],
+        "cell_solid_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "junction_solid_index": 12,
+        "junction_bottom_z_mm": 103.99999874425468,
+        "junction_top_z_mm": 109.00006837301518,
+        "basis": "Cell-layer side faces +Z; junction box below laminate; no source geometry scaling"
+      },
+      "raw_bounds_mm": {
+        "min": [
+          -55.4847274260692,
+          -187.830559694515,
+          -7.759999999999988
+        ],
+        "size": [
+          148.0000000000002,
+          288.0,
+          9.750000000000002
+        ]
+      },
+      "factory_centerline_length_mm": 100.0,
+      "factory_length_basis": "Outer insulated bundle centerline; original core and connector differ, no source cable stretching",
+      "source_outer_bundle_index": 13,
+      "source_wire_core_length_mm": null,
+      "factory_internal_junction_allowance_mm": 5.0,
+      "factory_external_length_mm": 95.0,
+      "native_laminate_bounds_mm": {
+        "min": [
+          -16.5,
+          -9.000000000000114,
+          108.99999999999997
+        ],
+        "size": [
+          223.00000000000003,
+          148.00000000000023,
+          3.0000000000000284
+        ]
+      },
+      "datasheet_body_mm": [
+        223,
+        148,
+        3.6
+      ]
+    }
+  ],
+  "clearance_repair": {
+    "prior_stage": "solar-service-revision-023",
+    "printed_passage_cuts": [
+      {
+        "passage": "FPC-roof-service-gland",
+        "printed_part": "base",
+        "before_volume_mm3": 169739.99999999994,
+        "after_volume_mm3": 169167.99999999997,
+        "removed_volume_mm3": 571.9999999999709,
+        "removed_mass_g": 0.726439999999963,
+        "reason": "Front-edgeglandbeneathnativePV; ribboncrossesundersideatCAD98, conservative16mm twistmargin opensbase/lidlast; noPVcut"
+      },
+      {
+        "passage": "FPC-roof-service-gland",
+        "printed_part": "lid",
+        "before_volume_mm3": 48372.00000000001,
+        "after_volume_mm3": 47007.99999999999,
+        "removed_volume_mm3": 1364.0000000000146,
+        "removed_mass_g": 1.7322800000000187,
+        "reason": "Front-edgeglandbeneathnativePV; ribboncrossesundersideatCAD98, conservative16mm twistmargin opensbase/lidlast; noPVcut"
+      },
+      {
+        "passage": "PV-tray-channel",
+        "printed_part": "tray",
+        "before_volume_mm3": 45673.99999999999,
+        "after_volume_mm3": 44570.00000000001,
+        "removed_volume_mm3": 1103.9999999999854,
+        "removed_mass_g": 1.4020799999999816,
+        "reason": "Known023factory/extensiontraycrossing; applyaftertrayandnotchconstruction"
+      },
+      {
+        "passage": "PV-roof-slot",
+        "printed_part": "lid",
+        "before_volume_mm3": 47007.99999999999,
+        "after_volume_mm3": 46063.999999999985,
+        "removed_volume_mm3": 944.0000000000073,
+        "removed_mass_g": 1.1988800000000093,
+        "reason": "ExplicitfactoryleadpassageunderPVbeforecoil; weathersealedglandunselected"
+      },
+      {
+        "passage": "rear-empty-mount-FPC-window",
+        "printed_part": "camera-rear-empty-mount",
+        "before_volume_mm3": 864.0,
+        "after_volume_mm3": 655.9999999999998,
+        "removed_volume_mm3": 208.00000000000023,
+        "removed_mass_g": 0.2641600000000003,
+        "reason": "Known02314mmwindowundersizedfor16mmFPC; enlargewithoutaddingsecondcamera"
+      },
+      {
+        "passage": "antenna-bulkhead-axial-coax",
+        "printed_part": "gnss-stalk-bracket",
+        "before_volume_mm3": 2085.567439362025,
+        "after_volume_mm3": 2035.3019569045887,
+        "removed_volume_mm3": 50.26548245743652,
+        "removed_mass_g": 0.06383716272094438,
+        "reason": "Coaxdescendsaxiallythroughboundedconnectorandprintedbracket beforeturning; arm/weatherstrengthunvalidated"
+      }
+    ],
+    "bounded_terminal_policy": "Every cable/part pair checked, including shared owner. Only explicitly bounded connector/junction volumes excepted; remote penetration remains failure."
+  }
+}
