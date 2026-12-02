@@ -13,7 +13,7 @@ Inputs are configs/integrated-electronics/{bom.csv,pin-net-map.csv,design.json,s
 Freeze source/config/protocol/tests in Git before execution. From lab root run `/private/tmp/crawler-execution-venv/bin/python -m experiments.integrated_electronics`. Use ngspice 47 with exact expanded decks and raw data. Exact Python, NumPy and Matplotlib versions and input hashes are captured in the run manifest. Run every circuit and host case defined by the committed protocol; keep failures. Publish overview and logical net-bus/breadboard wiring views, raw pin map and full BOM. These are connectivity plans, not a routed physical breadboard or current-qualified PCB.
 
 ## Observations and raw results
-Executed nine ngspice circuits, twenty host lifecycle scenarios and six observation checks. All20 lifecycle properties and6 observation contracts accepted. Rail tolerance-low, source-sag and6800µF passive discharge failed their declared criteria. The6800µF rail retained2.399V at5s; ideal RC time to0.3V is19.131s. Full132-reference BOM,429-pin map and81logical net buses preserved.
+Executed nine ngspice 47 circuits, 20 host lifecycle scenarios and six observation checks. All host properties and observation contracts were accepted. The low-tolerance rail, source-sag rail and 6800 µF passive-discharge cases failed their declared criteria. Full 132-reference BOM, 429-pin map and 81 logical buses are preserved. These are generic circuit and host-model results, not assembled hardware validation.
 
 [Complete immutable raw result directory](https://github.com/pwdel/autonomous-crawler-lab/tree/0baa98518161f6707ed986f97c7d5c18bcfbc362/results/integrated-electronics). Figure and actual screenshot metadata accompany this stage; capture is a later inspection, not a rerun.
 

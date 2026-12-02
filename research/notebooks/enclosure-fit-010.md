@@ -13,7 +13,7 @@ Authoritative inputs: configs/packaging/{parts-envelopes.json,sources.json,cad-p
 Commit all paths listed in cad-protocol.json before execution. From lab root run `.tools/cad-venv/bin/python -m experiments.packaging_cad results/packaging`. Pin build123d 0.13.0 and cadquery-ocp-novtk 8.0.1.1.0. Execute all three cases. Export closed native STEP solids/assembly, printable-part-only STL, GLB, mesh JSON and dimension SVG; verify bounding extents and mm-to-m axis conversion. Report all component pair clearances, shell/tray containment, ports and service/RF keepouts. Compute native plastic COM and weighted component CG, then emit payload-for-physics.json with separate AABB center and COM.
 
 ## Observations and raw results
-Executed every frozen CAD case. compact-legacy-failure: hard envelopes False, represented keepouts True, allocated mass 109.51464g; large-legacy-envelope-only: hard envelopes True, represented keepouts True, allocated mass 203.69784g; custom-two-level-125: hard envelopes True, represented keepouts False, allocated mass 413.17570g. STEP, printable-only STL, GLB, native mesh data and dimension SVG preserved. Real installation remains indeterminate.
+Executed all three native CAD cases. The 165 × 100 mm legacy carrier failed the compact shell. The original custom carriage passed allocated hard-part clearance but failed two service-zone intersections. Its modeled payload is 413.1757 g, or 516.469625 g with 25% contingency. Actual stock-box fit and mounting remain unmeasured.
 
 [Complete immutable raw result directory](https://github.com/pwdel/autonomous-crawler-lab/tree/0baa98518161f6707ed986f97c7d5c18bcfbc362/results/packaging). Figure and actual screenshot metadata accompany this stage; capture is a later inspection, not a rerun.
 

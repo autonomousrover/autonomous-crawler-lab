@@ -3919,9 +3919,9 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:37:50.597770Z",
-      "updated_at": "2026-12-02T03:16:20.421358Z",
+      "updated_at": "2026-12-02T03:20:16.562379Z",
       "question": "Can a complete candidate wiring and power design meet declared rail and lifecycle constraints under faults?",
-      "outcome": "Executed nine ngspice circuits, twenty host lifecycle scenarios and six observation checks. All20 lifecycle properties and6 observation contracts accepted. Rail tolerance-low, source-sag and6800µF passive discharge failed their declared criteria. The6800µF rail retained2.399V at5s; ideal RC time to0.3V is19.131s. Full132-reference BOM,429-pin map and81logical net buses preserved.",
+      "outcome": "Executed nine ngspice 47 circuits, 20 host lifecycle scenarios and six observation checks. All host properties and observation contracts were accepted. The low-tolerance rail, source-sag rail and 6800 µF passive-discharge cases failed their declared criteria. Full 132-reference BOM, 429-pin map and 81 logical buses are preserved. These are generic circuit and host-model results, not assembled hardware validation.",
       "notebook": "research/notebooks/integrated-electronics-009.md",
       "software": [
         {
@@ -4469,9 +4469,9 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:37:53.404944Z",
-      "updated_at": "2026-12-02T03:16:31.601645Z",
+      "updated_at": "2026-12-02T03:21:10.159778Z",
       "question": "Can all candidate navigation electronics fit a declared custom carriage, and what payload mass and CG follow?",
-      "outcome": "Executed every frozen CAD case. compact-legacy-failure: hard envelopes False, represented keepouts True, allocated mass 109.51464g; large-legacy-envelope-only: hard envelopes True, represented keepouts True, allocated mass 203.69784g; custom-two-level-125: hard envelopes True, represented keepouts False, allocated mass 413.17570g. STEP, printable-only STL, GLB, native mesh data and dimension SVG preserved. Real installation remains indeterminate.",
+      "outcome": "Executed all three native CAD cases. The 165 × 100 mm legacy carrier failed the compact shell. The original custom carriage passed allocated hard-part clearance but failed two service-zone intersections. Its modeled payload is 413.1757 g, or 516.469625 g with 25% contingency. Actual stock-box fit and mounting remain unmeasured.",
       "notebook": "research/notebooks/enclosure-fit-010.md",
       "software": [
         {
@@ -4833,9 +4833,9 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:37:53.447858Z",
-      "updated_at": "2026-12-02T03:16:31.713960Z",
+      "updated_at": "2026-12-02T03:21:10.226846Z",
       "question": "How does the CAD-derived payload change modeled motion across uncertain base mass, terrain and friction?",
-      "outcome": "Executed all336 cases using the original EXP-010 CAD payload: nominal0.4131757kg, conservative0.516469625kg; AABB155×90×94mm and weighted CG supplied dynamically. Outcomes234positive_progress,57sustained_inversion,45rollback_or_reverse. No execution errors. XML and every2ms CSV retained. The later opening revision was not rerun; this record retains its exact original payload.",
+      "outcome": "Executed all 336 cases with the original EXP-010 payload: 234 positive command-progress outcomes, 57 sustained inversions and 45 rollback/reverse outcomes. No execution errors. The highlighted 20° case gained 0.759 m during drive but ended the zero-torque coast at −3.835 m net progress and 4.250 m/s. This does not establish controlled stopping or real carrying capability. The later CAD revision was not rerun.",
       "notebook": "research/notebooks/loaded-crawler-011.md",
       "software": [
         {
@@ -5043,9 +5043,9 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:47:00.241351Z",
-      "updated_at": "2026-12-02T03:16:31.828762Z",
+      "updated_at": "2026-12-02T03:21:10.289109Z",
       "question": "Does a preregistered ledge opening remove the two represented cable-zone intersections while preserving hard-part clearance?",
-      "outcome": "Executed every frozen CAD case. custom-two-level-service-v2: hard envelopes True, represented keepouts False, allocated mass 412.74390g. STEP, printable-only STL, GLB, native mesh data and dimension SVG preserved. Real installation remains indeterminate.",
+      "outcome": "Executed the preregistered larger-opening case. Hard-part clearance passed, but both service-zone intersections remained because support ledges were added after the opening cut. The allocated mass is 412.7439 g. This failed corrective case and its exact geometry are preserved.",
       "notebook": "research/notebooks/enclosure-service-revision-012.md",
       "software": [
         {
@@ -5246,9 +5246,9 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:48:42.696862Z",
-      "updated_at": "2026-12-02T03:16:31.941347Z",
+      "updated_at": "2026-12-02T03:21:10.352995Z",
       "question": "Does cutting declared openings after support ledge creation eliminate the retained service intersections?",
-      "outcome": "Executed every frozen CAD case. custom-two-level-service-v3: hard envelopes True, represented keepouts True, allocated mass 412.39846g. STEP, printable-only STL, GLB, native mesh data and dimension SVG preserved. Real installation remains indeterminate.",
+      "outcome": "Executed the corrected native operation order. Allocated hard-part clearance and all represented service-zone checks passed. The modeled mass is 412.39846 g. Actual vehicle fit, all-direction antenna clearance, cable retention, mount strength and enclosed thermal behavior remain unverified.",
       "notebook": "research/notebooks/enclosure-complete-opening-013.md",
       "software": [
         {
