@@ -47,8 +47,13 @@ def artifact_paths(root=None,source_commit=SOURCE):
 
 
 def safe_target(root,relative):
-    path=(root/relative).resolve()
-    if not path.is_relative_to(root):raise ValueError('Escaping transport path: '+relative)
+    part=Path(relative)
+    if part.is_absolute() or '..' in part.parts:raise ValueError('Escaping transport path: '+relative)
+    path=root/part
+    for node in (path,*path.parents):
+        if node==root:break
+        if node.is_symlink():raise ValueError('Refusing symlink transport path/ancestor: '+relative)
+    if not path.resolve().is_relative_to(root):raise ValueError('Escaping transport path: '+relative)
     return path
 
 

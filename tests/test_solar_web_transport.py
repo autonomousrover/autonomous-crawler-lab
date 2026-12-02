@@ -61,6 +61,14 @@ class SolarWebTransportTests(unittest.TestCase):
         self.assertEqual(encoded.read_bytes(),b'User content')
         self.assertEqual(sum((self.root/(path+'.gz')).exists() for path in self.paths),1)
 
+    def test_transport_never_follows_output_aliases_outside_case_folders(self):
+        first=self.module.artifact_paths()[0]
+        alias=self.root/(first+'.gz');escaped=self.root/'unrelated/new-transport.gz'
+        alias.symlink_to(escaped)
+        with self.assertRaisesRegex(ValueError,'symlink|alias'):self.module.prepare(self.root,self.source)
+        self.assertTrue(alias.is_symlink());self.assertFalse(escaped.exists())
+        self.assertFalse((self.root/'results/solar-web-transport/manifest.json').exists())
+
     def test_generator_must_be_frozen_before_transport_creation(self):
         (self.root/'scripts/prepare_solar_web_transport.py').write_text('# Different unfrozen generator\n')
         with self.assertRaisesRegex(RuntimeError,'generator|committed'):self.module.prepare(self.root,self.source)
