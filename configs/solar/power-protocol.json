@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "hypothesis": "Qualified12.6F reserve may sustain6W for5s but10s and lifecycle faults may fail; all cases retained. UnknownOEMprofile forbids charging.",
+  "reserve_cases": [
+    {
+      "id": "C20_P5_shutdown5",
+      "inputs": {
+        "capacitance_f": 20,
+        "load_w": 5,
+        "duration_s": 5
+      }
+    },
+    {
+      "id": "C20_P5_shutdown10",
+      "inputs": {
+        "capacitance_f": 20,
+        "load_w": 5,
+        "duration_s": 10
+      }
+    },
+    {
+      "id": "C20_P6_shutdown5",
+      "inputs": {
+        "capacitance_f": 20,
+        "load_w": 6,
+        "duration_s": 5
+      }
+    },
+    {
+      "id": "C20_P6_shutdown10",
+      "inputs": {
+        "capacitance_f": 20,
+        "load_w": 6,
+        "duration_s": 10
+      }
+    },
+    {
+      "id": "C20_P7.5_shutdown5",
+      "inputs": {
+        "capacitance_f": 20,
+        "load_w": 7.5,
+        "duration_s": 5
+      }
+    },
+    {
+      "id": "C20_P7.5_shutdown10",
+      "inputs": {
+        "capacitance_f": 20,
+        "load_w": 7.5,
+        "duration_s": 10
+      }
+    },
+    {
+      "id": "C12.6_P5_shutdown5",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 5,
+        "duration_s": 5
+      }
+    },
+    {
+      "id": "C12.6_P5_shutdown10",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 5,
+        "duration_s": 10
+      }
+    },
+    {
+      "id": "C12.6_P6_shutdown5",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 6,
+        "duration_s": 5
+      }
+    },
+    {
+      "id": "C12.6_P6_shutdown10",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 6,
+        "duration_s": 10
+      }
+    },
+    {
+      "id": "C12.6_P7.5_shutdown5",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 7.5,
+        "duration_s": 5
+      }
+    },
+    {
+      "id": "C12.6_P7.5_shutdown10",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 7.5,
+        "duration_s": 10
+      }
+    },
+    {
+      "id": "no-reserve",
+      "inputs": {
+        "capacitance_f": 0,
+        "load_w": 6,
+        "duration_s": 5
+      }
+    },
+    {
+      "id": "latch-unbuffered",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 6,
+        "duration_s": 5,
+        "buffer_lifecycle": false
+      }
+    },
+    {
+      "id": "manager-bias-unknown",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 6,
+        "duration_s": 5,
+        "manager_qualified": false
+      }
+    },
+    {
+      "id": "cell-imbalance",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 6,
+        "duration_s": 5,
+        "cells_balanced": false
+      }
+    },
+    {
+      "id": "cold-ESR",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 6,
+        "duration_s": 5,
+        "bank_esr_ohm": 0.136
+      }
+    },
+    {
+      "id": "partially-charged",
+      "inputs": {
+        "capacitance_f": 12.6,
+        "load_w": 6,
+        "duration_s": 5,
+        "initial_v": 4.2
+      }
+    }
+  ],
+  "charging_cases": [
+    {
+      "id": "qualified-hypothetical-profile",
+      "state": {
+        "profile_verified": true,
+        "config_verified": true,
+        "ntc_valid": true,
+        "cells_balanced": true,
+        "temperature_valid": true,
+        "protector_closed": true,
+        "pv_in_range": true,
+        "reset": false
+      }
+    },
+    {
+      "id": "OEM-profile-unknown",
+      "state": {
+        "profile_verified": false,
+        "config_verified": true,
+        "ntc_valid": true,
+        "cells_balanced": true,
+        "temperature_valid": true,
+        "protector_closed": true,
+        "pv_in_range": true,
+        "reset": false
+      }
+    },
+    {
+      "id": "profile_verified-fault",
+      "state": {
+        "profile_verified": false,
+        "config_verified": true,
+        "ntc_valid": true,
+        "cells_balanced": true,
+        "temperature_valid": true,
+        "protector_closed": true,
+        "pv_in_range": true,
+        "reset": false
+      }
+    },
+    {
+      "id": "config_verified-fault",
+      "state": {
+        "profile_verified": true,
+        "config_verified": false,
+        "ntc_valid": true,
+        "cells_balanced": true,
+        "temperature_valid": true,
+        "protector_closed": true,
+        "pv_in_range": true,
+        "reset": false
+      }
+    },
+    {
+      "id": "ntc_valid-fault",
+      "state": {
+        "profile_verified": true,
+        "config_verified": true,
+        "ntc_valid": false,
+        "cells_balanced": true,
+        "temperature_valid": true,
+        "protector_closed": true,
+        "pv_in_range": true,
+        "reset": false
+      }
+    },
+    {
+      "id": "cells_balanced-fault",
+      "state": {
+        "profile_verified": true,
+        "config_verified": true,
+        "ntc_valid": true,
+        "cells_balanced": false,
+        "temperature_valid": true,
+        "protector_closed": true,
+        "pv_in_range": true,
+        "reset": false
+      }
+    },
+    {
+      "id": "temperature_valid-fault",
+      "state": {
+        "profile_verified": true,
+        "config_verified": true,
+        "ntc_valid": true,
+        "cells_balanced": true,
+        "temperature_valid": false,
+        "protector_closed": true,
+        "pv_in_range": true,
+        "reset": false
+      }
+    },
+    {
+      "id": "protector_closed-fault",
+      "state": {
+        "profile_verified": true,
+        "config_verified": true,
+        "ntc_valid": true,
+        "cells_balanced": true,
+        "temperature_valid": true,
+        "protector_closed": false,
+        "pv_in_range": true,
+        "reset": false
+      }
+    },
+    {
+      "id": "pv_in_range-fault",
+      "state": {
+        "profile_verified": true,
+        "config_verified": true,
+        "ntc_valid": true,
+        "cells_balanced": true,
+        "temperature_valid": true,
+        "protector_closed": true,
+        "pv_in_range": false,
+        "reset": false
+      }
+    },
+    {
+      "id": "reset-fault",
+      "state": {
+        "profile_verified": true,
+        "config_verified": true,
+        "ntc_valid": true,
+        "cells_balanced": true,
+        "temperature_valid": true,
+        "protector_closed": true,
+        "pv_in_range": true,
+        "reset": true
+      }
+    }
+  ],
+  "figure_cases": [
+    "C12.6_P6_shutdown10",
+    "C20_P6_shutdown10",
+    "C12.6_P7.5_shutdown10",
+    "cold-ESR",
+    "partially-charged"
+  ],
+  "limitations": [
+    "Functional guards are design requirements, not demonstrated hardware interlocks. No vendor semiconductor SPICE models.",
+    "All qualified battery/manager cases are hypothetical. OEM cell limits, actual protection settings and BQ33100 coldstart bias are unresolved. Physical charging remains inhibited.",
+    "BQ25798 watchdog/reset can restore1A default; /CE must remain inhibited until profile and register readback validated.",
+    "Capacitance12.6F combines -10% tolerance and70% life; bankESR.034ohm plus.15ohm path assumptions. ColdESR case quadruplesbankESR.",
+    "5V target,4V terminal cutoff,75% efficiency and5/6/7.5W shutdown loads are model inputs, not measured Pi shutdown behavior.",
+    "Reserve must hold supervisor/latch/interface as well as Pi. Separate fuses/protection/backfeed/NTC networks require circuit and bench validation.",
+    "Lowlight packprotectoropen inhibits charging here; dawn recovery is not guaranteed. Motor branch isolatedfromunqualified SYS currentpath."
+  ],
+  "commit_required_paths": [
+    "experiments/solar_power.py",
+    "tests/test_solar_power.py",
+    "configs/solar/power-protocol.json",
+    "configs/solar/inventory.json"
+  ]
+}

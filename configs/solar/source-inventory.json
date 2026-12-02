@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "id": "solar-source-candidate-v1",
+  "as_of": "2026-12-02",
+  "status": "source-research and provisional design inputs; no physical validation",
+  "architecture": {
+    "panel": "P126 primary/P105 alternative",
+    "charger": "BQ25798 with real SYS/BAT NVDC power path",
+    "protection": "independent BQ28Z610-R1 cell-aware pack protector/balancer with external FETs/shunt",
+    "compute": "SYS -> existing Pololu AON and compute5V branches; latched TPS259470A Pi switch and external voltage supervisor",
+    "actuation": "protected pack -> separately fused stop/ESC/BEC branch; no Pi control of sole motion ownership",
+    "battery": "provisional OEM2S; no physical solar charging authorization",
+    "protected_variant": "SYSpriority/capreserve ->TPS2121 ->TPS63070 5V ->existinglatchedPiTPS259470Aswitch; holdlifecyclelogictoo"
+  },
+  "sources": [
+    {
+      "id": "P126_DS",
+      "url": "https://voltaicsystems.com/content/P126_ds.pdf",
+      "revision": "August 2026, R3C last produced 2026-08",
+      "local_file": "sources/P126_ds.pdf"
+    },
+    {
+      "id": "P126_DWG",
+      "url": "https://voltaicsystems.com/content/P126_dwg.pdf",
+      "revision": "downloaded; drawing revision not transcribed",
+      "local_file": "sources/P126_dwg.pdf"
+    },
+    {
+      "id": "P126_STEP",
+      "url": "https://voltaicsystems.com/content/P126_3D.stp",
+      "revision": "downloaded; internal model revision unverified",
+      "local_file": "sources/P126_3D.stp"
+    },
+    {
+      "id": "P105_DS",
+      "url": "https://voltaicsystems.com/content/P105_ds.pdf",
+      "revision": "August 2026, R9C last produced 2026-08",
+      "local_file": "sources/P105_ds.pdf"
+    },
+    {
+      "id": "P105_DWG",
+      "url": "https://voltaicsystems.com/content/P105_dwg.pdf",
+      "revision": "downloaded; drawing revision not transcribed",
+      "local_file": "sources/P105_dwg.pdf"
+    },
+    {
+      "id": "P105_STEP",
+      "url": "https://voltaicsystems.com/content/P105_3D.stp",
+      "revision": "downloaded; internal model revision unverified",
+      "local_file": "sources/P105_3D.stp"
+    },
+    {
+      "id": "BQ25798",
+      "url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+      "revision": "SLUSDV2C, May 2020 revised June 2026",
+      "local_file": "sources/bq25798.pdf"
+    },
+    {
+      "id": "BQ25798_EVM",
+      "url": "https://www.ti.com/lit/ug/sluucb5e/sluucb5e.pdf",
+      "revision": "SLUUCB5E, June 2020 revised July 2022",
+      "local_file": "sources/sluucb5e.pdf"
+    },
+    {
+      "id": "BQ28Z610_R1",
+      "url": "https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf",
+      "revision": "SLUSE07B, January 2020 revised January 2022",
+      "local_file": "sources/bq28z610-r1.pdf"
+    },
+    {
+      "id": "LOW_LIGHT",
+      "url": "https://www.ti.com/lit/an/sluab26/sluab26.pdf",
+      "revision": "SLUAB26, March 2025",
+      "local_file": "sources/sluab26.pdf"
+    },
+    {
+      "id": "BQ24650",
+      "url": "https://www.ti.com/lit/ds/symlink/bq24650.pdf",
+      "revision": "SLUSA75B, July 2010 revised January 2020",
+      "local_file": "sources/bq24650.pdf"
+    },
+    {
+      "id": "REDCAT_BAT",
+      "url": "https://www.redcatracing.com/products/rer31100",
+      "revision": "live primary product page, accessed 2026-12-02"
+    },
+    {
+      "id": "POLOLU_AON",
+      "url": "https://www.pololu.com/product/2850",
+      "revision": "live product page, accessed 2026-12-02"
+    },
+    {
+      "id": "POLOLU_COMPUTE",
+      "url": "https://www.pololu.com/product/2851",
+      "revision": "live product page, accessed 2026-12-02"
+    },
+    {
+      "id": "PI_POWER",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply",
+      "revision": "live documentation, accessed 2026-12-02"
+    },
+    {
+      "id": "TPS25947",
+      "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+      "revision": "SLVSFC9C, October 2020 revised May 2026; existing project eFuse"
+    },
+    {
+      "id": "GENS850",
+      "url": "https://gensace.de/collections/crawler",
+      "revision": "live first-party manufacturer catalog; dimensional comparison only"
+    },
+    {
+      "id": "GENS_GUIDE",
+      "url": "https://gensace.de/pages/lipo-battery-guide",
+      "revision": "live first-party guide; not authorization for in-vehicle charging"
+    },
+    {
+      "id": "TPS63070",
+      "url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+      "revision": "SLVSC58B, June2016 revised March2019",
+      "local_file": "sources/tps63070.pdf"
+    },
+    {
+      "id": "TPS2121",
+      "url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+      "revision": "SLVSEA3F, August2018 revisedAugust2020",
+      "local_file": "sources/tps2121.pdf"
+    },
+    {
+      "id": "BQ24640",
+      "url": "https://www.ti.com/lit/ds/symlink/bq24640.pdf",
+      "revision": "SLUSA44A, March2010 revisedJuly2015",
+      "local_file": "sources/bq24640.pdf"
+    },
+    {
+      "id": "BQ33100",
+      "url": "https://www.ti.com/lit/ds/symlink/bq33100.pdf",
+      "revision": "SLUS987C, January2011 revisedDecember2019",
+      "local_file": "sources/bq33100.pdf"
+    },
+    {
+      "id": "EATON_HV",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf",
+      "revision": "TechnicalData4376, effectiveJanuary2020 supersedesMay2016",
+      "download_status": "PrimaryPDF read viawebtool; rawdownloadHTTP403, no rawhashclaim"
+    },
+    {
+      "id": "EATON_MASS",
+      "url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html",
+      "revision": "live primary productpage accessed2026-12-02"
+    }
+  ],
+  "parts": [
+    {
+      "id": "solar-panel",
+      "name": "Voltaic P126 R3C",
+      "quantity": 1,
+      "manufacturer_bbox_mm": [
+        136,
+        112,
+        3.1
+      ],
+      "manufacturer_mass_g": 79,
+      "model_bbox_mm": [
+        137,
+        113,
+        4.1
+      ],
+      "model_mass_g": 79,
+      "model_basis": "manufacturer mass; datasheet envelope plus full 1mm dimensional tolerance span",
+      "source_ids": [
+        "P126_DS",
+        "P126_STEP"
+      ],
+      "notes": [
+        "Attached cable/connector route needs independent CAD clearance; do not double-count included lead mass if manufacturer mass includes it. Exact inclusion definition unconfirmed.",
+        "Datasheet thickness3.1 differs from web catalog2.7; preserve larger."
+      ],
+      "electrical": {
+        "nominal_stc": {
+          "pmp_w": 2.62,
+          "vmp_v": 7.48,
+          "imp_a": 0.35,
+          "voc_v": 8.74,
+          "isc_a": 0.37
+        },
+        "expected_stc": {
+          "pmp_w": 2.21,
+          "vmp_v": 7.21,
+          "imp_a": 0.31,
+          "voc_v": 8.48,
+          "isc_a": 0.31
+        },
+        "stc_irradiance_w_m2": 1000,
+        "stc_cell_temp_c": 25
+      },
+      "native_step": "sources/P126_3D.stp",
+      "selection": "primary"
+    },
+    {
+      "id": "solar-panel-alt",
+      "name": "Voltaic P105 R9C",
+      "quantity": 1,
+      "manufacturer_bbox_mm": [
+        223,
+        148,
+        3.6
+      ],
+      "manufacturer_mass_g": 188,
+      "model_bbox_mm": [
+        224,
+        149,
+        4.6
+      ],
+      "model_mass_g": 188,
+      "model_basis": "manufacturer mass; datasheet dimensions plus full1mm tolerance span",
+      "source_ids": [
+        "P105_DS",
+        "P105_STEP"
+      ],
+      "notes": [
+        "Mutually exclusive with P126; mass difference109g.",
+        "Catalog thickness4mm; use max4mm plus mounting/connector keepouts if model does not agree.",
+        "Catalog Imp1A differs from datasheet0.95A; use frozen datasheet."
+      ],
+      "electrical": {
+        "nominal_stc": {
+          "pmp_w": 5.89,
+          "vmp_v": 6.23,
+          "imp_a": 0.95,
+          "voc_v": 7.28,
+          "isc_a": 1.0
+        },
+        "expected_stc": {
+          "pmp_w": 4.98,
+          "vmp_v": 6.01,
+          "imp_a": 0.83,
+          "voc_v": 7.07,
+          "isc_a": 0.93
+        }
+      },
+      "native_step": "sources/P105_3D.stp",
+      "selection": "alternative"
+    },
+    {
+      "id": "battery",
+      "name": "Redcat RER31100 2S LiPo stock reference",
+      "quantity": 1,
+      "manufacturer_bbox_mm": [
+        null,
+        null,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        80,
+        40,
+        25
+      ],
+      "model_mass_g": 60,
+      "model_basis": "explicit unmeasured allocation; sensitivity mass35-80g; size not a Redcat specification",
+      "source_ids": [
+        "REDCAT_BAT"
+      ],
+      "notes": [
+        "Base rover mass may already include battery. Use battery mass for CAD/COM redistribution; do not add60g again to complete ready-to-run rover baseline.",
+        "OEM charging voltage/current/temperature limits, C-rate, actual dimensions/mass, balance connector and internal protection unspecified on primary page."
+      ],
+      "electrical": {
+        "series_cells": 2,
+        "chemistry": "LiPo",
+        "nominal_v": 7.4,
+        "capacity_ah": 0.75,
+        "nominal_energy_wh": 5.55,
+        "charge_limit_a_manufacturer": null,
+        "charge_voltage_v_manufacturer": null,
+        "charge_temperature_c_manufacturer": null
+      },
+      "selection": "primary unresolved physical limits"
+    },
+    {
+      "id": "charger-assembly",
+      "name": "Proposed BQ25798 solar/NVDC carrier",
+      "quantity": 1,
+      "manufacturer_bbox_mm": [
+        null,
+        null,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        55,
+        35,
+        12
+      ],
+      "model_mass_g": 20,
+      "model_basis": "unrouted assembled-board design allowance, not TI EVM dimensions/mass",
+      "source_ids": [
+        "BQ25798",
+        "BQ25798_EVM"
+      ],
+      "notes": [
+        "Includes IC, 1uH inductor, input/blocking MOSFETs, capacitors, passives, connectors and PCB in20g; detailed mass breakdown below.",
+        "Manufacturer IC package4x4mm is not finished board. EVM dimensions/mass not established.",
+        "No vendor SPICE/device model is claimed."
+      ],
+      "selection": "primary"
+    },
+    {
+      "id": "bms-assembly",
+      "name": "Proposed BQ28Z610-R1 pack protection/balance carrier",
+      "quantity": 1,
+      "manufacturer_bbox_mm": [
+        null,
+        null,
+        null
+      ],
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        45,
+        25,
+        10
+      ],
+      "model_mass_g": 12,
+      "model_basis": "unrouted assembled-board design allowance",
+      "source_ids": [
+        "BQ28Z610_R1"
+      ],
+      "notes": [
+        "Includes gauge, back-to-back CHG/DSG MOSFETs, shunt, balance/filter passives, PCB and connectors.",
+        "Access to both cell terminals and midpoint mandatory. All external loads and charger must use protected PACK terminals; no bypass via signal ground.",
+        "Cell thresholds, thermal limits and FET/shunt current ratings remain unselected."
+      ],
+      "selection": "primary"
+    },
+    {
+      "id": "panel-protection-harness",
+      "name": "Additional PV harness, keyed disconnect, input fuse and reverse protection allowance",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        35,
+        20,
+        10
+      ],
+      "model_mass_g": 8,
+      "model_basis": "allocated engineering design allowance",
+      "source_ids": [],
+      "notes": [
+        "Fuse voltage/current/interrupt rating and reverse protection exact MPN unselected; panel Isc is not pack short-circuit current.",
+        "Existing35g electronics harness excludes this incremental solar harness."
+      ]
+    },
+    {
+      "id": "pack-branch-protection",
+      "name": "Additional pack fuse/disconnect/branch support",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        30,
+        20,
+        12
+      ],
+      "model_mass_g": 8,
+      "model_basis": "allocated engineering design allowance",
+      "source_ids": [],
+      "notes": [
+        "Branch fuse values deferred to measured stall, wire ampacity and available fault current.",
+        "Do not route motor current through solar charger system path without full electrical and thermal qualification."
+      ]
+    },
+    {
+      "id": "thermal-sensors",
+      "name": "Two physically attached insulated NTC sensors and short leads",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        15,
+        10,
+        5
+      ],
+      "model_mass_g": 2,
+      "model_basis": "allocated total for two sensor assemblies",
+      "source_ids": [
+        "BQ25798",
+        "BQ28Z610_R1"
+      ],
+      "notes": [
+        "Separate charger TS and BMS TS sensors; do not parallel TS bias networks.",
+        "Battery and power-board temperature placement to be finalized."
+      ]
+    },
+    {
+      "id": "panel-mount",
+      "name": "New panel roof bracket/rails",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        140,
+        115,
+        8
+      ],
+      "model_mass_g": 12,
+      "model_basis": "initial CAD allocation; replace with nativeCAD volume*density",
+      "source_ids": [],
+      "notes": [
+        "Mass and envelope are proposals, no rover mount measurements. Mount to structural chassis with suspension/steering/body hinge clearances."
+      ]
+    },
+    {
+      "id": "panel-mount-hardware",
+      "name": "Solar bracket fasteners, strap/isolators and cable strain relief",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        30,
+        20,
+        10
+      ],
+      "model_mass_g": 5,
+      "model_basis": "allocated total distributed mass",
+      "source_ids": [],
+      "notes": [
+        "Exclude parts already counted in existing25g mounting budget. Additional5g is solar-only."
+      ]
+    },
+    {
+      "id": "solar-board-support",
+      "name": "Additional charger/BMS insulated tray/support",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        100,
+        40,
+        3
+      ],
+      "model_mass_g": 8,
+      "model_basis": "initial CAD allocation; replace with nativeCAD volume*density",
+      "source_ids": [],
+      "notes": [
+        "This is incremental to existing enclosure/support; do not count both generatedCAD mass and this allowance."
+      ]
+    },
+    {
+      "id": "solar-weather-cover",
+      "name": "Additional solar board protective cover/glands",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        105,
+        45,
+        18
+      ],
+      "model_mass_g": 10,
+      "model_basis": "initial CAD allocation; replace with nativeCAD volume*density",
+      "source_ids": [],
+      "notes": [
+        "IP rating and sealing unvalidated. Solar panel IPX7 is not electronics enclosure protection."
+      ]
+    },
+    {
+      "id": "hold-up-bank",
+      "name": "8x EatonHV1030-2R7106-R,2S4P reservebank",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": 25.6,
+      "manufacturer_mass_basis": "8*3.2g typical rawcell mass; assembled mass unknown",
+      "model_bbox_mm": [
+        65,
+        35,
+        25
+      ],
+      "model_mass_g": 35,
+      "model_basis": "25.6g typical rawcells +9.4g allocated carrier/leadinsulation/retention",
+      "source_ids": [
+        "EATON_HV",
+        "EATON_MASS"
+      ],
+      "notes": [
+        "Each cell maxbody diameter10.5mm andlength31.5mm; leadbends add volume. Bankbbox is allocated.",
+        "Two series groups of4parallelcells; never connectseries unbalanced. Cell2.7V rating is maximumworkingvoltage; charge bankto5.0V andeachgroupnominal2.5V.",
+        "1000h65C2.7V life criterion is not proven rover life."
+      ],
+      "electrical": {
+        "cell_c_f": 10,
+        "cell_c_tolerance_fraction": [
+          -0.1,
+          0.3
+        ],
+        "cell_esr_ohm_max_initial": 0.034,
+        "cell_mass_g_typ": 3.2,
+        "cell_max_v": 2.7,
+        "cell_max_body_mm": [
+          10.5,
+          10.5,
+          31.5
+        ],
+        "bank_c_f_nominal": 20,
+        "bank_c_f_min_initial": 18,
+        "bank_c_f_min_tolerance_and_life": 12.6,
+        "bank_esr_ohm_initial_max": 0.017,
+        "bank_esr_ohm_life_max": 0.034,
+        "bank_charge_target_v": 5.0,
+        "bank_min_end_of_shutdown_v": 4.0,
+        "temperature_c": [
+          -40,
+          65
+        ],
+        "cell_leakage_a_nominal": 2.3e-05
+      }
+    },
+    {
+      "id": "hold-up-board",
+      "name": "ProposedTPS63070/TPS2121/BQ24640/BQ33100 reserveandregulationcarrier",
+      "quantity": 1,
+      "manufacturer_bbox_mm": null,
+      "manufacturer_mass_g": null,
+      "model_bbox_mm": [
+        70,
+        45,
+        15
+      ],
+      "model_mass_g": 25,
+      "model_basis": "unroutedassembledboardallocation; replaces existing6gcompute-regulatormoduleallowance",
+      "source_ids": [
+        "TPS63070",
+        "TPS2121",
+        "BQ24640",
+        "BQ33100"
+      ],
+      "notes": [
+        "Not manufacturer module, no finishedcircuit qualification.25g includesPCB5g,ICs1g,FETs/shunt1g,twoinductors4g,capacitors/passives3g,connectors/wires6g,retention/tolerance5g.",
+        "BQ24640 chargesbankfromSYS viaCC/CVcurrentlimit0.25A modeled; buckrequiresheadroom, inhibitwhileSYSunstable.",
+        "BQ33100 controlsseparateexternalbalanceFET/resistorpaths, monitors2seriesgroups andNTC; designcutoffandbalancecurrents not selected.",
+        "TPS2121 selectsSYSpriorityorcapbackup upstreamTPS63070. Reverseblock preventsbackupfeeding motor/SYS.",
+        "TPS63070 supplies5V; forcedPWMaccuracy\u00b11%manufacturer, loadandthermalqualificationrequired. 3.6Aswitchratingisnotoutputcurrent.",
+        "Bufferedrail mustpowerlifecyclelatch/supervisor/shutdownrequest; existingAONPORmustnotimmediatelykillheldPi.",
+        "TPS63070PGandTPS2121statusarenotsubstitutesforseparateaccuratePi-loadrailmonitor.",
+        "Pi bootallowedonlyaftercapreadinessplusreserveestimateplushealthycell/chargerstatus.",
+        "BQ33100startupVCC5.2-5.5V must be sourcedfromhealthySYS;5.0Vcapbankalonecannotguaranteerestart. VCC/VC2recommendedconstraints andbias/isolationmustberesolvedinrealdesign."
+      ]
+    }
+  ],
+  "assembly_mass_breakdowns": {
+    "charger-assembly": [
+      {
+        "group": "PCB copper/solder",
+        "quantity": 1,
+        "mass_g": 6,
+        "bbox_mm": [
+          55,
+          35,
+          1.6
+        ],
+        "basis": "allocated"
+      },
+      {
+        "group": "BQ25798 IC",
+        "quantity": 1,
+        "mass_g": 0.1,
+        "bbox_mm": [
+          4.1,
+          4.1,
+          1
+        ],
+        "basis": "package dimension source; mass allocated"
+      },
+      {
+        "group": "1uH shielded power inductor",
+        "quantity": 1,
+        "mass_g": 2,
+        "bbox_mm": [
+          8,
+          8,
+          4
+        ],
+        "basis": "allocated; EVM candidate TDK SPM6530T-1R0M120; exact thermal design pending"
+      },
+      {
+        "group": "input reverse-block and optional shipFET group",
+        "quantity": 5,
+        "mass_g": 0.4,
+        "bbox_mm": [
+          16,
+          8,
+          2
+        ],
+        "basis": "allocated; EVM usesCSD17581Q3A andCSD17575Q3; no final selection"
+      },
+      {
+        "group": "ceramic/bulk capacitors",
+        "quantity": null,
+        "mass_g": 2,
+        "bbox_mm": [
+          25,
+          12,
+          5
+        ],
+        "basis": "allocated; exactCV/ESR/DCbias qualification pending"
+      },
+      {
+        "group": "PROG/ILIM/TS/reset/passive network",
+        "quantity": null,
+        "mass_g": 0.5,
+        "bbox_mm": [
+          20,
+          10,
+          3
+        ],
+        "basis": "allocated; application-circuit functions, not finalBOM"
+      },
+      {
+        "group": "input/BAT/SYS/I2C/NTC connectors and solder",
+        "quantity": null,
+        "mass_g": 7,
+        "bbox_mm": [
+          55,
+          10,
+          10
+        ],
+        "basis": "allocated"
+      },
+      {
+        "group": "board-level tolerance/retention",
+        "quantity": 1,
+        "mass_g": 2,
+        "bbox_mm": null,
+        "basis": "allocated residual"
+      }
+    ],
+    "bms-assembly": [
+      {
+        "group": "PCB copper/solder",
+        "quantity": 1,
+        "mass_g": 3.6,
+        "bbox_mm": [
+          45,
+          25,
+          1.6
+        ],
+        "basis": "allocated"
+      },
+      {
+        "group": "BQ28Z610-R1 IC",
+        "quantity": 1,
+        "mass_g": 0.1,
+        "bbox_mm": [
+          4.1,
+          2.6,
+          1
+        ],
+        "basis": "IC body4x2.5mm source; expanded envelope and mass allocated"
+      },
+      {
+        "group": "external back-to-back CHG/DSG N-FETs",
+        "quantity": 2,
+        "mass_g": 0.4,
+        "bbox_mm": [
+          12,
+          8,
+          2
+        ],
+        "basis": "allocated; exactRDS(on)/thermal/current MPN pending"
+      },
+      {
+        "group": "Kelvin current shunt",
+        "quantity": 1,
+        "mass_g": 0.4,
+        "bbox_mm": [
+          6,
+          4,
+          2
+        ],
+        "basis": "allocated;1-3mohm candidate must size to actualcurrent"
+      },
+      {
+        "group": "balance/filter/I2C/NTC passives",
+        "quantity": null,
+        "mass_g": 0.5,
+        "bbox_mm": [
+          20,
+          12,
+          3
+        ],
+        "basis": "allocated; actualvalues per manufacturer design and chosenpack"
+      },
+      {
+        "group": "cell tap/PACK/I2C/NTC connectors",
+        "quantity": null,
+        "mass_g": 5,
+        "bbox_mm": [
+          45,
+          10,
+          8
+        ],
+        "basis": "allocated"
+      },
+      {
+        "group": "retention and board tolerance",
+        "quantity": 1,
+        "mass_g": 2,
+        "bbox_mm": null,
+        "basis": "allocated residual"
+      }
+    ]
+  },
+  "added_solar_mass_budget": {
+    "included_part_ids": [
+      "solar-panel",
+      "charger-assembly",
+      "bms-assembly",
+      "panel-protection-harness",
+      "pack-branch-protection",
+      "thermal-sensors",
+      "panel-mount",
+      "panel-mount-hardware",
+      "solar-board-support",
+      "solar-weather-cover"
+    ],
+    "total_g": 164,
+    "excludes": "stock battery already included in complete ready-to-run vehicle base; existing electronics payload; alternative panel",
+    "replace_allocated_cad_parts": [
+      "panel-mount",
+      "solar-board-support",
+      "solar-weather-cover"
+    ],
+    "alternative_panel_delta_g": 109,
+    "reserve_added_part_ids": [
+      "hold-up-bank",
+      "hold-up-board"
+    ],
+    "reserve_mass_g": 60,
+    "replaced_compute_regulator_allowance_g": 6,
+    "total_with_reserve_increment_g": 218
+  },
+  "model_proposals": {
+    "charge_voltage_v": 8.4,
+    "charge_current_a": 0.375,
+    "charge_current_basis": "0.5C exploratory model only; OEM permitted current unknown",
+    "charger_efficiency_sweep": [
+      0.75,
+      0.85,
+      0.93
+    ],
+    "bms_path_resistance_ohm_sweep": [
+      0.01,
+      0.03,
+      0.08
+    ],
+    "battery_resistance_ohm_sweep": [
+      0.05,
+      0.15,
+      0.3
+    ],
+    "battery_capacity_wh": 5.55,
+    "protection_policy": "source-based topology; thresholds/parameters are hypotheses until OEM limits verified",
+    "mppt_voc_fraction": 0.875,
+    "mppt_fraction_basis": "nearest supported setting to nominalP1267.48/8.74=.856 andP1056.23/7.28=.856; characterize actualMPP across conditions",
+    "pi_load_rail_acceptance_v": [
+      4.75,
+      5.25
+    ],
+    "pi_acceptance_basis": "existing project proposed bench criterion, not new manufacturer qualification"
+  },
+  "limits": [
+    "No native switchingSPICE/device model or circuit thermal qualification.",
+    "All custom board masses/sizes are allocations. No routablePCB, assembly yield, enclosure seal or high-current rating asserted.",
+    "PVexpectedSTC is not daily field output; shading,orientation,temperature and dirt can reduce below model.",
+    "Panel revision-specific numeric claims; STEP may represent different revision. Verify bbox/connector geometry without resizing.",
+    "All other original electronics components remain in existing design/BOM; their assembly mass is not replaced by rawIC package sizes."
+  ],
+  "hold_up_model_proposal": {
+    "status": "conservativecomputedreservehypothesis; physicalchargingandqualificationdeferred",
+    "converter_efficiency": 0.75,
+    "bank_esr_ohm": 0.034,
+    "converter_plus_mux_path_resistance_ohm": 0.15,
+    "cap_c_f": 12.6,
+    "cap_c_basis": "20F*0.9minimuminitialtolerance*0.7lifecriterion",
+    "cap_initial_v": 5.0,
+    "cap_end_v": 4.0,
+    "usable_raw_energy_j": 56.7,
+    "usable_efficiency_only_energy_j": 42.525,
+    "shutdown_duration_s": 5,
+    "example_held_load_w": 6.0,
+    "example_load_energy_j": 30,
+    "example_theoretical_margin_beforeESR_j": 12.525,
+    "charge_current_limit_a": 0.25,
+    "charge_time_zero_to5v_s_nominal": 400,
+    "readiness_gate": "Allowbootonlywhencapbankandcellvoltagesvalidand5sreserveavailable; sweepcoldESR,currentlimiting,capunready",
+    "failures_to_include": [
+      "AONresetimmediatePiLatchclear",
+      "Muxreverseleak/backfeed",
+      "Capcellimbalance/OV",
+      "Capnotchargedatstart",
+      "BMSopenswithlowlight",
+      "5Vstartupsurge",
+      "Convertercurrentlimitandthermal",
+      "Repeatedreboothysteresis"
+    ],
+    "manager_startup_caution": "BQ33100VCCstartup5.2-5.5V; sourceSYSinitialbias, no guaranteedrestartfrom5Vcapalone."
+  }
+}

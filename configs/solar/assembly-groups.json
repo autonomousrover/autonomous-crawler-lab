@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "units": {
+    "length": "mm"
+  },
+  "status": "frozen_proxy_allocations_not_validated_installation",
+  "groups": [
+    {
+      "id": "battery",
+      "size": [
+        80,
+        40,
+        25
+      ],
+      "min": [
+        6,
+        6,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance",
+      "note": "80x40x25mm provisional source assumption, actual OEM dimensions unmeasured"
+    },
+    {
+      "id": "charger",
+      "size": [
+        60,
+        40,
+        18
+      ],
+      "min": [
+        92,
+        6,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "bms",
+      "size": [
+        26,
+        45,
+        15
+      ],
+      "min": [
+        158,
+        6,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "compute-reserve-bank",
+      "size": [
+        70,
+        40,
+        35
+      ],
+      "min": [
+        6,
+        57,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance",
+      "note": "8 upright Eaton10F cells in2S4P;31.5mm native cell height requires35mm installed height; replaces inadequate25mm assumption"
+    },
+    {
+      "id": "compute-reserve",
+      "size": [
+        70,
+        45,
+        15
+      ],
+      "min": [
+        82,
+        57,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "pi",
+      "size": [
+        70,
+        35,
+        15
+      ],
+      "min": [
+        6,
+        6,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "esp32",
+      "size": [
+        75,
+        30,
+        20
+      ],
+      "min": [
+        98,
+        88,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "carrier",
+      "size": [
+        80,
+        55,
+        18
+      ],
+      "min": [
+        6,
+        48,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "gnss",
+      "size": [
+        47,
+        34,
+        15
+      ],
+      "min": [
+        92,
+        46,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "pv-harness",
+      "size": [
+        30,
+        25,
+        12
+      ],
+      "min": [
+        141,
+        47,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "mount-hardware",
+      "size": [
+        60,
+        15,
+        12
+      ],
+      "min": [
+        100,
+        6,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "camera",
+      "size": [
+        16,
+        30,
+        30
+      ],
+      "min": [
+        192,
+        8,
+        45
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance",
+      "external": true
+    },
+    {
+      "id": "gnss-antenna",
+      "size": [
+        130,
+        70,
+        22
+      ],
+      "min": [
+        15,
+        125,
+        102
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance",
+      "external": true,
+      "subparts": [
+        {
+          "id": "gnss-antenna-housing",
+          "offset_mm": [
+            75,
+            0,
+            0
+          ],
+          "size": [
+            55,
+            43,
+            22
+          ],
+          "mass_fraction": 0.6
+        },
+        {
+          "id": "gnss-coax-coil",
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            70,
+            70,
+            12
+          ],
+          "mass_fraction": 0.4
+        }
+      ],
+      "note": "75g cable+antenna inventory counted once, split45g housing30g coil is unmeasured; full3m cable retained"
+    },
+    {
+      "id": "pv-panel",
+      "size": [
+        363.8047131352654,
+        112,
+        9.8500001
+      ],
+      "min": [
+        -210,
+        9,
+        112
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance",
+      "external": true,
+      "native_step_path": "configs/solar/source-cad/P126_3D.stp",
+      "native_rotation_deg": [
+        90,
+        0,
+        -90
+      ],
+      "datasheet_size_mm": [
+        136,
+        112,
+        3.1
+      ],
+      "mass_size_mm": [
+        136,
+        112,
+        3.1
+      ],
+      "mass_com_offset_mm": [
+        295.8047131352654,
+        56,
+        1.55
+      ],
+      "note": "Native supplier34solid model including unarticulated long lead and connector; no scaling. Total79g assumed concentrated at panel bodycenter; cable mass distribution unknown.",
+      "native_body_solid_index": 0,
+      "mass_position_basis": "Entire79g panel+lead manufacturer total allocated at136x112x3.1mm panel bodycenter; unmeasured cable/connector mass split and routed pose remain sensitivity gaps"
+    }
+  ],
+  "native_panel_sources": [
+    {
+      "id": "P126",
+      "path": "configs/solar/source-cad/P126_3D.stp",
+      "sha256": "a6aee577dab9c66c5f679ad6f324bc2c45dc0b6d53e6f80dd59b7176f5d505b9",
+      "url": "https://voltaicsystems.com/content/P126_3D.stp",
+      "datasheet_body_mm": [
+        136,
+        112,
+        3.1
+      ],
+      "manufacturer_mass_g": 79
+    },
+    {
+      "id": "P105",
+      "path": "configs/solar/source-cad/P105_3D.stp",
+      "sha256": "831f743c6b58e2dfcb87ec837bc5c392923fef8a57a83069d96f4c5d32b19fe9",
+      "url": "https://voltaicsystems.com/content/P105_3D.stp",
+      "datasheet_body_mm": [
+        223,
+        148,
+        3.6
+      ],
+      "manufacturer_mass_g": 188,
+      "role": "retained alternative source only; not substituted into primarycase"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+www.ti.com                                                                                                                                                           Table of Contents
+
+Application Note
+How to Prevent Solar-Powered Chargers From Shutting
+Down in Low Light Conditions
+
+
+
+Jeff Falin
+                                                                                   ABSTRACT
+This application note provides a simple external circuit method that prevents a solar-powered BQ25672 or
+BQ25798 from shutting down in low sunlight if the battery completely discharges.
+
+
+
+
+                                                                           Table of Contents
+1 Introduction.............................................................................................................................................................................2
+2 Discrete VINDPM Auto-reset Circuit..................................................................................................................................... 4
+3 Summary................................................................................................................................................................................. 6
+4 References.............................................................................................................................................................................. 7
+
+                                                                              List of Figures
+Figure 1-1. Charger with No Battery Entering VSYS Short when Input Voltage Falls Below VINDPM Threshold...................... 2
+Figure 1-2. MPPT Sampling with MINSYS=3.5V, VBAT=3.7V, ICHG=1A, MPPT Period=30s.................................................... 3
+Figure 2-1. Discrete VINDPM Auto-reset Circuit......................................................................................................................... 4
+Figure 2-2. Discrete VINDPM Auto-reset Circuit Operation............................................................................................................5
+
+                                                                               List of Tables
+Table 2-1. Circuit Component Specifications............................................................................................................................... 5
+Trademarks
+All trademarks are the property of their respective owners.
+
+
+
+
+SLUAB26 – MARCH 2025                                                                 How to Prevent Solar-Powered Chargers From Shutting Down in Low Light                                 1
+Submit Document Feedback                                                                                                                        Conditions
+                                                                Copyright © 2025 Texas Instruments Incorporated
+Introduction                                                                                                      www.ti.com
+
+
+1 Introduction
+All NVDC power path battery chargers have output (that is, SYS pin) short circuit protection. In a properly
+designed application where the input power of the NVDC charger is sufficient, the charger provides the minimum
+system voltage (MINSYS) for the maximum system load even with a completely discharged battery pack. With
+no battery or completely discharged battery pack with open protector, the BQ25798 (or BQ25672) SYS voltage
+(VSYS) can fall below VSYS-SHORT = 2.0V if the system load is higher than the input power at VBUS supply or if
+the input voltage falls below the minimum input voltage threshold (VINDPM) of the charger. After seven attempts
+to restore VSYS, the BQ25798 forces high impedance (HiZ) mode (battery-only mode) by setting the EN_HIZ
+I2C register bit = 1 as shown in Figure 1-1. Oscilloscope CH1 (royal blue) is the VAC1 pin of the charger, CH2
+(light blue) is the REGN pin, CH3 (pink) is SYS output and CH4 (green) is the simulated panel output voltage
+connected to VAC1 pin.
+
+
+
+
+     Figure 1-1. Charger with No Battery Entering VSYS Short when Input Voltage Falls Below VINDPM
+                                                Threshold
+
+With battery voltage (VBAT) higher than MINSYS voltage, the BQ25798 maximum power point tracking (MPPT)
+feature periodically resets the input voltage dynamic power path (VINDPM) threshold to a fixed percent of the
+panel open circuit voltage (VOC). This makes sure of the continued operation of the charger without collapsing
+the voltage of the panel due to too much current draw at a voltage that is not at the (MPP) voltage. Figure
+1-2 shows an example of the MMPT feature in operation. CH2 (light blue) is battery charge current. When the
+panel output voltage drops below the VINDPM threshold, the charger stops. Once the MPPT timer expires, the
+charger recomputes the VINDPM threshold based on VOC measurement and the MPP percentage register. Then,
+the converter restarts and continues charging the battery, eventually with less current and the newly limited input
+power.
+
+
+
+
+2      How to Prevent Solar-Powered Chargers From Shutting Down in Low Light                           SLUAB26 – MARCH 2025
+       Conditions                                                                                    Submit Document Feedback
+                                                   Copyright © 2025 Texas Instruments Incorporated
+www.ti.com                                                                                                                  Introduction
+
+
+
+
+             Figure 1-2. MPPT Sampling with MINSYS=3.5V, VBAT=3.7V, ICHG=1A, MPPT Period=30s
+
+Unfortunately, the periodic VINDPM reset of the MPPT feature is only enabled if VBAT is higher than MINSYS.
+With a discharged battery, the charger VINDPM threshold defaults to VOC minus 0.7V for low voltages or 1.4V
+for high voltages. At sunrise, if a cloud passes over the panel, then the output voltage can start high and drops
+below in between the VINDPM threshold and charger UVLO. This causes VSYS to collapse and the charger to
+enter HiZ mode, as shown in Figure 1-1. Charger HiZ mode can only be exited by an I2C write from a system
+processor that has no input voltage or waiting for the panel voltage to drop below UVLO (3.4V).
+
+
+
+
+SLUAB26 – MARCH 2025                                        How to Prevent Solar-Powered Chargers From Shutting Down in Low Light     3
+Submit Document Feedback                                                                                               Conditions
+                                       Copyright © 2025 Texas Instruments Incorporated
+Discrete VINDPM Auto-reset Circuit                                                                                        www.ti.com
+
+
+2 Discrete VINDPM Auto-reset Circuit
+The REGN pin voltage, VREGN, of the charger drops when VSYS falls below VSYS_SHORT. The two 1MΩ
+resistors, pull-down resistor RPD, p-channel MOSFET (PFET), n-channel MOSFET (NFET) and 0.33 to 1μF
+capacitor configured form the auto-reset circuit as shown in Figure 2-1. The VREGN drop triggers a VINDPM
+threshold reset by momentarily disconnecting VACx from the panel, which collapses the charger's VACx pin
+voltage.
+                                                                       Optional
+
+
+                       Solar                                                                        VBUS
+                       Panel
+
+                         0.1µF
+
+                                     1M                                                            ACDRVx
+
+                                             1M
+                                                            PFET
+                                                                                                    VACx
+
+
+
+
+                                                            NFET
+
+
+                                       RPD
+                                                                          0.33uF to 1µF
+                                                                                                    REGN
+                                                                               CCPL       4.7µF
+
+
+
+
+                                        Figure 2-1. Discrete VINDPM Auto-reset Circuit
+
+Figure 2-2 shows BQ25798 with the circuit above operating with no battery attached and a 4Ω resistor from SYS
+to GND. After each drop in simulated panel output voltage below the VINDPM threshold but still above UVLO, the
+converter of the charger stops switching which causes VSYS and VREGN (CH2 in light blue) to collapse. The
+normally on NFET momentarily turns off then back on due to the capacitor that is coupled to REGN. This toggles
+the PFET that is pulled up to the solar panel voltage off then on, causing the VAC1 pin voltage to fail below
+UVLO then up to the new VOC voltage. The fast VAC1 toggle resets the VINDPM threshold before the charger
+enters HiZ mode due to VSYS drop to ground.
+
+
+
+
+4     How to Prevent Solar-Powered Chargers From Shutting Down in Low Light                                    SLUAB26 – MARCH 2025
+      Conditions                                                                                             Submit Document Feedback
+                                                  Copyright © 2025 Texas Instruments Incorporated
+www.ti.com                                                                                        Discrete VINDPM Auto-reset Circuit
+
+
+
+
+                           Figure 2-2. Discrete VINDPM Auto-reset Circuit Operation
+
+Table 2-1 shows the specs for the FETs, coupling capacitor and pull-down resistor. The charger's VINDPM(MIN) =
+3.6V sets the minimum panel MPP voltage for operation.
+                                Table 2-1. Circuit Component Specifications
+              Component                               Specification                                   Example Part Number
+                 NFET           VDS and VGS > VOCmax, RDSon < 100Ω                                     IRF7105PbF - NFET
+                 PFET           VDS and VGS < -VOCmax, RDSon < 100Ω                                    IRF7105PbF - PFET
+                 CCPL           0.33 uF - 1uF non polarized, Voltage rating                                     Any
+                                >VOCmax*RPD/(1MΩ + Rpd)
+                  RPD           10% > 1.0MΩ / [(3.6V/VGSTH-NFET) -1)] assuming the pull                         Any
+                                up resistors are 1.0MΩ
+
+
+
+
+SLUAB26 – MARCH 2025                                        How to Prevent Solar-Powered Chargers From Shutting Down in Low Light   5
+Submit Document Feedback                                                                                               Conditions
+                                       Copyright © 2025 Texas Instruments Incorporated
+Summary                                                                                                         www.ti.com
+
+
+3 Summary
+This application note demonstrates a discrete circuit that resets the default VINDPM threshold of the charger after
+VSYS collapse. The circuit works for either VAC1 or VAC2 sensed inputs and with or without ACDRVx driven
+MUX FETs. By being below either 0.7V or 1.4V of the VOC of a solar panel, the default VINDPM threshold of
+the charger is likely not exactly the MPP of the panel, but is generally close enough for the charger to provide
+VSYS=MINSYS to allow the processor to power up or recharge the battery.
+
+
+
+
+6    How to Prevent Solar-Powered Chargers From Shutting Down in Low Light                           SLUAB26 – MARCH 2025
+     Conditions                                                                                    Submit Document Feedback
+                                                 Copyright © 2025 Texas Instruments Incorporated
+www.ti.com                                                                                                                 References
+
+
+4 References
+•   Texas Instruments, BQ25798 I2C Controlled, 1- to 4-Cell, 5A Buck-Boost Battery Charger with Dual-Input
+    Selector, MPPT for Solar Panels and Fast Backup Mode, data sheet.
+•   Texas Instruments, BQ25672 I2C Controlled, 1- to 4-Cell, 3A Buck-Boost Battery Charger with Dual-Input
+    Selector, MPPT for Solar Panels , data sheet.
+
+
+
+
+SLUAB26 – MARCH 2025                                       How to Prevent Solar-Powered Chargers From Shutting Down in Low Light    7
+Submit Document Feedback                                                                                              Conditions
+                                      Copyright © 2025 Texas Instruments Incorporated
+                                       IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATA SHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS”
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you
+will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and liabilities arising out of your use of these
+resources.
+TI’s products are provided subject to TI’s Terms of Sale or other applicable terms available either on ti.com or provided in conjunction with
+such TI products. TI’s provision of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers for
+TI products.
+TI objects to and rejects any additional or different terms you may have proposed. IMPORTANT NOTICE
+
+                              Mailing Address: Texas Instruments, Post Office Box 655303, Dallas, Texas 75265
+                                             Copyright © 2025, Texas Instruments Incorporated
+

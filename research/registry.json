@@ -5471,6 +5471,114 @@
           }
         }
       ]
+    },
+    {
+      "id": "solar-hardware-014",
+      "title": "Solar panel, battery and protected power architecture",
+      "stage": "research",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:09:52.707730Z",
+      "updated_at": "2026-12-02T20:09:52.707730Z",
+      "question": "Which sourced panel and protected power architecture can be modeled without assuming undocumented OEM charging limits?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-hardware-014.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-powerpath-015",
+      "title": "Solar charging interlocks and computer shutdown reserve",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:09:52.848509Z",
+      "updated_at": "2026-12-02T20:09:52.848509Z",
+      "question": "Which source-loss, reset, cell and capacitor faults defeat charging or graceful computer shutdown?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-powerpath-015.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-energy-016",
+      "title": "Solar energy and duty-cycle feasibility",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:09:52.944985Z",
+      "updated_at": "2026-12-02T20:09:52.944985Z",
+      "question": "Can either panel support defined activity schedules with the provisional 2S750mAh pack and conservative losses?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-energy-016.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-assembly-017",
+      "title": "Complete solar, battery and electronics native CAD",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:09:53.041431Z",
+      "updated_at": "2026-12-02T20:09:53.041431Z",
+      "question": "What size, component-level mass and CG result when the full solar and protected compute system is packaged?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-assembly-017.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-loaded-018",
+      "title": "Full solar assembly hill and obstacle dynamics",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:09:53.138014Z",
+      "updated_at": "2026-12-02T20:09:53.138014Z",
+      "question": "How do nominal and conservative complete solar assemblies change hill, cross-slope and obstacle outcomes?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-loaded-018.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-feasibility-019",
+      "title": "Integrated solar rover feasibility decision",
+      "stage": "decision",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:09:53.235583Z",
+      "updated_at": "2026-12-02T20:09:53.235583Z",
+      "question": "Which modeled energy, packaging and motion gates are met and which require redesign or physical calibration?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-feasibility-019.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -5779,6 +5887,42 @@
       "to": "integrated-electronics-009",
       "relation": "informs",
       "rationale": "This earlier proposed protocol informed the integrated model scope; the standalone planned experiment has not thereby executed."
+    },
+    {
+      "from": "integrated-electronics-009",
+      "to": "solar-hardware-014",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "solar-hardware-014",
+      "to": "solar-powerpath-015",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "solar-powerpath-015",
+      "to": "solar-energy-016",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "solar-hardware-014",
+      "to": "solar-assembly-017",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "solar-assembly-017",
+      "to": "solar-loaded-018",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "solar-loaded-018",
+      "to": "solar-feasibility-019",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
     }
   ]
 }

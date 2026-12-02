@@ -1,0 +1,1131 @@
+{
+  "schema_version": 1,
+  "study_id": "solar-native-cad-001",
+  "status": "planned_frozen_not_executed",
+  "groups_path": "configs/solar/assembly-groups.json",
+  "inventory_path": "configs/solar/inventory.json",
+  "material_density_g_cm3": 1.27,
+  "print_mass_policy": "Native base/lid/tray/support/mount material volume*density exactly once; no generic shell allowance",
+  "expected_tools": {
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "chassis_origin_in_cad_mm": [
+    95,
+    65,
+    -10
+  ],
+  "coordinate_note": "Expanded190x130mm shellcenter. Shell bottom assumedworld65mm; chassis assumedworld55mm; real chassis/mount pose unmeasured.",
+  "physics_payload_case": "expanded-solar-custom-P126",
+  "cases": [
+    {
+      "wall_mm": 2,
+      "floor_mm": 2,
+      "lid_mm": 2,
+      "tray_mm": 2,
+      "hard_clearance_mm": 2,
+      "flanges": true,
+      "unknown_gates": [
+        "Actual vehicle mass, track, chassis mount coordinates, CG and body/suspension/steering sweeps unmeasured.",
+        "Custom enclosure footprint exceeds provisional vehicle width and height; external dimensions do not establish mounting fit.",
+        "Supplier native panel leads are unarticulated; routed cable bend radii, strain relief and PV connector clearance unresolved.",
+        "Component board envelopes are assembly assumptions, not finished PCB CAD. 2S battery selection and protection validation remain open.",
+        "RF/optical/thermal/service keepouts are represented assumptions; full RF EMC/weather/structure/overcurrent/thermal validation absent.",
+        "75g antenna cable mass split and PV mass distribution unmeasured; roof antenna placement requires supported outboard groundplane.",
+        "No performance or installation acceptance follows geometry passes; retain all failures.",
+        "BQ33100 cap manager cold-start bias requires independently validated SYS bias; a charged5V bank alone does not establish autonomous restart."
+      ],
+      "carrier_kind": "protected-solar-concept",
+      "id": "constrained-old-box-control-P126",
+      "outer_mm": [
+        125,
+        90,
+        70
+      ],
+      "tray_z_mm": 38,
+      "expected_before_execution": "Expected failure: complete solar/battery/protection stack exceeds retained old enclosure; placements held fixed to expose insufficiency. Panel variant P126 is explicitly frozen; no silent substitution.",
+      "placements": [],
+      "ports": [],
+      "keepouts": [
+        {
+          "id": "pi-usb-service",
+          "owner": "pi",
+          "kind": "connector-service",
+          "min": [
+            8,
+            -18,
+            51
+          ],
+          "size": [
+            64,
+            24,
+            15
+          ]
+        },
+        {
+          "id": "battery-disconnect",
+          "owner": "battery",
+          "kind": "disconnect-service",
+          "min": [
+            6,
+            46,
+            5
+          ],
+          "size": [
+            80,
+            8,
+            20
+          ]
+        },
+        {
+          "id": "interlevel-wire",
+          "owner": "pv-harness",
+          "kind": "wire-route",
+          "min": [
+            162,
+            48,
+            26
+          ],
+          "size": [
+            10,
+            12,
+            22
+          ]
+        },
+        {
+          "id": "esp-rf-directional",
+          "owner": "esp32",
+          "kind": "RF-directional-proxy-full3Dvalidation-pending",
+          "min": [
+            98,
+            118,
+            49
+          ],
+          "size": [
+            75,
+            15,
+            20
+          ]
+        },
+        {
+          "id": "gnss-sma-service",
+          "owner": "gnss",
+          "kind": "coax-plug-bend",
+          "min": [
+            92,
+            80,
+            49
+          ],
+          "size": [
+            47,
+            25,
+            15
+          ]
+        },
+        {
+          "id": "camera-optical",
+          "owner": "camera",
+          "kind": "optical-rectangular-sightline-proxy",
+          "min": [
+            208,
+            3,
+            40
+          ],
+          "size": [
+            100,
+            40,
+            40
+          ]
+        },
+        {
+          "id": "camera-fpc",
+          "owner": "camera",
+          "kind": "FPC-service",
+          "min": [
+            177,
+            8,
+            48
+          ],
+          "size": [
+            15,
+            30,
+            10
+          ]
+        },
+        {
+          "id": "pv-connector",
+          "owner": "pv-panel",
+          "kind": "PV-cable-connector-service",
+          "min": [
+            -225,
+            47,
+            110
+          ],
+          "size": [
+            30,
+            30,
+            20
+          ]
+        }
+      ],
+      "panel_supports": [],
+      "mounts": [],
+      "panel_variant": "P126",
+      "inventory_group_overrides": {
+        "pv-panel": "pv-panel"
+      }
+    },
+    {
+      "wall_mm": 2,
+      "floor_mm": 2,
+      "lid_mm": 2,
+      "tray_mm": 2,
+      "hard_clearance_mm": 2,
+      "flanges": true,
+      "unknown_gates": [
+        "Actual vehicle mass, track, chassis mount coordinates, CG and body/suspension/steering sweeps unmeasured.",
+        "Custom enclosure footprint exceeds provisional vehicle width and height; external dimensions do not establish mounting fit.",
+        "Supplier native panel leads are unarticulated; routed cable bend radii, strain relief and PV connector clearance unresolved.",
+        "Component board envelopes are assembly assumptions, not finished PCB CAD. 2S battery selection and protection validation remain open.",
+        "RF/optical/thermal/service keepouts are represented assumptions; full RF EMC/weather/structure/overcurrent/thermal validation absent.",
+        "75g antenna cable mass split and PV mass distribution unmeasured; roof antenna placement requires supported outboard groundplane.",
+        "No performance or installation acceptance follows geometry passes; retain all failures.",
+        "BQ33100 cap manager cold-start bias requires independently validated SYS bias; a charged5V bank alone does not establish autonomous restart."
+      ],
+      "carrier_kind": "protected-solar-concept",
+      "id": "expanded-solar-custom-P126",
+      "outer_mm": [
+        190,
+        130,
+        100
+      ],
+      "tray_z_mm": 44,
+      "expected_before_execution": "Test complete protected payload. Native panel lead overhang, outboard antenna, RF and chassis mounting may fail; no hardware fit claim. Panel variant P126 is explicitly frozen; no silent substitution.",
+      "placements": [],
+      "ports": [
+        {
+          "id": "usb-service",
+          "min": [
+            4,
+            -1,
+            48
+          ],
+          "size": [
+            75,
+            4,
+            22
+          ]
+        },
+        {
+          "id": "front-camera-fpc",
+          "min": [
+            187,
+            5,
+            44
+          ],
+          "size": [
+            4,
+            36,
+            20
+          ]
+        },
+        {
+          "id": "gnss-sma",
+          "min": [
+            88,
+            127,
+            47
+          ],
+          "size": [
+            58,
+            4,
+            22
+          ]
+        },
+        {
+          "id": "esp-rf-window",
+          "min": [
+            96,
+            127,
+            45
+          ],
+          "size": [
+            80,
+            4,
+            40
+          ]
+        },
+        {
+          "id": "pv-cable-gland",
+          "min": [
+            20,
+            127,
+            72
+          ],
+          "size": [
+            14,
+            4,
+            16
+          ]
+        }
+      ],
+      "tray_notches": [
+        {
+          "min": [
+            158,
+            45,
+            43
+          ],
+          "size": [
+            16,
+            20,
+            5
+          ]
+        }
+      ],
+      "roof_shelf": {
+        "min": [
+          10,
+          125,
+          100
+        ],
+        "size": [
+          135,
+          75,
+          2
+        ]
+      },
+      "panel_supports": [
+        {
+          "min": [
+            25,
+            8,
+            100
+          ],
+          "size": [
+            8,
+            112,
+            12
+          ]
+        },
+        {
+          "min": [
+            145,
+            8,
+            100
+          ],
+          "size": [
+            8,
+            112,
+            12
+          ]
+        }
+      ],
+      "mounts": [
+        {
+          "min": [
+            15,
+            20,
+            -8
+          ],
+          "size": [
+            160,
+            8,
+            8
+          ],
+          "slots": [
+            {
+              "min": [
+                25,
+                19,
+                -5
+              ],
+              "size": [
+                12,
+                10,
+                3
+              ]
+            },
+            {
+              "min": [
+                140,
+                19,
+                -5
+              ],
+              "size": [
+                12,
+                10,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "min": [
+            15,
+            102,
+            -8
+          ],
+          "size": [
+            160,
+            8,
+            8
+          ],
+          "slots": [
+            {
+              "min": [
+                25,
+                101,
+                -5
+              ],
+              "size": [
+                12,
+                10,
+                3
+              ]
+            },
+            {
+              "min": [
+                140,
+                101,
+                -5
+              ],
+              "size": [
+                12,
+                10,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "keepouts": [
+        {
+          "id": "pi-usb-service",
+          "owner": "pi",
+          "kind": "connector-service",
+          "min": [
+            8,
+            -18,
+            51
+          ],
+          "size": [
+            64,
+            24,
+            15
+          ]
+        },
+        {
+          "id": "battery-disconnect",
+          "owner": "battery",
+          "kind": "disconnect-service",
+          "min": [
+            6,
+            46,
+            5
+          ],
+          "size": [
+            80,
+            8,
+            20
+          ]
+        },
+        {
+          "id": "interlevel-wire",
+          "owner": "pv-harness",
+          "kind": "wire-route",
+          "min": [
+            162,
+            48,
+            26
+          ],
+          "size": [
+            10,
+            12,
+            22
+          ]
+        },
+        {
+          "id": "esp-rf-directional",
+          "owner": "esp32",
+          "kind": "RF-directional-proxy-full3Dvalidation-pending",
+          "min": [
+            98,
+            118,
+            49
+          ],
+          "size": [
+            75,
+            15,
+            20
+          ]
+        },
+        {
+          "id": "gnss-sma-service",
+          "owner": "gnss",
+          "kind": "coax-plug-bend",
+          "min": [
+            92,
+            80,
+            49
+          ],
+          "size": [
+            47,
+            25,
+            15
+          ]
+        },
+        {
+          "id": "camera-optical",
+          "owner": "camera",
+          "kind": "optical-rectangular-sightline-proxy",
+          "min": [
+            208,
+            3,
+            40
+          ],
+          "size": [
+            100,
+            40,
+            40
+          ]
+        },
+        {
+          "id": "camera-fpc",
+          "owner": "camera",
+          "kind": "FPC-service",
+          "min": [
+            177,
+            8,
+            48
+          ],
+          "size": [
+            15,
+            30,
+            10
+          ]
+        },
+        {
+          "id": "pv-connector",
+          "owner": "pv-panel",
+          "kind": "PV-cable-connector-service",
+          "min": [
+            -225,
+            47,
+            110
+          ],
+          "size": [
+            30,
+            30,
+            20
+          ]
+        }
+      ],
+      "panel_variant": "P126",
+      "inventory_group_overrides": {
+        "pv-panel": "pv-panel"
+      }
+    },
+    {
+      "wall_mm": 2,
+      "floor_mm": 2,
+      "lid_mm": 2,
+      "tray_mm": 2,
+      "hard_clearance_mm": 2,
+      "flanges": true,
+      "unknown_gates": [
+        "Actual vehicle mass, track, chassis mount coordinates, CG and body/suspension/steering sweeps unmeasured.",
+        "Custom enclosure footprint exceeds provisional vehicle width and height; external dimensions do not establish mounting fit.",
+        "Supplier native panel leads are unarticulated; routed cable bend radii, strain relief and PV connector clearance unresolved.",
+        "Component board envelopes are assembly assumptions, not finished PCB CAD. 2S battery selection and protection validation remain open.",
+        "RF/optical/thermal/service keepouts are represented assumptions; full RF EMC/weather/structure/overcurrent/thermal validation absent.",
+        "75g antenna cable mass split and PV mass distribution unmeasured; roof antenna placement requires supported outboard groundplane.",
+        "No performance or installation acceptance follows geometry passes; retain all failures.",
+        "BQ33100 cap manager cold-start bias requires independently validated SYS bias; a charged5V bank alone does not establish autonomous restart."
+      ],
+      "carrier_kind": "protected-solar-concept",
+      "id": "constrained-old-box-control-P105",
+      "outer_mm": [
+        125,
+        90,
+        70
+      ],
+      "tray_z_mm": 38,
+      "expected_before_execution": "Expected failure: complete solar/battery/protection stack exceeds retained old enclosure; placements held fixed to expose insufficiency. Panel variant P105 is explicitly frozen; no silent substitution.",
+      "placements": [
+        {
+          "id": "pv-panel",
+          "min": [
+            -16.5,
+            -9,
+            105.25
+          ],
+          "size": [
+            288,
+            148,
+            9.75
+          ],
+          "native_step_path": "configs/solar/source-cad/P105_3D.stp",
+          "native_rotation_deg": [
+            0,
+            0,
+            90
+          ],
+          "datasheet_size_mm": [
+            223,
+            148,
+            3.6
+          ],
+          "mass_size_mm": [
+            223,
+            148,
+            3.6
+          ],
+          "mass_com_offset_mm": [
+            111.5,
+            74,
+            8.55
+          ],
+          "native_body_solid_index": 11,
+          "mass_position_basis": "Entire188g panel+lead manufacturer total allocated at223x148x3.6mm panel bodycenter; cable/connector split unmeasured",
+          "note": "Native18solid model preserves100mm straight lead and connector; main native body223x148x3.0 differs3.6mm datasheet thickness; no scaling."
+        }
+      ],
+      "ports": [],
+      "keepouts": [
+        {
+          "id": "pi-usb-service",
+          "owner": "pi",
+          "kind": "connector-service",
+          "min": [
+            8,
+            -18,
+            51
+          ],
+          "size": [
+            64,
+            24,
+            15
+          ]
+        },
+        {
+          "id": "battery-disconnect",
+          "owner": "battery",
+          "kind": "disconnect-service",
+          "min": [
+            6,
+            46,
+            5
+          ],
+          "size": [
+            80,
+            8,
+            20
+          ]
+        },
+        {
+          "id": "interlevel-wire",
+          "owner": "pv-harness",
+          "kind": "wire-route",
+          "min": [
+            162,
+            48,
+            26
+          ],
+          "size": [
+            10,
+            12,
+            22
+          ]
+        },
+        {
+          "id": "esp-rf-directional",
+          "owner": "esp32",
+          "kind": "RF-directional-proxy-full3Dvalidation-pending",
+          "min": [
+            98,
+            118,
+            49
+          ],
+          "size": [
+            75,
+            15,
+            20
+          ]
+        },
+        {
+          "id": "gnss-sma-service",
+          "owner": "gnss",
+          "kind": "coax-plug-bend",
+          "min": [
+            92,
+            80,
+            49
+          ],
+          "size": [
+            47,
+            25,
+            15
+          ]
+        },
+        {
+          "id": "camera-optical",
+          "owner": "camera",
+          "kind": "optical-rectangular-sightline-proxy",
+          "min": [
+            208,
+            3,
+            40
+          ],
+          "size": [
+            100,
+            40,
+            40
+          ]
+        },
+        {
+          "id": "camera-fpc",
+          "owner": "camera",
+          "kind": "FPC-service",
+          "min": [
+            177,
+            8,
+            48
+          ],
+          "size": [
+            15,
+            30,
+            10
+          ]
+        },
+        {
+          "id": "pv-connector",
+          "owner": "pv-panel",
+          "kind": "PV-cable-connector-service",
+          "min": [
+            -225,
+            47,
+            110
+          ],
+          "size": [
+            30,
+            30,
+            20
+          ]
+        }
+      ],
+      "panel_supports": [],
+      "mounts": [],
+      "panel_variant": "P105",
+      "inventory_group_overrides": {
+        "pv-panel": "pv-panel-P105"
+      }
+    },
+    {
+      "wall_mm": 2,
+      "floor_mm": 2,
+      "lid_mm": 2,
+      "tray_mm": 2,
+      "hard_clearance_mm": 2,
+      "flanges": true,
+      "unknown_gates": [
+        "Actual vehicle mass, track, chassis mount coordinates, CG and body/suspension/steering sweeps unmeasured.",
+        "Custom enclosure footprint exceeds provisional vehicle width and height; external dimensions do not establish mounting fit.",
+        "Supplier native panel leads are unarticulated; routed cable bend radii, strain relief and PV connector clearance unresolved.",
+        "Component board envelopes are assembly assumptions, not finished PCB CAD. 2S battery selection and protection validation remain open.",
+        "RF/optical/thermal/service keepouts are represented assumptions; full RF EMC/weather/structure/overcurrent/thermal validation absent.",
+        "75g antenna cable mass split and PV mass distribution unmeasured; roof antenna placement requires supported outboard groundplane.",
+        "No performance or installation acceptance follows geometry passes; retain all failures.",
+        "BQ33100 cap manager cold-start bias requires independently validated SYS bias; a charged5V bank alone does not establish autonomous restart."
+      ],
+      "carrier_kind": "protected-solar-concept",
+      "id": "expanded-solar-custom-P105",
+      "outer_mm": [
+        190,
+        130,
+        100
+      ],
+      "tray_z_mm": 44,
+      "expected_before_execution": "Test complete protected payload. Native panel lead overhang, outboard antenna, RF and chassis mounting may fail; no hardware fit claim. Panel variant P105 is explicitly frozen; no silent substitution.",
+      "placements": [
+        {
+          "id": "pv-panel",
+          "min": [
+            -16.5,
+            -9,
+            105.25
+          ],
+          "size": [
+            288,
+            148,
+            9.75
+          ],
+          "native_step_path": "configs/solar/source-cad/P105_3D.stp",
+          "native_rotation_deg": [
+            0,
+            0,
+            90
+          ],
+          "datasheet_size_mm": [
+            223,
+            148,
+            3.6
+          ],
+          "mass_size_mm": [
+            223,
+            148,
+            3.6
+          ],
+          "mass_com_offset_mm": [
+            111.5,
+            74,
+            8.55
+          ],
+          "native_body_solid_index": 11,
+          "mass_position_basis": "Entire188g panel+lead manufacturer total allocated at223x148x3.6mm panel bodycenter; cable/connector split unmeasured",
+          "note": "Native18solid model preserves100mm straight lead and connector; main native body223x148x3.0 differs3.6mm datasheet thickness; no scaling."
+        }
+      ],
+      "ports": [
+        {
+          "id": "usb-service",
+          "min": [
+            4,
+            -1,
+            48
+          ],
+          "size": [
+            75,
+            4,
+            22
+          ]
+        },
+        {
+          "id": "front-camera-fpc",
+          "min": [
+            187,
+            5,
+            44
+          ],
+          "size": [
+            4,
+            36,
+            20
+          ]
+        },
+        {
+          "id": "gnss-sma",
+          "min": [
+            88,
+            127,
+            47
+          ],
+          "size": [
+            58,
+            4,
+            22
+          ]
+        },
+        {
+          "id": "esp-rf-window",
+          "min": [
+            96,
+            127,
+            45
+          ],
+          "size": [
+            80,
+            4,
+            40
+          ]
+        },
+        {
+          "id": "pv-cable-gland",
+          "min": [
+            20,
+            127,
+            72
+          ],
+          "size": [
+            14,
+            4,
+            16
+          ]
+        }
+      ],
+      "tray_notches": [
+        {
+          "min": [
+            158,
+            45,
+            43
+          ],
+          "size": [
+            16,
+            20,
+            5
+          ]
+        }
+      ],
+      "roof_shelf": {
+        "min": [
+          10,
+          125,
+          100
+        ],
+        "size": [
+          135,
+          75,
+          2
+        ]
+      },
+      "panel_supports": [
+        {
+          "min": [
+            25,
+            -9,
+            100
+          ],
+          "size": [
+            8,
+            148,
+            12
+          ]
+        },
+        {
+          "min": [
+            145,
+            -9,
+            100
+          ],
+          "size": [
+            8,
+            148,
+            12
+          ]
+        }
+      ],
+      "mounts": [
+        {
+          "min": [
+            15,
+            20,
+            -8
+          ],
+          "size": [
+            160,
+            8,
+            8
+          ],
+          "slots": [
+            {
+              "min": [
+                25,
+                19,
+                -5
+              ],
+              "size": [
+                12,
+                10,
+                3
+              ]
+            },
+            {
+              "min": [
+                140,
+                19,
+                -5
+              ],
+              "size": [
+                12,
+                10,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "min": [
+            15,
+            102,
+            -8
+          ],
+          "size": [
+            160,
+            8,
+            8
+          ],
+          "slots": [
+            {
+              "min": [
+                25,
+                101,
+                -5
+              ],
+              "size": [
+                12,
+                10,
+                3
+              ]
+            },
+            {
+              "min": [
+                140,
+                101,
+                -5
+              ],
+              "size": [
+                12,
+                10,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "keepouts": [
+        {
+          "id": "pi-usb-service",
+          "owner": "pi",
+          "kind": "connector-service",
+          "min": [
+            8,
+            -18,
+            51
+          ],
+          "size": [
+            64,
+            24,
+            15
+          ]
+        },
+        {
+          "id": "battery-disconnect",
+          "owner": "battery",
+          "kind": "disconnect-service",
+          "min": [
+            6,
+            46,
+            5
+          ],
+          "size": [
+            80,
+            8,
+            20
+          ]
+        },
+        {
+          "id": "interlevel-wire",
+          "owner": "pv-harness",
+          "kind": "wire-route",
+          "min": [
+            162,
+            48,
+            26
+          ],
+          "size": [
+            10,
+            12,
+            22
+          ]
+        },
+        {
+          "id": "esp-rf-directional",
+          "owner": "esp32",
+          "kind": "RF-directional-proxy-full3Dvalidation-pending",
+          "min": [
+            98,
+            118,
+            49
+          ],
+          "size": [
+            75,
+            15,
+            20
+          ]
+        },
+        {
+          "id": "gnss-sma-service",
+          "owner": "gnss",
+          "kind": "coax-plug-bend",
+          "min": [
+            92,
+            80,
+            49
+          ],
+          "size": [
+            47,
+            25,
+            15
+          ]
+        },
+        {
+          "id": "camera-optical",
+          "owner": "camera",
+          "kind": "optical-rectangular-sightline-proxy",
+          "min": [
+            208,
+            3,
+            40
+          ],
+          "size": [
+            100,
+            40,
+            40
+          ]
+        },
+        {
+          "id": "camera-fpc",
+          "owner": "camera",
+          "kind": "FPC-service",
+          "min": [
+            177,
+            8,
+            48
+          ],
+          "size": [
+            15,
+            30,
+            10
+          ]
+        },
+        {
+          "id": "pv-connector",
+          "owner": "pv-panel",
+          "kind": "PV-cable-connector-service",
+          "min": [
+            -225,
+            47,
+            110
+          ],
+          "size": [
+            30,
+            30,
+            20
+          ]
+        }
+      ],
+      "panel_variant": "P105",
+      "inventory_group_overrides": {
+        "pv-panel": "pv-panel-P105"
+      }
+    }
+  ],
+  "commit_required_paths": [
+    "configs/solar/cad-protocol.json",
+    "configs/solar/assembly-groups.json",
+    "configs/solar/inventory.json",
+    "configs/solar/source-cad/P126_3D.stp",
+    "configs/solar/source-cad/P105_3D.stp",
+    "experiments/solar_packaging.py",
+    "experiments/packaging_cad.py",
+    "tests/test_solar_packaging.py"
+  ],
+  "case_inventory_policy": "Execute all frozen cases, preserve failures. Project run only after committed input snapshot; no layout adaptation after outcomes.",
+  "mass_policy": "Every payload inventory row total grouped once; quantity informational. Per-row high masses yield conservative CG/inertia, no global contingency multiplier.",
+  "clearance_policy": "2mm component-envelope clearance, exact intersections against native printed solids, independent keepouts. Native panel full straight cable envelope retained. No modeled gate establishes full installation.",
+  "physics_payload_cases": [
+    "expanded-solar-custom-P126",
+    "expanded-solar-custom-P105"
+  ]
+}
