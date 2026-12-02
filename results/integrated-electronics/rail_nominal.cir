@@ -1,0 +1,22 @@
+Crawler behavioral experiment: rail_nominal
+* Generic finite-impedance rails; NOT vendor line/load model.
+Vpack raw 0 7.4
+Rpack raw battery 0.08
+Idrive battery 0 PWL(0 .5 .04 .5 .04001 8.5 .08 8.5 .08001 .5 .12 .5)
+Bcompute reg 0 V=max(0,min(5.0,v(battery)-1.2))
+Rpath reg shunt 0.01
+Refuse shunt pi .045
+Cpi pi 0 1000u
+Ipi pi 0 PWL(0 .1 .02 .1 .02001 2.5 .12 2.5)
+Baon aon5 0 V=max(0,min(5,v(battery)-1))
+Blogic logic 0 V=max(0,min(3.3,v(aon5)-.4))
+Rlogic logic 0 11
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 1e-05 0.12
+wrdata rail_nominal.dat v(pi) v(logic) v(battery)
+quit
+.endc
+.end

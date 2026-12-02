@@ -1,0 +1,117 @@
+{
+  "study_id": "enclosure-service-revision-012",
+  "timestamp_utc": "2026-12-02T02:47:17.252652+00:00",
+  "tools": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "source_snapshot": {
+    "commit": "cf7952d1db5926a54b77d976d95fc5c309d4027b",
+    "inputs": [
+      {
+        "path": "configs/packaging/cad-protocol.json",
+        "sha256": "5ce36bc8a8e9e03a0aa32d70064e630bf48aff604fe769070ac2478f58acda3d"
+      },
+      {
+        "path": "configs/packaging/parts-envelopes.json",
+        "sha256": "303d082c3a3ea4a2e51694cd2acdd07bac6fd7e7defb7141eaaf5ede427bc670"
+      },
+      {
+        "path": "configs/packaging/sources.json",
+        "sha256": "29b1485a0349df9946d0874094dea015f2bc84ae48553229a3e8192534ed1d8c"
+      },
+      {
+        "path": "docs/packaging/protocol.md",
+        "sha256": "5db89d6e19d93d00cd4598e3611eed6926f716923ab901d01e0b1ad4ba359155"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "d0836d91832b614d617446ce347c2e5ef894bbfbc50413d98fb4ccaa8ba4a882"
+      },
+      {
+        "path": "tests/test_packaging_cad.py",
+        "sha256": "1703554f453181d45bd98828d2818a8e451ce42043485c3a652ad12640d55335"
+      },
+      {
+        "path": "configs/packaging/cad-service-revision-protocol.json",
+        "sha256": "adc1755aaacfa0cb809ed7af222e97bfc099141edc3434ea3225a021396a8904"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "custom-two-level-service-v2/assembly-meshes.json",
+      "bytes": 18667,
+      "sha256": "cb6000bea3a50a89b06f426b9bcc79e152c59ef7591923f0a9bf4145323c47b1"
+    },
+    {
+      "path": "custom-two-level-service-v2/assembly.glb",
+      "bytes": 93336,
+      "sha256": "61933abc3f70f0a1fcb59186b9ac20e5a8e04f65a4abbc170ac4f778aa0101cc"
+    },
+    {
+      "path": "custom-two-level-service-v2/assembly.step",
+      "bytes": 452399,
+      "sha256": "2cea326f8a86f805e3d39c1aee1b991fa3eb69ee2de5a332d97822157dd8b44d"
+    },
+    {
+      "path": "custom-two-level-service-v2/base.step",
+      "bytes": 227906,
+      "sha256": "415cfa0ee631dbed7d3c4fb7bb4f157c959fdbc88ef5c8f21f80ebf9a869a1f4"
+    },
+    {
+      "path": "custom-two-level-service-v2/base.stl",
+      "bytes": 13884,
+      "sha256": "28b7d80430f387a8c56c4c3b7ace4043fc3b5357e5773a96039a0132a1bb6b4c"
+    },
+    {
+      "path": "custom-two-level-service-v2/dimensions-top.svg",
+      "bytes": 3020,
+      "sha256": "dab8f28e84952255d6564692b2fba3b8115d7d0a4791d2be9487c54158b73275"
+    },
+    {
+      "path": "custom-two-level-service-v2/export-coordinates.json",
+      "bytes": 1757,
+      "sha256": "90aeaad6df45791035034c611c7a267f9332a040c3d0813048c38bc5182c8868"
+    },
+    {
+      "path": "custom-two-level-service-v2/lid.step",
+      "bytes": 33845,
+      "sha256": "7a40e55e2c18113f2abbab1218f7b5cac7986754fb07480ae00dc73f2800b718"
+    },
+    {
+      "path": "custom-two-level-service-v2/lid.stl",
+      "bytes": 1684,
+      "sha256": "5e59bdd8c24088a3f233d825a04b079ebff50c04aedea35bc4cf430e3ee30e64"
+    },
+    {
+      "path": "custom-two-level-service-v2/report.json",
+      "bytes": 24976,
+      "sha256": "2e52cf809af82d04e1c4783b0e36acf35910f3ba1ed8b608a14c04045e41b7c3"
+    },
+    {
+      "path": "custom-two-level-service-v2/tray.step",
+      "bytes": 30577,
+      "sha256": "80b614094fafbeefd9cfb3c70b2e889c3e8becfb6d912ae83606839c0d2a5754"
+    },
+    {
+      "path": "custom-two-level-service-v2/tray.stl",
+      "bytes": 1484,
+      "sha256": "eb159591af43649f7626ba71f039e2a24e1ad0511cb54fd99c3f927ae39bff0f"
+    },
+    {
+      "path": "payload-for-physics.json",
+      "bytes": 2472,
+      "sha256": "3ecc45c770952e555307b83e660b51c0b565a2222791f983026f0a444c54dcb6"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 30677,
+      "sha256": "1cb0084c9175cc417536922f2efff478c7b7811b3da1b6abe273efacb2457280"
+    }
+  ],
+  "command": [
+    "-c"
+  ]
+}

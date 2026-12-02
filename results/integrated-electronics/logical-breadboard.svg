@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="5532" viewBox="0 0 1200 5532">
+<rect width="100%" height="100%" fill="#f7f8fa"/>
+<g font-family="monospace" font-size="13" fill="#172335">
+<text x="25" y="30" font-size="20">Logical breadboard net buses — not physical rows or routes</text>
+<text x="25" y="55">Identical net labels connect. Power paths require rated external harnesses/soldered islands.</text>
+<text x="25" y="90" font-weight="bold">3V3_AON</text>
+<text x="60" y="107">M1.3V3  GNSS1.3V3  U2.2  U2.4  U2.10  U2.12  U2.14  U3.14  U13.14  U4.14  U5.1  U5.3  U5.5  U6.5  U6.6  </text>
+<text x="60" y="124">U7.6  U9.6  U11.8  U12.7  U12.8  R_WDO.1  R_CWD.1  R_REARM.1  R_OE_U11.1  R_OE_U12.1  R_PI_TXIDLE.1  </text>
+<text x="60" y="141">R_MR_U6.1  R_PU_U6.1  R_MR_U7.1  R_PU_U7.1  R_FLT.1  R_SDA.1  R_SCL.1  C_U2.1  C_U3.1  C_U4.1  C_U5.1  </text>
+<text x="60" y="158">C_U6.1  C_U7.1  C_U9.1  C_U11.1  C_U12.1  C_U13.1  C_3V3BULK.1  S_STOP.b1  J_CTRL.1  J_GNSS.1  </text>
+<text x="25" y="188" font-weight="bold">3V3_PI</text>
+<text x="60" y="205">PI1.1  U10.7  U10.8  R_PI_SD.1  R_OE_U10.1  R_PI_RXIDLE.1  C_U10.1  J_PI.1  </text>
+<text x="25" y="235" font-weight="bold">5V_AON</text>
+<text x="60" y="252">M1.5V  REG1.VOUT  U1.10  U1.13  U1.14  R_OE.1  C_U1.1  </text>
+<text x="25" y="282" font-weight="bold">5V_COMPUTE</text>
+<text x="60" y="299">REG2.VOUT  R_SHUNT.1  R_INAPLUS.1  </text>
+<text x="25" y="329" font-weight="bold">5V_PI</text>
+<text x="60" y="346">PI1.5VmicroUSB  U8.6  R_PGS_TOP.1  C_EFOUT.1  R_BLEED.1  J_PI_PWR.VBUS  </text>
+<text x="25" y="376" font-weight="bold">5V_SHUNTED</text>
+<text x="60" y="393">U8.5  U9.8  R_OV_TOP.1  C_EFIN.1  C_EFHF.1  R_SHUNT.2  R_INAMINUS.1  </text>
+<text x="25" y="423" font-weight="bold">ACTUATOR_PERMIT_REQ</text>
+<text x="60" y="440">U3.2  R_PERMITPD.1  J_CTRL.8  M1.GPIO9  </text>
+<text x="25" y="470" font-weight="bold">ACT_A</text>
+<text x="60" y="487">U3.3  U3.9  </text>
+<text x="25" y="517" font-weight="bold">ACT_B</text>
+<text x="60" y="534">U3.6  U3.10  </text>
+<text x="25" y="564" font-weight="bold">ACT_C</text>
+<text x="60" y="581">U3.8  U13.1  </text>
+<text x="25" y="611" font-weight="bold">ACT_CLR_N</text>
+<text x="60" y="628">U2.1  U13.3  </text>
+<text x="25" y="658" font-weight="bold">ACT_LATCH_Q</text>
+<text x="60" y="675">U2.5  R_Q1.1  J_CTRL.23  M1.GPIO42  </text>
+<text x="25" y="705" font-weight="bold">AON_POR_N</text>
+<text x="60" y="722">U13.2  U13.4  U6.1  R_PU_U6.2  </text>
+<text x="25" y="752" font-weight="bold">CAM_CSI</text>
+<text x="60" y="769">CBL_CSI.camera15  </text>
+<text x="25" y="799" font-weight="bold">EFUSE_DVDT</text>
+<text x="60" y="816">U8.7  C_DVDT.1  </text>
+<text x="25" y="846" font-weight="bold">EFUSE_EN</text>
+<text x="60" y="863">U8.1  R_EN_SER.2  R_EN_PD.1  </text>
+<text x="25" y="893" font-weight="bold">EFUSE_ILM</text>
+<text x="60" y="910">U8.9  R_ILM.1  </text>
+<text x="25" y="940" font-weight="bold">EFUSE_OVLO</text>
+<text x="60" y="957">U8.2  R_OV_TOP.2  R_OV_BOT.1  </text>
+<text x="25" y="987" font-weight="bold">ESC_BAT_PLUS</text>
+<text x="60" y="1004">S_STOP.a2  ESC1.BAT+  </text>
+<text x="25" y="1034" font-weight="bold">ESC_BUF</text>
+<text x="60" y="1051">U1.3  R_ESC.1  </text>
+<text x="25" y="1081" font-weight="bold">ESC_PWM_RAW</text>
+<text x="60" y="1098">U1.2  R_ESCPD.1  J_CTRL.6  M1.GPIO7  </text>
+<text x="25" y="1128" font-weight="bold">ESC_PWM_SAFE</text>
+<text x="60" y="1145">R_ESC.2  R_ESCOUTPD.1  ESC1.S  J_ACT.1  </text>
+<text x="25" y="1175" font-weight="bold">ESP_EN</text>
+<text x="60" y="1192">M1.EN  U3.5  S_RESET.1  J_AUX.2  </text>
+<text x="25" y="1222" font-weight="bold">ESP_TX_TO_GNSS</text>
+<text x="60" y="1239">GNSS1.RX  J_CTRL.4  M1.GPIO5  J_GNSS.4  </text>
+<text x="25" y="1269" font-weight="bold">ESP_TX_TO_PI</text>
+<text x="60" y="1286">U10.2  J_CTRL.14  M1.GPIO15  </text>
+<text x="25" y="1316" font-weight="bold">ESP_WATCHDOG_TICK</text>
+<text x="60" y="1333">U5.6  R_WDIPD.1  J_CTRL.16  M1.GPIO17  </text>
+<text x="25" y="1363" font-weight="bold">GND</text>
+<text x="60" y="1380">M1.GND  REG1.GND  REG2.GND  GNSS1.GND  PI1.GND  U1.7  U1.9  U1.12  U2.7  U3.7  U3.12  U3.13  U13.7  U13.9  </text>
+<text x="60" y="1397">U13.10  U13.12  U13.13  U4.5  U4.7  U4.9  U4.11  U4.13  U5.4  U5.EP  U6.2  U7.2  U8.8  U9.1  U9.2  U9.7  </text>
+<text x="60" y="1414">U10.4  U10.5  U11.4  U12.4  U12.5  Q1.1  Q2.1  Q3.1  Q4.1  Q5.1  R_Q1PD.2  R_ESCPD.2  R_STEERPD.2  </text>
+<text x="60" y="1431">R_PERMITPD.2  R_ONPD.2  R_OFFPD.2  R_WDIPD.2  R_STOPPD.2  R_IFPD.2  R_ESCOUTPD.2  R_STEEROUTPD.2  </text>
+<text x="60" y="1448">C_REARM.2  R_Q2PD.2  R_BASEPD_Q3.2  R_BASEPD_Q4.2  R_BASEPD_Q5.2  R_HBPD.2  R_DONEPD.2  R_PGS_BOT.2  </text>
+<text x="60" y="1465">R_EN_PD.2  R_OV_BOT.2  R_ILM.2  C_DVDT.2  C_EFIN.2  C_EFHF.2  C_EFOUT.2  R_BLEED.2  C_U1.2  C_U2.2  </text>
+<text x="60" y="1482">C_U3.2  C_U4.2  C_U5.2  C_U6.2  C_U7.2  C_U9.2  C_U10.2  C_U11.2  C_U12.2  C_U13.2  C_3V3BULK.2  </text>
+<text x="60" y="1499">C_REG1IN.2  C_REG2IN.2  S_REARM.2  S_RESET.2  J_PACK.2  J_PI_PWR.GND  ESC1.BAT-  ESC1.BEC-  SERVO1.-  </text>
+<text x="60" y="1516">J_CTRL.2  J_CTRL.22  J_CTRL.24  J_AUX.3  J_GNSS.2  J_ACT.3  J_PI.2  R_PI_TXIN_PD.2  R_PI_HBIN_PD.2  </text>
+<text x="60" y="1533">R_PI_DONEIN_PD.2  </text>
+<text x="25" y="1563" font-weight="bold">GNSS_PPS</text>
+<text x="60" y="1580">GNSS1.PPS  J_CTRL.5  M1.GPIO6  J_GNSS.5  </text>
+<text x="25" y="1610" font-weight="bold">GNSS_TX_TO_ESP</text>
+<text x="60" y="1627">GNSS1.TX  J_CTRL.3  M1.GPIO4  J_GNSS.3  </text>
+<text x="25" y="1657" font-weight="bold">IF_Q3_BASE</text>
+<text x="60" y="1674">Q3.2  R_BASE_Q3.2  R_BASEPD_Q3.1  </text>
+<text x="25" y="1704" font-weight="bold">IF_Q4_BASE</text>
+<text x="60" y="1721">Q4.2  R_BASE_Q4.2  R_BASEPD_Q4.1  </text>
+<text x="25" y="1751" font-weight="bold">IF_Q5_BASE</text>
+<text x="60" y="1768">Q5.2  R_BASE_Q5.2  R_BASEPD_Q5.1  </text>
+<text x="25" y="1798" font-weight="bold">INA_MINUS</text>
+<text x="60" y="1815">U9.9  R_INAMINUS.2  C_INAFILT.2  </text>
+<text x="25" y="1845" font-weight="bold">INA_PLUS</text>
+<text x="60" y="1862">U9.10  R_INAPLUS.2  C_INAFILT.1  </text>
+<text x="25" y="1892" font-weight="bold">MOTOR_A</text>
+<text x="60" y="1909">MOTOR1.A  ESC1.MOTOR_A  </text>
+<text x="25" y="1939" font-weight="bold">MOTOR_B</text>
+<text x="60" y="1956">MOTOR1.B  ESC1.MOTOR_B  </text>
+<text x="25" y="1986" font-weight="bold">MR_U6</text>
+<text x="60" y="2003">U6.3  R_MR_U6.2  </text>
+<text x="25" y="2033" font-weight="bold">MR_U7</text>
+<text x="60" y="2050">U7.3  R_MR_U7.2  </text>
+<text x="25" y="2080" font-weight="bold">OE_U10_N</text>
+<text x="60" y="2097">U10.1  Q3.3  R_OE_U10.2  </text>
+<text x="25" y="2127" font-weight="bold">OE_U11_N</text>
+<text x="60" y="2144">U11.1  U11.7  Q4.3  R_OE_U11.2  </text>
+<text x="25" y="2174" font-weight="bold">OE_U12_N</text>
+<text x="60" y="2191">U12.1  Q5.3  R_OE_U12.2  </text>
+<text x="25" y="2221" font-weight="bold">PI_5V_GOOD</text>
+<text x="60" y="2238">U7.1  R_PU_U7.2  J_CTRL.13  M1.GPIO14  </text>
+<text x="25" y="2268" font-weight="bold">PI_APP_HEARTBEAT</text>
+<text x="60" y="2285">U11.3  R_HBPD.1  J_CTRL.12  M1.GPIO13  </text>
+<text x="25" y="2315" font-weight="bold">PI_CSI</text>
+<text x="60" y="2332">CAM1.CSI  CBL_CSI.Zero22  </text>
+<text x="25" y="2362" font-weight="bold">PI_DONE_3V3</text>
+<text x="60" y="2379">PI1.37/BCM26  U12.2  J_PI.7  R_PI_DONEIN_PD.1  </text>
+<text x="25" y="2409" font-weight="bold">PI_HB_3V3</text>
+<text x="60" y="2426">PI1.13/BCM27  U11.5  J_PI.6  R_PI_HBIN_PD.1  </text>
+<text x="25" y="2456" font-weight="bold">PI_IF_ENABLE</text>
+<text x="60" y="2473">R_IFPD.1  R_BASE_Q3.1  R_BASE_Q4.1  R_BASE_Q5.1  J_AUX.1  M1.GPIO1  </text>
+<text x="25" y="2503" font-weight="bold">PI_LATCH_CLR_N</text>
+<text x="60" y="2520">U2.13  U13.6  </text>
+<text x="25" y="2550" font-weight="bold">PI_OFF_COMPLETE</text>
+<text x="60" y="2567">U12.6  R_DONEPD.1  J_CTRL.11  M1.GPIO12  </text>
+<text x="25" y="2597" font-weight="bold">PI_OFF_REQ_N</text>
+<text x="60" y="2614">U13.5  U4.4  </text>
+<text x="25" y="2644" font-weight="bold">PI_PWR_LATCH_Q</text>
+<text x="60" y="2661">U2.9  R_EN_SER.1  </text>
+<text x="25" y="2691" font-weight="bold">PI_PWR_OFF_REQ</text>
+<text x="60" y="2708">U4.3  R_OFFPD.1  J_CTRL.21  M1.GPIO40  </text>
+<text x="25" y="2738" font-weight="bold">PI_PWR_ON_REQ</text>
+<text x="60" y="2755">U2.11  R_ONPD.1  J_CTRL.9  M1.GPIO10  </text>
+<text x="25" y="2785" font-weight="bold">PI_RX_3V3</text>
+<text x="60" y="2802">PI1.10/BCM15  U10.6  R_PI_RXIDLE.2  J_PI.3  </text>
+<text x="25" y="2832" font-weight="bold">PI_SENSE</text>
+<text x="60" y="2849">U7.5  R_PGS_TOP.2  R_PGS_BOT.1  </text>
+<text x="25" y="2879" font-weight="bold">PI_SHUTDOWN_DRIVE</text>
+<text x="60" y="2896">Q2.2  R_PI_OFF.2  R_Q2PD.1  </text>
+<text x="25" y="2926" font-weight="bold">PI_SHUTDOWN_N</text>
+<text x="60" y="2943">PI1.11/BCM17  Q2.3  R_PI_SD.2  J_PI.5  </text>
+<text x="25" y="2973" font-weight="bold">PI_SHUTDOWN_REQ_N</text>
+<text x="60" y="2990">R_PI_OFF.1  J_CTRL.10  M1.GPIO11  </text>
+<text x="25" y="3020" font-weight="bold">PI_TX_3V3</text>
+<text x="60" y="3037">PI1.8/BCM14  U11.2  J_PI.4  R_PI_TXIN_PD.1  </text>
+<text x="25" y="3067" font-weight="bold">PI_TX_TO_ESP</text>
+<text x="60" y="3084">U11.6  R_PI_TXIDLE.2  J_CTRL.15  M1.GPIO16  </text>
+<text x="25" y="3114" font-weight="bold">POWER_FAULT_N</text>
+<text x="60" y="3131">U8.4  R_FLT.2  J_CTRL.20  M1.GPIO39  </text>
+<text x="25" y="3161" font-weight="bold">POWER_I2C_SCL</text>
+<text x="60" y="3178">U9.5  R_SCL.2  J_CTRL.19  M1.GPIO41  </text>
+<text x="25" y="3208" font-weight="bold">POWER_I2C_SDA</text>
+<text x="60" y="3225">U9.4  R_SDA.2  J_CTRL.18  M1.GPIO21  </text>
+<text x="25" y="3255" font-weight="bold">PWM_OE_N</text>
+<text x="60" y="3272">U1.1  U1.4  Q1.3  R_OE.2  </text>
+<text x="25" y="3302" font-weight="bold">Q1_BASE</text>
+<text x="60" y="3319">Q1.2  R_Q1.2  R_Q1PD.1  </text>
+<text x="25" y="3349" font-weight="bold">REARM_CLK</text>
+<text x="60" y="3366">U2.3  U4.2  </text>
+<text x="25" y="3396" font-weight="bold">REARM_RC</text>
+<text x="60" y="3413">U4.1  R_REARM.2  R_BUTTON.1  C_REARM.1  </text>
+<text x="25" y="3443" font-weight="bold">REARM_SW</text>
+<text x="60" y="3460">R_BUTTON.2  S_REARM.1  </text>
+<text x="25" y="3490" font-weight="bold">RF_GNSS</text>
+<text x="60" y="3507">GNSS1.SMA  ANT1.SMA  </text>
+<text x="25" y="3537" font-weight="bold">SERVO_6V</text>
+<text x="60" y="3554">ESC1.BEC+  SERVO1.+  </text>
+<text x="25" y="3584" font-weight="bold">STEER_BUF</text>
+<text x="60" y="3601">U1.6  R_STEER.1  </text>
+<text x="25" y="3631" font-weight="bold">STEER_PWM_RAW</text>
+<text x="60" y="3648">U1.5  R_STEERPD.1  J_CTRL.7  M1.GPIO8  </text>
+<text x="25" y="3678" font-weight="bold">STEER_PWM_SAFE</text>
+<text x="60" y="3695">R_STEER.2  R_STEEROUTPD.1  SERVO1.S  J_ACT.2  </text>
+<text x="25" y="3725" font-weight="bold">STOP_OK</text>
+<text x="60" y="3742">U3.1  R_STOPPD.1  S_STOP.b2  J_CTRL.17  M1.GPIO18  </text>
+<text x="25" y="3772" font-weight="bold">VBAT_COMPUTE</text>
+<text x="60" y="3789">REG2.VIN  C_REG2IN.1  F_COMPUTE.2  </text>
+<text x="25" y="3819" font-weight="bold">VBAT_DRIVE</text>
+<text x="60" y="3836">S_STOP.a1  F_DRIVE.2  </text>
+<text x="25" y="3866" font-weight="bold">VBAT_FUSED</text>
+<text x="60" y="3883">F_MAIN.2  F_LOGIC.1  F_COMPUTE.1  F_DRIVE.1  </text>
+<text x="25" y="3913" font-weight="bold">VBAT_IN</text>
+<text x="60" y="3930">F_MAIN.1  J_PACK.1  </text>
+<text x="25" y="3960" font-weight="bold">VBAT_LOGIC</text>
+<text x="60" y="3977">REG1.VIN  C_REG1IN.1  F_LOGIC.2  </text>
+<text x="25" y="4007" font-weight="bold">WDO_N</text>
+<text x="60" y="4024">U3.4  U5.7  R_WDO.2  </text>
+<text x="25" y="4054" font-weight="bold">WD_CWD</text>
+<text x="60" y="4071">U5.2  R_CWD.2  </text>
+</g></svg>

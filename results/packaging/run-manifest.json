@@ -1,0 +1,214 @@
+{
+  "study_id": "enclosure-fit-010",
+  "timestamp_utc": "2026-12-02T02:44:34.093749+00:00",
+  "tools": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "source_snapshot": {
+    "commit": "c6e90041abd9380ba0d806d8d8cfb7c9a7a58bf6",
+    "inputs": [
+      {
+        "path": "configs/packaging/cad-protocol.json",
+        "sha256": "5ce36bc8a8e9e03a0aa32d70064e630bf48aff604fe769070ac2478f58acda3d"
+      },
+      {
+        "path": "configs/packaging/parts-envelopes.json",
+        "sha256": "303d082c3a3ea4a2e51694cd2acdd07bac6fd7e7defb7141eaaf5ede427bc670"
+      },
+      {
+        "path": "configs/packaging/sources.json",
+        "sha256": "29b1485a0349df9946d0874094dea015f2bc84ae48553229a3e8192534ed1d8c"
+      },
+      {
+        "path": "docs/packaging/protocol.md",
+        "sha256": "5db89d6e19d93d00cd4598e3611eed6926f716923ab901d01e0b1ad4ba359155"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "d0836d91832b614d617446ce347c2e5ef894bbfbc50413d98fb4ccaa8ba4a882"
+      },
+      {
+        "path": "tests/test_packaging_cad.py",
+        "sha256": "1703554f453181d45bd98828d2818a8e451ce42043485c3a652ad12640d55335"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "compact-legacy-failure/assembly-meshes.json",
+      "bytes": 6348,
+      "sha256": "03cb9df97b69e0601ecfb610f45d6c12af3476b9f0acee2b739f0d9d3e259c36"
+    },
+    {
+      "path": "compact-legacy-failure/assembly.glb",
+      "bytes": 32160,
+      "sha256": "99c881bea500e14882923e35089f2cb929d64a02c78d1976c07f6f6b262bb473"
+    },
+    {
+      "path": "compact-legacy-failure/assembly.step",
+      "bytes": 154583,
+      "sha256": "16ddfc9425602839812a0aee8321a698f43db64ff0ad8f1a00c38b0cfa1f7ff3"
+    },
+    {
+      "path": "compact-legacy-failure/base.step",
+      "bytes": 118126,
+      "sha256": "bbeb23b2493ffb2088e8086301faa87cc2322f282a706dbcce575dbcfc159b0c"
+    },
+    {
+      "path": "compact-legacy-failure/base.stl",
+      "bytes": 7084,
+      "sha256": "de6cb3be260c5b5abe9eafa554118a6949a47645910370a555dbfa8d6d01bd8d"
+    },
+    {
+      "path": "compact-legacy-failure/dimensions-top.svg",
+      "bytes": 876,
+      "sha256": "7e72354fb219594286ab3be8aa5cd5315cf9a845beb8005b274ba69198f876ac"
+    },
+    {
+      "path": "compact-legacy-failure/export-coordinates.json",
+      "bytes": 339,
+      "sha256": "1badc028778e920ee6e73ff0e60c8156e82bd957de267332c0d8f20fb8eccc0d"
+    },
+    {
+      "path": "compact-legacy-failure/lid.step",
+      "bytes": 17597,
+      "sha256": "76ec9fbcf12ae01e36448e1446d5d06c57076c25f09bd11dedd8a1bd8d2bb756"
+    },
+    {
+      "path": "compact-legacy-failure/lid.stl",
+      "bytes": 684,
+      "sha256": "08e76d2687839714fb2547dd224da2697582f36e48877d7ee84c1a2a82d6520c"
+    },
+    {
+      "path": "compact-legacy-failure/report.json",
+      "bytes": 3139,
+      "sha256": "1b70f5111390f12bdf2a6f6493fb3aee2d95f43a7c77e2a8add13a5e30015297"
+    },
+    {
+      "path": "custom-two-level-125/assembly-meshes.json",
+      "bytes": 18667,
+      "sha256": "161e1a8f795a90067e532ba4d17cde4e72534020959b7fc4fa47ee60f9f29881"
+    },
+    {
+      "path": "custom-two-level-125/assembly.glb",
+      "bytes": 93328,
+      "sha256": "992aabb80f1879eb72432edaa67876d43974a4f3305733d0703498d0c3877ad5"
+    },
+    {
+      "path": "custom-two-level-125/assembly.step",
+      "bytes": 452385,
+      "sha256": "359eee22b952577fe2a97e51efa50082aabe8730c11cfe2670cbe5375fe385b7"
+    },
+    {
+      "path": "custom-two-level-125/base.step",
+      "bytes": 227906,
+      "sha256": "9eb029d9c8f17476447262145692287e904eac049a1c2449b635fb4ee2df2919"
+    },
+    {
+      "path": "custom-two-level-125/base.stl",
+      "bytes": 13884,
+      "sha256": "fecf21071dc2eee7b835c93ecbc53372f1f9510f1c15843dcf6e87701f260f70"
+    },
+    {
+      "path": "custom-two-level-125/dimensions-top.svg",
+      "bytes": 3013,
+      "sha256": "7c458c00bbf6aa0b92899c8c8f1985408dea39205807abaa78a209fdeec266e4"
+    },
+    {
+      "path": "custom-two-level-125/export-coordinates.json",
+      "bytes": 1757,
+      "sha256": "90aeaad6df45791035034c611c7a267f9332a040c3d0813048c38bc5182c8868"
+    },
+    {
+      "path": "custom-two-level-125/lid.step",
+      "bytes": 33845,
+      "sha256": "b2347047e4601047778145e9e7e102af48322bcf75c4fc1e142661a3137bbd8e"
+    },
+    {
+      "path": "custom-two-level-125/lid.stl",
+      "bytes": 1684,
+      "sha256": "5e59bdd8c24088a3f233d825a04b079ebff50c04aedea35bc4cf430e3ee30e64"
+    },
+    {
+      "path": "custom-two-level-125/report.json",
+      "bytes": 24967,
+      "sha256": "5866c8acab7ba622d2464e76e87e29620bfb0ca38ad2311b9aa80ff00d8b2e8a"
+    },
+    {
+      "path": "custom-two-level-125/tray.step",
+      "bytes": 30577,
+      "sha256": "f5c742c48276345ff69ce53157bcfea7cf3a23d939bb7b54fb7bb92261284c8c"
+    },
+    {
+      "path": "custom-two-level-125/tray.stl",
+      "bytes": 1484,
+      "sha256": "eb159591af43649f7626ba71f039e2a24e1ad0511cb54fd99c3f927ae39bff0f"
+    },
+    {
+      "path": "large-legacy-envelope-only/assembly-meshes.json",
+      "bytes": 6411,
+      "sha256": "1d9b2a9ef24c57dc156b8a64c44b2e303a6ff3364d8fc0c37452509b7c41f3df"
+    },
+    {
+      "path": "large-legacy-envelope-only/assembly.glb",
+      "bytes": 32088,
+      "sha256": "9d6a1d4a566b989353a8f4a1c5e842b824f2c5c0031d51d77c4f690b821632cf"
+    },
+    {
+      "path": "large-legacy-envelope-only/assembly.step",
+      "bytes": 154676,
+      "sha256": "4d7ba9077f3bf477d2b694512ded0b8f952948f9f7af6b689ee0abecaa128ad9"
+    },
+    {
+      "path": "large-legacy-envelope-only/base.step",
+      "bytes": 118191,
+      "sha256": "d10062d37f76fd16ba50cbbbee7bcf4d1f60e87434d8ff7aa2137576d08565d0"
+    },
+    {
+      "path": "large-legacy-envelope-only/base.stl",
+      "bytes": 7084,
+      "sha256": "724769108235f2125e1d70f400aed6ce9115286c4d1e2944c15390317cfac0ae"
+    },
+    {
+      "path": "large-legacy-envelope-only/dimensions-top.svg",
+      "bytes": 884,
+      "sha256": "d79bb465b6066055a789b1f24a6cf32f50e1a2b82df2c0337f9aad45b31eef9b"
+    },
+    {
+      "path": "large-legacy-envelope-only/export-coordinates.json",
+      "bytes": 339,
+      "sha256": "1badc028778e920ee6e73ff0e60c8156e82bd957de267332c0d8f20fb8eccc0d"
+    },
+    {
+      "path": "large-legacy-envelope-only/lid.step",
+      "bytes": 17610,
+      "sha256": "e0ef2595a51d44a432ecf433ad160ca2f88e0ac48c641ce96b320532361211ae"
+    },
+    {
+      "path": "large-legacy-envelope-only/lid.stl",
+      "bytes": 684,
+      "sha256": "62448cf98f4211767d3ad25de98f27a931bfd618ce881dc2043c87db490a7aef"
+    },
+    {
+      "path": "large-legacy-envelope-only/report.json",
+      "bytes": 3282,
+      "sha256": "d63627325a89054a95f76fceacb6db563266e5bfea6982590ebc13d2f2eec99b"
+    },
+    {
+      "path": "payload-for-physics.json",
+      "bytes": 2277,
+      "sha256": "c5862a4b5c37a14a8b52ef4b39f293934407acf5f16aa314eff7732d5f3ad5a9"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 37700,
+      "sha256": "295bab6e06810bb1e3b712c5efdcb630274d483304cd6371c4d9f340de6bacf4"
+    }
+  ],
+  "command": [
+    "/Users/patrick/Documents/ChatGPT/SocialPredict/autonomous-crawler-lab/experiments/packaging_cad.py",
+    "results/packaging"
+  ]
+}

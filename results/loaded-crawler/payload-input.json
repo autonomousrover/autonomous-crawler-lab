@@ -1,0 +1,63 @@
+{
+  "nominal_payload_kg": 0.41317569999999987,
+  "conservative_payload_kg": 0.5164696249999998,
+  "payload_size_m": [
+    0.155,
+    0.09,
+    0.094
+  ],
+  "payload_box_center_chassis_m": [
+    0.003,
+    0.0,
+    0.117
+  ],
+  "payload_box_representation": "FullassemblyAABBcollisionproxy; geometriccentre differs from weightedmassCOM. This box fills internal airspace and is not a measured chassis attachment.",
+  "payload_com_chassis_m": [
+    0.0034864106541115376,
+    0.0016524315200531206,
+    0.1129310476027511
+  ],
+  "coordinate_assumptions": {
+    "cad_origin": "shell lower-left-bottom",
+    "cad_axes": "+X forward, +Y left, +Z up",
+    "deck_ground_mm": 125,
+    "chassis_origin_ground_mm": 55,
+    "vehicle_xy_origin": "shell footprint centre; unmeasured mounting pose"
+  },
+  "provenance": {
+    "study_id": "enclosure-fit-010",
+    "case_id": "custom-two-level-125",
+    "commit": "c6e90041abd9380ba0d806d8d8cfb7c9a7a58bf6",
+    "inputs": [
+      {
+        "path": "configs/packaging/cad-protocol.json",
+        "sha256": "5ce36bc8a8e9e03a0aa32d70064e630bf48aff604fe769070ac2478f58acda3d"
+      },
+      {
+        "path": "configs/packaging/parts-envelopes.json",
+        "sha256": "303d082c3a3ea4a2e51694cd2acdd07bac6fd7e7defb7141eaaf5ede427bc670"
+      },
+      {
+        "path": "configs/packaging/sources.json",
+        "sha256": "29b1485a0349df9946d0874094dea015f2bc84ae48553229a3e8192534ed1d8c"
+      },
+      {
+        "path": "docs/packaging/protocol.md",
+        "sha256": "5db89d6e19d93d00cd4598e3611eed6926f716923ab901d01e0b1ad4ba359155"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "d0836d91832b614d617446ce347c2e5ef894bbfbc50413d98fb4ccaa8ba4a882"
+      },
+      {
+        "path": "tests/test_packaging_cad.py",
+        "sha256": "1703554f453181d45bd98828d2818a8e451ce42043485c3a652ad12640d55335"
+      }
+    ],
+    "mass_boundary": "Replaces original60g shell allocation with native base/lid/tray volume; all nonplastic allowances and cablemass retained.",
+    "uncertainty": "No measured vehicle or installed component geometry/mass/CG; RF/cable/thermal/mount gates unresolved."
+  },
+  "hard_envelope_pass": true,
+  "represented_keepouts_pass": false,
+  "installation_status": "indeterminate_real_vehicle"
+}

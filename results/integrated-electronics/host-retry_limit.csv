@@ -1,0 +1,8 @@
+step,event,phase,pi_power,actuator,interface_enabled,generation,completion_valid,clean_cut,attempts,fault
+0,power_on,BOOTING,True,False,False,1,False,False,0,
+1,boot_timeout,FAULT,False,False,False,1,False,False,1,forced_cut:boot_timeout
+2,power_on,BOOTING,True,False,False,2,False,False,1,forced_cut:boot_timeout
+3,boot_timeout,FAULT,False,False,False,2,False,False,2,forced_cut:boot_timeout
+4,power_on,BOOTING,True,False,False,3,False,False,2,forced_cut:boot_timeout
+5,boot_timeout,FAULT,False,False,False,3,False,False,3,forced_cut:boot_timeout
+6,power_on,FAULT,False,False,False,3,False,False,3,retry_limit

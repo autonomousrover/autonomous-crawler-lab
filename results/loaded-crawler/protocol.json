@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "stage_id": "loaded-crawler-011",
+  "status": "preregistered_specification_requires_committed_source_before_execution",
+  "interpretation": "Uncalibrated generic crawler sensitivity only. Owned vehicle unconfirmed; no actual payload capability, carriage fit or structural approval.",
+  "engine": {
+    "name": "MuJoCo",
+    "version": "4.0.1",
+    "step_s": 0.002,
+    "integrator": "implicitfast",
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "condim": 6,
+    "solref": [
+      0.006,
+      1
+    ],
+    "torsional_friction_m": 0.002,
+    "rolling_friction_m": 0.0001,
+    "solver": "Newton",
+    "iterations": 100,
+    "tolerance": 1e-08,
+    "seed": null,
+    "seed_reason": "deterministic, no randomized inputs"
+  },
+  "base_mass_kg": [
+    0.35,
+    0.6,
+    0.84
+  ],
+  "base_mass_rule": "Preserve four 0.05kg wheels and four 0.01kg suspension carriers; positive chassis mass = requested unladen base minus0.24kg. Old0.84kg base retained, historical source unchanged.",
+  "payload_source": "results/packaging/payload-for-physics.json",
+  "payload_rule": "Read nominal_payload_kg,conservative_payload_kg,payload_size_m,payload_com_chassis_m,payload_box_center_chassis_m dynamically. Collision cuboid uses supplied full CAD extents at supplied bounding-box center. Payload body and inertial origin remain at independently weighted COM; geom local position is bounding-box center minus COM. Diagonal cuboid-form inertia about weighted COM is a declared sensitivity surrogate, not exact assembly inertia. Zero payload omits payload body/geom/inertia entirely.",
+  "frames": {
+    "chassis": "+X forward,+Y left,+Z up; origin old chassis geom center",
+    "payload": "Full box size in metres; separate bounding-box center and weighted CG relative to chassis, neither is world-ground height. Direct legacy/synthetic limiting cases without bbox center explicitly assume bbox center=COM; CAD handoff always requires both.",
+    "terrain": "ground geom rotation columns define uphill, cross-slope and normal",
+    "high_cg": "add0/0.05/0.10m to CAD chassis-relative CG z; no claim these are fixed settled world heights",
+    "stress_transforms": "Mirror both COM and bounding-box center y for negative side slopes. Apply identical high-CG z increments and XY offsets to both positions, preserving the relative geometry/COM relationship."
+  },
+  "matrix": {
+    "mass_alias_priority": [
+      "unladen",
+      "historical_0p2",
+      "cad_nominal",
+      "cad_conservative",
+      "overload_0p65",
+      "overload_0p8"
+    ],
+    "grade": {
+      "payloads": [
+        0,
+        0.2,
+        "cad_nominal",
+        "cad_conservative",
+        0.65,
+        0.8
+      ],
+      "deduplicate_mass_absolute_tolerance_kg": 1e-12,
+      "base": "all",
+      "grade_deg": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "friction": [
+        0.35,
+        0.6,
+        0.9
+      ]
+    },
+    "cross_slope": {
+      "payload": "cad_conservative",
+      "base": "all",
+      "side_slope_deg": [
+        -35,
+        -25,
+        -15,
+        15,
+        25,
+        35
+      ],
+      "cg_z_increment_m": [
+        0,
+        0.05,
+        0.1
+      ],
+      "friction": 0.6,
+      "drive": false,
+      "mirror_rule": "Negative slope mirrors CAD CG y, positive slope retains it."
+    },
+    "offset": {
+      "payload": "cad_conservative",
+      "base": "all",
+      "xy_increment_m": [
+        [
+          0.025,
+          0
+        ],
+        [
+          -0.025,
+          0
+        ],
+        [
+          0,
+          0.02
+        ],
+        [
+          0,
+          -0.02
+        ]
+      ],
+      "grade_deg": [
+        0,
+        20
+      ],
+      "friction": 0.6
+    },
+    "root": {
+      "payloads": [
+        "cad_nominal",
+        "cad_conservative"
+      ],
+      "base": "all",
+      "height_m": [
+        0.01,
+        0.02,
+        0.03
+      ],
+      "friction": [
+        0.6,
+        0.9
+      ],
+      "grade_deg": 0,
+      "position_x_m": 0.36,
+      "width_x_m": 0.05,
+      "span_y_m": 0.6
+    },
+    "reverse": {
+      "payload": "cad_conservative",
+      "base": "all",
+      "grade_deg": [
+        0,
+        20
+      ],
+      "friction": 0.6,
+      "command_rad_s": -9
+    },
+    "expected_cases_if_six_unique_grade_masses": 336,
+    "deduplication_scope": "Only grade mass aliases; root nominal and conservative remain separately named even if equal, retaining provenance comparison. Other stress groups are declared separate interventions."
+  },
+  "controller": {
+    "wheel_speed_target_rad_s": 9,
+    "gain_nm_per_rad_s": 0.015,
+    "per_wheel_torque_limit_nm": 0.08,
+    "drive_duration_s": 4,
+    "coast_duration_s": 2,
+    "zero_drive_rule": "Set all motor torques zero from4s onward; no active braking; zero-drive cross-slope cases zero throughout.",
+    "start": "at rest, undeformed wheel geometry touching ground; no downhill settling or runup before scoring"
+  },
+  "sampling": {
+    "raw_csv_s": 0.002,
+    "preview_s": 0.04,
+    "include_final_state": true,
+    "retain_all_cases_and_failures": true
+  },
+  "criteria": {
+    "finite": "all qpos/qvel finite and no MuJoCo BADQPOS/BADQVEL/BADQACC warning",
+    "signed_progress": "dot(chassis displacement,terrain uphill); rollback/reverse if command-end progress <=0",
+    "rollover": "body-up dot world-up <=0 continuously at least0.5s",
+    "peak_tilt_proxy": "peak world tilt >65deg; separate historical proxy only",
+    "actuator_saturation": "abs(command)>=0.999*torque limit; denominator all actuator time samples including coast",
+    "wheel_lift": "wheel has no contact at a physics timestep; contact counts and normal forces retained",
+    "rest": "report terminal chassis speed and displacement after command removal; no mission stop threshold invented",
+    "collision": "record sampled minimum signed payload-to-wheel gap; welded payload-chassis attachment excluded; no cable/body/steering clearance represented",
+    "outcome_order": [
+      "nonfinite_or_solver_warning",
+      "sustained_inversion",
+      "rollback_or_reverse",
+      "positive_progress"
+    ],
+    "acceptance": "No hardware pass/fail or mission useful-progress claim; preserve negative progress, contact collisions, high CG and rollover outcomes without retuning."
+  },
+  "calibration_unknowns": [
+    "owned chassis identity",
+    "base mass and CG",
+    "track",
+    "tire compliance and soil/tread friction",
+    "wheel torque/gearing/ESC",
+    "braking and rollback behavior",
+    "spring/damping/travel",
+    "live-axle articulation and steering",
+    "payload inertia distribution",
+    "attachment/body flex",
+    "cables and actual vehicle body collision",
+    "CAD bounding cuboid diagonal-inertia surrogate about weighted COM; actual assembly inertia tensor unmeasured"
+  ],
+  "execution_gate": "run() requires source module and this protocol byte-identical to files in HEAD, engine4.0.1, and a new empty output directory. Integration owner commits exact protocol/source and registers input/tool hashes before full matrix. Tests run only synthetic/limiting cases.",
+  "preview": {
+    "default_case_priority": [
+      "grade_b0.6_cad_conservative_s20_mu0.6",
+      "root_b0.6_cad_conservative_h0.01_mu0.6",
+      "first_available_in_generation_order"
+    ],
+    "poster_time_s": 2,
+    "meaning": "Predetermined example selection before outcomes; every recorded case selectable. Schematic wheel centers, no suspension visualization."
+  }
+}

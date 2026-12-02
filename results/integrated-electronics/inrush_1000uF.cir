@@ -1,0 +1,20 @@
+Crawler behavioral experiment: inrush_1000uF
+* Generic one-way current-limited controlled path; no TI macro-model.
+Vreg reg 0 5
+Rsource reg feed .05
+Vmeasure feed switchin 0
+Vramp ramp 0 PWL(0 0 .01 0 0.030500003280000527 5 .2 5)
+Bswitch switchin pi I=min(3.030909,max((min(v(ramp),v(switchin))-v(pi))/.045,0))
+Cpi pi 0 1000u
+Bload pi 0 I=.1*min(1,max(v(pi)/.3,0))
+Rbleed pi 0 1000
+Rstart pi 0 1G
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 1e-05 0.2
+wrdata inrush_1000uF.dat v(pi) i(vmeasure)
+quit
+.endc
+.end

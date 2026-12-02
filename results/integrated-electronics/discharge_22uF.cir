@@ -1,0 +1,14 @@
+Crawler behavioral experiment: discharge_22uF
+* Passive RC discharge only; no Pi residual load or Ioff leakage claim.
+Cpi pi 0 22u IC=5
+Rbleed pi 0 1000
+.ic v(pi)=5
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.01 25
+wrdata discharge_22uF.dat v(pi)
+quit
+.endc
+.end

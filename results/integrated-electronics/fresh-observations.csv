@@ -1,0 +1,7 @@
+case,capture_ms,received_ms,frame,sequence,valid,now_ms,previous_sequence,accepted,expected,contract_pass
+fresh,900,1000,map,2,True,1050,1,True,True,True
+stale,900,1000,map,2,True,2000,1,False,False,True
+future,1200,1000,map,2,True,1050,1,False,False,True
+wrong_frame,900,1000,camera,2,True,1050,1,False,False,True
+replayed,900,1000,map,2,True,1050,2,False,False,True
+invalid,900,1000,map,2,False,1050,1,False,False,True

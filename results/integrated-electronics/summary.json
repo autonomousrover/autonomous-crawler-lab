@@ -1,0 +1,681 @@
+{
+  "model": "generic behavioral equivalents; not vendor or measured hardware",
+  "battery_energy_balance_valid": false,
+  "energy_limit": "Regulator behavioral sources do not draw converted power from the pack; imposed battery disturbance is independent. Do not infer battery energy, efficiency or temperature.",
+  "hardware_qualified": false,
+  "metadata": {
+    "bom_references": 132,
+    "component_pins": 429,
+    "gpio_assignments": 21,
+    "logical_net_buses": 81,
+    "hardware_qualified": false,
+    "aon_ldo_budget": "unknown",
+    "unknown_mass_references": [
+      "M1",
+      "GNSS1",
+      "PI1",
+      "CAM1",
+      "CBL_CSI",
+      "SD1",
+      "U1",
+      "U2",
+      "U3",
+      "U13",
+      "U4",
+      "U5",
+      "U6",
+      "U7",
+      "U8",
+      "U9",
+      "U10",
+      "U11",
+      "U12",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "R_OE",
+      "R_Q1",
+      "R_Q1PD",
+      "R_ESCPD",
+      "R_STEERPD",
+      "R_PERMITPD",
+      "R_ONPD",
+      "R_OFFPD",
+      "R_WDIPD",
+      "R_STOPPD",
+      "R_IFPD",
+      "R_ESC",
+      "R_ESCOUTPD",
+      "R_STEER",
+      "R_STEEROUTPD",
+      "R_WDO",
+      "R_CWD",
+      "R_REARM",
+      "R_BUTTON",
+      "C_REARM",
+      "R_PI_OFF",
+      "R_Q2PD",
+      "R_PI_SD",
+      "R_OE_U10",
+      "R_BASE_Q3",
+      "R_BASEPD_Q3",
+      "R_OE_U11",
+      "R_BASE_Q4",
+      "R_BASEPD_Q4",
+      "R_OE_U12",
+      "R_BASE_Q5",
+      "R_BASEPD_Q5",
+      "R_PI_RXIDLE",
+      "R_PI_TXIDLE",
+      "R_HBPD",
+      "R_DONEPD",
+      "R_MR_U6",
+      "R_PU_U6",
+      "R_MR_U7",
+      "R_PU_U7",
+      "R_PGS_TOP",
+      "R_PGS_BOT",
+      "R_EN_SER",
+      "R_EN_PD",
+      "R_OV_TOP",
+      "R_OV_BOT",
+      "R_ILM",
+      "C_DVDT",
+      "R_FLT",
+      "C_EFIN",
+      "C_EFHF",
+      "C_EFOUT",
+      "R_BLEED",
+      "R_SHUNT",
+      "R_INAPLUS",
+      "R_INAMINUS",
+      "C_INAFILT",
+      "R_SDA",
+      "R_SCL",
+      "C_U1",
+      "C_U2",
+      "C_U3",
+      "C_U4",
+      "C_U5",
+      "C_U6",
+      "C_U7",
+      "C_U9",
+      "C_U10",
+      "C_U11",
+      "C_U12",
+      "C_U13",
+      "C_3V3BULK",
+      "C_REG1IN",
+      "C_REG2IN",
+      "S_REARM",
+      "S_RESET",
+      "S_STOP",
+      "F_MAIN",
+      "F_LOGIC",
+      "F_COMPUTE",
+      "F_DRIVE",
+      "J_PACK",
+      "J_PI_PWR",
+      "J_CTRL",
+      "J_AUX",
+      "J_GNSS",
+      "J_ACT",
+      "J_PI",
+      "SERVO1",
+      "ADAPT_DBV6",
+      "ADAPT_DCU8",
+      "ADAPT_DGS10",
+      "ADAPT_DRB8",
+      "PCB_POWER",
+      "BB1",
+      "WIRE_SIG",
+      "WIRE_PWR",
+      "SOCKET_DIP14",
+      "HW_MOUNT",
+      "R_PI_TXIN_PD",
+      "R_PI_HBIN_PD",
+      "R_PI_DONEIN_PD",
+      "HDR_PI40",
+      "MOTOR1"
+    ],
+    "unknown_fuse_ratings": [
+      "F_MAIN",
+      "F_LOGIC",
+      "F_COMPUTE",
+      "F_DRIVE"
+    ],
+    "unpopulated_buck_alternatives": [
+      "TPS54302",
+      "TPS56637"
+    ],
+    "rail_budget": {
+      "logic_module_typical_capacity_a": 2.5,
+      "compute_module_typical_capacity_a": 5.0,
+      "pi_supply_recommendation_a": 2.5,
+      "aon_radio_gnss_logic_peak_a": "unknown",
+      "qualified_capacity_at_6v_a": "unknown",
+      "fuse_wire_contact_coordination": "unknown"
+    },
+    "limits": "Logical connectivity only; no electrical-rule or ampacity qualification"
+  },
+  "host": {
+    "lifecycle": {
+      "normal_shutdown": {
+        "accepted": true,
+        "final": {
+          "phase": "OFF",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": true,
+          "clean_cut": true,
+          "attempts": 0,
+          "fault": ""
+        }
+      },
+      "startup_completion_noise": {
+        "accepted": true,
+        "final": {
+          "phase": "BOOTING",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "cut_rejected"
+        }
+      },
+      "stale_completion": {
+        "accepted": true,
+        "final": {
+          "phase": "SHUTTING_DOWN",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": true,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "cut_rejected"
+        }
+      },
+      "esp_reset_pi_running": {
+        "accepted": true,
+        "final": {
+          "phase": "RUNNING",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "esp_reset"
+        }
+      },
+      "heartbeat_lost": {
+        "accepted": true,
+        "final": {
+          "phase": "RUNNING",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "cut_rejected"
+        }
+      },
+      "watchdog_hardware_inhibit": {
+        "accepted": true,
+        "final": {
+          "phase": "RUNNING",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "watchdog"
+        }
+      },
+      "physical_stop": {
+        "accepted": true,
+        "final": {
+          "phase": "RUNNING",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "physical_stop"
+        }
+      },
+      "observation_stale": {
+        "accepted": true,
+        "final": {
+          "phase": "RUNNING",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "observation_stale"
+        }
+      },
+      "recovery_requires_rearm": {
+        "accepted": true,
+        "final": {
+          "phase": "RUNNING",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": ""
+        }
+      },
+      "boot_never_ready": {
+        "accepted": true,
+        "final": {
+          "phase": "FAULT",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 1,
+          "fault": "forced_cut:boot_timeout"
+        }
+      },
+      "shutdown_never_complete": {
+        "accepted": true,
+        "final": {
+          "phase": "FAULT",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "forced_cut:shutdown_timeout"
+        }
+      },
+      "switch_stuck_on": {
+        "accepted": true,
+        "final": {
+          "phase": "FAULT",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": true,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "switch_stuck_on"
+        }
+      },
+      "switch_stuck_off": {
+        "accepted": true,
+        "final": {
+          "phase": "FAULT",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "forced_cut:switch_stuck_off"
+        }
+      },
+      "retry_limit": {
+        "accepted": true,
+        "final": {
+          "phase": "FAULT",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 3,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 3,
+          "fault": "retry_limit"
+        }
+      },
+      "aon_power_loss_forced_cut": {
+        "accepted": true,
+        "final": {
+          "phase": "FAULT",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "forced_cut:aon_loss"
+        }
+      },
+      "disabled_completion": {
+        "accepted": true,
+        "final": {
+          "phase": "SHUTTING_DOWN",
+          "pi_power": true,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": "esp_reset"
+        }
+      },
+      "reset_shutdown_interface_recovery": {
+        "accepted": true,
+        "final": {
+          "phase": "OFF",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": true,
+          "clean_cut": true,
+          "attempts": 0,
+          "fault": "esp_reset"
+        }
+      },
+      "heartbeat_shutdown_interface_recovery": {
+        "accepted": true,
+        "final": {
+          "phase": "OFF",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 1,
+          "completion_valid": true,
+          "clean_cut": true,
+          "attempts": 0,
+          "fault": "heartbeat_lost"
+        }
+      },
+      "boot_retry_then_ready": {
+        "accepted": true,
+        "final": {
+          "phase": "RUNNING",
+          "pi_power": true,
+          "actuator": true,
+          "interface_enabled": true,
+          "generation": 2,
+          "completion_valid": false,
+          "clean_cut": false,
+          "attempts": 0,
+          "fault": ""
+        }
+      },
+      "six_normal_power_cycles": {
+        "accepted": true,
+        "final": {
+          "phase": "OFF",
+          "pi_power": false,
+          "actuator": false,
+          "interface_enabled": false,
+          "generation": 6,
+          "completion_valid": true,
+          "clean_cut": true,
+          "attempts": 0,
+          "fault": ""
+        }
+      }
+    },
+    "observations": [
+      {
+        "case": "fresh",
+        "capture_ms": 900,
+        "received_ms": 1000,
+        "frame": "map",
+        "sequence": 2,
+        "valid": true,
+        "now_ms": 1050,
+        "previous_sequence": 1,
+        "accepted": true,
+        "expected": true,
+        "contract_pass": true
+      },
+      {
+        "case": "stale",
+        "capture_ms": 900,
+        "received_ms": 1000,
+        "frame": "map",
+        "sequence": 2,
+        "valid": true,
+        "now_ms": 2000,
+        "previous_sequence": 1,
+        "accepted": false,
+        "expected": false,
+        "contract_pass": true
+      },
+      {
+        "case": "future",
+        "capture_ms": 1200,
+        "received_ms": 1000,
+        "frame": "map",
+        "sequence": 2,
+        "valid": true,
+        "now_ms": 1050,
+        "previous_sequence": 1,
+        "accepted": false,
+        "expected": false,
+        "contract_pass": true
+      },
+      {
+        "case": "wrong_frame",
+        "capture_ms": 900,
+        "received_ms": 1000,
+        "frame": "camera",
+        "sequence": 2,
+        "valid": true,
+        "now_ms": 1050,
+        "previous_sequence": 1,
+        "accepted": false,
+        "expected": false,
+        "contract_pass": true
+      },
+      {
+        "case": "replayed",
+        "capture_ms": 900,
+        "received_ms": 1000,
+        "frame": "map",
+        "sequence": 2,
+        "valid": true,
+        "now_ms": 1050,
+        "previous_sequence": 2,
+        "accepted": false,
+        "expected": false,
+        "contract_pass": true
+      },
+      {
+        "case": "invalid",
+        "capture_ms": 900,
+        "received_ms": 1000,
+        "frame": "map",
+        "sequence": 2,
+        "valid": false,
+        "now_ms": 1050,
+        "previous_sequence": 1,
+        "accepted": false,
+        "expected": false,
+        "contract_pass": true
+      }
+    ]
+  },
+  "circuits": {
+    "rail_nominal": {
+      "status": "PASS",
+      "expected": "PASS",
+      "assumptions": {
+        "regulator_v": 5.0,
+        "external_path_ohm": 0.0,
+        "pack_v": 7.4,
+        "pack_ohm": 0.08,
+        "drive_disturbance_a": [
+          0.5,
+          8.5
+        ]
+      },
+      "metrics": {
+        "min_pi_v": 4.8625,
+        "min_logic_v": 3.3
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    },
+    "rail_tolerance_low": {
+      "status": "FAIL",
+      "expected": "FAIL",
+      "assumptions": {
+        "regulator_v": 4.8,
+        "external_path_ohm": 0.05,
+        "pack_v": 7.4,
+        "pack_ohm": 0.08,
+        "drive_disturbance_a": [
+          0.5,
+          8.5
+        ]
+      },
+      "metrics": {
+        "min_pi_v": 4.5375,
+        "min_logic_v": 3.3
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    },
+    "rail_source_sag": {
+      "status": "FAIL",
+      "expected": "FAIL",
+      "assumptions": {
+        "regulator_v": 5.0,
+        "external_path_ohm": 0.2,
+        "pack_v": 6.0,
+        "pack_ohm": 0.08,
+        "drive_disturbance_a": [
+          0.5,
+          8.5
+        ]
+      },
+      "metrics": {
+        "min_pi_v": 3.4825,
+        "min_logic_v": 3.3
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    },
+    "inrush_22uF": {
+      "status": "PASS",
+      "expected": "reported_not_qualified",
+      "assumptions": {
+        "capacitance_uF": 22,
+        "nominal_ramp_s": 0.020500003280000526,
+        "current_limit_a": 3.030909
+      },
+      "metrics": {
+        "peak_a": 0.110354632,
+        "final_pi_v": 4.99002595
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    },
+    "discharge_22uF": {
+      "status": "PASS",
+      "expected": "PASS",
+      "assumptions": {
+        "capacitance_uF": 22,
+        "bleed_ohm": 1000
+      },
+      "metrics": {
+        "pi_at_5s_v": 2.45288221e-100,
+        "ideal_time_to_point3_s": 0.061895035768720796
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    },
+    "inrush_1000uF": {
+      "status": "PASS",
+      "expected": "reported_not_qualified",
+      "assumptions": {
+        "capacitance_uF": 1000,
+        "nominal_ramp_s": 0.020500003280000526,
+        "current_limit_a": 3.030909
+      },
+      "metrics": {
+        "peak_a": 0.348856469,
+        "final_pi_v": 4.99002595
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    },
+    "discharge_1000uF": {
+      "status": "PASS",
+      "expected": "PASS",
+      "assumptions": {
+        "capacitance_uF": 1000,
+        "bleed_ohm": 1000
+      },
+      "metrics": {
+        "pi_at_5s_v": 0.0339317677,
+        "ideal_time_to_point3_s": 2.8134107167600364
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    },
+    "inrush_6800uF": {
+      "status": "PASS",
+      "expected": "reported_not_qualified",
+      "assumptions": {
+        "capacitance_uF": 6800,
+        "nominal_ramp_s": 0.020500003280000526,
+        "current_limit_a": 3.030909
+      },
+      "metrics": {
+        "peak_a": 1.76329234,
+        "final_pi_v": 4.99002595
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    },
+    "discharge_6800uF": {
+      "status": "FAIL",
+      "expected": "FAIL",
+      "assumptions": {
+        "capacitance_uF": 6800,
+        "bleed_ohm": 1000
+      },
+      "metrics": {
+        "pi_at_5s_v": 2.39936108,
+        "ideal_time_to_point3_s": 19.131192873968246
+      },
+      "meaning": "declared model criterion only; retain FAIL as evidence"
+    }
+  },
+  "limitations": [
+    "Exactcrawler/battery/ESC/servo revision and harness polarity",
+    "Fuse/DCswitch/wire/contact sizing and shortcircuitinterrupt selection",
+    "Pi supplyheadroom at6V and4%module tolerance plus cable/eFuse/shuntdrop",
+    "REG1/REG2thermalderating and exactcapacitorESR/DCbias; noinstalledhardwaremeasurements",
+    "CustomeFuseislandPCB/layoutthermalcopper and QFNassembly notdesigned; noKiCad/ERCorDRCclaim",
+    "SMTadapter exactMPNs/padmaps and TPS3431EVM silicon mismatch",
+    "AONLDOcurrentbudget, GNSSantenna bias jumper, realPiinputcap/boot/shutdown timings",
+    "Published manufacturer datasheet URLs live; freezeactualPDF+OSversions beforephysicalbench"
+  ],
+  "known_analytic_failure": {
+    "low_output_before_cable_v": 4.6625,
+    "large_cap_discharge_s": 19.131192873968246
+  }
+}

@@ -1,0 +1,26 @@
+<mujoco model="provisional_loaded_crawler"><compiler angle="radian" /><option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" solver="Newton" iterations="100" tolerance="1e-8" />
+    <default><joint limited="auto" /><geom condim="6" solref=".006 1" friction="0.9 .002 .0001" /></default>
+    <worldbody><light pos="0 0 3" /><geom type="plane" size="10 10 .1" euler="0.0 -0.3490658503988659 0" rgba=".6 .65 .55 1" name="ground" />
+    <body name="chassis" pos="0 0 0.05852977748617517" euler="0.0 -0.3490658503988659 0"><freejoint />
+      <geom type="box" size=".085 .043 .018" mass="0.6" rgba=".1 .4 .22 1" name="chassis_collision" />
+      <body name="susp0" pos="0.0775 0.055 -.025">
+          <inertial pos="0 0 0" mass=".01" diaginertia=".00001 .00001 .00001" />
+          <joint name="spring0" type="slide" axis="0 0 1" range="-.012 .012" stiffness="300" damping="3" />
+          <body name="wheel0"><joint name="axle0" axis="0 1 0" damping=".0001" />
+            <geom type="cylinder" size="0.03 .01" euler="1.57079632679 0 0" mass="0.05" rgba=".12 .15 .12 1" friction="0.9 .002 .0001" name="wheel_collision0" />
+          </body></body><body name="susp1" pos="0.0775 -0.055 -.025">
+          <inertial pos="0 0 0" mass=".01" diaginertia=".00001 .00001 .00001" />
+          <joint name="spring1" type="slide" axis="0 0 1" range="-.012 .012" stiffness="300" damping="3" />
+          <body name="wheel1"><joint name="axle1" axis="0 1 0" damping=".0001" />
+            <geom type="cylinder" size="0.03 .01" euler="1.57079632679 0 0" mass="0.05" rgba=".12 .15 .12 1" friction="0.9 .002 .0001" name="wheel_collision1" />
+          </body></body><body name="susp2" pos="-0.0775 0.055 -.025">
+          <inertial pos="0 0 0" mass=".01" diaginertia=".00001 .00001 .00001" />
+          <joint name="spring2" type="slide" axis="0 0 1" range="-.012 .012" stiffness="300" damping="3" />
+          <body name="wheel2"><joint name="axle2" axis="0 1 0" damping=".0001" />
+            <geom type="cylinder" size="0.03 .01" euler="1.57079632679 0 0" mass="0.05" rgba=".12 .15 .12 1" friction="0.9 .002 .0001" name="wheel_collision2" />
+          </body></body><body name="susp3" pos="-0.0775 -0.055 -.025">
+          <inertial pos="0 0 0" mass=".01" diaginertia=".00001 .00001 .00001" />
+          <joint name="spring3" type="slide" axis="0 0 1" range="-.012 .012" stiffness="300" damping="3" />
+          <body name="wheel3"><joint name="axle3" axis="0 1 0" damping=".0001" />
+            <geom type="cylinder" size="0.03 .01" euler="1.57079632679 0 0" mass="0.05" rgba=".12 .15 .12 1" friction="0.9 .002 .0001" name="wheel_collision3" />
+          </body></body><body name="payload" pos="0.0034864106541115376 0.0016524315200531206 0.1129310476027511"><inertial pos="0 0 0" mass="0.5164696249999998" diaginertia="0.0007289107974166664 0.0014143090289270828 0.0013826322252604162" /><geom name="payload_collision" type="box" size="0.0775 0.045 0.047" pos="-0.00048641065411153756 -0.0016524315200531206 0.004068952397248901" mass="0" rgba=".83 .58 .14 1" /></body></body></worldbody><actuator><motor joint="axle0" ctrllimited="true" ctrlrange="-0.08 0.08" /><motor joint="axle1" ctrllimited="true" ctrlrange="-0.08 0.08" /><motor joint="axle2" ctrllimited="true" ctrlrange="-0.08 0.08" /><motor joint="axle3" ctrllimited="true" ctrlrange="-0.08 0.08" /></actuator></mujoco>
