@@ -1,0 +1,173 @@
+{
+  "native_step_stl_and_mesh_json": "millimetres,+Zup",
+  "gltf": "metres,+Yup",
+  "gltf_transform_from_cad_mm": "[x,y,z] -> [x/1000,z/1000,-y/1000]",
+  "source": "installed build123d0.13.0export_gltf rotatesX-90degrees and writes Unit.MM",
+  "component_models": "Retained supplier panel-body solids; separately assumed native routed cables; other electronics are envelope allocations",
+  "keepout_boxes_mm": [
+    {
+      "id": "gnss-negative-y-SMA-service",
+      "owners": [
+        "gnss",
+        "gnss-coax"
+      ],
+      "kind": "assumed connectororientation/service",
+      "min": [
+        92,
+        21,
+        49
+      ],
+      "size": [
+        47,
+        25,
+        15
+      ]
+    },
+    {
+      "id": "pi-usb-service",
+      "owners": [
+        "pi"
+      ],
+      "kind": "connectorservice",
+      "min": [
+        8,
+        -18,
+        51
+      ],
+      "size": [
+        64,
+        24,
+        15
+      ]
+    },
+    {
+      "id": "esp-RF-directional",
+      "owners": [
+        "esp32"
+      ],
+      "kind": "partialRFproxy, not fullmanufacturer3Dclearance",
+      "min": [
+        98,
+        118,
+        49
+      ],
+      "size": [
+        75,
+        15,
+        20
+      ]
+    }
+  ],
+  "camera_view": {
+    "lens_center_mm": [
+      145.0,
+      65,
+      115.5
+    ],
+    "optical_axis_cad": [
+      6.123233995736766e-17,
+      0,
+      -1.0
+    ],
+    "up_axis_cad": [
+      1.0,
+      0,
+      6.123233995736766e-17
+    ],
+    "operational_view": false,
+    "scope": "Forward camera geometry only; field of view, image coverage and viewing near the ground unvalidated. Folded pose is parked."
+  },
+  "chassis_origin_in_cad_mm": [
+    95,
+    65,
+    -28
+  ],
+  "panel_body_mapping": [
+    {
+      "panel": "P105",
+      "sha256": "831f743c6b58e2dfcb87ec837bc5c392923fef8a57a83069d96f4c5d32b19fe9",
+      "retained_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "removed_factory_lead_connector_indices": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "source_file_unchanged": true,
+      "orientation": {
+        "front_z_mm": 112,
+        "front_normal": [
+          0,
+          0,
+          1
+        ],
+        "cell_solid_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "junction_solid_index": 12,
+        "junction_bottom_z_mm": 103.99999874425468,
+        "junction_top_z_mm": 109.00006837301518,
+        "basis": "Cell-layer side faces +Z; junction box below laminate; no source geometry scaling"
+      },
+      "raw_bounds_mm": {
+        "min": [
+          -55.4847274260692,
+          -187.830559694515,
+          -7.759999999999988
+        ],
+        "size": [
+          148.0000000000002,
+          288.0,
+          9.750000000000002
+        ]
+      },
+      "factory_centerline_length_mm": 100.0,
+      "factory_length_basis": "Outer insulated bundle centerline; original core and connector differ, no source cable stretching",
+      "source_outer_bundle_index": 13,
+      "source_wire_core_length_mm": null,
+      "factory_internal_junction_allowance_mm": 5.0,
+      "factory_external_length_mm": 95.0,
+      "native_laminate_bounds_mm": {
+        "min": [
+          -16.5,
+          -9.000000000000114,
+          108.99999999999997
+        ],
+        "size": [
+          223.00000000000003,
+          148.00000000000023,
+          3.0000000000000284
+        ]
+      },
+      "datasheet_body_mm": [
+        223,
+        148,
+        3.6
+      ]
+    }
+  ]
+}

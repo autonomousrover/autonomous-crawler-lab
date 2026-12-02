@@ -1,0 +1,203 @@
+{
+  "native_step_stl_and_mesh_json": "millimetres,+Zup",
+  "gltf": "metres,+Yup",
+  "gltf_transform_from_cad_mm": "[x,y,z] -> [x/1000,z/1000,-y/1000]",
+  "source": "installed build123d0.13.0export_gltf rotatesX-90degrees and writes Unit.MM",
+  "component_models": "Retained supplier panel-body solids; separately assumed native routed cables; other electronics are envelope allocations",
+  "keepout_boxes_mm": [
+    {
+      "id": "gnss-negative-y-SMA-service",
+      "owners": [
+        "gnss",
+        "gnss-coax"
+      ],
+      "kind": "assumed connectororientation/service",
+      "min": [
+        92,
+        21,
+        49
+      ],
+      "size": [
+        47,
+        25,
+        15
+      ]
+    },
+    {
+      "id": "pi-usb-service",
+      "owners": [
+        "pi"
+      ],
+      "kind": "connectorservice",
+      "min": [
+        8,
+        -18,
+        51
+      ],
+      "size": [
+        64,
+        24,
+        15
+      ]
+    },
+    {
+      "id": "esp-RF-directional",
+      "owners": [
+        "esp32"
+      ],
+      "kind": "partialRFproxy, not fullmanufacturer3Dclearance",
+      "min": [
+        98,
+        118,
+        49
+      ],
+      "size": [
+        75,
+        15,
+        20
+      ]
+    }
+  ],
+  "camera_view": {
+    "lens_center_mm": [
+      145.0,
+      65,
+      115.5
+    ],
+    "optical_axis_cad": [
+      6.123233995736766e-17,
+      0,
+      -1.0
+    ],
+    "up_axis_cad": [
+      1.0,
+      0,
+      6.123233995736766e-17
+    ],
+    "operational_view": false,
+    "scope": "Forward camera geometry only; field of view, image coverage and viewing near the ground unvalidated. Folded pose is parked."
+  },
+  "chassis_origin_in_cad_mm": [
+    95,
+    65,
+    -28
+  ],
+  "panel_body_mapping": [
+    {
+      "panel": "P126",
+      "sha256": "a6aee577dab9c66c5f679ad6f324bc2c45dc0b6d53e6f80dd59b7176f5d505b9",
+      "retained_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        32,
+        33
+      ],
+      "removed_factory_lead_connector_indices": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "source_file_unchanged": true,
+      "orientation": {
+        "front_z_mm": 112,
+        "front_normal": [
+          0,
+          0,
+          1
+        ],
+        "cell_solid_indices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "junction_solid_index": 32,
+        "junction_bottom_z_mm": 103.89987653431712,
+        "junction_top_z_mm": 108.90283925025469,
+        "basis": "Cell-layer side faces +Z; junction box below laminate; no source geometry scaling"
+      },
+      "raw_bounds_mm": {
+        "min": [
+          -64.96074343472723,
+          0.016438743844629844,
+          -57.4558857959494
+        ],
+        "size": [
+          112.00000000000007,
+          9.850000099999999,
+          363.8047131352654
+        ]
+      },
+      "factory_centerline_length_mm": 260.0,
+      "factory_length_basis": "Outer insulated bundle centerline; original core and connector differ, no source cable stretching",
+      "source_outer_bundle_index": 28,
+      "source_wire_core_length_mm": 278.0,
+      "factory_internal_junction_allowance_mm": 10.65,
+      "factory_external_length_mm": 249.35,
+      "native_laminate_bounds_mm": {
+        "min": [
+          26.999999999999993,
+          8.999999999999966,
+          110.39999999999998
+        ],
+        "size": [
+          136.0,
+          112.00000000000003,
+          1.6000000000000227
+        ]
+      },
+      "datasheet_body_mm": [
+        136,
+        112,
+        3.1
+      ]
+    }
+  ]
+}
