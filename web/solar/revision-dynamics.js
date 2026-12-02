@@ -28,13 +28,26 @@ export function replaceRecordedObstacle(group,pose){
   applyRecordedPose(mesh,pose);group.add(mesh);
 }
 
-export async function decodeRecordedJSON(bytes,expected,gzipped=false){
+export async function decodeRecordedJSON(bytes,expected,gzipped=false,decodedExpected=null){
   if(expected){const digest=await crypto.subtle.digest('SHA-256',bytes);const actual=Array.from(new Uint8Array(digest),value=>value.toString(16).padStart(2,'0')).join('');if(actual!==expected)throw Error('Recorded artifact hash mismatch')}
   if(gzipped){
     if(typeof DecompressionStream==='undefined')throw Error('This browser cannot decompress gzip replays. Download the selected raw .json.gz trace using the link below.');
-    const stream=new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());
+    const stream=new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'));const decoded=await new Response(stream).arrayBuffer();
+    return decodeRecordedJSON(decoded,decodedExpected,false);
   }
   return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+let solarTransportManifest;
+export async function fetchSolarMesh(originalPath,expectedOriginal=null){
+  if(!/^results\/solar-(?:service-revision|routed-clearance)\/[^/]+\/assembly-meshes\.json$/.test(originalPath))throw Error('Unsupported native transport path');
+  solarTransportManifest??=fetch(new URL('../../results/solar-web-transport/manifest.json?v=8bd0ac97-transport1',import.meta.url)).then(response=>{if(!response.ok)throw Error('Native CAD transport manifest unavailable');return response.json()});
+  const manifest=await solarTransportManifest,source='8bd0ac97dd452be9d1249516aef95590d5153730';
+  const entry=manifest.files.find(file=>file.original_path===originalPath);
+  if(manifest.source_commit!==source||!entry||entry.source_commit!==source||entry.compressed_path!==originalPath+'.gz')throw Error('Native CAD transport/source mapping mismatch');
+  if(expectedOriginal&&entry.original_sha256!==expectedOriginal)throw Error('Transport original differs from numerical execution input');
+  const response=await fetch(new URL('../../'+entry.compressed_path,import.meta.url));if(!response.ok)throw Error('Compressed native CAD mesh unavailable');
+  return decodeRecordedJSON(await response.arrayBuffer(),entry.compressed_sha256,true,entry.original_sha256);
 }
 
 async function main(){
@@ -95,7 +108,7 @@ async function main(){
   }
   async function nativeAssembly(variant,currentToken){
     const key=variant.mesh_path,expected=manifest.inputs[key];if(!expected)throw Error('Native mesh not pinned in execution inputs');
-    let data=meshCache.get(key);if(!data){data=await json(new URL('../../'+key,import.meta.url),expected);meshCache.set(key,data)}
+    let data=meshCache.get(key);if(!data){data=await fetchSolarMesh(key,expected);meshCache.set(key,data)}
     if(currentToken!==token)return;
     for(const object of data.objects){
       const vertices=object.vertices.flatMap(vertex=>cadPoint(vertex,assets.chassis_origin_in_cad_mm));
@@ -120,6 +133,8 @@ async function main(){
     const traceEntry=manifest.traces.find(entry=>entry.case_name===c.name);
     if(!traceEntry||traceEntry.path!==c.trace_path||traceEntry.sha256!==manifest.outputs.find(entry=>entry.path===c.trace_path)?.sha256)throw Error('Missing/inconsistent compressed trace mapping');
     el('trace-download').href=new URL(traceEntry.path,base);el('trace-download').hidden=false;
+    let downloads=el('native-downloads');if(!downloads){downloads=document.createElement('p');downloads.id='native-downloads';el('trace-download').parentElement.after(downloads)}
+    downloads.replaceChildren();if(variant){for(const [file,label] of [['assembly-meshes.json.gz','Native mesh JSON (.gz)'],['assembly.glb.gz','Native GLB (.gz)'],['assembly.step.gz','Native STEP (.gz)']]){const link=document.createElement('a');link.href=new URL('../../'+variant.mesh_path.replace('assembly-meshes.json',file),import.meta.url);link.textContent=label;link.download='';downloads.append(link,document.createTextNode(' · '))}}
     const jobs=[output(traceEntry.path)];if(variant)jobs.push(nativeAssembly(variant,currentToken));
     const [trace]=await Promise.all(jobs);if(currentToken!==token)return;rows=[];
     for(const row of trace){if(!isFiniteRecordedPose(row)||(rows.length&&row.t_s<=rows.at(-1).t_s))break;rows.push(row)}
@@ -166,4 +181,4 @@ async function main(){
   }catch(error){failure(error)}
 }
 
-if(typeof document!=='undefined')main().catch(error=>{const status=document.getElementById('status');if(status)status.textContent='Replay unavailable: '+error.message});
+if(typeof document!=='undefined'&&document.getElementById('view'))main().catch(error=>{const status=document.getElementById('status');if(status)status.textContent='Replay unavailable: '+error.message});

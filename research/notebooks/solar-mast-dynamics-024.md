@@ -1,34 +1,28 @@
 # Full revised solar assembly with elevated and folded camera dynamics
 
 ## Question
-How do corrected installation geometry, new antenna mass and mast pose affect loaded hills, obstacles and cross slopes?
+Why is this earlier planned checkpoint retained as superseded?
 
 ## Hypothesis
-Planned: state the predicted outcome and numerical acceptance criteria before running.
+No experiment or decision execution was completed for this checkpoint. It must not be represented as numerical evidence.
 
 ## Inputs and assumptions
-Planned: record units, measured inputs, manufacturer specifications and modeled assumptions separately.
-Record input paths/hashes, random seeds, dataset revisions, hardware revision and environmental conditions.
+The historical planned record and its creation date are preserved. Later repaired geometry and actual motion have separate stage IDs.
 
 ## Procedure
-Planned: record the exact reproduction command, working directory, operating system,
-runtime/package versions, simulator, layout/CAD/3-D software and export versions.
-Attach version-command output or the committed execution manifest as evidence.
+Administrative documentation update after the actual later stages; no simulation, physical test or charging.
 
 ## Observations and raw results
-Not executed. Link raw data and figures with units, hashes, run IDs and timestamps when available.
-Visual recorder: add a figure and a separate actual experiment/replay screenshot through
-the visual-evidence skill. Record capture source commit/path, time and capture tool
-separately from the original execution versions. Planned work shows diagrams only.
+Not executed. Stage 024 is replaced by stage 029; draft decisions 025 and 027 are replaced by the later chronological decision 030.
 
 ## Failures and exclusions
-Not executed. Retain failed runs and explain every exclusion.
+There are no numerical results to relabel. Earlier negative CAD results and later actual failures remain in their own registered stages.
 
 ## Interpretation
-No result claimed. Distinguish numerical/model findings from bench or field validation.
+Superseded planning history, not an executed experiment.
 
 ## Limitations
-Planned: state uncertain parameters, unmodeled effects and what this stage cannot establish.
+Actual chassis mass/geometry, traction, torque, mounts, thermal behavior, EMC, sealing, cable fatigue, optics, hinge release and branch impact remain unmeasured. GPS coverage is L1-only for the selected stalk. The SparkFun 33 ohm feed resistor gives about 2.21 V at the antenna’s typical 30 mA assumption; gain/current at that bias are unknown. Candidate charging, protection and compute-reserve circuits require qualified component limits and bench testing. No build, charging or physical vehicle acceptance is claimed.
 
 ## Next steps
-Specify the next experiment or decision and register its relationship to this stage.
+Read [stage 030](solar-routed-feasibility-030.md) and its actual evidence prerequisites.
