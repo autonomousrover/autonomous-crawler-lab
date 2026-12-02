@@ -12,3 +12,9 @@ class DynamicsTests(unittest.TestCase):
  def test_generated_matrix_has_controls_and_no_duplicate_names(self):
   p={'base_mass_kg':[.35,.6,.84],'grades_deg':[0,10,20,30],'friction':[.35,.6,.9],'obstacles_m':[.01,.02,.03,.04],'cross_slopes_deg':[-30,-20,-10,10,20,30]}
   cases=generate_cases(p);self.assertEqual(len(cases),332);self.assertEqual(len({c['name'] for c in cases}),len(cases));self.assertTrue(any(c['profile']=='unladen' for c in cases))
+ def test_mass_control_changes_contacts_without_changing_mass_or_cg(self):
+  p=self.payload();c=dict(panel='P126',profile='nominal',base_mass_kg=.6,slope_deg=0,friction=.6)
+  m=mujoco.MjModel.from_xml_string(model_xml(c|{'collision_mode':'mass-only'},p));d=mujoco.MjData(m);mujoco.mj_forward(m,d)
+  self.assertAlmostEqual(float(m.body_mass.sum()),1.1)
+  self.assertLess(static_check(m,d,c,p)['cg_error_m'],1e-10)
+  self.assertEqual(sum(m.geom_contype[m.geom('solar_'+str(i)).id]for i in range(2)),0)

@@ -5579,6 +5579,24 @@
       "artifacts": [],
       "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
       "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-isolated-load-020",
+      "title": "Isolate full solar load from mount and tire interference",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:22:59.322842Z",
+      "updated_at": "2026-12-02T20:22:59.322842Z",
+      "question": "With full CAD mass and inertia unchanged, how much of018 motion failure is caused by payload collision geometry?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-isolated-load-020.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -5923,6 +5941,12 @@
       "to": "solar-feasibility-019",
       "relation": "informs",
       "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "solar-loaded-018",
+      "to": "solar-isolated-load-020",
+      "relation": "informs",
+      "rationale": "Retain zero-clearance mount/tire failure, preregister nonphysical mass-only control separately instead of tuning original geometry."
     }
   ]
 }

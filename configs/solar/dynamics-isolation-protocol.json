@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "stage_id": "solar-isolated-load-020",
+  "base_mass_kg": [
+    0.6
+  ],
+  "grades_deg": [
+    0,
+    10,
+    20,
+    30
+  ],
+  "friction": [
+    0.35,
+    0.6,
+    0.9
+  ],
+  "obstacles_m": [
+    0.01,
+    0.02,
+    0.03,
+    0.04
+  ],
+  "cross_slopes_deg": [
+    -30,
+    -20,
+    -10,
+    10,
+    20,
+    30
+  ],
+  "step_s": 0.002,
+  "sample_s": 0.02,
+  "drive_s": 4,
+  "coast_s": 2,
+  "torque_nm": 0.08,
+  "target_rad_s": 9,
+  "payloads": {
+    "P126": "results/solar-packaging/expanded-solar-custom-P126/payload-for-physics.json",
+    "P105": "results/solar-packaging/expanded-solar-custom-P105/payload-for-physics.json"
+  },
+  "limitations": [
+    "MASS-ONLY COUNTERFACTUAL: payload collisions withwheels,ground,obstacle disabled. Fullmass/CG/inertiastillpresent. Not a collision-safe installation ordesignfix; compare018 unchanged.",
+    "Uncalibrated wheel/soil/torque/suspension/mount and base mass. No hardware capability proof.",
+    "Native printed volume mass, manufacturer panel mass and percomponent allocated nominal/high masses use exact CAD handoffs; cuboid inertia approximation and straight panellead pose retained.",
+    "Baseglider excludesbattery andpayload.350/600/840g sensitivity changeschassisresidual only; battery alwaysonce inpayload.",
+    "4s motorvelocitycontrollerthen2s zero torque; noactivebraking. Sampledmetrics20ms, integrator2ms.",
+    "Success gates are preregistered model criteria, not validated userfieldrequirements. Retain overturns/rollback/collisions/stalls/executionerrors.",
+    "Motor electricalefficiency, stall heating,battery sag, terrain deformation, aerodynamicpanelwind, rain and electrical faults not coupled; energy studyindependent."
+  ],
+  "commit_required_paths": [
+    "experiments/solar_dynamics.py",
+    "tests/test_solar_dynamics.py",
+    "configs/solar/dynamics-isolation-protocol.json",
+    "experiments/mechanics.py",
+    "experiments/loaded_crawler.py",
+    "web/solar/dynamics.html",
+    "web/solar/dynamics.js",
+    "results/solar-packaging/expanded-solar-custom-P126/payload-for-physics.json",
+    "results/solar-packaging/expanded-solar-custom-P105/payload-for-physics.json"
+  ],
+  "collision_mode": "mass-only",
+  "hypothesis": "Prior018 zero-clearance mount/tire contacts constrain motion. Keep EXACT fullCADmass/CG/inertia and baseline torque; disable allpayloadcollisions as nonphysical control, run148predeclaredcases. Bettertravel wouldattribute some018failuretogeometry; neithercontrol provesfit."
+}

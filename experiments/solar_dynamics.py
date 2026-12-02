@@ -14,6 +14,7 @@ def generate_cases(p):
  cases=[]
  def add(group,b,panel,profile,slope=0,mu=.6,obstacle=0,side=0):
   c=dict(group=group,base_mass_kg=b,panel=panel,profile=profile,slope_deg=slope,friction=mu,obstacle_m=obstacle,side_slope_deg=side,drive=group!='cross_slope')
+  c['collision_mode']=p.get('collision_mode','full')
   c['name']=f'{group}_b{b:g}_{panel}_{profile}_g{slope:g}_mu{mu:g}_h{obstacle:g}_side{side:g}';cases.append(c)
  variants=[('P126','nominal'),('P126','conservative'),('P105','nominal'),('P105','conservative')]
  for b in p['base_mass_kg']:
@@ -46,7 +47,7 @@ def model_xml(c,p):
   for n,b in enumerate(p['collision_boxes']):
    size=np.array(b['size_m']);center=np.array(b['center_chassis_m'])
    if size.min()<=0 or not np.isfinite(size).all() or not np.isfinite(center).all():raise ValueError('Invalid collision box')
-   ET.SubElement(body,'geom',name=f'solar_{n}',type='box',pos=' '.join(map(str,center)),size=' '.join(map(str,size/2)),mass='0',rgba='.86 .58 .16 1')
+   ET.SubElement(body,'geom',name=f'solar_{n}',type='box',contype='0' if c.get('collision_mode')=='mass-only' else '1',conaffinity='0' if c.get('collision_mode')=='mass-only' else '1',pos=' '.join(map(str,center)),size=' '.join(map(str,size/2)),mass='0',rgba='.86 .58 .16 1')
  # Obstacle on inclined ground, not a world-horizontal block buried in slope.
  obstacle=root.find("worldbody/geom[@name='root']")
  if obstacle is not None:
@@ -84,9 +85,9 @@ def simulate(c,p):
  pass_modeled=finite and not overturned and ((abs(distance)<.05 and max_tilt<60) if not c['drive'] else distance>.5 and rollback<.025)
  return dict(config=c,**check,finite=finite,distance_m=distance,drive_distance_m=drive_end,coast_rollback_m=rollback,peak_world_tilt_deg=max_tilt,peak_ground_relative_tilt_deg=peak_relative,overturned=overturned,obstacle_cleared=cleared,payload_contact_samples=payload_contacts,torque_saturation_fraction=saturated/12000,modeled_gate_met=pass_modeled,criteria='Finite; groundrelative tilt<=65deg; driven travel>0.5m and coastrollback<0.025m; staticcrossdrift<0.05m and worldtilt<60deg. Uncalibrated model criteria.'),rows
 
-def run(output):
+def run(output,protocol_path=None):
  import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
- path=ROOT/'configs/solar/dynamics-protocol.json';protocol=json.loads(path.read_text());source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();required=protocol['commit_required_paths']
+ path=Path(protocol_path) if protocol_path else ROOT/'configs/solar/dynamics-protocol.json';protocol=json.loads(path.read_text());source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();required=protocol['commit_required_paths']
  for p in required:
   if subprocess.check_output(['git','show',f'{source}:{p}'],cwd=ROOT)!=(ROOT/p).read_bytes():raise RuntimeError('Uncommitted execution input '+p)
  output=Path(output)
@@ -110,6 +111,6 @@ def run(output):
  axes[0].set(xlabel='Hill grade (degrees)',ylabel='Recorded travel after6s (m)',title='Full solar mass — hill sensitivity');axes[1].set(xlabel='Obstacle height (mm)',ylabel='Recorded travel after6s (m)',title='Full solar mass — obstacle sensitivity')
  for ax in axes:ax.axhline(.5,color='black',ls='--');ax.legend(fontsize=8)
  fig.tight_layout();fig.savefig(output/'dynamics.svg');plt.close(fig)
- manifest=dict(executed_at=datetime.now(timezone.utc).isoformat(),source_commit=source,source_repository='https://github.com/pwdel/autonomous-crawler-lab',runtime=dict(python=platform.python_version(),mujoco=mujoco.__version__,numpy=np.__version__,matplotlib=matplotlib.__version__,os=platform.platform()),command='python -m experiments.solar_dynamics results/solar-dynamics',inputs={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in required},outputs={p.relative_to(output).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in output.rglob('*') if p.is_file()},case_count=len(cases),errors=sum('execution_error'in r for r in summaries),limitations=protocol['limitations'])
+ manifest=dict(executed_at=datetime.now(timezone.utc).isoformat(),source_commit=source,source_repository='https://github.com/pwdel/autonomous-crawler-lab',runtime=dict(python=platform.python_version(),mujoco=mujoco.__version__,numpy=np.__version__,matplotlib=matplotlib.__version__,os=platform.platform()),command=' '.join(sys.argv),protocol_path=str(path.relative_to(ROOT)),inputs={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in required},outputs={p.relative_to(output).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in output.rglob('*') if p.is_file()},case_count=len(cases),errors=sum('execution_error'in r for r in summaries),limitations=protocol['limitations'])
  (output/'run-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');return summaries
-if __name__=='__main__':run(ROOT/(sys.argv[1] if len(sys.argv)>1 else 'results/solar-dynamics'))
+if __name__=='__main__':run(ROOT/(sys.argv[1] if len(sys.argv)>1 else 'results/solar-dynamics'),ROOT/sys.argv[2] if len(sys.argv)>2 else None)
