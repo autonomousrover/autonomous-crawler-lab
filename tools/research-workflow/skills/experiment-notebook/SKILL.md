@@ -31,6 +31,12 @@ be a completed experiment; execution failure can be marked failed. Preserve both
 cases and exclusions. Missing versions or immutable evidence keep the record in
 draft. New runs get new nodes and links; old results retain their original tools.
 
+When publishing a new major experiment with an interactive visualization, hand
+its stable ID and viewer/source metadata to pages-curator for required homepage
+demonstration review and software-table reconciliation. Include CAD/layout/export
+and visualization execution evidence without relabeling it as a physical test.
+Publishing the notebook/viewer alone does not complete that publication workflow.
+
 Run `visual-audit`, `validate` and `build`, inspect the generated notebook and graph registration,
 and return the record ID, tool versions, evidence paths, interpretation and
 remaining gaps. The `experiment_recorder` role owns notebook/provenance preparation;

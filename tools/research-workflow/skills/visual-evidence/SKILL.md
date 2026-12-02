@@ -1,6 +1,6 @@
 ---
 name: visual-evidence
-description: Use when preparing experiment figures, capturing simulation or engineering screenshots, adding inline stage-page visuals, or auditing missing visual evidence before research publication.
+description: Use when preparing experiment figures, interactive diagrams or replay assets, capturing engineering screenshots, or auditing visual evidence before research publication.
 ---
 
 # Record visual experiment evidence
@@ -18,6 +18,14 @@ figure with units, thresholds, scope and links to the actual hashed raw inputs/
 results. Capture a separate actual screenshot of the experiment, replay or
 result viewer using available browser/application capture tools. Inspect it.
 An exported plot, synthetic image or diagram is not a screenshot.
+
+For interactive demonstrations, preserve the actual viewer/diagram code, inputs,
+raw results and dependency assets at immutable paths or pinned revisions. Record
+renderer/runtime/exporter versions and label replay versus live execution.
+Operate representative controls, inspect the changed state and provide a readable
+preview plus direct viewer and raw-evidence links. Hand these assets and provenance
+to Pages/showcase curation; archive outgoing edition dependencies before replacing
+current views. Interactive assets supplement required figures and screenshots.
 
 Record capture tool and exposed version, actual capture timestamp, and the exact
 source repository/commit/path displayed. For an unexposed capture-tool version,

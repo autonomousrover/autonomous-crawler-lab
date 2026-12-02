@@ -18,7 +18,7 @@ model, tools and permissions; their instructions are not separate sandboxes.
 | `experiment_recorder` | Notebook, environment, raw evidence and proposed registry patch |
 | `experiment_visual_recorder` | Figures, actual screenshots, capture provenance and proposed visual metadata |
 | `research_graph_curator` | IDs, edge semantics, DAG/coverage checks and proposed patch |
-| `research_pages_curator` | Site organization, navigation, generated pages and link review |
+| `research_pages_curator` | Engineering references, interactive views, software table, archived showcase/site navigation and link review |
 | `research_evidence_auditor` | Read-only provenance and scientific-claim review |
 
 Use one writer for the shared registry/event ledger and publication. Independent

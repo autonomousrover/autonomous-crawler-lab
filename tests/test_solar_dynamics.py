@@ -18,3 +18,7 @@ class DynamicsTests(unittest.TestCase):
   self.assertAlmostEqual(float(m.body_mass.sum()),1.1)
   self.assertLess(static_check(m,d,c,p)['cg_error_m'],1e-10)
   self.assertEqual(sum(m.geom_contype[m.geom('solar_'+str(i)).id]for i in range(2)),0)
+ def test_static_gate_cannot_pass_sideways_slide(self):
+  from experiments.solar_dynamics import classify
+  self.assertFalse(classify(False,True,False,0,0,30,.25))
+  self.assertTrue(classify(False,True,False,0,0,30,.01))

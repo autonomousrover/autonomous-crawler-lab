@@ -1,34 +1,28 @@
-# Integrated solar rover feasibility decision
+# Original solar feasibility decision checkpoint
 
 ## Question
 Which modeled energy, packaging and motion gates are met and which require redesign or physical calibration?
 
 ## Hypothesis
-Planned: state the predicted outcome and numerical acceptance criteria before running.
+Plannedintegratedreviewafter014–018.
 
 ## Inputs and assumptions
-Planned: record units, measured inputs, manufacturer specifications and modeled assumptions separately.
-Record input paths/hashes, random seeds, dataset revisions, hardware revision and environmental conditions.
+[Originalpreregisteredplan](../../notes/solar-plan.md).
 
 ## Procedure
-Planned: record the exact reproduction command, working directory, operating system,
-runtime/package versions, simulator, layout/CAD/3-D software and export versions.
-Attach version-command output or the committed execution manifest as evidence.
+No separate numericalrunperformedhere.
 
 ## Observations and raw results
-Not executed. Link raw data and figures with units, hashes, run IDs and timestamps when available.
-Visual recorder: add a figure and a separate actual experiment/replay screenshot through
-the visual-evidence skill. Record capture source commit/path, time and capture tool
-separately from the original execution versions. Planned work shows diagrams only.
+The plannedcheckpoint was superseded after independentreview required020and021.
 
 ## Failures and exclusions
-Not executed. Retain failed runs and explain every exclusion.
+No originalsimulationresultdiscarded.
 
 ## Interpretation
-No result claimed. Distinguish numerical/model findings from bench or field validation.
+Use [finaldecision022](solar-feasibility-022.md).
 
 ## Limitations
-Planned: state uncertain parameters, unmodeled effects and what this stage cannot establish.
+No hardwarevalidation.
 
 ## Next steps
-Specify the next experiment or decision and register its relationship to this stage.
+Followfinaldecision022.

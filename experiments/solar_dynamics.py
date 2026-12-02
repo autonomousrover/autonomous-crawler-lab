@@ -63,6 +63,10 @@ def static_check(m,d,c,p):
  actual=(d.xipos*m.body_mass[:,None]).sum(axis=0)/m.body_mass.sum()
  return dict(compiled_mass_kg=float(m.body_mass.sum()),expected_mass_kg=total,cg_error_m=float(np.linalg.norm(expected-actual)),mass_error_kg=float(abs(m.body_mass.sum()-total)))
 
+def classify(driven,finite,overturned,distance,rollback,max_tilt,ground_xy_drift):
+ """Future runs use both ground-plane axes; originals corrected in stage021."""
+ return finite and not overturned and ((ground_xy_drift<.05 and max_tilt<60) if not driven else distance>.5 and rollback<.025)
+
 def simulate(c,p):
  m=mujoco.MjModel.from_xml_string(model_xml(c,p));d=mujoco.MjData(m);mujoco.mj_forward(m,d);check=static_check(m,d,c,p)
  if max(check['mass_error_kg'],check['cg_error_m'])>1e-9:raise ValueError('Mass/CG mismatch')
@@ -81,9 +85,17 @@ def simulate(c,p):
   hit=sum(1 for a,b in contacts if (a.startswith('solar_') or b.startswith('solar_')));payload_contacts+=hit
   rows.append(dict(t_s=float(d.time),position_m=d.xpos[body].tolist(),quaternion_wxyz=q.tolist(),wheel_angles_rad=[float(d.qpos[m.jnt_qposadr[m.joint(f'axle{n}').id]]) for n in range(4)],suspension_m=[float(d.qpos[m.jnt_qposadr[m.joint(f'spring{n}').id]]) for n in range(4)],progress_m=progress,tilt_deg=tilt,relative_tilt_deg=relative,speed_m_s=float(np.linalg.norm(d.qvel[:3])),wheel_rad_s=d.qvel[axles].tolist(),torque_nm=d.ctrl.tolist(),payload_contact_count=hit,contact_pairs=contacts))
  finite=bool(np.isfinite(d.qpos).all() and np.isfinite(d.qvel).all());distance=rows[-1]['progress_m'];overturned=peak_relative>65;rollback=drive_end-distance
- cleared=distance>.4625 if c['obstacle_m'] else None
- pass_modeled=finite and not overturned and ((abs(distance)<.05 and max_tilt<60) if not c['drive'] else distance>.5 and rollback<.025)
- return dict(config=c,**check,finite=finite,distance_m=distance,drive_distance_m=drive_end,coast_rollback_m=rollback,peak_world_tilt_deg=max_tilt,peak_ground_relative_tilt_deg=peak_relative,overturned=overturned,obstacle_cleared=cleared,payload_contact_samples=payload_contacts,torque_saturation_fraction=saturated/12000,modeled_gate_met=pass_modeled,criteria='Finite; groundrelative tilt<=65deg; driven travel>0.5m and coastrollback<0.025m; staticcrossdrift<0.05m and worldtilt<60deg. Uncalibrated model criteria.'),rows
+ cleared=None
+ if c['obstacle_m']:
+  bounds=[]
+  for n,(x,y) in enumerate([(1,1),(1,-1),(-1,1),(-1,-1)]):
+   spring=float(d.qpos[m.jnt_qposadr[m.joint(f'spring{n}').id]])
+   wheel=d.xpos[body]+rot@np.array([x*.155/2,y*.110/2,-.025+spring])
+   bounds.append(float(wheel@uphill)-math.hypot(.03,.01))
+  cleared=min(bounds)>.385
+ drift=float(np.linalg.norm((d.xpos[body]-start)@ground[:,:2]))
+ pass_modeled=classify(c['drive'],finite,overturned,distance,rollback,max_tilt,drift)
+ return dict(config=c,**check,finite=finite,distance_m=distance,drive_distance_m=drive_end,coast_rollback_m=rollback,peak_world_tilt_deg=max_tilt,peak_ground_relative_tilt_deg=peak_relative,overturned=overturned,obstacle_cleared=cleared,ground_xy_drift_m=drift,payload_contact_samples=payload_contacts,torque_saturation_fraction=saturated/12000,modeled_gate_met=pass_modeled,criteria='Finite; groundrelative tilt<=65deg; driven travel>0.5m and coastrollback<0.025m; staticcrossdrift<0.05m and worldtilt<60deg. Uncalibrated model criteria.'),rows
 
 def run(output,protocol_path=None):
  import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
