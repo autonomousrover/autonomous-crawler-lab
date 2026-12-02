@@ -121,13 +121,14 @@ def _printed(case):
             for y in (14, w-19):
                 lug -= _box([7, 3, 5], [x+3, y, -1])
             base += lug
-    for port in case.get('ports', []):
-        base -= _box(port['size'], port['min'])
     tray_z = case.get('tray_z_mm')
     if tray_z is not None:
         # Ledges support tray at its edge; they avoid lower parts by height.
         for x in (wall, l-wall-2):
             base += _box([2, w-2*wall, 3], [x, wall, tray_z-3])
+    # Service openings apply to the complete base, including added ledges.
+    for port in case.get('ports', []):
+        base -= _box(port['size'], port['min'])
     lid = _box([l, w, lid_t], [0, 0, h-lid_t])
     if case.get('roof_shelf'):
         shelf=case['roof_shelf']

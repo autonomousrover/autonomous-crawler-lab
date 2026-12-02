@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "study_id": "enclosure-complete-opening-013",
+  "status": "preregistered_corrective_geometry_not_executed",
+  "parts_path": "configs/packaging/parts-envelopes.json",
+  "commit_required_paths": [
+    "configs/packaging/cad-protocol.json",
+    "configs/packaging/parts-envelopes.json",
+    "configs/packaging/sources.json",
+    "docs/packaging/protocol.md",
+    "experiments/packaging_cad.py",
+    "tests/test_packaging_cad.py",
+    "configs/packaging/cad-service-revision-protocol.json",
+    "configs/packaging/cad-complete-opening-protocol.json"
+  ],
+  "material_density_g_cm3": 1.27,
+  "material_source_id": "petg-prusament",
+  "contingency_fraction": 0.25,
+  "deck_ground_mm": 125,
+  "chassis_origin_ground_mm": 55,
+  "coordinate_note": "Deckheight/worldchassisorigin are modelingassumptions; vehicleXY aligns shellcenter to chassiscenter; allmustbecalibrated.",
+  "physics_payload_case": "custom-two-level-service-v3",
+  "nominal_payload_definition": "Conservativeitemallowances252g plus nativeprintedbase/lid/traymass; nominal means this model allocation, not measured hardware.",
+  "conservative_payload_definition": "Nominalmodelmass x1.25; proportionalcontingencyatnominalCG. Higher/offsetCG separatephysics sensitivity.",
+  "comparison_mass_boundary": "Legacy carriercomparison excludesunknowncarrier/componentmass and isneverphysicsbaseline.",
+  "expected_tools": {
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "case_inventory_policy": "All3cases execute and are retained; fullinstallationpass false while measurementgatesunknown. No substitutionsafterseeingfit.",
+  "cases": [
+    {
+      "wall_mm": 2,
+      "floor_mm": 2,
+      "lid_mm": 2,
+      "tray_mm": 2,
+      "hard_clearance_mm": 2,
+      "flanges": true,
+      "unknown_gates": [
+        "Owned chassis/revision, stock box internal dimensions and roof/rail attachment coordinates unmeasured.",
+        "Actual full steering, suspension, tire/body-hinge and battery access sweeps unmeasured.",
+        "Every electronics body is an allocated envelope proxy; component masses and installed connector positions mostly unmeasured.",
+        "ESP RF box represents only a directional +X clearance proxy; full manufacturer15mm all-direction clearance and finalRF test remain unresolved.",
+        "Pi/GNSS RF clearance, SMA/coax and camera FPC bend radii, thermal, cable retention and EMI are unverified.",
+        "Printed strap slots/ledges are geometry concepts, not structurally verified roof mounts, fasteners or weatherproofing.",
+        "Camera optical cone and rear connector remain approximate; no body model exists to verify sightline."
+      ],
+      "id": "custom-two-level-service-v3",
+      "outer_mm": [
+        125,
+        90,
+        70
+      ],
+      "tray_z_mm": 38,
+      "carrier_kind": "compact-conceptual",
+      "expected_before_execution": "Both previously observed ledge intersections should be removed by one widened/deeper opening; retain every result. Real vehicle and full RF/thermal/mount unknown gates remain.",
+      "components": [
+        {
+          "id": "pi",
+          "part_id": "pi",
+          "min": [
+            5,
+            5,
+            4
+          ]
+        },
+        {
+          "id": "esp32",
+          "part_id": "esp32",
+          "min": [
+            45,
+            55,
+            4
+          ]
+        },
+        {
+          "id": "safety-carrier",
+          "part_id": "safety-carrier",
+          "min": [
+            5,
+            5,
+            42
+          ],
+          "size": [
+            55,
+            80,
+            18
+          ],
+          "mass_g": 40,
+          "mass_basis": "80x55 assembledallocation rotated;70x50PCB target notrouted."
+        },
+        {
+          "id": "gnss",
+          "part_id": "gnss",
+          "min": [
+            65,
+            40,
+            42
+          ]
+        },
+        {
+          "id": "logic-regulator",
+          "part_id": "logic-regulator",
+          "min": [
+            65,
+            5,
+            42
+          ]
+        },
+        {
+          "id": "compute-regulator",
+          "part_id": "compute-regulator",
+          "min": [
+            92,
+            5,
+            42
+          ]
+        },
+        {
+          "id": "camera",
+          "part_id": "camera",
+          "min": [
+            127,
+            8,
+            25
+          ],
+          "size": [
+            16,
+            30,
+            30
+          ],
+          "external": true,
+          "mass_g": 10
+        },
+        {
+          "id": "gnss-antenna",
+          "part_id": "gnss-antenna",
+          "min": [
+            77,
+            45,
+            72
+          ],
+          "size": [
+            55,
+            43,
+            22
+          ],
+          "external": true,
+          "mass_g": 45,
+          "mass_basis": "Unmeasured75g total split:45g housingallocatedhere+30g full3m cablecoilbelow; count75gonce."
+        },
+        {
+          "id": "gnss-coax-coil",
+          "min": [
+            5,
+            5,
+            72
+          ],
+          "size": [
+            70,
+            70,
+            12
+          ],
+          "external": true,
+          "mass_g": 30,
+          "mass_basis": "Unmeasured masssplit of75g antenna+3m cable; coilvolume is assumed, cable notshortened."
+        }
+      ],
+      "additional_mass_entries": [
+        {
+          "name": "extra-harness",
+          "mass_g": 35,
+          "com_mm": [
+            62.5,
+            45,
+            30
+          ],
+          "basis": "IncludesunselectedFPC/leads/connectors/fuse/stop; excludes3mGNSScoax alreadycounted."
+        },
+        {
+          "name": "mounting-hardware",
+          "mass_g": 25,
+          "com_mm": [
+            62.5,
+            45,
+            10
+          ],
+          "basis": "Allocatedstandoffs/straps/mounts/optionalgroundplate; actualmayexceed."
+        }
+      ],
+      "roof_shelf": {
+        "min": [
+          77,
+          42,
+          70
+        ],
+        "size": [
+          58,
+          47,
+          2
+        ]
+      },
+      "ports": [
+        {
+          "id": "pi-usb-opening",
+          "min": [
+            38,
+            -1,
+            5
+          ],
+          "size": [
+            24,
+            4,
+            15
+          ]
+        },
+        {
+          "id": "esp-rf-opening",
+          "min": [
+            122,
+            53,
+            2
+          ],
+          "size": [
+            4,
+            34,
+            35
+          ]
+        },
+        {
+          "id": "gnss-sma-opening",
+          "min": [
+            122,
+            44,
+            42
+          ],
+          "size": [
+            4,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "camera-fpc-opening",
+          "min": [
+            120,
+            6,
+            24
+          ],
+          "size": [
+            6,
+            34,
+            19
+          ]
+        }
+      ],
+      "tray_notches": [
+        {
+          "min": [
+            110,
+            5,
+            37
+          ],
+          "size": [
+            14,
+            35,
+            4
+          ]
+        }
+      ],
+      "keepouts": [
+        {
+          "id": "pi-usb-service",
+          "owner": "pi",
+          "kind": "connector/service-assumption",
+          "min": [
+            40,
+            -20,
+            7
+          ],
+          "size": [
+            20,
+            25,
+            10
+          ]
+        },
+        {
+          "id": "esp-header-service",
+          "owner": "esp32",
+          "kind": "header-service-assumption",
+          "min": [
+            45,
+            55,
+            24
+          ],
+          "size": [
+            75,
+            30,
+            12
+          ]
+        },
+        {
+          "id": "esp-directional-rf",
+          "owner": "esp32",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "min": [
+            120,
+            55,
+            4
+          ],
+          "size": [
+            15,
+            30,
+            20
+          ]
+        },
+        {
+          "id": "gnss-sma-plug",
+          "owner": "gnss",
+          "kind": "connector/coax-assumption",
+          "min": [
+            112,
+            46,
+            44
+          ],
+          "size": [
+            25,
+            12,
+            10
+          ]
+        },
+        {
+          "id": "camera-rear-fpc",
+          "owner": "camera",
+          "kind": "FPC-bend/service-assumption",
+          "min": [
+            112,
+            8,
+            28
+          ],
+          "size": [
+            15,
+            30,
+            10
+          ]
+        },
+        {
+          "id": "interlevel-wire-corridor",
+          "owner": "safety-carrier",
+          "kind": "wire-route-assumption",
+          "min": [
+            114,
+            30,
+            24
+          ],
+          "size": [
+            8,
+            8,
+            18
+          ]
+        }
+      ]
+    }
+  ],
+  "clearance_policy": "2mm hard-part clearance after source/proxy allowance, frozen before any project geometry run; represented service/RF keepouts independently require no penetration. Actual supplier cable and all-directionRF requirements remain unknown."
+}

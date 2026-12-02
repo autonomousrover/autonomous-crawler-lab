@@ -1,0 +1,460 @@
+{
+  "artifacts": [
+    {
+      "path": "results/controller_protocol/events.csv",
+      "sha256": "f914bd1171aa0b36f2a89715d36893c059d01a4ca861b5b69a778a41cdf2b54b",
+      "description": "events.csv"
+    },
+    {
+      "path": "results/controller_protocol/run-manifest.json",
+      "sha256": "2e4ee9ada5296e30d99d5cf82af76daa4e11a756e146688eb2364ec149f17297",
+      "description": "run-manifest.json"
+    },
+    {
+      "path": "results/controller_protocol/summary.json",
+      "sha256": "a4d41828f3ac0b2046559cc21e31a8f475cd6ac678617b87d934d68467241dd9",
+      "description": "summary.json"
+    },
+    {
+      "path": "review/screenshots/capture-manifest.json",
+      "sha256": "697b549ecd119fea0360efe7e364ea899bf38d71fc4754d4ce43415e6793536f",
+      "description": "Archived actual screenshot manifest; source and screenshot hashes verified",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    },
+    {
+      "path": "controller/assets/results/render-manifest.json",
+      "sha256": "9de9f13ed0eb2f37962a00c74d0ae5c64a4848afe94a1cefac09ec54cb3f2b9d",
+      "description": "Later render environment and exact input/output hashes; separate from the original Node replay",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "controller/assets/results/startup.svg",
+      "sha256": "a60397a0285cd23d6ce2e1f3f465f2afb4c1bba1b5ee6623a306294fa54ede9c",
+      "description": "Later visualization of preserved EXP-001 host event rows: startup",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "review/screenshots/case-startup.jpg",
+      "sha256": "fc5c3bfce415fba0a1dc8e2bf61ee206b870b97410902527f49ada953c653f54",
+      "description": "Actual archived CUA browser screenshot: startup",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    },
+    {
+      "path": "controller/assets/results/neutral-synchronization.svg",
+      "sha256": "ef7c6f9de7bf64b00d080f13c3f1256ba79a5d18c617b7b497fe2d72dfbec9fd",
+      "description": "Later visualization of preserved EXP-001 host event rows: neutral-synchronization",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "review/screenshots/case-neutral-synchronization.jpg",
+      "sha256": "8fac8d63232e96ce8a83ad11549e8ebb020cce41891490ccbe8ddd5cacae427a",
+      "description": "Actual archived CUA browser screenshot: neutral-synchronization",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    },
+    {
+      "path": "controller/assets/results/throttle-and-release.svg",
+      "sha256": "2c92d1af7b481c766ba94d2dd8badd55cbb61df81a90e8b1dd3200e549b9a4e4",
+      "description": "Later visualization of preserved EXP-001 host event rows: throttle-and-release",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "review/screenshots/case-throttle-and-release.jpg",
+      "sha256": "f60e3472d332d3d99bb322dd71b4caa57f4e2585a9fc4d20c92d87f679578311",
+      "description": "Actual archived CUA browser screenshot: throttle-and-release",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    },
+    {
+      "path": "controller/assets/results/link-loss.svg",
+      "sha256": "c751d28d7786690cda9f1ef119bdbe243d61e9aae51af45cff5eb7d01cef8dcc",
+      "description": "Later visualization of preserved EXP-001 host event rows: link-loss",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "review/screenshots/case-link-loss.jpg",
+      "sha256": "c81d4f877d009b56f1b6b71e0f8b8e8b2451310c833e832430396fb31679a9e5",
+      "description": "Actual archived CUA browser screenshot: link-loss",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    },
+    {
+      "path": "controller/assets/results/late-receive.svg",
+      "sha256": "ed6558067ba3606c6171e5d7a37aa51253a11fa9220e9f81fa1057f172aae5df",
+      "description": "Later visualization of preserved EXP-001 host event rows: late-receive",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "review/screenshots/case-late-receive.jpg",
+      "sha256": "0709193722a0747c357124138cc18e64222e6c5aed324c723cbb42fc8b25be1c",
+      "description": "Actual archived CUA browser screenshot: late-receive",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    },
+    {
+      "path": "controller/assets/results/physical-stop.svg",
+      "sha256": "170f6329d3e4084b37591f7fe9f4204f0f7a799d2758051ccdc82067ae82f13a",
+      "description": "Later visualization of preserved EXP-001 host event rows: physical-stop",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "review/screenshots/case-physical-stop.jpg",
+      "sha256": "91746ffecd9056ff2c421c91fd58f07e1e7e8d7dda157b969855447d6c8a2a34",
+      "description": "Actual archived CUA browser screenshot: physical-stop",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    },
+    {
+      "path": "controller/assets/results/soft-stop.svg",
+      "sha256": "12eddf8dc02e1ecd13b6a61c4010cc856e37caf9e3a901baa4c0f333eca892f8",
+      "description": "Later visualization of preserved EXP-001 host event rows: soft-stop",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "review/screenshots/case-soft-stop.jpg",
+      "sha256": "a7ed856d59c1f79f85c03e7a3550fce4ede4eab613f936df8c8a897ceb10a055",
+      "description": "Actual archived CUA browser screenshot: soft-stop",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    },
+    {
+      "path": "controller/assets/results/invalid-traffic.svg",
+      "sha256": "50841159ac402077f23217f851f20315fb1e96bc96fef594678554a26cef0497",
+      "description": "Later visualization of preserved EXP-001 host event rows: invalid-traffic",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960"
+    },
+    {
+      "path": "review/screenshots/case-invalid-traffic.jpg",
+      "sha256": "f58e193d0a0cf707c6dfafef0376fc779e19cac25525c00c3fc746ef1fa6f60e",
+      "description": "Actual archived CUA browser screenshot: invalid-traffic",
+      "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+      "commit": "4aabe8fd8cfa8767f090505f7bb5ad6589a14e14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "figure",
+      "artifact": "controller/assets/results/startup.svg",
+      "alt": "Recorded EXP-001 startup host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "caption": "Recorded EXP-001 startup host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json"
+      ]
+    },
+    {
+      "kind": "screenshot",
+      "artifact": "review/screenshots/case-startup.jpg",
+      "alt": "Actual archived browser capture of EXP-001 startup",
+      "caption": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json",
+        "review/screenshots/capture-manifest.json",
+        "controller/assets/results/startup.svg"
+      ],
+      "capture": {
+        "source": {
+          "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+          "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960",
+          "path": "controller/assets/results/startup.svg"
+        },
+        "captured_at": "2026-12-02T00:07:55.721Z",
+        "method": "browser-screenshot",
+        "tool": {
+          "name": "Codex CUA in-app browser screenshot API",
+          "version": null,
+          "unknown_reason": "Not exposed by capture tool"
+        },
+        "context": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded."
+      }
+    },
+    {
+      "kind": "figure",
+      "artifact": "controller/assets/results/neutral-synchronization.svg",
+      "alt": "Recorded EXP-001 neutral-synchronization host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "caption": "Recorded EXP-001 neutral-synchronization host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json"
+      ]
+    },
+    {
+      "kind": "screenshot",
+      "artifact": "review/screenshots/case-neutral-synchronization.jpg",
+      "alt": "Actual archived browser capture of EXP-001 neutral-synchronization",
+      "caption": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json",
+        "review/screenshots/capture-manifest.json",
+        "controller/assets/results/neutral-synchronization.svg"
+      ],
+      "capture": {
+        "source": {
+          "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+          "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960",
+          "path": "controller/assets/results/neutral-synchronization.svg"
+        },
+        "captured_at": "2026-12-02T00:07:55.721Z",
+        "method": "browser-screenshot",
+        "tool": {
+          "name": "Codex CUA in-app browser screenshot API",
+          "version": null,
+          "unknown_reason": "Not exposed by capture tool"
+        },
+        "context": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded."
+      }
+    },
+    {
+      "kind": "figure",
+      "artifact": "controller/assets/results/throttle-and-release.svg",
+      "alt": "Recorded EXP-001 throttle-and-release host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "caption": "Recorded EXP-001 throttle-and-release host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json"
+      ]
+    },
+    {
+      "kind": "screenshot",
+      "artifact": "review/screenshots/case-throttle-and-release.jpg",
+      "alt": "Actual archived browser capture of EXP-001 throttle-and-release",
+      "caption": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json",
+        "review/screenshots/capture-manifest.json",
+        "controller/assets/results/throttle-and-release.svg"
+      ],
+      "capture": {
+        "source": {
+          "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+          "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960",
+          "path": "controller/assets/results/throttle-and-release.svg"
+        },
+        "captured_at": "2026-12-02T00:07:55.721Z",
+        "method": "browser-screenshot",
+        "tool": {
+          "name": "Codex CUA in-app browser screenshot API",
+          "version": null,
+          "unknown_reason": "Not exposed by capture tool"
+        },
+        "context": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded."
+      }
+    },
+    {
+      "kind": "figure",
+      "artifact": "controller/assets/results/link-loss.svg",
+      "alt": "Recorded EXP-001 link-loss host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "caption": "Recorded EXP-001 link-loss host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json"
+      ]
+    },
+    {
+      "kind": "screenshot",
+      "artifact": "review/screenshots/case-link-loss.jpg",
+      "alt": "Actual archived browser capture of EXP-001 link-loss",
+      "caption": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json",
+        "review/screenshots/capture-manifest.json",
+        "controller/assets/results/link-loss.svg"
+      ],
+      "capture": {
+        "source": {
+          "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+          "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960",
+          "path": "controller/assets/results/link-loss.svg"
+        },
+        "captured_at": "2026-12-02T00:07:55.721Z",
+        "method": "browser-screenshot",
+        "tool": {
+          "name": "Codex CUA in-app browser screenshot API",
+          "version": null,
+          "unknown_reason": "Not exposed by capture tool"
+        },
+        "context": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded."
+      }
+    },
+    {
+      "kind": "figure",
+      "artifact": "controller/assets/results/late-receive.svg",
+      "alt": "Recorded EXP-001 late-receive host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "caption": "Recorded EXP-001 late-receive host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json"
+      ]
+    },
+    {
+      "kind": "screenshot",
+      "artifact": "review/screenshots/case-late-receive.jpg",
+      "alt": "Actual archived browser capture of EXP-001 late-receive",
+      "caption": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json",
+        "review/screenshots/capture-manifest.json",
+        "controller/assets/results/late-receive.svg"
+      ],
+      "capture": {
+        "source": {
+          "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+          "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960",
+          "path": "controller/assets/results/late-receive.svg"
+        },
+        "captured_at": "2026-12-02T00:07:55.721Z",
+        "method": "browser-screenshot",
+        "tool": {
+          "name": "Codex CUA in-app browser screenshot API",
+          "version": null,
+          "unknown_reason": "Not exposed by capture tool"
+        },
+        "context": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded."
+      }
+    },
+    {
+      "kind": "figure",
+      "artifact": "controller/assets/results/physical-stop.svg",
+      "alt": "Recorded EXP-001 physical-stop host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "caption": "Recorded EXP-001 physical-stop host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json"
+      ]
+    },
+    {
+      "kind": "screenshot",
+      "artifact": "review/screenshots/case-physical-stop.jpg",
+      "alt": "Actual archived browser capture of EXP-001 physical-stop",
+      "caption": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json",
+        "review/screenshots/capture-manifest.json",
+        "controller/assets/results/physical-stop.svg"
+      ],
+      "capture": {
+        "source": {
+          "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+          "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960",
+          "path": "controller/assets/results/physical-stop.svg"
+        },
+        "captured_at": "2026-12-02T00:07:55.721Z",
+        "method": "browser-screenshot",
+        "tool": {
+          "name": "Codex CUA in-app browser screenshot API",
+          "version": null,
+          "unknown_reason": "Not exposed by capture tool"
+        },
+        "context": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded."
+      }
+    },
+    {
+      "kind": "figure",
+      "artifact": "controller/assets/results/soft-stop.svg",
+      "alt": "Recorded EXP-001 soft-stop host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "caption": "Recorded EXP-001 soft-stop host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json"
+      ]
+    },
+    {
+      "kind": "screenshot",
+      "artifact": "review/screenshots/case-soft-stop.jpg",
+      "alt": "Actual archived browser capture of EXP-001 soft-stop",
+      "caption": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json",
+        "review/screenshots/capture-manifest.json",
+        "controller/assets/results/soft-stop.svg"
+      ],
+      "capture": {
+        "source": {
+          "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+          "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960",
+          "path": "controller/assets/results/soft-stop.svg"
+        },
+        "captured_at": "2026-12-02T00:07:55.721Z",
+        "method": "browser-screenshot",
+        "tool": {
+          "name": "Codex CUA in-app browser screenshot API",
+          "version": null,
+          "unknown_reason": "Not exposed by capture tool"
+        },
+        "context": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded."
+      }
+    },
+    {
+      "kind": "figure",
+      "artifact": "controller/assets/results/invalid-traffic.svg",
+      "alt": "Recorded EXP-001 invalid-traffic host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "caption": "Recorded EXP-001 invalid-traffic host command-state trace; simulated time (ms), requested ESC pulse (microseconds), permit and state. No firmware, Wi-Fi, measured braking or physical stop validation.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json"
+      ]
+    },
+    {
+      "kind": "screenshot",
+      "artifact": "review/screenshots/case-invalid-traffic.jpg",
+      "alt": "Actual archived browser capture of EXP-001 invalid-traffic",
+      "caption": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded.",
+      "raw_artifacts": [
+        "results/controller_protocol/events.csv",
+        "results/controller_protocol/summary.json",
+        "controller/assets/results/render-manifest.json",
+        "review/screenshots/capture-manifest.json",
+        "controller/assets/results/invalid-traffic.svg"
+      ],
+      "capture": {
+        "source": {
+          "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+          "commit": "039ff33f4b1b863f8f23230fd1efb445a5044960",
+          "path": "controller/assets/results/invalid-traffic.svg"
+        },
+        "captured_at": "2026-12-02T00:07:55.721Z",
+        "method": "browser-screenshot",
+        "tool": {
+          "name": "Codex CUA in-app browser screenshot API",
+          "version": null,
+          "unknown_reason": "Not exposed by capture tool"
+        },
+        "context": "Actual later browser capture of the committed SVG, not a new host replay or hardware measurement. captured_at is the archive capture-batch timestamp; per-image timestamps are not recorded."
+      }
+    }
+  ],
+  "metadata_notes": "Preregistered before execution at c17bbfbe4dd4fd5e4045e8684c29ce6ef279fb0c. Exact archived model hash and Node runtime are recorded. Parts are contextual candidates, not physically exercised. Visual backfill: eight later committed SVGs and actual archived screenshots document the original 466 host-event rows. Original Node.js 26.13.1 runtime, source commits and raw hashes are unchanged. Capture timestamps identify the later archive batch, not original execution."
+}

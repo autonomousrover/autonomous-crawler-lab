@@ -108,6 +108,19 @@ class PackagingGeometryTests(unittest.TestCase):
                             for x in result['report']['component_pair_checks']))
 
 
+class ServiceOpeningTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("build123d"), "requires isolated CAD environment")
+    def test_service_port_cuts_added_tray_support_ledge(self):
+        case={'id':'synthetic-ledge-port','outer_mm':[50,40,30],
+              'wall_mm':2,'floor_mm':2,'lid_mm':2,'tray_mm':2,
+              'tray_z_mm':18,'flanges':False,
+              'ports':[{'min':[45,8,14],'size':[6,12,8]}]}
+        solids=cad._printed(case)
+        probe=cad._box([2,8,3],[46,10,15])
+        common=solids['base'] & probe
+        self.assertLess(0 if common is None else common.volume,1e-6)
+
+
 class ExecutionGuardTests(unittest.TestCase):
     def setUp(self):
         self.assertIsNotNone(cad, 'packaging CAD implementation is missing')
