@@ -3916,10 +3916,10 @@
       "id": "integrated-electronics-009",
       "title": "EXP-009: full navigation electronics and power lifecycle",
       "stage": "simulation",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:37:50.597770Z",
-      "updated_at": "2026-12-02T02:51:35.003847Z",
+      "updated_at": "2026-12-02T03:16:20.421358Z",
       "question": "Can a complete candidate wiring and power design meet declared rail and lifecycle constraints under faults?",
       "outcome": "Executed nine ngspice circuits, twenty host lifecycle scenarios and six observation checks. All20 lifecycle properties and6 observation contracts accepted. Rail tolerance-low, source-sag and6800µF passive discharge failed their declared criteria. The6800µF rail retained2.399V at5s; ideal RC time to0.3V is19.131s. Full132-reference BOM,429-pin map and81logical net buses preserved.",
       "notebook": "research/notebooks/integrated-electronics-009.md",
@@ -4319,9 +4319,34 @@
           "path": "results/integrated-electronics/versions.txt",
           "sha256": "99c851a23aa8f37a176271566c8adceb23136dceec3c4451360e77e306888940",
           "description": "Preserved model output; exact raw evidence, no hardware validation"
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/electronics-workbench.jpg",
+          "sha256": "db7023997308933e59e833de2b1cf68f13f784aa9a97595cd2edd3eadd9e2ffd",
+          "description": "Candidate module connectivity and power reference; logical wiring is not a physically assembled breadboard."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/electronics-results.jpg",
+          "sha256": "73a546e0c781c92008b8155a51ceb0ea92397d99d66b308791eef8d1df4d78be",
+          "description": "Browser display of the recorded ngspice47 result figure: all nine circuit cases in three panels. Later capture, no rerun."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/full-bom.jpg",
+          "sha256": "42e2507d8a5fc16609305db52e99b44ef19aa9de51eda0f887019d58e8e3e791",
+          "description": "Full132-reference bill of materials table and manufacturer/manual links; screenshot is a viewport into the complete searchable list."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/logical-breadboard.jpg",
+          "sha256": "a36352bee4262697c77e09ad769b9f28ed416f4f01d206f37cba55e5a3a8d90c",
+          "description": "All81logical net buses from429pin references; not physical breadboard rows, soldered assembly, routing or current qualification."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/capture-manifest.json",
+          "sha256": "75228c5d82cd078ebc709c22d220a4af1d7bcbb3db51c8829c66555c2af97ba4",
+          "description": "Capture source-file/image hashes, timestamp and actual viewed state; later than producing runs"
         }
       ],
-      "metadata_notes": "Executed modeled evidence. Awaiting separately captured actual browser screenshot before terminal publication. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
+      "metadata_notes": "Executed modeled evidence. Actual result figures and separate browser screenshots captured and inspected; image/source hashes and later capture provenance preserved. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
       "next_steps": "Use frozen module allocations for EXP-010 enclosure fit; use measured rail/kill/shutdown behavior in a new bench stage before assembly approval.",
       "owner": "experiment_recorder",
       "visuals": [
@@ -4334,6 +4359,106 @@
             "results/integrated-electronics/summary.json",
             "results/integrated-electronics/run-manifest.json"
           ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/electronics-workbench.jpg",
+          "alt": "Candidate module connectivity and power reference; logical wiring is not a physically assembled breadboard.",
+          "caption": "Candidate module connectivity and power reference; logical wiring is not a physically assembled breadboard.",
+          "raw_artifacts": [
+            "results/integrated-electronics/run-manifest.json",
+            "results/integrated-electronics/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/electronics.html"
+            },
+            "captured_at": "2026-12-02T03:11:12.478Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Candidate module connectivity and power reference; logical wiring is not a physically assembled breadboard."
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/electronics-results.jpg",
+          "alt": "Browser display of the recorded ngspice47 result figure: all nine circuit cases in three panels. Later capture, no rerun.",
+          "caption": "Browser display of the recorded ngspice47 result figure: all nine circuit cases in three panels. Later capture, no rerun.",
+          "raw_artifacts": [
+            "results/integrated-electronics/run-manifest.json",
+            "results/integrated-electronics/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/assets/lab/results/integrated-electronics/integrated-electronics.png"
+            },
+            "captured_at": "2026-12-02T03:11:12.674Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Browser display of the recorded ngspice47 result figure: all nine circuit cases in three panels. Later capture, no rerun."
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/full-bom.jpg",
+          "alt": "Full132-reference bill of materials table and manufacturer/manual links; screenshot is a viewport into the complete searchable list.",
+          "caption": "Full132-reference bill of materials table and manufacturer/manual links; screenshot is a viewport into the complete searchable list.",
+          "raw_artifacts": [
+            "results/integrated-electronics/run-manifest.json",
+            "results/integrated-electronics/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/electronics.html"
+            },
+            "captured_at": "2026-12-02T03:11:38.956Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Full132-reference bill of materials table and manufacturer/manual links; screenshot is a viewport into the complete searchable list."
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/logical-breadboard.jpg",
+          "alt": "All81logical net buses from429pin references; not physical breadboard rows, soldered assembly, routing or current qualification.",
+          "caption": "All81logical net buses from429pin references; not physical breadboard rows, soldered assembly, routing or current qualification.",
+          "raw_artifacts": [
+            "results/integrated-electronics/run-manifest.json",
+            "results/integrated-electronics/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/assets/lab/results/integrated-electronics/logical-breadboard.svg"
+            },
+            "captured_at": "2026-12-02T03:11:39.260Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "All81logical net buses from429pin references; not physical breadboard rows, soldered assembly, routing or current qualification."
+          }
         }
       ]
     },
@@ -4341,10 +4466,10 @@
       "id": "enclosure-fit-010",
       "title": "EXP-010: electronics carriage and enclosure CAD fit",
       "stage": "layout",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:37:53.404944Z",
-      "updated_at": "2026-12-02T02:51:35.070813Z",
+      "updated_at": "2026-12-02T03:16:31.601645Z",
       "question": "Can all candidate navigation electronics fit a declared custom carriage, and what payload mass and CG follow?",
       "outcome": "Executed every frozen CAD case. compact-legacy-failure: hard envelopes False, represented keepouts True, allocated mass 109.51464g; large-legacy-envelope-only: hard envelopes True, represented keepouts True, allocated mass 203.69784g; custom-two-level-125: hard envelopes True, represented keepouts False, allocated mass 413.17570g. STEP, printable-only STL, GLB, native mesh data and dimension SVG preserved. Real installation remains indeterminate.",
       "notebook": "research/notebooks/enclosure-fit-010.md",
@@ -4588,9 +4713,29 @@
           "path": "results/packaging/summary.json",
           "sha256": "295bab6e06810bb1e3b712c5efdcb630274d483304cd6371c4d9f340de6bacf4",
           "description": "Preserved model output; exact raw evidence, no hardware validation"
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/cad-compact-failure.jpg",
+          "sha256": "f769421de349855658c28581d016eeb82074d6853bec0e395a96d1b238f9a04f",
+          "description": "Selected compact legacy failure in the committed native viewer; all original failures and unknown installation gates remain in its report."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/cad-large-comparison.jpg",
+          "sha256": "3417912be5d1d79eefbeb66896ca5f097c03c0f5d35cefb48c3e3cffc0891d02",
+          "description": "Selected large legacy envelope only in the committed native viewer; all original failures and unknown installation gates remain in its report."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/cad-original-010.jpg",
+          "sha256": "9a023a22d7f7b6154b3c18ebb44144d532fa5eea91e4823f64bf37f62b33da66",
+          "description": "Selected custom two level 125 in the committed native viewer; all original failures and unknown installation gates remain in its report."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/capture-manifest.json",
+          "sha256": "75228c5d82cd078ebc709c22d220a4af1d7bcbb3db51c8829c66555c2af97ba4",
+          "description": "Capture source-file/image hashes, timestamp and actual viewed state; later than producing runs"
         }
       ],
-      "metadata_notes": "Executed modeled evidence. Awaiting separately captured actual browser screenshot before terminal publication. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
+      "metadata_notes": "Executed modeled evidence. Actual result figures and separate browser screenshots captured and inspected; image/source hashes and later capture provenance preserved. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
       "next_steps": "Feed exact CAD payload mass/CG/AABB to EXP-011 without substituting a lighter antenna or shrinking the old carrier. Measure owned vehicle and use a physical mockup before a final print.",
       "owner": "experiment_recorder",
       "visuals": [
@@ -4603,6 +4748,81 @@
             "results/packaging/summary.json",
             "results/packaging/run-manifest.json"
           ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/cad-compact-failure.jpg",
+          "alt": "Selected compact legacy failure in the committed native viewer; all original failures and unknown installation gates remain in its report.",
+          "caption": "Selected compact legacy failure in the committed native viewer; all original failures and unknown installation gates remain in its report.",
+          "raw_artifacts": [
+            "results/packaging/run-manifest.json",
+            "results/packaging/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/packaging.html"
+            },
+            "captured_at": "2026-12-02T03:12:13.882Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Selected compact legacy failure in the committed native viewer; all original failures and unknown installation gates remain in its report."
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/cad-large-comparison.jpg",
+          "alt": "Selected large legacy envelope only in the committed native viewer; all original failures and unknown installation gates remain in its report.",
+          "caption": "Selected large legacy envelope only in the committed native viewer; all original failures and unknown installation gates remain in its report.",
+          "raw_artifacts": [
+            "results/packaging/run-manifest.json",
+            "results/packaging/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/packaging.html"
+            },
+            "captured_at": "2026-12-02T03:12:13.981Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Selected large legacy envelope only in the committed native viewer; all original failures and unknown installation gates remain in its report."
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/cad-original-010.jpg",
+          "alt": "Selected custom two level 125 in the committed native viewer; all original failures and unknown installation gates remain in its report.",
+          "caption": "Selected custom two level 125 in the committed native viewer; all original failures and unknown installation gates remain in its report.",
+          "raw_artifacts": [
+            "results/packaging/run-manifest.json",
+            "results/packaging/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/packaging.html"
+            },
+            "captured_at": "2026-12-02T03:12:14.081Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Selected custom two level 125 in the committed native viewer; all original failures and unknown installation gates remain in its report."
+          }
         }
       ]
     },
@@ -4610,10 +4830,10 @@
       "id": "loaded-crawler-011",
       "title": "EXP-011: CAD-derived payload mobility sensitivity",
       "stage": "simulation",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:37:53.447858Z",
-      "updated_at": "2026-12-02T02:51:35.134158Z",
+      "updated_at": "2026-12-02T03:16:31.713960Z",
       "question": "How does the CAD-derived payload change modeled motion across uncertain base mass, terrain and friction?",
       "outcome": "Executed all336 cases using the original EXP-010 CAD payload: nominal0.4131757kg, conservative0.516469625kg; AABB155×90×94mm and weighted CG supplied dynamically. Outcomes234positive_progress,57sustained_inversion,45rollback_or_reverse. No execution errors. XML and every2ms CSV retained. The later opening revision was not rerun; this record retains its exact original payload.",
       "notebook": "research/notebooks/loaded-crawler-011.md",
@@ -4733,9 +4953,24 @@
           "path": "results/loaded-crawler/summary.json",
           "sha256": "a99ca83fb8a4490c0373f5be806280e9601417393ec77fc33190cfe22ad7b2f5",
           "description": "Preserved model output; exact raw evidence, no hardware validation"
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/loaded-coast-end.jpg",
+          "sha256": "7fd749853040d359b7ec5f4432de7ee8eb2deb0f4c0e3cd57737819de2b68e8a",
+          "description": "Paused preselected recorded case grade_b0.6_cad_conservative_s20_mu0.6 at6s after zero-torque coast: net-3.835m, speed4.250m/s. Original413.1757g/516.469625g EXP-010 payload; no revised-carriage rerun."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/loaded-results.jpg",
+          "sha256": "91f8b23b18f4b919dcc9af4359060299c18cf20603fb932fba6643162e1fd735",
+          "description": "Recorded summary plot of all336 retained dynamics cases; kg/metres/degrees/seconds, no physical carrying-capacity claim."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/capture-manifest.json",
+          "sha256": "75228c5d82cd078ebc709c22d220a4af1d7bcbb3db51c8829c66555c2af97ba4",
+          "description": "Capture source-file/image hashes, timestamp and actual viewed state; later than producing runs"
         }
       ],
-      "metadata_notes": "Executed modeled evidence. Awaiting separately captured actual browser screenshot before terminal publication. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
+      "metadata_notes": "Executed modeled evidence. Actual result figures and separate browser screenshots captured and inspected; image/source hashes and later capture provenance preserved. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
       "next_steps": "Compare retained failures and input sensitivities, then register physical mass/CG, loaded slope, stop and articulation bench measurements before any real-vehicle capability claim.",
       "owner": "experiment_recorder",
       "visuals": [
@@ -4748,6 +4983,56 @@
             "results/loaded-crawler/summary.json",
             "results/loaded-crawler/manifest.json"
           ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/loaded-coast-end.jpg",
+          "alt": "Paused preselected recorded case grade_b0.6_cad_conservative_s20_mu0.6 at6s after zero-torque coast: net-3.835m, speed4.250m/s. Original413.1757g/516.469625g EXP-010 payload; no revised-carriage rerun.",
+          "caption": "Paused preselected recorded case grade_b0.6_cad_conservative_s20_mu0.6 at6s after zero-torque coast: net-3.835m, speed4.250m/s. Original413.1757g/516.469625g EXP-010 payload; no revised-carriage rerun.",
+          "raw_artifacts": [
+            "results/loaded-crawler/manifest.json",
+            "results/loaded-crawler/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/loaded.html"
+            },
+            "captured_at": "2026-12-02T03:12:35.889Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Paused preselected recorded case grade_b0.6_cad_conservative_s20_mu0.6 at6s after zero-torque coast: net-3.835m, speed4.250m/s. Original413.1757g/516.469625g EXP-010 payload; no revised-carriage rerun."
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/loaded-results.jpg",
+          "alt": "Recorded summary plot of all336 retained dynamics cases; kg/metres/degrees/seconds, no physical carrying-capacity claim.",
+          "caption": "Recorded summary plot of all336 retained dynamics cases; kg/metres/degrees/seconds, no physical carrying-capacity claim.",
+          "raw_artifacts": [
+            "results/loaded-crawler/manifest.json",
+            "results/loaded-crawler/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/assets/lab/results/loaded-crawler/loaded-crawler.png"
+            },
+            "captured_at": "2026-12-02T03:12:49.736Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Recorded summary plot of all336 retained dynamics cases; kg/metres/degrees/seconds, no physical carrying-capacity claim."
+          }
         }
       ]
     },
@@ -4755,10 +5040,10 @@
       "id": "enclosure-service-revision-012",
       "title": "EXP-012: relieve camera and interlevel cable openings",
       "stage": "layout",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:47:00.241351Z",
-      "updated_at": "2026-12-02T02:51:35.196103Z",
+      "updated_at": "2026-12-02T03:16:31.828762Z",
       "question": "Does a preregistered ledge opening remove the two represented cable-zone intersections while preserving hard-part clearance?",
       "outcome": "Executed every frozen CAD case. custom-two-level-service-v2: hard envelopes True, represented keepouts False, allocated mass 412.74390g. STEP, printable-only STL, GLB, native mesh data and dimension SVG preserved. Real installation remains indeterminate.",
       "notebook": "research/notebooks/enclosure-service-revision-012.md",
@@ -4902,9 +5187,19 @@
           "path": "results/packaging-service-v2/summary.json",
           "sha256": "1cb0084c9175cc417536922f2efff478c7b7811b3da1b6abe273efacb2457280",
           "description": "Preserved model output; exact raw evidence, no hardware validation"
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/cad-service-v2.jpg",
+          "sha256": "e710f3b1595df34762e7e71cba528d556adb7adc1ef7b779582a2400aaed8a11",
+          "description": "Selected custom two level service v2 in the committed native viewer; all original failures and unknown installation gates remain in its report."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/capture-manifest.json",
+          "sha256": "75228c5d82cd078ebc709c22d220a4af1d7bcbb3db51c8829c66555c2af97ba4",
+          "description": "Capture source-file/image hashes, timestamp and actual viewed state; later than producing runs"
         }
       ],
-      "metadata_notes": "Executed modeled evidence. Awaiting separately captured actual browser screenshot before terminal publication. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
+      "metadata_notes": "Executed modeled evidence. Actual result figures and separate browser screenshots captured and inspected; image/source hashes and later capture provenance preserved. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
       "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution.",
       "visuals": [
         {
@@ -4916,6 +5211,31 @@
             "results/packaging-service-v2/summary.json",
             "results/packaging-service-v2/run-manifest.json"
           ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/cad-service-v2.jpg",
+          "alt": "Selected custom two level service v2 in the committed native viewer; all original failures and unknown installation gates remain in its report.",
+          "caption": "Selected custom two level service v2 in the committed native viewer; all original failures and unknown installation gates remain in its report.",
+          "raw_artifacts": [
+            "results/packaging-service-v2/run-manifest.json",
+            "results/packaging-service-v2/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/packaging.html"
+            },
+            "captured_at": "2026-12-02T03:12:14.181Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Selected custom two level service v2 in the committed native viewer; all original failures and unknown installation gates remain in its report."
+          }
         }
       ]
     },
@@ -4923,10 +5243,10 @@
       "id": "enclosure-complete-opening-013",
       "title": "EXP-013: apply service openings through completed support geometry",
       "stage": "layout",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-02T02:48:42.696862Z",
-      "updated_at": "2026-12-02T02:51:35.260516Z",
+      "updated_at": "2026-12-02T03:16:31.941347Z",
       "question": "Does cutting declared openings after support ledge creation eliminate the retained service intersections?",
       "outcome": "Executed every frozen CAD case. custom-two-level-service-v3: hard envelopes True, represented keepouts True, allocated mass 412.39846g. STEP, printable-only STL, GLB, native mesh data and dimension SVG preserved. Real installation remains indeterminate.",
       "notebook": "research/notebooks/enclosure-complete-opening-013.md",
@@ -5070,9 +5390,24 @@
           "path": "results/packaging-complete-openings/summary.json",
           "sha256": "07af3a1a859887fa839dc3990af97d78c7475c956c2bf395d91bf84962bdbc27",
           "description": "Preserved model output; exact raw evidence, no hardware validation"
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/cad-service-v3.jpg",
+          "sha256": "26ec7434b85536b05a68f8468e03306a831a0e0b9381d1f60a57eced553ba980",
+          "description": "Selected EXP-013 custom two level service v3, lid/tray hidden, proxies and represented service zones visible; actual native tessellation, not physical fit."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/cad-complete-assembly.jpg",
+          "sha256": "707668974909cea9438d33d306e086d65750030c0df6580518e875439501692a",
+          "description": "EXP-013 native enclosure with lid/tray and all allocated electronics proxies visible. Printed geometry and component allocations only; no actual chassis mount or structural test."
+        },
+        {
+          "path": "results/visual-captures-integrated-20261202/capture-manifest.json",
+          "sha256": "75228c5d82cd078ebc709c22d220a4af1d7bcbb3db51c8829c66555c2af97ba4",
+          "description": "Capture source-file/image hashes, timestamp and actual viewed state; later than producing runs"
         }
       ],
-      "metadata_notes": "Executed modeled evidence. Awaiting separately captured actual browser screenshot before terminal publication. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
+      "metadata_notes": "Executed modeled evidence. Actual result figures and separate browser screenshots captured and inspected; image/source hashes and later capture provenance preserved. Original execution source/version preserved. Later capture and plotting do not establish physical hardware capability.",
       "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution.",
       "visuals": [
         {
@@ -5084,6 +5419,56 @@
             "results/packaging-complete-openings/summary.json",
             "results/packaging-complete-openings/run-manifest.json"
           ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/cad-service-v3.jpg",
+          "alt": "Selected EXP-013 custom two level service v3, lid/tray hidden, proxies and represented service zones visible; actual native tessellation, not physical fit.",
+          "caption": "Selected EXP-013 custom two level service v3, lid/tray hidden, proxies and represented service zones visible; actual native tessellation, not physical fit.",
+          "raw_artifacts": [
+            "results/packaging-complete-openings/run-manifest.json",
+            "results/packaging-complete-openings/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/packaging.html"
+            },
+            "captured_at": "2026-12-02T03:12:13.787Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "Selected EXP-013 custom two level service v3, lid/tray hidden, proxies and represented service zones visible; actual native tessellation, not physical fit."
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/visual-captures-integrated-20261202/cad-complete-assembly.jpg",
+          "alt": "EXP-013 native enclosure with lid/tray and all allocated electronics proxies visible. Printed geometry and component allocations only; no actual chassis mount or structural test.",
+          "caption": "EXP-013 native enclosure with lid/tray and all allocated electronics proxies visible. Printed geometry and component allocations only; no actual chassis mount or structural test.",
+          "raw_artifacts": [
+            "results/packaging-complete-openings/run-manifest.json",
+            "results/packaging-complete-openings/summary.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-docs",
+              "commit": "9ee08ec84aee272f6da3ef1a01d634af2f3975d4",
+              "path": "engineering/packaging.html"
+            },
+            "captured_at": "2026-12-02T03:12:14.950Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser screenshot API",
+              "version": null,
+              "unknown_reason": "Capture API exposes neither browser-engine version nor screenshot API version"
+            },
+            "context": "EXP-013 native enclosure with lid/tray and all allocated electronics proxies visible. Printed geometry and component allocations only; no actual chassis mount or structural test."
+          }
         }
       ]
     }
@@ -5376,6 +5761,24 @@
       "to": "enclosure-complete-opening-013",
       "relation": "informs",
       "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "pi-lifecycle-002",
+      "to": "integrated-electronics-009",
+      "relation": "informs",
+      "rationale": "This earlier proposed protocol informed the integrated model scope; the standalone planned experiment has not thereby executed."
+    },
+    {
+      "from": "gnss-uart-breadboard-003",
+      "to": "integrated-electronics-009",
+      "relation": "informs",
+      "rationale": "This earlier proposed protocol informed the integrated model scope; the standalone planned experiment has not thereby executed."
+    },
+    {
+      "from": "controller-power-layout-007",
+      "to": "integrated-electronics-009",
+      "relation": "informs",
+      "rationale": "This earlier proposed protocol informed the integrated model scope; the standalone planned experiment has not thereby executed."
     }
   ]
 }
