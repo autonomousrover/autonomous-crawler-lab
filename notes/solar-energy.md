@@ -1,6 +1,6 @@
 # Solar energy and duty-cycle experiment
 
-Stage `solar-energy-016` is prepared for registration. The 127 preregistered cases have **not executed**. Eleven synthetic limiting/conservation tests pass after observing the missing implementation and moving-load override failures. This report will receive actual outcomes only after the integration owner commits the protocol and source.
+Stage `solar-energy-016` executed all127 preregistered cases on2026-12-02 after registration commit `2452f284deb488ef27f17609d10505569e73e054`. Eleven synthetic limiting/conservation tests passed after observing the missing implementation and moving-load override failures. These are model results with assumed loads, not measured vehicle performance.
 
 ## Question and method
 
@@ -32,3 +32,30 @@ MPLCONFIGDIR=/private/tmp/crawler-solar-mpl /private/tmp/crawler-execution-venv/
 ```
 
 Expected artifacts are compressed per-case raw CSVs, exact inputs, summary, a plotted comparison, standalone offline HTML replay and a manifest with actual UTC times, commits, exact Python/NumPy/Matplotlib versions and SHA-256 source/input/artifact hashes. The HTML consumes actual recorded traces and never re-executes the simulation. A separate actual browser screenshot with capture provenance remains required before publication and will be owned by the integration/visual recorder.
+
+
+## Executed results
+
+The run completed at2026-12-02T20:19:16.758053+00:00 with Python3.11.15, NumPy2.4.6 and Matplotlib3.11.2. The actual source/input/output identities, start/end times, command and package/platform versions are retained in [manifest.json](../results/solar-energy/manifest.json). The environment emitted nonfatal font-cache warnings before rendering; the command exited0 and the resulting figure was visually inspected. No source or protocol changed after registration.
+
+**Eighteen of127 schedules had no modeled unmet demand over24hours;109 retained failures.** These cases are a sensitivity grid, not weighted probabilities. Only8 of the18 complete schedules ended with combined battery-plus-reserve energy at least as high as they started; several are deliberately repeated charge-profile comparisons. Ending with no unmet demand is therefore weaker than daily replenishment. Every awake-overnight case exhausted available energy. No-panel cases all ran short. All365,760 recorded timesteps satisfied battery1.11–5.55Wh and reserve0–0.04375Wh bounds. The largest absolute raw-source energy-ledger residual was7.958078640513122e-13Wh, below the preregistered1e-8Wh criterion. All131 artifact hashes in the manifest were independently verified after the run.
+
+For the low-duty comparison below, the proposed controller sleeps overnight, daytime motion uses6W at2%duty, Pi remains off, peak synthetic irradiance is800W/m² and orientation/temperature factors are0.85/0.92. Requested main load is5.3928Wh per24hours.
+
+| Panel/case | Raw solar Wh | First unmet demand, hours after midnight | Unmet Wh | Final battery Wh |
+|---|---:|---:|---:|---:|
+| No panel |0|11.5167|2.87446|1.11000|
+| P126, hypothetical charging |10.56210|None|numerical zero|4.78149|
+| P105, hypothetical charging |23.80058|None|numerical zero|5.02541|
+| P126, OEM-unknown charging inhibited |10.56210|None|numerical zero|1.73451|
+| P105, OEM-unknown charging inhibited |23.80058|None|numerical zero|2.57200|
+
+The inhibited cases can use sunlight directly while keeping battery charging disabled, so they complete this one-day low-duty schedule by spending initial stored energy. Their lower final charge does not support repeated-day autonomy. The hypothetical0.15A and0.375A caps produce identical final states in this low-duty comparison because load availability/capacity curtailment dominate; this does not establish interchangeable charger settings or safe pack charge current.
+
+At10% daytime motion,20W moving demand and periodic Pi operation, requested main energy is35.51533Wh. P126 first records unmet demand at6.75h and accumulates25.97425Wh unmet; P105 first records it at6.76667h and accumulates17.67564Wh unmet. More solar postpones or reduces an energy deficit, but neither small panel supports that declared schedule.
+
+In the complete low-duty cases the reserve receives0.1397167Wh in total: its initial charge plus repeated replenishment of explicit leakage/balance demand. Final stored reserve energy is0.04375Wh; that energy was paid for by the sources. Initial empty-bank readiness and detailed5-second shutdown voltage/current behavior remain the separate power-path study's responsibility.
+
+The actual raw traces are127 `.csv.gz` files under `results/solar-energy/`. The [comparison figure](../results/solar-energy/energy-comparison.png) plots stored SOC and cumulative unmet demand; the [offline interactive viewer](../results/solar-energy/index.html) selects every recorded case and displays actual trace samples. It is a replay, not another experiment. A separate browser screenshot/capture metadata remains a publication gate assigned to the visual/integration owner.
+
+These outcomes support investigation of coordinated sleep, short motion duty and solar recharge scheduling. They do not calibrate the loads to the full-weight physics experiment, prove repeated operation through seasonal weather/shade, qualify the charger/BMS or authorize unattended charging of the OEM hobby pack.
