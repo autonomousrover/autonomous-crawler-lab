@@ -10784,6 +10784,78 @@
           }
         }
       ]
+    },
+    {
+      "id": "solar-service-revision-023",
+      "title": "Correct panel orientation, routed leads and elevated camera assembly",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:52:55.517414Z",
+      "updated_at": "2026-12-02T20:52:55.517414Z",
+      "question": "Can upward-facing panels, coiled connected PV leads, a compact sky-view antenna and a folding central camera mast be packaged without wheel interference?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-service-revision-023.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-mast-dynamics-024",
+      "title": "Full revised solar assembly with elevated and folded camera dynamics",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:52:55.936156Z",
+      "updated_at": "2026-12-02T20:52:55.936156Z",
+      "question": "How do corrected installation geometry, new antenna mass and mast pose affect loaded hills, obstacles and cross slopes?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-mast-dynamics-024.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-revision-decision-025",
+      "title": "Revised solar, antenna and camera feasibility decision",
+      "stage": "decision",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:52:56.415748Z",
+      "updated_at": "2026-12-02T20:52:56.415748Z",
+      "question": "Which geometry, energy and motion gates remain after the user-requested service and camera revision?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-revision-decision-025.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "solar-revised-energy-026",
+      "title": "Daily energy with the compact active GPS antenna",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-02T20:52:56.997385Z",
+      "updated_at": "2026-12-02T20:52:56.997385Z",
+      "question": "How does the candidate active antenna current change the prior solar duty-cycle sensitivity?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/solar-revised-energy-026.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -11170,6 +11242,30 @@
       "to": "solar-feasibility-022",
       "relation": "superseded_by",
       "rationale": "Later controls require a new chronological decision, preserving the originalplan."
+    },
+    {
+      "from": "solar-feasibility-022",
+      "to": "solar-service-revision-023",
+      "relation": "informs",
+      "rationale": "User identified underside-up panel and requested routed cable, compact stalk antenna, centered elevated camera and future rear-camera provision; retain old revision as historical evidence."
+    },
+    {
+      "from": "solar-service-revision-023",
+      "to": "solar-mast-dynamics-024",
+      "relation": "informs",
+      "rationale": "Use complete new CAD mass/CG/inertia and physically separated collisions, preserving all cases and old controls."
+    },
+    {
+      "from": "solar-mast-dynamics-024",
+      "to": "solar-revision-decision-025",
+      "relation": "informs",
+      "rationale": "Keep the revised decision distinct from earlier failed or counterfactual studies."
+    },
+    {
+      "from": "solar-revision-decision-025",
+      "to": "solar-revised-energy-026",
+      "relation": "informs",
+      "rationale": "Preregister the changed nominal antenna-current budget; final decision must consume the result in a later chronological checkpoint if needed."
     }
   ]
 }

@@ -14,6 +14,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 ID = re.compile(r'[a-z][a-z0-9-]{0,79}')
 ACTUAL = {'running', 'completed', 'failed', 'superseded'}
+DISPLAY_OPTIONAL = ('scope_label', 'results_page')
 
 
 def require(condition, message):
@@ -85,16 +86,31 @@ def executed(node):
 
 def presentation(root, cards):
     """Stable display identity; a frozen replay may relocate without changing source."""
+    root = Path(root).resolve()
     result = []
     for card in cards:
         viewer = card['interactive']
         source(viewer['source'])
         digest = viewer.get('sha256') or hashlib.sha256(local(root, viewer['path']).read_bytes()).hexdigest()
         require(re.fullmatch(r'[a-f0-9]{64}', digest), 'Invalid viewer fingerprint')
+        for field in DISPLAY_OPTIONAL:
+            require(card.get(field) is None or (isinstance(card[field], str) and card[field].strip()), 'Invalid display field: ' + field)
         result.append({key: copy.deepcopy(card[key]) for key in
                        ['node_id', 'title', 'caption', 'why_featured', 'preview', 'experiment_page']}
+                      | {field: copy.deepcopy(card.get(field)) for field in DISPLAY_OPTIONAL}
                       | {'interactive': {'source': copy.deepcopy(viewer['source']), 'sha256': digest}})
     return result
+
+
+def edition_presentation(root, edition):
+    """Recover omitted legacy display fields only from immutable frozen cards."""
+    cards = copy.deepcopy(edition.get('presentation', edition['cards']))
+    frozen = {card['node_id']: card for card in edition['cards']}
+    for card in cards:
+        for field in DISPLAY_OPTIONAL:
+            if field not in card and field in frozen[card['node_id']]:
+                card[field] = copy.deepcopy(frozen[card['node_id']][field])
+    return presentation(root, cards)
 
 
 def fingerprint(cards):
@@ -118,6 +134,8 @@ def plan_publication(root, proposal):
         artifact(root, card['preview'])
         require(any(a['path'] == card['preview']['path'] and a['sha256'] == card['preview']['sha256'] for a in node['artifacts']), 'Preview must be registered experiment evidence')
         local(root, card['experiment_page'])
+        if card.get('results_page') is not None:
+            local(root, card['results_page'])
         viewer = local(root, card['interactive']['path'])
         if card['interactive'].get('sha256'):
             artifact(root, card['interactive'])
@@ -128,11 +146,11 @@ def plan_publication(root, proposal):
     changed = []
     if [c['node_id'] for c in outgoing] != [c['node_id'] for c in proposed]:
         changed.append('selection-or-order')
-    for field in ['title', 'caption', 'why_featured', 'preview', 'experiment_page', 'interactive']:
+    for field in ['title', 'caption', 'why_featured', 'preview', 'experiment_page', 'scope_label', 'results_page', 'interactive']:
         if [c[field] for c in outgoing] != [c[field] for c in proposed]:
             changed.append(field)
     preserved = next((e for e in editions if e['id'] == current['edition_id']
-                      and presentation(root, e.get('presentation', e['cards'])) == outgoing), None)
+                      and edition_presentation(root, e) == outgoing), None)
     required = []
     seen = set()
     for publication in proposal['publication_experiments']:
@@ -202,9 +220,14 @@ def edition_valid(root, edition, nodes, previous):
     if edition.get('publication_status') == 'confirmed':
         require(edition['published_at'] is not None, 'Confirmed publication needs publication time')
     if 'presentation' in edition:
-        require(presentation(root, edition['presentation']) == edition['presentation'], 'Noncanonical presentation fingerprint')
+        canonical = presentation(root, edition['presentation'])
+        for normalized, stored in zip(canonical, edition['presentation']):
+            for field in DISPLAY_OPTIONAL:
+                if field not in stored:
+                    normalized.pop(field)
+        require(canonical == edition['presentation'], 'Noncanonical presentation fingerprint')
         require([c['node_id'] for c in edition['presentation']] == [c['node_id'] for c in edition['cards']], 'Presentation selection differs from archive')
-        displayed = copy.deepcopy(edition['presentation'])
+        displayed = edition_presentation(root, edition)
         archived = presentation(root, edition['cards'])
         for display, replay in zip(displayed, archived):
             display['preview'].pop('path', None)
@@ -241,6 +264,8 @@ def edition_valid(root, edition, nodes, previous):
         original = next((c['preview'] for c in edition.get('presentation', []) if c['node_id'] == card['node_id']), card['preview'])
         require(any(a['path'] == original['path'] and a['sha256'] == card['preview']['sha256'] for a in frozen['artifacts']), 'Preview must be registered experiment evidence')
         local(root, card['experiment_page'])
+        if card.get('results_page') is not None:
+            local(root, card['results_page'])
         local(root, card['interactive']['path'])
         source(card['interactive']['source'])
         artifact(root, card['interactive'])

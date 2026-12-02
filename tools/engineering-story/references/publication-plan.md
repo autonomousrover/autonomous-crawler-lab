@@ -72,7 +72,10 @@ The plan emits `proposed_fingerprint`, `current_fingerprint`, `changed_fields`,
 `blockers`, `ready`, `state: prepared`, and `published: false`.
 
 Display identity includes ordered experiment IDs, titles, captions, selection
-rationales, preview path/hash, notebook route and pinned interactive source/hash.
+rationales, evidence `scope_label`, `results_page` destination, preview path/hash,
+notebook route and pinned interactive source/hash. Missing optional scope/result
+fields are explicit JSON nulls, never an invented label or notebook-route fallback.
+The current site adapter's visible claim/link fields must all be represented.
 It excludes live registry metadata and local viewer replay path, so relocating a
 byte-identical viewer with the same pinned source does not invent a presentation
 change. Different pinned source/content still changes identity. Explicit viewer
@@ -92,7 +95,14 @@ in the confirmed edition draft. `record` canonicalizes them, verifies identical
 card IDs/order/claims, preview content and pinned viewer source/content against
 the archived cards, and preserves original preview path identity. Only replay
 viewer paths and archived preview paths may differ. Existing editions without
-this optional field derive display identity from their frozen cards. Archive
+this optional field derive display identity from their frozen cards. For older
+canonical presentation dictionaries that omitted scope/result fields, use
+`edition_presentation(root, edition)`: it recovers each absent field only from
+that edition's immutable frozen cards. If neither record contains it, the value
+stays null. An explicit stored null is not replaced with a known value. This
+normalization changes no stored bytes and never relaxes viewer source/hash checks.
+Site adapters must use `edition_presentation` when matching archived identities,
+rather than passing a stored legacy dictionary directly to `presentation`. Archive
 capture/dependency closure remains the site's responsibility; the helper validates
 declared hashes rather than inferring whether HTML or a claim was truly published.
 

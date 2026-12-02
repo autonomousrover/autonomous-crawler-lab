@@ -98,7 +98,10 @@ Known publication dates must remain ordered even across unknown-date imports.
 Each card has `node_id`, `title`, `caption`, `why_featured`, `preview` as
 `{path, sha256}`, `experiment_page` as local canonical notebook/results HTML,
 and `interactive` as `{path, source}`. The interactive source uses the same
-repository/commit/path shape. Explain modeling/measurement scope and actual
+repository/commit/path shape. Site-rendered `scope_label` and `results_page` are
+optional display metadata included in fingerprints; missing legacy values remain
+explicitly unknown rather than inferred. Declared result destinations must exist.
+Explain modeling/measurement scope and actual
 finding in the caption; render scope/status from the frozen experiment metadata.
 The preview must be one of that experiment's registered hashed artifacts.
 `record` freezes the whole experiment record and software catalog and adds the
