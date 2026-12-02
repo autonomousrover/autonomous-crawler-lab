@@ -1,0 +1,45 @@
+{
+  "audited_utc": "2026-12-02T21:04:58.106877+00:00",
+  "registration": "0968301dc845d7f25a7bc9d1ba5c6fefe4f0826c",
+  "check": "All assertions passed; no simulation was re-executed",
+  "source_manifest_sha256": "0d6ff40962ceb25caadfe8d5442485020b65e30cc4c9b323b1ad6b554fa3c19b",
+  "verification_source_sha256": "270c3f27f806d564f7618f0b638545e11cc4f5022ccafa649c15306c57d488e6",
+  "original_manifest_sha256": "98754ff3274f3b7f2888ad5648bfe3c9e8045ccb209fc4a68e1bb76e406fb8bf",
+  "output_artifact_hashes_verified": 143,
+  "input_hashes_and_registered_bytes_verified": 6,
+  "source_hashes_and_registered_bytes_verified": 27,
+  "cases_verified": 139,
+  "rows_verified": 400320,
+  "storage_bounds_verified": true,
+  "max_per_step_ledger_residual_wh": 1.2108369862318114e-15,
+  "max_full_run_ledger_residual_wh": 8.633094239485217e-13,
+  "max_nominal_requested_energy_increment_error_wh": 1.311395436687235e-12,
+  "grouped_case_counts": [
+    {
+      "antenna_increment_w": 0.033,
+      "cases": 6,
+      "complete": 4,
+      "unmet_demand": 2,
+      "complete_nondepleting": 2
+    },
+    {
+      "antenna_increment_w": 0.066,
+      "cases": 127,
+      "complete": 17,
+      "unmet_demand": 110,
+      "complete_nondepleting": 8
+    },
+    {
+      "antenna_increment_w": 0.1,
+      "cases": 6,
+      "complete": 4,
+      "unmet_demand": 2,
+      "complete_nondepleting": 2
+    }
+  ],
+  "lost_nominal_completions": [
+    "revised-P126-poor-orientation"
+  ],
+  "actual_execution_command": "/private/tmp/crawler-execution-venv/bin/python experiments/solar_revision_energy.py --registered-commit 0968301dc845d7f25a7bc9d1ba5c6fefe4f0826c --output results/solar-revised-energy",
+  "verification_command": "/private/tmp/crawler-execution-venv/bin/python results/solar-revised-energy/verify-results.py"
+}
