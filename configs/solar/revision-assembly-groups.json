@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "battery",
+      "size": [
+        80,
+        40,
+        25
+      ],
+      "min": [
+        6,
+        6,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance",
+      "note": "80x40x25mm provisional source assumption, actual OEM dimensions unmeasured"
+    },
+    {
+      "id": "charger",
+      "size": [
+        60,
+        40,
+        18
+      ],
+      "min": [
+        92,
+        6,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "bms",
+      "size": [
+        26,
+        45,
+        15
+      ],
+      "min": [
+        158,
+        6,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "compute-reserve-bank",
+      "size": [
+        70,
+        40,
+        35
+      ],
+      "min": [
+        6,
+        57,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance",
+      "note": "8 upright Eaton10F cells in2S4P;31.5mm native cell height requires35mm installed height; replaces inadequate25mm assumption"
+    },
+    {
+      "id": "compute-reserve",
+      "size": [
+        70,
+        45,
+        15
+      ],
+      "min": [
+        82,
+        57,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "pi",
+      "size": [
+        70,
+        35,
+        15
+      ],
+      "min": [
+        6,
+        6,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "esp32",
+      "size": [
+        75,
+        30,
+        20
+      ],
+      "min": [
+        98,
+        88,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "carrier",
+      "size": [
+        80,
+        55,
+        18
+      ],
+      "min": [
+        6,
+        48,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "gnss",
+      "size": [
+        47,
+        34,
+        15
+      ],
+      "min": [
+        92,
+        46,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "pv-harness",
+      "size": [
+        30,
+        24,
+        15
+      ],
+      "min": [
+        154,
+        100,
+        5
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "mount-hardware",
+      "size": [
+        60,
+        15,
+        12
+      ],
+      "min": [
+        100,
+        6,
+        49
+      ],
+      "allocation_basis": "unmeasured installed envelope including assembly allowance"
+    },
+    {
+      "id": "camera",
+      "size": [
+        16,
+        30,
+        30
+      ],
+      "min": [
+        87,
+        50,
+        185
+      ],
+      "allocation_basis": "frozen envelope/routing assumption",
+      "external": true
+    },
+    {
+      "id": "pv-panel",
+      "size": [
+        136,
+        112,
+        8.1
+      ],
+      "min": [
+        27,
+        9,
+        103.9
+      ],
+      "allocation_basis": "frozen envelope/routing assumption",
+      "external": true
+    },
+    {
+      "id": "gnss-antenna",
+      "size": [
+        18.5,
+        18.5,
+        41.85
+      ],
+      "min": [
+        170.75,
+        129.75,
+        118
+      ],
+      "allocation_basis": "frozen envelope/routing assumption",
+      "external": true,
+      "source": "Maxtena100-00028-07;10.6gtypical;18.5diameter38body+3.85SMA"
+    },
+    {
+      "id": "gnss-coax",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "allocation_basis": "frozen envelope/routing assumption",
+      "external": true
+    },
+    {
+      "id": "camera-cable",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "allocation_basis": "frozen envelope/routing assumption",
+      "external": true
+    },
+    {
+      "id": "gnss-bulkhead",
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "min": [
+        176,
+        135,
+        110
+      ],
+      "allocation_basis": "frozen envelope/routing assumption",
+      "external": true
+    },
+    {
+      "id": "camera-hinge-hardware",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "allocation_basis": "frozen envelope/routing assumption",
+      "external": true
+    }
+  ],
+  "mass_policy": "Input row totals once; PETG/CF derived separately. Empty rear bracket only, no secondcamera.",
+  "design_notes": [
+    "GNSS SMA allocated toward-Y; installed orientation unmeasured.",
+    "CF tubeOD4ID3mm, density1.6g/cm3;1.4/1.8 sensitivity. PETG1.27g/cm3.",
+    "Antenna groundplane,bias gain,EMI/weather validation open."
+  ]
+}
