@@ -1,5 +1,12 @@
 # Engineering experiments
 
+For milestone classification or optional epics/stories, use Engineering Story.
+The authoritative combined-project hierarchy is in the sibling documentation
+checkout at `../autonomous-crawler/research/hierarchy.json` (GitHub repository
+`pwdel/autonomous-crawler-docs`). Associate new lab evidence there after syncing;
+keep lab execution status separate from product/system acceptance. One integration
+owner maintains the hierarchy; avoid a parallel milestone copy in this lab.
+
 For research planning, recording, graph updates or publication, start with
 `research/README.md`, `research/registry.json` and `research/roadmap.md`; use the
 installed `research-workflow` skills and the project roles in `.codex/agents/`.

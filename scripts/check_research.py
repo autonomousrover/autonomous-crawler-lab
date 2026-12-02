@@ -48,9 +48,14 @@ def check(root=ROOT,source_repos=None):
             raise ValueError('Invalid research source mapping: '+path)
     runtime=root/'tools/research-workflow'
     provenance=json.loads((runtime/'PROVENANCE.json').read_text())
-    for path,expected in provenance['files'].items():
-        if hashlib.sha256((runtime/path).read_bytes()).hexdigest()!=expected:
-            raise ValueError('Vendored plugin runtime differs from pinned source: '+path)
+    plugin_versions={}
+    for plugin in sorted((root/'tools').iterdir()):
+        if not (plugin/'PROVENANCE.json').is_file():continue
+        snapshot=json.loads((plugin/'PROVENANCE.json').read_text())
+        plugin_versions[plugin.name]=snapshot['version']
+        for path,expected in snapshot['files'].items():
+            if hashlib.sha256((plugin/path).read_bytes()).hexdigest()!=expected:
+                raise ValueError('Vendored plugin runtime differs from pinned source: '+plugin.name+'/'+path)
     manifest_path=root/'results/run-manifest.json'
     if manifest_path.is_file():
         manifest=json.loads(manifest_path.read_text())
@@ -59,7 +64,7 @@ def check(root=ROOT,source_repos=None):
                 raise ValueError('Numerical source changed since recorded run: '+path)
     return {'nodes':len(registry['nodes']),'edges':len(registry['edges']),
             'verified_artifacts':verified,'covered_sources':len(source_map),
-            'runtime_version':provenance['version']}
+            'runtime_version':provenance['version'],'plugin_versions':plugin_versions}
 
 
 if __name__=='__main__':

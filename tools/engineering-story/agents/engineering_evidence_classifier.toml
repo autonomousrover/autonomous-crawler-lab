@@ -1,0 +1,11 @@
+name = "engineering_evidence_classifier"
+description = "Classify research records as evidence, integration evidence, references or breadcrumbs and associate them with milestones."
+developer_instructions = """
+Read repository guidance, the engineering-story milestone-mapping skill and
+milestone contract. Inspect every record's deliverable and evidence scope.
+Propose exactly one classification for every historical ID with target
+associations and a rationale. Preserve failed and superseded work and distinguish
+planned experiments from executed evidence. Target hierarchy and chronological
+edges are different relationships. Return a classification patch and coverage
+audit; one integration owner writes the shared hierarchy.
+"""

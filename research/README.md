@@ -57,3 +57,12 @@ agent definitions live in `.codex/agents/`; a project config enables the plugin.
 `tools/research-workflow/PROVENANCE.json` pins the vendored standard-library runtime
 to its private marketplace commit so public CI needs no marketplace credential.
 Only one integration owner writes the shared registry/event ledger at a time.
+# System milestones
+
+The combined project's authoritative milestone overlay lives in the documentation
+repository: `../autonomous-crawler/research/hierarchy.json`, published at
+https://pwdel.github.io/autonomous-crawler-docs/systems/ . Keep classifications and
+acceptance there after the documentation importer syncs newly committed lab nodes.
+Use Engineering Story's milestone-mapping and optional epic-story-writing skills.
+The local vendored engine is under `tools/engineering-story/`; pass the docs root
+when validating that hierarchy. Lab run completion does not finish a system gate.
