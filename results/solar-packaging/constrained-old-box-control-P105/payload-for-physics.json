@@ -1,0 +1,1151 @@
+{
+  "case_id": "constrained-old-box-control-P105",
+  "nominal_payload_kg": 0.7446234800000002,
+  "conservative_payload_kg": 0.9009184800000001,
+  "payload_com_chassis_m": [
+    -0.007728547721863436,
+    -0.0008709563657595112,
+    0.07356098829975116
+  ],
+  "conservative_payload_com_chassis_m": [
+    -0.005620611867124765,
+    -0.001771200275523256,
+    0.07177561625775508
+  ],
+  "nominal_inertia_kg_m2": [
+    [
+      0.00263373367697583,
+      -3.7557145403762516e-05,
+      -0.00022686431861082887
+    ],
+    [
+      -3.7557145403762516e-05,
+      0.00347666924650103,
+      -0.0005482415141170338
+    ],
+    [
+      -0.00022686431861082887,
+      -0.0005482415141170338,
+      0.003654963616304664
+    ]
+  ],
+  "conservative_inertia_kg_m2": [
+    [
+      0.003031503201131695,
+      -1.6094903162109467e-05,
+      -0.00022308369755496798
+    ],
+    [
+      -1.6094903162109467e-05,
+      0.004161148011654603,
+      -0.0006319985285352402
+    ],
+    [
+      -0.00022308369755496798,
+      -0.0006319985285352402,
+      0.00437105849100728
+    ]
+  ],
+  "inertia_basis": "Approximate uniform group AABB cuboids, native printed COM, parallel-axis aggregation; no measured internal inertia",
+  "collision_boxes": [
+    {
+      "id": "floor",
+      "size_m": [
+        0.125,
+        0.09,
+        0.002
+      ],
+      "center_chassis_m": [
+        -0.0325,
+        -0.02,
+        0.011
+      ]
+    },
+    {
+      "id": "wall-x0",
+      "size_m": [
+        0.002,
+        0.09,
+        0.066
+      ],
+      "center_chassis_m": [
+        -0.094,
+        -0.02,
+        0.045
+      ]
+    },
+    {
+      "id": "wall-x1",
+      "size_m": [
+        0.002,
+        0.09,
+        0.066
+      ],
+      "center_chassis_m": [
+        0.029,
+        -0.02,
+        0.045
+      ]
+    },
+    {
+      "id": "wall-y0",
+      "size_m": [
+        0.121,
+        0.002,
+        0.066
+      ],
+      "center_chassis_m": [
+        -0.0325,
+        -0.064,
+        0.045
+      ]
+    },
+    {
+      "id": "wall-y1",
+      "size_m": [
+        0.121,
+        0.002,
+        0.066
+      ],
+      "center_chassis_m": [
+        -0.0325,
+        0.024,
+        0.045
+      ]
+    },
+    {
+      "id": "lid",
+      "size_m": [
+        0.125,
+        0.09,
+        0.002
+      ],
+      "center_chassis_m": [
+        -0.0325,
+        -0.02,
+        0.079
+      ]
+    },
+    {
+      "id": "tray",
+      "size_m": [
+        0.12,
+        0.085,
+        0.002
+      ],
+      "center_chassis_m": [
+        -0.0325,
+        -0.02,
+        0.049
+      ]
+    },
+    {
+      "id": "tray-ledge-0",
+      "size_m": [
+        0.002,
+        0.086,
+        0.003
+      ],
+      "center_chassis_m": [
+        -0.092,
+        -0.02,
+        0.0465
+      ]
+    },
+    {
+      "id": "tray-ledge-1",
+      "size_m": [
+        0.002,
+        0.086,
+        0.003
+      ],
+      "center_chassis_m": [
+        0.027,
+        -0.02,
+        0.0465
+      ]
+    },
+    {
+      "id": "flange-0",
+      "size_m": [
+        0.013,
+        0.07,
+        0.003
+      ],
+      "center_chassis_m": [
+        -0.1005,
+        -0.02,
+        0.0115
+      ]
+    },
+    {
+      "id": "flange-1",
+      "size_m": [
+        0.013,
+        0.07,
+        0.003
+      ],
+      "center_chassis_m": [
+        0.0355,
+        -0.02,
+        0.0115
+      ]
+    },
+    {
+      "id": "battery",
+      "size_m": [
+        0.08,
+        0.04,
+        0.025
+      ],
+      "center_chassis_m": [
+        -0.049,
+        -0.039,
+        0.0275
+      ]
+    },
+    {
+      "id": "charger",
+      "size_m": [
+        0.06,
+        0.04,
+        0.018
+      ],
+      "center_chassis_m": [
+        0.027,
+        -0.039,
+        0.024
+      ]
+    },
+    {
+      "id": "bms",
+      "size_m": [
+        0.026,
+        0.045,
+        0.015
+      ],
+      "center_chassis_m": [
+        0.076,
+        -0.0365,
+        0.0225
+      ]
+    },
+    {
+      "id": "compute-reserve-bank",
+      "size_m": [
+        0.07,
+        0.04,
+        0.035
+      ],
+      "center_chassis_m": [
+        -0.054,
+        0.012,
+        0.0325
+      ]
+    },
+    {
+      "id": "compute-reserve",
+      "size_m": [
+        0.07,
+        0.045,
+        0.015
+      ],
+      "center_chassis_m": [
+        0.022,
+        0.0145,
+        0.0225
+      ]
+    },
+    {
+      "id": "pi",
+      "size_m": [
+        0.07,
+        0.035,
+        0.015
+      ],
+      "center_chassis_m": [
+        -0.054,
+        -0.0415,
+        0.0665
+      ]
+    },
+    {
+      "id": "esp32",
+      "size_m": [
+        0.075,
+        0.03,
+        0.02
+      ],
+      "center_chassis_m": [
+        0.0405,
+        0.038,
+        0.069
+      ]
+    },
+    {
+      "id": "carrier",
+      "size_m": [
+        0.08,
+        0.055,
+        0.018
+      ],
+      "center_chassis_m": [
+        -0.049,
+        0.0105,
+        0.068
+      ]
+    },
+    {
+      "id": "gnss",
+      "size_m": [
+        0.047,
+        0.034,
+        0.015
+      ],
+      "center_chassis_m": [
+        0.0205,
+        -0.002,
+        0.0665
+      ]
+    },
+    {
+      "id": "pv-harness",
+      "size_m": [
+        0.03,
+        0.025,
+        0.012
+      ],
+      "center_chassis_m": [
+        0.061,
+        -0.0055,
+        0.065
+      ]
+    },
+    {
+      "id": "mount-hardware",
+      "size_m": [
+        0.06,
+        0.015,
+        0.012
+      ],
+      "center_chassis_m": [
+        0.035,
+        -0.0515,
+        0.065
+      ]
+    },
+    {
+      "id": "camera",
+      "size_m": [
+        0.016,
+        0.03,
+        0.03
+      ],
+      "center_chassis_m": [
+        0.105,
+        -0.042,
+        0.07
+      ]
+    },
+    {
+      "id": "gnss-antenna-housing",
+      "size_m": [
+        0.055,
+        0.043,
+        0.022
+      ],
+      "center_chassis_m": [
+        0.0225,
+        0.0815,
+        0.123
+      ]
+    },
+    {
+      "id": "gnss-coax-coil",
+      "size_m": [
+        0.07,
+        0.07,
+        0.012
+      ],
+      "center_chassis_m": [
+        -0.045,
+        0.095,
+        0.118
+      ]
+    },
+    {
+      "id": "pv-panel-solid-0",
+      "size_m": [
+        0.22100000000000003,
+        0.14600000000000005,
+        0.0020000000000000282
+      ],
+      "center_chassis_m": [
+        1.4210854715202004e-17,
+        1.2789769243681802e-16,
+        0.12299999999999998
+      ]
+    },
+    {
+      "id": "pv-panel-solid-1",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.05085,
+        1.1368683772161603e-16,
+        0.12400999999999998
+      ]
+    },
+    {
+      "id": "pv-panel-solid-2",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.030509999999999992,
+        1.1368683772161603e-16,
+        0.12401
+      ]
+    },
+    {
+      "id": "pv-panel-solid-3",
+      "size_m": [
+        0.019340000000000003,
+        0.12500000000000003,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.09152999999999997,
+        1.1368683772161603e-16,
+        0.12401000000000001
+      ]
+    },
+    {
+      "id": "pv-panel-solid-4",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.010169999999999988,
+        1.1368683772161603e-16,
+        0.12401
+      ]
+    },
+    {
+      "id": "pv-panel-solid-5",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.07119,
+        1.1368683772161603e-16,
+        0.12400999999999998
+      ]
+    },
+    {
+      "id": "pv-panel-solid-6",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.030509999999999992,
+        1.1368683772161603e-16,
+        0.12400999999999998
+      ]
+    },
+    {
+      "id": "pv-panel-solid-7",
+      "size_m": [
+        0.019340000000000003,
+        0.12500000000000003,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.05085000000000002,
+        1.1368683772161603e-16,
+        0.12401
+      ]
+    },
+    {
+      "id": "pv-panel-solid-8",
+      "size_m": [
+        0.01934000000000003,
+        0.12500000000000003,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        0.07119,
+        1.1368683772161603e-16,
+        0.12401
+      ]
+    },
+    {
+      "id": "pv-panel-solid-9",
+      "size_m": [
+        0.019340000000000017,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.010169999999999988,
+        1.1368683772161603e-16,
+        0.12401
+      ]
+    },
+    {
+      "id": "pv-panel-solid-10",
+      "size_m": [
+        0.01934000000000003,
+        0.125,
+        2.000000000001023e-05
+      ],
+      "center_chassis_m": [
+        -0.09153,
+        1.1368683772161603e-16,
+        0.12400999999999998
+      ]
+    },
+    {
+      "id": "pv-panel-solid-11",
+      "size_m": [
+        0.22300000000000003,
+        0.14800000000000021,
+        0.0030000000000000283
+      ],
+      "center_chassis_m": [
+        1.4210854715202004e-17,
+        1.1368683772161603e-16,
+        0.12349999999999998
+      ]
+    },
+    {
+      "id": "pv-panel-solid-12",
+      "size_m": [
+        0.030000000200000015,
+        0.030000000199999995,
+        0.0050000696287605
+      ],
+      "center_chassis_m": [
+        0.035,
+        8.149576309800466e-05,
+        0.11950003355863492
+      ]
+    },
+    {
+      "id": "pv-panel-solid-13",
+      "size_m": [
+        0.1,
+        0.003200000000000024,
+        0.0032000000000000028
+      ],
+      "center_chassis_m": [
+        0.095,
+        8.149576309801887e-05,
+        0.12
+      ]
+    },
+    {
+      "id": "pv-panel-solid-14",
+      "size_m": [
+        0.031500000099999995,
+        0.0095,
+        0.0095
+      ],
+      "center_chassis_m": [
+        0.16074999995000003,
+        8.149576309803308e-05,
+        0.12
+      ]
+    },
+    {
+      "id": "pv-panel-solid-15",
+      "size_m": [
+        0.01,
+        0.0011999999999999886,
+        0.0011999999999999886
+      ],
+      "center_chassis_m": [
+        0.04,
+        0.000681495763097999,
+        0.11999999999999998
+      ]
+    },
+    {
+      "id": "pv-panel-solid-16",
+      "size_m": [
+        0.01,
+        0.0011999999999999958,
+        0.0011999999999999886
+      ],
+      "center_chassis_m": [
+        0.04,
+        -0.0005185042369019897,
+        0.11999999999999998
+      ]
+    },
+    {
+      "id": "pv-panel-solid-17",
+      "size_m": [
+        0.005,
+        0.003199999999999996,
+        0.0031999999999999884
+      ],
+      "center_chassis_m": [
+        0.1485,
+        8.149576309803308e-05,
+        0.12
+      ]
+    }
+  ],
+  "group_mass_properties": [
+    {
+      "name": "base",
+      "mass_g": 106.71048000000012,
+      "mass_low_g": 106.71048000000012,
+      "mass_high_g": 106.71048000000012,
+      "com_mm": [
+        62.4999999999999,
+        45.00299914310198,
+        24.004927163667507
+      ],
+      "size_mm": [
+        149.0,
+        90.0,
+        68.0
+      ],
+      "volume_mm3": 84024.00000000009,
+      "basis": "native material volume times declared density exactly once"
+    },
+    {
+      "name": "lid",
+      "mass_g": 28.575,
+      "mass_low_g": 28.575,
+      "mass_high_g": 28.575,
+      "com_mm": [
+        62.5,
+        45.0,
+        69.0
+      ],
+      "size_mm": [
+        125.0,
+        90.0,
+        2.0
+      ],
+      "volume_mm3": 22500.0,
+      "basis": "native material volume times declared density exactly once"
+    },
+    {
+      "name": "tray",
+      "mass_g": 25.908,
+      "mass_low_g": 25.908,
+      "mass_high_g": 25.908,
+      "com_mm": [
+        62.5,
+        45.0,
+        39.0
+      ],
+      "size_mm": [
+        120.0,
+        85.0,
+        2.0
+      ],
+      "volume_mm3": 20400.0,
+      "basis": "native material volume times declared density exactly once"
+    },
+    {
+      "name": "battery",
+      "mass_g": 60,
+      "mass_low_g": 35,
+      "mass_high_g": 80,
+      "com_mm": [
+        46.0,
+        26.0,
+        17.5
+      ],
+      "size_mm": [
+        80,
+        40,
+        25
+      ],
+      "inventory_ids": [
+        "battery"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "charger",
+      "mass_g": 20,
+      "mass_low_g": 14.0,
+      "mass_high_g": 28.0,
+      "com_mm": [
+        122.0,
+        26.0,
+        14.0
+      ],
+      "size_mm": [
+        60,
+        40,
+        18
+      ],
+      "inventory_ids": [
+        "solar-charger"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "bms",
+      "mass_g": 14,
+      "mass_low_g": 9.799999999999999,
+      "mass_high_g": 19.599999999999998,
+      "com_mm": [
+        171.0,
+        28.5,
+        12.5
+      ],
+      "size_mm": [
+        26,
+        45,
+        15
+      ],
+      "inventory_ids": [
+        "cell-protection",
+        "temperature-sensors"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "compute-reserve-bank",
+      "mass_g": 35.0,
+      "mass_low_g": 29.619999999999997,
+      "mass_high_g": 41.32,
+      "com_mm": [
+        41.0,
+        77.0,
+        22.5
+      ],
+      "size_mm": [
+        70,
+        40,
+        35
+      ],
+      "inventory_ids": [
+        "reserve-cells",
+        "reserve-cell-support"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "compute-reserve",
+      "mass_g": 25,
+      "mass_low_g": 17.5,
+      "mass_high_g": 35.0,
+      "com_mm": [
+        117.0,
+        79.5,
+        12.5
+      ],
+      "size_mm": [
+        70,
+        45,
+        15
+      ],
+      "inventory_ids": [
+        "reserve-board"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "pi",
+      "mass_g": 16,
+      "mass_low_g": 8.0,
+      "mass_high_g": 24.0,
+      "com_mm": [
+        41.0,
+        23.5,
+        56.5
+      ],
+      "size_mm": [
+        70,
+        35,
+        15
+      ],
+      "inventory_ids": [
+        "PI1",
+        "SD1",
+        "HDR_PI40"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "esp32",
+      "mass_g": 15,
+      "mass_low_g": 7.5,
+      "mass_high_g": 22.5,
+      "com_mm": [
+        135.5,
+        103.0,
+        59.0
+      ],
+      "size_mm": [
+        75,
+        30,
+        20
+      ],
+      "inventory_ids": [
+        "M1"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "carrier",
+      "mass_g": 44.43000000000001,
+      "mass_low_g": 23.255000000000006,
+      "mass_high_g": 65.60499999999999,
+      "com_mm": [
+        46.0,
+        75.5,
+        58.0
+      ],
+      "size_mm": [
+        80,
+        55,
+        18
+      ],
+      "inventory_ids": [
+        "REG1",
+        "U1",
+        "U2",
+        "U3",
+        "U13",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11",
+        "U12",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "R_OE",
+        "R_Q1",
+        "R_Q1PD",
+        "R_ESCPD",
+        "R_STEERPD",
+        "R_PERMITPD",
+        "R_ONPD",
+        "R_OFFPD",
+        "R_WDIPD",
+        "R_STOPPD",
+        "R_IFPD",
+        "R_ESC",
+        "R_ESCOUTPD",
+        "R_STEER",
+        "R_STEEROUTPD",
+        "R_WDO",
+        "R_CWD",
+        "R_REARM",
+        "R_BUTTON",
+        "C_REARM",
+        "R_PI_OFF",
+        "R_Q2PD",
+        "R_PI_SD",
+        "R_OE_U10",
+        "R_BASE_Q3",
+        "R_BASEPD_Q3",
+        "R_OE_U11",
+        "R_BASE_Q4",
+        "R_BASEPD_Q4",
+        "R_OE_U12",
+        "R_BASE_Q5",
+        "R_BASEPD_Q5",
+        "R_PI_RXIDLE",
+        "R_PI_TXIDLE",
+        "R_HBPD",
+        "R_DONEPD",
+        "R_MR_U6",
+        "R_PU_U6",
+        "R_MR_U7",
+        "R_PU_U7",
+        "R_PGS_TOP",
+        "R_PGS_BOT",
+        "R_EN_SER",
+        "R_EN_PD",
+        "R_OV_TOP",
+        "R_OV_BOT",
+        "R_ILM",
+        "C_DVDT",
+        "R_FLT",
+        "C_EFIN",
+        "C_EFHF",
+        "C_EFOUT",
+        "R_BLEED",
+        "R_SHUNT",
+        "R_INAPLUS",
+        "R_INAMINUS",
+        "C_INAFILT",
+        "R_SDA",
+        "R_SCL",
+        "C_U1",
+        "C_U2",
+        "C_U3",
+        "C_U4",
+        "C_U5",
+        "C_U6",
+        "C_U7",
+        "C_U9",
+        "C_U10",
+        "C_U11",
+        "C_U12",
+        "C_U13",
+        "C_3V3BULK",
+        "C_REG1IN",
+        "C_REG2IN",
+        "S_REARM",
+        "S_RESET",
+        "S_STOP",
+        "F_MAIN",
+        "F_LOGIC",
+        "F_COMPUTE",
+        "F_DRIVE",
+        "J_PACK",
+        "J_PI_PWR",
+        "J_CTRL",
+        "J_AUX",
+        "J_GNSS",
+        "J_ACT",
+        "J_PI",
+        "PCB_POWER",
+        "R_PI_TXIN_PD",
+        "R_PI_HBIN_PD",
+        "R_PI_DONEIN_PD"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "gnss",
+      "mass_g": 20,
+      "mass_low_g": 10.0,
+      "mass_high_g": 30.0,
+      "com_mm": [
+        115.5,
+        63.0,
+        56.5
+      ],
+      "size_mm": [
+        47,
+        34,
+        15
+      ],
+      "inventory_ids": [
+        "GNSS1"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "pv-harness",
+      "mass_g": 46,
+      "mass_low_g": 26.200000000000003,
+      "mass_high_g": 67.4,
+      "com_mm": [
+        156.0,
+        59.5,
+        55.0
+      ],
+      "size_mm": [
+        30,
+        25,
+        12
+      ],
+      "inventory_ids": [
+        "WIRE_SIG",
+        "WIRE_PWR",
+        "pv-branch-harness",
+        "branch-protect"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "mount-hardware",
+      "mass_g": 13,
+      "mass_low_g": 7.5,
+      "mass_high_g": 19.0,
+      "com_mm": [
+        130.0,
+        13.5,
+        55.0
+      ],
+      "size_mm": [
+        60,
+        15,
+        12
+      ],
+      "inventory_ids": [
+        "HW_MOUNT",
+        "solar-fasteners"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "camera",
+      "mass_g": 12,
+      "mass_low_g": 6.0,
+      "mass_high_g": 18.0,
+      "com_mm": [
+        200.0,
+        23.0,
+        60.0
+      ],
+      "size_mm": [
+        16,
+        30,
+        30
+      ],
+      "inventory_ids": [
+        "CAM1",
+        "CBL_CSI"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "gnss-antenna-housing",
+      "mass_g": 45.0,
+      "mass_low_g": 40.5,
+      "mass_high_g": 49.5,
+      "com_mm": [
+        117.5,
+        146.5,
+        113.0
+      ],
+      "size_mm": [
+        55,
+        43,
+        22
+      ],
+      "inventory_ids": [
+        "ANT1"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "gnss-coax-coil",
+      "mass_g": 30.0,
+      "mass_low_g": 27.0,
+      "mass_high_g": 33.0,
+      "com_mm": [
+        50.0,
+        160.0,
+        108.0
+      ],
+      "size_mm": [
+        70,
+        70,
+        12
+      ],
+      "inventory_ids": [
+        "ANT1"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+    },
+    {
+      "name": "pv-panel",
+      "mass_g": 188,
+      "mass_low_g": 169.2,
+      "mass_high_g": 206.8,
+      "com_mm": [
+        95.0,
+        65,
+        113.8
+      ],
+      "size_mm": [
+        223,
+        148,
+        3.6
+      ],
+      "inventory_ids": [
+        "pv-panel-P105"
+      ],
+      "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+      "mass_position_basis": "Entire188g panel+lead manufacturer total allocated at223x148x3.6mm panel bodycenter; cable/connector split unmeasured"
+    }
+  ],
+  "coordinates": {
+    "cad_axes": "+X forward,+Y left,+Z up",
+    "chassis_origin_in_cad_mm": [
+      95,
+      65,
+      -10
+    ],
+    "mounting_pose": "Assumed shell center and deck height, unmeasured actual vehicle"
+  },
+  "hard_envelope_pass": false,
+  "represented_keepouts_pass": false,
+  "installation_status": "indeterminate_real_vehicle",
+  "provenance": {
+    "study_id": "solar-native-cad-001",
+    "commit": "2d35f048e26a71109bb91038ed5b1433399c5ac6",
+    "inputs": [
+      {
+        "path": "configs/solar/cad-protocol.json",
+        "sha256": "8a575283508030afb6b23246ec2e986ce23e5df79238b8e03fbe8a44bfda5cc5"
+      },
+      {
+        "path": "configs/solar/assembly-groups.json",
+        "sha256": "4cc9c6ac0ef46cca5c886b1eb033a97279fa94ed925e1081423d1ee6b811a273"
+      },
+      {
+        "path": "configs/solar/inventory.json",
+        "sha256": "4da223ffc566572a5528e1c634231d2fd31f16f2f039828fa359c5ac37a8bb9d"
+      },
+      {
+        "path": "configs/solar/source-cad/P126_3D.stp",
+        "sha256": "a6aee577dab9c66c5f679ad6f324bc2c45dc0b6d53e6f80dd59b7176f5d505b9"
+      },
+      {
+        "path": "configs/solar/source-cad/P105_3D.stp",
+        "sha256": "831f743c6b58e2dfcb87ec837bc5c392923fef8a57a83069d96f4c5d32b19fe9"
+      },
+      {
+        "path": "experiments/solar_packaging.py",
+        "sha256": "cd9e30dc75fc8ea9b9b520b8eb66ab0204ad6dd8b971d1fa0e5fdf96e82eee67"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "82d828020e95623f580cfe1a498dbd572fe14a472396d4022272661207e3838e"
+      },
+      {
+        "path": "tests/test_solar_packaging.py",
+        "sha256": "9d708af7e8920a2adf0b220a6c36103d0b2905abcfe6873448c421d264098b7b"
+      }
+    ]
+  }
+}

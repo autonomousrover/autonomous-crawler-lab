@@ -4,7 +4,7 @@
 How do nominal and conservative complete solar assemblies change hill, cross-slope and obstacle outcomes?
 
 ## Hypothesis
-Planned: state the predicted outcome and numerical acceptance criteria before running.
+Frozen332-case matrix in configs/solar/dynamics-protocol.json includesunladencontrol, bothpanelvariants andnominal/highcompleteCADpayloads, hills0–30deg, crossslopes±10–30deg, obstacles10–40mm andcombinedinclines. Drive4s then2s zerotorque; uncalibratedtorque0.08Nm/wheel. Retain allfailures; criteria inprotocol/model, positiveprogressaloneinsufficient.
 
 ## Inputs and assumptions
 Planned: record units, measured inputs, manufacturer specifications and modeled assumptions separately.

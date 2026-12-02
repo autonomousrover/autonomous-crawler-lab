@@ -4,7 +4,7 @@
 Can either panel support defined activity schedules with the provisional 2S750mAh pack and conservative losses?
 
 ## Hypothesis
-Planned: state the predicted outcome and numerical acceptance criteria before running.
+Frozen127-case grid in configs/solar/energy-protocol.json. Lowharvest/awake/motion cases mayfail; modeledreplenishment isconditional on hypotheticalqualifiedprofile. Acceptance conservesenergyto1e-8Wh; unknownOEMcharging stays inhibited.
 
 ## Inputs and assumptions
 Planned: record units, measured inputs, manufacturer specifications and modeled assumptions separately.

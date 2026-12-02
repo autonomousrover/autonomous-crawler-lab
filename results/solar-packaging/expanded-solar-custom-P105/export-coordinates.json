@@ -1,0 +1,130 @@
+{
+  "native_step_stl_and_mesh_json": "millimetres,+Zup",
+  "gltf": "metres,+Yup",
+  "gltf_transform_from_cad_mm": "[x,y,z] -> [x/1000,z/1000,-y/1000]",
+  "source": "installed build123d0.13.0export_gltf rotatesX-90degrees and writes Unit.MM",
+  "component_models": "Supplier native panel STEP, other labeled envelope proxies; no unmeasured electronics detailed CAD claim",
+  "keepout_boxes_mm": [
+    {
+      "id": "pi-usb-service",
+      "owner": "pi",
+      "kind": "connector-service",
+      "min": [
+        8,
+        -18,
+        51
+      ],
+      "size": [
+        64,
+        24,
+        15
+      ]
+    },
+    {
+      "id": "battery-disconnect",
+      "owner": "battery",
+      "kind": "disconnect-service",
+      "min": [
+        6,
+        46,
+        5
+      ],
+      "size": [
+        80,
+        8,
+        20
+      ]
+    },
+    {
+      "id": "interlevel-wire",
+      "owner": "pv-harness",
+      "kind": "wire-route",
+      "min": [
+        162,
+        48,
+        26
+      ],
+      "size": [
+        10,
+        12,
+        22
+      ]
+    },
+    {
+      "id": "esp-rf-directional",
+      "owner": "esp32",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "min": [
+        98,
+        118,
+        49
+      ],
+      "size": [
+        75,
+        15,
+        20
+      ]
+    },
+    {
+      "id": "gnss-sma-service",
+      "owner": "gnss",
+      "kind": "coax-plug-bend",
+      "min": [
+        92,
+        80,
+        49
+      ],
+      "size": [
+        47,
+        25,
+        15
+      ]
+    },
+    {
+      "id": "camera-optical",
+      "owner": "camera",
+      "kind": "optical-rectangular-sightline-proxy",
+      "min": [
+        208,
+        3,
+        40
+      ],
+      "size": [
+        100,
+        40,
+        40
+      ]
+    },
+    {
+      "id": "camera-fpc",
+      "owner": "camera",
+      "kind": "FPC-service",
+      "min": [
+        177,
+        8,
+        48
+      ],
+      "size": [
+        15,
+        30,
+        10
+      ]
+    },
+    {
+      "id": "pv-connector",
+      "owner": "pv-panel",
+      "kind": "PV-cable-connector-service",
+      "min": [
+        -225,
+        47,
+        110
+      ],
+      "size": [
+        30,
+        30,
+        20
+      ]
+    }
+  ],
+  "physics_collision_policy": "Separate conservative wall/floor/lid/tray/group boxes; wall ports and slots remain filled in collision approximation; no full assembly airspace cube"
+}

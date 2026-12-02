@@ -1,0 +1,4035 @@
+{
+  "case_id": "expanded-solar-custom-P126",
+  "status": "executed_model_geometry",
+  "component_representation": "Supplier native panel STEP; other groups are labeled installed-envelope allocations",
+  "native_source_checks": [
+    {
+      "id": "pv-panel",
+      "source_path": "/Users/patrick/Documents/ChatGPT/Autonomous Vehicle/autonomous-crawler-lab/configs/solar/source-cad/P126_3D.stp",
+      "sha256": "a6aee577dab9c66c5f679ad6f324bc2c45dc0b6d53e6f80dd59b7176f5d505b9",
+      "raw_bounds_mm": {
+        "min": [
+          -64.96074343472723,
+          0.016438743844629844,
+          -57.4558857959494
+        ],
+        "size": [
+          112.00000000000007,
+          9.850000099999999,
+          363.8047131352654
+        ]
+      },
+      "native_size_mm": [
+        363.80471313526544,
+        112.00000000000006,
+        9.850000100000038
+      ],
+      "datasheet_size_mm": [
+        136,
+        112,
+        3.1
+      ],
+      "matches_datasheet_within_0_1_mm": false,
+      "policy": "Native STEP is never scaled; datasheet mass is independent of homogeneous STEP volume",
+      "native_body_solid_bounds_mm": {
+        "min": [
+          17.80471313526541,
+          8.999999999999993,
+          112.0
+        ],
+        "size": [
+          136.0,
+          112.00000000000003,
+          1.6000000000000227
+        ]
+      },
+      "native_body_note": "One laminate/backplate solid only; full body thickness may span multiple source solids"
+    }
+  ],
+  "hard_clearance_mm": 2,
+  "containment_checks": [
+    {
+      "id": "battery",
+      "inside_with_margin": true
+    },
+    {
+      "id": "charger",
+      "inside_with_margin": true
+    },
+    {
+      "id": "bms",
+      "inside_with_margin": true
+    },
+    {
+      "id": "compute-reserve-bank",
+      "inside_with_margin": true
+    },
+    {
+      "id": "compute-reserve",
+      "inside_with_margin": true
+    },
+    {
+      "id": "pi",
+      "inside_with_margin": true
+    },
+    {
+      "id": "esp32",
+      "inside_with_margin": true
+    },
+    {
+      "id": "carrier",
+      "inside_with_margin": true
+    },
+    {
+      "id": "gnss",
+      "inside_with_margin": true
+    },
+    {
+      "id": "pv-harness",
+      "inside_with_margin": true
+    },
+    {
+      "id": "mount-hardware",
+      "inside_with_margin": true
+    }
+  ],
+  "component_pair_checks": [
+    {
+      "a": "battery",
+      "b": "charger",
+      "gap_mm": 6.0,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "bms",
+      "gap_mm": 72.0,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "compute-reserve-bank",
+      "gap_mm": 11.0,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "compute-reserve",
+      "gap_mm": 11.0,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "pi",
+      "gap_mm": 19.0,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "esp32",
+      "gap_mm": 47.634021455258214,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "carrier",
+      "gap_mm": 19.1049731745428,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "gnss",
+      "gap_mm": 19.924858845171276,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "pv-harness",
+      "gap_mm": 58.19793810780585,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "mount-hardware",
+      "gap_mm": 23.600847442411894,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "camera",
+      "gap_mm": 107.05606008068857,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 106.96261028976434,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "gnss-coax-coil",
+      "gap_mm": 106.88779163215975,
+      "pass": true
+    },
+    {
+      "a": "battery",
+      "b": "pv-panel",
+      "gap_mm": 82.0,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "bms",
+      "gap_mm": 6.0,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "compute-reserve-bank",
+      "gap_mm": 19.4164878389476,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "compute-reserve",
+      "gap_mm": 11.0,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "pi",
+      "gap_mm": 30.528675044947494,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "esp32",
+      "gap_mm": 49.39635614091387,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "carrier",
+      "gap_mm": 26.758176320519304,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "gnss",
+      "gap_mm": 26.0,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "pv-harness",
+      "gap_mm": 26.019223662515376,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "mount-hardware",
+      "gap_mm": 26.0,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "camera",
+      "gap_mm": 45.65084884205331,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 111.72287142747452,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "gnss-coax-coil",
+      "gap_mm": 111.94194924156002,
+      "pass": true
+    },
+    {
+      "a": "charger",
+      "b": "pv-panel",
+      "gap_mm": 89.0,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "compute-reserve-bank",
+      "gap_mm": 82.21921916437786,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "compute-reserve",
+      "gap_mm": 8.48528137423857,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "pi",
+      "gap_mm": 86.97700845625813,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "esp32",
+      "gap_mm": 47.01063709417264,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "carrier",
+      "gap_mm": 77.62087348130012,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "gnss",
+      "gap_mm": 34.66987164671943,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "pv-harness",
+      "gap_mm": 29.0,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "mount-hardware",
+      "gap_mm": 29.0,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "camera",
+      "gap_mm": 26.248809496813376,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 111.2160060422959,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "gnss-coax-coil",
+      "gap_mm": 132.3971298782568,
+      "pass": true
+    },
+    {
+      "a": "bms",
+      "b": "pv-panel",
+      "gap_mm": 92.09560484560278,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "compute-reserve",
+      "gap_mm": 6.0,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "pi",
+      "gap_mm": 18.35755975068582,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "esp32",
+      "gap_mm": 23.769728648009426,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "carrier",
+      "gap_mm": 9.0,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "gnss",
+      "gap_mm": 18.35755975068582,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "pv-harness",
+      "gap_mm": 65.62011886609167,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "mount-hardware",
+      "gap_mm": 44.19275958796871,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "camera",
+      "gap_mm": 117.65202930676547,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 69.45502141674135,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "gnss-coax-coil",
+      "gap_mm": 68.0294054067798,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve-bank",
+      "b": "pv-panel",
+      "gap_mm": 72.0,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "pi",
+      "gap_mm": 33.66006535941367,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "esp32",
+      "gap_mm": 29.0,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "carrier",
+      "gap_mm": 29.0,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "gnss",
+      "gap_mm": 29.0,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "pv-harness",
+      "gap_mm": 29.0,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "mount-hardware",
+      "gap_mm": 46.22769732530488,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "camera",
+      "gap_mm": 50.85272854036448,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 85.16454661418682,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "gnss-coax-coil",
+      "gap_mm": 85.16454661418682,
+      "pass": true
+    },
+    {
+      "a": "compute-reserve",
+      "b": "pv-panel",
+      "gap_mm": 92.0,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "esp32",
+      "gap_mm": 51.894122981316485,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "carrier",
+      "gap_mm": 7.0,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "gnss",
+      "gap_mm": 16.76305461424021,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "pv-harness",
+      "gap_mm": 65.27633568147036,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "mount-hardware",
+      "gap_mm": 24.0,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "camera",
+      "gap_mm": 116.0,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 93.25234581499814,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "gnss-coax-coil",
+      "gap_mm": 92.19544457292888,
+      "pass": true
+    },
+    {
+      "a": "pi",
+      "b": "pv-panel",
+      "gap_mm": 48.0,
+      "pass": true
+    },
+    {
+      "a": "esp32",
+      "b": "carrier",
+      "gap_mm": 12.0,
+      "pass": true
+    },
+    {
+      "a": "esp32",
+      "b": "gnss",
+      "gap_mm": 8.0,
+      "pass": true
+    },
+    {
+      "a": "esp32",
+      "b": "pv-harness",
+      "gap_mm": 16.0,
+      "pass": true
+    },
+    {
+      "a": "esp32",
+      "b": "mount-hardware",
+      "gap_mm": 67.0,
+      "pass": true
+    },
+    {
+      "a": "esp32",
+      "b": "camera",
+      "gap_mm": 53.48831648126533,
+      "pass": true
+    },
+    {
+      "a": "esp32",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 33.734255586866,
+      "pass": true
+    },
+    {
+      "a": "esp32",
+      "b": "gnss-coax-coil",
+      "gap_mm": 36.15245496505044,
+      "pass": true
+    },
+    {
+      "a": "esp32",
+      "b": "pv-panel",
+      "gap_mm": 43.0,
+      "pass": true
+    },
+    {
+      "a": "carrier",
+      "b": "gnss",
+      "gap_mm": 6.0,
+      "pass": true
+    },
+    {
+      "a": "carrier",
+      "b": "pv-harness",
+      "gap_mm": 55.0,
+      "pass": true
+    },
+    {
+      "a": "carrier",
+      "b": "mount-hardware",
+      "gap_mm": 30.4138126514911,
+      "pass": true
+    },
+    {
+      "a": "carrier",
+      "b": "camera",
+      "gap_mm": 106.47065323364932,
+      "pass": true
+    },
+    {
+      "a": "carrier",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 41.53311931459037,
+      "pass": true
+    },
+    {
+      "a": "carrier",
+      "b": "gnss-coax-coil",
+      "gap_mm": 41.340053217188775,
+      "pass": true
+    },
+    {
+      "a": "carrier",
+      "b": "pv-panel",
+      "gap_mm": 45.0,
+      "pass": true
+    },
+    {
+      "a": "gnss",
+      "b": "pv-harness",
+      "gap_mm": 2.0,
+      "pass": true
+    },
+    {
+      "a": "gnss",
+      "b": "mount-hardware",
+      "gap_mm": 25.0,
+      "pass": true
+    },
+    {
+      "a": "gnss",
+      "b": "camera",
+      "gap_mm": 53.600373133029585,
+      "pass": true
+    },
+    {
+      "a": "gnss",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 58.89821729050889,
+      "pass": true
+    },
+    {
+      "a": "gnss",
+      "b": "gnss-coax-coil",
+      "gap_mm": 59.312730505347666,
+      "pass": true
+    },
+    {
+      "a": "gnss",
+      "b": "pv-panel",
+      "gap_mm": 48.0,
+      "pass": true
+    },
+    {
+      "a": "pv-harness",
+      "b": "mount-hardware",
+      "gap_mm": 26.0,
+      "pass": true
+    },
+    {
+      "a": "pv-harness",
+      "b": "camera",
+      "gap_mm": 22.847319317591726,
+      "pass": true
+    },
+    {
+      "a": "pv-harness",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 67.00746227100382,
+      "pass": true
+    },
+    {
+      "a": "pv-harness",
+      "b": "gnss-coax-coil",
+      "gap_mm": 87.3269717784832,
+      "pass": true
+    },
+    {
+      "a": "pv-harness",
+      "b": "pv-panel",
+      "gap_mm": 51.0,
+      "pass": true
+    },
+    {
+      "a": "mount-hardware",
+      "b": "camera",
+      "gap_mm": 32.0,
+      "pass": true
+    },
+    {
+      "a": "mount-hardware",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 111.7899816620434,
+      "pass": true
+    },
+    {
+      "a": "mount-hardware",
+      "b": "gnss-coax-coil",
+      "gap_mm": 112.79184367674819,
+      "pass": true
+    },
+    {
+      "a": "mount-hardware",
+      "b": "pv-panel",
+      "gap_mm": 51.0,
+      "pass": true
+    },
+    {
+      "a": "camera",
+      "b": "gnss-antenna-housing",
+      "gap_mm": 102.50365847129555,
+      "pass": true
+    },
+    {
+      "a": "camera",
+      "b": "gnss-coax-coil",
+      "gap_mm": 140.52401929919313,
+      "pass": true
+    },
+    {
+      "a": "camera",
+      "b": "pv-panel",
+      "gap_mm": 53.17781434658033,
+      "pass": true
+    },
+    {
+      "a": "gnss-antenna-housing",
+      "b": "gnss-coax-coil",
+      "gap_mm": 5.0,
+      "pass": true
+    },
+    {
+      "a": "gnss-antenna-housing",
+      "b": "pv-panel",
+      "gap_mm": 3.999999999999943,
+      "pass": true
+    },
+    {
+      "a": "gnss-coax-coil",
+      "b": "pv-panel",
+      "gap_mm": 3.999999999999943,
+      "pass": true
+    }
+  ],
+  "printed_material_checks": [
+    {
+      "component": "battery",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "battery",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "battery",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "battery",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "battery",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "battery",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "battery",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "charger",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "charger",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "charger",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "charger",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "charger",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "charger",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "charger",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "bms",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "bms",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "bms",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "bms",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "bms",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "bms",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "bms",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve-bank",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve-bank",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve-bank",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve-bank",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve-bank",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve-bank",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve-bank",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "compute-reserve",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pi",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pi",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pi",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pi",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pi",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pi",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pi",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "esp32",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "esp32",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "esp32",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "esp32",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "esp32",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "esp32",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "esp32",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "carrier",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "carrier",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "carrier",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "carrier",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "carrier",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "carrier",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "carrier",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-harness",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-harness",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-harness",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-harness",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-harness",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-harness",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-harness",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "mount-hardware",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "mount-hardware",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "mount-hardware",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "mount-hardware",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "mount-hardware",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "mount-hardware",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "mount-hardware",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "camera",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "camera",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "camera",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "camera",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "camera",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "camera",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "camera",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-antenna-housing",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-antenna-housing",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-antenna-housing",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-antenna-housing",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-antenna-housing",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-antenna-housing",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-antenna-housing",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-coax-coil",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-coax-coil",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-coax-coil",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-coax-coil",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-coax-coil",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-coax-coil",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "gnss-coax-coil",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-panel",
+      "printed_part": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-panel",
+      "printed_part": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-panel",
+      "printed_part": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "component": "pv-panel",
+      "printed_part": "panel-support-1",
+      "intersection_mm3": 2620.9977032300503,
+      "pass": false
+    },
+    {
+      "component": "pv-panel",
+      "printed_part": "panel-support-2",
+      "intersection_mm3": 2128.3445848282113,
+      "pass": false
+    },
+    {
+      "component": "pv-panel",
+      "printed_part": "chassis-mount-1",
+      "intersection_mm3": 0.18253381592141238,
+      "pass": false
+    },
+    {
+      "component": "pv-panel",
+      "printed_part": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    }
+  ],
+  "keepout_checks": [
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "battery",
+      "gap_mm": 21.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "charger",
+      "gap_mm": 34.40930106817051,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "bms",
+      "gap_mm": 91.4166286842826,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "compute-reserve-bank",
+      "gap_mm": 52.172789842982326,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "compute-reserve",
+      "gap_mm": 60.51446108162907,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "esp32",
+      "gap_mm": 86.02325267042627,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "carrier",
+      "gap_mm": 42.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "gnss",
+      "gap_mm": 44.721359549995796,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "pv-harness",
+      "gap_mm": 80.26207074328447,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "mount-hardware",
+      "gap_mm": 28.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "camera",
+      "gap_mm": 120.01666550941998,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "gnss-antenna-housing",
+      "gap_mm": 125.62245022288015,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "gnss-coax-coil",
+      "gap_mm": 124.32618388738553,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "pv-panel",
+      "gap_mm": 46.09772228646444,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pi-usb-service",
+      "kind": "connector-service",
+      "obstacle": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "charger",
+      "gap_mm": 6.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "bms",
+      "gap_mm": 72.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "compute-reserve-bank",
+      "gap_mm": 3.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "compute-reserve",
+      "gap_mm": 3.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "pi",
+      "gap_mm": 24.515301344262525,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "esp32",
+      "gap_mm": 43.31281565541543,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "carrier",
+      "gap_mm": 24.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "gnss",
+      "gap_mm": 24.73863375370596,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "pv-harness",
+      "gap_mm": 60.00833275470999,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "mount-hardware",
+      "gap_mm": 37.376463182061514,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "camera",
+      "gap_mm": 108.16653826391968,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "gnss-antenna-housing",
+      "gap_mm": 104.81412118603103,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "gnss-coax-coil",
+      "gap_mm": 104.7377677822093,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "pv-panel",
+      "gap_mm": 87.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "battery-disconnect",
+      "kind": "disconnect-service",
+      "obstacle": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "battery",
+      "gap_mm": 76.02631123499285,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "charger",
+      "gap_mm": 10.63014581273465,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "bms",
+      "gap_mm": 6.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "compute-reserve-bank",
+      "gap_mm": 86.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "compute-reserve",
+      "gap_mm": 11.661903789690601,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "pi",
+      "gap_mm": 86.2902080192185,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "esp32",
+      "gap_mm": 28.0178514522438,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "carrier",
+      "gap_mm": 76.00657866263946,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "gnss",
+      "gap_mm": 23.021728866442675,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "mount-hardware",
+      "gap_mm": 27.09243436828813,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "camera",
+      "gap_mm": 22.360679774997898,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "gnss-antenna-housing",
+      "gap_mm": 86.1974477580398,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "gnss-coax-coil",
+      "gap_mm": 114.3241006962224,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "pv-panel",
+      "gap_mm": 64.5225753267435,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "interlevel-wire",
+      "kind": "wire-route",
+      "obstacle": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "battery",
+      "gap_mm": 75.4254598925323,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "charger",
+      "gap_mm": 76.55063683601855,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "bms",
+      "gap_mm": 73.00684899377592,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "compute-reserve-bank",
+      "gap_mm": 31.71750305430741,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "compute-reserve",
+      "gap_mm": 33.12099032335839,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "pi",
+      "gap_mm": 80.0812087820857,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "carrier",
+      "gap_mm": 19.209372712298546,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "gnss",
+      "gap_mm": 38.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "pv-harness",
+      "gap_mm": 46.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "mount-hardware",
+      "gap_mm": 97.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "camera",
+      "gap_mm": 82.22530024268686,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "gnss-antenna-housing",
+      "gap_mm": 33.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "gnss-coax-coil",
+      "gap_mm": 35.4682957019364,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "pv-panel",
+      "gap_mm": 43.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "esp-rf-directional",
+      "kind": "RF-directional-proxy-full3Dvalidation-pending",
+      "obstacle": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "battery",
+      "gap_mm": 39.408120990476064,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "charger",
+      "gap_mm": 42.80186911806539,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "bms",
+      "gap_mm": 45.19955751995809,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "compute-reserve-bank",
+      "gap_mm": 18.35755975068582,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "compute-reserve",
+      "gap_mm": 29.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "pi",
+      "gap_mm": 42.15447781671598,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "esp32",
+      "gap_mm": -15,
+      "pass": false
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "carrier",
+      "gap_mm": 6.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "pv-harness",
+      "gap_mm": 8.246211251235321,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "mount-hardware",
+      "gap_mm": 59.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "camera",
+      "gap_mm": 67.62396025078685,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "gnss-antenna-housing",
+      "gap_mm": 42.941821107167776,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "gnss-coax-coil",
+      "gap_mm": 43.508619835614184,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "pv-panel",
+      "gap_mm": 48.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "gnss-sma-service",
+      "kind": "coax-plug-bend",
+      "obstacle": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "battery",
+      "gap_mm": 122.40914998479485,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "charger",
+      "gap_mm": 58.52349955359813,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "bms",
+      "gap_mm": 31.240998703626616,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "compute-reserve-bank",
+      "gap_mm": 132.74034804836094,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "compute-reserve",
+      "gap_mm": 61.09009739720506,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "pi",
+      "gap_mm": 132.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "esp32",
+      "gap_mm": 57.0087712549569,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "carrier",
+      "gap_mm": 122.10241602851272,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "gnss",
+      "gap_mm": 69.06518659932803,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "pv-harness",
+      "gap_mm": 37.21558813185679,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "mount-hardware",
+      "gap_mm": 48.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "gnss-antenna-housing",
+      "gap_mm": 105.72133181151285,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "gnss-coax-coil",
+      "gap_mm": 149.4556790490077,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "pv-panel",
+      "gap_mm": 62.93750168501185,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-optical",
+      "kind": "optical-rectangular-sightline-proxy",
+      "obstacle": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "battery",
+      "gap_mm": 92.76313923105448,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "charger",
+      "gap_mm": 35.35533905932738,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "bms",
+      "gap_mm": 28.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "compute-reserve-bank",
+      "gap_mm": 103.0824912388132,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "compute-reserve",
+      "gap_mm": 42.07136793592526,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "pi",
+      "gap_mm": 101.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "esp32",
+      "gap_mm": 50.15974481593781,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "carrier",
+      "gap_mm": 91.54780172128658,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "gnss",
+      "gap_mm": 38.8329756778952,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "pv-harness",
+      "gap_mm": 10.816653826391969,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "mount-hardware",
+      "gap_mm": 17.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "gnss-antenna-housing",
+      "gap_mm": 102.61091559868278,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "gnss-coax-coil",
+      "gap_mm": 134.04849868610987,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "pv-panel",
+      "gap_mm": 58.77092251051814,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "camera-fpc",
+      "kind": "FPC-service",
+      "obstacle": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "battery",
+      "gap_mm": 216.33769898008993,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "charger",
+      "gap_mm": 299.898316100641,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "bms",
+      "gap_mm": 364.29246492344583,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "compute-reserve-bank",
+      "gap_mm": 212.84031572989173,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "compute-reserve",
+      "gap_mm": 291.2541845192958,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "pi",
+      "gap_mm": 206.2837851116757,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "esp32",
+      "gap_mm": 296.05911571846593,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "carrier",
+      "gap_mm": 205.54804791094466,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "gnss",
+      "gap_mm": 290.66303514551004,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "pv-harness",
+      "gap_mm": 339.5541193977773,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "mount-hardware",
+      "gap_mm": 300.1699518606085,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "camera",
+      "gap_mm": 388.68367601431373,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "gnss-antenna-housing",
+      "gap_mm": 289.01384049903214,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "gnss-coax-coil",
+      "gap_mm": 215.4158768521949,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "base",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "lid",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "tray",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "panel-support-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "panel-support-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "chassis-mount-1",
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "keepout": "pv-connector",
+      "kind": "PV-cable-connector-service",
+      "obstacle": "chassis-mount-2",
+      "intersection_mm3": 0.0,
+      "pass": true
+    }
+  ],
+  "hard_envelope_pass": false,
+  "represented_keepouts_pass": false,
+  "printed_solids_valid": true,
+  "assembly_bounds_mm": {
+    "min": [
+      -209.99999999999997,
+      0.0,
+      -8.0
+    ],
+    "size": [
+      418.0,
+      200.0,
+      132.0
+    ]
+  },
+  "mass_properties": {
+    "entries": [
+      {
+        "name": "base",
+        "mass_g": 213.33968,
+        "mass_low_g": 213.33968,
+        "mass_high_g": 213.33968,
+        "com_mm": [
+          93.87078531288648,
+          63.87567863606034,
+          32.42955281455378
+        ],
+        "size_mm": [
+          214.0,
+          130.0,
+          98.0
+        ],
+        "volume_mm3": 167984.0,
+        "basis": "native material volume times declared density exactly once"
+      },
+      {
+        "name": "lid",
+        "mass_g": 88.4555,
+        "mass_low_g": 88.4555,
+        "mass_high_g": 88.4555,
+        "com_mm": [
+          89.91206030150752,
+          93.34709260588656,
+          99.58147882268486
+        ],
+        "size_mm": [
+          190.0,
+          200.0,
+          4.0
+        ],
+        "volume_mm3": 69650.0,
+        "basis": "native material volume times declared density exactly once"
+      },
+      {
+        "name": "tray",
+        "mass_g": 57.92469999999998,
+        "mass_low_g": 57.92469999999998,
+        "mass_high_g": 57.92469999999998,
+        "com_mm": [
+          94.00372725279543,
+          65.1403201052401,
+          45.00000000000001
+        ],
+        "size_mm": [
+          185.0,
+          125.0,
+          2.0
+        ],
+        "volume_mm3": 45609.999999999985,
+        "basis": "native material volume times declared density exactly once"
+      },
+      {
+        "name": "panel-support-1",
+        "mass_g": 13.655040000000001,
+        "mass_low_g": 13.655040000000001,
+        "mass_high_g": 13.655040000000001,
+        "com_mm": [
+          29.0,
+          64.0,
+          106.0
+        ],
+        "size_mm": [
+          8.0,
+          112.0,
+          12.0
+        ],
+        "volume_mm3": 10752.0,
+        "basis": "native material volume times declared density exactly once"
+      },
+      {
+        "name": "panel-support-2",
+        "mass_g": 13.655040000000001,
+        "mass_low_g": 13.655040000000001,
+        "mass_high_g": 13.655040000000001,
+        "com_mm": [
+          149.0,
+          64.0,
+          106.0
+        ],
+        "size_mm": [
+          8.0,
+          112.0,
+          12.0
+        ],
+        "volume_mm3": 10752.0,
+        "basis": "native material volume times declared density exactly once"
+      },
+      {
+        "name": "chassis-mount-1",
+        "mass_g": 12.273280000000002,
+        "mass_low_g": 12.273280000000002,
+        "mass_high_g": 12.273280000000002,
+        "com_mm": [
+          95.38741721854302,
+          24.0,
+          -4.0298013245033095
+        ],
+        "size_mm": [
+          160.0,
+          8.0,
+          8.0
+        ],
+        "volume_mm3": 9664.0,
+        "basis": "native material volume times declared density exactly once"
+      },
+      {
+        "name": "chassis-mount-2",
+        "mass_g": 12.273280000000002,
+        "mass_low_g": 12.273280000000002,
+        "mass_high_g": 12.273280000000002,
+        "com_mm": [
+          95.38741721854302,
+          106.00000000000001,
+          -4.0298013245033095
+        ],
+        "size_mm": [
+          160.0,
+          8.0,
+          8.0
+        ],
+        "volume_mm3": 9664.0,
+        "basis": "native material volume times declared density exactly once"
+      },
+      {
+        "name": "battery",
+        "mass_g": 60,
+        "mass_low_g": 35,
+        "mass_high_g": 80,
+        "com_mm": [
+          46.0,
+          26.0,
+          17.5
+        ],
+        "size_mm": [
+          80,
+          40,
+          25
+        ],
+        "inventory_ids": [
+          "battery"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "charger",
+        "mass_g": 20,
+        "mass_low_g": 14.0,
+        "mass_high_g": 28.0,
+        "com_mm": [
+          122.0,
+          26.0,
+          14.0
+        ],
+        "size_mm": [
+          60,
+          40,
+          18
+        ],
+        "inventory_ids": [
+          "solar-charger"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "bms",
+        "mass_g": 14,
+        "mass_low_g": 9.799999999999999,
+        "mass_high_g": 19.599999999999998,
+        "com_mm": [
+          171.0,
+          28.5,
+          12.5
+        ],
+        "size_mm": [
+          26,
+          45,
+          15
+        ],
+        "inventory_ids": [
+          "cell-protection",
+          "temperature-sensors"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "compute-reserve-bank",
+        "mass_g": 35.0,
+        "mass_low_g": 29.619999999999997,
+        "mass_high_g": 41.32,
+        "com_mm": [
+          41.0,
+          77.0,
+          22.5
+        ],
+        "size_mm": [
+          70,
+          40,
+          35
+        ],
+        "inventory_ids": [
+          "reserve-cells",
+          "reserve-cell-support"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "compute-reserve",
+        "mass_g": 25,
+        "mass_low_g": 17.5,
+        "mass_high_g": 35.0,
+        "com_mm": [
+          117.0,
+          79.5,
+          12.5
+        ],
+        "size_mm": [
+          70,
+          45,
+          15
+        ],
+        "inventory_ids": [
+          "reserve-board"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "pi",
+        "mass_g": 16,
+        "mass_low_g": 8.0,
+        "mass_high_g": 24.0,
+        "com_mm": [
+          41.0,
+          23.5,
+          56.5
+        ],
+        "size_mm": [
+          70,
+          35,
+          15
+        ],
+        "inventory_ids": [
+          "PI1",
+          "SD1",
+          "HDR_PI40"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "esp32",
+        "mass_g": 15,
+        "mass_low_g": 7.5,
+        "mass_high_g": 22.5,
+        "com_mm": [
+          135.5,
+          103.0,
+          59.0
+        ],
+        "size_mm": [
+          75,
+          30,
+          20
+        ],
+        "inventory_ids": [
+          "M1"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "carrier",
+        "mass_g": 44.43000000000001,
+        "mass_low_g": 23.255000000000006,
+        "mass_high_g": 65.60499999999999,
+        "com_mm": [
+          46.0,
+          75.5,
+          58.0
+        ],
+        "size_mm": [
+          80,
+          55,
+          18
+        ],
+        "inventory_ids": [
+          "REG1",
+          "U1",
+          "U2",
+          "U3",
+          "U13",
+          "U4",
+          "U5",
+          "U6",
+          "U7",
+          "U8",
+          "U9",
+          "U10",
+          "U11",
+          "U12",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "R_OE",
+          "R_Q1",
+          "R_Q1PD",
+          "R_ESCPD",
+          "R_STEERPD",
+          "R_PERMITPD",
+          "R_ONPD",
+          "R_OFFPD",
+          "R_WDIPD",
+          "R_STOPPD",
+          "R_IFPD",
+          "R_ESC",
+          "R_ESCOUTPD",
+          "R_STEER",
+          "R_STEEROUTPD",
+          "R_WDO",
+          "R_CWD",
+          "R_REARM",
+          "R_BUTTON",
+          "C_REARM",
+          "R_PI_OFF",
+          "R_Q2PD",
+          "R_PI_SD",
+          "R_OE_U10",
+          "R_BASE_Q3",
+          "R_BASEPD_Q3",
+          "R_OE_U11",
+          "R_BASE_Q4",
+          "R_BASEPD_Q4",
+          "R_OE_U12",
+          "R_BASE_Q5",
+          "R_BASEPD_Q5",
+          "R_PI_RXIDLE",
+          "R_PI_TXIDLE",
+          "R_HBPD",
+          "R_DONEPD",
+          "R_MR_U6",
+          "R_PU_U6",
+          "R_MR_U7",
+          "R_PU_U7",
+          "R_PGS_TOP",
+          "R_PGS_BOT",
+          "R_EN_SER",
+          "R_EN_PD",
+          "R_OV_TOP",
+          "R_OV_BOT",
+          "R_ILM",
+          "C_DVDT",
+          "R_FLT",
+          "C_EFIN",
+          "C_EFHF",
+          "C_EFOUT",
+          "R_BLEED",
+          "R_SHUNT",
+          "R_INAPLUS",
+          "R_INAMINUS",
+          "C_INAFILT",
+          "R_SDA",
+          "R_SCL",
+          "C_U1",
+          "C_U2",
+          "C_U3",
+          "C_U4",
+          "C_U5",
+          "C_U6",
+          "C_U7",
+          "C_U9",
+          "C_U10",
+          "C_U11",
+          "C_U12",
+          "C_U13",
+          "C_3V3BULK",
+          "C_REG1IN",
+          "C_REG2IN",
+          "S_REARM",
+          "S_RESET",
+          "S_STOP",
+          "F_MAIN",
+          "F_LOGIC",
+          "F_COMPUTE",
+          "F_DRIVE",
+          "J_PACK",
+          "J_PI_PWR",
+          "J_CTRL",
+          "J_AUX",
+          "J_GNSS",
+          "J_ACT",
+          "J_PI",
+          "PCB_POWER",
+          "R_PI_TXIN_PD",
+          "R_PI_HBIN_PD",
+          "R_PI_DONEIN_PD"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "gnss",
+        "mass_g": 20,
+        "mass_low_g": 10.0,
+        "mass_high_g": 30.0,
+        "com_mm": [
+          115.5,
+          63.0,
+          56.5
+        ],
+        "size_mm": [
+          47,
+          34,
+          15
+        ],
+        "inventory_ids": [
+          "GNSS1"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "pv-harness",
+        "mass_g": 46,
+        "mass_low_g": 26.200000000000003,
+        "mass_high_g": 67.4,
+        "com_mm": [
+          156.0,
+          59.5,
+          55.0
+        ],
+        "size_mm": [
+          30,
+          25,
+          12
+        ],
+        "inventory_ids": [
+          "WIRE_SIG",
+          "WIRE_PWR",
+          "pv-branch-harness",
+          "branch-protect"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "mount-hardware",
+        "mass_g": 13,
+        "mass_low_g": 7.5,
+        "mass_high_g": 19.0,
+        "com_mm": [
+          130.0,
+          13.5,
+          55.0
+        ],
+        "size_mm": [
+          60,
+          15,
+          12
+        ],
+        "inventory_ids": [
+          "HW_MOUNT",
+          "solar-fasteners"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "camera",
+        "mass_g": 12,
+        "mass_low_g": 6.0,
+        "mass_high_g": 18.0,
+        "com_mm": [
+          200.0,
+          23.0,
+          60.0
+        ],
+        "size_mm": [
+          16,
+          30,
+          30
+        ],
+        "inventory_ids": [
+          "CAM1",
+          "CBL_CSI"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "gnss-antenna-housing",
+        "mass_g": 45.0,
+        "mass_low_g": 40.5,
+        "mass_high_g": 49.5,
+        "com_mm": [
+          117.5,
+          146.5,
+          113.0
+        ],
+        "size_mm": [
+          55,
+          43,
+          22
+        ],
+        "inventory_ids": [
+          "ANT1"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "gnss-coax-coil",
+        "mass_g": 30.0,
+        "mass_low_g": 27.0,
+        "mass_high_g": 33.0,
+        "com_mm": [
+          50.0,
+          160.0,
+          108.0
+        ],
+        "size_mm": [
+          70,
+          70,
+          12
+        ],
+        "inventory_ids": [
+          "ANT1"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Uniform allocated group envelope; internal mass distribution unmeasured"
+      },
+      {
+        "name": "pv-panel",
+        "mass_g": 79,
+        "mass_low_g": 71.1,
+        "mass_high_g": 86.9,
+        "com_mm": [
+          85.80471313526539,
+          65,
+          113.55
+        ],
+        "size_mm": [
+          136,
+          112,
+          3.1
+        ],
+        "inventory_ids": [
+          "pv-panel"
+        ],
+        "basis": "Sum of inventory row totals; quantity informational; no volume density for electronics/panel",
+        "mass_position_basis": "Entire79g panel+lead manufacturer total allocated at136x112x3.1mm panel bodycenter; unmeasured cable/connector mass split and routed pose remain sensitivity gaps"
+      }
+    ],
+    "inertia_basis": "Approximate uniform group AABB cuboids, native printed COM, parallel-axis aggregation; no measured internal inertia",
+    "nominal_mass_g": 886.0065199999999,
+    "nominal_com_mm": [
+      92.57843798676096,
+      70.44400825628232,
+      56.98715641505664
+    ],
+    "nominal_inertia_kg_m2": [
+      [
+        0.003122178700889347,
+        6.284692518496484e-05,
+        -8.395967690169708e-06
+      ],
+      [
+        6.284692518496484e-05,
+        0.003963300959306653,
+        -0.0005824007058282938
+      ],
+      [
+        -8.395967690169708e-06,
+        -0.0005824007058282938,
+        0.0043619314128625995
+      ]
+    ],
+    "conservative_mass_g": 1031.40152,
+    "conservative_com_mm": [
+      93.51947329053236,
+      68.75823986569262,
+      55.82150697237678
+    ],
+    "conservative_inertia_kg_m2": [
+      [
+        0.003459499595923567,
+        8.629387678305555e-05,
+        -1.2310580949618946e-05
+      ],
+      [
+        8.629387678305555e-05,
+        0.004521291802405215,
+        -0.000667298451913971
+      ],
+      [
+        -1.2310580949618946e-05,
+        -0.000667298451913971,
+        0.004987775434726562
+      ]
+    ],
+    "low_mass_g": 744.55152,
+    "low_com_mm": [
+      91.99244188490447,
+      72.85637951555046,
+      58.46942215630694
+    ],
+    "low_inertia_kg_m2": [
+      [
+        0.002778360584920041,
+        5.622315085382568e-05,
+        1.1633442179334294e-05
+      ],
+      [
+        5.622315085382568e-05,
+        0.0034161440047470555,
+        -0.0004893441087353684
+      ],
+      [
+        1.1633442179334294e-05,
+        -0.0004893441087353684,
+        0.0037370340095046295
+      ]
+    ]
+  },
+  "collision_boxes_mm": [
+    {
+      "id": "floor",
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        190,
+        130,
+        2
+      ]
+    },
+    {
+      "id": "wall-x0",
+      "min": [
+        0,
+        0,
+        2
+      ],
+      "size": [
+        2,
+        130,
+        96
+      ]
+    },
+    {
+      "id": "wall-x1",
+      "min": [
+        188,
+        0,
+        2
+      ],
+      "size": [
+        2,
+        130,
+        96
+      ]
+    },
+    {
+      "id": "wall-y0",
+      "min": [
+        2,
+        0,
+        2
+      ],
+      "size": [
+        186,
+        2,
+        96
+      ]
+    },
+    {
+      "id": "wall-y1",
+      "min": [
+        2,
+        128,
+        2
+      ],
+      "size": [
+        186,
+        2,
+        96
+      ]
+    },
+    {
+      "id": "lid",
+      "min": [
+        0,
+        0,
+        98
+      ],
+      "size": [
+        190,
+        130,
+        2
+      ]
+    },
+    {
+      "id": "tray",
+      "min": [
+        2.5,
+        2.5,
+        44
+      ],
+      "size": [
+        185,
+        125,
+        2
+      ]
+    },
+    {
+      "id": "tray-ledge-0",
+      "min": [
+        2,
+        2,
+        41
+      ],
+      "size": [
+        2,
+        126,
+        3
+      ]
+    },
+    {
+      "id": "tray-ledge-1",
+      "min": [
+        186,
+        2,
+        41
+      ],
+      "size": [
+        2,
+        126,
+        3
+      ]
+    },
+    {
+      "id": "flange-0",
+      "min": [
+        -12,
+        10,
+        0
+      ],
+      "size": [
+        13,
+        110,
+        3
+      ]
+    },
+    {
+      "id": "flange-1",
+      "min": [
+        189,
+        10,
+        0
+      ],
+      "size": [
+        13,
+        110,
+        3
+      ]
+    },
+    {
+      "id": "roof-shelf",
+      "min": [
+        10,
+        125,
+        100
+      ],
+      "size": [
+        135,
+        75,
+        2
+      ]
+    },
+    {
+      "id": "panel_supports-0",
+      "min": [
+        25,
+        8,
+        100
+      ],
+      "size": [
+        8,
+        112,
+        12
+      ]
+    },
+    {
+      "id": "panel_supports-1",
+      "min": [
+        145,
+        8,
+        100
+      ],
+      "size": [
+        8,
+        112,
+        12
+      ]
+    },
+    {
+      "id": "mounts-0",
+      "min": [
+        15,
+        20,
+        -8
+      ],
+      "size": [
+        160,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "mounts-1",
+      "min": [
+        15,
+        102,
+        -8
+      ],
+      "size": [
+        160,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "battery",
+      "min": [
+        6,
+        6,
+        5
+      ],
+      "size": [
+        80,
+        40,
+        25
+      ]
+    },
+    {
+      "id": "charger",
+      "min": [
+        92,
+        6,
+        5
+      ],
+      "size": [
+        60,
+        40,
+        18
+      ]
+    },
+    {
+      "id": "bms",
+      "min": [
+        158,
+        6,
+        5
+      ],
+      "size": [
+        26,
+        45,
+        15
+      ]
+    },
+    {
+      "id": "compute-reserve-bank",
+      "min": [
+        6,
+        57,
+        5
+      ],
+      "size": [
+        70,
+        40,
+        35
+      ]
+    },
+    {
+      "id": "compute-reserve",
+      "min": [
+        82,
+        57,
+        5
+      ],
+      "size": [
+        70,
+        45,
+        15
+      ]
+    },
+    {
+      "id": "pi",
+      "min": [
+        6,
+        6,
+        49
+      ],
+      "size": [
+        70,
+        35,
+        15
+      ]
+    },
+    {
+      "id": "esp32",
+      "min": [
+        98,
+        88,
+        49
+      ],
+      "size": [
+        75,
+        30,
+        20
+      ]
+    },
+    {
+      "id": "carrier",
+      "min": [
+        6,
+        48,
+        49
+      ],
+      "size": [
+        80,
+        55,
+        18
+      ]
+    },
+    {
+      "id": "gnss",
+      "min": [
+        92,
+        46,
+        49
+      ],
+      "size": [
+        47,
+        34,
+        15
+      ]
+    },
+    {
+      "id": "pv-harness",
+      "min": [
+        141,
+        47,
+        49
+      ],
+      "size": [
+        30,
+        25,
+        12
+      ]
+    },
+    {
+      "id": "mount-hardware",
+      "min": [
+        100,
+        6,
+        49
+      ],
+      "size": [
+        60,
+        15,
+        12
+      ]
+    },
+    {
+      "id": "camera",
+      "min": [
+        192,
+        8,
+        45
+      ],
+      "size": [
+        16,
+        30,
+        30
+      ]
+    },
+    {
+      "id": "gnss-antenna-housing",
+      "min": [
+        90,
+        125,
+        102
+      ],
+      "size": [
+        55,
+        43,
+        22
+      ]
+    },
+    {
+      "id": "gnss-coax-coil",
+      "min": [
+        15,
+        125,
+        102
+      ],
+      "size": [
+        70,
+        70,
+        12
+      ]
+    },
+    {
+      "id": "pv-panel-solid-0",
+      "min": [
+        17.80471313526541,
+        8.999999999999993,
+        112.0
+      ],
+      "size": [
+        136.0,
+        112.00000000000003,
+        1.6000000000000227
+      ]
+    },
+    {
+      "id": "pv-panel-solid-1",
+      "min": [
+        17.80471313526541,
+        9.000000000000023,
+        113.6
+      ],
+      "size": [
+        136.0,
+        112.00000000000003,
+        1.5000000000000284
+      ]
+    },
+    {
+      "id": "pv-panel-solid-2",
+      "min": [
+        89.60393818965021,
+        90.45000000000002,
+        113.5
+      ],
+      "size": [
+        18.72,
+        24.69999999999999,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-3",
+      "min": [
+        89.60393818965021,
+        40.05000000000001,
+        113.5
+      ],
+      "size": [
+        18.720000000000013,
+        24.700000000000017,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-4",
+      "min": [
+        51.16393818965021,
+        65.25000000000001,
+        113.50000000000001
+      ],
+      "size": [
+        18.72,
+        24.700000000000003,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-5",
+      "min": [
+        70.38393818965021,
+        14.850000000000016,
+        113.50000000000001
+      ],
+      "size": [
+        18.720000000000013,
+        24.699999999999996,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-6",
+      "min": [
+        108.8239381896502,
+        90.45000000000002,
+        113.5
+      ],
+      "size": [
+        18.720000000000013,
+        24.700000000000003,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-7",
+      "min": [
+        51.1639381896502,
+        90.45000000000002,
+        113.50000000000001
+      ],
+      "size": [
+        18.720000000000006,
+        24.69999999999999,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-8",
+      "min": [
+        108.8239381896502,
+        65.25000000000001,
+        113.5
+      ],
+      "size": [
+        18.720000000000013,
+        24.700000000000003,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-9",
+      "min": [
+        70.38393818965021,
+        40.05000000000001,
+        113.50000000000001
+      ],
+      "size": [
+        18.720000000000013,
+        24.700000000000017,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-10",
+      "min": [
+        128.0439381896502,
+        14.850000000000023,
+        113.5
+      ],
+      "size": [
+        18.720000000000027,
+        24.700000000000003,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-11",
+      "min": [
+        31.943938189650204,
+        90.45,
+        113.50000000000001
+      ],
+      "size": [
+        18.720000000000006,
+        24.700000000000003,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-12",
+      "min": [
+        31.94393818965021,
+        14.850000000000009,
+        113.50000000000001
+      ],
+      "size": [
+        18.720000000000006,
+        24.700000000000003,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-13",
+      "min": [
+        108.8239381896502,
+        40.05000000000002,
+        113.5
+      ],
+      "size": [
+        18.720000000000013,
+        24.70000000000001,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-14",
+      "min": [
+        70.38393818965021,
+        65.25000000000001,
+        113.50000000000001
+      ],
+      "size": [
+        18.72,
+        24.700000000000003,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-15",
+      "min": [
+        31.94393818965021,
+        40.050000000000004,
+        113.50000000000001
+      ],
+      "size": [
+        18.72,
+        24.70000000000001,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-16",
+      "min": [
+        108.8239381896502,
+        14.850000000000016,
+        113.5
+      ],
+      "size": [
+        18.720000000000013,
+        24.70000000000001,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-17",
+      "min": [
+        70.38393818965021,
+        90.45000000000002,
+        113.50000000000001
+      ],
+      "size": [
+        18.72,
+        24.69999999999999,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-18",
+      "min": [
+        31.94393818965021,
+        65.25000000000001,
+        113.50000000000001
+      ],
+      "size": [
+        18.72,
+        24.700000000000003,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-19",
+      "min": [
+        128.0439381896502,
+        90.45000000000002,
+        113.5
+      ],
+      "size": [
+        18.720000000000027,
+        24.700000000000003,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-20",
+      "min": [
+        51.16393818965021,
+        14.850000000000009,
+        113.50000000000001
+      ],
+      "size": [
+        18.720000000000013,
+        24.700000000000003,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-21",
+      "min": [
+        128.0439381896502,
+        65.25000000000001,
+        113.5
+      ],
+      "size": [
+        18.720000000000027,
+        24.700000000000003,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-22",
+      "min": [
+        128.0439381896502,
+        40.05000000000002,
+        113.5
+      ],
+      "size": [
+        18.720000000000027,
+        24.70000000000001,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-23",
+      "min": [
+        89.60393818965021,
+        65.25000000000001,
+        113.5
+      ],
+      "size": [
+        18.720000000000013,
+        24.700000000000003,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-24",
+      "min": [
+        89.60393818965022,
+        14.850000000000016,
+        113.5
+      ],
+      "size": [
+        18.72,
+        24.700000000000003,
+        0.10000000000000853
+      ]
+    },
+    {
+      "id": "pv-panel-solid-25",
+      "min": [
+        51.16393818965021,
+        40.05000000000001,
+        113.50000000000001
+      ],
+      "size": [
+        18.720000000000013,
+        24.700000000000003,
+        0.09999999999999432
+      ]
+    },
+    {
+      "id": "pv-panel-solid-26",
+      "min": [
+        -186.49999999999997,
+        65.20649746146111,
+        116.69999990000001
+      ],
+      "size": [
+        278.0000002,
+        0.8000002000000279,
+        0.8000002000000279
+      ]
+    },
+    {
+      "id": "pv-panel-solid-27",
+      "min": [
+        -183.49999999999997,
+        64.98149746146112,
+        116.47499990000001
+      ],
+      "size": [
+        272.0000002,
+        1.2500002000000165,
+        1.2500002000000165
+      ]
+    },
+    {
+      "id": "pv-panel-solid-28",
+      "min": [
+        -178.49999999999997,
+        63.31899746146111,
+        115.49999990000002
+      ],
+      "size": [
+        260.0000002,
+        3.2000002000000194,
+        3.200000200000005
+      ]
+    },
+    {
+      "id": "pv-panel-solid-29",
+      "min": [
+        -186.49999999999997,
+        63.83149746146111,
+        116.69999990000001
+      ],
+      "size": [
+        278.0000002,
+        0.8000002000000279,
+        0.8000002000000279
+      ]
+    },
+    {
+      "id": "pv-panel-solid-30",
+      "min": [
+        -183.49999999999997,
+        63.60649746146111,
+        116.47499990000001
+      ],
+      "size": [
+        272.0000002,
+        1.2500002000000237,
+        1.2500002000000165
+      ]
+    },
+    {
+      "id": "pv-panel-solid-31",
+      "min": [
+        -209.99999999999997,
+        60.16899746146111,
+        112.34999990000006
+      ],
+      "size": [
+        31.500000199999988,
+        9.500000199999995,
+        9.500000199999988
+      ]
+    },
+    {
+      "id": "pv-panel-solid-32",
+      "min": [
+        70.85000000000012,
+        49.91899746146114,
+        115.09716074974531
+      ],
+      "size": [
+        30.000000199999988,
+        30.000000199999995,
+        5.002962715937571
+      ]
+    },
+    {
+      "id": "pv-panel-solid-33",
+      "min": [
+        18.80471313526541,
+        10.000000000000021,
+        113.59999990000001
+      ],
+      "size": [
+        134.0,
+        110.00000000000003,
+        1.5000001999999881
+      ]
+    }
+  ],
+  "collision_policy": "Separate conservative wall/floor/lid/tray/group boxes; wall ports and slots remain filled in collision approximation; no full assembly airspace cube",
+  "full_installation_pass": false,
+  "stock_box_fit": "indeterminate_unmeasured",
+  "unknown_gates": [
+    "Actual vehicle mass, track, chassis mount coordinates, CG and body/suspension/steering sweeps unmeasured.",
+    "Custom enclosure footprint exceeds provisional vehicle width and height; external dimensions do not establish mounting fit.",
+    "Supplier native panel leads are unarticulated; routed cable bend radii, strain relief and PV connector clearance unresolved.",
+    "Component board envelopes are assembly assumptions, not finished PCB CAD. 2S battery selection and protection validation remain open.",
+    "RF/optical/thermal/service keepouts are represented assumptions; full RF EMC/weather/structure/overcurrent/thermal validation absent.",
+    "75g antenna cable mass split and PV mass distribution unmeasured; roof antenna placement requires supported outboard groundplane.",
+    "No performance or installation acceptance follows geometry passes; retain all failures.",
+    "BQ33100 cap manager cold-start bias requires independently validated SYS bias; a charged5V bank alone does not establish autonomous restart."
+  ],
+  "interpretation": "Envelope/keepout results are geometry evidence only. Chassis attachment, thermal, RF, wiring and load ratings remain unvalidated."
+}

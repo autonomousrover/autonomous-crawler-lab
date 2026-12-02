@@ -1,0 +1,401 @@
+{
+  "study_id": "solar-native-cad-001",
+  "tools": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "source_snapshot": {
+    "commit": "2d35f048e26a71109bb91038ed5b1433399c5ac6",
+    "inputs": [
+      {
+        "path": "configs/solar/cad-protocol.json",
+        "sha256": "8a575283508030afb6b23246ec2e986ce23e5df79238b8e03fbe8a44bfda5cc5"
+      },
+      {
+        "path": "configs/solar/assembly-groups.json",
+        "sha256": "4cc9c6ac0ef46cca5c886b1eb033a97279fa94ed925e1081423d1ee6b811a273"
+      },
+      {
+        "path": "configs/solar/inventory.json",
+        "sha256": "4da223ffc566572a5528e1c634231d2fd31f16f2f039828fa359c5ac37a8bb9d"
+      },
+      {
+        "path": "configs/solar/source-cad/P126_3D.stp",
+        "sha256": "a6aee577dab9c66c5f679ad6f324bc2c45dc0b6d53e6f80dd59b7176f5d505b9"
+      },
+      {
+        "path": "configs/solar/source-cad/P105_3D.stp",
+        "sha256": "831f743c6b58e2dfcb87ec837bc5c392923fef8a57a83069d96f4c5d32b19fe9"
+      },
+      {
+        "path": "experiments/solar_packaging.py",
+        "sha256": "cd9e30dc75fc8ea9b9b520b8eb66ab0204ad6dd8b971d1fa0e5fdf96e82eee67"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "82d828020e95623f580cfe1a498dbd572fe14a472396d4022272661207e3838e"
+      },
+      {
+        "path": "tests/test_solar_packaging.py",
+        "sha256": "9d708af7e8920a2adf0b220a6c36103d0b2905abcfe6873448c421d264098b7b"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "constrained-old-box-control-P105/assembly-meshes.json",
+      "bytes": 1907791,
+      "sha256": "69ae652155d7ce92c68a466fc16bb8afd4b68843b6ef5817b6dcc7ca906d4858"
+    },
+    {
+      "path": "constrained-old-box-control-P105/assembly.glb",
+      "bytes": 1289672,
+      "sha256": "37765cfde583978c7da9f19b180141937d69140b2a597645bb9b93d07614fe85"
+    },
+    {
+      "path": "constrained-old-box-control-P105/assembly.step",
+      "bytes": 2205870,
+      "sha256": "a771f4ea050a88befdf5a70ed03a8b3381d59d0769bc0e12003812376079b902"
+    },
+    {
+      "path": "constrained-old-box-control-P105/base.step",
+      "bytes": 146175,
+      "sha256": "d8319c498a2d5e6f6f39beff7a5e049621139c497a3207952d7bc33ff00f5ad8"
+    },
+    {
+      "path": "constrained-old-box-control-P105/base.stl",
+      "bytes": 8684,
+      "sha256": "a530591a1d484c4d0ed195c24f23c0168ba9ecd86669af63570eb682908ce61f"
+    },
+    {
+      "path": "constrained-old-box-control-P105/dimensions-top.svg",
+      "bytes": 4345,
+      "sha256": "82f170ceea19f90472ea9d11d44664583e5617aa3f43b93ebc89372050f92e60"
+    },
+    {
+      "path": "constrained-old-box-control-P105/export-coordinates.json",
+      "bytes": 2399,
+      "sha256": "cb308f2e3dee77b89dfec9fd037aacdf1c9c096b74409e86fa2950e882cc876b"
+    },
+    {
+      "path": "constrained-old-box-control-P105/lid.step",
+      "bytes": 17599,
+      "sha256": "a04a9c39b701e24653c04e51033ca772d0214a3855d9d6cc4e7ea9fb0fb0b6c8"
+    },
+    {
+      "path": "constrained-old-box-control-P105/lid.stl",
+      "bytes": 684,
+      "sha256": "db85858b9395a9eb20a088966b826cbfc73e83a9ffa1a35f42591e176abfaf45"
+    },
+    {
+      "path": "constrained-old-box-control-P105/payload-for-physics.json",
+      "bytes": 23691,
+      "sha256": "cd5a75cb326205f6625638229fa0a0bb8e6f0f2e1e97be6be63b07d16d9adeb9"
+    },
+    {
+      "path": "constrained-old-box-control-P105/report.json",
+      "bytes": 66661,
+      "sha256": "093d4a8e3728975668472653e06fb9e746b479baa7055fa1625b3ecdcfb99341"
+    },
+    {
+      "path": "constrained-old-box-control-P105/tray.step",
+      "bytes": 17607,
+      "sha256": "0b3411605c03d921ad84e8889f9249edfc39a8416c72b599214f5b8c6dd344a3"
+    },
+    {
+      "path": "constrained-old-box-control-P105/tray.stl",
+      "bytes": 684,
+      "sha256": "43a2c8f6cf374bd286b51249d41a5621133dff5fe39afce691e358a6417ba451"
+    },
+    {
+      "path": "constrained-old-box-control-P126/assembly-meshes.json",
+      "bytes": 1998376,
+      "sha256": "f0f4c77f6f13085c0d45deeb094b736079166a775ce657fc59db3aa1a3b1012f"
+    },
+    {
+      "path": "constrained-old-box-control-P126/assembly.glb",
+      "bytes": 1326140,
+      "sha256": "b98f05116edafcd07d109e9d17796202082131286b759fd8ab19a1640eab921f"
+    },
+    {
+      "path": "constrained-old-box-control-P126/assembly.step",
+      "bytes": 2325544,
+      "sha256": "fd01618edca721cf9ad263182a63eac0a8beab8f9b2754f70281e49b1ac63da3"
+    },
+    {
+      "path": "constrained-old-box-control-P126/base.step",
+      "bytes": 146175,
+      "sha256": "5fd480930669fc1c8e4907d2ecc5b6826560463fa83e9004ad4a870a741b4ce9"
+    },
+    {
+      "path": "constrained-old-box-control-P126/base.stl",
+      "bytes": 8684,
+      "sha256": "a530591a1d484c4d0ed195c24f23c0168ba9ecd86669af63570eb682908ce61f"
+    },
+    {
+      "path": "constrained-old-box-control-P126/dimensions-top.svg",
+      "bytes": 4830,
+      "sha256": "610b3f1109d6e463632d050f3c175eba75bfe80b9beb3071a619fbe485db01e0"
+    },
+    {
+      "path": "constrained-old-box-control-P126/export-coordinates.json",
+      "bytes": 2399,
+      "sha256": "cb308f2e3dee77b89dfec9fd037aacdf1c9c096b74409e86fa2950e882cc876b"
+    },
+    {
+      "path": "constrained-old-box-control-P126/lid.step",
+      "bytes": 17598,
+      "sha256": "a291b13a8c1a3acf17075fb919ee7576e4f62983daf5e54643d7a80ef85e88e4"
+    },
+    {
+      "path": "constrained-old-box-control-P126/lid.stl",
+      "bytes": 684,
+      "sha256": "db85858b9395a9eb20a088966b826cbfc73e83a9ffa1a35f42591e176abfaf45"
+    },
+    {
+      "path": "constrained-old-box-control-P126/payload-for-physics.json",
+      "bytes": 28522,
+      "sha256": "6ce362ee6678ae4a5124b98bf3fc07755512e0d82915b9b5c81500c5fdd6d65b"
+    },
+    {
+      "path": "constrained-old-box-control-P126/report.json",
+      "bytes": 70956,
+      "sha256": "ba5d0a4bac34919de8cdeb63794565f8d90be135c606b22ea764f2ee2a1ac10a"
+    },
+    {
+      "path": "constrained-old-box-control-P126/tray.step",
+      "bytes": 17606,
+      "sha256": "8a5fa3e9e6797a2895bd5b3ec6b860392617aded9cb8443bc375cecda2e159cd"
+    },
+    {
+      "path": "constrained-old-box-control-P126/tray.stl",
+      "bytes": 684,
+      "sha256": "43a2c8f6cf374bd286b51249d41a5621133dff5fe39afce691e358a6417ba451"
+    },
+    {
+      "path": "expanded-solar-custom-P105/assembly-meshes.json",
+      "bytes": 1918270,
+      "sha256": "a81e1c34262a7e885fdb4fcb82748ade57a250a6d861c7c6c8bbf0d9539003ec"
+    },
+    {
+      "path": "expanded-solar-custom-P105/assembly.glb",
+      "bytes": 1336792,
+      "sha256": "5c95adca6ebdaacbd70f8e722ac3c6e55a6505590091cd302a1ed150e71df3ce"
+    },
+    {
+      "path": "expanded-solar-custom-P105/assembly.step",
+      "bytes": 2458683,
+      "sha256": "d4d3727560e3cc763ea0e6fb36a262e4b5a02792e094eeaa44dd23116cf86b7e"
+    },
+    {
+      "path": "expanded-solar-custom-P105/base.step",
+      "bytes": 222447,
+      "sha256": "8400935bda42d514a925cc0b49658ecc8ffc52fba246ef59accbc64e9bc5290a"
+    },
+    {
+      "path": "expanded-solar-custom-P105/base.stl",
+      "bytes": 13484,
+      "sha256": "61d7babeddecec50bc08a549572251aa425c375689e80a3f569bbd404791ee53"
+    },
+    {
+      "path": "expanded-solar-custom-P105/chassis-mount-1.step",
+      "bytes": 45259,
+      "sha256": "b74946aa365ce5f23b6e9267c5bc31b0725cd2b58bc1cb1f72273a72fcc06c21"
+    },
+    {
+      "path": "expanded-solar-custom-P105/chassis-mount-1.stl",
+      "bytes": 2684,
+      "sha256": "28d24219a49ab0d408e30ab02082866dad512f34f70624dbad34f6370466b71b"
+    },
+    {
+      "path": "expanded-solar-custom-P105/chassis-mount-2.step",
+      "bytes": 45333,
+      "sha256": "ace176d3d40e5e94c7bce6206244b1168e68e519927b01d5f5237a214b8400f3"
+    },
+    {
+      "path": "expanded-solar-custom-P105/chassis-mount-2.stl",
+      "bytes": 2684,
+      "sha256": "dfc470e518f49c2767bd225ea6bf88954ae929228461a48e470e2f1e3636c661"
+    },
+    {
+      "path": "expanded-solar-custom-P105/dimensions-top.svg",
+      "bytes": 4341,
+      "sha256": "302466ec1d5a8d99763f5752942f2335606dbbc44fd4f6b7fc8cf959756dbdc1"
+    },
+    {
+      "path": "expanded-solar-custom-P105/export-coordinates.json",
+      "bytes": 2399,
+      "sha256": "cb308f2e3dee77b89dfec9fd037aacdf1c9c096b74409e86fa2950e882cc876b"
+    },
+    {
+      "path": "expanded-solar-custom-P105/lid.step",
+      "bytes": 33936,
+      "sha256": "20b0f37b1e2d64fc5dc9fcf929ce74f050558ec04f94c02d984d6d4b371a96f5"
+    },
+    {
+      "path": "expanded-solar-custom-P105/lid.stl",
+      "bytes": 1684,
+      "sha256": "79b685157c21e7715638ceef9a836bb645ab026531dd0f21323f72ed366d3eda"
+    },
+    {
+      "path": "expanded-solar-custom-P105/panel-support-1.step",
+      "bytes": 17682,
+      "sha256": "68e3308800b4137bf10f82889e7716aec5555c9e360f0c3449c88b3551dc3e1a"
+    },
+    {
+      "path": "expanded-solar-custom-P105/panel-support-1.stl",
+      "bytes": 684,
+      "sha256": "c52ad564f49d0764ec871ca5049e7e9a5d242c2bbed1ab64c05e1cfcbf393977"
+    },
+    {
+      "path": "expanded-solar-custom-P105/panel-support-2.step",
+      "bytes": 17683,
+      "sha256": "34752e850de35009ac2ba4d554d000bd4aa9838289c3c1b50e1ddf8715b0913a"
+    },
+    {
+      "path": "expanded-solar-custom-P105/panel-support-2.stl",
+      "bytes": 684,
+      "sha256": "fa378870bfa9e58dd59fbd7ebbfb49b92b910bc01f6e5b2ffb334df8e58c7f83"
+    },
+    {
+      "path": "expanded-solar-custom-P105/payload-for-physics.json",
+      "bytes": 26300,
+      "sha256": "defe20a40e8822aa5b186479ea9de8a7e8e3979955ba35b36b08ac6bad6ecc5a"
+    },
+    {
+      "path": "expanded-solar-custom-P105/report.json",
+      "bytes": 83045,
+      "sha256": "2282823d407029c185a6928a39b1d95de5cdc695e77cc00fde77de09dab2826e"
+    },
+    {
+      "path": "expanded-solar-custom-P105/tray.step",
+      "bytes": 30747,
+      "sha256": "19305d9be60012d9461d8b697f2ed6b0ecd01e62c6ebbb3f1d5320fe9566f087"
+    },
+    {
+      "path": "expanded-solar-custom-P105/tray.stl",
+      "bytes": 1684,
+      "sha256": "7e63153cf3cef2f080c5a38782e0b64fca371ff61417395c533a18623b518258"
+    },
+    {
+      "path": "expanded-solar-custom-P126/assembly-meshes.json",
+      "bytes": 2008829,
+      "sha256": "7f5ac158b9f84caf3dd0d9b73ab802f6a8133916fd6de0330cf91e0c0b342c1e"
+    },
+    {
+      "path": "expanded-solar-custom-P126/assembly.glb",
+      "bytes": 1373264,
+      "sha256": "e6248dcc87ac79403ec522320b4849f6cca9d426873c2fba6eecec5ab9eef1b4"
+    },
+    {
+      "path": "expanded-solar-custom-P126/assembly.step",
+      "bytes": 2578388,
+      "sha256": "63c5b5a3704eb3ea1efc08a056b5073e725c249259d32507e16d2f94fe3de748"
+    },
+    {
+      "path": "expanded-solar-custom-P126/base.step",
+      "bytes": 222447,
+      "sha256": "206843cac9a6d7d396506ab0947d77a4055816ef2e3b7ddb9bc92f800c2e4f51"
+    },
+    {
+      "path": "expanded-solar-custom-P126/base.stl",
+      "bytes": 13484,
+      "sha256": "61d7babeddecec50bc08a549572251aa425c375689e80a3f569bbd404791ee53"
+    },
+    {
+      "path": "expanded-solar-custom-P126/chassis-mount-1.step",
+      "bytes": 45259,
+      "sha256": "0f5b150695c9ee1b57e4120b13cfe367b97dd45ab7939e50fc3e885679c8f1a6"
+    },
+    {
+      "path": "expanded-solar-custom-P126/chassis-mount-1.stl",
+      "bytes": 2684,
+      "sha256": "28d24219a49ab0d408e30ab02082866dad512f34f70624dbad34f6370466b71b"
+    },
+    {
+      "path": "expanded-solar-custom-P126/chassis-mount-2.step",
+      "bytes": 45333,
+      "sha256": "e27ad70060a4b89cf25790547fdcf92c5a28ebfc3ef43dcc99789407cc164752"
+    },
+    {
+      "path": "expanded-solar-custom-P126/chassis-mount-2.stl",
+      "bytes": 2684,
+      "sha256": "dfc470e518f49c2767bd225ea6bf88954ae929228461a48e470e2f1e3636c661"
+    },
+    {
+      "path": "expanded-solar-custom-P126/dimensions-top.svg",
+      "bytes": 4826,
+      "sha256": "8d36af86015f8065711a2ce29f78022b55311ff1f443858e6ad735efaed6c9bd"
+    },
+    {
+      "path": "expanded-solar-custom-P126/export-coordinates.json",
+      "bytes": 2399,
+      "sha256": "cb308f2e3dee77b89dfec9fd037aacdf1c9c096b74409e86fa2950e882cc876b"
+    },
+    {
+      "path": "expanded-solar-custom-P126/lid.step",
+      "bytes": 33936,
+      "sha256": "38a0af20ed9e2c83b8bef2cb57efa5306b1ce59337aa09ba9f6a2275c8115574"
+    },
+    {
+      "path": "expanded-solar-custom-P126/lid.stl",
+      "bytes": 1684,
+      "sha256": "79b685157c21e7715638ceef9a836bb645ab026531dd0f21323f72ed366d3eda"
+    },
+    {
+      "path": "expanded-solar-custom-P126/panel-support-1.step",
+      "bytes": 17681,
+      "sha256": "543e8fc62602783e6a778df885f4f4a8f63f2b1ce1a09374baa018807bc6ed0e"
+    },
+    {
+      "path": "expanded-solar-custom-P126/panel-support-1.stl",
+      "bytes": 684,
+      "sha256": "18b6b3333b726a654988c7809a9ca57518e98e6e7de8c50a1da8365ca00f9a18"
+    },
+    {
+      "path": "expanded-solar-custom-P126/panel-support-2.step",
+      "bytes": 17682,
+      "sha256": "6d6dc702dc1aebb3243fcf1635109147731b9cb14710139cedbcc803c93d0bcc"
+    },
+    {
+      "path": "expanded-solar-custom-P126/panel-support-2.stl",
+      "bytes": 684,
+      "sha256": "b3490c9eef458150aac40f4e41f03943652934e8bfa0b44d5a9e5c4ce67765f2"
+    },
+    {
+      "path": "expanded-solar-custom-P126/payload-for-physics.json",
+      "bytes": 31197,
+      "sha256": "6c26b744224f3932f28d3493756b4a3280b8e16ab512ab49be942c10843ad9d7"
+    },
+    {
+      "path": "expanded-solar-custom-P126/report.json",
+      "bytes": 87434,
+      "sha256": "8ef6df85d560da199d066673fc583eae655e560c0b1d1a35a8ec0f483614f13c"
+    },
+    {
+      "path": "expanded-solar-custom-P126/tray.step",
+      "bytes": 30747,
+      "sha256": "0d82059b52564be725e2b0e78d73a9beb17ffc67439ce7b97ca30c64b98845d8"
+    },
+    {
+      "path": "expanded-solar-custom-P126/tray.stl",
+      "bytes": 1684,
+      "sha256": "7e63153cf3cef2f080c5a38782e0b64fca371ff61417395c533a18623b518258"
+    },
+    {
+      "path": "payload-for-physics.json",
+      "bytes": 31197,
+      "sha256": "6c26b744224f3932f28d3493756b4a3280b8e16ab512ab49be942c10843ad9d7"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 366784,
+      "sha256": "9dde9a72289e6c305d4afe72dec9274f172f07a6c46d966a34c3dd5c54516100"
+    }
+  ],
+  "command": [
+    "/Users/patrick/Documents/ChatGPT/Autonomous Vehicle/autonomous-crawler-lab/experiments/solar_packaging.py",
+    "results/solar-packaging"
+  ]
+}

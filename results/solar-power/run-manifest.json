@@ -1,0 +1,31 @@
+{
+  "executed_at": "2026-12-02T20:14:57.840496+00:00",
+  "source_commit": "bbc7f38ed87efbac24161d242e981e6883331ee4",
+  "source_repository": "https://github.com/pwdel/autonomous-crawler-lab",
+  "command": "python -m experiments.solar_power results/solar-power",
+  "runtime": {
+    "python": "3.11.15",
+    "matplotlib": "3.11.2",
+    "os": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "inputs": {
+    "experiments/solar_power.py": "36727e5fccfdf1be767f7239772e8b54d0f835f585d4f923fad10add8d0041d6",
+    "tests/test_solar_power.py": "f0288ebd4ae5005539a1c6f6aa716bdeca55a6f4ab53e089490919330538d9f9",
+    "configs/solar/power-protocol.json": "5a350d97e15d8cfb4a1408173689e172f18c0e3b31b3695da9a92372d3a0c2b8",
+    "configs/solar/inventory.json": "4da223ffc566572a5528e1c634231d2fd31f16f2f039828fa359c5ac37a8bb9d"
+  },
+  "outputs": {
+    "results.json": "0c119833e05802a1c5fef38c70122207d44dc97331ea0f16577e347a1fb2ba0a",
+    "reserve.svg": "b79f881af54eb00ebba6167ebc0c3da6cf3aeab32d3af17df78352f46c3be424",
+    "viewer.html": "a817417f678665c590dfe2b526c7b9b6f3fc160fd618d39f6faa724ee6770e0f"
+  },
+  "limitations": [
+    "Functional guards are design requirements, not demonstrated hardware interlocks. No vendor semiconductor SPICE models.",
+    "All qualified battery/manager cases are hypothetical. OEM cell limits, actual protection settings and BQ33100 coldstart bias are unresolved. Physical charging remains inhibited.",
+    "BQ25798 watchdog/reset can restore1A default; /CE must remain inhibited until profile and register readback validated.",
+    "Capacitance12.6F combines -10% tolerance and70% life; bankESR.034ohm plus.15ohm path assumptions. ColdESR case quadruplesbankESR.",
+    "5V target,4V terminal cutoff,75% efficiency and5/6/7.5W shutdown loads are model inputs, not measured Pi shutdown behavior.",
+    "Reserve must hold supervisor/latch/interface as well as Pi. Separate fuses/protection/backfeed/NTC networks require circuit and bench validation.",
+    "Lowlight packprotectoropen inhibits charging here; dawn recovery is not guaranteed. Motor branch isolatedfromunqualified SYS currentpath."
+  ]
+}
