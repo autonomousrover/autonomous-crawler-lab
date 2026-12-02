@@ -1,0 +1,1116 @@
+{
+  "study_id": "enclosure-complete-opening-013",
+  "tools": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "source_snapshot": {
+    "commit": "e25113502e1741f72d85d6e781743a55ef73efe0",
+    "inputs": [
+      {
+        "path": "configs/packaging/cad-protocol.json",
+        "sha256": "5ce36bc8a8e9e03a0aa32d70064e630bf48aff604fe769070ac2478f58acda3d"
+      },
+      {
+        "path": "configs/packaging/parts-envelopes.json",
+        "sha256": "303d082c3a3ea4a2e51694cd2acdd07bac6fd7e7defb7141eaaf5ede427bc670"
+      },
+      {
+        "path": "configs/packaging/sources.json",
+        "sha256": "29b1485a0349df9946d0874094dea015f2bc84ae48553229a3e8192534ed1d8c"
+      },
+      {
+        "path": "docs/packaging/protocol.md",
+        "sha256": "5db89d6e19d93d00cd4598e3611eed6926f716923ab901d01e0b1ad4ba359155"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "82d828020e95623f580cfe1a498dbd572fe14a472396d4022272661207e3838e"
+      },
+      {
+        "path": "tests/test_packaging_cad.py",
+        "sha256": "f6a79f8331bc64316e2310c62cfeb115dffe4f3b85a5ae612663e4312e0a8d0d"
+      },
+      {
+        "path": "configs/packaging/cad-service-revision-protocol.json",
+        "sha256": "adc1755aaacfa0cb809ed7af222e97bfc099141edc3434ea3225a021396a8904"
+      },
+      {
+        "path": "configs/packaging/cad-complete-opening-protocol.json",
+        "sha256": "c60240d9f7e29ae5bb858fa7be3941c0cffe18d9bfdc5e521f07c18dc24f54b5"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "custom-two-level-service-v3",
+      "status": "executed_model_geometry",
+      "stock_box_fit": "indeterminate_unmeasured",
+      "component_representation": "labeled hard-envelope proxies, not supplier detailed component CAD",
+      "hard_clearance_mm": 2,
+      "hard_envelope_pass": true,
+      "containment_checks": [
+        {
+          "id": "pi",
+          "inside_with_margin": true
+        },
+        {
+          "id": "esp32",
+          "inside_with_margin": true
+        },
+        {
+          "id": "safety-carrier",
+          "inside_with_margin": true
+        },
+        {
+          "id": "gnss",
+          "inside_with_margin": true
+        },
+        {
+          "id": "logic-regulator",
+          "inside_with_margin": true
+        },
+        {
+          "id": "compute-regulator",
+          "inside_with_margin": true
+        }
+      ],
+      "component_pair_checks": [
+        {
+          "a": "pi",
+          "b": "esp32",
+          "gap_mm": 5.0,
+          "pass": true
+        },
+        {
+          "a": "pi",
+          "b": "safety-carrier",
+          "gap_mm": 18.0,
+          "pass": true
+        },
+        {
+          "a": "pi",
+          "b": "gnss",
+          "gap_mm": 18.0,
+          "pass": true
+        },
+        {
+          "a": "pi",
+          "b": "logic-regulator",
+          "gap_mm": 18.0,
+          "pass": true
+        },
+        {
+          "a": "pi",
+          "b": "compute-regulator",
+          "gap_mm": 21.633307652783937,
+          "pass": true
+        },
+        {
+          "a": "pi",
+          "b": "camera",
+          "gap_mm": 47.01063709417264,
+          "pass": true
+        },
+        {
+          "a": "pi",
+          "b": "gnss-antenna",
+          "gap_mm": 48.0,
+          "pass": true
+        },
+        {
+          "a": "pi",
+          "b": "gnss-coax-coil",
+          "gap_mm": 48.0,
+          "pass": true
+        },
+        {
+          "a": "esp32",
+          "b": "safety-carrier",
+          "gap_mm": 18.0,
+          "pass": true
+        },
+        {
+          "a": "esp32",
+          "b": "gnss",
+          "gap_mm": 18.0,
+          "pass": true
+        },
+        {
+          "a": "esp32",
+          "b": "logic-regulator",
+          "gap_mm": 32.449961479175904,
+          "pass": true
+        },
+        {
+          "a": "esp32",
+          "b": "compute-regulator",
+          "gap_mm": 30.0,
+          "pass": true
+        },
+        {
+          "a": "esp32",
+          "b": "camera",
+          "gap_mm": 18.411952639521967,
+          "pass": true
+        },
+        {
+          "a": "esp32",
+          "b": "gnss-antenna",
+          "gap_mm": 48.0,
+          "pass": true
+        },
+        {
+          "a": "esp32",
+          "b": "gnss-coax-coil",
+          "gap_mm": 48.0,
+          "pass": true
+        },
+        {
+          "a": "safety-carrier",
+          "b": "gnss",
+          "gap_mm": 5.0,
+          "pass": true
+        },
+        {
+          "a": "safety-carrier",
+          "b": "logic-regulator",
+          "gap_mm": 5.0,
+          "pass": true
+        },
+        {
+          "a": "safety-carrier",
+          "b": "compute-regulator",
+          "gap_mm": 32.0,
+          "pass": true
+        },
+        {
+          "a": "safety-carrier",
+          "b": "camera",
+          "gap_mm": 67.0,
+          "pass": true
+        },
+        {
+          "a": "safety-carrier",
+          "b": "gnss-antenna",
+          "gap_mm": 20.808652046684813,
+          "pass": true
+        },
+        {
+          "a": "safety-carrier",
+          "b": "gnss-coax-coil",
+          "gap_mm": 12.0,
+          "pass": true
+        },
+        {
+          "a": "gnss",
+          "b": "logic-regulator",
+          "gap_mm": 12.0,
+          "pass": true
+        },
+        {
+          "a": "gnss",
+          "b": "compute-regulator",
+          "gap_mm": 9.0,
+          "pass": true
+        },
+        {
+          "a": "gnss",
+          "b": "camera",
+          "gap_mm": 15.132745950421556,
+          "pass": true
+        },
+        {
+          "a": "gnss",
+          "b": "gnss-antenna",
+          "gap_mm": 15.0,
+          "pass": true
+        },
+        {
+          "a": "gnss",
+          "b": "gnss-coax-coil",
+          "gap_mm": 15.0,
+          "pass": true
+        },
+        {
+          "a": "logic-regulator",
+          "b": "compute-regulator",
+          "gap_mm": 4.0,
+          "pass": true
+        },
+        {
+          "a": "logic-regulator",
+          "b": "camera",
+          "gap_mm": 39.0,
+          "pass": true
+        },
+        {
+          "a": "logic-regulator",
+          "b": "gnss-antenna",
+          "gap_mm": 22.67156809750927,
+          "pass": true
+        },
+        {
+          "a": "logic-regulator",
+          "b": "gnss-coax-coil",
+          "gap_mm": 15.0,
+          "pass": true
+        },
+        {
+          "a": "compute-regulator",
+          "b": "camera",
+          "gap_mm": 12.0,
+          "pass": true
+        },
+        {
+          "a": "compute-regulator",
+          "b": "gnss-antenna",
+          "gap_mm": 20.518284528683193,
+          "pass": true
+        },
+        {
+          "a": "compute-regulator",
+          "b": "gnss-coax-coil",
+          "gap_mm": 22.67156809750927,
+          "pass": true
+        },
+        {
+          "a": "camera",
+          "b": "gnss-antenna",
+          "gap_mm": 18.384776310850235,
+          "pass": true
+        },
+        {
+          "a": "camera",
+          "b": "gnss-coax-coil",
+          "gap_mm": 54.70831746635972,
+          "pass": true
+        },
+        {
+          "a": "gnss-antenna",
+          "b": "gnss-coax-coil",
+          "gap_mm": 2.0,
+          "pass": true
+        }
+      ],
+      "printed_material_checks": [
+        {
+          "component": "pi",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "pi",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "pi",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "esp32",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "esp32",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "esp32",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "safety-carrier",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "safety-carrier",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "safety-carrier",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "logic-regulator",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "logic-regulator",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "logic-regulator",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "compute-regulator",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "compute-regulator",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "compute-regulator",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "camera",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "camera",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "camera",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss-antenna",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss-antenna",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss-antenna",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss-coax-coil",
+          "printed_part": "base",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss-coax-coil",
+          "printed_part": "lid",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "component": "gnss-coax-coil",
+          "printed_part": "tray",
+          "intersection_mm3": 0.0,
+          "pass": true
+        }
+      ],
+      "keepout_checks": [
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "esp32",
+          "kind": "connector/service-assumption",
+          "gap_mm": 50.0,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "safety-carrier",
+          "kind": "connector/service-assumption",
+          "gap_mm": 25.0,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "gnss",
+          "kind": "connector/service-assumption",
+          "gap_mm": 43.30127018922193,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "logic-regulator",
+          "kind": "connector/service-assumption",
+          "gap_mm": 25.495097567963924,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "compute-regulator",
+          "kind": "connector/service-assumption",
+          "gap_mm": 40.607881008493905,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "camera",
+          "kind": "connector/service-assumption",
+          "gap_mm": 67.54257916307313,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "gnss-antenna",
+          "kind": "connector/service-assumption",
+          "gap_mm": 70.09992867328754,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "gnss-coax-coil",
+          "kind": "connector/service-assumption",
+          "gap_mm": 55.0,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "base",
+          "kind": "connector/service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "lid",
+          "kind": "connector/service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "pi-usb-service",
+          "obstacle": "tray",
+          "kind": "connector/service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "pi",
+          "kind": "header-service-assumption",
+          "gap_mm": 5.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "safety-carrier",
+          "kind": "header-service-assumption",
+          "gap_mm": 6.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "gnss",
+          "kind": "header-service-assumption",
+          "gap_mm": 6.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "logic-regulator",
+          "kind": "header-service-assumption",
+          "gap_mm": 27.65863337187866,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "compute-regulator",
+          "kind": "header-service-assumption",
+          "gap_mm": 24.73863375370596,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "camera",
+          "kind": "header-service-assumption",
+          "gap_mm": 18.384776310850235,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "gnss-antenna",
+          "kind": "header-service-assumption",
+          "gap_mm": 36.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "gnss-coax-coil",
+          "kind": "header-service-assumption",
+          "gap_mm": 36.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "base",
+          "kind": "header-service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "lid",
+          "kind": "header-service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-header-service",
+          "obstacle": "tray",
+          "kind": "header-service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "pi",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "gap_mm": 40.311288741492746,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "safety-carrier",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "gap_mm": 62.6418390534633,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "gnss",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "gap_mm": 19.697715603592208,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "logic-regulator",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "gap_mm": 45.574115460423364,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "compute-regulator",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "gap_mm": 30.4138126514911,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "camera",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "gap_mm": 17.029386365926403,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "gnss-antenna",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "gap_mm": 48.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "gnss-coax-coil",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "gap_mm": 65.79513659838392,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "base",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "lid",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "esp-directional-rf",
+          "obstacle": "tray",
+          "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "pi",
+          "kind": "connector/coax-assumption",
+          "gap_mm": 37.73592452822641,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "esp32",
+          "kind": "connector/coax-assumption",
+          "gap_mm": 20.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "safety-carrier",
+          "kind": "connector/coax-assumption",
+          "gap_mm": 52.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "logic-regulator",
+          "kind": "connector/coax-assumption",
+          "gap_mm": 30.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "compute-regulator",
+          "kind": "connector/coax-assumption",
+          "gap_mm": 15.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "camera",
+          "kind": "connector/coax-assumption",
+          "gap_mm": 8.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "gnss-antenna",
+          "kind": "connector/coax-assumption",
+          "gap_mm": 18.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "gnss-coax-coil",
+          "kind": "connector/coax-assumption",
+          "gap_mm": 41.14608122288197,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "base",
+          "kind": "connector/coax-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "lid",
+          "kind": "connector/coax-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "gnss-sma-plug",
+          "obstacle": "tray",
+          "kind": "connector/coax-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "pi",
+          "kind": "FPC-bend/service-assumption",
+          "gap_mm": 32.2490309931942,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "esp32",
+          "kind": "FPC-bend/service-assumption",
+          "gap_mm": 17.46424919657298,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "safety-carrier",
+          "kind": "FPC-bend/service-assumption",
+          "gap_mm": 52.15361924162119,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "gnss",
+          "kind": "FPC-bend/service-assumption",
+          "gap_mm": 4.47213595499958,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "logic-regulator",
+          "kind": "FPC-bend/service-assumption",
+          "gap_mm": 24.331050121192877,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "compute-regulator",
+          "kind": "FPC-bend/service-assumption",
+          "gap_mm": 4.0,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "gnss-antenna",
+          "kind": "FPC-bend/service-assumption",
+          "gap_mm": 34.713109915419565,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "gnss-coax-coil",
+          "kind": "FPC-bend/service-assumption",
+          "gap_mm": 50.24937810560445,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "base",
+          "kind": "FPC-bend/service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "lid",
+          "kind": "FPC-bend/service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "camera-rear-fpc",
+          "obstacle": "tray",
+          "kind": "FPC-bend/service-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "pi",
+          "kind": "wire-route-assumption",
+          "gap_mm": 34.0,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "esp32",
+          "kind": "wire-route-assumption",
+          "gap_mm": 17.0,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "gnss",
+          "kind": "wire-route-assumption",
+          "gap_mm": 2.8284271247461903,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "logic-regulator",
+          "kind": "wire-route-assumption",
+          "gap_mm": 26.076809620810597,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "compute-regulator",
+          "kind": "wire-route-assumption",
+          "gap_mm": 0,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "camera",
+          "kind": "wire-route-assumption",
+          "gap_mm": 5.0,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "gnss-antenna",
+          "kind": "wire-route-assumption",
+          "gap_mm": 30.805843601498726,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "gnss-coax-coil",
+          "kind": "wire-route-assumption",
+          "gap_mm": 49.20365840057018,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "base",
+          "kind": "wire-route-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "lid",
+          "kind": "wire-route-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        },
+        {
+          "keepout": "interlevel-wire-corridor",
+          "obstacle": "tray",
+          "kind": "wire-route-assumption",
+          "intersection_mm3": 0.0,
+          "pass": true
+        }
+      ],
+      "represented_keepouts_pass": true,
+      "printed_solids_valid": true,
+      "assembly_bounds_mm": {
+        "min": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          155.0,
+          90.0,
+          94.0
+        ]
+      },
+      "mass_properties": {
+        "nominal_mass_g": 412.39846000000006,
+        "conservative_mass_g": 515.4980750000001,
+        "nominal_com_mm": [
+          65.87864404852529,
+          46.68716660581128,
+          42.94494806066928
+        ],
+        "conservative_com_mm": [
+          65.87864404852529,
+          46.68716660581128,
+          42.94494806066928
+        ],
+        "contingency_fraction": 0.25,
+        "contingency_com_assumption": "Proportional mass added at nominal assembly CG; high/offset CG is a separate physics sensitivity.",
+        "entries": [
+          {
+            "name": "base",
+            "mass_g": 100.10267000000005,
+            "com_mm": [
+              59.12228340163152,
+              44.993396429885436,
+              23.88622955811269
+            ],
+            "basis": "native solid volume times declared material density",
+            "volume_mm3": 78821.00000000003
+          },
+          {
+            "name": "lid",
+            "mass_g": 35.49904,
+            "com_mm": [
+              70.98461648540355,
+              48.99849742415569,
+              69.39009730967373
+            ],
+            "basis": "native solid volume times declared material density",
+            "volume_mm3": 27952.0
+          },
+          {
+            "name": "tray",
+            "mass_g": 24.79675,
+            "com_mm": [
+              60.091229193341846,
+              46.00832266325223,
+              39.0
+            ],
+            "basis": "native solid volume times declared material density",
+            "volume_mm3": 19525.0
+          },
+          {
+            "name": "pi",
+            "mass_g": 20,
+            "com_mm": [
+              42.5,
+              27.5,
+              14.0
+            ],
+            "basis": "allocated point mass; not measured"
+          },
+          {
+            "name": "esp32",
+            "mass_g": 15,
+            "com_mm": [
+              82.5,
+              70.0,
+              14.0
+            ],
+            "basis": "allocated point mass; not measured"
+          },
+          {
+            "name": "safety-carrier",
+            "mass_g": 40,
+            "com_mm": [
+              32.5,
+              45.0,
+              51.0
+            ],
+            "basis": "80x55 assembledallocation rotated;70x50PCB target notrouted."
+          },
+          {
+            "name": "gnss",
+            "mass_g": 20,
+            "com_mm": [
+              88.5,
+              57.0,
+              49.5
+            ],
+            "basis": "allocated point mass; not measured"
+          },
+          {
+            "name": "logic-regulator",
+            "mass_g": 6,
+            "com_mm": [
+              76.5,
+              16.5,
+              49.5
+            ],
+            "basis": "allocated point mass; not measured"
+          },
+          {
+            "name": "compute-regulator",
+            "mass_g": 6,
+            "com_mm": [
+              103.5,
+              18.0,
+              49.5
+            ],
+            "basis": "allocated point mass; not measured"
+          },
+          {
+            "name": "camera",
+            "mass_g": 10,
+            "com_mm": [
+              135.0,
+              23.0,
+              40.0
+            ],
+            "basis": "allocated point mass; not measured"
+          },
+          {
+            "name": "gnss-antenna",
+            "mass_g": 45,
+            "com_mm": [
+              104.5,
+              66.5,
+              83.0
+            ],
+            "basis": "Unmeasured75g total split:45g housingallocatedhere+30g full3m cablecoilbelow; count75gonce."
+          },
+          {
+            "name": "gnss-coax-coil",
+            "mass_g": 30,
+            "com_mm": [
+              40.0,
+              40.0,
+              78.0
+            ],
+            "basis": "Unmeasured masssplit of75g antenna+3m cable; coilvolume is assumed, cable notshortened."
+          },
+          {
+            "name": "extra-harness",
+            "mass_g": 35,
+            "com_mm": [
+              62.5,
+              45,
+              30
+            ],
+            "basis": "IncludesunselectedFPC/leads/connectors/fuse/stop; excludes3mGNSScoax alreadycounted."
+          },
+          {
+            "name": "mounting-hardware",
+            "mass_g": 25,
+            "com_mm": [
+              62.5,
+              45,
+              10
+            ],
+            "basis": "Allocatedstandoffs/straps/mounts/optionalgroundplate; actualmayexceed."
+          }
+        ]
+      },
+      "mass_complete": true,
+      "mass_exclusions": [],
+      "unknown_gates": [
+        "Owned chassis/revision, stock box internal dimensions and roof/rail attachment coordinates unmeasured.",
+        "Actual full steering, suspension, tire/body-hinge and battery access sweeps unmeasured.",
+        "Every electronics body is an allocated envelope proxy; component masses and installed connector positions mostly unmeasured.",
+        "ESP RF box represents only a directional +X clearance proxy; full manufacturer15mm all-direction clearance and finalRF test remain unresolved.",
+        "Pi/GNSS RF clearance, SMA/coax and camera FPC bend radii, thermal, cable retention and EMI are unverified.",
+        "Printed strap slots/ledges are geometry concepts, not structurally verified roof mounts, fasteners or weatherproofing.",
+        "Camera optical cone and rear connector remain approximate; no body model exists to verify sightline."
+      ],
+      "full_installation_pass": false,
+      "interpretation": "Hard-envelope and represented-keepout outcomes do not pass full RF, cabling, thermal, structure, actual chassis or stock-box fit gates."
+    }
+  ],
+  "timestamp_utc": "2026-12-02T02:49:28.692434+00:00"
+}

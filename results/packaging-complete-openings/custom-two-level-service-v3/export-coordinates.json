@@ -1,0 +1,99 @@
+{
+  "native_step_stl_and_mesh_json": "millimetres,+Zup",
+  "gltf": "metres,+Yup",
+  "gltf_transform_from_cad_mm": "[x,y,z] -> [x/1000,z/1000,-y/1000]",
+  "source": "installed build123d0.13.0export_gltf rotatesX-90degrees and writes Unit.MM",
+  "component_models": "all electronics are labeled envelope proxies",
+  "keepout_boxes_mm": [
+    {
+      "id": "pi-usb-service",
+      "owner": "pi",
+      "kind": "connector/service-assumption",
+      "min": [
+        40,
+        -20,
+        7
+      ],
+      "size": [
+        20,
+        25,
+        10
+      ]
+    },
+    {
+      "id": "esp-header-service",
+      "owner": "esp32",
+      "kind": "header-service-assumption",
+      "min": [
+        45,
+        55,
+        24
+      ],
+      "size": [
+        75,
+        30,
+        12
+      ]
+    },
+    {
+      "id": "esp-directional-rf",
+      "owner": "esp32",
+      "kind": "directional-RF-proxy-not-full3Dmanufacturer-zone",
+      "min": [
+        120,
+        55,
+        4
+      ],
+      "size": [
+        15,
+        30,
+        20
+      ]
+    },
+    {
+      "id": "gnss-sma-plug",
+      "owner": "gnss",
+      "kind": "connector/coax-assumption",
+      "min": [
+        112,
+        46,
+        44
+      ],
+      "size": [
+        25,
+        12,
+        10
+      ]
+    },
+    {
+      "id": "camera-rear-fpc",
+      "owner": "camera",
+      "kind": "FPC-bend/service-assumption",
+      "min": [
+        112,
+        8,
+        28
+      ],
+      "size": [
+        15,
+        30,
+        10
+      ]
+    },
+    {
+      "id": "interlevel-wire-corridor",
+      "owner": "safety-carrier",
+      "kind": "wire-route-assumption",
+      "min": [
+        114,
+        30,
+        24
+      ],
+      "size": [
+        8,
+        8,
+        18
+      ]
+    }
+  ]
+}

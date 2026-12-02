@@ -1,0 +1,71 @@
+{
+  "nominal_payload_kg": 0.4123984600000001,
+  "conservative_payload_kg": 0.5154980750000001,
+  "payload_size_m": [
+    0.155,
+    0.09,
+    0.094
+  ],
+  "payload_box_center_chassis_m": [
+    0.003,
+    0.0,
+    0.117
+  ],
+  "payload_box_representation": "FullassemblyAABBcollisionproxy; geometriccentre differs from weightedmassCOM. This box fills internal airspace and is not a measured chassis attachment.",
+  "payload_com_chassis_m": [
+    0.003378644048525288,
+    0.001687166605811278,
+    0.11294494806066928
+  ],
+  "coordinate_assumptions": {
+    "cad_origin": "shell lower-left-bottom",
+    "cad_axes": "+X forward, +Y left, +Z up",
+    "deck_ground_mm": 125,
+    "chassis_origin_ground_mm": 55,
+    "vehicle_xy_origin": "shell footprint centre; unmeasured mounting pose"
+  },
+  "provenance": {
+    "study_id": "enclosure-complete-opening-013",
+    "case_id": "custom-two-level-service-v3",
+    "commit": "e25113502e1741f72d85d6e781743a55ef73efe0",
+    "inputs": [
+      {
+        "path": "configs/packaging/cad-protocol.json",
+        "sha256": "5ce36bc8a8e9e03a0aa32d70064e630bf48aff604fe769070ac2478f58acda3d"
+      },
+      {
+        "path": "configs/packaging/parts-envelopes.json",
+        "sha256": "303d082c3a3ea4a2e51694cd2acdd07bac6fd7e7defb7141eaaf5ede427bc670"
+      },
+      {
+        "path": "configs/packaging/sources.json",
+        "sha256": "29b1485a0349df9946d0874094dea015f2bc84ae48553229a3e8192534ed1d8c"
+      },
+      {
+        "path": "docs/packaging/protocol.md",
+        "sha256": "5db89d6e19d93d00cd4598e3611eed6926f716923ab901d01e0b1ad4ba359155"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "82d828020e95623f580cfe1a498dbd572fe14a472396d4022272661207e3838e"
+      },
+      {
+        "path": "tests/test_packaging_cad.py",
+        "sha256": "f6a79f8331bc64316e2310c62cfeb115dffe4f3b85a5ae612663e4312e0a8d0d"
+      },
+      {
+        "path": "configs/packaging/cad-service-revision-protocol.json",
+        "sha256": "adc1755aaacfa0cb809ed7af222e97bfc099141edc3434ea3225a021396a8904"
+      },
+      {
+        "path": "configs/packaging/cad-complete-opening-protocol.json",
+        "sha256": "c60240d9f7e29ae5bb858fa7be3941c0cffe18d9bfdc5e521f07c18dc24f54b5"
+      }
+    ],
+    "mass_boundary": "Replaces original60g shell allocation with native base/lid/tray volume; all nonplastic allowances and cablemass retained.",
+    "uncertainty": "No measured vehicle or installed component geometry/mass/CG; RF/cable/thermal/mount gates unresolved."
+  },
+  "hard_envelope_pass": true,
+  "represented_keepouts_pass": true,
+  "installation_status": "indeterminate_real_vehicle"
+}

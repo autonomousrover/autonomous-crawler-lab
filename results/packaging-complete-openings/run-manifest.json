@@ -1,0 +1,121 @@
+{
+  "study_id": "enclosure-complete-opening-013",
+  "timestamp_utc": "2026-12-02T02:49:28.692434+00:00",
+  "tools": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0"
+  },
+  "source_snapshot": {
+    "commit": "e25113502e1741f72d85d6e781743a55ef73efe0",
+    "inputs": [
+      {
+        "path": "configs/packaging/cad-protocol.json",
+        "sha256": "5ce36bc8a8e9e03a0aa32d70064e630bf48aff604fe769070ac2478f58acda3d"
+      },
+      {
+        "path": "configs/packaging/parts-envelopes.json",
+        "sha256": "303d082c3a3ea4a2e51694cd2acdd07bac6fd7e7defb7141eaaf5ede427bc670"
+      },
+      {
+        "path": "configs/packaging/sources.json",
+        "sha256": "29b1485a0349df9946d0874094dea015f2bc84ae48553229a3e8192534ed1d8c"
+      },
+      {
+        "path": "docs/packaging/protocol.md",
+        "sha256": "5db89d6e19d93d00cd4598e3611eed6926f716923ab901d01e0b1ad4ba359155"
+      },
+      {
+        "path": "experiments/packaging_cad.py",
+        "sha256": "82d828020e95623f580cfe1a498dbd572fe14a472396d4022272661207e3838e"
+      },
+      {
+        "path": "tests/test_packaging_cad.py",
+        "sha256": "f6a79f8331bc64316e2310c62cfeb115dffe4f3b85a5ae612663e4312e0a8d0d"
+      },
+      {
+        "path": "configs/packaging/cad-service-revision-protocol.json",
+        "sha256": "adc1755aaacfa0cb809ed7af222e97bfc099141edc3434ea3225a021396a8904"
+      },
+      {
+        "path": "configs/packaging/cad-complete-opening-protocol.json",
+        "sha256": "c60240d9f7e29ae5bb858fa7be3941c0cffe18d9bfdc5e521f07c18dc24f54b5"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "custom-two-level-service-v3/assembly-meshes.json",
+      "bytes": 18996,
+      "sha256": "d7540aad46cb6aaff080d3af5e1de06a9c3ec5ab3386a90c840cb4cbe7527bcf"
+    },
+    {
+      "path": "custom-two-level-service-v3/assembly.glb",
+      "bytes": 94752,
+      "sha256": "7582e1b6582e5746ba16127bd75d98122fd9266f7d8d3f0db58009c40e03684a"
+    },
+    {
+      "path": "custom-two-level-service-v3/assembly.step",
+      "bytes": 460502,
+      "sha256": "76e620125df16b22c3a31cb0b585d1fecc1fb8409a42a16abd4292a3607be728"
+    },
+    {
+      "path": "custom-two-level-service-v3/base.step",
+      "bytes": 236009,
+      "sha256": "bab75458a8d23916909809bfa049beedc9b0704eba7284eceb5a346d68d36094"
+    },
+    {
+      "path": "custom-two-level-service-v3/base.stl",
+      "bytes": 14284,
+      "sha256": "18930427c18a9c5e6aa6b70e6d8423bfa601c829475dee42f14d81ab4eea23bb"
+    },
+    {
+      "path": "custom-two-level-service-v3/dimensions-top.svg",
+      "bytes": 3020,
+      "sha256": "e9f0cd26a06879ea4cfefaa52ea93d34ec78eb39468f8a2219e4172f2e10b971"
+    },
+    {
+      "path": "custom-two-level-service-v3/export-coordinates.json",
+      "bytes": 1757,
+      "sha256": "90aeaad6df45791035034c611c7a267f9332a040c3d0813048c38bc5182c8868"
+    },
+    {
+      "path": "custom-two-level-service-v3/lid.step",
+      "bytes": 33845,
+      "sha256": "ced8cc9bf09cc26b7171bc956ee60d0186d5fd0eb80af1ebdf0d25e9dc425534"
+    },
+    {
+      "path": "custom-two-level-service-v3/lid.stl",
+      "bytes": 1684,
+      "sha256": "5e59bdd8c24088a3f233d825a04b079ebff50c04aedea35bc4cf430e3ee30e64"
+    },
+    {
+      "path": "custom-two-level-service-v3/report.json",
+      "bytes": 24970,
+      "sha256": "fa1e0974a988be7b251a16e5e0daae947cd2fc2032c4152845de193582fa040a"
+    },
+    {
+      "path": "custom-two-level-service-v3/tray.step",
+      "bytes": 30577,
+      "sha256": "aa8759e494ab301b7b198b84e0ee44bf9934dac4e6b0ccb6e947eeed91218c4e"
+    },
+    {
+      "path": "custom-two-level-service-v3/tray.stl",
+      "bytes": 1484,
+      "sha256": "eb159591af43649f7626ba71f039e2a24e1ad0511cb54fd99c3f927ae39bff0f"
+    },
+    {
+      "path": "payload-for-physics.json",
+      "bytes": 2642,
+      "sha256": "3c3798c1b36cc1edae402d4c30f301b60b102cb0e52e89637e2ffb8550150c78"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 30845,
+      "sha256": "07af3a1a859887fa839dc3990af97d78c7475c956c2bf395d91bf84962bdbc27"
+    }
+  ],
+  "command": [
+    "-c"
+  ]
+}

@@ -11,5 +11,6 @@
     "configs/integrated-electronics/protocol.json": "e30ba9b2020adfde90e2f44821719c55bc4f870d2025045b12e718ccabced9cb",
     "configs/integrated-electronics/source-ledger.json": "360026efdacf067e2ffff1760a5d9d7aa0e48c2708e15a0e0e7e69a7aead6475"
   },
-  "scope": "EXP-009 and EXP-011 executed with frozen c6e9004 source, exact package versions in per-study manifests; no physical hardware operation."
+  "scope": "EXP-009 and EXP-011 executed with frozen c6e9004 source, exact package versions in per-study manifests; no physical hardware operation.",
+  "csv_preregistration_note": "Git text normalization stored LF versions of the two preregistered BOM/pin CSVs at c6e9004. Execution read CRLF files with exactly identical CSV records; byte hashes are in input_hashes and preserved by the later exact-byte archive commit. This is a line-ending difference, not a changed experimental input record."
 }
