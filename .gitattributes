@@ -11,3 +11,7 @@ pcb/drc-cli-help.txt -whitespace
 # Keep exact integrated-run CSV bytes for manifest verification.
 configs/integrated-electronics/*.csv -text
 results/integrated-electronics/*.csv -text
+# Manufacturer source snapshots and solar inventory retain exact bytes.
+configs/solar/source-cad/** -text -whitespace
+research/sources/** -text -whitespace
+configs/solar/*.csv -text
