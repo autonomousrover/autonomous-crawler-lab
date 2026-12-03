@@ -2,7 +2,9 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
-  const SOURCE = '../../results/pi-wake-battery/viewer-data.json';
+  const SOURCE = '../../results/piwake-view/viewer-data.json';
+  const PRIMARY_STUDY = 'pi-battery-mission-041';
+  const SECONDARY_STUDY = 'pi-service-priority-042';
   const NS = 'http://www.w3.org/2000/svg';
   const format = (value, digits = 1) => Number.isFinite(value) ? value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }) : '—';
   const human = value => String(value ?? 'not recorded').replace(/[_-]/g, ' ');
@@ -24,7 +26,8 @@
     return node;
   };
   const packFor = item => (data.batteries || []).find(pack => pack.id === item.pack_id) || {};
-  const caseName = item => item.label || `${item.pack_id} · ${human(item.policy)} · ${human(item.course)} · ${human(item.initial_mode)} · ${human(item.environment)}`;
+  const caseName = item => `${item.source_study || PRIMARY_STUDY} · ${item.label || `${item.pack_id} · ${human(item.policy)} · ${human(item.course)} · ${human(item.initial_mode)} · ${human(item.environment)}`}`;
+  const requirementsFor = item => data.studies?.find(study => study.id === item?.source_study)?.service_requirements || data.service_requirements || {};
   const limit = values => { let max = 0; for (const value of values) if (Number.isFinite(value)) max = Math.max(max, value); return max > 0 ? max * 1.08 : 1; };
   function makeChart(id, series, leftUnit, rightUnit) {
     const root = $(id); root.querySelectorAll(':scope > g').forEach(node => node.remove());
@@ -68,8 +71,8 @@
     const first = trace[0].t_s, last = trace[trace.length - 1].t_s, span = Math.max(1, last - first);
     const x = time => 60 + (time - first) / span * 877;
     trace.forEach((row, index) => {
-      const next = trace[Math.min(index + 1, trace.length - 1)], color = phases[row.pi_phase] || '#afb8b0';
-      const rect = svg('rect', { x: x(row.t_s), y: 21, width: Math.max(.1, x(next.t_s) - x(row.t_s)), height: 31, fill: color });
+      const color = phases[row.pi_phase] || '#afb8b0';
+      const rect = svg('rect', { x: x(row.t_s) - 1.5, y: 21, width: 3, height: 31, fill: color });
       rect.append(svg('title', {}, `${elapsed(row.t_s)} · ${human(row.pi_phase)}`)); group.append(rect);
     });
     for (let tick = 0; tick <= 4; tick++) { const time = first + tick / 4 * span; group.append(svg('text', { x: x(time), y: 80, 'text-anchor': 'middle' }, elapsed(time))); }
@@ -102,28 +105,34 @@
   }
   function renderSummary() {
     const s = selected.summary || {}, pack = packFor(selected);
+    const synthetic = /synthetic|endurance/i.test(String(selected.course));
+    const service = requirementsFor(selected);
     const metrics = [
-      ['Distance / ascent', `${format(s.distance_m, 1)} m / ${format(s.elevation_gain_m, 1)} m`, s.route_complete ? `Recorded course complete in ${format(s.completion_h, 2)} h` : `Course incomplete${s.failure_reason ? `: ${human(s.failure_reason)}` : ''}`],
+      ['Distance / ascent', `${format(s.distance_m, 1)} m / ${format(s.elevation_gain_m, 1)} m`, synthetic ? 'Synthetic horizon; no surveyed endpoint or route-completion gate' : s.route_complete ? `Recorded course complete in ${format(s.completion_h, 2)} h` : `Course incomplete${s.failure_reason ? `: ${human(s.failure_reason)}` : ''}`],
       ['Tasks completed / requested', `${format(s.tasks_completed, 0)} / ${format(s.tasks_requested, 0)}`, `On time ${format(s.tasks_on_time, 0)} · deferred ${format(s.tasks_deferred, 0)} · missed ${format(s.tasks_missed, 0)} · failed ${format(s.tasks_failed, 0)}`],
-      ['On-time service', `${format(s.service_fraction * 100, 1)}%`, `Service target ${format(data.service_requirements?.minimum_fraction * 100, 0)}% · model selection gate ${typeof s.selection_gate_met === 'boolean' ? (s.selection_gate_met ? 'met' : 'unmet') : 'not recorded'}; not hardware acceptance`],
+      ['On-time service', `${format(s.service_fraction * 100, 1)}%`, `Service target ${format(service.minimum_fraction * 100, 0)}% · model selection gate ${synthetic ? 'not applicable to synthetic course' : typeof s.selection_gate_met === 'boolean' ? (s.selection_gate_met ? 'met' : 'unmet') : 'not recorded'}; not hardware acceptance`],
       ['Initial stored energy', `${format(s.initial_wh, 3)} Wh`, `Initial mode: ${human(selected.initial_mode)}`],
       ['Final battery', `${format(s.final_battery_wh, 3)} Wh`, `Pack usable capacity ${format(pack.usable_wh, 2)} Wh`],
       ['Solar harvested', `${format(s.solar_wh, 2)} Wh`, 'Integrated modeled solar input'],
       ['Delivered load', `${format(s.load_wh, 2)} Wh`, 'Delivered energy; not the integral of sparse power samples'],
-      ['Controller powered time', `${format(s.controller_hours, 2)} h`, 'Powered availability does not guarantee valid GNSS'],
+      ['Controller powered time', `${format(s.controller_hours, 2)} h`, `Fully unavailable intervals ${format(s.controller_unavailable_hours, 2)} h; powered time does not guarantee valid GNSS`],
       ['Controller awake', `${format(s.controller_awake_hours, 2)} h`, 'Separate from Pi boot / work / shutdown time'],
-      ['Wait / longest wait', `${format(s.wait_hours, 2)} / ${format(s.max_wait_hours, 2)} h`, `Waits of 48–72 h: ${format(s.waits_48_72h, 0)}. Waiting retains costs.`],
-      ['Initial / solar energy used', `${format(s.initial_energy_consumed_wh, 2)} / ${format(s.solar_energy_consumed_wh, 2)} Wh`, 'Recorded attribution; inspect model convention'],
+      ['Wait / longest wait', `${format(s.wait_hours, 2)} / ${format(s.max_wait_hours, 2)} h`, `Recovered waits ≥48 h: ${format(s.recovered_waits_ge48h, 0)} · open at horizon ${format(s.censored_wait_hours, 2)} h. Energy-admission waits only.`],
+      ['Initial / solar bus delivery', `${format(s.initial_energy_consumed_wh, 2)} / ${format(s.solar_energy_consumed_wh, 2)} Wh`, 'Both measured at delivered bus boundary before capacitor-charging loss; storage losses are separate'],
+      ['Initial storage drawn', `${format(s.initial_storage_draw_wh, 3)} Wh`, 'Storage depletion includes conversion losses; distinct from initial-origin bus delivery'],
+      ['Control / recovery reserve', `${format(s.control_reserve_wh, 3)} Wh`, 'Declared admission reserve; hardware protection remains unqualified'],
+      ['Shutdown / retained failures', s.shutdown_integrity === true ? 'Shutdown intact' : s.shutdown_integrity === false ? 'Shutdown failed' : 'Not recorded', `Parking failure ${describe(s.parking_failure)} · traction failure ${describe(s.traction_failure)} · reserve admission failed ${describe(s.reserve_admission_failed)}`],
       ['Losses / spill', `${format(s.loss_wh, 2)} / ${format(s.spill_wh, 2)} Wh`, `Unserved load ${format(s.unserved_wh, 4)} Wh`],
       ['Energy residual', `${residual(s.energy_residual_wh)} Wh`, 'Numerical ledger consistency, not physical calibration']
     ];
     $('summary').replaceChildren(...metrics.map(([label, value, note]) => { const node = element('div', undefined, 'metric'); node.append(element('div', label, 'label'), element('div', value, 'value'), element('div', note, 'note')); return node; }));
     const ph = s.phase_hours || {};
-    $('phases').textContent = `Exact Pi phase hours: boot ${format(ph.boot, 3)} · run ${format(ph.run, 3)} · shutdown ${format(ph.shutdown, 3)} · off ${format(ph.off, 3)}. Pi off periods may occur while the controller is awake.`;
+    $('phases').textContent = `Exact Pi phase hours: boot ${format(ph.boot, 3)} · run ${format(ph.run, 3)} · shutdown ${format(ph.shutdown, 3)} · off ${format(ph.off, 3)}. Pi off periods may occur while the controller is awake. Off means physical isolation; other phase durations count fully served phases. Energy-admission waits count below-admission periods while the Pi is off (including nights), not all physical idle time after completion. Recovered waits end when energy permits admission; an open interval at the horizon is censored. ${s.wait_definition || ''}`;
     $('extra-summary').replaceChildren(record(s, 'All recorded selected-case summary fields'));
   }
   function renderEvents() {
     const events = Array.isArray(selected.events) ? selected.events : [];
+    $('event-excerpt-note').textContent = `Showing ${events.length} retained original events of ${format(selected.display_sampling?.original_events, 0)}. When thinned, these are the first 30 and last 20 events; omitted transitions are not inferred. The exact full event log is linked above.`;
     $('events').replaceChildren(...events.map(event => { const row = element('tr'); row.dataset.time = event.t_s; row.append(...[elapsed(event.t_s), human(event.event), format(event.battery_wh, 3), format(event.distance_m, 1)].map(value => element('td', value))); return row; }));
     if (!events.length) { const row = element('tr'), cell = element('td', 'No events recorded for this case.'); cell.colSpan = 4; row.append(cell); $('events').append(row); }
   }
@@ -135,8 +144,10 @@
     $('course-note').textContent = /synthetic|endurance/i.test(String(selected.course)) ? 'SYNTHETIC ENDURANCE COURSE: this separately modeled course is not an extended surveyed Afton route. Energy and position remain continuous; no downhill reset is implied.' : 'REAL AFTON SEGMENT: modeled travel stops at the surveyed endpoint. Physical climbing and field navigation are not demonstrated by this replay.';
     trace = Array.isArray(selected.trace) ? selected.trace.filter(row => Number.isFinite(row.t_s)).sort((a, b) => a.t_s - b.t_s) : [];
     renderSummary(); renderEvents();
-    $('case-ledger').href = `../../results/pi-wake-battery/${encodeURIComponent(selected.id)}-steps.csv.gz`;
-    $('case-event-link').href = `../../results/pi-wake-battery/${encodeURIComponent(selected.id)}-events.json`;
+    const rawBase = selected.raw_base || '../../results/pi-wake-battery/';
+    $('case-ledger').href = rawBase + encodeURIComponent(selected.id) + '-steps.csv.gz';
+    $('case-event-link').href = rawBase + encodeURIComponent(selected.id) + '-events.json';
+    $('selected-study').textContent = `Selected source: ${selected.source_study || PRIMARY_STUDY}. ${selected.policy === 'service_first' ? 'Service-first policy withholds motor permission while pending tasks await energy.' : 'This policy is retained for comparison, including unmet common service requirements.'} C mission cases use ideal GNSS and periodic common service; diagnostic trigger and GNSS fault evidence belongs to separate study A.`;
     document.querySelectorAll('#comparison-body tr[data-id]').forEach(row => row.classList.toggle('selected', row.dataset.id === selected.id));
     $('play').disabled = trace.length < 2; $('time').disabled = trace.length < 2;
     if (!trace.length) { $('state').textContent = 'No replay trace recorded for this case. Summary and raw artifacts remain available.'; charts = []; ['energy-chart', 'progress-chart', 'phase-chart'].forEach(id => $(id).querySelectorAll(':scope > g').forEach(node => node.remove())); $('current').replaceChildren(element('p', 'No trace samples recorded.')); return; }
@@ -153,10 +164,10 @@
     $('comparison-body').replaceChildren(...cohort.map(item => {
       const s = item.summary || {}, pack = packFor(item), row = element('tr'); row.dataset.id = item.id;
       const first = element('td'), button = element('button', caseName(item), 'case-link'); button.type = 'button'; button.addEventListener('click', () => { selectCase(item.id); showView('replay'); }); first.append(button); row.append(first);
-      const cells = [item.pack_id, human(item.course), human(item.initial_mode), format(s.initial_wh, 3), format(pack.total_mass_kg ?? s.total_mass_kg, 3), format(s.distance_m, 1), `${s.route_complete ? 'Yes' : 'No'} / ${format(s.completion_h, 2)}`, `${format(s.tasks_completed, 0)} / ${format(s.tasks_requested, 0)}`, `${format(s.tasks_on_time, 0)} / ${format(s.service_fraction * 100, 1)}%`, typeof s.selection_gate_met === 'boolean' ? (s.selection_gate_met ? 'Met · model only' : 'Unmet') : '—', `${format(s.tasks_deferred, 0)} / ${format(s.tasks_failed, 0)}`, format(s.controller_hours, 2), format(s.phase_hours?.run, 2), `${format(s.wait_hours, 2)} / ${format(s.max_wait_hours, 2)}`, format(s.solar_wh, 2), format(s.load_wh, 2), format(s.initial_energy_consumed_wh, 2), format(s.solar_energy_consumed_wh, 2), format(s.unserved_wh, 4), residual(s.energy_residual_wh)];
+      const cells = [item.pack_id, human(item.course), human(item.initial_mode), format(s.initial_wh, 3), format(s.initial_storage_draw_wh, 3), format(pack.total_mass_kg ?? s.total_mass_kg, 3), format(s.distance_m, 1),  /synthetic|endurance/i.test(String(item.course)) ? 'Synthetic horizon' : `${s.route_complete ? 'Yes' : 'No'} / ${format(s.completion_h, 2)}`, `${format(s.tasks_completed, 0)} / ${format(s.tasks_requested, 0)}`, `${format(s.tasks_on_time, 0)} / ${format(s.service_fraction * 100, 1)}%`, /synthetic|endurance/i.test(String(item.course)) ? 'Not a route gate' : typeof s.selection_gate_met === 'boolean' ? (s.selection_gate_met ? 'Met · model only' : 'Unmet') : '—', `${format(s.tasks_deferred, 0)} / ${format(s.tasks_failed, 0)}`, format(s.controller_hours, 2), format(s.phase_hours?.run, 2), `${format(s.wait_hours, 2)} / ${format(s.max_wait_hours, 2)}`, format(s.solar_wh, 2), format(s.load_wh, 2), format(s.initial_energy_consumed_wh, 2), format(s.solar_energy_consumed_wh, 2), format(s.unserved_wh, 4), residual(s.energy_residual_wh)];
       row.append(...cells.map(value => element('td', value))); return row;
     }));
-    if (!cohort.length) { const row = element('tr'), cell = element('td', 'No recorded cases match these filters. Reset filters to inspect available cases.'); cell.colSpan = 21; row.append(cell); $('comparison-body').append(row); }
+    if (!cohort.length) { const row = element('tr'), cell = element('td', 'No recorded cases match these filters. Reset filters to inspect available cases.'); cell.colSpan = 22; row.append(cell); $('comparison-body').append(row); }
   }
   function applyFilters() {
     stop(); const previous = selected?.id;
@@ -183,7 +194,7 @@
     document.querySelectorAll('.view').forEach(section => { section.hidden = !section.classList.contains(`${view}-view`); });
   }
   const links = [
-    ['Replay data JSON', SOURCE], ['Integrated case summaries JSON', '../../results/pi-wake-battery/summary.json'], ['Comparison CSV', '../../results/pi-wake-battery/comparison.csv'], ['Mission producing manifest', '../../results/pi-wake-battery/manifest.json'], ['Study protocol / configuration', '../../configs/pi-wake-battery/protocol.json'], ['Battery candidate inputs', '../../configs/pi-wake-battery/packs.json'], ['A · Policy fault records', '../../results/pi-wake-control/faults.json'], ['A · Policy producing manifest', '../../results/pi-wake-control/manifest.json'], ['B · Battery / mass screen', '../../results/battery-mass-screen/screen.json'], ['B · Screening producing manifest', '../../results/battery-mass-screen/manifest.json'], ['A · Pi wake control notebook', '../../research/notebooks/pi-wake-control-039.md'], ['B · Battery and mass notebook', '../../research/notebooks/battery-mass-screen-040.md'], ['C · Combined mission notebook', '../../research/notebooks/pi-battery-mission-041.md']
+    ['Compact combined display data JSON', SOURCE], ['Integrated case summaries JSON', '../../results/pi-wake-battery/summary.json'], ['Comparison CSV', '../../results/pi-wake-battery/comparison.csv'], ['Mission producing manifest', '../../results/pi-wake-battery/manifest.json'], ['Study protocol / configuration', '../../configs/pi-wake-battery/protocol.json'], ['Battery candidate inputs', '../../configs/pi-wake-battery/packs.json'], ['A · Policy fault records', '../../results/pi-wake-control/faults.json'], ['A · Policy producing manifest', '../../results/pi-wake-control/manifest.json'], ['B · Battery / mass screen', '../../results/battery-mass-screen/screen.json'], ['B · Screening producing manifest', '../../results/battery-mass-screen/manifest.json'], ['A · Pi wake control notebook', '../../research/notebooks/pi-wake-control-039.md'], ['B · Battery and mass notebook', '../../research/notebooks/battery-mass-screen-040.md'], ['C041 · Combined mission notebook', '../../research/notebooks/pi-battery-mission-041.md'], ['042 · Service-first comparison CSV', '../../results/pi-service-priority/comparison.csv'], ['042 · Service-first summaries JSON', '../../results/pi-service-priority/summary.json'], ['042 · Producing manifest', '../../results/pi-service-priority/manifest.json'], ['042 · Preregistered configuration', '../../configs/pi-wake-battery/service-priority.json'], ['042 · Service-first notebook', '../../research/notebooks/pi-service-priority-042.md']
   ];
   $('raw-links').replaceChildren(...links.map(([label, url]) => { const li = element('li'), a = element('a', label); a.href = url; li.append(a); return li; }));
   $('play').addEventListener('click', () => { if (playing) { stop(); return; } if (sampleIndex === trace.length - 1) { replayTime = trace[0].t_s; updateSample(0); } else replayTime = trace[sampleIndex].t_s; playing = true; previousFrame = performance.now(); $('play').textContent = 'Pause replay'; $('play').setAttribute('aria-pressed', 'true'); animation = requestAnimationFrame(animate); });
@@ -193,15 +204,24 @@
   $('reset').addEventListener('click', () => { filterSpec.forEach(([id]) => { $(id).value = ''; }); if (data) applyFilters(); });
   document.querySelectorAll('.tabs [data-view]').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-  fetch(SOURCE).then(response => { if (!response.ok) throw new Error(`Evidence request returned HTTP ${response.status}`); return response.json(); }).then(loaded => {
+  fetch(SOURCE).then(response => {
+    if (!response.ok) throw new Error(`Compact evidence request returned HTTP ${response.status}`);
+    return response.json();
+  }).then(loaded => {
     data = loaded; if (!Array.isArray(data.cases) || !data.cases.length) throw new Error('No recorded cases in this package');
+    if (new Set(data.cases.map(item => item.id)).size !== data.cases.length) throw new Error('Case IDs collide across studies');
+    if (![PRIMARY_STUDY, SECONDARY_STUDY].every(id => data.cases.some(item => item.source_study === id))) throw new Error('Compact publication must contain both completed studies');
     filterSpec.forEach(([id, field, allLabel]) => { const values = [...new Set(data.cases.map(item => String(item[field] ?? '')))].filter(Boolean).sort(); const all = element('option', allLabel); all.value = ''; $(id).replaceChildren(all, ...values.map(value => { const option = element('option', human(value)); option.value = value; return option; })); });
     $('model-scope').textContent = data.scope || 'Recorded uncalibrated mission model.';
     if (Array.isArray(data.assumptions)) $('assumptions').replaceChildren(...data.assumptions.map(value => element('li', describe(value))));
     const service = data.service_requirements || {};
     $('requirements').textContent = `Declared service: ${service.task || 'see raw protocol'} · deadline ${format(service.deadline_s, 0)} s · minimum on-time fraction ${format(service.minimum_fraction * 100, 0)}% · horizon ${format(service.horizon_h, 0)} h · real route ${format(service.route_m, 1)} m · control reserve ${format(service.control_reserve_h, 0)} h. A model selection gate is conditional evidence, not hardware acceptance.`;
+    $('dataset-info').replaceChildren(...(data.studies || []).map(study => { const li = element('li'); const link = element('a', study.id + ' · exact original dataset'); link.href = study.source; li.append(link, element('span', ` · recorded service: ${describe(study.service_requirements)}`)); return li; }));
+    for (const source of data.raw_sources || []) { const li = element('li'); const link = element('a', `${source.study} · exact full original JSON (large download)`); link.href = source.viewer_data_url; li.append(link); $('raw-links').append(li); }
+    if (data.raw_catalog_url) { const li = element('li'), link = element('a', 'Complete battery catalog at the immutable producing revision'); link.href = data.raw_catalog_url; li.append(link); $('raw-links').append(li); }
+    $('sampling-note').textContent = `Display derivative · at most ${format(data.display_derivative?.trace_limit, 0)} original samples and 50 event excerpts per case. No interpolation, rounding, summary recalculation or model rerun. Lines connect retained points as reading guides; short phases, peaks and transitions may be absent. Exact complete summaries and immutable raw logs remain authoritative. Raw evidence source ${data.raw_source_commit || 'not recorded'}.`;
     records('faults', data.policy_faults, 'id'); records('battery-screen', data.battery_screen, 'pack_id');
     $('battery-inputs').replaceChildren(...(data.batteries || []).map(pack => record(pack, `${pack.manufacturer || ''} ${pack.part_number || pack.id}`.trim())));
-    applyFilters(); $('status').className = 'notice loaded'; $('status').textContent = `Recorded evidence loaded · ${data.cases.length} cases · ${(data.batteries || []).length} battery configurations. Use cohort filters to compare common work requirements. Replay only; no new simulation.`;
-  }).catch(error => { stop(); $('status').className = 'notice error'; $('status').textContent = `Replay unavailable: ${error.message}. Serve this repository over HTTP and confirm results/pi-wake-battery/viewer-data.json exists. The raw evidence link remains available; no model results are invented here.`; });
+    applyFilters(); $('status').className = 'notice loaded'; $('status').textContent = `Compact C041 + 042 display loaded · ${data.cases.length} cases · ${(data.batteries || []).length} battery configurations. Use cohort filters to compare common work requirements. Replay only; no new simulation.`;
+  }).catch(error => { stop(); $('status').className = 'notice error'; $('status').textContent = `Replay unavailable: ${error.message}. Serve this repository over HTTP and confirm results/piwake-view/viewer-data.json exists. The compact artifact must include both completed studies; exact large source records are linked as downloads. The raw evidence link remains available; no model results are invented here.`; });
 })();
