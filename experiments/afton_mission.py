@@ -146,6 +146,27 @@ def make_route_figure(output,mission,stats):
     fig.suptitle('Afton real-image route | Photos: allen / Mapillary / CC BY-SA 4.0\nOriginal viewpoint; GPS accuracy and camera height uncalibrated',fontsize=12)
     fig.savefig(output/'route-overview.png',dpi=150);plt.close(fig)
 
+def make_trajectory(route_xy,grid,affine,origin,speed_m_s=.15):
+    """Ideal centerline following on sampled DEM; no motor/contact integration."""
+    if speed_m_s<=0:raise ValueError('Speed must be positive')
+    xy,station=resample_route(route_xy,.25);origin=np.asarray(origin,float)
+    camera_offset=np.array([.0065,0,.228]);rows=[]
+    for i,(point,s) in enumerate(zip(xy,station)):
+        a=np.array([np.interp(max(0,s-1),station,xy[:,k]) for k in range(2)])
+        b=np.array([np.interp(min(station[-1],s+1),station,xy[:,k]) for k in range(2)])
+        x,y=point;z=sample_dem(grid,affine,x,y)
+        gx=(sample_dem(grid,affine,x+1,y)-sample_dem(grid,affine,x-1,y))/2
+        gy=(sample_dem(grid,affine,x,y+1)-sample_dem(grid,affine,x,y-1))/2
+        rotation=ground_frame(b-a,gx,gy);ground=np.array([x,y,z])-origin
+        chassis=ground+.055*rotation[:,2];camera=chassis+rotation@camera_offset
+        rows.append({'index':i,'distance_m':float(s),'t_s':float(s/speed_m_s),'ground_position_m':ground.tolist(),
+                     'position_m':chassis.tolist(),'rotation_columns':rotation.T.flatten().tolist(),
+                     'camera_position_m':camera.tolist(),'camera_direction':rotation[:,0].tolist(),'camera_up':rotation[:,2].tolist(),
+                     'pitch_deg':float(np.degrees(np.arctan2(rotation[2,0],np.linalg.norm(rotation[:2,0])))),
+                     'cross_slope_deg':float(np.degrees(np.arctan2(rotation[2,1],np.linalg.norm(rotation[:2,1]))))})
+    return rows
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--photo-source',type=Path,required=True);p.add_argument('--output',type=Path,default=ROOT/'results/afton')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True);print(json.dumps(prepare_photos(a.photo_source,a.output),indent=2))

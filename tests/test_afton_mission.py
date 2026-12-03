@@ -1,7 +1,7 @@
 """Georeferencing and viewpoint invariants for the Afton mission."""
 import unittest
 import numpy as np
-from experiments.afton_mission import ordered_interval, sample_dem, ground_frame, resample_route
+from experiments.afton_mission import ordered_interval, sample_dem, ground_frame, resample_route, make_trajectory
 
 class AftonMissionTests(unittest.TestCase):
     def test_interval_uses_image_identity_and_capture_order_not_map_center(self):
@@ -35,5 +35,15 @@ class AftonMissionTests(unittest.TestCase):
         self.assertTrue(np.all(np.diff(dist)>0))
         self.assertEqual(dist[-1],7.)
         self.assertTrue(np.allclose(sampled[3],[3,0]))
+
+    def test_flat_terrain_keeps_actual_lens_mount_and_ideal_travel_time(self):
+        grid=np.full((100,100),200.)
+        trace=make_trajectory(np.array([[2.,2.],[5.,2.]]),grid,[0,.5,0,50,0,-.5],[2,2,200],.15)
+        self.assertAlmostEqual(trace[-1]['t_s'],20.)
+        self.assertAlmostEqual(trace[0]['camera_position_m'][2],.283)
+        self.assertTrue(np.allclose(trace[0]['camera_direction'],[1,0,0]))
+        self.assertEqual(trace[0]['distance_m'],0.)
+        self.assertAlmostEqual(trace[-1]['distance_m'],3.)
+        self.assertTrue(all(np.isfinite(row['rotation_columns']).all() for row in trace))
 
 if __name__=='__main__':unittest.main()
