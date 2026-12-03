@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pi-service-priority-042",
+  "reason": "Prospective follow-up to early041 traces: motor hysteresis can spend incoming energy before a pending observation reaches admission. Retain041 policy and outputs unchanged.",
+  "policy": "service_first",
+  "defer_motor_for_pending_task": true,
+  "pack_ids": [
+    "redcat750",
+    "gens850",
+    "gens1500",
+    "gens2200",
+    "gens3300",
+    "gens5000"
+  ],
+  "courses": [
+    "afton",
+    "synthetic"
+  ],
+  "environments": [
+    "clear",
+    "lowharvest_recovery"
+  ],
+  "initial_mode": "equal_wh",
+  "case_limit": 24,
+  "hypothesis": "Giving pending common useful tasks priority improves on-time service; distance must fall if former progress consumed that energy. Capacity cannot repair a sustained negative harvest balance.",
+  "acceptance": "same90%daylighttask/30min/21dAftongate as041; comparisonwith041uses identicalinitialWh andsolar except position-dependentpanelorientation; preserve failures and fullenergyclosure",
+  "source_boundary": "C uses idealGNSS andfaultfreeplant; A tests diagnostics/faults separately. No hardware acceptance."
+}

@@ -27139,6 +27139,24 @@
       "artifacts": [],
       "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
       "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "pi-service-priority-042",
+      "title": "Protect observation service before discretionary motion",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T14:32:12.125432Z",
+      "updated_at": "2026-12-03T14:32:12.125432Z",
+      "question": "Does deferring motor work while a useful task awaits energy remove starvation without inventing harvest?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/pi-service-priority-042.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -27741,6 +27759,12 @@
       "to": "pi-battery-mission-041",
       "relation": "informs",
       "rationale": "Complete pack energy and incremental mass govern combined missions"
+    },
+    {
+      "from": "pi-battery-mission-041",
+      "to": "pi-service-priority-042",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
     }
   ]
 }
