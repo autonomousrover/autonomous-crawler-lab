@@ -22,3 +22,9 @@ These are planned stages. Instrument/tool versions, actual hardware revisions an
 quantitative acceptance thresholds are recorded before each is executed. Follow
 the registry's `prerequisite_for` arrows; independent measurement tracks can be
 prepared separately. A new run gets a new ID, even when it revisits an old question.
+
+## Switched Pi/shared-battery decision, December3,2026
+
+Executed039supervisor contracts,040complete-pack/mass screen,041retained92policy cases and042prospective24service-priority cases. The compact replay keeps all116case summaries and immutable raw links.850mAh passes the clear finite Afton service target;2200is the smallest tested candidate passing the declared3daylow-harvest target; all synthetic90%service targets fail. These are model-supported bench shortlist decisions, not battery,charging,payload or autonomous acceptance. The retained old fixed-SOC comparator has15late task-continuity defects; raw evidence and qualification remain explicit, and future host code has a tested fail-on-isolation guard.
+
+Next measurements: pack/charger/protection qualification and switch/reserve isolation first; whole-board sleep/poll and actual bounded Pi task energy; unpowered slope holding; actual wheel force/gearing/traction and route irradiance. Develop a recurring motor energy allowance only after measured task/control needs. Keep the existing planned002/005/006/007 bench/integration protocols and physical acceptance tracks separate from these host simulations. The documentation hierarchy remains the sole combined-project acceptance overlay.

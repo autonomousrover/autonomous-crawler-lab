@@ -1,0 +1,26 @@
+{
+  "executed_at": "2026-12-03T14:29:32.173827+00:00",
+  "source_commit": "55e472dfdfd66aecbe1772e72ec89cef14cfac4c",
+  "command": "python -m experiments.pi_battery_mission --output results/pi-wake-battery",
+  "python": "3.15.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pvlib": "0.16.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "h5py": "3.16.0"
+  },
+  "inputs": {
+    "experiments/pi_wake_control.py": "13d73547cc2d44e2fd42a937433b9e72e1a594b53b445dff777bd250efcb218e",
+    "experiments/pi_battery_mission.py": "d620a5ad5885952ce2888effb7b32a42a6c95fcbd88cd512bdb2da9b6d8b9845",
+    "configs/pi-wake-battery/protocol.json": "2f3514bc9c99f0f8b956d251040c7e4ee1fdd25683b4ec73f501a24c09dc82f4",
+    "tests/test_pi_wake_control.py": "cb9a403f36d8fc183463f03574a8922f1b69fbf2ac835229ed2489b83608a7f9"
+  },
+  "outputs": {
+    "results/pi-wake-control/triggers-and-polls.json": "757c2593e3a804c841f2b581fe36ef5959219508315c0179a70363a6277803b9",
+    "results/pi-wake-control/control-faults.svg": "0d78f4504b832c5008da8eae30f8f5797d70fdd2494ad959bdb4de960c912061",
+    "results/pi-wake-control/faults.json": "e1d04744b5a0fdc3500964aad10fc160ef99dad5c6a5e887f1921ae4dd1c541c"
+  }
+}
