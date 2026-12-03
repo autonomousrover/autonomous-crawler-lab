@@ -1,0 +1,58 @@
+Could not find platform independent libraries <prefix>
+Could not find platform dependent libraries <exec_prefix>
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/patrick/.cache/fontconfig
+	/Users/patrick/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/patrick/.cache/fontconfig
+	/Users/patrick/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+/Applications/QGIS-final-4_2_3.app/Contents/Resources/python3.12/site-packages/osgeo/gdal.py:596: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+Warning 3: Cannot find tms_NZTM2000.json (GDAL_DATA is not defined)
+Warning 1: A geometry of type MULTILINESTRING is inserted into layer dnr_trails of geometry type LINESTRING, which is not normally allowed by the GeoPackage specification, but the driver will however do it. To create a conformant GeoPackage, if using ogr2ogr, the -nlt option can be used to override the layer geometry type. This warning will no longer be emitted for this combination of layer and feature geometry type.
+qt.qpa.fonts: Populating font family aliases took 23 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+/private/tmp/afton-terrain-source/build_gis.py:98: DeprecationWarning: QgsLayoutItemLabel.setFont() is deprecated: Since 3.40. Use setTextFormat() instead (since QGIS 3.24).
+  label=QgsLayoutItemLabel(layout);label.setText('AFTON / photographed trail ascent');label.setFont(QFont('Helvetica',16));layout.addLayoutItem(label);label.attemptMove(QgsLayoutPoint(10,6));label.attemptResize(QgsLayoutSize(275,12))
+/private/tmp/afton-terrain-source/build_gis.py:100: DeprecationWarning: QgsLayoutItemLegend.setAutoUpdateModel() is deprecated: Since 4.0. Use setSyncMode() instead.
+  legend=QgsLayoutItemLegend(layout);layout.addLayoutItem(legend);legend.setTitle('Sources and geometry');legend.setLinkedMap(item);legend.setAutoUpdateModel(False)
+/private/tmp/afton-terrain-source/build_gis.py:103: DeprecationWarning: QgsLayoutItemLabel.setFont() is deprecated: Since 3.40. Use setTextFormat() instead (since QGIS 3.24).
+  notes=QgsLayoutItemLabel(layout);notes.setText(f'DEM cell: 0.5 m | lidar: 14 May 2022\nPhotos: 7 September 2022 | 122 frames\nDNR route: {length:.1f} m | rise: {cz[-1]-cz[0]:.1f}m\nMean grade: {100*(cz[-1]-cz[0])/length:.1f}%\nRaw GPS median offset: {summary["dnr_offset_median_m"]:.1f}m\n\n0.5 m cells do not measure small roots.\nCurrent DNR centerline is not surveyed\nphoto alignment. NAVD88 / Geoid18.');notes.setFont(QFont('Helvetica',9));layout.addLayoutItem(notes);notes.attemptMove(QgsLayoutPoint(179,73));notes.attemptResize(QgsLayoutSize(108,70))
+ERROR 6: The PNG driver does not support update access to existing datasets.
+layout export 0
+{
+  "qgis_version": "4.2.3-Bel\u00e9m do Par\u00e1",
+  "gdal_version": "GDAL 3.13.3 \"Iowa City\", released 2026/08/13",
+  "photo_count": 122,
+  "dem_cell_m": 0.5,
+  "dem_horizontal_crs": "EPSG:6344 NAD83(2011) / UTM15N",
+  "dem_vertical_crs": "EPSG:5703 NAVD88 height metres; project source uses Geoid18",
+  "primary_route": "Official DNR State Park Trails Roads feature17431, between nearest points to first and last photo GPS. Original polyline is densified every0.5m; no manual rerouting.",
+  "route_length_m": 187.50009770260294,
+  "start_elevation_m": 218.05158453412633,
+  "end_elevation_m": 251.98055770735246,
+  "net_rise_m": 33.928973173226126,
+  "net_grade_pct": 18.095442929870597,
+  "max_5m_grade_pct": 29.104752470059335,
+  "min_5m_grade_pct": 7.648087794179332,
+  "positive_gain_m": 33.928973173226126,
+  "negative_gain_m": -0.0,
+  "raw_gps_track_length_m": 231.90630560514566,
+  "smoothed_gps_length_m": 193.34120897244802,
+  "dnr_offset_median_m": 2.7521355754389667,
+  "dnr_offset_max_m": 8.643112344367832,
+  "route_spacing_m": 0.5,
+  "vertical_sampling": "Bilinear interpolation of bare-earth0.5m source raster at pixel centers. Local grade uses central5m window, shortened at ends.",
+  "caveats": [
+    "DNR centerline geometry current at download; acquisition/validation date for line not provided. Feature width5-10ft is an attribute, not measured road width.",
+    "DEM lidar flight swathMay14,2022; photosSept7,2022. Current DNR map PDFcopyright2024, modifiedMay2026.",
+    "GPS has no supplied survey accuracy; offsets and source drift can place samples on banks.",
+    "0.5m cell size is not0.5m raw point accuracy, and10cm RMSEz class is not guaranteed per cell under forest.",
+    "DEM cannot resolve small roots, reliable wheel-scale roughness, soil traction, vegetation clearance or dynamic contact.",
+    "GPS raw and computed altitudes are retained separately, not substituted forNAVD88 elevations."
+  ]
+}

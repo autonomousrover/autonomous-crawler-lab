@@ -18,3 +18,7 @@ configs/solar/*.csv -text
 # Preserve exact native solar export bytes, including CSV line endings.
 results/solar-service-revision/** -text -whitespace
 results/solar-routed-clearance/** -text -whitespace
+
+# Preserve exact acquired Afton evidence bytes and line endings.
+results/afton/terrain/** -text -whitespace
+results/afton/colmap/** -text -whitespace
