@@ -1,0 +1,164 @@
+[
+  {
+    "state": "driving",
+    "compute_phase": "run",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 1.0776470588235294,
+      "compute_bus_w": 4.705882352941177,
+      "carrier_bus_w": 0.05882352941176471,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.029411764705882356,
+      "esc_bec_bus_w": 0.03,
+      "steering_bus_w": 0.15,
+      "holding_bus_w": 0.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 6.055764705882353,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  },
+  {
+    "state": "parked_awake",
+    "compute_phase": "run",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 1.0776470588235294,
+      "compute_bus_w": 4.705882352941177,
+      "carrier_bus_w": 0.05882352941176471,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.029411764705882356,
+      "esc_bec_bus_w": 0.03,
+      "steering_bus_w": 0.0,
+      "holding_bus_w": 0.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 5.905764705882353,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  },
+  {
+    "state": "sleep",
+    "compute_phase": "off",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 0.03529411764705882,
+      "compute_bus_w": 0.0058823529411764705,
+      "carrier_bus_w": 0.011764705882352941,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.0,
+      "esc_bec_bus_w": 0.0,
+      "steering_bus_w": 0.0,
+      "holding_bus_w": 0.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 0.05694117647058823,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  },
+  {
+    "state": "boot",
+    "compute_phase": "boot",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 1.0776470588235294,
+      "compute_bus_w": 7.0588235294117645,
+      "carrier_bus_w": 0.05882352941176471,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.029411764705882356,
+      "esc_bec_bus_w": 0.03,
+      "steering_bus_w": 0.0,
+      "holding_bus_w": 0.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 8.258705882352942,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  },
+  {
+    "state": "shutdown",
+    "compute_phase": "shutdown",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 1.0776470588235294,
+      "compute_bus_w": 3.5294117647058822,
+      "carrier_bus_w": 0.05882352941176471,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.029411764705882356,
+      "esc_bec_bus_w": 0.03,
+      "steering_bus_w": 0.0,
+      "holding_bus_w": 0.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 4.729294117647059,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  },
+  {
+    "state": "holding",
+    "compute_phase": "run",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 1.0776470588235294,
+      "compute_bus_w": 4.705882352941177,
+      "carrier_bus_w": 0.05882352941176471,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.029411764705882356,
+      "esc_bec_bus_w": 0.03,
+      "steering_bus_w": 0.0,
+      "holding_bus_w": 2.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 7.905764705882353,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  },
+  {
+    "state": "sensing",
+    "compute_phase": "run",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 1.0776470588235294,
+      "compute_bus_w": 4.705882352941177,
+      "carrier_bus_w": 0.05882352941176471,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.029411764705882356,
+      "esc_bec_bus_w": 0.03,
+      "steering_bus_w": 0.0,
+      "holding_bus_w": 0.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 5.905764705882353,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  },
+  {
+    "state": "image_processing",
+    "compute_phase": "run",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 1.0776470588235294,
+      "compute_bus_w": 4.705882352941177,
+      "carrier_bus_w": 0.05882352941176471,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.029411764705882356,
+      "esc_bec_bus_w": 0.03,
+      "steering_bus_w": 0.0,
+      "holding_bus_w": 0.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 5.905764705882353,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  },
+  {
+    "state": "wifi_transfer",
+    "compute_phase": "run",
+    "compute_mode": "always",
+    "components": {
+      "controller_bus_w": 1.0776470588235294,
+      "compute_bus_w": 4.705882352941177,
+      "carrier_bus_w": 0.05882352941176471,
+      "reserve_leakage_bus_w": 0.004,
+      "pi_bleed_bus_w": 0.029411764705882356,
+      "esc_bec_bus_w": 0.03,
+      "steering_bus_w": 0.0,
+      "holding_bus_w": 0.0,
+      "motor_bus_w": 0.0
+    },
+    "total_w": 5.905764705882353,
+    "motor_boundary": "Excluded; mission engine adds route motor electrical W"
+  }
+]

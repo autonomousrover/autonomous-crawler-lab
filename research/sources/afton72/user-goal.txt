@@ -1,0 +1,115 @@
+Goal: Determine whether our current provisional rover design can make
+sustained uphill progress on the Afton route over a 72-hour solar-powered
+mission, and identify the dominant limitations and useful design changes.
+
+Work in pwdel/autonomous-crawler-lab and pwdel/autonomous-crawler-docs.
+Inspect repository guidance and current remote main before choosing a
+checkout; preserve existing local work.
+
+Prior session:
+01a233ac-f6f0-75f1-935d-8eadbaa5a88f
+Title: Scaffold Research Plugin Marketplace
+
+1. Discover and audit the existing evidence before designing experiments.
+
+Use research-workflow:research-plan and research-workflow:evidence-audit.
+Read the registries, relevant notebooks, configurations, producing manifests,
+component inventories, manufacturer manuals, and project handoffs.
+
+Start with:
+- solar-powerpath-015
+- solar-revised-energy-026
+- solar-routed-clearance-028
+- solar-routed-dynamics-029
+- afton-imagery-route-030 through afton-rover-replay-034
+
+The Afton replay demonstrates prescribed kinematic motion, not successful
+physical climbing. Existing daily-energy studies use assumed loads and a
+synthetic solar profile. Identify what can be reused and what needs a new
+model or measurement.
+
+Use the existing research_coordinator and research_evidence_auditor roles.
+Delegation is authorized for independent discovery, modeling, and review.
+Verify which roles are registered; otherwise read their plugin definitions
+and apply those instructions. Keep one integration owner for shared
+registries, graph changes, and publication.
+
+Discovery is complete when a source-linked input table accounts for every
+modeled power consumer, storage element, conversion stage, and important
+unknown. Distinguish measured, manufacturer-specified, calculated, and
+assumed values. Include uncertainty ranges.
+
+2. Establish the electronics and storage budget.
+
+Recover the exact provisional rover, battery, panels, controller, computing,
+camera, GNSS/antenna, radio, charger, protection, and shutdown-reserve design.
+
+Account for operating states, including driving, steering, parked holding,
+sensing, image processing, Wi-Fi transfer, boot, shutdown, sleep, and
+background consumption. Include conversion losses and avoid double counting.
+
+Treat the existing 5.55 Wh battery capacity and load allocations as modeling
+assumptions until supported. Preserve unresolved battery charging limits;
+any enabled-charging scenario must disclose its assumed charge profile.
+
+First reproduce an always-awake Pi baseline matching the Afton scenario.
+Evaluate duty-cycled compute as a separate comparison.
+
+3. Connect energy consumption to route progress.
+
+Use the existing Afton route, official terrain profile, current payload
+geometry, and mass uncertainty.
+
+Estimate drivetrain electrical demand using slope, speed, rolling resistance,
+motor/gearing assumptions, and efficiency. Retain stall, slip, rollback, and
+parking limitations. Weight and prescribed motion alone cannot establish
+electrical demand or climbing capability.
+
+Distinguish an energy-only optimistic bound from a motion model that can
+actually fail to progress. Document unresolved calibration needs.
+
+4. Run a bounded 72-hour mission experiment.
+
+Proposed baseline: September 7–10, 2022, at the Afton route coordinates,
+using America/Chicago time and location/date-specific clear-sky solar input.
+
+Use pvlib for solar position and irradiance, including panel orientation and
+conversion losses. Explicitly distinguish clear skies from an unshaded panel.
+Start with an unshaded reference; add a small, declared shading sensitivity.
+
+Model battery charge, voltage limits where supported, low-energy stopping,
+shutdown reserve, parked consumption, recharge, and restart hysteresis.
+Retain position and energy state across nights and restarts. Explain how
+the rover holds position when stopped on a slope.
+
+Keep ideal GNSS availability and cloud connectivity as assumptions, while
+still accounting for their onboard electrical consumption.
+
+Use efficient time stepping; avoid running fine-step vehicle physics
+through hours of stationary charging. Keep ML navigation outside this goal.
+
+5. Record, review, and publish the findings.
+
+Use research-workflow:experiment-notebook, research-graph, visual-evidence,
+and pages-curator. Use engineering-story:milestone-mapping and
+project-showcase for classification, homepage selection, and history.
+
+Register distinct experiments for the budget, route-energy coupling, and
+multi-day mission. Preserve prior results and failures.
+
+Deliver:
+- Reproducible configurations, software versions, sources, and assumptions.
+- Power by subsystem/state; solar input; battery charge; distance and
+  elevation gained; shutdown, recharge, and restart events.
+- An interactive mission timeline/replay and actual browser screenshots.
+- Numerical energy-balance and state-transition checks.
+- A supported feasibility conclusion, dominant uncertainties, and prioritized
+  design changes or measurements.
+- Updated notebooks, directed research graph, software toolbox, and Pages,
+  preserving previous homepage editions.
+
+Keep original trail photos local.
+
+Completion means a reproducible, reviewed, published feasibility finding,
+including a negative finding. Clearly separate simulation outcomes from
+physical hardware acceptance.
