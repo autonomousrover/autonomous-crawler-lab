@@ -22,3 +22,8 @@ results/solar-routed-clearance/** -text -whitespace
 # Preserve exact acquired Afton evidence bytes and line endings.
 results/afton/terrain/** -text -whitespace
 results/afton/colmap/** -text -whitespace
+
+# Preserve exact producing CSV bytes for hashed experimental evidence.
+results/afton72/*.csv -text
+results/afton72-v2/*.csv -text
+results/afton-route-energy/*.csv -text
