@@ -24492,7 +24492,7 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T03:24:23.962603Z",
-      "updated_at": "2026-12-03T03:56:50.983663Z",
+      "updated_at": "2026-12-03T04:05:59.403774Z",
       "question": "Can all photos between the supplied Mapillary endpoints be retrieved as a continuous georeferenced route with attribution?",
       "outcome": "122/122 consecutive Mapillary images collected with2s capture intervals, original-width images kept local, attributed replay renditions and actual GPS route verified. Actual browser controls and screenshots verified; no physical navigation result claimed.",
       "notebook": "research/notebooks/afton-imagery-route-030.md",
@@ -24544,6 +24544,18 @@
           "version": "26.13.1",
           "role": "JavaScript syntax verification",
           "evidence": "node --version and node --check web/afton/*.js"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "actual browser interaction checks and screenshots",
+          "evidence": "results/afton/captures/capture-manifest.json runtime and observed controls"
+        },
+        {
+          "name": "pytest",
+          "version": "9.2.0",
+          "role": "georeferencing and camera/trajectory invariant tests",
+          "evidence": "Executing Python3.11.15 environment pytest --version;150passed/20optionalCADskips recorded in research/evidence/afton-verification.json"
         }
       ],
       "parts": [],
@@ -24675,7 +24687,7 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T03:24:24.498844Z",
-      "updated_at": "2026-12-03T03:56:51.299279Z",
+      "updated_at": "2026-12-03T04:06:00.249563Z",
       "question": "What measured terrain elevations and grades underlie the actual photographed route, and how well does it align with the official DNR trail?",
       "outcome": "Official DNR centerline187.50m rises33.93m; mean grade18.10%, with0.5m lidar-derived terrain and all9 portable QGIS layers valid. Actual browser controls and screenshots verified; no physical navigation result claimed.",
       "notebook": "research/notebooks/afton-terrain-gis-031.md",
@@ -24721,6 +24733,12 @@
           "version": "26.13.1",
           "role": "JavaScript syntax verification",
           "evidence": "node --version and node --check web/afton/*.js"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "actual browser interaction checks and screenshots",
+          "evidence": "results/afton/captures/capture-manifest.json runtime and observed controls"
         }
       ],
       "parts": [],
@@ -24867,7 +24885,7 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T03:24:25.027642Z",
-      "updated_at": "2026-12-03T03:56:51.604051Z",
+      "updated_at": "2026-12-03T04:06:00.582692Z",
       "question": "Can the overlapping trail images yield a metric-aligned COLMAP reconstruction with inspectable coverage and residuals?",
       "outcome": "Routewide reconstruction criterion not met: two disconnected source-camera fragments register9/122images and234points; no dense surface produced. Actual browser controls and screenshots verified; no physical navigation result claimed.",
       "notebook": "research/notebooks/afton-colmap-032.md",
@@ -24907,6 +24925,12 @@
           "version": "26.13.1",
           "role": "JavaScript syntax verification",
           "evidence": "node --version and node --check web/afton/*.js"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "actual browser interaction checks and screenshots",
+          "evidence": "results/afton/captures/capture-manifest.json runtime and observed controls"
         }
       ],
       "parts": [],
@@ -25043,7 +25067,7 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T03:24:25.561610Z",
-      "updated_at": "2026-12-03T03:56:51.915412Z",
+      "updated_at": "2026-12-03T04:06:00.894143Z",
       "question": "Can source images be replayed along their measured route with declared downsampling and viewpoint limitations?",
       "outcome": "All122 photos have verified1024RGB,640RGB and320grayscale processing presets; synchronized replay preserves source viewpoint and optional geographic image corridor is labeled. Actual browser controls and screenshots verified; no physical navigation result claimed.",
       "notebook": "research/notebooks/afton-camera-tunnel-033.md",
@@ -25083,6 +25107,12 @@
           "version": "26.13.1",
           "role": "JavaScript syntax verification",
           "evidence": "node --version and node --check web/afton/*.js"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "actual browser interaction checks and screenshots",
+          "evidence": "results/afton/captures/capture-manifest.json runtime and observed controls"
         }
       ],
       "parts": [
@@ -25201,7 +25231,7 @@
       "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T03:24:26.098708Z",
-      "updated_at": "2026-12-03T03:56:52.231269Z",
+      "updated_at": "2026-12-03T04:06:01.205272Z",
       "question": "Can the current full rover traverse the reconstructed route in a repeatable visualization with terrain orientation and synchronized third-person and camera views?",
       "outcome": "751ideal terrain-following poses cover187.482m with exact native camera transform; full CAD payload,third-person and modeled lens views remain a kinematic visualization. Actual browser controls and screenshots verified; no physical navigation result claimed.",
       "notebook": "research/notebooks/afton-rover-replay-034.md",
@@ -25235,6 +25265,18 @@
           "version": "26.13.1",
           "role": "JavaScript syntax verification",
           "evidence": "node --version and node --check web/afton/*.js"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "actual browser interaction checks and screenshots",
+          "evidence": "results/afton/captures/capture-manifest.json runtime and observed controls"
+        },
+        {
+          "name": "pytest",
+          "version": "9.2.0",
+          "role": "georeferencing and camera/trajectory invariant tests",
+          "evidence": "Executing Python3.11.15 environment pytest --version;150passed/20optionalCADskips recorded in research/evidence/afton-verification.json"
         }
       ],
       "parts": [
