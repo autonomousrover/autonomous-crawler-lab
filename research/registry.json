@@ -24484,6 +24484,96 @@
           "url": "https://pwdel.github.io/autonomous-crawler-docs/engineering/solar.html"
         }
       ]
+    },
+    {
+      "id": "afton-imagery-route-030",
+      "title": "Afton photographed route and licensed image collection",
+      "stage": "research",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T03:24:23.962603Z",
+      "updated_at": "2026-12-03T03:24:23.962603Z",
+      "question": "Can all photos between the supplied Mapillary endpoints be retrieved as a continuous georeferenced route with attribution?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-imagery-route-030.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "afton-terrain-gis-031",
+      "title": "Afton DNR trail and half-metre lidar terrain alignment",
+      "stage": "analysis",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T03:24:24.498844Z",
+      "updated_at": "2026-12-03T03:24:24.498844Z",
+      "question": "What measured terrain elevations and grades underlie the actual photographed route, and how well does it align with the official DNR trail?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-terrain-gis-031.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "afton-colmap-032",
+      "title": "Afton multiview reconstruction attempt",
+      "stage": "analysis",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T03:24:25.027642Z",
+      "updated_at": "2026-12-03T03:24:25.027642Z",
+      "question": "Can the overlapping trail images yield a metric-aligned COLMAP reconstruction with inspectable coverage and residuals?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-colmap-032.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "afton-camera-tunnel-033",
+      "title": "Afton camera image preparation and georeferenced tunnel",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T03:24:25.561610Z",
+      "updated_at": "2026-12-03T03:24:25.561610Z",
+      "question": "Can source images be replayed along their measured route with declared downsampling and viewpoint limitations?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-camera-tunnel-033.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "afton-rover-replay-034",
+      "title": "Afton terrain traversal with full rover and camera views",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T03:24:26.098708Z",
+      "updated_at": "2026-12-03T03:24:26.098708Z",
+      "question": "Can the current full rover traverse the reconstructed route in a repeatable visualization with terrain orientation and synchronized third-person and camera views?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-rover-replay-034.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -24954,6 +25044,36 @@
       "to": "solar-routed-feasibility-030",
       "relation": "superseded_by",
       "rationale": "Unexecuted draft checkpoint replaced by a chronological decision after all actual runs and captures."
+    },
+    {
+      "from": "lab-mission-replay-v1",
+      "to": "afton-imagery-route-030",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-imagery-route-030",
+      "to": "afton-terrain-gis-031",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-terrain-gis-031",
+      "to": "afton-colmap-032",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-colmap-032",
+      "to": "afton-camera-tunnel-033",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-camera-tunnel-033",
+      "to": "afton-rover-replay-034",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
     }
   ]
 }
