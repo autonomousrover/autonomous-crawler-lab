@@ -171,7 +171,7 @@
       ['Final battery', `${fixed(s.final_battery_wh)} Wh`, 'Stored energy at last sample'],
       ['Unserved energy', `${fixed(s.unserved_wh)} Wh`, 'Demand the model could not supply'],
       ['Shutdowns / restarts', `${fixed(s.shutdown_count, 0)} / ${fixed(s.restart_count, 0)}`, 'Recorded power-state transitions'],
-      ['Compute awake', `${fixed(s.awake_hours, 2)} h`, 'Boot + run + shutdown; low energy interrupts requests'],
+      ['Controller awake', `${fixed(s.awake_hours, 2)} h`, 'Mission awake states; Pi off periods included'],
       ['Energy residual', `${fixed(s.energy_residual_wh, 5)} Wh`, 'Maximum absolute model energy-accounting residual']
     ];
     $('summary').replaceChildren(...metrics.map(([label, value, note]) => {
