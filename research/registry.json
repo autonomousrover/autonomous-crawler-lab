@@ -25460,6 +25460,60 @@
           "url": "https://pwdel.github.io/autonomous-crawler-docs/engineering/afton/mission.html"
         }
       ]
+    },
+    {
+      "id": "afton-power-budget-035",
+      "title": "Afton rover state power and storage budget",
+      "stage": "analysis",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T12:33:34.003213Z",
+      "updated_at": "2026-12-03T12:33:34.003213Z",
+      "question": "Which source-supported and assumed state loads bound the provisional rover power budget?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-power-budget-035.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "afton-route-energy-036",
+      "title": "Afton route electrical demand and climbing limits",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T12:33:34.625512Z",
+      "updated_at": "2026-12-03T12:33:34.625512Z",
+      "question": "How do terrain, mass, rolling loss, traction and motor torque-speed limits change electrical demand and progress?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-route-energy-036.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "afton-solar-mission-037",
+      "title": "Afton 72-hour solar mission feasibility",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T12:33:35.243389Z",
+      "updated_at": "2026-12-03T12:33:35.243389Z",
+      "question": "Can the provisional rover sustain uphill progress across 72 hours with persistent energy and motion state?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-solar-mission-037.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -25978,6 +26032,36 @@
       "to": "afton-camera-tunnel-033",
       "relation": "prerequisite_for",
       "rationale": "Every prepared camera rendition is derived from an attributed collected source image."
+    },
+    {
+      "from": "solar-revised-energy-026",
+      "to": "afton-power-budget-035",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-rover-replay-034",
+      "to": "afton-route-energy-036",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-route-energy-036",
+      "to": "afton-solar-mission-037",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-power-budget-035",
+      "to": "afton-solar-mission-037",
+      "relation": "prerequisite_for",
+      "rationale": "State loads and storage assumptions supply the mission energy ledger."
+    },
+    {
+      "from": "solar-powerpath-015",
+      "to": "afton-solar-mission-037",
+      "relation": "informs",
+      "rationale": "Retain shutdown-reserve and charging-inhibit failures."
     }
   ]
 }

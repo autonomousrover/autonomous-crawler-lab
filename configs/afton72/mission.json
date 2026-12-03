@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "start": "2022-09-07T00:00:00-05:00",
+  "duration_h": 72,
+  "latitude": 44.8417,
+  "longitude": -92.7707,
+  "panel_w": 2.21,
+  "mass_kg": 1.396260689,
+  "usable_fraction": 1.0,
+  "initial_soc": 0.8,
+  "stop_soc": 0.2,
+  "restart_soc": 0.7,
+  "charging_enabled": true,
+  "charge_current_a": 0.15,
+  "charge_voltage_assumed_v": 8.4,
+  "eta_charge": 0.9,
+  "eta_discharge": 0.92,
+  "pv_to_bus": 0.85,
+  "temperature_factor": 0.92,
+  "shade_factor": 1.0,
+  "pi_run_w": 4.0,
+  "compute_mode": "always",
+  "compute_period_s": 900,
+  "capacitance_f": 20.0,
+  "cap_to_output": 0.75,
+  "bus_to_cap": 0.85,
+  "cap_charge_bus_w": 1.25,
+  "shutdown_storage_wh": 0.012,
+  "shutdown_s": 5.0,
+  "parking": "ideal_mechanical",
+  "holding_w": 2.0,
+  "rollback_m": 2.0,
+  "stall_timeout_s": 5.0,
+  "speed_m_s": 0.15,
+  "drive_dt_s": 1.0,
+  "park_dt_s": 30.0,
+  "bound_efficiency": 0.5,
+  "drive": {
+    "wheel_radius_m": 0.03,
+    "rolling_resistance": 0.08,
+    "friction": 0.6,
+    "wheel_stall_torque_nm": 0.08,
+    "wheel_no_load_speed_rad_s": 9.0,
+    "motor_no_load_w": 0.6,
+    "motor_stall_w": 12.0
+  },
+  "assumptions": [
+    "Nominal P126 full CAD mass1.396260689kg includes assumed600g glider. No weighed rover; conservative1.543039583kg, enlarged glider sensitivity1.8kg.",
+    "Always-awake Pi baseline: initial boot,4W inclusive Pi/camera/SD/Pi-WiFi branch while awake; low-energy shutdown overrides request. Duty-cycled compute is a separate ESP-coordinated comparison, not a demonstrated firmware feature.",
+    "Nominal7.4V\u00d7.75Ah=5.55Wh is manufacturer nameplate energy, usable fraction1/.8/.6 assumed. No pack voltage/SOC curve, sag,temperature,aging or calibrated cutoff model.20% stop and70% restart are policy assumptions, not cell-voltage protection.",
+    "Enabled charging is hypothetical .15A\u00d78.4V=1.26W input-to-storage cap with linear energy taper above80%SOC,90% charge efficiency. OEM CC/CV/temperature limits remain unknown. No-charge control inhibits storage charging but allows direct PV loads.",
+    "pvlib Ineichen clear-sky atmosphere with location/date and Linke turbidity climatology, isotropic sky diffuse,albedo.2. No weather measurement or forecast. Clear skies do not remove trees,terrain horizon or self-shade.",
+    "Unshaded reference includes fixed body-up panel normal from nearest kinematic replay frame; no panel articulation.20%uniform POA attenuation is a declared shade sensitivity, not a forest estimate. .92thermal factor assumes\u2212.004/K at45C; no measured panel temperature.",
+    "Reference ideal mechanical parking is an optimistic assumed brake, not present validated hardware. Active2W hold and no-brake2m rollback sensitivity retain parking failure; actual rollback path/dynamics require tests.",
+    "Effective four-wheel DC torque/current relation and friction/Crr are assumed, not calibrated motor/gearing/soil properties.5m DEM grade baseline,raw.5m grade sensitivity; roots,obstacles,lateral stability and contact failure remain unresolved.",
+    "20F shutdown bank,5\u21924V useful energy,.75 reserve-to-output efficiency;6W5s shutdown reference.12.6F aged case retains stage015 terminal voltage failure at4.325s independently of energy balance. No qualified reserve startup hardware.",
+    "Perfect onboard GNSS availability and perfect cloud connectivity are assumed; controller and compute allocations still include onboard receiver/active-antenna/WiFi consumption. No ML navigation execution.",
+    "Each mission attempts the187.5m uphill route once,then parks through72h; distance is horizontal chainage. Start midnight local,initial80%SOC and full reserve; these materially affect early progress. No loop or downhill reset.",
+    "Stall/slip causes zero progress and finite motor input for5s then latches a stop. No autonomous traction recovery is invented. Motor and electronics are separate bus loads."
+  ],
+  "cases": [
+    {
+      "id": "always_unshaded",
+      "label": "Always awake \u2022 unshaded reference"
+    },
+    {
+      "id": "duty_unshaded",
+      "label": "Duty-cycled compute \u2022 unshaded",
+      "compute_mode": "periodic"
+    },
+    {
+      "id": "always_shade20",
+      "label": "Always awake \u202220% shade",
+      "shade_factor": 0.8
+    },
+    {
+      "id": "duty_shade20",
+      "label": "Duty-cycled \u202220% shade",
+      "compute_mode": "periodic",
+      "shade_factor": 0.8
+    },
+    {
+      "id": "always_no_charge",
+      "label": "OEM unknown \u2022 charging inhibited",
+      "charging_enabled": false
+    },
+    {
+      "id": "energy_only_bound",
+      "label": "Optimistic motor energy bound",
+      "energy_only": true
+    },
+    {
+      "id": "conservative_mass",
+      "mass_kg": 1.543039583
+    },
+    {
+      "id": "glider_mass_1p8kg",
+      "mass_kg": 1.8
+    },
+    {
+      "id": "capacity60",
+      "usable_fraction": 0.6
+    },
+    {
+      "id": "capacity80",
+      "usable_fraction": 0.8
+    },
+    {
+      "id": "low_torque",
+      "drive": {
+        "wheel_radius_m": 0.03,
+        "rolling_resistance": 0.08,
+        "friction": 0.6,
+        "wheel_stall_torque_nm": 0.02,
+        "wheel_no_load_speed_rad_s": 9.0,
+        "motor_no_load_w": 0.6,
+        "motor_stall_w": 12.0
+      }
+    },
+    {
+      "id": "low_traction",
+      "drive": {
+        "wheel_radius_m": 0.03,
+        "rolling_resistance": 0.08,
+        "friction": 0.18,
+        "wheel_stall_torque_nm": 0.08,
+        "wheel_no_load_speed_rad_s": 9.0,
+        "motor_no_load_w": 0.6,
+        "motor_stall_w": 12.0
+      }
+    },
+    {
+      "id": "raw_grade",
+      "raw_grade": true
+    },
+    {
+      "id": "active_hold",
+      "parking": "active"
+    },
+    {
+      "id": "no_brake",
+      "parking": "none"
+    },
+    {
+      "id": "aged_reserve",
+      "capacitance_f": 12.6
+    },
+    {
+      "id": "pi2W",
+      "pi_run_w": 2.0
+    },
+    {
+      "id": "pi6W",
+      "pi_run_w": 6.0
+    },
+    {
+      "id": "P105",
+      "panel_w": 4.98,
+      "mass_kg": 1.509824241
+    },
+    {
+      "id": "always_half_step",
+      "drive_dt_s": 0.5,
+      "park_dt_s": 15.0
+    },
+    {
+      "id": "zero_initial",
+      "initial_soc": 0.2
+    }
+  ]
+}

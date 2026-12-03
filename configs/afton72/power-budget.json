@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "experiment_id": "afton-power-budget-035",
+  "units": "W at stated rail; load_budget returns DC bus-side W",
+  "evidence_boundary": "Uncalibrated allocation model; no measured electrical values or physical acceptance",
+  "parameters": {
+    "controller_mode": "awake",
+    "controller_awake_w": 0.916,
+    "controller_coordinated_day_w": 0.316,
+    "controller_sleep_w": 0.03,
+    "pi_run_w": 4.0,
+    "pi_boot_w": 6.0,
+    "pi_shutdown_w": 3.0,
+    "pi_off_w": 0.005,
+    "carrier_active_w": 0.05,
+    "carrier_sleep_w": 0.01,
+    "reserve_leakage_w": 0.004,
+    "pi_bleed_w": 0.025,
+    "compute_efficiency": 0.85,
+    "aon_efficiency": 0.85,
+    "esc_bec_idle_w": 0.03,
+    "steering_increment_w": 0.15,
+    "holding_w": 2.0
+  },
+  "sensitivity_ranges": {
+    "controller_awake_w": [0.5, 1.5],
+    "controller_coordinated_day_w": [0.158, 0.632],
+    "controller_sleep_w": [0.015, 0.06],
+    "pi_run_w": [2.0, 6.0],
+    "pi_boot_w": [4.0, 8.0],
+    "pi_shutdown_w": [2.0, 6.0],
+    "pi_off_w": [0.001, 0.02],
+    "carrier_active_w": [0.02, 0.2],
+    "carrier_sleep_w": [0.003, 0.05],
+    "reserve_leakage_w": [0.002, 0.02],
+    "pi_bleed_w": [0.025, 0.025],
+    "compute_efficiency": [0.75, 0.95],
+    "aon_efficiency": [0.75, 0.95],
+    "esc_bec_idle_w": [0.01, 0.2],
+    "steering_increment_w": [0.03, 0.5],
+    "holding_w": [0.5, 6.0]
+  },
+  "range_basis": "Declared exploratory ranges, not measurements, guaranteed limits, statistical confidence intervals or manufacturer tolerances. Fixed bleed assumes exactly 5V across nominal 1kohm.",
+  "compute_schedule": {
+    "period_s": 900,
+    "boot_s": 30,
+    "run_s": 90,
+    "shutdown_s": 10,
+    "off_s": 770,
+    "always_awake": "Initial boot followed by continuous run while mission awake; safety sleep/low energy may switch branch off."
+  },
+  "coverage": {
+    "controller": "ESP32 DevKit, ESP Wi-Fi, SparkFun MAX-M10S breakout including active Maxtena antenna, board LDO/LEDs/backup circuitry; no added GNSS or ESP radio watts",
+    "compute": "Pi Zero 2 W, microSD, Camera Module 3, CSI interface and Pi Wi-Fi; sensing/image processing/transfer are labels sharing one inclusive run allocation, not additive loads",
+    "carrier": "AON logic, watchdog, rail supervisors, INA226, off-domain buffers, transistors, pullups, dividers, status indicators, NTC/bias circuits, BQ25798/BQ28Z610/TPS2121/TPS63070/BQ24640/BQ33100 quiescent draw and unresolved pack-balance/management overhead; excludes explicitly separate reserve leakage and Pi bleed. No additional legacy 0.005W supervisor term",
+    "conversion": "AON and compute rail powers divide by respective efficiency exactly once. Old Pololu REG2 is excluded by solar inventory. Aggregate efficiency includes conversion and series conduction; no extra shunt/FET/wire loss in mission ledger unless replacing this assumption",
+    "actuation": "ESC/BEC idle bus draw, incremental steering bus draw and incremental active hold bus draw separate from route model motor electrical W. No validated brake or zero-energy hold",
+    "reserve": "0.004W is inclusive cap leakage/balance overhead in stored-energy-equivalent bus bookkeeping; cap charging/transient discharge belongs to mission engine and separate stage015, never additional drive energy",
+    "passive": "CSI/coax, fuses, connectors, mounts and cables have no independent operating source; series loss covered by aggregate efficiencies; geometry/mass belongs route model"
+  },
+  "sources": [
+    {"repository": "https://github.com/pwdel/autonomous-crawler-lab", "commit": "0968301dc845d7f25a7bc9d1ba5c6fefe4f0826c", "path": "configs/solar/revision-energy-protocol.json", "basis": "Inherited aggregate load assumptions"},
+    {"repository": "https://github.com/pwdel/autonomous-crawler-lab", "commit": "bbc7f38ed87efbac24161d242e981e6883331ee4", "path": "configs/solar/power-protocol.json", "basis": "Shutdown reserve boundary and retained failure"},
+    {"url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf", "basis": "Candidate converter capability, not calibrated efficiency"},
+    {"url": "https://www.pololu.com/product/2850", "basis": "AON candidate regulator"}
+  ]
+}
