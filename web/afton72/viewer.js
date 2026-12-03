@@ -7,7 +7,7 @@
   const resultDirectory = initialRun ? '../../results/afton72/' : '../../results/afton72-v2/';
   const source = resultDirectory + 'viewer-data.json';
   document.querySelectorAll('[data-raw-json]').forEach(link => { link.href = source; });
-  $('run-notice').textContent = initialRun ? 'Incomplete package 037: manifest export failed. Retained numerical outputs are displayed for inspection; final audited package 038 is the default view.' : 'Final audited package 038 · Exact per-step ledgers support the summary totals. Initial package 037 remains available via ?run=initial as an incomplete export.';
+  $('run-notice').textContent = initialRun ? 'Incomplete package 037: manifest export failed. Retained numerical outputs are displayed for inspection; this package has no exported exact per-step ledger. Final audited package 038 is the default view.' : 'Final audited package 038 · Exact per-step ledgers support the summary totals. Initial package 037 remains available via ?run=initial as an incomplete export.';
   if (initialRun) $('run-notice').classList.add('error');
   const fixed = (v, digits = 1) => Number.isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits }) : '—';
   const elapsed = seconds => Number.isFinite(seconds) ? `${fixed(seconds / 3600, 2)} h` : '—';
@@ -185,7 +185,7 @@
     const phases = s.phase_hours;
     $('phase-hours').textContent = phases
       ? `Exact compute phases: ${['boot', 'run', 'shutdown', 'off'].map(phase => `${phase} ${fixed(phases[phase], 3)} h`).join(' · ')}. “Always awake” is the requested policy, not continuous achieved uptime.`
-      : 'Exact phase-hour summaries were not exported in incomplete package 037. Use the per-step CSV.gz for compute_phase; sparse display samples cannot establish uptime.';
+      : 'Exact phase-hour summaries and per-step ledgers were not exported in incomplete package 037. Inspect final audited package 038 for compute_phase; sparse display samples cannot establish uptime.';
     const flags = [['shutdown_integrity', 'Shutdown integrity'], ['reserve_admission_failed', 'Reserve admission failed'], ['parking_failure', 'Parking failure'], ['traction_failure', 'Traction failure']];
     $('integrity-flags').replaceChildren(...flags.flatMap(([key, label]) => [textNode('dt', label), textNode('dd', typeof s[key] === 'boolean' ? String(s[key]) : 'Not recorded')]));
     const labels = { controller_bus_w: 'Controller · bus', compute_bus_w: 'Compute · bus', carrier_bus_w: 'Carrier · bus', reserve_leakage_bus_w: 'Reserve leakage · bus', pi_bleed_bus_w: 'Pi bleed · bus', esc_bec_bus_w: 'ESC / BEC · bus', steering_bus_w: 'Steering · bus', holding_bus_w: 'Parking hold · bus', motor_bus_w: 'Motor · bus', compute_from_cap_output_wh: 'Compute · actual capacitor output' };
@@ -218,8 +218,8 @@
     trace = Array.isArray(activeCase.trace) ? activeCase.trace.filter(row => Number.isFinite(row.t_s)).sort((a, b) => a.t_s - b.t_s) : [];
     if (!trace.length) throw new Error('The selected case has no recorded trace samples.');
     summary(); events(); detailedSummary();
-    $('steps-link').href = resultDirectory + encodeURIComponent(activeCase.id) + '-steps.csv.gz';
-    $('steps-link').textContent = `Exact steps · ${activeCase.id} CSV.gz ↗`;
+    $('steps-link').href = resultDirectory + encodeURIComponent(activeCase.id) + (initialRun ? '.csv' : '-steps.csv.gz');
+    $('steps-link').textContent = initialRun ? `Sparse display samples · ${activeCase.id} CSV ↗` : `Exact steps · ${activeCase.id} CSV.gz ↗`;
     $('timeline').min = trace[0].t_s; $('timeline').max = trace[trace.length - 1].t_s; $('timeline').step = 'any';
     $('timeline').disabled = trace.length < 2; $('play').disabled = trace.length < 2;
     $('range-start').textContent = elapsed(trace[0].t_s); $('range-end').textContent = elapsed(trace[trace.length - 1].t_s);
