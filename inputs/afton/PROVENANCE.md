@@ -52,3 +52,7 @@ Camera reference documentation: https://mapillary.github.io/mapillary-js/api/int
 ## Acquisition validation
 
 Confirmed122 distinct original-width SHA256 hashes; all244 original-width and replay image hashes independently rechecked. All122 image responses confirm the same sequence ID and creator. All121 adjacent capture intervals are2000ms. Original files total111,502,774 bytes;1024x768 derivatives total26,794,946 bytes. Metadata response write-completion timestamps span2026-12-03T03:24:18.498013Z to2026-12-03T03:24:40.498045Z. GPS polyline length231.571m; GPS step median1.752m, maximum6.256m (not a ground-truth trail survey). Contact sheet inspection shows some stronger frames, some heavy motion blur, camera pitch/roll variation, and at least one finger-obscured frame; none were silently excluded.
+
+## Repository reproduction adapter
+
+The two captured acquisition scripts are adapted for repository-relative sibling loading. Set `MAPILLARY_ACCESS_TOKEN` and optionally `AFTON_SOURCE_DIR` (default `/private/tmp/afton-photo-source`), then run `python inputs/afton/download-selected.py`. The committed selected-image-ids.json pins the requested interval. API credentials are never embedded. Original-width photos and large COLMAP databases remain local at the user's request; only attributed experiment renditions and outputs are published.

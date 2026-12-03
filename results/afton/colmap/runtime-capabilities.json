@@ -1,0 +1,9 @@
+{
+  "pycolmap": "4.2.1",
+  "has_cuda": false,
+  "sparse_attempt": "CPU SIFT extraction, sequential feature matching, incremental SfM; actual source photographs",
+  "dense_status": "unsupported by installed CPU-only wheel",
+  "dense_evidence": "pycolmap.patch_match_stereo.__doc__: Runs Patch-Match-Stereo (requires CUDA). No CPU PatchMatch interface available.",
+  "dense_not_run": "No unsupported CUDA call made; no depth maps, fused dense point cloud, or reconstructed watertight terrain mesh claimed.",
+  "geometry_limit": "Sparse visual feature geometry is not a road collision mesh and does not calibrate rover camera height. Raw SfM coordinates have arbitrary similarity transform until alignment is explicitly estimated."
+}

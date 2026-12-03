@@ -1,0 +1,124 @@
+{
+  "stage_id": "afton-terrain-gis-031",
+  "retrieved_utc": "2026-12-03T03:30:00.547925+00:00",
+  "sources": [
+    {
+      "file": "image_service.json",
+      "url": "https://enterprise.gisdata.mn.gov/agsimg/rest/services/MnTopo/2nd_Generation_Seamless_Lidar_DEM/ImageServer?f=pjson",
+      "bytes": 13385,
+      "sha256": "73f53ea42183b6e8724c6e891b964656dd9f9a97299d846516da0b6b1c21164b"
+    },
+    {
+      "file": "metadata.xml",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/ab593372b70548b4b974ea1a2bf758c1/info/metadata/metadata.xml",
+      "bytes": 31476,
+      "sha256": "2b706d59d2284c232a54acbbe6bbda1e450701f5f2ac55ea240bd2fb22aad9f2"
+    },
+    {
+      "file": "afton_summer_map.pdf",
+      "url": "https://files.dnr.state.mn.us/maps/state_parks/spk00100_summer.pdf",
+      "bytes": 7295111,
+      "sha256": "0f2311e53a047734f4267cd5e6696fd8cef30444f1c023acbf44c69bda14f636"
+    },
+    {
+      "file": "cm_work_5_metadata.xml",
+      "url": "https://minnesota.maps.arcgis.com/sharing/rest/content/items/ae289bc3c7b64e8495acc5f0c5899eb7/info/metadata/metadata.xml?format=fgdc",
+      "bytes": 7837,
+      "sha256": "30a917bbe2568cee236770be0e660ad9ae5d3df76f815b7c8c0dfacd35b3b18c"
+    },
+    {
+      "file": "stac.json",
+      "url": "https://g46p-mngeo-stac-app-001-grfmara2ddcmb2d0.centralus-01.azurewebsites.net/",
+      "bytes": 3553,
+      "sha256": "fe48a6b011bcdea3dcb0ec209c88d7e76a6975b39fa89492b1f3eb73b70642f5"
+    },
+    {
+      "file": "stac_search.json",
+      "url": "https://g46p-mngeo-stac-app-001-grfmara2ddcmb2d0.centralus-01.azurewebsites.net/search?bbox=-92.7722,44.841,-92.7694,44.8422&limit=100",
+      "bytes": 44179,
+      "sha256": "c46568a8fb19f2274da27c60e42d486b4fc73f1271ff6d1e71b5bbd84c0f0ccb"
+    },
+    {
+      "file": "sources.js",
+      "url": "https://mntopo.gis.data.mn.gov/sources.js",
+      "bytes": 2618,
+      "sha256": "54d9d601cac8aa36d3699f0cb10ca39f5d085001fb699b535d65b732363161b9"
+    },
+    {
+      "file": "index.js",
+      "url": "https://mntopo.gis.data.mn.gov/index.js",
+      "bytes": 97816,
+      "sha256": "f1b7263b88a5055ec3eb36e0232dc0566c79403479208c171f44aac717e6e6a6"
+    },
+    {
+      "file": "mntopo.html",
+      "url": "https://mntopo.gis.data.mn.gov/",
+      "bytes": 4824,
+      "sha256": "e77ac954e89eca4f4ad4de57df81fe8fc479dfccbef9b14894b41015e6320545"
+    },
+    {
+      "file": "mntopo_access.html",
+      "url": "https://mntopo.gis.data.mn.gov/help-page/site/access/",
+      "bytes": 58794,
+      "sha256": "54f8d97d4dd21d34421335200c4826bd8ba2a00a55bdb3c2c625e773842641dc"
+    },
+    {
+      "file": "mngeo_gen2.html",
+      "url": "https://mn.gov/mngeo/gis-data-and-maps/info-by-topic/elevation/lidar/lidar-gen2.jsp",
+      "bytes": 55099,
+      "sha256": "0b82757eab5104a5235ab31b61e4dc17e047c6bdad69290161fc0b63f70cb1d8"
+    },
+    {
+      "file": "dnr_trails.geojson",
+      "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/trans_state_park_trails_roads/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-92.775%2C44.838%2C-92.767%2C44.844&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326",
+      "bytes": 25635,
+      "sha256": "f5c3b63bfa500d3cd40c14adeaa21086efb9de82b189348e8667558a68258c0a"
+    },
+    {
+      "file": "flight_swaths_crop.json",
+      "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/MnTOPO_Flight_Swaths/FeatureServer/0/query?f=pjson&where=1%3D1&geometry=-92.772884%2C44.839975%2C-92.768444%2C44.842685&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false",
+      "bytes": 1090,
+      "sha256": "ffc1e98214daf770188afd65907409002b7ef6788457bdbd8a50912dd5f4f286"
+    }
+  ],
+  "dem": {
+    "preferred_file": "afton_dem_05m_cogclip.tif",
+    "source_url": "https://g46prsaddst01.blob.core.windows.net/mntopo/dem_100k/dem_5_49_m.tif",
+    "crop_utm15n_epsg6344": [
+      517950,
+      4965200,
+      518300,
+      4965500
+    ],
+    "size_pixels": [
+      700,
+      600
+    ],
+    "cell_size_m": [
+      0.5,
+      0.5
+    ],
+    "value_type": "Float32",
+    "units": "metre",
+    "vertical_crs": "NAVD88 EPSG:5703",
+    "geoid": "Geoid18 per local CM5 metadata",
+    "flight_date_utc": "2022-05-14",
+    "source_image_export_url": "https://enterprise.gisdata.mn.gov/agsimg/rest/services/MnTopo/2nd_Generation_Seamless_Lidar_DEM/ImageServer/exportImage?bbox=517950%2C4965200%2C518300%2C4965500&bboxSR=6344&imageSR=6344&size=700%2C600&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&noData=-999999&f=pjson",
+    "image_export_vs_direct_cog_max_abs_difference_m": 0.0
+  },
+  "license": {
+    "dem": "Public domain/no access restrictions per statewide metadata; CM5 use constraints None with limitations and USGS acknowledgement requested.",
+    "dnr_trails": "DNR General Geographic Data License Agreement applies; no additional per-feature license inferred.",
+    "links": [
+      "https://www.dnr.state.mn.us/sitetools/data_software_license.html",
+      "https://www.mngeo.state.mn.us/chouse/disclaimer.html"
+    ]
+  },
+  "limitations": [
+    "Raster cell size0.5m differs from nominal raw pulse spacing0.35m and vertical10cm RMSEz target accuracy class.",
+    "Statewide metadata has stale/inconsistent HARN/Geoid09 accuracy text; directCOG CRS+localCM5metadata used for datum/units.",
+    "Dataset2026publication does not mean2026terrain acquisition; local flight2022-05-14.",
+    "DEM and photoGPS measurements do not establish wheel-scale roots/contact geometry or current trail condition.",
+    "Official mapPDFcopyright2024 and PDFmodification2026-05-18 differ from2022photos."
+  ]
+}

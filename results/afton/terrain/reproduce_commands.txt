@@ -1,0 +1,3 @@
+gdal_translate -projwin 517950 4965500 518300 4965200 -of GTiff -co COMPRESS=DEFLATE /vsicurl/https://g46prsaddst01.blob.core.windows.net/mntopo/dem_100k/dem_5_49_m.tif afton_dem_05m_cogclip.tif
+gdaldem hillshade afton_dem_05m_cogclip.tif afton_hillshade.tif -multidirectional -compute_edges
+zsh run_qgis.sh build_gis.py

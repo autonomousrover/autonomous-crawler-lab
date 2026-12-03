@@ -1,7 +1,8 @@
-exec(open('/private/tmp/afton-photo-source/acquire.py').read().split('for ident in')[0])
+import runpy,pathlib
+globals().update({k:v for k,v in runpy.run_path(str(pathlib.Path(__file__).with_name('acquire-metadata.py'))).items() if not k.startswith('__')})
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime,timezone
-ids=json.load(open(ROOT/'selected_ids.json'))
+ids=json.load(open(pathlib.Path(__file__).with_name('selected-image-ids.json')))
 (ROOT/'metadata').mkdir(exist_ok=True);(ROOT/'images').mkdir(exist_ok=True)
 def one(ident):
  p=ROOT/'metadata'/f'{ident}.json'

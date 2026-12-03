@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><metadata>
+    <idinfo>
+        <citation>
+            <citeinfo>
+                <origin/>
+                <title>Central Mississippi River Work Unit 5; Hydro-Flattened Bare-Earth DEM</title>
+                <pubinfo>
+                    <publish>MnGeo and Minnesota Department of Natural Resources</publish>
+                </pubinfo>
+                <onlink>https://www.mngeo.state.mn.us/chouse/elevation/lidar_gen2.html</onlink>
+            </citeinfo>
+        </citation>
+        <descript>
+            <abstract>This lidar project project called for the planning, acquisition, processing, and derivative products of lidar data to be collected at a nominal pulse spacing (NPS) of 0.35 meters. Project specifications are based on the U.S. Geological Survey National Geospatial Program Base LiDAR Specification, Version 2022 Revision A. The data were developed based on a horizontal projection/datum of NAD 1983 2011 UTM Zone 15N, Meter and vertical datum of NAVD88 Geoid 18, Meter. DEM data was delivered as processed GeoTIFF files formatted to 5135 individual 1000 m x 1000 m tiles.
+Ground Conditions: lidar was collected in spring 2022, while no snow was on the ground and rivers were at or below normal levels. Product: These are Digital Elevation Model (DEM) data for Minnesota as 
+part of the required deliverables for the MN Central Miss River 5 project. Class 2 (ground) lidar points in conjunction with the hydro 
+breaklines were used to create a 0.5 meter hydro-flattened Raster DEM.
+Geographic Extent: 10 counties in Minnesota, covering approximately 1897
+ total square miles.
+        Minnesota Elevation Mapping - Lidar Homepage View
+        Virtual Raster View
+    
+    
+        STAC Browser View
+    </abstract>
+            <purpose>This dataset provides high accuracy 3D hydro-flattened digital elevation models (DEMs) with a .5 meter cell size for the Central Mississippi work unit 5, supporting the 3DEP mission, the Natural Resources Conservation Service (NRCS) high-resolution elevation enterprise, as well as many state and local agencies.</purpose>
+            <supplinf>Raster File Type = GeoTIFF; Bit Depth/Pixel Type = 32-bit float; Raster Cell Size = .5 meter; Interpolation or Resampling Technique = Triangulated Irregular Network (TIN), Linear Interpolation, Proprietary; Required Vertical Accuracy = 0.196</supplinf>
+        </descript>
+        <status>
+            <progress>Complete</progress>
+            <update>None planned</update>
+        </status>
+        <spdom>
+            <bounding>
+                <westbc>-93.509012178</westbc>
+                <eastbc>-92.7188515593</eastbc>
+                <northbc>45.7385565536</northbc>
+                <southbc>44.5598911627</southbc>
+            </bounding>
+        </spdom>
+        <keywords>
+            <theme>
+                <themekt>None</themekt>
+                <themekey>Model</themekey>
+            </theme>
+            <theme>
+                <themekt>ISO 19115 Topic Categories</themekt>
+                <themekey>elevation</themekey>
+            </theme>
+            <place>
+                <placekt>None</placekt>
+                <placekey>Minnesota</placekey>
+            </place>
+        </keywords>
+        <accconst>No restrictions apply to these data.</accconst>
+        <useconst>None. However, users should be aware that temporal changes may have occurred since this dataset was collected and that some parts of these data may no longer represent actual surface conditions. Users should not use these data for critical applications without a full awareness of its limitations. Acknowledgement of the U.S. Geological Survey would be appreciated for products derived from these data.</useconst>
+        <ptcontac>
+            <cntinfo>
+                <cntorgp>
+                    <cntorg>Minnesota Geospatial Information Office (MnGeo)</cntorg>
+                    <cntper>MnGeo</cntper>
+                </cntorgp>
+                <cntpos>GIS Data Specialist</cntpos>
+                <cntaddr>
+                    <addrtype>mailing and physical</addrtype>
+                    <address>600 N Robert Street, Suite 2800</address>
+                    <city>St. Paul</city>
+                    <state>MN</state>
+                    <postal>55146</postal>
+                </cntaddr>
+                <cntvoice>651-201-2499</cntvoice>
+                <cntemail>commons.mngeo@state.mn.us</cntemail>
+            </cntinfo>
+        </ptcontac>
+    </idinfo>
+    <dataqual>
+        <attracc>
+            <attraccr>Not applicable</attraccr>
+        </attracc>
+        <logic>Data covers the entire area specified for this project.</logic>
+        <complete>Datasets contain complete coverage of tiles. No points have been removed or excluded. A visual qualitative assessment was performed to ensure data completeness. There are no void areas or missing data. The raw point cloud is of good quality and data pass Non-Vegetated Vertical Accuracy specifications.</complete>
+        <posacc>
+            <vertacc>
+                <vertaccr>This data set was produced to meet ASPRS Positional Accuracy Standard for Digital Geospatial Data (2014) for a 10-cm RMSEz Vertical Accuracy Class.</vertaccr>
+            </vertacc>
+        </posacc>
+        <lineage>
+            <procstep>
+                <procdesc>Lidar acquisition was completed through a third party vendor as part of the USGS 3D Elevation Program.
+
+Hydro-Flattened Digital Elevation Models (DEMs): Class 2 (ground) lidar points in conjunction with the hydro breaklines as well bridge breaklines were used to create a 0.5-meter, hydro-flattened bare-earth raster DEM. Using automated scripting routines within ArcMap, a GeoTIFF file was created for each tile. Each surface is reviewed using Global Mapper to check for any surface anomalies or incorrect elevations found within the surface.</procdesc>
+            </procstep>
+        </lineage>
+    </dataqual>
+    <eainfo>
+        <detailed>
+            <enttyp>
+                <enttypl>test</enttypl>
+            </enttyp>
+            <attr>
+                <attrlabl>OBJECTID</attrlabl>
+                <attrdef>Internal feature number.</attrdef>
+                <attrdefs>Esri</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>Shape</attrlabl>
+                <attrdef>Feature geometry.</attrdef>
+                <attrdefs>Esri</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>Shape_Length</attrlabl>
+                <attrdef>Length of feature in internal units.</attrdef>
+                <attrdefs>Esri</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>Shape_Area</attrlabl>
+                <attrdef>Area of feature in internal units squared.</attrdef>
+                <attrdefs>Esri</attrdefs>
+            </attr>
+        </detailed>
+    </eainfo>
+    <metainfo>
+        <metd>20250519</metd>
+        <metc>
+            <cntinfo>
+                <cntorgp>
+                    <cntorg>Minnesota Geospatial Information Office (MnGeo)</cntorg>
+                    <cntper>MnGeo</cntper>
+                </cntorgp>
+                <cntpos>GIS Data Specialist</cntpos>
+                <cntaddr>
+                    <addrtype>mailing and physical</addrtype>
+                    <address>600 N Robert Street, Suite 2800</address>
+                    <city>St. Paul</city>
+                    <state>MN</state>
+                    <postal>55146</postal>
+                </cntaddr>
+                <cntvoice>651-201-2499</cntvoice>
+                <cntemail>commons.mngeo@state.mn.us</cntemail>
+            </cntinfo>
+        </metc>
+        <metstdn>FGDC Content Standard for Digital Geospatial Metadata</metstdn>
+        <metstdv>FGDC-STD-001-1998</metstdv>
+        <mettc>local time</mettc>
+    </metainfo>
+</metadata>

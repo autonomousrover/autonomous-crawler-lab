@@ -1,0 +1,32 @@
+{
+  "qgis_version": "4.2.3-Bel\u00e9m do Par\u00e1",
+  "gdal_version": "GDAL 3.13.3 \"Iowa City\", released 2026/08/13",
+  "photo_count": 122,
+  "dem_cell_m": 0.5,
+  "dem_horizontal_crs": "EPSG:6344 NAD83(2011) / UTM15N",
+  "dem_vertical_crs": "EPSG:5703 NAVD88 height metres; project source uses Geoid18",
+  "primary_route": "Official DNR State Park Trails Roads feature17431, between nearest points to first and last photo GPS. Original polyline is densified every0.5m; no manual rerouting.",
+  "route_length_m": 187.50009770260294,
+  "start_elevation_m": 218.05158453412633,
+  "end_elevation_m": 251.98055770735246,
+  "net_rise_m": 33.928973173226126,
+  "net_grade_pct": 18.095442929870597,
+  "max_5m_grade_pct": 29.104752470059335,
+  "min_5m_grade_pct": 7.648087794179332,
+  "positive_gain_m": 33.928973173226126,
+  "negative_gain_m": -0.0,
+  "raw_gps_track_length_m": 231.90630560514566,
+  "smoothed_gps_length_m": 193.34120897244802,
+  "dnr_offset_median_m": 2.7521355754389667,
+  "dnr_offset_max_m": 8.643112344367832,
+  "route_spacing_m": 0.5,
+  "vertical_sampling": "Bilinear interpolation of bare-earth0.5m source raster at pixel centers. Local grade uses central5m window, shortened at ends.",
+  "caveats": [
+    "DNR centerline geometry current at download; acquisition/validation date for line not provided. Feature width5-10ft is an attribute, not measured road width.",
+    "DEM lidar flight swathMay14,2022; photosSept7,2022. Current DNR map PDFcopyright2024, modifiedMay2026.",
+    "GPS has no supplied survey accuracy; offsets and source drift can place samples on banks.",
+    "0.5m cell size is not0.5m raw point accuracy, and10cm RMSEz class is not guaranteed per cell under forest.",
+    "DEM cannot resolve small roots, reliable wheel-scale roughness, soil traction, vegetation clearance or dynamic contact.",
+    "GPS raw and computed altitudes are retained separately, not substituted forNAVD88 elevations."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "project_read": true,
+  "layer_count": 9,
+  "all_valid": true,
+  "all_sources_in_copied_directory": true,
+  "layers": [
+    {
+      "name": "7-frame meanGPS sensitivity",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_terrain.gpkg|layername=smoothed_gps"
+    },
+    {
+      "name": "Cross sections / 25%, 50%, 75%",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_terrain.gpkg|layername=cross_sections"
+    },
+    {
+      "name": "DEM /0.5m NAVD88 metres",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_dem_05m_cogclip.tif"
+    },
+    {
+      "name": "DNR park trails and roads",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_terrain.gpkg|layername=dnr_trails"
+    },
+    {
+      "name": "DNR route / 0.5 m stations",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_terrain.gpkg|layername=route_dnr"
+    },
+    {
+      "name": "Photo GPS / 122 frames",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_terrain.gpkg|layername=photos"
+    },
+    {
+      "name": "Raw photo GPS track",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_terrain.gpkg|layername=raw_photo_track"
+    },
+    {
+      "name": "Route DEM samples /0.5m",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_terrain.gpkg|layername=route_samples"
+    },
+    {
+      "name": "Terrain hillshade / derived DEM",
+      "valid": true,
+      "source": "/private/tmp/afton-terrain-source/portability-check/afton_hillshade.tif"
+    }
+  ]
+}
