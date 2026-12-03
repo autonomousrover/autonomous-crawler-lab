@@ -187,7 +187,22 @@
   function records(id, values, titleField) {
     const entries = Array.isArray(values) ? values : values && typeof values === 'object' ? Object.entries(values).map(([id, value]) => ({ id, value })) : [];
     if (!entries.length) { $(id).replaceChildren(element('p', 'No records supplied in this evidence package.')); return; }
-    $(id).replaceChildren(...entries.map((entry, index) => record(entry, entry?.[titleField] || entry?.id || `Record ${index + 1}`)));
+    $(id).replaceChildren(...entries.map((entry, index) => {
+      if (id === 'battery-screen') return record({
+        'Nominal / assumed usable energy': `${format(entry.nominal_wh, 2)} / ${format(entry.usable_wh, 2)} Wh`,
+        'Pack mass used / added adapter': `${format(entry.pack_mass_g, 1)} / ${format(entry.incremental_mass_g, 1)} g${entry.pack_id === 'redcat750' ? ' (baseline pack mass is an allocation, not measured)' : ''}`,
+        'New total / added rover mass': `${format(entry.total_mass_kg, 3)} kg / ${format(entry.mass_delta_g, 1)} g`,
+        'Route motor / additional motor energy': `${format(entry.motor_wh, 3)} / ${format(entry.motor_penalty_wh, 3)} Wh`,
+        'Optimistic motor bound range': `${entry.energy_bound_range_wh.map(v => format(v, 3)).join('–')} Wh`,
+        'Shared input current screen': `${format(entry.simultaneous_nominal_input_current_a, 2)} A at nominal 7.4 V; sag and installed current path unqualified`,
+        'Qualification': entry.qualification
+      }, `${entry.manufacturer} ${entry.part_number}`);
+      if (id === 'faults') {
+        const node = record({'Final state':human(entry.state), 'Expected host contract met':entry.contract_met ? 'Yes' : 'No', 'Useful task completed':entry.useful_task_completed ? 'Yes' : 'No', 'Decision':entry.decision?.reason || 'See recorded transition log'}, human(entry.case || entry.id));
+        const details=element('details'), summary=element('summary','Exact recorded signals and transitions');details.append(summary,element('pre',JSON.stringify(entry,null,2)));node.append(details);return node;
+      }
+      return record(entry, entry?.[titleField] || entry?.id || `Record ${index + 1}`);
+    }));
   }
   function showView(view) {
     document.querySelectorAll('.tabs [data-view]').forEach(button => { const active = button.dataset.view === view; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
