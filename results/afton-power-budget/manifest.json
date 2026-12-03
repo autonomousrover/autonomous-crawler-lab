@@ -1,0 +1,20 @@
+{
+  "executed_at": "2026-12-03T12:41:40.595008+00:00",
+  "source_commit": "86adbdb7a2379624304ca45366cc04ecbb07617b",
+  "runtime": {
+    "python": "3.15.2",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "inputs": {
+    "experiments/afton_power_budget.py": "f66118d56165dc2bc0ab9c2b495a835455eaf67f1946b803cc63f9b1a8865d2a",
+    "configs/afton72/power-budget.json": "a506ab692192e5253e794b8446b7e3490219d9629dc7c235afba0612600dc9bf",
+    "research/sources/afton72/input-audit.md": "350fd7a7b0c0eec90b8b1f87c7c4e426f8f1258bd2cd371dba7065ba5c8eda3a",
+    "tests/test_afton_power_budget.py": "807ac7146657f1a001b1640380a3ba6f691180edf379de72b61f9098918fd42f"
+  },
+  "outputs": {
+    "power-budget.svg": "e978c553f57a97047ab61050d46539fd1d51963176f7d5129a9c5bda8014572b",
+    "budget.json": "1203846c1fe9c1d9a2bad2844f89a7efa1220d888a71be2f7c5614ac81d2c89d"
+  },
+  "command": "python -m experiments.afton_power_budget --output results/afton-power-budget",
+  "evidence_boundary": "Assumed allocation analysis, not measured currents"
+}

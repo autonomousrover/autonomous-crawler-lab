@@ -1,0 +1,29 @@
+{
+  "experiment_id": "afton-route-energy-036",
+  "executed_at": "2026-12-03T12:41:51.298434+00:00",
+  "source_commit": "86adbdb7a2379624304ca45366cc04ecbb07617b",
+  "command": "python -m experiments.afton_route_study --output results/afton-route-energy",
+  "runtime": {
+    "python": "3.15.2",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  },
+  "inputs": {
+    "experiments/afton_route_study.py": "1bc61a7056695611bedbfa40c77d32693d50230b26fa4693435c5170775309b5",
+    "experiments/afton_energy_drive.py": "896ca073b1a132d93c3f6e7078212573a75ea73a4fff3e8129395dfb6f924068",
+    "configs/afton72/mission.json": "b98d51add57d9a63181adc09cfec34f05f5a1206fecafa2381771a0b323bb697",
+    "results/afton/terrain/terrain_pipeline.json": "f85f8d490cddc5b8136d4362082bc92598160883481b8c8a27d56c9bc6cd40c5",
+    "results/afton/mission.json": "da78dd712d601ee54627af0a0967a4f3cab6c152f4c6e3c2f26bf26052a14bc4",
+    "results/solar-routed-clearance/revision-P126-camera100-upright/payload-for-physics.json": "2ab9dd7a85a0db7dc3eccaf1a9ff4151dbfe9ffad588565e9322d3b4ebd8f002"
+  },
+  "outputs": {
+    "summary.json": "bbd2955b2d9f5e8b078911f0b1306c84555eae95c077f223fd28ca2e6bf69ac7",
+    "curves.json": "8e557c37a122e500ca124620011edaf58afadf4daaca0a4871879b878b903a68",
+    "route-energy.svg": "17a0f76258c8c10dda1f2be7438f71a463c5eab8ba79b9c3f0586c737eaa349a",
+    "curves.csv": "5acfca0f5794f8f84be8167b03893d237c128fd8ec4dc3d74dbb7da153f8897d"
+  },
+  "case_count": 108,
+  "curve_rows": 40608,
+  "scope": "Route-only assumed torque/current/friction sensitivity; no electronics or hardware acceptance"
+}

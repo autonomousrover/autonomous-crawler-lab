@@ -3,7 +3,12 @@
 (() => {
   const $ = id => document.getElementById(id);
   const NS = 'http://www.w3.org/2000/svg';
-  const source = (new URLSearchParams(location.search).get('run')==='initial'?'../../results/afton72/viewer-data.json':'../../results/afton72-v2/viewer-data.json');
+  const initialRun = new URLSearchParams(location.search).get('run') === 'initial';
+  const resultDirectory = initialRun ? '../../results/afton72/' : '../../results/afton72-v2/';
+  const source = resultDirectory + 'viewer-data.json';
+  document.querySelectorAll('[data-raw-json]').forEach(link => { link.href = source; });
+  $('run-notice').textContent = initialRun ? 'Incomplete package 037: manifest export failed. Retained numerical outputs are displayed for inspection; final audited package 038 is the default view.' : 'Final audited package 038 · Exact per-step ledgers support the summary totals. Initial package 037 remains available via ?run=initial as an incomplete export.';
+  if (initialRun) $('run-notice').classList.add('error');
   const fixed = (v, digits = 1) => Number.isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits }) : '—';
   const elapsed = seconds => Number.isFinite(seconds) ? `${fixed(seconds / 3600, 2)} h` : '—';
   const humanState = state => String(state ?? 'Unknown state').replace(/[_-]/g, ' ');
@@ -94,10 +99,10 @@
       const fraction = tick / 4, z = minZ + fraction * (maxZ - minZ), s = fraction * routeLength;
       group.append(svg('line', { x1: left, x2: width - right, y1: y(z), y2: y(z), class: 'grid' }));
       group.append(svg('text', { x: left - 9, y: y(z) + 4, 'text-anchor': 'end' }, fixed(z, 0)));
-      group.append(svg('text', { x: x(s), y: height - 21, 'text-anchor': 'middle' }, fixed(s / 1000, 1)));
+      group.append(svg('text', { x: x(s), y: height - 21, 'text-anchor': 'middle' }, fixed(s, 1)));
     }
     group.append(svg('text', { x: left, y: 12 }, 'Elevation · m'));
-    group.append(svg('text', { x: width / 2, y: height - 2, 'text-anchor': 'middle' }, 'Route distance · km'));
+    group.append(svg('text', { x: width / 2, y: height - 2, 'text-anchor': 'middle' }, 'Route distance · m'));
     const line = route.map((p, i) => `${i ? 'L' : 'M'}${x(p.s_m).toFixed(2)},${y(p.z_m).toFixed(2)}`).join(' ');
     group.append(svg('path', { d: `${line} L${x(route[route.length - 1].s_m)},${height - bottom} L${x(route[0].s_m)},${height - bottom} Z`, fill: '#e5ead8' }));
     group.append(svg('path', { d: line, fill: 'none', stroke: '#698b5b', 'stroke-width': 2 }));
@@ -115,7 +120,7 @@
       const z = a.z_m + (b.z_m - a.z_m) * fraction;
       marker.setAttribute('transform', `translate(${x(s)},${y(z)})`);
       locator.setAttribute('x1', x(s)); locator.setAttribute('x2', x(s));
-      $('route-position').textContent = `${fixed(s / 1000, 2)} / ${fixed(routeLength / 1000, 2)} km · ${fixed(z, 0)} m elevation`;
+      $('route-position').textContent = `${fixed(s, 1)} / ${fixed(routeLength, 1)} m · ${fixed(z, 0)} m elevation`;
     };
   }
   function updateSample(nextIndex) {
@@ -127,14 +132,14 @@
     $('timeline').setAttribute('aria-valuetext', `${elapsed(row.t_s)} elapsed, ${humanState(row.state)}, battery ${fixed(row.battery_wh)} watt-hours`);
     $('clock').textContent = row.time || elapsed(row.t_s);
     $('state-badge').textContent = humanState(row.state);
-    const labels = ['Battery', 'Route progress', 'Solar input', 'Total load'];
-    const values = [`${fixed(row.battery_wh)} Wh`, `${fixed(row.distance_m / 1000, 2)} km`, `${fixed(row.solar_w)} W`, `${fixed(row.load_w)} W`];
+    const labels = ['Battery', 'Route progress', 'Solar input', 'Requested load'];
+    const values = [`${fixed(row.battery_wh)} Wh`, `${fixed(row.distance_m, 1)} m`, `${fixed(row.solar_w)} W`, `${fixed(row.load_w)} W`];
     $('instant-values').replaceChildren(...values.map((value, i) => {
       const item = document.createElement('div'); item.append(textNode('span', labels[i]), textNode('strong', value)); return item;
     }));
-    $('route-state').textContent = `Recorded state: ${humanState(row.state)} · traveled ${fixed(row.distance_m / 1000, 2)} km`;
+    $('route-state').textContent = `Recorded state: ${humanState(row.state)} · traveled ${fixed(row.distance_m, 1)} m`;
     $('climbing-values').textContent = `Cumulative ascent: ${fixed(row.elevation_gain_m)} m · Motor load: ${fixed(row.motor_w)} W`;
-    $('power-caption').textContent = `At this sample: solar ${fixed(row.solar_w)} W · compute ${fixed(row.compute_w)} W · motor ${fixed(row.motor_w)} W · total load ${fixed(row.load_w)} W · panel irradiance ${fixed(row.poa_w_m2, 0)} W/m².`;
+    $('power-caption').textContent = `At this sample: solar ${fixed(row.solar_w)} W · compute ${fixed(row.compute_w)} W · motor ${fixed(row.motor_w)} W · requested load ${fixed(row.load_w)} W · panel irradiance ${fixed(row.poa_w_m2, 0)} W/m². Requested load includes bus demand plus internal capacitor charging and requested capacitor output; it is not delivered power.`;
     charts.forEach(update => update(row));
     document.querySelectorAll('#events tr[data-time]').forEach(tr => tr.classList.toggle('selected', Number(tr.dataset.time) <= row.t_s));
   }
@@ -159,14 +164,15 @@
   function summary() {
     const s = activeCase.summary || {};
     const metrics = [
-      ['Distance traveled', `${fixed(s.distance_m / 1000, 2)} km`, s.route_complete ? 'Recorded route complete' : 'Recorded route incomplete'],
+      ['Distance traveled', `${fixed(s.distance_m, 1)} m`, s.route_complete ? 'Recorded route complete' : 'Recorded route incomplete'],
       ['Cumulative ascent', `${fixed(s.elevation_gain_m, 0)} m`, 'Integrated positive elevation gain'],
       ['Solar energy', `${fixed(s.solar_wh)} Wh`, 'Integrated recorded solar input'],
-      ['Load energy', `${fixed(s.load_wh)} Wh`, 'Integrated recorded electrical demand'],
+      ['Delivered load energy', `${fixed(s.load_wh)} Wh`, 'Exact delivered bus loads plus actual capacitor output'],
       ['Final battery', `${fixed(s.final_battery_wh)} Wh`, 'Stored energy at last sample'],
       ['Unserved energy', `${fixed(s.unserved_wh)} Wh`, 'Demand the model could not supply'],
       ['Shutdowns / restarts', `${fixed(s.shutdown_count, 0)} / ${fixed(s.restart_count, 0)}`, 'Recorded power-state transitions'],
-      ['Energy residual', `${fixed(s.energy_residual_wh, 5)} Wh`, 'Signed model energy-accounting residual']
+      ['Compute awake', `${fixed(s.awake_hours, 2)} h`, 'Boot + run + shutdown; low energy interrupts requests'],
+      ['Energy residual', `${fixed(s.energy_residual_wh, 5)} Wh`, 'Maximum absolute model energy-accounting residual']
     ];
     $('summary').replaceChildren(...metrics.map(([label, value, note]) => {
       const item = textNode('div', '', 'metric');
@@ -174,12 +180,32 @@
       return item;
     }));
   }
+  function detailedSummary() {
+    const s = activeCase.summary || {};
+    const phases = s.phase_hours;
+    $('phase-hours').textContent = phases
+      ? `Exact compute phases: ${['boot', 'run', 'shutdown', 'off'].map(phase => `${phase} ${fixed(phases[phase], 3)} h`).join(' · ')}. “Always awake” is the requested policy, not continuous achieved uptime.`
+      : 'Exact phase-hour summaries were not exported in incomplete package 037. Use the per-step CSV.gz for compute_phase; sparse display samples cannot establish uptime.';
+    const flags = [['shutdown_integrity', 'Shutdown integrity'], ['reserve_admission_failed', 'Reserve admission failed'], ['parking_failure', 'Parking failure'], ['traction_failure', 'Traction failure']];
+    $('integrity-flags').replaceChildren(...flags.flatMap(([key, label]) => [textNode('dt', label), textNode('dd', typeof s[key] === 'boolean' ? String(s[key]) : 'Not recorded')]));
+    const labels = { controller_bus_w: 'Controller · bus', compute_bus_w: 'Compute · bus', carrier_bus_w: 'Carrier · bus', reserve_leakage_bus_w: 'Reserve leakage · bus', pi_bleed_bus_w: 'Pi bleed · bus', esc_bec_bus_w: 'ESC / BEC · bus', steering_bus_w: 'Steering · bus', holding_bus_w: 'Parking hold · bus', motor_bus_w: 'Motor · bus', compute_from_cap_output_wh: 'Compute · actual capacitor output' };
+    const components = s.components_wh || {};
+    const rows = Object.entries(components).map(([key, value]) => {
+      const tr = document.createElement('tr');
+      tr.append(textNode('td', labels[key] || humanState(key)), textNode('td', fixed(value, 6)));
+      return tr;
+    });
+    const total = document.createElement('tr'); total.className = 'component-total';
+    total.append(textNode('td', 'Total delivered load'), textNode('td', fixed(s.load_wh, 6))); rows.push(total);
+    $('components').replaceChildren(...rows);
+    $('bound-values').textContent = `Optimistic full-route bound: ${fixed(data.energy_bound?.electrical_work_wh, 3)} Wh. Selected case motor-bus input: ${fixed(components.motor_bus_w, 3)} Wh over ${fixed(s.distance_m, 1)} m${s.route_complete ? ' (recorded route complete)' : ' (recorded route incomplete)'}.`;
+  }
   function events() {
     const recorded = Array.isArray(activeCase.events) ? activeCase.events : [];
     $('event-context').textContent = `${recorded.length} recorded events. Shaded rows have occurred by the selected replay time.`;
     const rows = recorded.map(event => {
       const tr = document.createElement('tr'); tr.dataset.time = event.t_s;
-      tr.append(textNode('td', elapsed(event.t_s)), textNode('td', humanState(event.event)), textNode('td', `${fixed(event.distance_m / 1000, 2)} km`), textNode('td', `${fixed(event.battery_wh)} Wh`));
+      tr.append(textNode('td', elapsed(event.t_s)), textNode('td', humanState(event.event)), textNode('td', `${fixed(event.distance_m, 1)} m`), textNode('td', `${fixed(event.battery_wh)} Wh`));
       if (event.time) tr.firstChild.title = event.time;
       return tr;
     });
@@ -191,20 +217,22 @@
     activeCase = data.cases.find(c => c.id === $('case-select').value);
     trace = Array.isArray(activeCase.trace) ? activeCase.trace.filter(row => Number.isFinite(row.t_s)).sort((a, b) => a.t_s - b.t_s) : [];
     if (!trace.length) throw new Error('The selected case has no recorded trace samples.');
-    summary(); events();
+    summary(); events(); detailedSummary();
+    $('steps-link').href = resultDirectory + encodeURIComponent(activeCase.id) + '-steps.csv.gz';
+    $('steps-link').textContent = `Exact steps · ${activeCase.id} CSV.gz ↗`;
     $('timeline').min = trace[0].t_s; $('timeline').max = trace[trace.length - 1].t_s; $('timeline').step = 'any';
     $('timeline').disabled = trace.length < 2; $('play').disabled = trace.length < 2;
     $('range-start').textContent = elapsed(trace[0].t_s); $('range-end').textContent = elapsed(trace[trace.length - 1].t_s);
     charts = [
       chart('power-chart', [{ value: r => r.solar_w, cls: 'solar-line', color: '#bf7810' }, { value: r => r.load_w, cls: 'load-line', color: '#b95535' }]),
-      chart('energy-chart', [{ value: r => r.battery_wh, cls: 'battery-line', color: '#23664e' }, { value: r => r.distance_m / 1000, cls: 'distance-line', color: '#497f9e' }], { dual: true, leftUnit: 'Wh', rightUnit: 'km' }),
+      chart('energy-chart', [{ value: r => r.battery_wh, cls: 'battery-line', color: '#23664e' }, { value: r => r.distance_m, cls: 'distance-line', color: '#497f9e' }], { dual: true, leftUnit: 'Wh', rightUnit: 'm' }),
       routeChart()
     ];
     replayTime = trace[0].t_s; updateSample(0);
     $('load-status').className = 'notice loaded';
     $('load-status').textContent = `Recorded evidence loaded · ${data.cases.length} cases · ${trace.length.toLocaleString('en-US')} samples in ${activeCase.label || activeCase.id}. Replay only; no new simulation.`;
-    $('power-svg-desc').textContent = `Solar input and electrical load for ${activeCase.label || activeCase.id}, covering ${elapsed(trace[0].t_s)} to ${elapsed(trace[trace.length - 1].t_s)}. Read the selected sample values above and the full trace in the raw JSON.`;
-    $('energy-svg-desc').textContent = `Battery energy on the left axis in watt-hours; accumulated distance on the right axis in kilometers. ${activeCase.label || activeCase.id}. Current sample values appear above; complete data are linked as raw JSON.`;
+    $('power-svg-desc').textContent = `Solar input and requested electrical load for ${activeCase.label || activeCase.id}, covering ${elapsed(trace[0].t_s)} to ${elapsed(trace[trace.length - 1].t_s)}. Read the selected sample values above and exact integration steps in the linked CSV.gz.`;
+    $('energy-svg-desc').textContent = `Battery energy on the left axis in watt-hours; accumulated distance on the right axis in meters. ${activeCase.label || activeCase.id}. Current sample values appear above; complete data are linked as raw JSON.`;
   }
   $('play').addEventListener('click', () => {
     if (playing) { stop(); return; }
@@ -224,7 +252,7 @@
   function fail(error) {
     stop(); $('play').disabled = true; $('timeline').disabled = true;
     $('load-status').className = 'notice error';
-    $('load-status').textContent = `Replay unavailable: ${error.message} Serve this repository over HTTP and confirm results/afton72/viewer-data.json exists. The raw evidence link remains available.`;
+    $('load-status').textContent = `Replay unavailable: ${error.message} Serve this repository over HTTP and confirm the selected results package contains viewer-data.json. The raw evidence link remains available.`;
   }
   fetch(source).then(response => {
     if (!response.ok) throw new Error(`Evidence request returned HTTP ${response.status}.`);
