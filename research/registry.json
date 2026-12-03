@@ -27090,73 +27090,2899 @@
       "id": "pi-wake-control-039",
       "title": "Bounded ESP32-supervised Pi wake and isolation",
       "stage": "design",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T14:16:49.190814Z",
-      "updated_at": "2026-12-03T14:41:20.178620Z",
+      "updated_at": "2026-12-03T14:57:36.368817Z",
       "question": "Can local bounded sessions admit useful tasks without boot cycling or stale cloud authority?",
-      "outcome": "Executed evidence/review or next preregistered run in progress; captures and publication pending.",
+      "outcome": "16synthetic contracts retained; normal usefulwork succeeds; faults preserve local authority and bounded isolation. No qualified circuit or firmware.",
       "notebook": "research/notebooks/pi-wake-control-039.md",
-      "software": [],
-      "parts": [],
-      "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "software": [
+        {
+          "name": "Python",
+          "version": "3.15.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-control/manifest.json"
+        },
+        {
+          "name": "Matplotlib",
+          "version": "3.11.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-control/manifest.json"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Voltaic P126",
+          "revision": "August2026R3C;79g/expectedSTC2.21W",
+          "product_url": "https://voltaicsystems.com/content/P126_ds.pdf",
+          "manual_url": "https://voltaicsystems.com/content/P126_ds.pdf"
+        },
+        {
+          "name": "BQ25798",
+          "revision": "SLUSDV2C June2026; reset/default current1A",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf"
+        },
+        {
+          "name": "BQ28Z610-R1",
+          "revision": "SLUSE07B January2022; actualFET/shunt/thresholds unselected",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf"
+        },
+        {
+          "name": "TPS2121",
+          "revision": "SLVSEA3F August2020",
+          "product_url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf"
+        },
+        {
+          "name": "TPS63070",
+          "revision": "SLVSC58B March2019; switchcurrent isnotoutputrating",
+          "product_url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf"
+        },
+        {
+          "name": "BQ24640",
+          "revision": "SLUSA44A July2015",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq24640.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq24640.pdf"
+        },
+        {
+          "name": "BQ33100",
+          "revision": "Coldstartbias circuit unresolved; see retaineddatasheet",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq33100.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq33100.pdf"
+        },
+        {
+          "name": "Eaton HV1030-2R7106-R",
+          "revision": "10F2.7V;8cell2S4P;3.2gtyp each, temperature/aging assumptions",
+          "product_url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html",
+          "manual_url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html"
+        },
+        {
+          "name": "Redcat RER31100 battery",
+          "revision": "Provisional2S7.4V750mAh; actualcharge limits/mass/dimensions unknown",
+          "product_url": "https://www.redcatracing.com/products/rer31100",
+          "manual_url": "https://www.redcatracing.com/products/rer31100"
+        },
+        {
+          "name": "Redcat Ascent-18 HS brushed candidate",
+          "revision": "Received model/revision unconfirmed",
+          "product_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+          "manual_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf"
+        },
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi Zero 2 W",
+          "revision": "Provisional Zero2W board allocation; delivered board revision and load unmeasured",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        },
+        {
+          "name": "Raspberry Pi Camera Module3 Standard",
+          "revision": "Standard camera reference; delivered revision unconfirmed",
+          "product_url": "https://www.raspberrypi.com/products/camera-module-3/",
+          "manual_url": "https://datasheets.raspberrypi.com/camera/camera-module-3-standard-mechanical-drawing.pdf"
+        },
+        {
+          "name": "Maxtena M1575HCT-15A-SMA, ordering PN 100-00028-07",
+          "revision": "Drawing revision 0, undated; 10.6 g typical; GPS L1 only. Board-feed current/gain and installation remain unqualified.",
+          "product_url": "https://maxtena.com/Products/Antenna-Solutions/GNSS-antennas/Helical-GNSS-Antennas/Single-Band-GNSS-Antennas/M1575HCT-15A-SMA",
+          "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
+        },
+        {
+          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
+          "product_url": "https://www.raspberrypi.com/products/camera-cable/",
+          "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
+        }
+      ],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "55e472dfdfd66aecbe1772e72ec89cef14cfac4c",
+          "path": "experiments/pi_wake_control.py"
+        }
+      ],
+      "artifacts": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "55e472dfdfd66aecbe1772e72ec89cef14cfac4c",
+          "path": "experiments/pi_wake_control.py",
+          "sha256": "13d73547cc2d44e2fd42a937433b9e72e1a594b53b445dff777bd250efcb218e",
+          "description": "Exact producing input: experiments/pi_wake_control.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "55e472dfdfd66aecbe1772e72ec89cef14cfac4c",
+          "path": "experiments/pi_battery_mission.py",
+          "sha256": "d620a5ad5885952ce2888effb7b32a42a6c95fcbd88cd512bdb2da9b6d8b9845",
+          "description": "Exact producing input: experiments/pi_battery_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "55e472dfdfd66aecbe1772e72ec89cef14cfac4c",
+          "path": "configs/pi-wake-battery/protocol.json",
+          "sha256": "2f3514bc9c99f0f8b956d251040c7e4ee1fdd25683b4ec73f501a24c09dc82f4",
+          "description": "Exact producing input: configs/pi-wake-battery/protocol.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "55e472dfdfd66aecbe1772e72ec89cef14cfac4c",
+          "path": "tests/test_pi_wake_control.py",
+          "sha256": "cb9a403f36d8fc183463f03574a8922f1b69fbf2ac835229ed2489b83608a7f9",
+          "description": "Exact producing input: tests/test_pi_wake_control.py"
+        },
+        {
+          "path": "results/pi-wake-control/triggers-and-polls.json",
+          "sha256": "757c2593e3a804c841f2b581fe36ef5959219508315c0179a70363a6277803b9",
+          "description": "results/pi-wake-control/triggers-and-polls.json"
+        },
+        {
+          "path": "results/pi-wake-control/control-faults.svg",
+          "sha256": "0d78f4504b832c5008da8eae30f8f5797d70fdd2494ad959bdb4de960c912061",
+          "description": "results/pi-wake-control/control-faults.svg"
+        },
+        {
+          "path": "results/pi-wake-control/faults.json",
+          "sha256": "e1d04744b5a0fdc3500964aad10fc160ef99dad5c6a5e887f1921ae4dd1c541c",
+          "description": "results/pi-wake-control/faults.json"
+        },
+        {
+          "path": "results/pi-wake-control/manifest.json",
+          "sha256": "6970f2d507d31a62c4bec92e262db48ea6f69052e3981cdbf6f6e9b18a983f44",
+          "description": "results/pi-wake-control/manifest.json"
+        },
+        {
+          "path": "docs/plans/2026-12-03-pi-wake-battery.md",
+          "sha256": "ed98ada13a4d54de8f5f81725d88902dea677a523aebac685b0b35475444e8a1",
+          "description": "docs/plans/2026-12-03-pi-wake-battery.md"
+        },
+        {
+          "path": "configs/pi-wake-battery/packs.json",
+          "sha256": "1275e4024fba7c82e785158a731b8b72f0bf7c9fdfd1d1092116a7f42cda51a4",
+          "description": "configs/pi-wake-battery/packs.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/input-audit.md",
+          "sha256": "6ca2e196564bd27b0aba1c1e1b591a3f043741e1c844eb23279e2ad529bccc6b",
+          "description": "research/sources/pi-wake-battery/input-audit.md"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/sources.json",
+          "sha256": "9f6073726a8c192fc7f52484fe7454a4f91835af9ddacb27e13bd8071c68b479",
+          "description": "research/sources/pi-wake-battery/sources.json"
+        },
+        {
+          "path": "results/piwake-captures/capture-session.json",
+          "sha256": "eb3b8349b6afd72ef863d75525711c33026d7f523003101195ae2eafbd7923a1",
+          "description": "results/piwake-captures/capture-session.json"
+        },
+        {
+          "path": "results/piwake-view/viewer-data.json",
+          "sha256": "57fdecf4c073165cac61bc8b0f87bbe2382f279836ad16bb61c9ac28cce1136a",
+          "description": "results/piwake-view/viewer-data.json"
+        },
+        {
+          "path": "engineering/pi-wake-battery/index.html",
+          "sha256": "193210e5200eef84bb66d881b3702f8cdf12b920850f2449d79c12bc6da5f0b6",
+          "description": "engineering/pi-wake-battery/index.html"
+        },
+        {
+          "path": "engineering/pi-wake-battery/app.js",
+          "sha256": "0250504a94af27d3323fd3bb35331fd52dcc579c32040d9a59637bb59b4c728a",
+          "description": "engineering/pi-wake-battery/app.js"
+        },
+        {
+          "path": "engineering/pi-wake-battery/style.css",
+          "sha256": "25e1cadc487118423f80a1c630e863e68af8bdd7bf2813c75439b0070687c2c7",
+          "description": "engineering/pi-wake-battery/style.css"
+        },
+        {
+          "path": "research/evidence/piwake-final-audit.md",
+          "sha256": "244d583b6076f16a67493b96b9f3ec7f246c8176556ae472a2cb9e7b66f6b6fb",
+          "description": "research/evidence/piwake-final-audit.md"
+        },
+        {
+          "path": "research/evidence/piwake-cycle-analysis.json",
+          "sha256": "5324f1bbee622bda688b4297ae4f1487d9501bd5ad65e05a13d66878a65acc64",
+          "description": "research/evidence/piwake-cycle-analysis.json"
+        },
+        {
+          "path": "research/evidence/piwake-continuity-findings.json",
+          "sha256": "29d0f70895076a987d58dc0aa3fc6c9b8ffd9f5095674fcbd12d6acb1170cb9a",
+          "description": "research/evidence/piwake-continuity-findings.json"
+        },
+        {
+          "path": "research/evidence/piwake_cycle_audit.py",
+          "sha256": "71b0c44fb88aa68062ae9b84f03d79ed6ba01a6451157867204e7d2ddcb670d5",
+          "description": "research/evidence/piwake_cycle_audit.py"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-guide.html",
+          "sha256": "4f70020c78dd9dfde90c845a765e38df38f3fbe585b146d5354a9547b32dccbb",
+          "description": "research/sources/pi-wake-battery/gensace-guide.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-3000tx-us.html",
+          "sha256": "6bf8670e7edd1f0b20ae2a06827afcea6d3ebdf3319116dcea4680bded45918a",
+          "description": "research/sources/pi-wake-battery/gensace-3000tx-us.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-guide-us.html",
+          "sha256": "e9a4c7cc04b96484facf8c0836deca8e07bc9dd32614476f854aff2abb314578",
+          "description": "research/sources/pi-wake-battery/gensace-guide-us.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/product-extracts.json",
+          "sha256": "e4d90ac3f87a5ef9901b8c4895c93eaed8555004f63656319360a56ff196423e",
+          "description": "research/sources/pi-wake-battery/product-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/esp32-s3-datasheet.pdf",
+          "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f",
+          "description": "research/sources/pi-wake-battery/esp32-s3-datasheet.pdf"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/small-pack-extracts.json",
+          "sha256": "4cdc97e4b2a90ea530b04825830360bebebaf526609024e2432c8606c50b14ce",
+          "description": "research/sources/pi-wake-battery/small-pack-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-5000.html",
+          "sha256": "7910d9b3178b5c08837bef9a7cef7c7ae64b88cd4e9b3c9df7d481a0d6e26a03",
+          "description": "research/sources/pi-wake-battery/gensace-5000.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/baseline-guide-extracts.json",
+          "sha256": "7dc6f56d3cc4fde26404f3f547d8c21381f2d55c95296292838e6d8d308123fe",
+          "description": "research/sources/pi-wake-battery/baseline-guide-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/additional-product-extracts.json",
+          "sha256": "0585cd0caebaab9a0e1d38c729ceb6e2c762149cb82a162e368947687e0a317b",
+          "description": "research/sources/pi-wake-battery/additional-product-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/wake-primary-extracts.json",
+          "sha256": "b32ce9f51ea32fb095c565577685cb637acb255f8c8db9163599a6fc620486f4",
+          "description": "research/sources/pi-wake-battery/wake-primary-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/wake-timing-extracts.json",
+          "sha256": "008efb550aefb4a69d39e0d0abb28da2a69c3b327906d032fb348ae884f37741",
+          "description": "research/sources/pi-wake-battery/wake-timing-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/esp32-s3-sleep.html",
+          "sha256": "d34b188e23dd1d024a8b39bafeff2dc12d72a5575b6084c0e14a45be1d678153",
+          "description": "research/sources/pi-wake-battery/esp32-s3-sleep.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-2200.html",
+          "sha256": "15f823fdc34f989cbab11dea087b4721d127bfd55c5df21b7dcbc18e1dbd9b7e",
+          "description": "research/sources/pi-wake-battery/gensace-2200.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/pololu-2850.html",
+          "sha256": "fda2e0efa57ede0bdc4cd6ec48f789d116b1307a03f260606b6808945f1bdddc",
+          "description": "research/sources/pi-wake-battery/pololu-2850.html"
+        },
+        {
+          "path": "results/piwake-captures/local-authority-faults.jpg",
+          "sha256": "14dc2fbbf5175d7b77886ab932224fdb355e09ec54acb73940e406c9309bb899",
+          "description": "results/piwake-captures/local-authority-faults.jpg"
+        }
+      ],
+      "metadata_notes": "No physical vehicle/electrical measurement. Parts are provisional references, not a qualified inventory; generic charging guide cannot replace pack-specific profiles. Producing model/input source is pinned separately from later viewer/capture and post-run integrity guard. Original001/002/005/006/007/015/035/036/037/038 records are preserved. One root integration owner serialized graph/publication. Exact originalraw remains in immutable lab Git; compact display preserves scalar summaries and selected original samples without newintegration.",
+      "next_steps": "Qualify manufacturer-compatible pack/charging/protection, isolated Pi switch/reserve, measured whole-board sleep/poll/task energy and unpowered grade holding before hardware redesign or field acceptance.",
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "results/pi-wake-control/control-faults.svg",
+          "alt": "Modeled study outcomes with explicit units and assumptions",
+          "caption": "Recorded model results and declared thresholds; no bench/field hardware acceptance. 16synthetic contracts retained; normal usefulwork succeeds; faults preserve local authority and bounded isolation. No qualified circuit or firmware.",
+          "raw_artifacts": [
+            "results/pi-wake-control/manifest.json",
+            "results/pi-wake-control/faults.json"
+          ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/piwake-captures/local-authority-faults.jpg",
+          "alt": "Actual browser capture of the committed study replay or evidence view",
+          "caption": "Actual replay/evidence browser appearance. Separate capture source/time/tool; original producing manifest retained.",
+          "raw_artifacts": [
+            "results/pi-wake-control/manifest.json",
+            "results/pi-wake-control/faults.json",
+            "results/piwake-view/viewer-data.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "6434b537866c855fde11432f23092cf4612899cc",
+              "path": "engineering/pi-wake-battery/index.html"
+            },
+            "captured_at": "2026-12-03T14:49:11.319Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser capture",
+              "version": null,
+              "unknown_reason": "Capture API does not expose browser engine or API version"
+            },
+            "context": "Local authority diagram and actual recorded fault cards; later recorded-results replay, not a new simulation or physical experiment."
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "Interactive policy/battery recorded-results replay",
+          "url": "https://pwdel.github.io/autonomous-crawler-docs/engineering/pi-wake-battery/index.html"
+        }
+      ]
     },
     {
       "id": "battery-mass-screen-040",
       "title": "Shared 2S battery capacity and mass screening",
       "stage": "simulation",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T14:16:49.988494Z",
-      "updated_at": "2026-12-03T14:41:21.095453Z",
+      "updated_at": "2026-12-03T14:57:37.321732Z",
       "question": "Which lightweight complete packs improve stored energy after mass-dependent uphill costs?",
-      "outcome": "Executed evidence/review or next preregistered run in progress; captures and publication pending.",
+      "outcome": "Six complete2S numerical candidates screened;850balances baseline allocation,5000adds165.66g/~13.1% route motorWh. Installed charging/protection/fit remain unqualified.",
       "notebook": "research/notebooks/battery-mass-screen-040.md",
-      "software": [],
-      "parts": [],
-      "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "software": [
+        {
+          "name": "Python",
+          "version": "3.15.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/battery-mass-screen/manifest.json"
+        },
+        {
+          "name": "NumPy",
+          "version": "2.5.5",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/battery-mass-screen/manifest.json"
+        },
+        {
+          "name": "Matplotlib",
+          "version": "3.11.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/battery-mass-screen/manifest.json"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Gens ace GEA8502S60E2",
+          "revision": "Product specification retrieved2026-12-03; delivered revision unconfirmed; guide is generic, not pack-specific CC/CV",
+          "product_url": "https://gensace.de/products/gens-ace-850mah-7-4v-2s1p-60c-lipo-battery-pack-with-ec2-plug",
+          "manual_url": "https://gensace.de/pages/lipo-battery-guide"
+        },
+        {
+          "name": "Gens ace GEA15002S40D",
+          "revision": "Product specification retrieved2026-12-03; delivered revision unconfirmed; guide is generic, not pack-specific CC/CV",
+          "product_url": "https://gensace.de/products/gens-ace-1500mah-2s1p-150c-lipo-battery-pack",
+          "manual_url": "https://gensace.de/pages/lipo-battery-guide"
+        },
+        {
+          "name": "Gens ace GEA222S60X76GT",
+          "revision": "Product specification retrieved2026-12-03; delivered revision unconfirmed; guide is generic, not pack-specific CC/CV",
+          "product_url": "https://www.genstattu.com/gens-ace-2200mah-2s-60c-7-4v-hardcase-g-tech-lipo-battery-pack-with-xt60-plug/",
+          "manual_url": "https://gensace.de/pages/lipo-battery-guide"
+        },
+        {
+          "name": "Gens ace GEA332S30X6GT",
+          "revision": "Product specification retrieved2026-12-03; delivered revision unconfirmed; guide is generic, not pack-specific CC/CV",
+          "product_url": "https://gensace.de/products/gea332s30x6gt",
+          "manual_url": "https://gensace.de/pages/lipo-battery-guide"
+        },
+        {
+          "name": "Gens ace GEA50002S14NV",
+          "revision": "Product specification retrieved2026-12-03; delivered revision unconfirmed; guide is generic, not pack-specific CC/CV",
+          "product_url": "https://www.genstattu.com/gens-ace-5000mah-2s-140c-7-4v-hardcase-63-shorty-redline-2-0-series-lipo-battery-with-5-0mm-bullet/",
+          "manual_url": "https://gensace.de/pages/lipo-battery-guide"
+        }
+      ],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/pi_battery_mission.py"
+        }
+      ],
+      "artifacts": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/pi-wake-battery/protocol.json",
+          "sha256": "2f3514bc9c99f0f8b956d251040c7e4ee1fdd25683b4ec73f501a24c09dc82f4",
+          "description": "Exact producing input: configs/pi-wake-battery/protocol.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/pi-wake-battery/packs.json",
+          "sha256": "1275e4024fba7c82e785158a731b8b72f0bf7c9fdfd1d1092116a7f42cda51a4",
+          "description": "Exact producing input: configs/pi-wake-battery/packs.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/afton72/mission.json",
+          "sha256": "b98d51add57d9a63181adc09cfec34f05f5a1206fecafa2381771a0b323bb697",
+          "description": "Exact producing input: configs/afton72/mission.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/afton72/power-budget.json",
+          "sha256": "a506ab692192e5253e794b8446b7e3490219d9629dc7c235afba0612600dc9bf",
+          "description": "Exact producing input: configs/afton72/power-budget.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "results/afton/terrain/terrain_pipeline.json",
+          "sha256": "f85f8d490cddc5b8136d4362082bc92598160883481b8c8a27d56c9bc6cd40c5",
+          "description": "Exact producing input: results/afton/terrain/terrain_pipeline.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "results/afton/mission.json",
+          "sha256": "da78dd712d601ee54627af0a0967a4f3cab6c152f4c6e3c2f26bf26052a14bc4",
+          "description": "Exact producing input: results/afton/mission.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/pi_battery_mission.py",
+          "sha256": "d620a5ad5885952ce2888effb7b32a42a6c95fcbd88cd512bdb2da9b6d8b9845",
+          "description": "Exact producing input: experiments/pi_battery_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/pi_wake_control.py",
+          "sha256": "13d73547cc2d44e2fd42a937433b9e72e1a594b53b445dff777bd250efcb218e",
+          "description": "Exact producing input: experiments/pi_wake_control.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/afton_solar_mission.py",
+          "sha256": "d180689e175aebd098e64c0ceb9e69722b3378ae61dadfb050d129a462013dcf",
+          "description": "Exact producing input: experiments/afton_solar_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/afton_energy_drive.py",
+          "sha256": "896ca073b1a132d93c3f6e7078212573a75ea73a4fff3e8129395dfb6f924068",
+          "description": "Exact producing input: experiments/afton_energy_drive.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/solar_power.py",
+          "sha256": "36727e5fccfdf1be767f7239772e8b54d0f835f585d4f923fad10add8d0041d6",
+          "description": "Exact producing input: experiments/solar_power.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "results/afton72-v2/summary.json",
+          "sha256": "f86733ee0d5d69282f2002a86faa5ca383dd3a03afdbf598717111f6c3811756",
+          "description": "Exact producing input: results/afton72-v2/summary.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "results/afton72-v2/manifest.json",
+          "sha256": "b9fef3c421f9307493677531f4cd3598e0e4aa37fef16ced2079696f261dc5ae",
+          "description": "Exact producing input: results/afton72-v2/manifest.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "tests/test_pi_battery_mission.py",
+          "sha256": "5cfcf5ce125ad1cdbaf588249bc6c61c75cf294db2fec9d3428b3b3d4743fa4e",
+          "description": "Exact producing input: tests/test_pi_battery_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "tests/test_pi_wake_control.py",
+          "sha256": "cb9a403f36d8fc183463f03574a8922f1b69fbf2ac835229ed2489b83608a7f9",
+          "description": "Exact producing input: tests/test_pi_wake_control.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "research/sources/pi-wake-battery/input-audit.md",
+          "sha256": "6ca2e196564bd27b0aba1c1e1b591a3f043741e1c844eb23279e2ad529bccc6b",
+          "description": "Exact producing input: research/sources/pi-wake-battery/input-audit.md"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "research/sources/pi-wake-battery/sources.json",
+          "sha256": "9f6073726a8c192fc7f52484fe7454a4f91835af9ddacb27e13bd8071c68b479",
+          "description": "Exact producing input: research/sources/pi-wake-battery/sources.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/afton72/requirements-lock.txt",
+          "sha256": "197fefe36c3082a6b725563576f419c6aef9dac77ba361428547270ce5305087",
+          "description": "Exact producing input: configs/afton72/requirements-lock.txt"
+        },
+        {
+          "path": "results/battery-mass-screen/screen.json",
+          "sha256": "dbc710981b01b367a7273f4ed0ee6329ee88a8c9f40e1248e444842e9f93684a",
+          "description": "results/battery-mass-screen/screen.json"
+        },
+        {
+          "path": "results/battery-mass-screen/battery-screen.svg",
+          "sha256": "f3b3f25a675c2bde1391bd13262d804294ab7e4296d7623dba68cad870111d3c",
+          "description": "results/battery-mass-screen/battery-screen.svg"
+        },
+        {
+          "path": "results/battery-mass-screen/manifest.json",
+          "sha256": "bd1643bf188c50bcf344c36d1e77c0376a66eb823bf4908d53edc930c79a0b53",
+          "description": "results/battery-mass-screen/manifest.json"
+        },
+        {
+          "path": "docs/plans/2026-12-03-pi-wake-battery.md",
+          "sha256": "ed98ada13a4d54de8f5f81725d88902dea677a523aebac685b0b35475444e8a1",
+          "description": "docs/plans/2026-12-03-pi-wake-battery.md"
+        },
+        {
+          "path": "results/piwake-captures/capture-session.json",
+          "sha256": "eb3b8349b6afd72ef863d75525711c33026d7f523003101195ae2eafbd7923a1",
+          "description": "results/piwake-captures/capture-session.json"
+        },
+        {
+          "path": "results/piwake-view/viewer-data.json",
+          "sha256": "57fdecf4c073165cac61bc8b0f87bbe2382f279836ad16bb61c9ac28cce1136a",
+          "description": "results/piwake-view/viewer-data.json"
+        },
+        {
+          "path": "engineering/pi-wake-battery/index.html",
+          "sha256": "193210e5200eef84bb66d881b3702f8cdf12b920850f2449d79c12bc6da5f0b6",
+          "description": "engineering/pi-wake-battery/index.html"
+        },
+        {
+          "path": "engineering/pi-wake-battery/app.js",
+          "sha256": "0250504a94af27d3323fd3bb35331fd52dcc579c32040d9a59637bb59b4c728a",
+          "description": "engineering/pi-wake-battery/app.js"
+        },
+        {
+          "path": "engineering/pi-wake-battery/style.css",
+          "sha256": "25e1cadc487118423f80a1c630e863e68af8bdd7bf2813c75439b0070687c2c7",
+          "description": "engineering/pi-wake-battery/style.css"
+        },
+        {
+          "path": "research/evidence/piwake-final-audit.md",
+          "sha256": "244d583b6076f16a67493b96b9f3ec7f246c8176556ae472a2cb9e7b66f6b6fb",
+          "description": "research/evidence/piwake-final-audit.md"
+        },
+        {
+          "path": "research/evidence/piwake-cycle-analysis.json",
+          "sha256": "5324f1bbee622bda688b4297ae4f1487d9501bd5ad65e05a13d66878a65acc64",
+          "description": "research/evidence/piwake-cycle-analysis.json"
+        },
+        {
+          "path": "research/evidence/piwake-continuity-findings.json",
+          "sha256": "29d0f70895076a987d58dc0aa3fc6c9b8ffd9f5095674fcbd12d6acb1170cb9a",
+          "description": "research/evidence/piwake-continuity-findings.json"
+        },
+        {
+          "path": "research/evidence/piwake_cycle_audit.py",
+          "sha256": "71b0c44fb88aa68062ae9b84f03d79ed6ba01a6451157867204e7d2ddcb670d5",
+          "description": "research/evidence/piwake_cycle_audit.py"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-guide.html",
+          "sha256": "4f70020c78dd9dfde90c845a765e38df38f3fbe585b146d5354a9547b32dccbb",
+          "description": "research/sources/pi-wake-battery/gensace-guide.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-3000tx-us.html",
+          "sha256": "6bf8670e7edd1f0b20ae2a06827afcea6d3ebdf3319116dcea4680bded45918a",
+          "description": "research/sources/pi-wake-battery/gensace-3000tx-us.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-guide-us.html",
+          "sha256": "e9a4c7cc04b96484facf8c0836deca8e07bc9dd32614476f854aff2abb314578",
+          "description": "research/sources/pi-wake-battery/gensace-guide-us.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/product-extracts.json",
+          "sha256": "e4d90ac3f87a5ef9901b8c4895c93eaed8555004f63656319360a56ff196423e",
+          "description": "research/sources/pi-wake-battery/product-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/esp32-s3-datasheet.pdf",
+          "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f",
+          "description": "research/sources/pi-wake-battery/esp32-s3-datasheet.pdf"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/small-pack-extracts.json",
+          "sha256": "4cdc97e4b2a90ea530b04825830360bebebaf526609024e2432c8606c50b14ce",
+          "description": "research/sources/pi-wake-battery/small-pack-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-5000.html",
+          "sha256": "7910d9b3178b5c08837bef9a7cef7c7ae64b88cd4e9b3c9df7d481a0d6e26a03",
+          "description": "research/sources/pi-wake-battery/gensace-5000.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/baseline-guide-extracts.json",
+          "sha256": "7dc6f56d3cc4fde26404f3f547d8c21381f2d55c95296292838e6d8d308123fe",
+          "description": "research/sources/pi-wake-battery/baseline-guide-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/additional-product-extracts.json",
+          "sha256": "0585cd0caebaab9a0e1d38c729ceb6e2c762149cb82a162e368947687e0a317b",
+          "description": "research/sources/pi-wake-battery/additional-product-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/wake-primary-extracts.json",
+          "sha256": "b32ce9f51ea32fb095c565577685cb637acb255f8c8db9163599a6fc620486f4",
+          "description": "research/sources/pi-wake-battery/wake-primary-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/wake-timing-extracts.json",
+          "sha256": "008efb550aefb4a69d39e0d0abb28da2a69c3b327906d032fb348ae884f37741",
+          "description": "research/sources/pi-wake-battery/wake-timing-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/esp32-s3-sleep.html",
+          "sha256": "d34b188e23dd1d024a8b39bafeff2dc12d72a5575b6084c0e14a45be1d678153",
+          "description": "research/sources/pi-wake-battery/esp32-s3-sleep.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-2200.html",
+          "sha256": "15f823fdc34f989cbab11dea087b4721d127bfd55c5df21b7dcbc18e1dbd9b7e",
+          "description": "research/sources/pi-wake-battery/gensace-2200.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/pololu-2850.html",
+          "sha256": "fda2e0efa57ede0bdc4cd6ec48f789d116b1307a03f260606b6808945f1bdddc",
+          "description": "research/sources/pi-wake-battery/pololu-2850.html"
+        },
+        {
+          "path": "results/piwake-captures/battery-mass-screen.jpg",
+          "sha256": "a4e4be09d9a9ce5c6050dc95491467fdabb2a4ac886e47b6516cfb4d979f5b72",
+          "description": "results/piwake-captures/battery-mass-screen.jpg"
+        }
+      ],
+      "metadata_notes": "No physical vehicle/electrical measurement. Parts are provisional references, not a qualified inventory; generic charging guide cannot replace pack-specific profiles. Producing model/input source is pinned separately from later viewer/capture and post-run integrity guard. Original001/002/005/006/007/015/035/036/037/038 records are preserved. One root integration owner serialized graph/publication. Exact originalraw remains in immutable lab Git; compact display preserves scalar summaries and selected original samples without newintegration.",
+      "next_steps": "Qualify manufacturer-compatible pack/charging/protection, isolated Pi switch/reserve, measured whole-board sleep/poll/task energy and unpowered grade holding before hardware redesign or field acceptance.",
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "results/battery-mass-screen/battery-screen.svg",
+          "alt": "Modeled study outcomes with explicit units and assumptions",
+          "caption": "Recorded model results and declared thresholds; no bench/field hardware acceptance. Six complete2S numerical candidates screened;850balances baseline allocation,5000adds165.66g/~13.1% route motorWh. Installed charging/protection/fit remain unqualified.",
+          "raw_artifacts": [
+            "results/battery-mass-screen/manifest.json",
+            "results/battery-mass-screen/screen.json"
+          ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/piwake-captures/battery-mass-screen.jpg",
+          "alt": "Actual browser capture of the committed study replay or evidence view",
+          "caption": "Actual replay/evidence browser appearance. Separate capture source/time/tool; original producing manifest retained.",
+          "raw_artifacts": [
+            "results/battery-mass-screen/manifest.json",
+            "results/battery-mass-screen/screen.json",
+            "results/piwake-view/viewer-data.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "6434b537866c855fde11432f23092cf4612899cc",
+              "path": "engineering/pi-wake-battery/index.html"
+            },
+            "captured_at": "2026-12-03T14:49:50.658Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser capture",
+              "version": null,
+              "unknown_reason": "Capture API does not expose browser engine or API version"
+            },
+            "context": "Compare cases actual six-pack mass and energy screen; later recorded-results replay, not a new simulation or physical experiment."
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "Interactive policy/battery recorded-results replay",
+          "url": "https://pwdel.github.io/autonomous-crawler-docs/engineering/pi-wake-battery/index.html"
+        }
+      ]
     },
     {
       "id": "pi-battery-mission-041",
       "title": "Twenty-one-day switched Pi and shared-battery mission",
       "stage": "simulation",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T14:16:50.785581Z",
-      "updated_at": "2026-12-03T14:41:21.553839Z",
+      "updated_at": "2026-12-03T14:57:38.050215Z",
       "question": "Which policy and battery satisfy common useful-work and route goals under fixed P126 harvest?",
-      "outcome": "Executed evidence/review or next preregistered run in progress; captures and publication pending.",
+      "outcome": "92cases/4.29million exactsteps;850passes clear finite-route service,2200passes3daylowharvest; synthetic bounded service fails90%.15late fixedSOC continuity defects retained and excluded from qualified work/progress claims.",
       "notebook": "research/notebooks/pi-battery-mission-041.md",
-      "software": [],
-      "parts": [],
-      "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "software": [
+        {
+          "name": "Python",
+          "version": "3.15.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-battery/manifest.json"
+        },
+        {
+          "name": "NumPy",
+          "version": "2.5.5",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-battery/manifest.json"
+        },
+        {
+          "name": "pandas",
+          "version": "3.1.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-battery/manifest.json"
+        },
+        {
+          "name": "pvlib",
+          "version": "0.16.1",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-battery/manifest.json"
+        },
+        {
+          "name": "SciPy",
+          "version": "1.18.1",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-battery/manifest.json"
+        },
+        {
+          "name": "Matplotlib",
+          "version": "3.11.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-battery/manifest.json"
+        },
+        {
+          "name": "h5py",
+          "version": "3.16.0",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-wake-battery/manifest.json"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Voltaic P126",
+          "revision": "August2026R3C;79g/expectedSTC2.21W",
+          "product_url": "https://voltaicsystems.com/content/P126_ds.pdf",
+          "manual_url": "https://voltaicsystems.com/content/P126_ds.pdf"
+        },
+        {
+          "name": "BQ25798",
+          "revision": "SLUSDV2C June2026; reset/default current1A",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf"
+        },
+        {
+          "name": "BQ28Z610-R1",
+          "revision": "SLUSE07B January2022; actualFET/shunt/thresholds unselected",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf"
+        },
+        {
+          "name": "TPS2121",
+          "revision": "SLVSEA3F August2020",
+          "product_url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf"
+        },
+        {
+          "name": "TPS63070",
+          "revision": "SLVSC58B March2019; switchcurrent isnotoutputrating",
+          "product_url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf"
+        },
+        {
+          "name": "BQ24640",
+          "revision": "SLUSA44A July2015",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq24640.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq24640.pdf"
+        },
+        {
+          "name": "BQ33100",
+          "revision": "Coldstartbias circuit unresolved; see retaineddatasheet",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq33100.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq33100.pdf"
+        },
+        {
+          "name": "Eaton HV1030-2R7106-R",
+          "revision": "10F2.7V;8cell2S4P;3.2gtyp each, temperature/aging assumptions",
+          "product_url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html",
+          "manual_url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html"
+        },
+        {
+          "name": "Redcat RER31100 battery",
+          "revision": "Provisional2S7.4V750mAh; actualcharge limits/mass/dimensions unknown",
+          "product_url": "https://www.redcatracing.com/products/rer31100",
+          "manual_url": "https://www.redcatracing.com/products/rer31100"
+        },
+        {
+          "name": "Redcat Ascent-18 HS brushed candidate",
+          "revision": "Received model/revision unconfirmed",
+          "product_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+          "manual_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf"
+        },
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi Zero 2 W",
+          "revision": "Provisional Zero2W board allocation; delivered board revision and load unmeasured",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        },
+        {
+          "name": "Raspberry Pi Camera Module3 Standard",
+          "revision": "Standard camera reference; delivered revision unconfirmed",
+          "product_url": "https://www.raspberrypi.com/products/camera-module-3/",
+          "manual_url": "https://datasheets.raspberrypi.com/camera/camera-module-3-standard-mechanical-drawing.pdf"
+        },
+        {
+          "name": "Maxtena M1575HCT-15A-SMA, ordering PN 100-00028-07",
+          "revision": "Drawing revision 0, undated; 10.6 g typical; GPS L1 only. Board-feed current/gain and installation remain unqualified.",
+          "product_url": "https://maxtena.com/Products/Antenna-Solutions/GNSS-antennas/Helical-GNSS-Antennas/Single-Band-GNSS-Antennas/M1575HCT-15A-SMA",
+          "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
+        },
+        {
+          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
+          "product_url": "https://www.raspberrypi.com/products/camera-cable/",
+          "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
+        }
+      ],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/pi_battery_mission.py"
+        }
+      ],
+      "artifacts": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/pi-wake-battery/protocol.json",
+          "sha256": "2f3514bc9c99f0f8b956d251040c7e4ee1fdd25683b4ec73f501a24c09dc82f4",
+          "description": "Exact producing input: configs/pi-wake-battery/protocol.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/pi-wake-battery/packs.json",
+          "sha256": "1275e4024fba7c82e785158a731b8b72f0bf7c9fdfd1d1092116a7f42cda51a4",
+          "description": "Exact producing input: configs/pi-wake-battery/packs.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/afton72/mission.json",
+          "sha256": "b98d51add57d9a63181adc09cfec34f05f5a1206fecafa2381771a0b323bb697",
+          "description": "Exact producing input: configs/afton72/mission.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/afton72/power-budget.json",
+          "sha256": "a506ab692192e5253e794b8446b7e3490219d9629dc7c235afba0612600dc9bf",
+          "description": "Exact producing input: configs/afton72/power-budget.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "results/afton/terrain/terrain_pipeline.json",
+          "sha256": "f85f8d490cddc5b8136d4362082bc92598160883481b8c8a27d56c9bc6cd40c5",
+          "description": "Exact producing input: results/afton/terrain/terrain_pipeline.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "results/afton/mission.json",
+          "sha256": "da78dd712d601ee54627af0a0967a4f3cab6c152f4c6e3c2f26bf26052a14bc4",
+          "description": "Exact producing input: results/afton/mission.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/pi_battery_mission.py",
+          "sha256": "d620a5ad5885952ce2888effb7b32a42a6c95fcbd88cd512bdb2da9b6d8b9845",
+          "description": "Exact producing input: experiments/pi_battery_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/pi_wake_control.py",
+          "sha256": "13d73547cc2d44e2fd42a937433b9e72e1a594b53b445dff777bd250efcb218e",
+          "description": "Exact producing input: experiments/pi_wake_control.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/afton_solar_mission.py",
+          "sha256": "d180689e175aebd098e64c0ceb9e69722b3378ae61dadfb050d129a462013dcf",
+          "description": "Exact producing input: experiments/afton_solar_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/afton_energy_drive.py",
+          "sha256": "896ca073b1a132d93c3f6e7078212573a75ea73a4fff3e8129395dfb6f924068",
+          "description": "Exact producing input: experiments/afton_energy_drive.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "experiments/solar_power.py",
+          "sha256": "36727e5fccfdf1be767f7239772e8b54d0f835f585d4f923fad10add8d0041d6",
+          "description": "Exact producing input: experiments/solar_power.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "results/afton72-v2/summary.json",
+          "sha256": "f86733ee0d5d69282f2002a86faa5ca383dd3a03afdbf598717111f6c3811756",
+          "description": "Exact producing input: results/afton72-v2/summary.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "results/afton72-v2/manifest.json",
+          "sha256": "b9fef3c421f9307493677531f4cd3598e0e4aa37fef16ced2079696f261dc5ae",
+          "description": "Exact producing input: results/afton72-v2/manifest.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "tests/test_pi_battery_mission.py",
+          "sha256": "5cfcf5ce125ad1cdbaf588249bc6c61c75cf294db2fec9d3428b3b3d4743fa4e",
+          "description": "Exact producing input: tests/test_pi_battery_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "tests/test_pi_wake_control.py",
+          "sha256": "cb9a403f36d8fc183463f03574a8922f1b69fbf2ac835229ed2489b83608a7f9",
+          "description": "Exact producing input: tests/test_pi_wake_control.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "research/sources/pi-wake-battery/input-audit.md",
+          "sha256": "6ca2e196564bd27b0aba1c1e1b591a3f043741e1c844eb23279e2ad529bccc6b",
+          "description": "Exact producing input: research/sources/pi-wake-battery/input-audit.md"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "research/sources/pi-wake-battery/sources.json",
+          "sha256": "9f6073726a8c192fc7f52484fe7454a4f91835af9ddacb27e13bd8071c68b479",
+          "description": "Exact producing input: research/sources/pi-wake-battery/sources.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+          "path": "configs/afton72/requirements-lock.txt",
+          "sha256": "197fefe36c3082a6b725563576f419c6aef9dac77ba361428547270ce5305087",
+          "description": "Exact producing input: configs/afton72/requirements-lock.txt"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_low_traction-steps.csv.gz",
+          "sha256": "5ab9c562773bb6989000826377d80b09f167d7b4bdcd6b7188c19faddf0b5c99",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_low_traction-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_fixed_soc_synthetic_equal_wh-events.json",
+          "sha256": "174dd750f4e840727af7d13eff84f65a9dde307f2b3ee1c26615778a222c3680",
+          "description": "results/pi-wake-battery/redcat750_fixed_soc_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_afton_equal_wh-steps.csv.gz",
+          "sha256": "f75e014644dd088dd879c03d5de571c9026f49f71c8e3f5206c47935649c8911",
+          "description": "results/pi-wake-battery/redcat750_bounded_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_fine_step-events.json",
+          "sha256": "2e78bc4eb86b6bee142a3ce2487ce7f481051798a7aabdf860a5bd5c6e07bd34",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_fine_step-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_synthetic_equal_wh-events.json",
+          "sha256": "33df45c032ebcb0535c0112126f5010fd44a36fd7ba0e873f497d3464f4ef6b1",
+          "description": "results/pi-wake-battery/redcat750_bounded_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_equal_wh-steps.csv.gz",
+          "sha256": "ce7a05c86375d5dbdbd8d26dbd55ff2e40caa84d433562ddf1982c0a7473b249",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_afton_equal_soc-steps.csv.gz",
+          "sha256": "45cb35b2d7ddd02d7d616bdfb9d4408365909bbf9c81a23c27b8cd3ef3f6dbfa",
+          "description": "results/pi-wake-battery/gens2200_bounded_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_fixed_soc_afton_equal_wh-events.json",
+          "sha256": "153b1c0683321aa3761330937e3dd3c096865fe680dbebd3adfd22aa5d65d92a",
+          "description": "results/pi-wake-battery/gens1500_fixed_soc_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_afton_equal_wh-events.json",
+          "sha256": "36873ac6c3e69c4ce94797894e6b0f8a4ccbbc01163a7c3c190ccea0c54fc45c",
+          "description": "results/pi-wake-battery/gens3300_bounded_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_fixed_soc_afton_equal_soc-steps.csv.gz",
+          "sha256": "228bbf586f6d9ad6f2c0900d67905aae584572b6e4d3bc86ecd97d7b3e334e1d",
+          "description": "results/pi-wake-battery/gens5000_fixed_soc_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/viewer-data.json",
+          "sha256": "9113101e5b6ed3a8e1ad7efae3c954875876c79f11c888092883c72eeea48a11",
+          "description": "results/pi-wake-battery/viewer-data.json"
+        },
+        {
+          "path": "results/pi-wake-battery/summary.json",
+          "sha256": "26afd0076cf92554799c3cb885c63423b7a322e3c22cf2cca037336e8d38ed62",
+          "description": "results/pi-wake-battery/summary.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_forecast_afton_equal_soc-events.json",
+          "sha256": "3452e0cf0ad10dc34543fc7d4e3fb432d4d7d1065942967dbcb3a100e2eac250",
+          "description": "results/pi-wake-battery/redcat750_forecast_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_fixed_soc_afton_equal_wh-events.json",
+          "sha256": "bc0629d82a7318e5fff9c4b37fa9138ab14d821ced30c566b5d7ae342ee6a7b5",
+          "description": "results/pi-wake-battery/gens3300_fixed_soc_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_lowharvest_recovery-events.json",
+          "sha256": "c3ee8b4ebe9ffbf3a1090721e15b89e73a5ec287859625fdf7fd435c8d75c0d4",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_fixed_soc_afton_equal_soc-steps.csv.gz",
+          "sha256": "82fe02c54f19316634039be4507f32ab0f0c128b7b59e5b314444a7632d3bd49",
+          "description": "results/pi-wake-battery/gens1500_fixed_soc_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_synthetic_equal_soc-events.json",
+          "sha256": "b6b6496a2bf05db03354132c27a8515a537c17d9f2eed2639eb12ee4de700081",
+          "description": "results/pi-wake-battery/redcat750_bounded_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_equal_wh-events.json",
+          "sha256": "0a685da4728a330bc89e4981b961b2eccae422d18e1973248aae8aeace2487ba",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_afton_equal_wh-steps.csv.gz",
+          "sha256": "951d825405946336c34886d94dbf6a4b8559534453828045c5c662081d8f1695",
+          "description": "results/pi-wake-battery/gens5000_bounded_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "4b85def513a85472442bd67bf04f0047f6de0ac79e4eb76b3a21b8fdd4fbcca0",
+          "description": "results/pi-wake-battery/gens2200_bounded_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_forecast_synthetic_equal_wh-events.json",
+          "sha256": "3ec1ab026b10342b577c3839ee49a473483b4edd2739267dd436f8905849e82d",
+          "description": "results/pi-wake-battery/gens5000_forecast_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_capacity100-steps.csv.gz",
+          "sha256": "d45b3d4bc99d1aa405dbb44847237f973c107e1aa04a82339c81938e69bdac76",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_capacity100-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "6e526b96429667d54cf68b6c87b193f950705bc4b5f8fa4fbddf0f0437fc897f",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_forecast_afton_equal_wh-steps.csv.gz",
+          "sha256": "4babd1ad89c4ec9a37fd8a546fc17957f53646f23bd015109be27227a116e4f2",
+          "description": "results/pi-wake-battery/gens850_forecast_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_afton_equal_wh-steps.csv.gz",
+          "sha256": "489ad2297cc3e9ac8635f981c0968572c5c288144cf242959718c720c4bc933f",
+          "description": "results/pi-wake-battery/gens3300_bounded_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_afton_equal_wh-events.json",
+          "sha256": "0f6f61e912679dbc16c33687f189b933e695cbef34aaa48e9ba3eb553265f10a",
+          "description": "results/pi-wake-battery/gens1500_bounded_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_synthetic_equal_wh-events.json",
+          "sha256": "87b9a80da17844d63e86d7e2a64cedcf9552cc66d618b5955bd432b6999a45f6",
+          "description": "results/pi-wake-battery/gens5000_bounded_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_synthetic_equal_soc-events.json",
+          "sha256": "2b56566ecab2e73ff261eda9c6a42a691324930dd9f2ed1b57d21686c8d17d71",
+          "description": "results/pi-wake-battery/gens850_bounded_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_forecast_afton_equal_soc-events.json",
+          "sha256": "4833886fd4a5f3d32162651cc999101e71131f9e11fb6ae4f974886b5c860d7b",
+          "description": "results/pi-wake-battery/gens1500_forecast_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_forecast_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "6a4a8078597dda6aaa2af48d8e6532171bd4abb678a0eb0a88468ca61733bf0c",
+          "description": "results/pi-wake-battery/gens2200_forecast_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_afton_equal_wh-events.json",
+          "sha256": "86f79457ced750a47f97979bee3a8bea0cdc08c2a3c9c29dcce502748d970e83",
+          "description": "results/pi-wake-battery/gens2200_bounded_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_forecast_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "5ac0f8726b9070d4d6adb3a2e875c793bf8177633fdae1ccae7f0d31a54772ab",
+          "description": "results/pi-wake-battery/gens3300_forecast_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_active_hold-steps.csv.gz",
+          "sha256": "c8d400164e7dfb6346364fecfd3e6129c0683768a20c2c13ded147bd5fc7d91a",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_active_hold-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_fixed_soc_afton_equal_wh-steps.csv.gz",
+          "sha256": "49d701ebb63d8261c69c4251b675897bc0f84b315f4cdd604e78c791b0d9f06c",
+          "description": "results/pi-wake-battery/gens850_fixed_soc_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_fixed_soc_afton_equal_soc-steps.csv.gz",
+          "sha256": "4bd67ae77314ccd970abf7d016950ab631c2860b4f79f61e49ae0cabfa4ad933",
+          "description": "results/pi-wake-battery/redcat750_fixed_soc_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_fixed_soc_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "096f91a8358a691b07cbe74eb17870c2437f23eeee6d512cf840bb5b4e18b23f",
+          "description": "results/pi-wake-battery/gens1500_fixed_soc_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_fixed_soc_afton_equal_wh-events.json",
+          "sha256": "40431440f29be3c6feeae720a90ea4946de61b53fbbf6b31b8b827d949dc7ea2",
+          "description": "results/pi-wake-battery/redcat750_fixed_soc_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_forecast_synthetic_equal_soc-events.json",
+          "sha256": "de80192a72d4f43e543ab8f1b670608728ed945dbcd15e32e27abe7024073d4d",
+          "description": "results/pi-wake-battery/redcat750_forecast_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_forecast_afton_equal_soc-events.json",
+          "sha256": "21194ff8063940720c2f732444352f9f0b20d7ca204b8bef2bce1f1505496eda",
+          "description": "results/pi-wake-battery/gens3300_forecast_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_afton_lowharvest_recovery-events.json",
+          "sha256": "831e756bee1f1770df54fdf000421d2c9a4f5d3415fb1185f947334c19ec98a9",
+          "description": "results/pi-wake-battery/gens3300_bounded_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_fixed_soc_afton_equal_wh-steps.csv.gz",
+          "sha256": "f4981bfefd55eb97966cad1482e71a06eeb70aa5245f38ed0b834a8feaf229cb",
+          "description": "results/pi-wake-battery/gens5000_fixed_soc_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_forecast_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "e6af349ad401374fe43c12f13a5aaf7369d40b08d757034193deedab73153b78",
+          "description": "results/pi-wake-battery/gens1500_forecast_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_forecast_synthetic_equal_wh-events.json",
+          "sha256": "62e21ea92986a9861206028686c14d2536b379b5cfedfbd02bd583f8b72cb18f",
+          "description": "results/pi-wake-battery/gens2200_forecast_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_fixed_soc_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "b375fdac21a2a781769487094c0383004e6ab12be9144da905365f0152d218ff",
+          "description": "results/pi-wake-battery/gens3300_fixed_soc_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_afton_lowharvest_recovery-events.json",
+          "sha256": "eed5bc7cd97bf8b06fb98f035737d72b5b3872ef43d03ea7d001793e3bda6d92",
+          "description": "results/pi-wake-battery/redcat750_bounded_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_synthetic_equal_soc-events.json",
+          "sha256": "96cfff2ba9f4a98c66917622f52fc13872c77fe274e7167a62021419d9b4a38f",
+          "description": "results/pi-wake-battery/gens3300_bounded_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_synthetic_equal_wh-events.json",
+          "sha256": "792dd19cfd974d88a56035600c9302f822758baa9ae10a012b6cc4274141c020",
+          "description": "results/pi-wake-battery/gens1500_bounded_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_no_brake-steps.csv.gz",
+          "sha256": "ea21d7d5ec3fdb49842c56e3f4429503c029c8107fa0df5ffc9eaee3323e22f0",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_no_brake-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_larger_glider-steps.csv.gz",
+          "sha256": "92cabf73fa5b5a214844d315ba9afc3c4bac5acbc030920e6b1dee2976c579e2",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_larger_glider-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_synthetic_equal_soc-events.json",
+          "sha256": "7f7d3ef05707fbb254265a417c7a59171927dc2fc80f320ca8fea9cff4463d54",
+          "description": "results/pi-wake-battery/gens1500_bounded_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_forecast_synthetic_equal_wh-events.json",
+          "sha256": "8872872c566fd03b537f7804ccab8d744c93d1334c15a8355b69e2287148e62e",
+          "description": "results/pi-wake-battery/redcat750_forecast_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_fixed_soc_afton_equal_wh-steps.csv.gz",
+          "sha256": "ba7a43ffeaf40f526a8d6104cdb743abc4b62b193d156ffd0f60e035c2eee38e",
+          "description": "results/pi-wake-battery/redcat750_fixed_soc_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_fixed_soc_afton_equal_soc-events.json",
+          "sha256": "db8e295a859ba12663617fff26cfc85732518079155a934daa0c947debef65bd",
+          "description": "results/pi-wake-battery/gens3300_fixed_soc_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_low_torque-events.json",
+          "sha256": "4c72ab5a5ecffebc9bd39469272174e18dd25a6882cee1218b86a8aee06e4fb4",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_low_torque-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_forecast_synthetic_equal_soc-events.json",
+          "sha256": "63669d0bda9dee0584db04b62eea0f5d8d0079d07f8823a821b1aea46d15ddb8",
+          "description": "results/pi-wake-battery/gens5000_forecast_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_fixed_soc_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "4e87f2edc0a6a6a9d5924876dacd4530fd2e0d640b16be3d7c62b7657935125e",
+          "description": "results/pi-wake-battery/gens2200_fixed_soc_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_forecast_synthetic_equal_soc-events.json",
+          "sha256": "a23c32041fc7083fbebd8eb8d32eb9582b1e824f5cdfb9bedc5d1066b9e6ac5c",
+          "description": "results/pi-wake-battery/gens3300_forecast_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_no_charge-steps.csv.gz",
+          "sha256": "a35987d704677cbaaf90722a1c6c5a0b68a95af871119612fb12f1fac093a78f",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_no_charge-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_synthetic_equal_soc-events.json",
+          "sha256": "f07d3d16b5cf996b95f68f3ba9b7adb84422b0c6af1ca94b0d31a1f2f94cff77",
+          "description": "results/pi-wake-battery/gens5000_bounded_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_afton_equal_soc-events.json",
+          "sha256": "eaa38e9bb55822430515528ec642312fad3f5a7625b4d3312c3870d4e40ef462",
+          "description": "results/pi-wake-battery/gens1500_bounded_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_fixed_soc_afton_equal_wh-steps.csv.gz",
+          "sha256": "669dfbd84fc30594adc830600aaf4c12eb3b0f2bac16f1d80b7552230635fe82",
+          "description": "results/pi-wake-battery/gens1500_fixed_soc_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_afton_equal_soc-events.json",
+          "sha256": "9326e0808a4a5c3ca105ec72860e10cabc357f084d691f0e225067b66a70f851",
+          "description": "results/pi-wake-battery/gens2200_bounded_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "0c800e056121b73ece81e9977821db22b81d0bd3e07501ebfb230ae7598144bc",
+          "description": "results/pi-wake-battery/gens2200_bounded_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_shade80-steps.csv.gz",
+          "sha256": "c5ca1d06ab9746768efa52b91c545df8e925dac26e56be6687c88caa8f8ac86a",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_shade80-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_fixed_soc_synthetic_equal_soc-events.json",
+          "sha256": "5d2b9e5b69de58b31f8b06bcdf3845177b9ef2a7d4ecaa516b5bee4f8cc1c479",
+          "description": "results/pi-wake-battery/redcat750_fixed_soc_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_fixed_soc_afton_equal_wh-events.json",
+          "sha256": "54c453e40daec5238f04a8a93c858e6bdb2833ae66e7abd34dc234e73ae1cc93",
+          "description": "results/pi-wake-battery/gens5000_fixed_soc_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_fixed_soc_synthetic_equal_soc-events.json",
+          "sha256": "7f653a27aac44e997dd594e7c7d979de6591ccde892895002ead8acb7581550e",
+          "description": "results/pi-wake-battery/gens850_fixed_soc_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_forecast_synthetic_equal_soc-events.json",
+          "sha256": "2574bececeff1c3be03f7ef43738d70e8022373587a4556edcd30052b4fef05e",
+          "description": "results/pi-wake-battery/gens850_forecast_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_forecast_afton_equal_wh-steps.csv.gz",
+          "sha256": "21749637860bac91bbdafb078aee5e8378237667792604a14968dc45082b0d45",
+          "description": "results/pi-wake-battery/gens2200_forecast_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_fixed_soc_synthetic_equal_wh-events.json",
+          "sha256": "6176546744b6a5afe34e4604b7391d7aef1115da1d16f524475d8729da660ef9",
+          "description": "results/pi-wake-battery/gens1500_fixed_soc_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_fixed_soc_afton_equal_soc-steps.csv.gz",
+          "sha256": "f63e4ccfd37adc117a110cc9df8e0e0a3ca1fd716b8c6865b8f1f022c3b89c09",
+          "description": "results/pi-wake-battery/gens3300_fixed_soc_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_synthetic_equal_soc-events.json",
+          "sha256": "c2ee41a8f71e3839d335c3b2682b3f3ba218186f212f0b768352a30dd6d44a37",
+          "description": "results/pi-wake-battery/gens2200_bounded_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_low_traction-events.json",
+          "sha256": "4682d8a09d97b5d85cc5ec23b8cd7d7d48cb01828f472369f81b6efca0b90441",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_low_traction-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_aged_reserve-events.json",
+          "sha256": "40f7b4b36b97d81e0c395bb766992120aa43576c8ee696fb2ef9c9bbd15ae499",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_aged_reserve-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_fixed_soc_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "b73d5933db98d8f5274ed1e5a0f7c6f274a4f87d7befb4e04d88a1a4a9125fd0",
+          "description": "results/pi-wake-battery/gens1500_fixed_soc_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_fixed_soc_synthetic_equal_wh-events.json",
+          "sha256": "5e853e9f168c57ca8bf09b46037b46120fc3cf096bb3d58487f1c19367a04ba4",
+          "description": "results/pi-wake-battery/gens3300_fixed_soc_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_fixed_soc_synthetic_equal_soc-events.json",
+          "sha256": "2d2c91cbb15df02e346e37a71bbb2c41a1717a7cb6714630ac822b82f7b4bcc0",
+          "description": "results/pi-wake-battery/gens5000_fixed_soc_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_fixed_soc_synthetic_equal_wh-events.json",
+          "sha256": "759e90f8e4dc05139aaa514051f8d445bfde6a0f7895083379174adcb5752a75",
+          "description": "results/pi-wake-battery/gens5000_fixed_soc_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_forecast_synthetic_equal_wh-events.json",
+          "sha256": "a5bfaf11ab4ff248826a805990d76cda084d4f4541220452f36750a5ea70b77b",
+          "description": "results/pi-wake-battery/gens1500_forecast_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_forecast_synthetic_equal_wh-events.json",
+          "sha256": "a7570844ae7ddf0f9d4a3e001080bc17096fa875b5d6c6b463519617adae5ddc",
+          "description": "results/pi-wake-battery/gens3300_forecast_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_fixed_soc_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "1dc49030e25bc9c44abc0a7c0a70378bb64c5c53d4fa23c5859fd11be8352ac4",
+          "description": "results/pi-wake-battery/gens2200_fixed_soc_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_synthetic_equal_wh-events.json",
+          "sha256": "303ca6291ded38b214ad8193f90151219fbf7716d2d29e0e8b3a158125266c93",
+          "description": "results/pi-wake-battery/gens3300_bounded_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_fixed_soc_afton_equal_wh-steps.csv.gz",
+          "sha256": "943f08bdd78d7f505b710728640abeb99a22500047b960d41354ed728258bd35",
+          "description": "results/pi-wake-battery/gens2200_fixed_soc_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_forecast_afton_equal_soc-steps.csv.gz",
+          "sha256": "5b8470ca794d0b3c94b2a286b9ce4b867af0dc3f891b8459742d9c0d01a2289f",
+          "description": "results/pi-wake-battery/gens3300_forecast_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_forecast_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "f0b1680cb66ba09d922a463b40a98413816b4fcde10fa8b032494ceaa1602998",
+          "description": "results/pi-wake-battery/gens2200_forecast_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_afton_lowharvest_recovery-events.json",
+          "sha256": "bfeeb90ba6007fbfa38e8ca5659bf3d2f2b3e07519647443986adce1d3f84685",
+          "description": "results/pi-wake-battery/gens1500_bounded_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_forecast_afton_equal_soc-events.json",
+          "sha256": "518b8edd1944908cfebd2e9b56e76ab037030ce74afe36df4618926d4c743025",
+          "description": "results/pi-wake-battery/gens5000_forecast_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_larger_glider-events.json",
+          "sha256": "3a8c17c0b34f2a55fa40f1029e59b6ce4395e105f3db6a3c2874c4466db38329",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_larger_glider-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_forecast_synthetic_equal_wh-events.json",
+          "sha256": "25188619a5da96a2d1223b519b740185829103590e90ff0aa3e9239afd1b7689",
+          "description": "results/pi-wake-battery/gens850_forecast_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_forecast_synthetic_equal_soc-events.json",
+          "sha256": "c00598e4638e0a1828996d095350fd6ac192d920a0671be0bc824315cf24aca5",
+          "description": "results/pi-wake-battery/gens1500_forecast_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_fixed_soc_synthetic_equal_wh-events.json",
+          "sha256": "01c37c52d9cfc611fd395029c25bf4bdbe8b56c8cbf279787eccb05ba6e80f14",
+          "description": "results/pi-wake-battery/gens850_fixed_soc_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_afton_lowharvest_recovery-events.json",
+          "sha256": "3f7badfa0e7dc59a77865d7fe280414e1c306116825c5dbab2ae9eece3bc3d68",
+          "description": "results/pi-wake-battery/gens5000_bounded_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_forecast_afton_equal_wh-events.json",
+          "sha256": "0d1d79a77f4df4ed1ac0bd7e9480cf3cc0ba00de52c5b86341cb82c93ae8ef14",
+          "description": "results/pi-wake-battery/gens1500_forecast_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_forecast_afton_equal_wh-events.json",
+          "sha256": "ebe372de0c2ab2921ce36e53ed9c7061ad461fa811210aa4a8e12f28c30bc71a",
+          "description": "results/pi-wake-battery/gens2200_forecast_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_equal_soc-steps.csv.gz",
+          "sha256": "28ed9db88814467f59c422becac13b28246ebe127aec28d2bc1f8a9605f483c0",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_forecast_afton_equal_soc-steps.csv.gz",
+          "sha256": "827330ca6f78fd29d074d2eaafca6366f404bcc7161bac91c9a0f3dc64d864b0",
+          "description": "results/pi-wake-battery/gens850_forecast_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_fixed_soc_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "3b41f24504b52ecd9197346ea2cadb05f749846fd4d34aaa0350067e7c4dea48",
+          "description": "results/pi-wake-battery/gens3300_fixed_soc_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_afton_equal_soc-events.json",
+          "sha256": "37b8967dc5992b861712a4a4eb8a6c72207a44e7bcee4a5f9f1f88a364a6b0e3",
+          "description": "results/pi-wake-battery/gens5000_bounded_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_forecast_afton_equal_wh-events.json",
+          "sha256": "e0f576f97cc05f72ebd360c623cbb2437d3a2032cd4e175eb7ca6b6a375cf6f5",
+          "description": "results/pi-wake-battery/gens3300_forecast_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/duty_unshaded-reference-steps.csv.gz",
+          "sha256": "62b6685d567879270fb44892c0169e5cd00e54954a172c91c2a0cc854370956f",
+          "description": "results/pi-wake-battery/duty_unshaded-reference-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "12aef31bd77088f94fdcc810172368f3fe8af9edc215c8f2209dd810c4aa5518",
+          "description": "results/pi-wake-battery/redcat750_bounded_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "b1bd45fc4e754b16324240032b6d2ac282af52dd7674ea2dca30187bd02e238b",
+          "description": "results/pi-wake-battery/redcat750_bounded_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "542a2ccdaa6994594e5118a67eea01454f7ca22ce6b9610a078d370c638cbc2a",
+          "description": "results/pi-wake-battery/redcat750_bounded_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_aged_reserve-steps.csv.gz",
+          "sha256": "b9571c4eb0517b9c94e75ef70a4355591f6c12e138086b002eb9d56cd81e2fdf",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_aged_reserve-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_capacity100-events.json",
+          "sha256": "200d4376db2c8b87289b8c99b8d8da34cbbf868182d75160c1226f1f33e8bdfe",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_capacity100-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_fixed_soc_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "e59c4517394a45636abc9cd60e7f599557ebf122b723292ba2833895f6f9b2d6",
+          "description": "results/pi-wake-battery/redcat750_fixed_soc_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_forecast_afton_equal_wh-steps.csv.gz",
+          "sha256": "c59175c4daa43bda749d8a829909ee866371c538aba5737d8dbc8dd61c4073bb",
+          "description": "results/pi-wake-battery/redcat750_forecast_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_afton_lowharvest_recovery-events.json",
+          "sha256": "967fa1704877f1ae90d6c0ecee3a8524e167e948ca1d456673be690f9fc89614",
+          "description": "results/pi-wake-battery/gens2200_bounded_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_fixed_soc_synthetic_equal_wh-events.json",
+          "sha256": "1269179acfcafaa5c61be9b945006cae230b240cbbf3873b0877b272a686de9d",
+          "description": "results/pi-wake-battery/gens2200_fixed_soc_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_forecast_afton_equal_soc-steps.csv.gz",
+          "sha256": "c939a5ad333edb8198b7508a56788ab960bbe6b88ff839c328d4bf3203f7e0b6",
+          "description": "results/pi-wake-battery/gens5000_forecast_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_equal_soc-events.json",
+          "sha256": "bdf12c0e9f0607573775a87d7bacb2b657bbb215a7ac5e14eff1f99257b49c2b",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_afton_equal_soc-events.json",
+          "sha256": "50862f9d8d4ea63797dd8dd7a570a07348170db56f579c1daf50b3025886fa8f",
+          "description": "results/pi-wake-battery/redcat750_bounded_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_fixed_soc_afton_equal_wh-events.json",
+          "sha256": "0b565b268c05ffc9817f3bbb8fd8069e502065cf4da9f28c56867d5005e351fb",
+          "description": "results/pi-wake-battery/gens850_fixed_soc_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_high_sleep-events.json",
+          "sha256": "4e8bdba7464d5bf6ff699e2e9fafda8b8c55bd793770c7d1552404709ce3ce21",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_high_sleep-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "a366d915dfec8ebb78a90c4d187422249281267b40291c66662ea8d199f31b9c",
+          "description": "results/pi-wake-battery/gens1500_bounded_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "50543c514b3c98a60ca1afb1f70406320d27bb17062442d5c08f997011c2bfaa",
+          "description": "results/pi-wake-battery/gens5000_bounded_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/mission-comparison.svg",
+          "sha256": "808fdf8f5b915cc68b9d52636b19c68d49b91994fa705342ddfe27db67f86e30",
+          "description": "results/pi-wake-battery/mission-comparison.svg"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "66b214efc02a64fadaeb26dc7048ccff4744d7712666dafa3128921a34b6ed32",
+          "description": "results/pi-wake-battery/gens3300_bounded_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_fixed_soc_synthetic_equal_soc-events.json",
+          "sha256": "8fda6b816a7f47a586c2decd880fae3161fdce7c6d511f0995920d9e5eb8a770",
+          "description": "results/pi-wake-battery/gens3300_fixed_soc_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_forecast_afton_equal_wh-events.json",
+          "sha256": "0b4df0c63ead85809bb3b326dd702ff29e365bf5c2c86f914e3c3211f716e503",
+          "description": "results/pi-wake-battery/redcat750_forecast_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_fixed_soc_afton_equal_soc-events.json",
+          "sha256": "7b67760aa43e4874032dd7dda04c1765ce42c26cb797cee4c536bd2f4cbc4cc2",
+          "description": "results/pi-wake-battery/gens5000_fixed_soc_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_forecast_afton_equal_wh-events.json",
+          "sha256": "ec24b83e823cfc35878c109097fb251ee47da80669c7484d67827594535508da",
+          "description": "results/pi-wake-battery/gens850_forecast_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_shade80-events.json",
+          "sha256": "39924f3e437ec25ea3f81d3b552bc6d1cfe3c060ed47c9e6de7e720998685233",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_shade80-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_forecast_afton_equal_wh-steps.csv.gz",
+          "sha256": "b8ff1ad49020b64a7ebe08188e86a5777a2b3f5d713cb7aef136ddee1cfac89d",
+          "description": "results/pi-wake-battery/gens3300_forecast_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_forecast_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "adfa1275abf3fcf96ffadfb9e70c8803246c41b3c29672b930f436f92972ccb1",
+          "description": "results/pi-wake-battery/redcat750_forecast_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_afton_equal_soc-steps.csv.gz",
+          "sha256": "6c8d31f42072c646f072da57c52f9963c76977afb7c788b5d6af84e24b8612b5",
+          "description": "results/pi-wake-battery/gens5000_bounded_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/comparison.csv",
+          "sha256": "1a1648c1c16339434735d7ceaf8931ea09dd30adb3e917ce94a5f4b0d9736e99",
+          "description": "results/pi-wake-battery/comparison.csv"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_forecast_afton_equal_wh-events.json",
+          "sha256": "6b060e75c9befb059547630ae2bfe870f5021fdeca9c4a3da9448ca719bfdf37",
+          "description": "results/pi-wake-battery/gens5000_forecast_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_fixed_soc_synthetic_equal_soc-events.json",
+          "sha256": "1aa724b8b67c1ba72e7bf48c03a5f4854ebe09784a062be45be84170b9d15e07",
+          "description": "results/pi-wake-battery/gens1500_fixed_soc_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_fixed_soc_afton_equal_soc-events.json",
+          "sha256": "fc004cfb751f8337b024777c06c8957e73a041ec39f74a956c9a8110fb61fd2d",
+          "description": "results/pi-wake-battery/gens850_fixed_soc_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_active_hold-events.json",
+          "sha256": "882cee08840c845dcd73aa9c961f0f443f05f9451dba4ebb0b380759e1ef786e",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_active_hold-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_forecast_synthetic_equal_soc-events.json",
+          "sha256": "172d1358db639f10e3c4e9f6d5a6cfd990c3eb54407cf09e72d7e5ba63c34e17",
+          "description": "results/pi-wake-battery/gens2200_forecast_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "cd4f542609353c26189438928012d0c963353a23086a9d7952b043724661cf0c",
+          "description": "results/pi-wake-battery/gens850_bounded_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_forecast_afton_equal_wh-steps.csv.gz",
+          "sha256": "528bea441cb3d3333c36c6ac3b0bf68850f9d313fe2a3c852807548191f92927",
+          "description": "results/pi-wake-battery/gens1500_forecast_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_low_torque-steps.csv.gz",
+          "sha256": "21fcc82903959beadbd945ea2c89cc98050d8b936c0ddebdf19fcf834a3c0d03",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_low_torque-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_afton_equal_soc-events.json",
+          "sha256": "22bc3d38b2bb9e8e716d9372d9e7f09f9ffa6cfee39d578b98ce6d22449cc7ee",
+          "description": "results/pi-wake-battery/gens3300_bounded_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_forecast_afton_equal_soc-events.json",
+          "sha256": "77e724ec0417b0a15b0b85c2f5a2d4f96b3e88369101b0dc802f6ce3bf25ae9f",
+          "description": "results/pi-wake-battery/gens850_forecast_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_forecast_afton_equal_soc-events.json",
+          "sha256": "9013a2286750698e4d298f0fd63551bf476e137a01fa74203864cc1c13bc5e3a",
+          "description": "results/pi-wake-battery/gens2200_forecast_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_forecast_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "af724dc2edd205cd2aa49ebc2d5b8b542e82dd00de36cdad6c7d48fa7723dc91",
+          "description": "results/pi-wake-battery/gens850_forecast_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_fixed_soc_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "41262d180ed3b7e9a1ed3c951da469f85f06b709be83f273431b4d44d23ddca3",
+          "description": "results/pi-wake-battery/gens850_fixed_soc_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_fixed_soc_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "8ff656f7e00bbb569b5a1dcb91a43d2e9d4f17df3c5f131a0e895b837cd4550c",
+          "description": "results/pi-wake-battery/redcat750_fixed_soc_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_afton_equal_soc-steps.csv.gz",
+          "sha256": "e61b4eb13ad4c6ba7f77559de4f5619718919c2a2dff26b4593c49b40422785e",
+          "description": "results/pi-wake-battery/redcat750_bounded_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_fixed_soc_afton_equal_soc-steps.csv.gz",
+          "sha256": "5ccd765a4061e4821731d459c3f570782ae788630ac86baff9257b6324f027bb",
+          "description": "results/pi-wake-battery/gens850_fixed_soc_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "82ba5ccbacaa7347dc8be4e41703b7703af3c9c134ddb15434ad971b1e577b1b",
+          "description": "results/pi-wake-battery/gens1500_bounded_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_afton_equal_wh-steps.csv.gz",
+          "sha256": "1b2f944dcc84ed4bfca0c95e5d25e54da71cee39a64f69c603544221f283ade0",
+          "description": "results/pi-wake-battery/gens2200_bounded_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_fixed_soc_afton_equal_soc-events.json",
+          "sha256": "d6819a46618982a4cd30955ce952459ce044edd521dce87ead17cc7c33e84cfa",
+          "description": "results/pi-wake-battery/gens1500_fixed_soc_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_afton_equal_wh-steps.csv.gz",
+          "sha256": "a7d25d1fb717a27a9c867d5945bd3ecfabdc7e631032c00cfe33027dd151be30",
+          "description": "results/pi-wake-battery/gens1500_bounded_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_forecast_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "e2c05b912c26e0b12c6c18100e77c2fbc6824230f28b824ac51e37e8a40f52aa",
+          "description": "results/pi-wake-battery/redcat750_forecast_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_afton_equal_wh-events.json",
+          "sha256": "adee77b60f50c21a7d8ba71e4ea082dd278cd31a9a2fd1195e4d992e6e7f2481",
+          "description": "results/pi-wake-battery/gens5000_bounded_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_fixed_soc_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "d58b4f14ec62199fdfc8c29061ca27da14f859ef21176256b686b81c2a522494",
+          "description": "results/pi-wake-battery/gens5000_fixed_soc_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "7acd67d526339ea34dd67fc58c3dd9e4da55faef96cdf47be37f9d7853e48fbe",
+          "description": "results/pi-wake-battery/gens1500_bounded_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "5cfe50eb298713b27b6bd4e1601f33e26cdb9e7d7ed17290b7aecc6b561dc9a2",
+          "description": "results/pi-wake-battery/gens5000_bounded_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_forecast_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "654a9f074ab63764a8886ffdcc7a97e3e8df0834c8623e5e68aaec1760c5974d",
+          "description": "results/pi-wake-battery/gens3300_forecast_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_forecast_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "8775ccec18d9174194cc17844115f3d53ca2b1fd9e675afaca52cb75ea7cd6f8",
+          "description": "results/pi-wake-battery/gens850_forecast_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_forecast_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "4f15ea9ad35d8a45d23c418a13cc3702b287d149f5d865d295de1445ece1fe08",
+          "description": "results/pi-wake-battery/gens5000_forecast_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_offline-events.json",
+          "sha256": "e348fc9b5d4573efc671105f2a9dea1d0570356bfab4e08998a0af46a8001555",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_offline-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_synthetic_equal_wh-events.json",
+          "sha256": "e5c207927b01cb4d397525f4415a0a1f7662f9889be1f0641a20a8c1a6b70aa5",
+          "description": "results/pi-wake-battery/gens2200_bounded_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_forecast_afton_equal_soc-steps.csv.gz",
+          "sha256": "1489840c1c00163512d583404212e84e1255a777e4bec78a6c83fbc9f4a3267c",
+          "description": "results/pi-wake-battery/gens2200_forecast_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_fixed_soc_afton_equal_soc-events.json",
+          "sha256": "fa5f7e3165a2b05c8b31c95e9d327ca7171305875d6496694ad83ef4046dc549",
+          "description": "results/pi-wake-battery/redcat750_fixed_soc_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_fixed_soc_afton_equal_wh-steps.csv.gz",
+          "sha256": "6b0c7800df3655ec272a26fba90b356421dfad248b9a5c4d0b88520d867f4388",
+          "description": "results/pi-wake-battery/gens3300_fixed_soc_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "e4615acfa7f5b3a10a5e94efba97116f5ada2e43744ac17e8a5787f23a1d97a5",
+          "description": "results/pi-wake-battery/gens3300_bounded_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/reference-reproduction.json",
+          "sha256": "3f01d88ac02e8e47bc8536e9c66b31a3f59822bbc65f09123f0110d6bcfaf461",
+          "description": "results/pi-wake-battery/reference-reproduction.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_fixed_soc_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "e6f1d19aa223816ced3011d69e82f33a65c4c73048caad96b12750110c8b79c1",
+          "description": "results/pi-wake-battery/gens850_fixed_soc_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_synthetic_equal_wh-events.json",
+          "sha256": "a28ef8b7745cb562d5a3d9f707d9ddf06eae72a70610b96d97b8c6a29f2456da",
+          "description": "results/pi-wake-battery/gens850_bounded_synthetic_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_forecast_afton_equal_soc-steps.csv.gz",
+          "sha256": "399403355de384b0d267a9a5c7d17d82fac61a56d2d7643d00dff0f4220df2e5",
+          "description": "results/pi-wake-battery/gens1500_forecast_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_bounded_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "e548bcd6362f69ee057eaca20c8e783d513986140980cfda347af71df55c188a",
+          "description": "results/pi-wake-battery/gens5000_bounded_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_capacity60-events.json",
+          "sha256": "e187514bdba2342722bd3b56f0d2f4b22e532397c93e434accc27f0b41b1391e",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_capacity60-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_fixed_soc_afton_equal_wh-events.json",
+          "sha256": "5814904db61c8f3788a72d9e1041a44524280beaa523f0cee97cd1a2f5255ace",
+          "description": "results/pi-wake-battery/gens2200_fixed_soc_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_bounded_afton_equal_soc-steps.csv.gz",
+          "sha256": "16d4fc1bb9594256f30ce6b9b2a0ed87e2fe49734c7d83bc10786fc7b9063b38",
+          "description": "results/pi-wake-battery/gens1500_bounded_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_forecast_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "63f8396f877e9262a601d4c41d5ac0e532519733f49dee7a8d1129df33d6ff73",
+          "description": "results/pi-wake-battery/gens5000_forecast_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens1500_forecast_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "5c3666452bad392567096287407513ffaa428e0f50a904919022954bb2da433e",
+          "description": "results/pi-wake-battery/gens1500_forecast_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_bounded_afton_equal_wh-events.json",
+          "sha256": "f1d681ba10dea0740f47a6787dbb410d63289b8a2faeb96c1ee12a197c081fc9",
+          "description": "results/pi-wake-battery/redcat750_bounded_afton_equal_wh-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "116b70844da56a742d43d6c2127d2683fb965389e87886f84622c1e3230a7db5",
+          "description": "results/pi-wake-battery/gens3300_bounded_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_forecast_afton_equal_wh-steps.csv.gz",
+          "sha256": "808805c8a6da18cd8337faf41748b6391f04917f115120fa64360d7029bf0cdb",
+          "description": "results/pi-wake-battery/gens5000_forecast_afton_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_no_brake-events.json",
+          "sha256": "a46931d8bf5cef3a1d6425dd414d0702fe6828e3215d910300ee5240a9bc947e",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_no_brake-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_high_sleep-steps.csv.gz",
+          "sha256": "49dfaa6e8e79ed687b0b46981ab4ecfae7f941a5c078174dffa562a48468998d",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_high_sleep-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/redcat750_forecast_afton_equal_soc-steps.csv.gz",
+          "sha256": "6d6dc927b541e93a85fa9501aba654e1431ae9e1055d1f28b3beafda2e72e170",
+          "description": "results/pi-wake-battery/redcat750_forecast_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_offline-steps.csv.gz",
+          "sha256": "2102f1a56b4bdcd5a82198b81b45a95a19dd85a678a745bbc4d1c38f2b9caf61",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_offline-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_no_charge-events.json",
+          "sha256": "c8164ef4f2d707716aa4822d5d930f1068ab56b06812715d075b0a773201f739",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_no_charge-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens3300_bounded_afton_equal_soc-steps.csv.gz",
+          "sha256": "a47e82d74cb73ed944dcc66ebcba5cebb9128a86d0c1c2471c23105977d8e340",
+          "description": "results/pi-wake-battery/gens3300_bounded_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_fixed_soc_afton_equal_soc-events.json",
+          "sha256": "c1617ffa20b825a657e99d48c8cabafc2aaa9354fa6d63eac5f76f887630c1d0",
+          "description": "results/pi-wake-battery/gens2200_fixed_soc_afton_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_fixed_soc_synthetic_equal_soc-events.json",
+          "sha256": "abd3f9307e68096b500bb0c5fc95f33904999be662f34d4229dd1c713adf2042",
+          "description": "results/pi-wake-battery/gens2200_fixed_soc_synthetic_equal_soc-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_fixed_soc_afton_equal_soc-steps.csv.gz",
+          "sha256": "fbb857053cd5e67088f7e6c96233aced6a20c2f7a071461b87787fc77f19a53f",
+          "description": "results/pi-wake-battery/gens2200_fixed_soc_afton_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens5000_fixed_soc_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "781f4af7954ff2e9ab7da7eb8376c184a5a4bdf7184a1df8f8381dc4c2b9c1ad",
+          "description": "results/pi-wake-battery/gens5000_fixed_soc_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/always_unshaded-reference-steps.csv.gz",
+          "sha256": "51a2ca87974eb0da4db3dc73f95fd1496bfb21485959daa29d096fd99f288ba4",
+          "description": "results/pi-wake-battery/always_unshaded-reference-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_synthetic_equal_soc-steps.csv.gz",
+          "sha256": "35a426b1d62a340309e03f226b215a63a884df6e0e308291a740edd906db2b3b",
+          "description": "results/pi-wake-battery/gens850_bounded_synthetic_equal_soc-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_shade40-steps.csv.gz",
+          "sha256": "e144bcf0c7eee745e84dce074cfa4c99465609cfd6034d861b73c0252ff435c5",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_shade40-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_shade40-events.json",
+          "sha256": "3975b7f3a8c588a0416b2a84c8980fab181fc28e842d1f7f235b8416723d5385",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_shade40-events.json"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_capacity60-steps.csv.gz",
+          "sha256": "2d5556af496b8a3d4d29273844c721948e5bc50041203d8adb8f36ace1cdca94",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_capacity60-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens2200_bounded_synthetic_equal_wh-steps.csv.gz",
+          "sha256": "e1ef532d6eb69f2631e76d9079080c265d8b787cbc72a632f97b9e18bfdd3cb0",
+          "description": "results/pi-wake-battery/gens2200_bounded_synthetic_equal_wh-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/gens850_bounded_afton_fine_step-steps.csv.gz",
+          "sha256": "fb2b6bf211fec0e3c908545bf3b21706eb6f4f1030b31ffb03dff85dc08f686c",
+          "description": "results/pi-wake-battery/gens850_bounded_afton_fine_step-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-wake-battery/manifest.json",
+          "sha256": "ca3aab394c7cd9500a2e6a5dce23851e269a11bff32d223ea8b67b85ec015fe7",
+          "description": "results/pi-wake-battery/manifest.json"
+        },
+        {
+          "path": "docs/plans/2026-12-03-pi-wake-battery.md",
+          "sha256": "ed98ada13a4d54de8f5f81725d88902dea677a523aebac685b0b35475444e8a1",
+          "description": "docs/plans/2026-12-03-pi-wake-battery.md"
+        },
+        {
+          "path": "results/piwake-captures/capture-session.json",
+          "sha256": "eb3b8349b6afd72ef863d75525711c33026d7f523003101195ae2eafbd7923a1",
+          "description": "results/piwake-captures/capture-session.json"
+        },
+        {
+          "path": "results/piwake-view/viewer-data.json",
+          "sha256": "57fdecf4c073165cac61bc8b0f87bbe2382f279836ad16bb61c9ac28cce1136a",
+          "description": "results/piwake-view/viewer-data.json"
+        },
+        {
+          "path": "engineering/pi-wake-battery/index.html",
+          "sha256": "193210e5200eef84bb66d881b3702f8cdf12b920850f2449d79c12bc6da5f0b6",
+          "description": "engineering/pi-wake-battery/index.html"
+        },
+        {
+          "path": "engineering/pi-wake-battery/app.js",
+          "sha256": "0250504a94af27d3323fd3bb35331fd52dcc579c32040d9a59637bb59b4c728a",
+          "description": "engineering/pi-wake-battery/app.js"
+        },
+        {
+          "path": "engineering/pi-wake-battery/style.css",
+          "sha256": "25e1cadc487118423f80a1c630e863e68af8bdd7bf2813c75439b0070687c2c7",
+          "description": "engineering/pi-wake-battery/style.css"
+        },
+        {
+          "path": "research/evidence/piwake-final-audit.md",
+          "sha256": "244d583b6076f16a67493b96b9f3ec7f246c8176556ae472a2cb9e7b66f6b6fb",
+          "description": "research/evidence/piwake-final-audit.md"
+        },
+        {
+          "path": "research/evidence/piwake-cycle-analysis.json",
+          "sha256": "5324f1bbee622bda688b4297ae4f1487d9501bd5ad65e05a13d66878a65acc64",
+          "description": "research/evidence/piwake-cycle-analysis.json"
+        },
+        {
+          "path": "research/evidence/piwake-continuity-findings.json",
+          "sha256": "29d0f70895076a987d58dc0aa3fc6c9b8ffd9f5095674fcbd12d6acb1170cb9a",
+          "description": "research/evidence/piwake-continuity-findings.json"
+        },
+        {
+          "path": "research/evidence/piwake_cycle_audit.py",
+          "sha256": "71b0c44fb88aa68062ae9b84f03d79ed6ba01a6451157867204e7d2ddcb670d5",
+          "description": "research/evidence/piwake_cycle_audit.py"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-guide.html",
+          "sha256": "4f70020c78dd9dfde90c845a765e38df38f3fbe585b146d5354a9547b32dccbb",
+          "description": "research/sources/pi-wake-battery/gensace-guide.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-3000tx-us.html",
+          "sha256": "6bf8670e7edd1f0b20ae2a06827afcea6d3ebdf3319116dcea4680bded45918a",
+          "description": "research/sources/pi-wake-battery/gensace-3000tx-us.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-guide-us.html",
+          "sha256": "e9a4c7cc04b96484facf8c0836deca8e07bc9dd32614476f854aff2abb314578",
+          "description": "research/sources/pi-wake-battery/gensace-guide-us.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/product-extracts.json",
+          "sha256": "e4d90ac3f87a5ef9901b8c4895c93eaed8555004f63656319360a56ff196423e",
+          "description": "research/sources/pi-wake-battery/product-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/esp32-s3-datasheet.pdf",
+          "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f",
+          "description": "research/sources/pi-wake-battery/esp32-s3-datasheet.pdf"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/small-pack-extracts.json",
+          "sha256": "4cdc97e4b2a90ea530b04825830360bebebaf526609024e2432c8606c50b14ce",
+          "description": "research/sources/pi-wake-battery/small-pack-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-5000.html",
+          "sha256": "7910d9b3178b5c08837bef9a7cef7c7ae64b88cd4e9b3c9df7d481a0d6e26a03",
+          "description": "research/sources/pi-wake-battery/gensace-5000.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/baseline-guide-extracts.json",
+          "sha256": "7dc6f56d3cc4fde26404f3f547d8c21381f2d55c95296292838e6d8d308123fe",
+          "description": "research/sources/pi-wake-battery/baseline-guide-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/additional-product-extracts.json",
+          "sha256": "0585cd0caebaab9a0e1d38c729ceb6e2c762149cb82a162e368947687e0a317b",
+          "description": "research/sources/pi-wake-battery/additional-product-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/wake-primary-extracts.json",
+          "sha256": "b32ce9f51ea32fb095c565577685cb637acb255f8c8db9163599a6fc620486f4",
+          "description": "research/sources/pi-wake-battery/wake-primary-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/wake-timing-extracts.json",
+          "sha256": "008efb550aefb4a69d39e0d0abb28da2a69c3b327906d032fb348ae884f37741",
+          "description": "research/sources/pi-wake-battery/wake-timing-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/esp32-s3-sleep.html",
+          "sha256": "d34b188e23dd1d024a8b39bafeff2dc12d72a5575b6084c0e14a45be1d678153",
+          "description": "research/sources/pi-wake-battery/esp32-s3-sleep.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-2200.html",
+          "sha256": "15f823fdc34f989cbab11dea087b4721d127bfd55c5df21b7dcbc18e1dbd9b7e",
+          "description": "research/sources/pi-wake-battery/gensace-2200.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/pololu-2850.html",
+          "sha256": "fda2e0efa57ede0bdc4cd6ec48f789d116b1307a03f260606b6808945f1bdddc",
+          "description": "research/sources/pi-wake-battery/pololu-2850.html"
+        },
+        {
+          "path": "results/piwake-captures/bounded-recharge-replay.jpg",
+          "sha256": "c6b1016c665bf6886f64b3aeec59b0e12a4c69e759484f813198d3ef93c214ed",
+          "description": "results/piwake-captures/bounded-recharge-replay.jpg"
+        },
+        {
+          "path": "tests/test_pi_task_integrity.py",
+          "sha256": "c60f48c9e97461d833455c297fadedbacdd6966b240576f90ca3fee4a91475e7",
+          "description": "tests/test_pi_task_integrity.py"
+        }
+      ],
+      "metadata_notes": "No physical vehicle/electrical measurement. Parts are provisional references, not a qualified inventory; generic charging guide cannot replace pack-specific profiles. Producing model/input source is pinned separately from later viewer/capture and post-run integrity guard. Original001/002/005/006/007/015/035/036/037/038 records are preserved. One root integration owner serialized graph/publication. Exact originalraw remains in immutable lab Git; compact display preserves scalar summaries and selected original samples without newintegration.",
+      "next_steps": "Qualify manufacturer-compatible pack/charging/protection, isolated Pi switch/reserve, measured whole-board sleep/poll/task energy and unpowered grade holding before hardware redesign or field acceptance.",
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "results/pi-wake-battery/mission-comparison.svg",
+          "alt": "Modeled study outcomes with explicit units and assumptions",
+          "caption": "Recorded model results and declared thresholds; no bench/field hardware acceptance. 92cases/4.29million exactsteps;850passes clear finite-route service,2200passes3daylowharvest; synthetic bounded service fails90%.15late fixedSOC continuity defects retained and excluded from qualified work/progress claims.",
+          "raw_artifacts": [
+            "results/pi-wake-battery/manifest.json",
+            "results/pi-wake-battery/summary.json"
+          ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/piwake-captures/bounded-recharge-replay.jpg",
+          "alt": "Actual browser capture of the committed study replay or evidence view",
+          "caption": "Actual replay/evidence browser appearance. Separate capture source/time/tool; original producing manifest retained.",
+          "raw_artifacts": [
+            "results/pi-wake-battery/manifest.json",
+            "results/pi-wake-battery/summary.json",
+            "results/piwake-view/viewer-data.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "6434b537866c855fde11432f23092cf4612899cc",
+              "path": "engineering/pi-wake-battery/index.html"
+            },
+            "captured_at": "2026-12-03T14:49:00.084Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser capture",
+              "version": null,
+              "unknown_reason": "Capture API does not expose browser engine or API version"
+            },
+            "context": "Mission replay desktop plots; later recorded-results replay, not a new simulation or physical experiment."
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "Interactive policy/battery recorded-results replay",
+          "url": "https://pwdel.github.io/autonomous-crawler-docs/engineering/pi-wake-battery/index.html"
+        }
+      ]
     },
     {
       "id": "pi-service-priority-042",
       "title": "Protect observation service before discretionary motion",
       "stage": "simulation",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-03T14:32:12.125432Z",
-      "updated_at": "2026-12-03T14:41:22.002732Z",
+      "updated_at": "2026-12-03T14:57:38.752846Z",
       "question": "Does deferring motor work while a useful task awaits energy remove starvation without inventing harvest?",
-      "outcome": "Executed evidence/review or next preregistered run in progress; captures and publication pending.",
+      "outcome": "24prospective service-priority cases:2200smallest tested candidate passes both finite-route environments; synthetic service improves at distance cost but every90%gate stillfails. Hardware acceptance remains pending.",
       "notebook": "research/notebooks/pi-service-priority-042.md",
-      "software": [],
-      "parts": [],
-      "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "software": [
+        {
+          "name": "Python",
+          "version": "3.15.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-service-priority/manifest.json"
+        },
+        {
+          "name": "NumPy",
+          "version": "2.5.5",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-service-priority/manifest.json"
+        },
+        {
+          "name": "pandas",
+          "version": "3.1.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-service-priority/manifest.json"
+        },
+        {
+          "name": "pvlib",
+          "version": "0.16.1",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-service-priority/manifest.json"
+        },
+        {
+          "name": "SciPy",
+          "version": "1.18.1",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-service-priority/manifest.json"
+        },
+        {
+          "name": "Matplotlib",
+          "version": "3.11.2",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-service-priority/manifest.json"
+        },
+        {
+          "name": "h5py",
+          "version": "3.16.0",
+          "role": "Host model, numerical dependency or result plotting runtime",
+          "evidence": "results/pi-service-priority/manifest.json"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Voltaic P126",
+          "revision": "August2026R3C;79g/expectedSTC2.21W",
+          "product_url": "https://voltaicsystems.com/content/P126_ds.pdf",
+          "manual_url": "https://voltaicsystems.com/content/P126_ds.pdf"
+        },
+        {
+          "name": "BQ25798",
+          "revision": "SLUSDV2C June2026; reset/default current1A",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf"
+        },
+        {
+          "name": "BQ28Z610-R1",
+          "revision": "SLUSE07B January2022; actualFET/shunt/thresholds unselected",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf"
+        },
+        {
+          "name": "TPS2121",
+          "revision": "SLVSEA3F August2020",
+          "product_url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf"
+        },
+        {
+          "name": "TPS63070",
+          "revision": "SLVSC58B March2019; switchcurrent isnotoutputrating",
+          "product_url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf"
+        },
+        {
+          "name": "BQ24640",
+          "revision": "SLUSA44A July2015",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq24640.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq24640.pdf"
+        },
+        {
+          "name": "BQ33100",
+          "revision": "Coldstartbias circuit unresolved; see retaineddatasheet",
+          "product_url": "https://www.ti.com/lit/ds/symlink/bq33100.pdf",
+          "manual_url": "https://www.ti.com/lit/ds/symlink/bq33100.pdf"
+        },
+        {
+          "name": "Eaton HV1030-2R7106-R",
+          "revision": "10F2.7V;8cell2S4P;3.2gtyp each, temperature/aging assumptions",
+          "product_url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html",
+          "manual_url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html"
+        },
+        {
+          "name": "Redcat RER31100 battery",
+          "revision": "Provisional2S7.4V750mAh; actualcharge limits/mass/dimensions unknown",
+          "product_url": "https://www.redcatracing.com/products/rer31100",
+          "manual_url": "https://www.redcatracing.com/products/rer31100"
+        },
+        {
+          "name": "Redcat Ascent-18 HS brushed candidate",
+          "revision": "Received model/revision unconfirmed",
+          "product_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+          "manual_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf"
+        },
+        {
+          "name": "ESP32-S3-DEVKITC-1-N8R8",
+          "revision": "v1.1 header allocation; actual board unconfirmed",
+          "product_url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+          "manual_url": "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "name": "Raspberry Pi Zero 2 W",
+          "revision": "Provisional Zero2W board allocation; delivered board revision and load unmeasured",
+          "product_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+          "manual_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html#power-supply"
+        },
+        {
+          "name": "SparkFun GPS-18037 / u-blox MAX-M10S",
+          "revision": "MAX-M10S datasheet UBX-20035208 R08; breakout revision unconfirmed",
+          "product_url": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+          "manual_url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        },
+        {
+          "name": "Raspberry Pi Camera Module3 Standard",
+          "revision": "Standard camera reference; delivered revision unconfirmed",
+          "product_url": "https://www.raspberrypi.com/products/camera-module-3/",
+          "manual_url": "https://datasheets.raspberrypi.com/camera/camera-module-3-standard-mechanical-drawing.pdf"
+        },
+        {
+          "name": "Maxtena M1575HCT-15A-SMA, ordering PN 100-00028-07",
+          "revision": "Drawing revision 0, undated; 10.6 g typical; GPS L1 only. Board-feed current/gain and installation remain unqualified.",
+          "product_url": "https://maxtena.com/Products/Antenna-Solutions/GNSS-antennas/Helical-GNSS-Antennas/Single-Band-GNSS-Antennas/M1575HCT-15A-SMA",
+          "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
+        },
+        {
+          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
+          "product_url": "https://www.raspberrypi.com/products/camera-cable/",
+          "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
+        }
+      ],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "experiments/pi_service_priority.py"
+        }
+      ],
+      "artifacts": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "experiments/pi_service_priority.py",
+          "sha256": "6ab2d1f8353f4fcad9b4cca3395e3853c7421e26b4938cb99d45da64ab4a04a4",
+          "description": "Exact producing input: experiments/pi_service_priority.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "experiments/pi_battery_mission.py",
+          "sha256": "a878924cb942693d06a53b06248bf5e94bf51e8a3b25cceb160021735e514fbf",
+          "description": "Exact producing input: experiments/pi_battery_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "experiments/pi_wake_control.py",
+          "sha256": "13d73547cc2d44e2fd42a937433b9e72e1a594b53b445dff777bd250efcb218e",
+          "description": "Exact producing input: experiments/pi_wake_control.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "configs/pi-wake-battery/service-priority.json",
+          "sha256": "5da45da1d662a29c18cecde92c808bbde458a3d79ff0cdbca5bddca01565ba58",
+          "description": "Exact producing input: configs/pi-wake-battery/service-priority.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "configs/pi-wake-battery/protocol.json",
+          "sha256": "2f3514bc9c99f0f8b956d251040c7e4ee1fdd25683b4ec73f501a24c09dc82f4",
+          "description": "Exact producing input: configs/pi-wake-battery/protocol.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "configs/pi-wake-battery/packs.json",
+          "sha256": "1275e4024fba7c82e785158a731b8b72f0bf7c9fdfd1d1092116a7f42cda51a4",
+          "description": "Exact producing input: configs/pi-wake-battery/packs.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "configs/afton72/mission.json",
+          "sha256": "b98d51add57d9a63181adc09cfec34f05f5a1206fecafa2381771a0b323bb697",
+          "description": "Exact producing input: configs/afton72/mission.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "configs/afton72/power-budget.json",
+          "sha256": "a506ab692192e5253e794b8446b7e3490219d9629dc7c235afba0612600dc9bf",
+          "description": "Exact producing input: configs/afton72/power-budget.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "experiments/afton_solar_mission.py",
+          "sha256": "d180689e175aebd098e64c0ceb9e69722b3378ae61dadfb050d129a462013dcf",
+          "description": "Exact producing input: experiments/afton_solar_mission.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "experiments/afton_energy_drive.py",
+          "sha256": "896ca073b1a132d93c3f6e7078212573a75ea73a4fff3e8129395dfb6f924068",
+          "description": "Exact producing input: experiments/afton_energy_drive.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "experiments/solar_power.py",
+          "sha256": "36727e5fccfdf1be767f7239772e8b54d0f835f585d4f923fad10add8d0041d6",
+          "description": "Exact producing input: experiments/solar_power.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "results/afton/terrain/terrain_pipeline.json",
+          "sha256": "f85f8d490cddc5b8136d4362082bc92598160883481b8c8a27d56c9bc6cd40c5",
+          "description": "Exact producing input: results/afton/terrain/terrain_pipeline.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "results/afton/mission.json",
+          "sha256": "da78dd712d601ee54627af0a0967a4f3cab6c152f4c6e3c2f26bf26052a14bc4",
+          "description": "Exact producing input: results/afton/mission.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "results/pi-wake-battery/manifest.json",
+          "sha256": "ca3aab394c7cd9500a2e6a5dce23851e269a11bff32d223ea8b67b85ec015fe7",
+          "description": "Exact producing input: results/pi-wake-battery/manifest.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "results/pi-wake-battery/viewer-data.json",
+          "sha256": "9113101e5b6ed3a8e1ad7efae3c954875876c79f11c888092883c72eeea48a11",
+          "description": "Exact producing input: results/pi-wake-battery/viewer-data.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ccd880eb0a43d650f6a8f869920efd588152c716",
+          "path": "tests/test_pi_service_priority.py",
+          "sha256": "dcafd2a034be027b42d7d466959c652ce1eb9111c1dcb2d4402b0a9ce0d67c33",
+          "description": "Exact producing input: tests/test_pi_service_priority.py"
+        },
+        {
+          "path": "results/pi-service-priority/redcat750_service_first_synthetic_clear-events.json",
+          "sha256": "2f0f079f9e53721e931f9579d1e73835435e1f9d0ddfd2deead9be69136e98a8",
+          "description": "results/pi-service-priority/redcat750_service_first_synthetic_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens850_service_first_synthetic_clear-events.json",
+          "sha256": "7607824cf4b40fe345661425dd433d24f688d92a2b33f411a270c6ed541b31bd",
+          "description": "results/pi-service-priority/gens850_service_first_synthetic_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/redcat750_service_first_synthetic_clear-steps.csv.gz",
+          "sha256": "a9e112631940d1ed273b6035ea2cb227b8105430b68a9af400eb13574b976b56",
+          "description": "results/pi-service-priority/redcat750_service_first_synthetic_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/redcat750_service_first_afton_clear-steps.csv.gz",
+          "sha256": "da6a3c3c43815439e92fe4339295f5e6c5e01abbde9efa07180b48b3ebb018d1",
+          "description": "results/pi-service-priority/redcat750_service_first_afton_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/viewer-data.json",
+          "sha256": "95a9c5e2327cb96191eb403a9ae9228b83a32570c9cc87d8318c041bbc23a30c",
+          "description": "results/pi-service-priority/viewer-data.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens850_service_first_afton_lowharvest_recovery-events.json",
+          "sha256": "9b2736a76a2bf109b9589b314d73f4cbbbab0602b2191d55c470ef768fde0e21",
+          "description": "results/pi-service-priority/gens850_service_first_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/summary.json",
+          "sha256": "8be5bcc3f122bc5826a86cfcbbe7fea1a4d06caba4b1b1698825ba15f6a9e1b9",
+          "description": "results/pi-service-priority/summary.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens5000_service_first_afton_lowharvest_recovery-events.json",
+          "sha256": "3692a1e3678bef419b46f76489afd333ef6183aca191c7690067c92174b799c8",
+          "description": "results/pi-service-priority/gens5000_service_first_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens5000_service_first_synthetic_lowharvest_recovery-steps.csv.gz",
+          "sha256": "0ec97478dbbeae9986b135369cd8ba9276372469b2c569af444fa10ba9e6381c",
+          "description": "results/pi-service-priority/gens5000_service_first_synthetic_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens3300_service_first_synthetic_clear-steps.csv.gz",
+          "sha256": "aa873e045dccbeecc276fd1ac1c7d50e0a6f00fabde3de931e5a5a2a515eea9d",
+          "description": "results/pi-service-priority/gens3300_service_first_synthetic_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/redcat750_service_first_afton_clear-events.json",
+          "sha256": "117fde499bbf497da9bc4ce3ebc60d1c33f051cdac9eba7832adcd5c805dc1a0",
+          "description": "results/pi-service-priority/redcat750_service_first_afton_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens5000_service_first_synthetic_lowharvest_recovery-events.json",
+          "sha256": "91b8f94daa0cf33bcb51c61dfb57069f72583e558dfc4915472af498838c8520",
+          "description": "results/pi-service-priority/gens5000_service_first_synthetic_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens1500_service_first_afton_clear-events.json",
+          "sha256": "bfa3f9e35ad1677ba79befd5a01d920145d594a13131cae8283354f772200d8b",
+          "description": "results/pi-service-priority/gens1500_service_first_afton_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens1500_service_first_afton_lowharvest_recovery-events.json",
+          "sha256": "b438181c85c4b67fc5ef91886bcceefbb21bafc199ba0782d77f79c19df918ac",
+          "description": "results/pi-service-priority/gens1500_service_first_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens2200_service_first_afton_clear-events.json",
+          "sha256": "f6da1d53c0e958167b214f341c326bdb143ecce5339ceddf12803b4e202cf262",
+          "description": "results/pi-service-priority/gens2200_service_first_afton_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens5000_service_first_afton_clear-steps.csv.gz",
+          "sha256": "7942230301afee0123b1a0de096331574bbfb4c54dbf8bfd302f87ddae8d87cb",
+          "description": "results/pi-service-priority/gens5000_service_first_afton_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens2200_service_first_synthetic_lowharvest_recovery-events.json",
+          "sha256": "4affbcd558ffe728b3c7caf244b448118edcc8b2ddb8f7ef933591d481eff3d0",
+          "description": "results/pi-service-priority/gens2200_service_first_synthetic_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens5000_service_first_synthetic_clear-events.json",
+          "sha256": "fb7fbef488971195e0e64ad92b8afcb8c85129733a6322ebbee43d0f6ac08e23",
+          "description": "results/pi-service-priority/gens5000_service_first_synthetic_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens1500_service_first_afton_clear-steps.csv.gz",
+          "sha256": "f12df34b64535c425148bb839de4a0bccaed0bc1148923c4c679c019e4702e5d",
+          "description": "results/pi-service-priority/gens1500_service_first_afton_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/redcat750_service_first_synthetic_lowharvest_recovery-steps.csv.gz",
+          "sha256": "36c7575b9ed87ae755af2a4639340b94a83a376e2df0efa4fb9cb24281c3e57b",
+          "description": "results/pi-service-priority/redcat750_service_first_synthetic_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens2200_service_first_afton_lowharvest_recovery-events.json",
+          "sha256": "e1a22dabf806a269681ef32b7c88c11db82309e8374b45617274f6ed3db406f6",
+          "description": "results/pi-service-priority/gens2200_service_first_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens5000_service_first_synthetic_clear-steps.csv.gz",
+          "sha256": "edef017239f48e339d37778b2031830ff84428f03c849cefbb7ad88c40629913",
+          "description": "results/pi-service-priority/gens5000_service_first_synthetic_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens850_service_first_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "c01b84d0324b639a717a5bf273f02c1d1553dc080220d0814909bcc738a5dadb",
+          "description": "results/pi-service-priority/gens850_service_first_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens850_service_first_synthetic_clear-steps.csv.gz",
+          "sha256": "199dc3c10208f1dac6a676c360d7874ab43d66409a63f4bfdba88d61946f6411",
+          "description": "results/pi-service-priority/gens850_service_first_synthetic_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens1500_service_first_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "8018a81bd21d02371f770911d21364576b1a21ec6a50c507b07921b1db5cc82a",
+          "description": "results/pi-service-priority/gens1500_service_first_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens5000_service_first_afton_clear-events.json",
+          "sha256": "f906fa7a49e1a18128dd2bd139b9e7af6234cdc6c96eb8627c2e3106026ee56d",
+          "description": "results/pi-service-priority/gens5000_service_first_afton_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens3300_service_first_synthetic_lowharvest_recovery-events.json",
+          "sha256": "62a94ecfff973dba25b52cbaed918865b5f71e3cff2e810d13c200d68ba4e834",
+          "description": "results/pi-service-priority/gens3300_service_first_synthetic_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/service-priority.svg",
+          "sha256": "89915396cf1c01fe7e130287001764389dde57a423f935180c0864bc9e26fecb",
+          "description": "results/pi-service-priority/service-priority.svg"
+        },
+        {
+          "path": "results/pi-service-priority/gens3300_service_first_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "0c8d2715a90802734089bd92291c773f4be0e9dab4cfcfd548308e3a29fdef0e",
+          "description": "results/pi-service-priority/gens3300_service_first_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens3300_service_first_afton_clear-steps.csv.gz",
+          "sha256": "af472effb0fefe97ae5e4ad042c118ab9b5c838ac0f9fe54f4a62520b1e5c84b",
+          "description": "results/pi-service-priority/gens3300_service_first_afton_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens850_service_first_afton_clear-events.json",
+          "sha256": "da52da95e71fa214108fae656b537811cb22e22b4d7a9706c43779d2a89f717c",
+          "description": "results/pi-service-priority/gens850_service_first_afton_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens3300_service_first_afton_clear-events.json",
+          "sha256": "01898ab70a4bdc9f9879a5b644657f938f383ca607cde51875ddb97532e737e3",
+          "description": "results/pi-service-priority/gens3300_service_first_afton_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens5000_service_first_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "0e8ca9407ce09d37fbaf575fa0551cbbc374187348d9d903fff563850a4cf0a8",
+          "description": "results/pi-service-priority/gens5000_service_first_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens2200_service_first_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "617562df33993988e837dcfb248748914a84577240a22bd94048c5142a5b35ba",
+          "description": "results/pi-service-priority/gens2200_service_first_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens2200_service_first_synthetic_clear-events.json",
+          "sha256": "e4c7ed1bec1ec7cde4fde392647cd84aeee2f88d15db74db38a7f67cd1726a88",
+          "description": "results/pi-service-priority/gens2200_service_first_synthetic_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens1500_service_first_synthetic_lowharvest_recovery-events.json",
+          "sha256": "fb9fd178209f9d5c6481e20971e46d0f93df44ebbbbbb233fbda45e33be7cb8b",
+          "description": "results/pi-service-priority/gens1500_service_first_synthetic_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/redcat750_service_first_synthetic_lowharvest_recovery-events.json",
+          "sha256": "e63ec9cf566cc76b518c9341b8840d16dfb9a0b7d1786865be0adba1d076260e",
+          "description": "results/pi-service-priority/redcat750_service_first_synthetic_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens850_service_first_synthetic_lowharvest_recovery-steps.csv.gz",
+          "sha256": "594966c22cc1203a393b0a8cae1259d80109314053679ee24ec5edf6a3fc7372",
+          "description": "results/pi-service-priority/gens850_service_first_synthetic_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/redcat750_service_first_afton_lowharvest_recovery-steps.csv.gz",
+          "sha256": "e046b2e545cae147fdeef6f4cf14c7b089bb3f2f8962d3f602001b7bae8bc49e",
+          "description": "results/pi-service-priority/redcat750_service_first_afton_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/comparison.csv",
+          "sha256": "4fe3401f25c367fcaeb8aff958d75580e568eed58a87ef03e12bb2f493dda142",
+          "description": "results/pi-service-priority/comparison.csv"
+        },
+        {
+          "path": "results/pi-service-priority/gens3300_service_first_afton_lowharvest_recovery-events.json",
+          "sha256": "02a2ce8bd1cfdffdb6f05b776bf8c0e758f2c5b066abc821a7fbff22b181b3c4",
+          "description": "results/pi-service-priority/gens3300_service_first_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens3300_service_first_synthetic_lowharvest_recovery-steps.csv.gz",
+          "sha256": "0e775c648bb0a07b432dfccd07fb25a44e61463d8da2a628e0f780af62671b12",
+          "description": "results/pi-service-priority/gens3300_service_first_synthetic_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens850_service_first_synthetic_lowharvest_recovery-events.json",
+          "sha256": "c1c8dda94f0e7a630816d0f6f629d36a4dbb92b3b1e57a1ca5d4917df22ce92e",
+          "description": "results/pi-service-priority/gens850_service_first_synthetic_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens2200_service_first_afton_clear-steps.csv.gz",
+          "sha256": "5a1158d9ce3103b102d0f2027a17a800d643e94db351cf64895e11e9adda75b3",
+          "description": "results/pi-service-priority/gens2200_service_first_afton_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens1500_service_first_synthetic_lowharvest_recovery-steps.csv.gz",
+          "sha256": "d22cdf48081619f6e29284945e62f5633e7fe4cd5686eea033cdaf0290a9d43c",
+          "description": "results/pi-service-priority/gens1500_service_first_synthetic_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens2200_service_first_synthetic_clear-steps.csv.gz",
+          "sha256": "abb49b6a11635700cce5ccdf24c869cc1b55691a6899efcd273c7ddcae9bef3d",
+          "description": "results/pi-service-priority/gens2200_service_first_synthetic_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens1500_service_first_synthetic_clear-events.json",
+          "sha256": "63e1a3566dda27488d302da2990c4ac41f843b7e70ca3365117da426875cfbdd",
+          "description": "results/pi-service-priority/gens1500_service_first_synthetic_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens850_service_first_afton_clear-steps.csv.gz",
+          "sha256": "37f4a7d6098e15c3506773a9d8cde8ae99cd41a8bc57db9d5bb02d4086f8cc73",
+          "description": "results/pi-service-priority/gens850_service_first_afton_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens1500_service_first_synthetic_clear-steps.csv.gz",
+          "sha256": "e2adf0dbf6341880c2f59d82fb8320ad19a539170efb6b281ad75247f1c533f0",
+          "description": "results/pi-service-priority/gens1500_service_first_synthetic_clear-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/gens3300_service_first_synthetic_clear-events.json",
+          "sha256": "084960ee40e784bd580982ba2f0c9d7c1549658609f700668c13431e4e927a2e",
+          "description": "results/pi-service-priority/gens3300_service_first_synthetic_clear-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/gens2200_service_first_synthetic_lowharvest_recovery-steps.csv.gz",
+          "sha256": "485cd18bd8919904e531738c99533ef2d59c14ebeda1c44125f8f84cd91ad92f",
+          "description": "results/pi-service-priority/gens2200_service_first_synthetic_lowharvest_recovery-steps.csv.gz"
+        },
+        {
+          "path": "results/pi-service-priority/redcat750_service_first_afton_lowharvest_recovery-events.json",
+          "sha256": "9c9a7e97e80e588c4f297795c33b36d3cf050bfab2e854cdd0ffa72368bbdbf2",
+          "description": "results/pi-service-priority/redcat750_service_first_afton_lowharvest_recovery-events.json"
+        },
+        {
+          "path": "results/pi-service-priority/manifest.json",
+          "sha256": "08a64c926c64a2fb652cf1faf8d08572e6247ba4ab78ead2f38bd945f25ba27b",
+          "description": "results/pi-service-priority/manifest.json"
+        },
+        {
+          "path": "docs/plans/2026-12-03-pi-wake-battery.md",
+          "sha256": "ed98ada13a4d54de8f5f81725d88902dea677a523aebac685b0b35475444e8a1",
+          "description": "docs/plans/2026-12-03-pi-wake-battery.md"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/input-audit.md",
+          "sha256": "6ca2e196564bd27b0aba1c1e1b591a3f043741e1c844eb23279e2ad529bccc6b",
+          "description": "research/sources/pi-wake-battery/input-audit.md"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/sources.json",
+          "sha256": "9f6073726a8c192fc7f52484fe7454a4f91835af9ddacb27e13bd8071c68b479",
+          "description": "research/sources/pi-wake-battery/sources.json"
+        },
+        {
+          "path": "results/piwake-captures/capture-session.json",
+          "sha256": "eb3b8349b6afd72ef863d75525711c33026d7f523003101195ae2eafbd7923a1",
+          "description": "results/piwake-captures/capture-session.json"
+        },
+        {
+          "path": "results/piwake-view/viewer-data.json",
+          "sha256": "57fdecf4c073165cac61bc8b0f87bbe2382f279836ad16bb61c9ac28cce1136a",
+          "description": "results/piwake-view/viewer-data.json"
+        },
+        {
+          "path": "engineering/pi-wake-battery/index.html",
+          "sha256": "193210e5200eef84bb66d881b3702f8cdf12b920850f2449d79c12bc6da5f0b6",
+          "description": "engineering/pi-wake-battery/index.html"
+        },
+        {
+          "path": "engineering/pi-wake-battery/app.js",
+          "sha256": "0250504a94af27d3323fd3bb35331fd52dcc579c32040d9a59637bb59b4c728a",
+          "description": "engineering/pi-wake-battery/app.js"
+        },
+        {
+          "path": "engineering/pi-wake-battery/style.css",
+          "sha256": "25e1cadc487118423f80a1c630e863e68af8bdd7bf2813c75439b0070687c2c7",
+          "description": "engineering/pi-wake-battery/style.css"
+        },
+        {
+          "path": "research/evidence/piwake-final-audit.md",
+          "sha256": "244d583b6076f16a67493b96b9f3ec7f246c8176556ae472a2cb9e7b66f6b6fb",
+          "description": "research/evidence/piwake-final-audit.md"
+        },
+        {
+          "path": "research/evidence/piwake-cycle-analysis.json",
+          "sha256": "5324f1bbee622bda688b4297ae4f1487d9501bd5ad65e05a13d66878a65acc64",
+          "description": "research/evidence/piwake-cycle-analysis.json"
+        },
+        {
+          "path": "research/evidence/piwake-continuity-findings.json",
+          "sha256": "29d0f70895076a987d58dc0aa3fc6c9b8ffd9f5095674fcbd12d6acb1170cb9a",
+          "description": "research/evidence/piwake-continuity-findings.json"
+        },
+        {
+          "path": "research/evidence/piwake_cycle_audit.py",
+          "sha256": "71b0c44fb88aa68062ae9b84f03d79ed6ba01a6451157867204e7d2ddcb670d5",
+          "description": "research/evidence/piwake_cycle_audit.py"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-guide.html",
+          "sha256": "4f70020c78dd9dfde90c845a765e38df38f3fbe585b146d5354a9547b32dccbb",
+          "description": "research/sources/pi-wake-battery/gensace-guide.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-3000tx-us.html",
+          "sha256": "6bf8670e7edd1f0b20ae2a06827afcea6d3ebdf3319116dcea4680bded45918a",
+          "description": "research/sources/pi-wake-battery/gensace-3000tx-us.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-guide-us.html",
+          "sha256": "e9a4c7cc04b96484facf8c0836deca8e07bc9dd32614476f854aff2abb314578",
+          "description": "research/sources/pi-wake-battery/gensace-guide-us.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/product-extracts.json",
+          "sha256": "e4d90ac3f87a5ef9901b8c4895c93eaed8555004f63656319360a56ff196423e",
+          "description": "research/sources/pi-wake-battery/product-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/esp32-s3-datasheet.pdf",
+          "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f",
+          "description": "research/sources/pi-wake-battery/esp32-s3-datasheet.pdf"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/small-pack-extracts.json",
+          "sha256": "4cdc97e4b2a90ea530b04825830360bebebaf526609024e2432c8606c50b14ce",
+          "description": "research/sources/pi-wake-battery/small-pack-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-5000.html",
+          "sha256": "7910d9b3178b5c08837bef9a7cef7c7ae64b88cd4e9b3c9df7d481a0d6e26a03",
+          "description": "research/sources/pi-wake-battery/gensace-5000.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/baseline-guide-extracts.json",
+          "sha256": "7dc6f56d3cc4fde26404f3f547d8c21381f2d55c95296292838e6d8d308123fe",
+          "description": "research/sources/pi-wake-battery/baseline-guide-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/additional-product-extracts.json",
+          "sha256": "0585cd0caebaab9a0e1d38c729ceb6e2c762149cb82a162e368947687e0a317b",
+          "description": "research/sources/pi-wake-battery/additional-product-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/wake-primary-extracts.json",
+          "sha256": "b32ce9f51ea32fb095c565577685cb637acb255f8c8db9163599a6fc620486f4",
+          "description": "research/sources/pi-wake-battery/wake-primary-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/wake-timing-extracts.json",
+          "sha256": "008efb550aefb4a69d39e0d0abb28da2a69c3b327906d032fb348ae884f37741",
+          "description": "research/sources/pi-wake-battery/wake-timing-extracts.json"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/esp32-s3-sleep.html",
+          "sha256": "d34b188e23dd1d024a8b39bafeff2dc12d72a5575b6084c0e14a45be1d678153",
+          "description": "research/sources/pi-wake-battery/esp32-s3-sleep.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/gensace-2200.html",
+          "sha256": "15f823fdc34f989cbab11dea087b4721d127bfd55c5df21b7dcbc18e1dbd9b7e",
+          "description": "research/sources/pi-wake-battery/gensace-2200.html"
+        },
+        {
+          "path": "research/sources/pi-wake-battery/pololu-2850.html",
+          "sha256": "fda2e0efa57ede0bdc4cd6ec48f789d116b1307a03f260606b6808945f1bdddc",
+          "description": "research/sources/pi-wake-battery/pololu-2850.html"
+        },
+        {
+          "path": "results/piwake-captures/service-priority-replay.jpg",
+          "sha256": "b6c7ec035b37660995034ff84d8a217b1f7f3b90bde8df50007af0a4240cba0d",
+          "description": "results/piwake-captures/service-priority-replay.jpg"
+        }
+      ],
+      "metadata_notes": "No physical vehicle/electrical measurement. Parts are provisional references, not a qualified inventory; generic charging guide cannot replace pack-specific profiles. Producing model/input source is pinned separately from later viewer/capture and post-run integrity guard. Original001/002/005/006/007/015/035/036/037/038 records are preserved. One root integration owner serialized graph/publication. Exact originalraw remains in immutable lab Git; compact display preserves scalar summaries and selected original samples without newintegration.",
+      "next_steps": "Qualify manufacturer-compatible pack/charging/protection, isolated Pi switch/reserve, measured whole-board sleep/poll/task energy and unpowered grade holding before hardware redesign or field acceptance.",
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "results/pi-service-priority/service-priority.svg",
+          "alt": "Modeled study outcomes with explicit units and assumptions",
+          "caption": "Recorded model results and declared thresholds; no bench/field hardware acceptance. 24prospective service-priority cases:2200smallest tested candidate passes both finite-route environments; synthetic service improves at distance cost but every90%gate stillfails. Hardware acceptance remains pending.",
+          "raw_artifacts": [
+            "results/pi-service-priority/manifest.json",
+            "results/pi-service-priority/summary.json"
+          ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "results/piwake-captures/service-priority-replay.jpg",
+          "alt": "Actual browser capture of the committed study replay or evidence view",
+          "caption": "Actual replay/evidence browser appearance. Separate capture source/time/tool; original producing manifest retained.",
+          "raw_artifacts": [
+            "results/pi-service-priority/manifest.json",
+            "results/pi-service-priority/summary.json",
+            "results/piwake-view/viewer-data.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "6434b537866c855fde11432f23092cf4612899cc",
+              "path": "engineering/pi-wake-battery/index.html"
+            },
+            "captured_at": "2026-12-03T14:48:46.153Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "CUA in-app browser capture",
+              "version": null,
+              "unknown_reason": "Capture API does not expose browser engine or API version"
+            },
+            "context": "Mission replay desktop plots; later recorded-results replay, not a new simulation or physical experiment."
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "Interactive policy/battery recorded-results replay",
+          "url": "https://pwdel.github.io/autonomous-crawler-docs/engineering/pi-wake-battery/index.html"
+        }
+      ]
     }
   ],
   "edges": [
@@ -27765,6 +30591,24 @@
       "to": "pi-service-priority-042",
       "relation": "informs",
       "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "edge-cloud-hybrid-005",
+      "to": "pi-wake-control-039",
+      "relation": "informs",
+      "rationale": "Reuse planned bounded offload/work protocol without relabeling it executed"
+    },
+    {
+      "from": "fresh-observation-fusion-006",
+      "to": "pi-wake-control-039",
+      "relation": "informs",
+      "rationale": "Reuse planned freshness and observation authority constraints in host tests"
+    },
+    {
+      "from": "solar-powerpath-015",
+      "to": "pi-wake-control-039",
+      "relation": "informs",
+      "rationale": "Retain full-voltage transient admission and aged reserve failure"
     }
   ]
 }
