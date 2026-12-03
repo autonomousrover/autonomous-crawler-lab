@@ -1,0 +1,1058 @@
+[
+  {
+    "case": "normal",
+    "expected_state": "isolated",
+    "state": "isolated",
+    "contract_met": true,
+    "useful_task_completed": true,
+    "decision": null,
+    "inputs": [
+      [
+        0.0,
+        {}
+      ],
+      [
+        30.0,
+        {
+          "ready": true,
+          "heartbeat": true
+        }
+      ],
+      [
+        30.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        35.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        40.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        45.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        50.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        55.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        60.0,
+        {
+          "heartbeat": true,
+          "work_complete": true
+        }
+      ],
+      [
+        65.0,
+        {
+          "shutdown_ack": true
+        }
+      ]
+    ],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "normal"
+      },
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "normal",
+        "accepted": true,
+        "incoming_request_id": "normal"
+      },
+      {
+        "t_s": 0.0,
+        "state": "booting",
+        "event": "power_enabled_booting",
+        "request_id": "normal"
+      },
+      {
+        "t_s": 30.0,
+        "state": "ready",
+        "event": "application_ready",
+        "request_id": "normal"
+      },
+      {
+        "t_s": 30.0,
+        "state": "working",
+        "event": "bounded_work_started",
+        "request_id": "normal"
+      },
+      {
+        "t_s": 60.0,
+        "state": "shutdown",
+        "event": "shutdown_requested",
+        "request_id": "normal"
+      },
+      {
+        "t_s": 65.0,
+        "state": "shutdown",
+        "event": "shutdown_acknowledged",
+        "request_id": "normal"
+      },
+      {
+        "t_s": 65.0,
+        "state": "isolated",
+        "event": "power_isolated",
+        "request_id": "normal",
+        "clean_shutdown": true,
+        "switch_feedback_assumed": true
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "boot_never_ready",
+    "expected_state": "isolated",
+    "state": "isolated",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": null,
+    "inputs": [
+      [
+        0.0,
+        {}
+      ],
+      [
+        45.0,
+        {}
+      ],
+      [
+        60.0,
+        {}
+      ]
+    ],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "boot_never_ready"
+      },
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "boot_never_ready",
+        "accepted": true,
+        "incoming_request_id": "boot_never_ready"
+      },
+      {
+        "t_s": 0.0,
+        "state": "booting",
+        "event": "power_enabled_booting",
+        "request_id": "boot_never_ready"
+      },
+      {
+        "t_s": 45.0,
+        "state": "booting",
+        "event": "boot_timeout",
+        "request_id": "boot_never_ready"
+      },
+      {
+        "t_s": 45.0,
+        "state": "shutdown",
+        "event": "shutdown_requested",
+        "request_id": "boot_never_ready"
+      },
+      {
+        "t_s": 60.0,
+        "state": "shutdown",
+        "event": "forced_cut_shutdown_timeout",
+        "request_id": "boot_never_ready"
+      },
+      {
+        "t_s": 60.0,
+        "state": "isolated",
+        "event": "power_isolated",
+        "request_id": "boot_never_ready",
+        "clean_shutdown": false,
+        "switch_feedback_assumed": true
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "missing_heartbeat",
+    "expected_state": "isolated",
+    "state": "isolated",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": null,
+    "inputs": [
+      [
+        0.0,
+        {}
+      ],
+      [
+        30.0,
+        {
+          "ready": true,
+          "heartbeat": true
+        }
+      ],
+      [
+        30.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        41.0,
+        {}
+      ],
+      [
+        56.0,
+        {}
+      ]
+    ],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "missing_heartbeat"
+      },
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "missing_heartbeat",
+        "accepted": true,
+        "incoming_request_id": "missing_heartbeat"
+      },
+      {
+        "t_s": 0.0,
+        "state": "booting",
+        "event": "power_enabled_booting",
+        "request_id": "missing_heartbeat"
+      },
+      {
+        "t_s": 30.0,
+        "state": "ready",
+        "event": "application_ready",
+        "request_id": "missing_heartbeat"
+      },
+      {
+        "t_s": 30.0,
+        "state": "working",
+        "event": "bounded_work_started",
+        "request_id": "missing_heartbeat"
+      },
+      {
+        "t_s": 41.0,
+        "state": "working",
+        "event": "heartbeat_timeout",
+        "request_id": "missing_heartbeat"
+      },
+      {
+        "t_s": 41.0,
+        "state": "shutdown",
+        "event": "shutdown_requested",
+        "request_id": "missing_heartbeat"
+      },
+      {
+        "t_s": 56.0,
+        "state": "shutdown",
+        "event": "forced_cut_shutdown_timeout",
+        "request_id": "missing_heartbeat"
+      },
+      {
+        "t_s": 56.0,
+        "state": "isolated",
+        "event": "power_isolated",
+        "request_id": "missing_heartbeat",
+        "clean_shutdown": false,
+        "switch_feedback_assumed": true
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "hung_shutdown",
+    "expected_state": "isolated",
+    "state": "isolated",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": null,
+    "inputs": [
+      [
+        0.0,
+        {}
+      ],
+      [
+        30.0,
+        {
+          "ready": true,
+          "heartbeat": true
+        }
+      ],
+      [
+        30.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        35.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        40.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        45.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        50.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        55.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        60.0,
+        {
+          "heartbeat": true,
+          "work_complete": true
+        }
+      ],
+      [
+        75.0,
+        {}
+      ]
+    ],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "hung_shutdown"
+      },
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "hung_shutdown",
+        "accepted": true,
+        "incoming_request_id": "hung_shutdown"
+      },
+      {
+        "t_s": 0.0,
+        "state": "booting",
+        "event": "power_enabled_booting",
+        "request_id": "hung_shutdown"
+      },
+      {
+        "t_s": 30.0,
+        "state": "ready",
+        "event": "application_ready",
+        "request_id": "hung_shutdown"
+      },
+      {
+        "t_s": 30.0,
+        "state": "working",
+        "event": "bounded_work_started",
+        "request_id": "hung_shutdown"
+      },
+      {
+        "t_s": 60.0,
+        "state": "shutdown",
+        "event": "shutdown_requested",
+        "request_id": "hung_shutdown"
+      },
+      {
+        "t_s": 75.0,
+        "state": "shutdown",
+        "event": "forced_cut_shutdown_timeout",
+        "request_id": "hung_shutdown"
+      },
+      {
+        "t_s": 75.0,
+        "state": "isolated",
+        "event": "power_isolated",
+        "request_id": "hung_shutdown",
+        "clean_shutdown": false,
+        "switch_feedback_assumed": true
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "stuck_switch",
+    "expected_state": "fault",
+    "state": "fault",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": null,
+    "inputs": [
+      [
+        0.0,
+        {}
+      ],
+      [
+        30.0,
+        {
+          "ready": true,
+          "heartbeat": true
+        }
+      ],
+      [
+        30.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        35.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        40.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        45.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        50.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        55.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        60.0,
+        {
+          "heartbeat": true,
+          "work_complete": true
+        }
+      ],
+      [
+        65.0,
+        {
+          "shutdown_ack": true,
+          "switch_on_feedback": true
+        }
+      ]
+    ],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "stuck_switch"
+      },
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "stuck_switch",
+        "accepted": true,
+        "incoming_request_id": "stuck_switch"
+      },
+      {
+        "t_s": 0.0,
+        "state": "booting",
+        "event": "power_enabled_booting",
+        "request_id": "stuck_switch"
+      },
+      {
+        "t_s": 30.0,
+        "state": "ready",
+        "event": "application_ready",
+        "request_id": "stuck_switch"
+      },
+      {
+        "t_s": 30.0,
+        "state": "working",
+        "event": "bounded_work_started",
+        "request_id": "stuck_switch"
+      },
+      {
+        "t_s": 60.0,
+        "state": "shutdown",
+        "event": "shutdown_requested",
+        "request_id": "stuck_switch"
+      },
+      {
+        "t_s": 65.0,
+        "state": "shutdown",
+        "event": "shutdown_acknowledged",
+        "request_id": "stuck_switch"
+      },
+      {
+        "t_s": 65.0,
+        "state": "fault",
+        "event": "switch_stuck_on",
+        "request_id": "stuck_switch"
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "startup_signal_glitch",
+    "expected_state": "booting",
+    "state": "booting",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": null,
+    "inputs": [
+      [
+        0.0,
+        {}
+      ],
+      [
+        1.0,
+        {
+          "ready": true,
+          "shutdown_ack": true
+        }
+      ]
+    ],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "startup_signal_glitch"
+      },
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "startup_signal_glitch",
+        "accepted": true,
+        "incoming_request_id": "startup_signal_glitch"
+      },
+      {
+        "t_s": 0.0,
+        "state": "booting",
+        "event": "power_enabled_booting",
+        "request_id": "startup_signal_glitch"
+      },
+      {
+        "t_s": 1.0,
+        "state": "booting",
+        "event": "startup_signal_ignored",
+        "request_id": "startup_signal_glitch"
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "protection_inhibit",
+    "expected_state": "isolated",
+    "state": "isolated",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": null,
+    "inputs": [
+      [
+        0.0,
+        {}
+      ],
+      [
+        30.0,
+        {
+          "ready": true,
+          "heartbeat": true
+        }
+      ],
+      [
+        30.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        31.0,
+        {
+          "inhibit": true
+        }
+      ],
+      [
+        36.0,
+        {
+          "shutdown_ack": true
+        }
+      ]
+    ],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "protection_inhibit"
+      },
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "protection_inhibit",
+        "accepted": true,
+        "incoming_request_id": "protection_inhibit"
+      },
+      {
+        "t_s": 0.0,
+        "state": "booting",
+        "event": "power_enabled_booting",
+        "request_id": "protection_inhibit"
+      },
+      {
+        "t_s": 30.0,
+        "state": "ready",
+        "event": "application_ready",
+        "request_id": "protection_inhibit"
+      },
+      {
+        "t_s": 30.0,
+        "state": "working",
+        "event": "bounded_work_started",
+        "request_id": "protection_inhibit"
+      },
+      {
+        "t_s": 31.0,
+        "state": "working",
+        "event": "local_inhibit",
+        "request_id": "protection_inhibit"
+      },
+      {
+        "t_s": 31.0,
+        "state": "shutdown",
+        "event": "shutdown_requested",
+        "request_id": "protection_inhibit"
+      },
+      {
+        "t_s": 36.0,
+        "state": "shutdown",
+        "event": "shutdown_acknowledged",
+        "request_id": "protection_inhibit"
+      },
+      {
+        "t_s": 36.0,
+        "state": "isolated",
+        "event": "power_isolated",
+        "request_id": "protection_inhibit",
+        "clean_shutdown": true,
+        "switch_feedback_assumed": true
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "energy_loss",
+    "expected_state": "isolated",
+    "state": "isolated",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": null,
+    "inputs": [
+      [
+        0.0,
+        {}
+      ],
+      [
+        30.0,
+        {
+          "ready": true,
+          "heartbeat": true
+        }
+      ],
+      [
+        30.0,
+        {
+          "heartbeat": true
+        }
+      ],
+      [
+        31.0,
+        {
+          "available_wh": 3.332139812446718
+        }
+      ],
+      [
+        36.0,
+        {
+          "shutdown_ack": true
+        }
+      ]
+    ],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "energy_loss"
+      },
+      {
+        "t_s": 0.0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "energy_loss",
+        "accepted": true,
+        "incoming_request_id": "energy_loss"
+      },
+      {
+        "t_s": 0.0,
+        "state": "booting",
+        "event": "power_enabled_booting",
+        "request_id": "energy_loss"
+      },
+      {
+        "t_s": 30.0,
+        "state": "ready",
+        "event": "application_ready",
+        "request_id": "energy_loss"
+      },
+      {
+        "t_s": 30.0,
+        "state": "working",
+        "event": "bounded_work_started",
+        "request_id": "energy_loss"
+      },
+      {
+        "t_s": 31.0,
+        "state": "working",
+        "event": "energy_abort",
+        "request_id": "energy_loss"
+      },
+      {
+        "t_s": 31.0,
+        "state": "shutdown",
+        "event": "shutdown_requested",
+        "request_id": "energy_loss"
+      },
+      {
+        "t_s": 36.0,
+        "state": "shutdown",
+        "event": "shutdown_acknowledged",
+        "request_id": "energy_loss"
+      },
+      {
+        "t_s": 36.0,
+        "state": "isolated",
+        "event": "power_isolated",
+        "request_id": "energy_loss",
+        "clean_shutdown": true,
+        "switch_feedback_assumed": true
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "stale_cloud",
+    "expected_state": "off",
+    "state": "off",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": {
+      "accepted": false,
+      "reason": "stale_request",
+      "state": "off",
+      "required_storage_wh": 3.563630914322251,
+      "estimated_wait_s": null,
+      "request_id": "old"
+    },
+    "inputs": [],
+    "log": [
+      {
+        "t_s": 2.0,
+        "state": "off",
+        "event": "stale_request",
+        "request_id": null,
+        "accepted": false,
+        "incoming_request_id": "old"
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "unpolled_cloud",
+    "expected_state": "off",
+    "state": "off",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": {
+      "accepted": false,
+      "reason": "cloud_not_polled",
+      "state": "off",
+      "required_storage_wh": 3.563630914322251,
+      "estimated_wait_s": null,
+      "request_id": "unpolled"
+    },
+    "inputs": [],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "off",
+        "event": "cloud_not_polled",
+        "request_id": null,
+        "accepted": false,
+        "incoming_request_id": "unpolled"
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "low_energy",
+    "expected_state": "off",
+    "state": "off",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": {
+      "accepted": false,
+      "reason": "insufficient_energy",
+      "state": "off",
+      "required_storage_wh": 3.563630914322251,
+      "estimated_wait_s": null,
+      "request_id": "low"
+    },
+    "inputs": [],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "off",
+        "event": "insufficient_energy",
+        "request_id": null,
+        "accepted": false,
+        "incoming_request_id": "low"
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "reserve_unqualified",
+    "expected_state": "off",
+    "state": "off",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": {
+      "accepted": false,
+      "reason": "reserve_unqualified",
+      "state": "off",
+      "required_storage_wh": 3.563630914322251,
+      "estimated_wait_s": null,
+      "request_id": "reserve"
+    },
+    "inputs": [],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "off",
+        "event": "reserve_unqualified",
+        "request_id": null,
+        "accepted": false,
+        "incoming_request_id": "reserve"
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "controller_reset_live_pi",
+    "expected_state": "shutdown",
+    "state": "shutdown",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": null,
+    "inputs": [],
+    "log": [
+      {
+        "t_s": 0.0,
+        "state": "shutdown",
+        "event": "controller_reset_live_pi",
+        "request_id": null
+      }
+    ],
+    "scope": "Synthetic local-supervisor host contract; no physical acceptance"
+  },
+  {
+    "case": "duplicate",
+    "state": "requested",
+    "expected_state": "requested",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": {
+      "accepted": false,
+      "reason": "duplicate_request",
+      "state": "requested",
+      "required_storage_wh": 3.563630914322251,
+      "estimated_wait_s": null,
+      "request_id": "same"
+    },
+    "inputs": {
+      "request_id": "same",
+      "requested_at_s": 0,
+      "expires_at_s": 1800,
+      "source": "local",
+      "purpose": "bounded_observation",
+      "received_at_s": null
+    },
+    "log": [
+      {
+        "t_s": 0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "same"
+      },
+      {
+        "t_s": 0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "same",
+        "accepted": true,
+        "incoming_request_id": "same"
+      },
+      {
+        "t_s": 1,
+        "state": "requested",
+        "event": "duplicate_request",
+        "request_id": "same",
+        "accepted": false,
+        "incoming_request_id": "same"
+      }
+    ]
+  },
+  {
+    "case": "conflicting_payload",
+    "state": "requested",
+    "expected_state": "requested",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": {
+      "accepted": false,
+      "reason": "conflicting_request",
+      "state": "requested",
+      "required_storage_wh": 3.563630914322251,
+      "estimated_wait_s": null,
+      "request_id": "same"
+    },
+    "inputs": {
+      "request_id": "same",
+      "requested_at_s": 0,
+      "expires_at_s": 1800,
+      "source": "local",
+      "purpose": "other",
+      "received_at_s": null
+    },
+    "log": [
+      {
+        "t_s": 0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "same"
+      },
+      {
+        "t_s": 0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "same",
+        "accepted": true,
+        "incoming_request_id": "same"
+      },
+      {
+        "t_s": 1,
+        "state": "requested",
+        "event": "conflicting_request",
+        "request_id": "same",
+        "accepted": false,
+        "incoming_request_id": "same"
+      }
+    ]
+  },
+  {
+    "case": "busy_conflict",
+    "state": "requested",
+    "expected_state": "requested",
+    "contract_met": true,
+    "useful_task_completed": false,
+    "decision": {
+      "accepted": false,
+      "reason": "busy_conflict",
+      "state": "requested",
+      "required_storage_wh": 3.563630914322251,
+      "estimated_wait_s": null,
+      "request_id": "different"
+    },
+    "inputs": {
+      "request_id": "different",
+      "requested_at_s": 0,
+      "expires_at_s": 1800,
+      "source": "local",
+      "purpose": "bounded_observation",
+      "received_at_s": null
+    },
+    "log": [
+      {
+        "t_s": 0,
+        "state": "requested",
+        "event": "requested",
+        "request_id": "same"
+      },
+      {
+        "t_s": 0,
+        "state": "requested",
+        "event": "admitted",
+        "request_id": "same",
+        "accepted": true,
+        "incoming_request_id": "same"
+      },
+      {
+        "t_s": 1,
+        "state": "requested",
+        "event": "busy_conflict",
+        "request_id": "same",
+        "accepted": false,
+        "incoming_request_id": "different"
+      }
+    ]
+  }
+]

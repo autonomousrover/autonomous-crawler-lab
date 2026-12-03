@@ -1,0 +1,39 @@
+{
+  "executed_at": "2026-12-03T14:38:59.282367+00:00",
+  "source_commit": "029c86aefcb1982291af4681d5d9d08774f50baf",
+  "command": "python -m experiments.pi_battery_mission --output /Users/patrick/.codex/worktrees/afton-72h-lab/autonomous-crawler-lab/results/pi-wake-battery",
+  "python": "3.15.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pvlib": "0.16.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "h5py": "3.16.0"
+  },
+  "inputs": {
+    "configs/pi-wake-battery/protocol.json": "2f3514bc9c99f0f8b956d251040c7e4ee1fdd25683b4ec73f501a24c09dc82f4",
+    "configs/pi-wake-battery/packs.json": "1275e4024fba7c82e785158a731b8b72f0bf7c9fdfd1d1092116a7f42cda51a4",
+    "configs/afton72/mission.json": "b98d51add57d9a63181adc09cfec34f05f5a1206fecafa2381771a0b323bb697",
+    "configs/afton72/power-budget.json": "a506ab692192e5253e794b8446b7e3490219d9629dc7c235afba0612600dc9bf",
+    "results/afton/terrain/terrain_pipeline.json": "f85f8d490cddc5b8136d4362082bc92598160883481b8c8a27d56c9bc6cd40c5",
+    "results/afton/mission.json": "da78dd712d601ee54627af0a0967a4f3cab6c152f4c6e3c2f26bf26052a14bc4",
+    "experiments/pi_battery_mission.py": "d620a5ad5885952ce2888effb7b32a42a6c95fcbd88cd512bdb2da9b6d8b9845",
+    "experiments/pi_wake_control.py": "13d73547cc2d44e2fd42a937433b9e72e1a594b53b445dff777bd250efcb218e",
+    "experiments/afton_solar_mission.py": "d180689e175aebd098e64c0ceb9e69722b3378ae61dadfb050d129a462013dcf",
+    "experiments/afton_energy_drive.py": "896ca073b1a132d93c3f6e7078212573a75ea73a4fff3e8129395dfb6f924068",
+    "experiments/solar_power.py": "36727e5fccfdf1be767f7239772e8b54d0f835f585d4f923fad10add8d0041d6",
+    "results/afton72-v2/summary.json": "f86733ee0d5d69282f2002a86faa5ca383dd3a03afdbf598717111f6c3811756",
+    "results/afton72-v2/manifest.json": "b9fef3c421f9307493677531f4cd3598e0e4aa37fef16ced2079696f261dc5ae",
+    "tests/test_pi_battery_mission.py": "5cfcf5ce125ad1cdbaf588249bc6c61c75cf294db2fec9d3428b3b3d4743fa4e",
+    "tests/test_pi_wake_control.py": "cb9a403f36d8fc183463f03574a8922f1b69fbf2ac835229ed2489b83608a7f9",
+    "research/sources/pi-wake-battery/input-audit.md": "6ca2e196564bd27b0aba1c1e1b591a3f043741e1c844eb23279e2ad529bccc6b",
+    "research/sources/pi-wake-battery/sources.json": "9f6073726a8c192fc7f52484fe7454a4f91835af9ddacb27e13bd8071c68b479",
+    "configs/afton72/requirements-lock.txt": "197fefe36c3082a6b725563576f419c6aef9dac77ba361428547270ce5305087"
+  },
+  "outputs": {
+    "results/battery-mass-screen/screen.json": "dbc710981b01b367a7273f4ed0ee6329ee88a8c9f40e1248e444842e9f93684a",
+    "results/battery-mass-screen/battery-screen.svg": "f3b3f25a675c2bde1391bd13262d804294ab7e4296d7623dba68cad870111d3c"
+  }
+}

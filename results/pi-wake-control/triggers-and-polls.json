@@ -1,0 +1,540 @@
+{
+  "policy": {
+    "boot_s": 30.0,
+    "work_s": 30.0,
+    "shutdown_s": 5.0,
+    "boot_w": 6.0,
+    "work_w": 4.0,
+    "shutdown_w": 6.0,
+    "compute_efficiency": 0.85,
+    "storage_to_bus_efficiency": 0.92,
+    "switch_loss_wh": 0.002,
+    "energy_margin": 1.25,
+    "control_reserve_wh": 3.332139812446718,
+    "session_other_w": 0.46058823529411763,
+    "boot_timeout_s": 45.0,
+    "shutdown_timeout_s": 15.0,
+    "heartbeat_timeout_s": 10.0,
+    "cooldown_s": 300.0,
+    "max_boot_attempts": 3,
+    "clock_error_s": 1.0
+  },
+  "progress": [
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true,
+          "waiting": true
+        }
+      ],
+      "classification": {
+        "status": "intentional_wait",
+        "wake_recommended": false
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    },
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 20,
+          "commanded": true
+        }
+      ],
+      "classification": {
+        "status": "stale_gnss",
+        "wake_recommended": false
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    },
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": 0,
+          "uncertainty_m": 3,
+          "gnss_age_s": 0,
+          "commanded": true
+        }
+      ],
+      "classification": {
+        "status": "uncertain",
+        "wake_recommended": false,
+        "displacement_m": 0,
+        "uncertainty_bound_m": 3.1,
+        "window_s": 60
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    },
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": -7,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        }
+      ],
+      "classification": {
+        "status": "rollback",
+        "wake_recommended": false,
+        "displacement_m": -7,
+        "uncertainty_bound_m": 0.2,
+        "window_s": 60
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    },
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true,
+          "stall": true
+        }
+      ],
+      "classification": {
+        "status": "stall_slip",
+        "wake_recommended": false
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    },
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true,
+          "slip": true
+        }
+      ],
+      "classification": {
+        "status": "stall_slip",
+        "wake_recommended": false
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    },
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true,
+          "propulsion_sufficient": false
+        }
+      ],
+      "classification": {
+        "status": "insufficient_propulsion",
+        "wake_recommended": false
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    },
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": 7,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        }
+      ],
+      "classification": {
+        "status": "progressing",
+        "wake_recommended": false,
+        "displacement_m": 7,
+        "uncertainty_bound_m": 0.2,
+        "window_s": 60
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    },
+    {
+      "samples": [
+        {
+          "t_s": 1740,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        },
+        {
+          "t_s": 1800,
+          "position_m": 0,
+          "uncertainty_m": 0.1,
+          "gnss_age_s": 0,
+          "commanded": true
+        }
+      ],
+      "classification": {
+        "status": "insufficient_progress",
+        "wake_recommended": true,
+        "displacement_m": 0,
+        "uncertainty_bound_m": 0.2,
+        "window_s": 60
+      },
+      "requests": [
+        {
+          "request_id": "periodic_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "periodic_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_observation:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_observation",
+          "received_at_s": null
+        },
+        {
+          "request_id": "stale_plan:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "stale_plan",
+          "received_at_s": null
+        },
+        {
+          "request_id": "progress_diagnosis:1800.000000",
+          "requested_at_s": 1800.0,
+          "expires_at_s": 3600.0,
+          "source": "local",
+          "purpose": "progress_diagnosis",
+          "received_at_s": null
+        }
+      ],
+      "assumption": "0.1m endpoints are a declared highprecision sensitivity; actual standalone GNSS may remain uncertain at3m"
+    }
+  ],
+  "polls": [
+    {
+      "now_s": 100,
+      "connected": true,
+      "requests": [],
+      "polled": false,
+      "radio_awake_s": 0.0,
+      "reconnect_s": 0.0,
+      "incremental_energy_wh": 0.0,
+      "next_poll_s": 1800
+    },
+    {
+      "now_s": 1800,
+      "connected": false,
+      "requests": [],
+      "polled": true,
+      "radio_awake_s": 30,
+      "reconnect_s": 20,
+      "incremental_energy_wh": 0.00868627450980392,
+      "next_poll_s": 3600
+    },
+    {
+      "now_s": 1800,
+      "connected": true,
+      "requests": [
+        {
+          "request_id": "cloud",
+          "requested_at_s": 100,
+          "expires_at_s": 2000,
+          "source": "cloud",
+          "purpose": "bounded_observation",
+          "received_at_s": 1800
+        }
+      ],
+      "polled": true,
+      "radio_awake_s": 10,
+      "reconnect_s": 0.0,
+      "incremental_energy_wh": 0.0028954248366013066,
+      "next_poll_s": 3600
+    },
+    {
+      "now_s": 2100,
+      "connected": true,
+      "requests": [],
+      "polled": false,
+      "radio_awake_s": 0.0,
+      "reconnect_s": 0.0,
+      "incremental_energy_wh": 0.0,
+      "next_poll_s": 3600
+    }
+  ]
+}

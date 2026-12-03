@@ -124,6 +124,7 @@ def simulate(c,case,pack,route,sun,drive_params):
   if phase in ['boot','run'] and E<=.03:shut('emergency_energy_shutdown')
   is_poll=t<poll_until-1e-7;fresh=t-last_completed<=c['plan_max_age_s'];canmove=daylight and fresh and not parking_failed and not stalled and (synthetic or completion is None) and (phase=='off' or policy=='fixed_soc' and phase=='run')
   protected=capacity*c['stop_soc'] if policy=='fixed_soc' else reserve+(max(0,phase_left)*c['pi_shutdown_rail_w']/c['compute_efficiency']/3600/c['eta_discharge'] if phase=='shutdown' else 0)
+  if c.get('defer_motor_for_pending_task',False) and pending is not None:canmove=False
   if not drive_enabled and E>protected+c['drive_energy_hysteresis_wh']:drive_enabled=True
   if E<=protected+1e-8:drive_enabled=False
   speed=motor=0.;drive=None
