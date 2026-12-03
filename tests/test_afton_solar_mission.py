@@ -49,3 +49,35 @@ class MissionTests(unittest.TestCase):
   out=m.simulate(self.config,{'id':'test'},self.route,self.sun)
   rows=out['trace'];self.assertTrue(all(b['distance_m']>=a['distance_m'] for a,b in zip(rows,rows[1:])))
   self.assertLess(out['summary']['energy_residual_wh'],1e-8)
+
+class SafetyRegressionTests(unittest.TestCase):
+ def test_dead_bus_does_not_hold_active_brake(self):
+  import json
+  cfg=json.loads((m.ROOT/'configs/afton72/mission.json').read_text());cfg['duration_h']=.03
+  cfg['initial_position_m']=20;cfg['initial_soc']=0;cfg['parking']='active';cfg['panel_w']=0
+  route=m.load_route(m.ROOT);sun=m.solar_table(cfg,route)
+  out=m.simulate(cfg,{'id':'hold_dead'},route,sun)
+  self.assertTrue(out['summary']['parking_failure'])
+  self.assertLess(out['summary']['distance_m'],20)
+ def test_cap_leaks_during_blackout(self):
+  import json
+  cfg=json.loads((m.ROOT/'configs/afton72/mission.json').read_text());cfg['duration_h']=1
+  cfg['initial_soc']=0;cfg['panel_w']=0
+  route=m.load_route(m.ROOT);sun=m.solar_table(cfg,route)
+  out=m.simulate(cfg,{'id':'dark'},route,sun)
+  short=m.simulate(cfg|{'duration_h':.1},{'id':'short'},route,sun)
+  self.assertLess(out['summary']['final_cap_wh'],short['summary']['final_cap_wh']-.003)
+ def test_component_ledger_closes(self):
+  import json
+  cfg=json.loads((m.ROOT/'configs/afton72/mission.json').read_text());cfg['duration_h']=1
+  route=m.load_route(m.ROOT);sun=m.solar_table(cfg,route)
+  out=m.simulate(cfg,{'id':'close'},route,sun)
+  self.assertAlmostEqual(sum(out['summary']['components_wh'].values()),out['summary']['load_wh'],places=9)
+
+class ReserveAdmissionTests(unittest.TestCase):
+ def test_partial_energy_does_not_qualify_voltage_transient(self):
+  self.assertFalse(m.reserve_ready(20,.012))
+ def test_nominal_full_bank_qualifies_reference_transient(self):
+  self.assertTrue(m.reserve_ready(20,m.cap_useful_wh(20)))
+ def test_aged_bank_keeps_known_failure(self):
+  self.assertFalse(m.reserve_ready(12.6,m.cap_useful_wh(12.6)))

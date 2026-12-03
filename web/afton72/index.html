@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Afton · 72-hour mission replay</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to mission replay</a>
+  <header class="masthead"><a href="../afton/mission.html" class="brand">CRAWLER LAB <span>/ AFTON</span></a><span class="stamp">RECORDED MODEL · REPLAY</span></header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow">ENERGY / TERRAIN / ENDURANCE</p><h1 id="title">A small rover.<br>A three-day energy story.</h1><p class="lede">Follow modeled sunlight, climbing demand and power-state transitions along the Afton route. Scrub the recorded timeline to see where energy changes the mission.</p></div>
+      <aside class="scope"><span class="scope-dot" aria-hidden="true"></span><h2>Model evidence, bounded claims</h2><p>This is a recorded, uncalibrated simulation replay. It is not a hardware test or evidence of hardware acceptance.</p><p>Clear skies do not mean an unshaded panel. Perfect onboard GNSS and connectivity are assumed; their availability is not demonstrated.</p></aside>
+    </section>
+    <p id="load-status" class="notice" role="status">Loading recorded results… If the replay cannot load, use the raw evidence link below. No results are invented by this viewer.</p>
+    <div class="toolbar"><div class="case-control"><label for="case-select">RECORDED CASE</label><select id="case-select" disabled><option>Waiting for evidence</option></select></div><a href="../../results/afton72/viewer-data.json" class="text-link">Raw replay JSON <span aria-hidden="true">↗</span></a></div>
+    <nav class="views" aria-label="Evidence views"><button type="button" class="active" aria-pressed="true" data-view="mission">72h mission</button><button type="button" aria-pressed="false" data-view="power">Power budget</button><button type="button" aria-pressed="false" data-view="climbing">Climbing</button></nav>
+    <p class="view-description" id="view-description">The full recorded mission: power, progress and state transitions on one timeline.</p>
+    <section class="replay card" aria-labelledby="replay-title">
+      <div class="section-head"><div><p class="eyebrow">MISSION CLOCK</p><h2 id="replay-title">Replay the recorded state</h2></div><div class="live-state"><span id="state-badge">Awaiting data</span><time id="clock">—</time></div></div>
+      <div class="playbar"><button type="button" id="play" class="play-button" disabled>Play replay</button><div class="scrubber"><label for="timeline">Recorded elapsed time <output for="timeline" id="elapsed">—</output></label><input type="range" min="0" max="1" value="0" id="timeline" disabled><div class="range-ends"><span id="range-start">Start</span><span id="range-end">End</span></div></div><label class="speed">Replay speed<select id="speed"><option value="1">1× · 72h / 60s</option><option value="3">3× · 72h / 20s</option><option value="0.5">½× · 72h / 120s</option></select></label></div>
+      <div id="instant-values" class="instant-values" aria-label="Values at selected time"><div><span>Battery</span><strong>— Wh</strong></div><div><span>Route progress</span><strong>— km</strong></div><div><span>Solar input</span><strong>— W</strong></div><div><span>Total load</span><strong>— W</strong></div></div>
+      <p class="small">The cursor selects the nearest recorded sample. Playback advances through stored results; it does not run a new simulation.</p>
+    </section>
+    <div class="chart-grid">
+      <section class="card chart-card power-panel" aria-labelledby="power-title"><div class="section-head"><div><p class="eyebrow">INSTANTANEOUS POWER · W</p><h2 id="power-title">Sunlight meets demand</h2></div><div class="legend"><span class="solar">Solar</span><span class="load">Load</span></div></div><svg id="power-chart" viewBox="0 0 760 280" role="img" aria-labelledby="power-svg-title power-svg-desc"><title id="power-svg-title">Solar input and electrical load over elapsed time</title><desc id="power-svg-desc">Results appear when recorded evidence loads. Units: watts and elapsed hours.</desc></svg><p class="small" id="power-caption">Panel electrical output and modeled total load, both in watts.</p></section>
+      <section class="card chart-card mission-panel" aria-labelledby="energy-title"><div class="section-head"><div><p class="eyebrow">STORED ENERGY / PROGRESS</p><h2 id="energy-title">Battery and distance</h2></div><div class="legend"><span class="battery">Battery · Wh</span><span class="distance">Distance · km</span></div></div><svg id="energy-chart" viewBox="0 0 760 280" role="img" aria-labelledby="energy-svg-title energy-svg-desc"><title id="energy-svg-title">Battery energy and accumulated distance over elapsed time</title><desc id="energy-svg-desc">Results appear when recorded evidence loads. Left axis: watt-hours. Right axis: kilometers.</desc></svg><p class="small">Left axis: stored battery energy (Wh). Right axis: distance traveled (km). Axis scales differ.</p></section>
+      <section class="card route-card climbing-panel" aria-labelledby="route-title"><div class="section-head"><div><p class="eyebrow">RECORDED ROUTE · ELEVATION PROFILE</p><h2 id="route-title">Terrain beneath the mission</h2></div><p id="route-position" class="mono">—</p></div><svg id="route-chart" viewBox="0 0 1000 260" role="img" aria-labelledby="route-svg-title route-svg-desc"><title id="route-svg-title">Route elevation and rover position</title><desc id="route-svg-desc">Recorded route elevation in meters against distance in kilometers. A marker shows the selected recorded position.</desc></svg><div class="route-detail"><p id="route-state">The route position will appear when evidence loads.</p><p id="climbing-values">Cumulative ascent: — · Motor load: —</p></div></section>
+    </div>
+    <section class="summary-section" aria-labelledby="summary-title"><div class="section-head"><div><p class="eyebrow">FULL CASE · INTEGRATED RESULTS</p><h2 id="summary-title">What the recorded case achieved</h2></div><p class="small">These totals describe the complete case, independent of the replay cursor.</p></div><div id="summary" class="summary-grid"><p>No recorded summary loaded. Read the JSON evidence directly for available results.</p></div></section>
+    <div class="bottom-grid"><section class="card" aria-labelledby="events-title"><div class="section-head"><div><p class="eyebrow">POWER-STATE TRANSITIONS</p><h2 id="events-title">Event ledger</h2></div></div><p id="event-context" class="small">Recorded transitions, including shutdown and restart events.</p><div class="table-scroll"><table><caption class="sr-only">Recorded events for the selected case</caption><thead><tr><th scope="col">Elapsed</th><th scope="col">Event</th><th scope="col">Distance</th><th scope="col">Battery</th></tr></thead><tbody id="events"><tr><td colspan="4">Awaiting recorded events.</td></tr></tbody></table></div></section>
+    <section class="card assumptions" aria-labelledby="assumptions-title"><p class="eyebrow">READ THIS WITH THE RESULTS</p><h2 id="assumptions-title">Assumptions and limits</h2><p id="scope-text">Model scope is provided in the raw evidence.</p><ul id="assumptions"><li>The replay requires the associated results file and should be served over HTTP.</li><li>Recorded model behavior does not establish physical route completion or reliable field operation.</li></ul><a class="text-link" href="../../results/afton72/viewer-data.json">Inspect the source data ↗</a></section></div>
+    <noscript><p class="notice">JavaScript is disabled. The replay uses recorded data from <a href="../../results/afton72/viewer-data.json">viewer-data.json</a>. Download that file to inspect case summaries, raw trace samples, route elevation and events. The modeling limits above apply to all results.</p></noscript>
+    <footer><span>AFTON / 72-HOUR MISSION MODEL</span><p>Replay of recorded simulation evidence. No external services, maps, imagery or dependencies.</p><a href="../../results/afton72/viewer-data.json">Raw evidence</a></footer>
+  </main>
+</body>
+</html>
