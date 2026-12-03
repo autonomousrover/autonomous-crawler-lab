@@ -1,0 +1,6 @@
+The numerical21-case run and figure/CSV/JSON serialization completed at source86adbdb.
+Manifest serialization then raised:
+ValueError: 'results/afton72/capacity60.csv' is not in the subpath of '/private/tmp/afton72-lab'
+Cause: relative output Path passed to absolute ROOT.relative_to. No manifest was written.
+Preserved outputs remain an incomplete producing package, not a publication-ready run.
+A new registered revision038 fixes path normalization and adds exact per-step ledger/phase logging. This failed attempt037 remains separately retained.

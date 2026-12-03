@@ -25514,6 +25514,24 @@
       "artifacts": [],
       "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
       "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "afton-solar-mission-038",
+      "title": "Afton 72-hour mission with auditable state and energy traces",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T12:43:54.025705Z",
+      "updated_at": "2026-12-03T12:43:54.025705Z",
+      "question": "Does the 72-hour mission remain reproducible with exact per-step energy, phase and state-transition records?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/afton-solar-mission-038.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -26062,6 +26080,24 @@
       "to": "afton-solar-mission-037",
       "relation": "informs",
       "rationale": "Retain shutdown-reserve and charging-inhibit failures."
+    },
+    {
+      "from": "afton-solar-mission-037",
+      "to": "afton-solar-mission-038",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-power-budget-035",
+      "to": "afton-solar-mission-038",
+      "relation": "prerequisite_for",
+      "rationale": "State power allocations close the mission ledger."
+    },
+    {
+      "from": "afton-route-energy-036",
+      "to": "afton-solar-mission-038",
+      "relation": "prerequisite_for",
+      "rationale": "Bounded torque,traction and electrical demand replace kinematic progress."
     }
   ]
 }

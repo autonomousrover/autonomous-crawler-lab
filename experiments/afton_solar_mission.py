@@ -1,6 +1,6 @@
 """Bounded quasi-static mission model. No calibrated hardware or cell-voltage claim."""
 from __future__ import annotations
-import argparse,copy,csv,hashlib,importlib.metadata,json,math,platform,subprocess
+import argparse,copy,csv,gzip,hashlib,importlib.metadata,json,math,platform,subprocess
 from datetime import datetime,timezone
 from pathlib import Path
 import numpy as np
@@ -58,7 +58,7 @@ def simulate(config,case,route,solar):
  ss=np.array([r['s_m'] for r in route]);zs=np.array([r['z_m'] for r in route]);end=ss[-1]
  s=float(c.get('initial_position_m',0));t=0.;mode='boot';mode_elapsed=0.;awake_elapsed=0.
  complete=False;failed=False;stalled=False;stall_time=0.;shutdown_ok=True
- events=[];trace=[];prev_state=None;shutdown_count=0;restart_count=0;max_residual=0.
+ events=[];trace=[];steps=[];prev_state=None;shutdown_count=0;restart_count=0;max_residual=0.
  totals={k:0. for k in ['solar_wh','load_wh','unserved_wh','loss_wh','spill_wh','cap_loss_wh']};components={}
  def event(name):events.append(dict(t_s=round(t,6),time=(pd.Timestamp(c['start'])+pd.Timedelta(seconds=t)).isoformat(),event=name,distance_m=s,battery_wh=E))
  def stop(reason):
@@ -146,6 +146,12 @@ def simulate(config,case,route,solar):
   if state in ['stall','slip']:
    stall_time+=dt
    if stall_time>=c['stall_timeout_s']-1e-8 and not stalled:stalled=True;event('traction_or_torque_failure_latched')
+  steps.append(dict(t_s=t+dt,dt_s=dt,state=state,compute_phase=phase,distance_m=s,
+   battery_wh=E,cap_wh=C,solar_input_wh=pv*dt/3600,load_served_wh=served,
+   load_requested_bus_w=load,cap_requested_output_w=cap_requested_output,
+   cap_output_wh=cap_useful,cap_charge_bus_wh=cap_charge*dt/3600*frac,
+   battery_charge_bus_wh=out['charge_bus_wh'],battery_discharge_storage_wh=out['discharge_storage_wh'],
+   loss_wh=out['loss_wh']+cap_losses,spill_wh=out['spill_wh'],unserved_wh=out['unserved_wh']+max(0,cap_requested_output*dt/3600-cap_useful)))
   residual=initial+totals['solar_wh']-E-C-totals['load_wh']-totals['loss_wh']-totals['spill_wh']
   max_residual=max(max_residual,abs(residual));t+=dt;mode_elapsed+=dt
   if mode=='active':awake_elapsed+=dt
@@ -167,15 +173,22 @@ def simulate(config,case,route,solar):
  assert max_residual<1e-7,(c['id'],max_residual)
  assert abs(sum(components.values())-totals['load_wh'])<1e-7
  assert 0<=E<=capacity+1e-9 and 0<=C<=cap+1e-9
- return dict(id=c['id'],label=c.get('label',c['id']),parameters=c,summary=summary,events=events,trace=trace)
+ return dict(steps=steps,id=c['id'],label=c.get('label',c['id']),parameters=c,summary=summary,events=events,trace=trace)
 
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def run(output):
  config=json.loads((ROOT/'configs/afton72/mission.json').read_text());route=load_route(ROOT);sun=solar_table(config,route)
- output=Path(output)
+ output=Path(output).resolve()
  if output.exists() and any(output.iterdir()):raise ValueError('Refusing to overwrite prior mission evidence')
  output.mkdir(parents=True,exist_ok=True)
  cases=[simulate(config,c,route,sun) for c in config.pop('cases')]
+ for case in cases:
+  rows=case.pop('steps')
+  with gzip.open(output/(case['id']+'-steps.csv.gz'),'wt',newline='') as stream:
+   writer=csv.DictWriter(stream,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+  case['summary']['step_count']=len(rows)
+  case['summary']['awake_hours']=sum(r['dt_s'] for r in rows if r['state']!='sleep')/3600
+  case['summary']['phase_hours']={ph:sum(r['dt_s'] for r in rows if r['compute_phase']==ph)/3600 for ph in ['boot','run','shutdown','off']}
  data=dict(scope='Recorded uncalibrated quasi-static solar/energy/motion model; no hardware acceptance.',cases=cases,route=route,
   assumptions=config['assumptions'],energy_bound=energy_bound(route,config['mass_kg'],config['drive']['rolling_resistance'],config['bound_efficiency']))
  (output/'viewer-data.json').write_text(json.dumps(data,allow_nan=False,separators=(',',':'))+'\n')
@@ -197,7 +210,7 @@ def run(output):
  fig.suptitle('Afton 72-hour modeled mission • assumed charging and parking • no hardware acceptance');fig.tight_layout();fig.savefig(output/'mission.svg');plt.close(fig)
  inputs=['configs/afton72/mission.json','configs/afton72/power-budget.json','results/afton/terrain/terrain_pipeline.json','results/afton/mission.json','experiments/afton_solar_mission.py','experiments/afton_power_budget.py','experiments/afton_energy_drive.py']
  manifest=dict(executed_at=datetime.now(timezone.utc).isoformat(),source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-  command='python -m experiments.afton_solar_mission --output results/afton72',python=platform.python_version(),platform=platform.platform(),
+  command='python -m experiments.afton_solar_mission --output '+str(output.relative_to(ROOT)),python=platform.python_version(),platform=platform.platform(),
   versions={p:importlib.metadata.version(p) for p in ['numpy','pandas','pvlib','scipy','matplotlib','h5py']},inputs={p:digest(ROOT/p) for p in inputs},
   outputs={str(p.relative_to(ROOT)):digest(p) for p in output.iterdir() if p.is_file() and p.name!='manifest.json'})
  (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

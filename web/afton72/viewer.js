@@ -3,7 +3,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const NS = 'http://www.w3.org/2000/svg';
-  const source = '../../results/afton72/viewer-data.json';
+  const source = (new URLSearchParams(location.search).get('run')==='initial'?'../../results/afton72/viewer-data.json':'../../results/afton72-v2/viewer-data.json');
   const fixed = (v, digits = 1) => Number.isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits }) : '—';
   const elapsed = seconds => Number.isFinite(seconds) ? `${fixed(seconds / 3600, 2)} h` : '—';
   const humanState = state => String(state ?? 'Unknown state').replace(/[_-]/g, ' ');
