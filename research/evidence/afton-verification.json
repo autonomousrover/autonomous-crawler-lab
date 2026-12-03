@@ -1,0 +1,27 @@
+{
+  "scope": "Afton source preparation,terrain sampling,pose/camera invariants and existing lab regression tests",
+  "commands": [
+    {
+      "command": "PYTHONPATH=/private/tmp/afton-test-deps MPLCONFIGDIR=/private/tmp/afton-mpl CRAWLER_DOCS_REPO=/private/tmp/crawler-docs-execution /private/tmp/crawler-execution-venv/bin/python -m pytest -q",
+      "passed": 150,
+      "skipped": 20,
+      "subtests_passed": 8,
+      "duration_s": 36.43,
+      "skip_reason": "Optional native CAD tests require the separate pinned build123d environment; no CAD regeneration was performed by this mission."
+    },
+    {
+      "command": "python3 scripts/check_research.py --source-repo https://github.com/pwdel/autonomous-crawler-docs=/private/tmp/crawler-docs-execution",
+      "nodes": 52,
+      "edges": 83,
+      "verified_historical_artifacts": 1639
+    },
+    {
+      "command": "Isolated Chromium browser interaction harness",
+      "screenshots": 14,
+      "console_errors": 0,
+      "failed_requests": 0,
+      "manifest": "results/afton/captures/capture-manifest.json"
+    }
+  ],
+  "raw_original_policy": "Local-only, explicitly requested by user; public pages contain attributed processing renditions only."
+}
