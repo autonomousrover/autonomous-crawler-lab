@@ -27085,6 +27085,60 @@
           "url": "https://pwdel.github.io/autonomous-crawler-docs/engineering/afton72/index.html"
         }
       ]
+    },
+    {
+      "id": "pi-wake-control-039",
+      "title": "Bounded ESP32-supervised Pi wake and isolation",
+      "stage": "design",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T14:16:49.190814Z",
+      "updated_at": "2026-12-03T14:16:49.190814Z",
+      "question": "Can local bounded sessions admit useful tasks without boot cycling or stale cloud authority?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/pi-wake-control-039.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "battery-mass-screen-040",
+      "title": "Shared 2S battery capacity and mass screening",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T14:16:49.988494Z",
+      "updated_at": "2026-12-03T14:16:49.988494Z",
+      "question": "Which lightweight complete packs improve stored energy after mass-dependent uphill costs?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/battery-mass-screen-040.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "pi-battery-mission-041",
+      "title": "Twenty-one-day switched Pi and shared-battery mission",
+      "stage": "simulation",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-03T14:16:50.785581Z",
+      "updated_at": "2026-12-03T14:16:50.785581Z",
+      "question": "Which policy and battery satisfy common useful-work and route goals under fixed P126 harvest?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/pi-battery-mission-041.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -27657,6 +27711,36 @@
       "to": "afton-route-energy-036",
       "relation": "informs",
       "rationale": "Retain prior contact,obstacle and rollback failures; route force model does not establish obstacle capability."
+    },
+    {
+      "from": "pi-lifecycle-002",
+      "to": "pi-wake-control-039",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-route-energy-036",
+      "to": "battery-mass-screen-040",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "afton-solar-mission-038",
+      "to": "pi-battery-mission-041",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "pi-wake-control-039",
+      "to": "pi-battery-mission-041",
+      "relation": "informs",
+      "rationale": "Bounded local admission and fault behavior govern combined missions"
+    },
+    {
+      "from": "battery-mass-screen-040",
+      "to": "pi-battery-mission-041",
+      "relation": "informs",
+      "rationale": "Complete pack energy and incremental mass govern combined missions"
     }
   ]
 }
