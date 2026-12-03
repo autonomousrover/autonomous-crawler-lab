@@ -88,7 +88,10 @@ def simulate(c,case,pack,route,sun,drive_params):
   if environment=='lowharvest_recovery' and 4*86400<=now<7*86400:factor=.1
   return v*factor
  def shut(reason):
-  nonlocal phase,phase_left
+  nonlocal phase,phase_left,active_task,work_elapsed
+  if active_task is not None:
+   active_task['status']='failed';active_task['failure_reason']='power_session_ended_without_checkpoint'
+   event('inflight_task_failed_on_shutdown',task_id=active_task['id']);active_task=None;work_elapsed=0.
   phase='shutdown';phase_left=c['shutdown_s'];event(reason)
  event('mission_start',initial_wh=E,control_reserve_wh=reserve)
  while t<mission_end-1e-7:

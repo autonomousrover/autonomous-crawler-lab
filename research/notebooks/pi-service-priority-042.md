@@ -17,6 +17,9 @@ At producing sourceccd880e run `python -m experiments.pi_service_priority --outp
 
 On the synthetic course,850service-first improves on-time service42.6%→58.2% and reduces distance10.26→8.99km versus equal-initialWh041bounded. No tested pack reaches90%synthetic service; the5000mAh endpoint reaches7.97km/59.1%clear. Larger capacity cannot supply repeated motor and service demand without a planned solar energy allocation. Under the3day low-harvest spell, service-first synthetic waits about90–92h before recovery; a48–72h wait is not enough in those modeled states. Raw wait records retain completed versus horizon-censored waits and subsequent useful-task times.
 
+### Later solar cycles and source energy
+The [exact cycle diagnostics](../evidence/piwake-cycle-analysis.json) retain72h,7d and final positions/storage/initial-origin energy plus the343requests issued afterday7. Afterday7 is not automatically solar-only: the5000mAh equalSOC Afton comparator retains up to9.615Wh initial-origin storage atday7.042synthetic equalWh cases retain only about0.000006Wh clear or0.00015–0.00029Wh after the low-harvest spell atday7, and still fail90%later service. This isolates a recurring solar/work allocation problem rather than an advantage from a larger starting charge. Initial-origin draw and solar/load integrals have explicitly different storage/bus boundaries.
+
 ## Failures and exclusions
 Exclude no cases.750reference fails the90%Afton target;850/1500fail it under lowharvest;2200/3300/5000pass that finite-route target. All synthetic service targets fail despite improved counts. Failure is useful policy evidence, not an excuse to hide requests,resetstorage,teleportterrain or weaken acceptance. Manufacturer installed-charging restrictions and unqualified reserve/parking/current paths remain.
 
