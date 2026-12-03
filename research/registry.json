@@ -25883,6 +25883,24 @@
       "to": "afton-rover-replay-034",
       "relation": "informs",
       "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "solar-routed-clearance-028",
+      "to": "afton-rover-replay-034",
+      "relation": "prerequisite_for",
+      "rationale": "The replay reuses the exact current native payload geometry and lens mounting transform."
+    },
+    {
+      "from": "afton-terrain-gis-031",
+      "to": "afton-rover-replay-034",
+      "relation": "prerequisite_for",
+      "rationale": "The official DEM and DNR centerline, rather than sparse photo fragments, supply route terrain and orientation."
+    },
+    {
+      "from": "afton-imagery-route-030",
+      "to": "afton-camera-tunnel-033",
+      "relation": "prerequisite_for",
+      "rationale": "Every prepared camera rendition is derived from an attributed collected source image."
     }
   ]
 }
