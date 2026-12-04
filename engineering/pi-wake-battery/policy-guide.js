@@ -28,7 +28,7 @@
     if(policy==='fixed_soc') {
       on=`${common} Turn on at ${fmt(100*p.restart_soc,0)}% of this pack’s modeled usable capacity (${fmt(wake,3)} Wh).`;
       off=`Keep the Pi awake between jobs. Request shutdown when the active Pi reaches ${fmt(100*p.stop_soc,0)}% (${fmt(capacity*p.stop_soc,3)} Wh) or night begins; normal shutdown takes ${fmt(p.shutdown_s,0)} seconds before power isolation. This is not continuous power throughout the journey.`;
-      delay=`After a low-energy shutdown, wait for daylight, a pending request and ${fmt(100*p.restart_soc,0)}% charge again. This comparator uses percentage thresholds instead of the fixed ${fmt(reserve,3)} Wh control-reserve admission rule.`;
+      delay=`Observation requests arrive every ${minutes(p.task_interval_s)} of daylight. After a low-energy shutdown, wait for daylight, a pending request and ${fmt(100*p.restart_soc,0)}% charge again. This comparator uses percentage thresholds instead of the fixed ${fmt(reserve,3)} Wh control-reserve admission rule.`;
       motor='Driving may proceed while the Pi is running, or while it is off if the last observation is still fresh and motor energy is available. Pi off and rover stopped are separate states.';
     } else {
       on=`${common} Actual stored battery energy must be at least ${fmt(wake,3)} Wh (${fmt(percent,1)}% of this pack): ${fmt(reserve,3)} Wh for control/recovery + ${fmt(taskAllowance,3)} Wh for the task and shutdown allowance.`;
