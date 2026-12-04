@@ -1,0 +1,44 @@
+{
+  "purpose": "Presentation review of Pi policy explanations; no new experiment or model run.",
+  "source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "e2ff2ec5dd32dcba7214dc7f07e70f7e8922d618",
+    "path": "engineering/pi-wake-battery/index.html"
+  },
+  "capture": {
+    "method": "Actual ChatGPT in-app browser via unified-computer-use cua_repl screenshot API",
+    "tool_version": null,
+    "version_reason": "Capture API does not expose an exact tool/browser version",
+    "url": "http://127.0.0.1:8780/engineering/pi-wake-battery/index.html",
+    "selected_pack": "gens850",
+    "selected_policy": "bounded"
+  },
+  "files": [
+    {
+      "path": "results/piwake-captures/policy-clarity/desktop.jpg",
+      "sha256": "d09787d4ea856ea19b1289ae866f49951feba873f95903762ed61dc149c71ede",
+      "viewport_px": [
+        1280,
+        900
+      ],
+      "captured_at": "2026-12-04T00:17:16.212Z"
+    },
+    {
+      "path": "results/piwake-captures/policy-clarity/mobile.jpg",
+      "sha256": "2e1a480cc932b773ef2c02b7345d68a9c0703b8cfa19f4cf07457028ca9f6092",
+      "viewport_px": [
+        390,
+        844
+      ],
+      "captured_at": "2026-12-04T00:17:16.676Z"
+    }
+  ],
+  "verification": [
+    "All four policies selected; rule text changed with selection.",
+    "850mAh bounded threshold displayed 3.564Wh/70.8%; 2200mAh service-first threshold27.4%.",
+    "No mobile horizontal overflow: document and viewport390px.",
+    "No browser warnings/errors.",
+    "All116 original summaries and trace endpoints unchanged; captured case inputs match immutable raw source.",
+    "Six Node tests include cross-check with producing Python admission contract across six packs."
+  ]
+}
