@@ -3,6 +3,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const SOURCE = '../../results/piwake-view/viewer-data.json';
+  const policyGuide = window.PiPolicyGuide;
   const PRIMARY_STUDY = 'pi-battery-mission-041';
   const SECONDARY_STUDY = 'pi-service-priority-042';
   const NS = 'http://www.w3.org/2000/svg';
@@ -26,7 +27,7 @@
     return node;
   };
   const packFor = item => (data.batteries || []).find(pack => pack.id === item.pack_id) || {};
-  const caseName = item => `${item.source_study || PRIMARY_STUDY} · ${item.label || `${item.pack_id} · ${human(item.policy)} · ${human(item.course)} · ${human(item.initial_mode)} · ${human(item.environment)}`}`;
+  const caseName = item => `${item.source_study || PRIMARY_STUDY} · ${item.label || `${item.pack_id} · ${policyGuide.label(item.policy)} · ${human(item.course)} · ${human(item.initial_mode)} · ${human(item.environment)}`}`;
   const requirementsFor = item => data.studies?.find(study => study.id === item?.source_study)?.service_requirements || data.service_requirements || {};
   const limit = values => { let max = 0; for (const value of values) if (Number.isFinite(value)) max = Math.max(max, value); return max > 0 ? max * 1.08 : 1; };
   function makeChart(id, series, leftUnit, rightUnit) {
@@ -103,6 +104,16 @@
     if (replayTime >= trace[trace.length - 1].t_s) { updateSample(trace.length - 1); stop(); return; }
     animation = requestAnimationFrame(animate);
   }
+  function renderPolicy() {
+    const info=policyGuide.describe(selected);
+    $('policy-heading').textContent=info.label;
+    const pack=packFor(selected);
+    $('policy-pack').textContent=`Selected battery: ${pack.manufacturer || ''} ${pack.part_number || selected.pack_id} · ${format(selected.summary?.usable_wh,3)} Wh modeled usable energy. Percentages below refer to this usable-energy model, not a measured battery-voltage gauge.`;
+    const rules=info.available ? [['Turns the Pi on',info.on],['Turns the Pi off',info.off],['Waits or skips a boot',info.delay],['How this affects driving',info.motor]] : [['Recorded rules',info.on],['Source requirement',info.off]];
+    $('policy-rules').replaceChildren(...rules.map(([label,text])=>{const node=element('div');node.append(element('h3',label),element('p',text));return node;}));
+    $('policy-capacity').textContent=info.capacity_note || '';
+    $('policy-capacity').classList.toggle('unreachable',info.available && !info.wake_reachable);
+  }
   function renderSummary() {
     const s = selected.summary || {}, pack = packFor(selected);
     const synthetic = /synthetic|endurance/i.test(String(selected.course));
@@ -112,7 +123,7 @@
       ['Tasks completed / requested', `${format(s.tasks_completed, 0)} / ${format(s.tasks_requested, 0)}`, `On time ${format(s.tasks_on_time, 0)} · deferred ${format(s.tasks_deferred, 0)} · missed ${format(s.tasks_missed, 0)} · failed ${format(s.tasks_failed, 0)}`],
       ['On-time service', `${format(s.service_fraction * 100, 1)}%`, `Service target ${format(service.minimum_fraction * 100, 0)}% · model selection gate ${synthetic ? 'not applicable to synthetic course' : typeof s.selection_gate_met === 'boolean' ? (s.selection_gate_met ? 'met' : 'unmet') : 'not recorded'}; not hardware acceptance`],
       ['Initial stored energy', `${format(s.initial_wh, 3)} Wh`, `Initial mode: ${human(selected.initial_mode)}`],
-      ['Final battery', `${format(s.final_battery_wh, 3)} Wh`, `Pack usable capacity ${format(pack.usable_wh, 2)} Wh`],
+      ['Final battery', `${format(s.final_battery_wh, 3)} Wh`, `Pack usable capacity ${format(selected.summary?.usable_wh ?? pack.usable_wh, 2)} Wh`],
       ['Solar harvested', `${format(s.solar_wh, 2)} Wh`, 'Integrated modeled solar input'],
       ['Delivered load', `${format(s.load_wh, 2)} Wh`, 'Delivered energy; not the integral of sparse power samples'],
       ['Controller powered time', `${format(s.controller_hours, 2)} h`, `Fully unavailable intervals ${format(s.controller_unavailable_hours, 2)} h; powered time does not guarantee valid GNSS`],
@@ -120,7 +131,7 @@
       ['Wait / longest wait', `${format(s.wait_hours, 2)} / ${format(s.max_wait_hours, 2)} h`, `Recovered waits ≥48 h: ${format(s.recovered_waits_ge48h, 0)} · open at horizon ${format(s.censored_wait_hours, 2)} h. Energy-admission waits only.`],
       ['Initial / solar bus delivery', `${format(s.initial_energy_consumed_wh, 2)} / ${format(s.solar_energy_consumed_wh, 2)} Wh`, 'Both measured at delivered bus boundary before capacitor-charging loss; storage losses are separate'],
       ['Initial storage drawn', `${format(s.initial_storage_draw_wh, 3)} Wh`, 'Storage depletion includes conversion losses; distinct from initial-origin bus delivery'],
-      ['Control / recovery reserve', `${format(s.control_reserve_wh, 3)} Wh`, 'Declared admission reserve; hardware protection remains unqualified'],
+      ['Control / recovery reserve', `${format(s.control_reserve_wh, 3)} Wh`, selected.policy === 'fixed_soc' ? 'Reference only for this policy: its wake/off decisions use 70% / 20% battery thresholds.' : 'Protected control/recovery energy before a Pi task is admitted; hardware protection remains unqualified'],
       ['Shutdown / retained failures', s.shutdown_integrity === true ? 'Shutdown intact' : s.shutdown_integrity === false ? 'Shutdown failed' : 'Not recorded', `Parking failure ${describe(s.parking_failure)} · traction failure ${describe(s.traction_failure)} · reserve admission failed ${describe(s.reserve_admission_failed)}`],
       ['Losses / spill', `${format(s.loss_wh, 2)} / ${format(s.spill_wh, 2)} Wh`, `Unserved load ${format(s.unserved_wh, 4)} Wh`],
       ['Energy residual', `${residual(s.energy_residual_wh)} Wh`, 'Numerical ledger consistency, not physical calibration']
@@ -140,10 +151,10 @@
     stop(); selected = cohort.find(item => item.id === id) || cohort.find(item => item.id === 'gens2200_service_first_afton_lowharvest_recovery') || cohort[0]; if (!selected) return;
     $('case-select').value = selected.id;
     const pack = packFor(selected);
-    $('pack-note').textContent = `${pack.manufacturer || 'Manufacturer not recorded'} ${pack.part_number || pack.id || selected.pack_id} · nominal ${format(pack.nominal_wh, 2)} Wh · usable ${format(pack.usable_wh, 2)} Wh · pack ${format(pack.mass_g, 1)} g · total rover ${format(pack.total_mass_kg ?? selected.summary?.total_mass_kg, 3)} kg`;
-    $('course-note').textContent = /synthetic|endurance/i.test(String(selected.course)) ? 'SYNTHETIC ENDURANCE COURSE: this separately modeled course is not an extended surveyed Afton route. Energy and position remain continuous; no downhill reset is implied.' : 'REAL AFTON SEGMENT: modeled travel stops at the surveyed endpoint. Physical climbing and field navigation are not demonstrated by this replay.';
+    $('pack-note').textContent = `${pack.manufacturer || 'Manufacturer not recorded'} ${pack.part_number || pack.id || selected.pack_id} · nominal ${format(pack.nominal_wh, 2)} Wh · usable ${format(selected.summary?.usable_wh ?? pack.usable_wh, 2)} Wh · pack ${format(pack.mass_g, 1)} g · total rover ${format(pack.total_mass_kg ?? selected.summary?.total_mass_kg, 3)} kg`;
+    $('course-note').textContent = /synthetic|endurance/i.test(String(selected.course)) ? 'SYNTHETIC ENDURANCE COURSE: this separately modeled course is not an extended surveyed Afton route. Energy and position remain continuous; no downhill reset is implied.' : 'REAL AFTON SEGMENT: movement ends at 187.5 m; power and observation accounting continue while parked for the rest of the 21 days. Physical climbing and field navigation are not demonstrated by this replay.';
     trace = Array.isArray(selected.trace) ? selected.trace.filter(row => Number.isFinite(row.t_s)).sort((a, b) => a.t_s - b.t_s) : [];
-    renderSummary(); renderEvents();
+    renderPolicy(); renderSummary(); renderEvents();
     const rawBase = selected.raw_base || '../../results/pi-wake-battery/';
     $('case-ledger').href = rawBase + encodeURIComponent(selected.id) + '-steps.csv.gz';
     $('case-event-link').href = rawBase + encodeURIComponent(selected.id) + '-events.json';
@@ -227,7 +238,7 @@
     data = loaded; if (!Array.isArray(data.cases) || !data.cases.length) throw new Error('No recorded cases in this package');
     if (new Set(data.cases.map(item => item.id)).size !== data.cases.length) throw new Error('Case IDs collide across studies');
     if (![PRIMARY_STUDY, SECONDARY_STUDY].every(id => data.cases.some(item => item.source_study === id))) throw new Error('Compact publication must contain both completed studies');
-    filterSpec.forEach(([id, field, allLabel]) => { const values = [...new Set(data.cases.map(item => String(item[field] ?? '')))].filter(Boolean).sort(); const all = element('option', allLabel); all.value = ''; $(id).replaceChildren(all, ...values.map(value => { const option = element('option', human(value)); option.value = value; return option; })); });
+    filterSpec.forEach(([id, field, allLabel]) => { const values = [...new Set(data.cases.map(item => String(item[field] ?? '')))].filter(Boolean).sort(); const all = element('option', allLabel); all.value = ''; $(id).replaceChildren(all, ...values.map(value => { const option = element('option', field === 'policy' ? policyGuide.label(value) : human(value)); option.value = value; return option; })); });
     $('model-scope').textContent = data.scope || 'Recorded uncalibrated mission model.';
     if (Array.isArray(data.assumptions)) $('assumptions').replaceChildren(...data.assumptions.map(value => element('li', describe(value))));
     const service = data.service_requirements || {};

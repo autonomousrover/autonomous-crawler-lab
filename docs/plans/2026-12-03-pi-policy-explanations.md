@@ -1,0 +1,8 @@
+# Explain the journey selector's Pi power policies
+
+The user requests clear meanings for the existing Pi on/off choices. Scope is presentation of existing experiments: preserve every numerical result, raw trace, policy ID and historical viewer; no new mission simulation or acceptance criterion.
+
+1. Use plain-language labels in the Pi policy filter and recorded-case names. Place the selected policy's turn-on, shutdown, defer and driving rules immediately below the selector. Explain that the 70/20% policy is interrupted by night/low energy, not continuously powered. Keep Pi shutdown separate from rover stopping.
+2. Include the captured per-case control parameters in the compact display derivative. Explain each selected pack's actual stored-Wh wake threshold and equivalent modeled SOC. Compare explanatory admission arithmetic with the same Python contract used by the original model; preserve full summaries exactly. Flag unreachable wake thresholds rather than implying a timer can force a boot.
+3. Pin prior local viewer/display artifacts to their original immutable Git bytes before changing presentation. Keep original experiment records, data and captures valid. Reuse the current isolated lab/docs checkouts on new clarification branches; one integration owner.
+4. Check all four policies and battery-dependent thresholds, desktop/mobile layout and source links in a real browser. Export the clean committed lab presentation to Pages, preserve the outgoing confirmed homepage, run publication/link/hash checks, measure the actual package and deploy. Record an edition only after verifying deployment source/time. No hardware operation or purchasing.
