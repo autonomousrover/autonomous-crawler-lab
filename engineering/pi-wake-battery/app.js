@@ -186,7 +186,7 @@
     cohort = data.cases.filter(item => filterSpec.every(([id, field]) => !$(id).value || String(item[field] ?? '') === $(id).value));
     $('cohort-count').textContent = `${cohort.length} / ${data.cases.length} recorded cases`;
     $('case-select').replaceChildren(...cohort.map(item => { const option = element('option', caseName(item)); option.value = item.id; return option; }));
-    $('case-select').disabled = !cohort.length; renderComparison();
+    $('case-select').disabled = !cohort.length; $('policy-help').hidden = !cohort.length; renderComparison();
     if (cohort.length) { $('replay-content').hidden = false; $('no-case').hidden = true; selectCase(previous); }
     else { $('play').disabled = true; $('time').disabled = true; $('replay-content').hidden = true; $('no-case').hidden = false; }
   }
