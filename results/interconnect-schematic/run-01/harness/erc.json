@@ -1,0 +1,415 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-05T01:26:39",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82",
+            "violations": []
+        },
+        {
+            "path": "/Pack protection/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/12afb4e2-bfb2-53e4-81fc-cbba1aaaf2b7",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U101 Pin 1 [VSS, Power input, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 35.56
+                            },
+                            "uuid": "d04bc261-dd51-5ea3-aa87-1592cc4b1bc5"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U101 Pin 8 [PACK, Power input, Line]",
+                            "pos": {
+                                "x": 118.11,
+                                "y": 35.56
+                            },
+                            "uuid": "c4443609-73a5-5902-aab0-cff460898e27"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/Solar charger/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/2f32836e-894e-5acd-86ca-a8614ad85e2f",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U201 Pin 2 [VBUS, Power input, Line]",
+                            "pos": {
+                                "x": 74.93,
+                                "y": 39.37
+                            },
+                            "uuid": "3e4f0df3-293d-50b1-b2fe-629f51da506f"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U201 Pin 4 [BTST1, Power input, Line]",
+                            "pos": {
+                                "x": 74.93,
+                                "y": 46.99
+                            },
+                            "uuid": "c74f0a79-eb6e-5430-bdb9-a2600cdafc78"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U201 Pin 9 [VAC1, Power input, Line]",
+                            "pos": {
+                                "x": 74.93,
+                                "y": 66.04
+                            },
+                            "uuid": "b4278546-679f-527b-a69c-e96fa3449960"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U201 Pin 19 [BTST2, Power input, Line]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 46.99
+                            },
+                            "uuid": "228df504-e8da-54af-89d4-af7316d96ad6"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U201 Pin 29 [PMID, Power input, Line]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 85.09
+                            },
+                            "uuid": "6b68df6a-228a-5281-a2d8-f0ad283c0dfd"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/Bank and metering/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/f5c5ea8e-539a-5c14-9069-91f954952ef0",
+            "violations": []
+        },
+        {
+            "path": "/Reserve charger/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/2ae4789c-e7dd-5569-bee7-11e71d318e89",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U401 Pin 26 [BST, Power input, Line]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 54.61
+                            },
+                            "uuid": "d2f350dc-40fd-50ca-8f0e-e4d7b8b75393"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U401 Pin 31 [VOUTSP, Power input, Line]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 73.66
+                            },
+                            "uuid": "b2122294-1a9e-5a3b-b989-b8bb790c4254"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U401 Pin 34 [VIN, Power input, Line]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 85.09
+                            },
+                            "uuid": "fd0d6a29-416b-5546-a3e4-163cc69431df"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/Bank hardware guard/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/3624d603-eae3-50b2-aba2-9193d1c56885",
+            "violations": []
+        },
+        {
+            "path": "/Source selection and conversion/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/b1970a23-e877-5ccf-9c71-a9a2c91e13d0",
+            "violations": [
+                {
+                    "description": "Pins of type Power output and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U601 Pin 1 [OUT, Power output, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 35.56
+                            },
+                            "uuid": "35389427-3120-5129-bc61-0b5d84d8492d"
+                        },
+                        {
+                            "description": "Symbol U601 Pin 8 [OUT, Power output, Line]",
+                            "pos": {
+                                "x": 118.11,
+                                "y": 39.37
+                            },
+                            "uuid": "66daf04f-16aa-590d-909f-29ef1a35015b"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U601 Pin 2 [IN2, Power input, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 39.37
+                            },
+                            "uuid": "9edf7b60-6854-5c0c-9b81-f873fbffbaf9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Pins of type Power output and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U602 Pin 7 [VOUT, Power output, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 111.76
+                            },
+                            "uuid": "b455c81d-86ac-51d0-b664-ae87ecbba4a9"
+                        },
+                        {
+                            "description": "Symbol U602 Pin 8 [VOUT, Power output, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 115.57
+                            },
+                            "uuid": "24dd514c-4ae9-507e-ba5f-51c4afbcde7e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/Independent motor stop/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/ce83e597-7991-5464-a34e-88b7564e645c",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U706 Pin VIN [VIN, Power input, Line]",
+                            "pos": {
+                                "x": 463.55,
+                                "y": 180.34
+                            },
+                            "uuid": "0b10dd4e-c43c-5fde-81be-022eb6cb517c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/Actuator signal gate/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/900795f4-5b7f-5388-9ec8-4ce1d7f699dc",
+            "violations": []
+        },
+        {
+            "path": "/Pi power and metering/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/b87a99fe-611f-5731-9aa2-780bc21ee901",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U802 Pin 5 [IN, Power input, Line]",
+                            "pos": {
+                                "x": 273.05,
+                                "y": 85.09
+                            },
+                            "uuid": "f2599d8d-4562-58f4-a0a7-f989b515fb3a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/Pi data isolation/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/6af0658e-0665-58e7-8e31-de15a035336a",
+            "violations": []
+        },
+        {
+            "path": "/Held Pi lifecycle/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/6de81f68-b534-5e05-9d0d-ab7597f4335e",
+            "violations": []
+        },
+        {
+            "path": "/Sources and drive/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/146b7f4c-a03f-5256-a16a-afee0b6a13bc",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol ESC1 Pin B+ [BAT+, Power input, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 100.33
+                            },
+                            "uuid": "b339282b-5821-5e44-8225-fe039956025a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol ESC1 Pin B- [BAT-, Power input, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 104.14
+                            },
+                            "uuid": "0a2acc34-1882-5085-9ad8-3b8e5ef76398"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/ESP and service/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/cdcd611e-2559-50d4-a6ba-306eca911a83",
+            "violations": []
+        },
+        {
+            "path": "/GNSS and antenna/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/719b694c-24d7-572a-8e42-101e902058db",
+            "violations": []
+        },
+        {
+            "path": "/Pi and camera/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/365b8d63-0e09-506d-ba45-6baa65e0d4ca",
+            "violations": []
+        },
+        {
+            "path": "/Monitoring bus/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/4438a846-13b8-53f3-8714-1ee1a31f21f5",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U1401 Pin 1 [IN, Power input, Line]",
+                            "pos": {
+                                "x": 463.55,
+                                "y": 35.56
+                            },
+                            "uuid": "8238f52e-ad26-5385-97ac-1a7071e0cec5"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/Vehicle harness/",
+            "uuid_path": "/554c462e-0330-5d34-8215-0ad9a2eaae82/ebbd8656-c9c1-5bb0-9c48-4487bb1cc171",
+            "violations": []
+        }
+    ],
+    "source": "rover-harness.kicad_sch"
+}
