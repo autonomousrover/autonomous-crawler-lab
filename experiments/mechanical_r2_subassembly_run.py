@@ -61,7 +61,11 @@ def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
                   scope='Native modeled subassemblies and declared envelopes; no physical qualification')
     dump(output/'runtime.json',manifest)
     try:
-        design=cad.design(ROOT,case=config['case'])
+        # Execute the exact preregistered descriptors, avoiding platform-dependent
+        # re-evaluation of the input-preparation layout arithmetic.
+        design=json.loads((ROOT/config['placement_freeze_path']).read_text())
+        if design['case']!=config['case']:
+            raise ValueError('Frozen placement case differs from the protocol')
         dump(output/'design.json',design)
         if not design['coverage']['pass']:
             raise RuntimeError('Independent reference/station coverage failed; see design.json')

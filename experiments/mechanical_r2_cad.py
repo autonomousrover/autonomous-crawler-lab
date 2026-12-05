@@ -377,6 +377,36 @@ def drawing(u):
     return ''.join(out)+'</svg>'
 
 
+def encode_mesh(payload):
+    """Stable gzip header and JSON field order under the pinned runtime."""
+    import gzip
+    import io
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", filename="", mtime=0, compresslevel=6) as file:
+        file.write(json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+    return buf.getvalue()
+
+
+def station_mesh(station, shapes):
+    """Tessellate each mounted solid in station coordinates before glTF conversion."""
+    objects = []
+    for key in sorted(shapes):
+        shape = shapes[key]
+        record = station["instances"][key]
+        bounds = shape.bounding_box()
+        vertices, faces = shape.tessellate(.12, .35)
+        if not vertices or not faces:
+            raise ValueError("Empty mesh for " + key)
+        objects.append(dict(
+            id=key, role=record["role"], reference=record["reference"], source=record["source"],
+            bounds_mm=[list(bounds.min), list(bounds.max)],
+            vertices=[list(v) for v in vertices], triangles=[list(map(int, f)) for f in faces],
+        ))
+    return dict(schema_version=1, station=station["id"], units="mm", up="+Z",
+                frame="station-local CAD", linear_deflection_mm=.12, angular_deflection_rad=.35,
+                objects=objects)
+
+
 def export_subassemblies(result,path):
     import build123d as b
     path=Path(path)
@@ -403,6 +433,7 @@ def export_subassemblies(result,path):
                 if not b.export_step(s,dest/f'{k}.step'):raise ValueError(k)
                 if u['instances'][k]['role']=='printed':
                     if not b.export_stl(s,dest/f'{k}.stl',tolerance=.12,angular_tolerance=.35):raise ValueError(k)
+        (dest/'mesh.json.gz').write_bytes(encode_mesh(station_mesh(u, unit['shapes'])))
         if not b.export_gltf(unit['assembly'],dest/'assembly.glb',binary=True,
                              linear_deflection=.12,angular_deflection=.35):raise ValueError(name)
         (dest/'plan.svg').write_text(drawing(u))

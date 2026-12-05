@@ -191,3 +191,49 @@ class InsulationTests(unittest.TestCase):
         cad.landing(u,'board',{'segment_id':'s'},8,9,dict(land_drill_mm=1,land_diameter_mm=2))
         self.assertEqual(u['instances']['test-solder-1']['xyz'][2],6)
 
+
+class MeshEncoding(unittest.TestCase):
+    def test_gzip_is_stable_without_timestamp_or_filename(self):
+        import gzip
+        import json
+        payload={"station":"fixture","objects":[]}
+        a=cad.encode_mesh(payload)
+        self.assertEqual(a,cad.encode_mesh(dict(reversed(list(payload.items())))))
+        self.assertEqual(a[4:8],bytes(4))
+        self.assertEqual(a[3]&8,0)
+        self.assertEqual(json.loads(gzip.decompress(a)),payload)
+
+    @unittest.skipUnless(NATIVE,"local runtime lacks build123d")
+    def test_export_preserves_native_frame_and_instances(self):
+        import gzip
+        import json
+        u=cad.station('fixture','fixture')
+        cad.add(u,'offset',[2,-5,7],[3,4,6],reference='R1',source='fixture body')
+        cad.add(u,'plate',[-5,1,-3],[2,2,1],role='printed')
+        with TemporaryDirectory() as directory:
+            output=Path(directory)/'run'
+            cad.export_subassemblies(cad.build_subassemblies({'stations':{'fixture':u}}),output)
+            data=(output/'fixture/mesh.json.gz').read_bytes()
+            self.assertEqual(data[4:8],bytes(4))
+            mesh=json.loads(gzip.decompress(data))
+            self.assertEqual(mesh['station'],'fixture')
+            self.assertEqual(mesh['units'],'mm')
+            self.assertEqual(mesh['up'],'+Z')
+            self.assertEqual([o['id'] for o in mesh['objects']],['offset','plate'])
+            for o in mesh['objects']:
+                p=u['instances'][o['id']]
+                for key in ('role','reference','source'):
+                    self.assertEqual(o[key],p[key])
+                for i,values in enumerate(zip(*o['vertices'])):
+                    lo,hi=p['xyz'][i],p['xyz'][i]+p['size'][i]
+                    self.assertAlmostEqual(min(values),lo)
+                    self.assertAlmostEqual(max(values),hi)
+                    self.assertAlmostEqual(o['bounds_mm'][0][i],lo,places=5)
+                    self.assertAlmostEqual(o['bounds_mm'][1][i],hi,places=5)
+                self.assertEqual(len(o['triangles']),12)
+                for tri in o['triangles']:
+                    self.assertEqual(len(set(tri)),3)
+                    self.assertTrue(all(0<=i<len(o['vertices']) for i in tri))
+            for file in ('assembly.glb','assembly.step'):
+                self.assertGreater((output/'fixture'/file).stat().st_size,0)
+
