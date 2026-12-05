@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar rover • interconnect review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#192e35;font:16px/1.45 "Helvetica Neue",Arial,sans-serif}header,main{max-width:1460px;margin:auto;padding:22px 4%}header{background:#1c3c46;color:white;max-width:none}h1{margin:0;font-size:clamp(26px,3.2vw,46px);font-weight:600}header p{margin:4px 0}nav{display:flex;gap:6px;margin-bottom:16px}button,select{font:inherit;padding:7px 11px;background:white;color:#21434b;border:1px solid #8a9e9f;border-radius:4px}button{cursor:pointer}button[aria-pressed=true]{background:#265965;color:white}select{width:100%;margin-top:3px}label{font-size:14px;font-weight:650}a{color:#17606b}header a{color:#c6efe8}.controls{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:12px 0}.panel{background:white;border:1px solid #c7d4d2;border-radius:6px;padding:17px}#canvas{width:100%;height:51vh;min-height:310px;background:#fbfcfa;border:1px solid #becbc9;overflow:hidden}#canvas>svg{width:100%;height:100%}h2,h3{margin:.5em 0}.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#info,.compact{font-size:14px}#info{margin:8px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:5px 8px;border-bottom:1px solid #dce3e2;vertical-align:top}th{background:#f0f4f3}.scroll{overflow:auto;max-height:32vh}.plot{max-width:100%;max-height:56vh;object-fit:contain}.mono{font-family:ui-monospace,monospace}section[hidden]{display:none}
+</style></head><body>
+<header><h1>Solar rover interconnect</h1><p>Editable harness fixture and bounded electrical trials · Stage 045</p></header><main>
+<nav aria-label="Review sections"><button data-tab="layout">Fixture and wiring</button><button data-tab="functions">25 rover functions</button><button data-tab="trials">Electrical trials</button></nav>
+<section class="panel" id="layout"><div class="row"><h2>Harness and bench fixture</h2><a href="native/rover.fzz">Editable Fritzing project</a><a href="native/rover_breadboard.svg">Full native SVG</a></div>
+<div class="controls"><label>Assembly or breadboard<select id="assembly"></select></label><label>Individual connection<select id="wire"></select></label></div>
+<div id="canvas">__NATIVE_SVG__</div><p id="info"></p><div class="scroll" id="terminals"></div></section>
+<section class="panel" id="functions" hidden><h2>Rover function and circuit index</h2><label>Required function<select id="function"></select></label><div id="functionInfo"></div></section>
+<section class="panel" id="trials" hidden><div class="row"><h2>Electrical trial results</h2><a href="cases.json">Machine-readable cases</a><a href="manifest.json">Run manifest</a></div>
+<img class="plot" src="electrical-results.png" alt="Four measured simulation panels covering Pi supply, eFuse inrush, reserve cutoff and lifecycle states.">
+<div class="controls"><label>Trial<select id="case"></select></label></div><div id="caseInfo"></div></section>
+</main><script id="data" type="application/json">__REVIEW_DATA__</script><script>
+const d=JSON.parse(document.getElementById('data').textContent)
+const by=id=>document.getElementById(id)
+const svg=by('canvas').querySelector('svg')
+const initial=svg.getAttribute('viewBox')
+const ns='http://www.w3.org/2000/svg'
+const nodes=new Map([...svg.querySelectorAll('[partID]')].map(el=>[el.getAttribute('partID'),el]))
+const pins=new Map(d.pins.map(p=>[p.endpoint,p]))
+const inst=name=>nodes.get(String(d.ids[name]))
+const owner=pin=>pins.get(pin)?.assembly || pin.split('.')[0]
+const option=(el,val,label)=>el.add(new Option(label,val))
+const clear=el=>el.replaceChildren()
+function paragraph(el,s){const p=document.createElement('p');p.textContent=s;el.append(p)}
+function link(el,s,href){const a=document.createElement('a');a.href=href;a.textContent=s;el.append(a,document.createTextNode('  '))}
+function table(el,heading,rows){
+ const table=document.createElement('table'),head=table.createTHead().insertRow()
+ for(const label of heading){const th=document.createElement('th');th.textContent=label;head.append(th)}
+ const body=table.createTBody()
+ for(const row of rows){const tr=body.insertRow();for(const value of row){tr.insertCell().textContent=value}}
+ el.append(table)
+}
+function tab(which){
+ for(const id of ['layout','functions','trials'])by(id).hidden=id!==which
+ for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',String(btn.dataset.tab===which))
+ if(which==='layout')draw()
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>tab(b.dataset.tab)
+option(by('assembly'),'all','Whole system')
+for(const g of d.groups)option(by('assembly'),g,g+(g==='BB1'?' · GNSS and reference':g==='BB2'?' · Pi lifecycle':''))
+function changeGroup(){
+ clear(by('wire'));option(by('wire'),'','All connections in selection')
+ const g=by('assembly').value
+ for(const e of d.edges.filter(e=>g==='all'||[owner(e.a),owner(e.b)].includes(g)))option(by('wire'),e.id,e.id+' · '+e.net+' · '+e.a+' → '+e.b)
+ draw()
+}
+function fit(names){
+ const boxes=names.map(n=>inst(n)?.getBBox()).filter(b=>b&&(b.width||b.height))
+ if(!boxes.length)return
+ const x=Math.min(...boxes.map(b=>b.x)),y=Math.min(...boxes.map(b=>b.y)),r=Math.max(...boxes.map(b=>b.x+b.width)),b=Math.max(...boxes.map(b=>b.y+b.height))
+ const margin=Math.max(65,Math.max(r-x,b-y)*.035)
+ svg.setAttribute('viewBox',[x-margin,y-margin,r-x+2*margin,b-y+2*margin].join(' '))
+}
+function draw(){
+ const g=by('assembly').value,w=by('wire').value,e=d.edges.find(r=>r.id===w)
+ const all=g==='all'&&!e
+ for(const [name,id] of Object.entries(d.ids)){
+  const edge=d.edges.find(r=>r.id===name)
+  const show=e?[e.id,owner(e.a),owner(e.b)].includes(name):all||name===g||(edge&&[owner(edge.a),owner(edge.b)].includes(g))
+  inst(name).style.display=show?'':'none'
+ }
+ if(all)svg.setAttribute('viewBox',initial)
+ else fit(e?[e.id,owner(e.a),owner(e.b)]:[g])
+ const info=by('info'),out=by('terminals');clear(out)
+ info.textContent=e?e.id+' · '+e.a+' → '+e.b+' · '+e.net+' · '+e.medium+' · '+e.limit_a+(e.type==='fixture'?'':' A study allocation'):
+ all?'Full Fritzing export. Select a part to inspect its pins at native zoom.':'Native detail of '+g+'. Select a connection to see both endpoints.'
+ if(g==='BB1'||g==='BB2'||e?.type==='fixture'){
+ const rows=d.edges.filter(x=>x.type==='fixture'&&(e?x.id===e.id:[owner(x.a),owner(x.b)].includes(g)))
+ table(out,['Fixture lead','Endpoint A','Endpoint B','Signal'],rows.map(x=>[x.id,x.a,x.b,x.net]))
+ } else if(g!=='all'&&!e) table(out,['KiCad endpoint','Pin label','Net','Component','Source sheet'],d.pins.filter(p=>p.assembly===g).map(p=>[p.endpoint,p.pin_label,p.net,p.mpn,p.native_sheet]))
+ if(e&&e.type!=='fixture')paragraph(out,'The native drawing records the named endpoints. Dedicated power and return conductors stay off both solderless boards.')
+}
+by('assembly').onchange=changeGroup;by('wire').onchange=draw
+for(const [i,f] of d.functions.entries())option(by('function'),i,f.name)
+function functions(){
+ const f=d.functions[+by('function').value],out=by('functionInfo');clear(out)
+ paragraph(out,'Assemblies and connector groups: '+f.groups.join(', '))
+ const base='https://github.com/pwdel/autonomous-crawler-lab/blob/1bad75fd1d3c325ec945092d500d7b6dd06c1e3c/pcb/interconnect/harness/'
+ for(const s of f.sheets)link(out,s,base+s.toLowerCase().replaceAll(' ','-')+'.kicad_sch')
+ const rows=d.paths.filter(p=>f.interfaces.includes(p.interface))
+ table(out,['Interface','Conductor','From','To','Native path'],rows.map(p=>[p.interface,p.conductor,p.from_pin,p.to_pin,p.native_segments]))
+ if(!rows.length)paragraph(out,'Mechanical scope is retained in the installed BOM and construction register.')
+}
+by('function').onchange=functions
+for(const family of ['lifecycle','analog','qualification'])for(const name of Object.keys(d.cases[family]))option(by('case'),family+'/'+name,family+' · '+name)
+function caseInfo(){
+ const [f,name]=by('case').value.split('/'),v=d.cases[f][name],out=by('caseInfo');clear(out)
+ if(f==='analog'){
+ link(out,'Ngspice deck','analog/'+name+'/case.cir');link(out,'Raw vectors','analog/'+name+'/trace.dat');link(out,'Native console','analog/'+name+'/stdout.txt')
+ table(out,['Vector','Minimum','Maximum','Final'],v.columns.map((k,i)=>[k,...['minimum','maximum','final'].map(m=>Number(v[m][i]).toPrecision(5))]))
+ }else if(f==='lifecycle'){
+ paragraph(out,'Outcome: '+v.end+' · '+v.boot_edges+' admitted boot edge(s) · initial '+v.start_v.toFixed(3)+' V · loaded cutoff '+v.cutoff_v.toFixed(3)+' V.')
+ link(out,'Full event and energy trace (gzip CSV)','lifecycle/'+name+'.csv.gz')
+ table(out,['Quantity','Observed value'],[['Cut time (s)',v.cut_time_s??'No cut in window'],['Delivered reserve energy (J)',v.load_j.toFixed(3)],['Conversion loss (J)',v.conversion_loss_j.toFixed(3)],['Resistive loss (J)',v.series_loss_j.toFixed(3)],['Stored energy decrease (J)',v.capacitor_delta_j.toFixed(3)],['Balance residual (J)',v.energy_error_j.toPrecision(3)]])
+ }else table(out,['Qualification field','Result'],Object.entries(v))
+}
+by('case').onchange=caseInfo
+by('assembly').value='BB1';changeGroup();functions();caseInfo();tab('layout')
+</script></body></html>
