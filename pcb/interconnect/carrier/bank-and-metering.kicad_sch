@@ -120,7 +120,123 @@
 (symbol "RC0603FR-0710RL_51af1c98_0_1" (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
 (symbol "RC0603FR-0710RL_51af1c98_1_1"
 (pin passive line (at -7.62 0 0) (length 3.81) (name "1" (effects (font (size 1.016 1.016)) )) (number "1" (effects (font (size 1.016 1.016)) )))
-(pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) ))))))
+(pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) )))))
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 (text "Bank and metering" (at 24.13 17.78 0) (effects (font (size 3.175 3.175)) (justify left)) (uuid ac9436e3-a2db-5835-b3d0-ead4fb1daa37))
 (symbol (lib_id "Rover:HV1030-2R7106-R_2c316ae7") (at 100.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid b2806c3e-b9ed-5716-b207-f4537619339d)
 (property "Reference" "C301" (at 100.33 29.21 0) (effects (font (size 1.27 1.27)) ))
@@ -184,6 +300,7 @@
 (global_label "BANK_K_BUS" (shape bidirectional) (at 120.65 81.28 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 5267671c-3048-5db7-9a7a-4dd0ea82160f))
 (wire (pts (xy 118.11 85.09) (xy 120.65 85.09)) (stroke (width 0) (type default)) (uuid 5407034d-d99d-54b4-8134-c910442bc12b))
 (global_label "BANK_BUS" (shape bidirectional) (at 120.65 85.09 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 2d2b0351-5f04-5299-ab42-a99da8df762a))
+(symbol (lib_id "power:PWR_FLAG") (at 120.65 85.09 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 9a5bdcc6-af07-5217-90cd-3f793a1831ab) (property "Reference" "#FLG0012" (at 120.65 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 120.65 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "Stack lead after F301 and common terminal shunt; charge branch and backup mux share this terminal." (at 120.65 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid d28a995e-e9d5-5e21-8c68-2026ab46fa88)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/0a0269db-758d-5fd6-9930-82b78c623987" (reference "#FLG0012") (unit 1)))))
 (symbol (lib_id "Rover:GRM188R71H104KA93D_51af1c98") (at 100.33 104.14 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2b4a8342-9727-51af-8971-d748085a80d3)
 (property "Reference" "C309" (at 100.33 97.79 0) (effects (font (size 1.27 1.27)) ))
 (property "Value" "100nF" (at 100.33 100.33 0) (effects (font (size 1.27 1.27)) ))
@@ -284,7 +401,7 @@
 (global_label "GND" (shape bidirectional) (at 300.99 66.04 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 66a4c445-9a46-59e7-bd2d-57e172b99322))
 (symbol (lib_id "Rover:INA226AIDGSR_333be3a8") (at 290.83 81.28 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 7dbc793c-242e-56d6-a5c3-4e693b9b48c7)
 (property "Reference" "U301" (at 290.83 74.93 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Bidirectional bank terminal current, 0x41" (at 290.83 77.47 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "INA226AIDGSR | Bidirectional bank terminal current, 0x41" (at 290.83 77.47 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm" (at 290.83 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "INA226AIDGSR" (at 290.83 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))

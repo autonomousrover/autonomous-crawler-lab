@@ -137,3 +137,54 @@ def test_missing_physical_pack_charge_link_and_distinct_source_detection():
     assert net["U903","1"]=="GND" and net["U903","2"]=="PI_DONE_3V3"
     assert net["U1010","11"]==net["U903","6"]=="DONE_HELD"
     assert net["U1005","12"]==net["U1011","6"]=="TIMEOUT"
+
+
+def test_all_central_wire_channels_have_a_rear_conductor_and_carrier_landing():
+    d = model()
+    parts = {p["reference"]: p for p in d["components"]}
+    rails = terminal_map(d)
+    for group in range(14):
+        front = parts[f"J{1500 + 3 * group}"]
+        for n, pin in front["pins"].items():
+            if not pin["net"]:
+                continue
+            endpoint = front["wire_ends"][n]
+            for end in ("front", "rear"):
+                ref, pad = endpoint[end].split(".", 1)
+                assert rails[ref, pad] == pin["net"]
+            if group != 13:
+                assert rails["MECH15", str(4*group+int(n))] == pin["net"]
+        for variant in ("harness", "carrier"):
+            rear = [p for p in parts.values() if p.get("rear_for") == front["reference"] and variant in p["variants"]]
+            assert len(rear) == 1
+            assert rear[0]["quantity"] == len(front["wire_ends"])*rear[0]["per_wire_mm"]
+
+
+def test_each_missing_thermal_output_fails_with_gpi_telemetry_intact():
+    import pytest
+    req = json.loads((ROOT / "configs/interconnect/requirements.json").read_text())
+    for pin, net in (("6", "BANK_HOT_OK"), ("4", "BANK_COLD_OK")):
+        d = model()
+        record = next(n for n in d["nets"] if n["id"] == net)
+        record["endpoints"].remove({"reference":"U507", "pin":pin})
+        assert terminal_map(d)["U401", "10"] == "BANK_NTC"
+        with pytest.raises(ValueError):
+            validate_model(d, req)
+
+
+def test_converter_input_undervoltage_and_held_deadline_derive_from_physical_parts():
+    d = model()
+    pins = terminal_map(d)
+    parts = {p["reference"]:p for p in d["components"]}
+    assert pins["U602","14"] != pins["U602","12"]
+    assert pins["U602","12"] == pins["R610","1"] == "MUX_OUT"
+    assert pins["U602","14"] == pins["R610","2"] == pins["R611","1"]
+    assert pins["R611","2"] == "GND"
+    assert parts["R610"]["value"] == "47.5k" and parts["R611"]["value"] == "10k"
+    rset = next(p for p in d["components"] if p["kind"]=="resistor" and
+                {v["net"] for v in p["pins"].values()} == {pins["U1011","3"],"GND"})
+    assert rset["value"] == "237k"
+    seconds = 2**21 * (237/50) * 1e-6
+    available = .5*12.6*(4.86**2-4.025**2)*.75
+    assert 9.93 < seconds < 9.95
+    assert available < seconds * 6

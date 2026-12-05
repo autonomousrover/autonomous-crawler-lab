@@ -227,7 +227,7 @@ def guard(c):
 def conversion(c):
     c.section("reserve-power-path","Source selection and conversion","TI TPS2121 Rev F RUX and TPS63070 RNM pin table/Fig.10")
     c.part("U601","TPS2121RUXR","Dual-input priority mux","Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm",
-           "OUT:v IN2:s CP2:i OV2:i OV1:i PR1:i IN1:s OUT:v ST:d ILIM:i SS:p GND:s",
+           "OUT:v IN2:s CP2:i OV2:i OV1:i PR1:i IN1:s OUT:p ST:d ILIM:i SS:p GND:s",
            "MUX_OUT BANK_BUS MUX_CP2 GND GND MUX_PR1 SYS_COMPUTE MUX_OUT MAIN_SELECTED MUX_ILIM MUX_SS GND")
     c.r("R601","33k","SYS_COMPUTE","MUX_PR1"); c.r("R602","10k","MUX_PR1","GND")
     c.r("R603","23.2k","BANK_BUS","MUX_CP2"); c.r("R604","10k","MUX_CP2","GND")
@@ -235,8 +235,12 @@ def conversion(c):
     c.c("C601","10nF","MUX_SS","GND")
     for i,n in enumerate(("SYS_COMPUTE","BANK_BUS","MUX_OUT")):c.c("C"+str(602+i),"10uF",n,"GND")
     c.part("U602","TPS63070RNMR","5V held buck-boost","Rover:TI_RNM0015A",
-           "PS_SYNC:i PG:d VAUX:v GND:s FB:i FB2:d VOUT:v VOUT:v L2:b PGND:s L1:b VIN:s VIN:s EN:i VSEL:i",
-           "GND HELD_PG VAUX GND HELD_FB - 5V_HELD 5V_HELD BB_L2 GND BB_L1 MUX_OUT MUX_OUT MUX_OUT GND")
+           "PS_SYNC:i PG:d VAUX:v GND:s FB:i FB2:d VOUT:v VOUT:p L2:b PGND:s L1:b VIN:s VIN:s EN:i VSEL:i",
+           "GND HELD_PG VAUX GND HELD_FB - 5V_HELD 5V_HELD BB_L2 GND BB_L1 MUX_OUT MUX_OUT HELD_UV_EN GND")
+    # TPS63070 EN has separate rising/falling thresholds. This divider determines
+    # endpoint energy at the loaded converter input, independently of boot readiness.
+    c.r("R610","47.5k","MUX_OUT","HELD_UV_EN",precision=True)
+    c.r("R611","10k","HELD_UV_EN","GND",precision=True)
     c.lf("L601","XFL4020-152MEC","1.5uH","Inductor_SMD:L_Coilcraft_XxL4020","BB_L1","BB_L2")
     c.r("R606","523k","5V_HELD","HELD_FB",precision=True)
     c.r("R607","100k","HELD_FB","GND",precision=True)

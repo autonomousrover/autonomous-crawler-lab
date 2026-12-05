@@ -101,6 +101,9 @@ def estimates(part):
     return mass,p
 
 
+from .interconnect_wiring import add_spans
+
+
 def assemble(market):
     c=Circuit()
     for build in (populate_pack,populate_solar,populate_reserve,guard,conversion,solar_bus_series,
@@ -109,6 +112,7 @@ def assemble(market):
     mechanical(c,"MECH16","MAST-PIN-REV026","Camera mast hinge pin, detent and keeper","hardware")
     mechanical(c,"MECH17","TETHER-REV026","Flexible camera retention lanyard","retention")
     mechanical(c,"MECH18","ISO4762-M2.5x10-A2","Separate solar rail mounting screws","fastener",quantity=4)
+    add_spans(c,json.loads((BASE/"construction.json").read_text()))
     req=json.loads((BASE/"requirements.json").read_text())
     interfaces=build_interfaces(c,req,ROOT)
     nets=defaultdict(list);parts=[]
@@ -117,6 +121,12 @@ def assemble(market):
         mass,price=estimates(part)
         if "included_in" not in part:
             offer=market["items"].setdefault(part["mpn"],cost_estimate(part["mpn"],price,part["value"]))
+            if part.get("fabrication_batch"):
+                count=part["fabrication_batch"]
+                per_board=next(iter(offer["prices"].values()))
+                offer.update(prices={str(count):per_board},order_multiple=count,minimum_order=count,
+                    minimum_order_verified=False,minimum_displayed_price_quantity=count,
+                    package=f"Assumed fabrication batch of {count}; unquoted unit price")
             if not offer.get("prices"):
                 raise ValueError(f"{ref} lacks an offer or an explicit estimate")
             part["cost"]={k:offer[k] for k in ("source_kind","source","rationale") if k in offer}
@@ -139,6 +149,10 @@ def assemble(market):
             "source":"research/sources/interconnect-2026-12-04/power-reference-audit.md"}],
        "design_limits":{"domains":{name:{"high_current":name in {"power","ground","switching"},"reserved":name=="unused"} for name in ("logic","power","ground","analog","switching","rf","csi","unused")}},
        "components":parts,"interfaces":interfaces,"nets":rows}
+    protocol=json.loads((BASE/"protocol.json").read_text())
+    model["source_annotations"]=protocol["erc_source_annotations"]
+    for net,ref,pin,reason in model["source_annotations"]:
+        assert c.parts[ref]["pins"][pin]["net"]==net and reason
     return model,req
 
 

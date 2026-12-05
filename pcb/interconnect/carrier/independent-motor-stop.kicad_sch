@@ -205,11 +205,127 @@
 (pin power_in line (at -17.78 0 0) (length 3.81) (name "VIN" (effects (font (size 1.016 1.016)) )) (number "VIN" (effects (font (size 1.016 1.016)) )))
 (pin power_in line (at -17.78 -3.81 0) (length 3.81) (name "GND" (effects (font (size 1.016 1.016)) )) (number "GND" (effects (font (size 1.016 1.016)) )))
 (pin power_out line (at 17.78 0 180) (length 3.81) (name "VOUT" (effects (font (size 1.016 1.016)) )) (number "VOUT" (effects (font (size 1.016 1.016)) )))
-(pin input line (at 17.78 -3.81 180) (length 3.81) (name "EN" (effects (font (size 1.016 1.016)) )) (number "EN" (effects (font (size 1.016 1.016)) ))))))
+(pin input line (at 17.78 -3.81 180) (length 3.81) (name "EN" (effects (font (size 1.016 1.016)) )) (number "EN" (effects (font (size 1.016 1.016)) )))))
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 (text "Independent motor stop" (at 24.13 17.78 0) (effects (font (size 3.175 3.175)) (justify left)) (uuid d55acb6f-5f2b-5bf0-80c4-d0b8be02c883))
 (symbol (lib_id "Rover:A22E-M-02_97bff77c") (at 100.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 31e71dcc-b25f-5d92-8e57-6271108e40a2)
 (property "Reference" "SW701" (at 100.33 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Maintained mechanical stop, two NC poles" (at 100.33 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "A22E-M-02 | Maintained mechanical stop, two NC poles" (at 100.33 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "A22E-M-02" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -223,6 +339,7 @@
 (global_label "DRIVE_FUSED" (shape bidirectional) (at 80.01 35.56 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid 47555b66-19ef-5ab4-bed5-9b29c4477bf2))
 (wire (pts (xy 82.55 39.37) (xy 80.01 39.37)) (stroke (width 0) (type default)) (uuid 73eac951-6346-5871-9f63-2ca38092ae2f))
 (global_label "ESC_BAT_PLUS" (shape bidirectional) (at 80.01 39.37 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid c4053e84-cb12-5d78-af4b-5fa9219ede6e))
+(symbol (lib_id "power:PWR_FLAG") (at 80.01 39.37 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 011c1fac-1376-5e0c-afb6-f5cde899038c) (property "Reference" "#FLG0015" (at 80.01 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 80.01 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "PACK_P through drive fuse and closed maintained physical energy pole." (at 80.01 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid da7a7b79-ad1d-57fa-a24d-103117140a41)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/052268ec-2d7b-533f-b1d1-f7cb4b0d9d98" (reference "#FLG0015") (unit 1)))))
 (wire (pts (xy 118.11 35.56) (xy 120.65 35.56)) (stroke (width 0) (type default)) (uuid 7fbce4d3-3def-5af9-81ce-63bb3fa63d77))
 (global_label "3V3_AON" (shape bidirectional) (at 120.65 35.56 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 33de1d0c-abda-5206-82ec-f347e89418d5))
 (wire (pts (xy 118.11 39.37) (xy 120.65 39.37)) (stroke (width 0) (type default)) (uuid 2df627af-81ea-5e05-89e5-746663573409))
@@ -257,7 +374,7 @@
 (global_label "GND" (shape bidirectional) (at 110.49 73.66 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 37498b6f-db5a-55ec-ac72-c7b91578e7fb))
 (symbol (lib_id "Rover:TPS3431SDRBR_f1f75b8a") (at 100.33 88.9 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 66abc8c9-abdf-57f5-b262-8d9e4fc0e16b)
 (property "Reference" "U701" (at 100.33 82.55 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Independent watchdog, 200ms" (at 100.33 85.09 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "TPS3431SDRBR | Independent watchdog, 200ms" (at 100.33 85.09 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_SON:Texas_S-PVSON-N8" (at 100.33 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "TPS3431SDRBR" (at 100.33 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -291,7 +408,7 @@
 (global_label "GND" (shape bidirectional) (at 120.65 100.33 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 7e0aae50-a669-5d02-bce4-5aa924e098b6))
 (symbol (lib_id "Rover:SN74LVC08ADR_13880d24") (at 100.33 123.19 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid ab735865-61ea-5557-aada-37f0cb010de9)
 (property "Reference" "U703" (at 100.33 116.84 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "SN74LVC08A" (at 100.33 119.38 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "SN74LVC08ADR | SN74LVC08A" (at 100.33 119.38 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm" (at 100.33 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "SN74LVC08ADR" (at 100.33 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -383,7 +500,7 @@
 (global_label "GND" (shape bidirectional) (at 110.49 195.58 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid a670079e-9050-5dbc-94e2-abacf4678f29))
 (symbol (lib_id "Rover:PTS645SK43SMTR92LFS_51af1c98") (at 290.83 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 5d2aa52b-3d62-5c44-93fd-059d36521420)
 (property "Reference" "SW702" (at 290.83 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Manual rearm" (at 290.83 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "PTS645SK43SMTR92LFS | Manual rearm" (at 290.83 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "PTS645SK43SMTR92LFS" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -495,7 +612,7 @@
 (global_label "GND" (shape bidirectional) (at 300.99 142.24 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid e85a5402-ef60-5c33-a478-2408f237b024))
 (symbol (lib_id "Rover:TPS3808G33DBVR_2d4d0bd0") (at 290.83 157.48 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 8908603b-3bae-5e52-aa81-1e0056567ce1)
 (property "Reference" "U705" (at 290.83 151.13 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Voltage supervisor, 20 ms nominal release" (at 290.83 153.67 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "TPS3808G33DBVR | Voltage supervisor, 20 ms nominal release" (at 290.83 153.67 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 290.83 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "TPS3808G33DBVR" (at 290.83 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -532,6 +649,7 @@
 (global_label "SYS" (shape bidirectional) (at 280.67 184.15 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid 21596694-2afc-55b7-9e6a-47b3e6403d76))
 (wire (pts (xy 298.45 184.15) (xy 300.99 184.15)) (stroke (width 0) (type default)) (uuid 5543bf0e-1a0b-541e-951a-a137ed21a248))
 (global_label "SYS_LOGIC" (shape bidirectional) (at 300.99 184.15 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 73d2a6c7-acff-5cd5-98ca-bae35bff54ad))
+(symbol (lib_id "power:PWR_FLAG") (at 300.99 184.15 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 7b8e42d6-5f8d-5c31-9def-71232900fb9d) (property "Reference" "#FLG0013" (at 300.99 184.15 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 300.99 184.15 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "Charger SYS through 2 A logic fuse." (at 300.99 184.15 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid c19df383-2827-5d4e-a776-472d1f014752)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/052268ec-2d7b-533f-b1d1-f7cb4b0d9d98" (reference "#FLG0013") (unit 1)))))
 (symbol (lib_id "Rover:GRM31CR71E106KA12L_51af1c98") (at 290.83 199.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 48bb9b32-917f-5606-ab49-7692f4cd188e)
 (property "Reference" "C705" (at 290.83 193.04 0) (effects (font (size 1.27 1.27)) ))
 (property "Value" "10uF" (at 290.83 195.58 0) (effects (font (size 1.27 1.27)) ))
@@ -548,7 +666,7 @@
 (global_label "GND" (shape bidirectional) (at 300.99 199.39 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 55ba9c19-5a0d-5210-80a1-1bde79fe7316))
 (symbol (lib_id "Rover:PTS645SK43SMTR92LFS_51af1c98") (at 481.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 3f88e5e7-f5f7-5690-969b-ac190413e761)
 (property "Reference" "SW703" (at 481.33 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "ESP hardware reset" (at 481.33 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "PTS645SK43SMTR92LFS | ESP hardware reset" (at 481.33 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "PTS645SK43SMTR92LFS" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -604,7 +722,7 @@
 (global_label "WDO_N" (shape bidirectional) (at 491.49 81.28 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 20baf8aa-7a9a-5e6f-9d3f-43fa74fc1a8e))
 (symbol (lib_id "Rover:SN74LVC14ADR_a4fa3d74") (at 481.33 96.52 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 218e4d7a-ceee-5bca-b9b4-a8a1dcd602bc)
 (property "Reference" "U702" (at 481.33 90.17 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Schmitt inverters" (at 481.33 92.71 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "SN74LVC14ADR | Schmitt inverters" (at 481.33 92.71 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm" (at 481.33 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "SN74LVC14ADR" (at 481.33 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -649,7 +767,7 @@
 (global_label "3V3_AON" (shape bidirectional) (at 501.65 119.38 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 82fecaef-3d06-5ce8-8435-d8e0edaeb2b6))
 (symbol (lib_id "Rover:SN74HC74N_d4725b5a") (at 481.33 138.43 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid e4787dac-bb1f-5865-9705-bfc6c68ac8c1)
 (property "Reference" "U704" (at 481.33 132.08 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Rearm latch, actuator power domain" (at 481.33 134.62 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "SN74HC74N | Rearm latch, actuator power domain" (at 481.33 134.62 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_DIP:DIP-14_W7.62mm" (at 481.33 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "SN74HC74N" (at 481.33 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -696,7 +814,7 @@
 (global_label "3V3_AON" (shape bidirectional) (at 501.65 161.29 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 56bef38a-a812-5046-a274-7ad11f61e9d6))
 (symbol (lib_id "Rover:2850_a9bd3780") (at 481.33 180.34 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 223ead05-058d-524b-b4cb-7f88bf4bb259)
 (property "Reference" "U706" (at 481.33 173.99 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "5V AON Pololu module" (at 481.33 176.53 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "2850 | 5V AON Pololu module" (at 481.33 176.53 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 481.33 180.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 180.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "2850" (at 481.33 180.34 0) (effects (font (size 1.27 1.27)) (hide yes)))

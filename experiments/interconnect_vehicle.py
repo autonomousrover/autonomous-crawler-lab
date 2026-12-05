@@ -100,6 +100,8 @@ def processor(c):
     c.transfer(cable,"P.C","J.C")
     c.part("J1202","ASMA020X174S11 SMA male","Cable receiver end","","C:center:p S:shield:p","RF_BOARD GND",kind="connector")
     included(c,"J1202",cable,"https://www.siretta.com/products/antennas/pigtail-smam-smaf-blkhd-rg174/","Male plug and bulkhead hardware supplied with cable.")
+    c.part("J1203","ASMA020X174S11 SMA female bulkhead","Cable antenna end","","C:center:p S:shield:p","RF_ANT GND",kind="connector")
+    included(c,"J1203",cable,"https://www.siretta.com/products/antennas/pigtail-smam-smaf-blkhd-rg174/","Female bulkhead jack supplied on cable.")
     c.part("AE1","100-00028-07","Active GNSS helical SMA male","","C:SMA_CENTER:b S:SMA_SHIELD:p","RF_ANT GND",kind="antenna")
 
 
@@ -173,7 +175,7 @@ def harness(c):
     groups={
       "GNSS A":("3V3_AON GND GNSS_TX_TO_ESP ESP_TX_TO_GNSS",140),
       "GNSS B":("GNSS_PPS GND - -",140),
-      "Actuator commands":("ESC_PWM_SAFE GND STEER_PWM_SAFE GND",130),
+      "Actuator commands":("ESC_PWM_SAFE - STEER_PWM_SAFE -",130),
       "Drive status":("STOP_OK GND ACT_LATCH_Q ESP_WATCHDOG_TICK",110),
       "Pi serial":("ESP_TX_TO_PI PI_TX_TO_ESP PI_APP_HEARTBEAT GND",120),
       "Pi lifecycle":("PI_PWR_ON_REQ MANUAL_SHUTDOWN PI_PWR_OFF_REQ GND",120),
@@ -186,19 +188,51 @@ def harness(c):
       "Pack charger NTC":("SOL_TS GND - -",90),
       "Pack BMS NTC":("PACK_THERM CELL_N - -",90),
     }
+    # From each external unit's board terminal to its receiver on another board.
+    # A component pin specifies the local trace reached by the solder termination.
+    terminations=[
+        ("MOD2.3V3 MOD2.G MOD2.TX MOD2.RX","MOD1.J1.1 MOD1.J1.22 MOD1.J1.4 MOD1.J1.5"),
+        ("MOD2.PPS MOD2.G - -","MOD1.J1.6 MOD1.J1.22 - -"),
+        ("ESC1.S - M2.S -","R715.2 - R716.2 -"),
+        ("MOD1.J1.11 MOD1.J1.22 MOD1.J3.6 MOD1.J1.10","U703.1 U703.7 U704.5 U701.6"),
+        ("MOD1.J1.8 MOD1.J1.9 MOD1.J1.19 MOD1.J1.22","U901.2 U902.6 U902.3 U901.4"),
+        ("MOD1.J1.16 MOD1.J1.17 MOD1.J3.8 MOD1.J1.22","U1008.3 U1005.5 U1005.10 U1005.7"),
+        ("MOD1.J1.20 MOD1.J3.9 MOD1.J1.18 MOD1.J1.22","U804.6 U802.4 U804.3 U804.4"),
+        ("MOD1.J3.7 MOD1.J3.18 MOD1.J1.1 MOD1.J1.22","U1403.2 U1403.3 U1403.1 U1403.4"),
+        ("MOD1.J3.5 MOD1.J3.16 MOD1.J3.17 MOD1.J1.22","U506.3 U1004.5 R210.1 U506.7"),
+        ("MOD1.J3.4 MOD1.J1.15 MOD1.J1.7 MOD1.J1.12","U904.1 U703.2 U707.2 U707.5"),
+        ("U507.6 U507.4 U507.5 U507.3","U508.1 U508.2 U501.5 U508.7"),
+        ("TH301.1 TH301.2 - -","U401.10 U401.39 - -"),
+        ("TH201.1 TH201.2 - -","U201.16 U201.27 - -"),
+        ("TH101.1 TH101.2 - -","U101.4 U101.1 - -"),
+    ]
+    landing_pins=[];landing_nets=[]
     for i,(name,(pins,length)) in enumerate(groups.items()):
-        # Pack-side connector returns remain on its isolated local island.
-        if name=="Pack BMS NTC":c.assembly="pack-protection"
+        active=["harness","carrier"]
+        isolated=name=="Pack BMS NTC"
+        if isolated:c.assembly="pack-protection"
         pn="1:p 2:p 3:p 4:p"
         n=sum(x!="-" for x in pins.split())
-        plug=c.part("J"+str(1500+i*3),"0430250400",name+" / cable receptacle","",pn,pins,kind="connector",wire_length_mm=length)
-        c.part("J"+str(1501+i*3),"0430200400",name+" / wire plug","",pn,pins,kind="connector",variants=["harness"])
-        c.part("J"+str(1502+i*3),"0430450400",name+" / carrier header",
-               "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal",pn,pins,kind="connector",variants=["carrier"])
-        for j,(mpn,variants) in enumerate((("0430300007",["harness","carrier"]),("0430310007",["harness"]))):
+        front_ends,rear_ends=[v.split() for v in terminations[i]]
+        ends={str(j):{"front":a,"rear":b} for j,(a,b) in enumerate(zip(front_ends,rear_ends),1) if a!="-"}
+        plug=c.part("J"+str(1500+i*3),"0430250400",name+" / cable receptacle","",pn,pins,kind="connector",wire_length_mm=length,wire_ends=ends)
+        c.part("J"+str(1501+i*3),"0430200400",name+" / wire plug","",pn,pins,kind="connector",variants=active if isolated else ["harness"])
+        if not isolated:
+            c.part("J"+str(1502+i*3),"0430450400",name+" / carrier header",
+                   "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal",pn,pins,kind="connector",variants=["carrier"])
+            for j,net in enumerate(pins.split(),1):
+                if net!="-":
+                    landing_pins.append(f"{4*i+j}:W{i+1}_{j}:p")
+                    landing_nets.append(net)
+        for j,(mpn,variants) in enumerate((("0430300007",active),("0430310007",active if isolated else ["harness"]))):
             mechanical(c,"CR"+str(1500+i*2+j),mpn,name+" contacts","contact",quantity=n,variants=variants)
-        mechanical(c,"W"+str(1500+i),"3050 BK005",f"{n} x {length}mm AWG24 harness tails","wire",quantity=n*length,
+        mechanical(c,"W"+str(1500+i),"3050 BK005",f"{n} x {length}mm AWG24 external tails","wire",quantity=n*length,
                    cut_length_mm=n*length,conductor_count=n,per_wire_mm=length)
+        for j,v in enumerate(active):
+            rear_mm=(80,60)[j] if not isolated else 55
+            mechanical(c,"W"+str(1600+i*2+j),"3050 BK005",f"{n} x {rear_mm}mm AWG24 downstream tails","wire",
+                       quantity=n*rear_mm, variants=[v], rear_for=plug, per_wire_mm=rear_mm,
+                       conductor_count=n,cut_length_mm=n*rear_mm)
     c.assembly="physical-interconnect"
     for i,(ref,part,value,kind,q) in enumerate((
         ("MECH2","ENC-REV026","Enclosure, installed CAD material-volume model","enclosure",1),
@@ -216,9 +250,11 @@ def harness(c):
     )):
         mechanical(c,ref,part,value,kind,quantity=q)
     for i,(title,w,h) in enumerate((("PV charger",32,38),("Pack protection",24,33),("Reserve charger",38,44),
-           ("Reserve control / guards",35,38),("Held compute",37,46),("AON stop and bus control",44,54))):
+           ("Reserve control / guards",35,38),("Held compute",37,46),("AON stop and bus control",44,54),("Remote thermal sensor",10,12),("Cell bus sense/ballast lands",16,27))):
         mechanical(c,"PCB"+str(i+1),f"044-PCB-{i+1:02}",title+" bare 4-layer PCB and fitted solder","board_material",
                    board_dimensions_mm=[w,h,1.0],mass_basis="FR4/Cu area and solder. Fitted components billed individually.",
                    assembly_estimate_minutes=[15,35,75],fabrication_batch=5)
     mechanical(c,"MECH14","HARN-SPLICE-044","Harness junction splice backing / insulation","board_material",variants=["harness"])
-    mechanical(c,"MECH15","CARRIER-044-DRAFT","Junction PCB, preliminary 50x65mm","board_material",variants=["carrier"])
+    c.part("MECH15","CARRIER-044-DRAFT","Junction PCB, preliminary 50x65mm / rear wire lands",
+           "Rover:Carrier_Wire_Lands_044"," ".join(landing_pins)," ".join(landing_nets),
+           kind="board_material",variants=["carrier"],fabrication_batch=5)

@@ -197,11 +197,127 @@
 (symbol "GRM188R71C105KA12D_51af1c98_0_1" (polyline (pts (xy -3.81 0) (xy -0.635 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.635 0) (xy 3.81 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -0.635 -2.54) (xy -0.635 2.54)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.635 -2.54) (xy 0.635 2.54)) (stroke (width 0.254) (type default)) (fill (type none))))
 (symbol "GRM188R71C105KA12D_51af1c98_1_1"
 (pin passive line (at -7.62 0 0) (length 3.81) (name "1" (effects (font (size 1.016 1.016)) )) (number "1" (effects (font (size 1.016 1.016)) )))
-(pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) ))))))
+(pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) )))))
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 (text "Pack protection" (at 24.13 17.78 0) (effects (font (size 3.175 3.175)) (justify left)) (uuid 4ca18cbe-0a6f-5e54-86ff-f71092c1b2ce))
 (symbol (lib_id "Rover:BQ28Z610DRZR-R1_95f3a816") (at 100.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 90683786-827f-5149-aa62-cf6c20675970)
 (property "Reference" "U101" (at 100.33 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "2S pack gauge and protector" (at 100.33 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "BQ28Z610DRZR-R1 | 2S pack gauge and protector" (at 100.33 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Rover:TI_DRZ0012A" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "BQ28Z610DRZR-R1" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -262,7 +378,7 @@
 (global_label "PACK_P" (shape bidirectional) (at 110.49 77.47 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid cb108f8e-f8bd-5095-86ad-097c7d09eb7e))
 (symbol (lib_id "Rover:2N7002K-7_ee600118") (at 100.33 92.71 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2c80e30b-af5c-5fb7-a080-3fb29250ac1d)
 (property "Reference" "Q103" (at 100.33 86.36 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Discharge gate assist" (at 100.33 88.9 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "2N7002K-7 | Discharge gate assist" (at 100.33 88.9 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 100.33 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "2N7002K-7" (at 100.33 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -339,6 +455,7 @@
 (global_label "PACK_K_OUT" (shape bidirectional) (at 120.65 161.29 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid a4de6bbf-32da-5000-916c-ea3260ec77da))
 (wire (pts (xy 118.11 165.1) (xy 120.65 165.1)) (stroke (width 0) (type default)) (uuid 4d83ae85-f873-58f2-9e4a-1e30acc928c6))
 (global_label "GND" (shape bidirectional) (at 120.65 165.1 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid a3ecd187-bc59-5fbf-b66b-94e7f0bcb534))
+(symbol (lib_id "power:PWR_FLAG") (at 120.65 165.1 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 0742d609-2244-56e1-9a7e-b968e19da931) (property "Reference" "#FLG0002" (at 120.65 165.1 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 120.65 165.1 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "Protected return hub supplied through 2 mOhm current shunt from raw pack negative." (at 120.65 165.1 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid 80423445-9587-567a-bf60-7315ebedb8b2)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/9e851aa4-ceb7-50a9-b597-73c65d33122d" (reference "#FLG0002") (unit 1)))))
 (symbol (lib_id "Rover:GRM188R71H104KA93D_51af1c98") (at 100.33 184.15 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2a630751-657f-58dd-aa0b-fcb8b2cdafc3)
 (property "Reference" "C110" (at 100.33 177.8 0) (effects (font (size 1.27 1.27)) ))
 (property "Value" "100nF" (at 100.33 180.34 0) (effects (font (size 1.27 1.27)) ))
@@ -355,7 +472,7 @@
 (global_label "CELL_N" (shape bidirectional) (at 110.49 184.15 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid b08ecd48-aa86-508b-97c3-78ba6391a1d8))
 (symbol (lib_id "Rover:MM3Z5V6C_09cfb0e4") (at 100.33 199.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2f543aac-e3bd-505d-bf04-5ad7a9645469)
 (property "Reference" "D112" (at 100.33 193.04 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "5.6V bus clamp" (at 100.33 195.58 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "MM3Z5V6C | 5.6V bus clamp" (at 100.33 195.58 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Diode_SMD:D_SOD-323" (at 100.33 199.39 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 199.39 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "MM3Z5V6C" (at 100.33 199.39 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -369,7 +486,7 @@
 (global_label "GND" (shape bidirectional) (at 110.49 199.39 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 10959778-7e72-59c6-966a-f241e17b89db))
 (symbol (lib_id "Rover:MM3Z5V6C_09cfb0e4") (at 100.33 214.63 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 21d615e8-747d-5573-99b5-346bcafba120)
 (property "Reference" "D114" (at 100.33 208.28 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "5.6V bus clamp" (at 100.33 210.82 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "MM3Z5V6C | 5.6V bus clamp" (at 100.33 210.82 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Diode_SMD:D_SOD-323" (at 100.33 214.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 214.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "MM3Z5V6C" (at 100.33 214.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -397,7 +514,7 @@
 (global_label "PACK_FUSED" (shape bidirectional) (at 300.99 35.56 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 2d35af66-9803-5df3-be94-770e05dcb6d0))
 (symbol (lib_id "Rover:CSD17581Q3A_0f10d755") (at 290.83 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid dcde3ca3-a8c3-53c2-8b0e-07e9c6eea898)
 (property "Reference" "Q102" (at 290.83 44.45 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "N-MOSFET" (at 290.83 46.99 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "CSD17581Q3A | N-MOSFET" (at 290.83 46.99 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Rover:TI_DNH0008A" (at 290.83 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "CSD17581Q3A" (at 290.83 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -414,6 +531,7 @@
 (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/9e851aa4-ceb7-50a9-b597-73c65d33122d" (reference "Q102") (unit 1)))))
 (wire (pts (xy 273.05 50.8) (xy 270.51 50.8)) (stroke (width 0) (type default)) (uuid 71ce2424-e285-5b18-b8f8-28a7e63e2647))
 (global_label "PACK_P" (shape bidirectional) (at 270.51 50.8 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid 6543a1a8-1e32-5b28-ad9d-b85ce831d626))
+(symbol (lib_id "power:PWR_FLAG") (at 270.51 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f0df4355-59c8-59b6-b8fa-2dce59b951c6) (property "Reference" "#FLG0016" (at 270.51 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 270.51 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "Shared battery after fuse and both BMS high-side safety switches; solar charging otherwise physically inhibited." (at 270.51 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid 98cb7399-670f-5073-b87a-ded6fbad8623)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/9e851aa4-ceb7-50a9-b597-73c65d33122d" (reference "#FLG0016") (unit 1)))))
 (wire (pts (xy 273.05 54.61) (xy 270.51 54.61)) (stroke (width 0) (type default)) (uuid 8b99429f-7b85-5df1-b878-45386030519e))
 (global_label "PACK_P" (shape bidirectional) (at 270.51 54.61 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid 74a2abba-1af4-5b89-b2b7-3c47a5a79a38))
 (wire (pts (xy 273.05 58.42) (xy 270.51 58.42)) (stroke (width 0) (type default)) (uuid d6a021a7-46b8-5e6f-bb20-9d17fc9ccb94))
@@ -572,7 +690,7 @@
 (global_label "CELL_N" (shape bidirectional) (at 300.99 222.25 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid e971f866-97f5-5d17-bc16-cbd1dbb7c1d7))
 (symbol (lib_id "Rover:CSD17581Q3A_0f10d755") (at 481.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 46347f61-093f-5f9d-ab61-0a943c31d57d)
 (property "Reference" "Q101" (at 481.33 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "N-MOSFET" (at 481.33 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "CSD17581Q3A | N-MOSFET" (at 481.33 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Rover:TI_DNH0008A" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "CSD17581Q3A" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -645,6 +763,7 @@
 (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/9e851aa4-ceb7-50a9-b597-73c65d33122d" (reference "R106") (unit 1)))))
 (wire (pts (xy 473.71 100.33) (xy 471.17 100.33)) (stroke (width 0) (type default)) (uuid 1d56d9df-65a2-5334-a5e8-fb3afab8b8c4))
 (global_label "PACK_SENSE" (shape bidirectional) (at 471.17 100.33 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid 733c8871-8f91-5f52-8695-e7d42d85c9e1))
+(symbol (lib_id "power:PWR_FLAG") (at 471.17 100.33 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 936f2116-00a0-53f9-b80d-e9c6a567aaa3) (property "Reference" "#FLG0003" (at 471.17 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 471.17 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "BQ28 PACK analog power/sense supplied from PACK_P through 10 ohms." (at 471.17 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid b9aa2003-43cf-5e67-8f27-590ee035352f)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/9e851aa4-ceb7-50a9-b597-73c65d33122d" (reference "#FLG0003") (unit 1)))))
 (wire (pts (xy 488.95 100.33) (xy 491.49 100.33)) (stroke (width 0) (type default)) (uuid c8e2ee8e-d2b2-58e6-8262-3fb65f615c79))
 (global_label "PACK_P" (shape bidirectional) (at 491.49 100.33 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 678990e7-f57c-5a6a-8dea-513ddc529431))
 (symbol (lib_id "Rover:GRM188R71C105KA12D_51af1c98") (at 481.33 115.57 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid b21d3e92-5697-58a8-8e44-a5cf7a3b4f7f)

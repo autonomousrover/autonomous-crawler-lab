@@ -223,11 +223,127 @@
 (symbol "GRM32ER71C226KE18L_51af1c98_0_1" (polyline (pts (xy -3.81 0) (xy -0.635 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.635 0) (xy 3.81 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -0.635 -2.54) (xy -0.635 2.54)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.635 -2.54) (xy 0.635 2.54)) (stroke (width 0.254) (type default)) (fill (type none))))
 (symbol "GRM32ER71C226KE18L_51af1c98_1_1"
 (pin passive line (at -7.62 0 0) (length 3.81) (name "1" (effects (font (size 1.016 1.016)) )) (number "1" (effects (font (size 1.016 1.016)) )))
-(pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) ))))))
+(pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) )))))
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 (text "Reserve charger" (at 24.13 17.78 0) (effects (font (size 3.175 3.175)) (justify left)) (uuid c00771df-d431-54e2-81ba-a62f4c48b18c))
 (symbol (lib_id "Rover:LTC3350EUHF_PBF_a8f21883") (at 100.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid c58426cd-a80e-5078-ad1c-8709c61eaf73)
 (property "Reference" "U401" (at 100.33 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Charger only / 2S stack monitor" (at 100.33 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "LTC3350EUHF#PBF | Charger only / 2S stack monitor" (at 100.33 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_DFN_QFN:WQFN-38-1EP_5x7mm_P0.5mm_EP3.15x5.15mm" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "LTC3350EUHF#PBF" (at 100.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -433,7 +549,7 @@
 (global_label "CFN" (shape bidirectional) (at 110.49 203.2 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 0990b20b-b27e-539c-a2ff-33f0931b9ba7))
 (symbol (lib_id "Rover:SIS438DN-T1-GE3_63c7146c") (at 290.83 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f330f796-21f7-5572-acb2-4f4aaa0a54bb)
 (property "Reference" "Q401" (at 290.83 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "N-MOSFET" (at 290.83 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "SIS438DN-T1-GE3 | N-MOSFET" (at 290.83 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_SO:Vishay_PowerPAK_1212-8_Single" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "SIS438DN-T1-GE3" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -454,9 +570,10 @@
 (global_label "INFET" (shape bidirectional) (at 311.15 35.56 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 1d1951aa-441e-5aab-be80-7e46cf43aa9f))
 (wire (pts (xy 308.61 39.37) (xy 311.15 39.37)) (stroke (width 0) (type default)) (uuid ae4d8e3d-549f-5914-8d5b-e72e44b94d8b))
 (global_label "CBUCK_PRE" (shape bidirectional) (at 311.15 39.37 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid bdf4e3aa-9e84-516b-989e-37f1cd7013ff))
+(symbol (lib_id "power:PWR_FLAG") (at 311.15 39.37 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 76faa09e-0679-5734-aab6-121dc1f5f63f) (property "Reference" "#FLG0010" (at 311.15 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 311.15 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "Ideal-diode MOSFET drain; SYS_COMPUTE can cold-bias charger through the body diode." (at 311.15 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid 38974518-d26f-516a-867e-5e120ed50bac)) (instances (project "rover-harness" (path "/554c462e-0330-5d34-8215-0ad9a2eaae82/2ae4789c-e7dd-5569-bee7-11e71d318e89" (reference "#FLG0010") (unit 1)))))
 (symbol (lib_id "Rover:BSZ060NE2LSATMA1_0f10d755") (at 290.83 62.23 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 79e773c8-18f0-562c-8b7d-e5dce5106270)
 (property "Reference" "Q403" (at 290.83 55.88 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "N-MOSFET" (at 290.83 58.42 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "BSZ060NE2LSATMA1 | N-MOSFET" (at 290.83 58.42 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Rover:Infineon_TSDSON8" (at 290.83 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "BSZ060NE2LSATMA1" (at 290.83 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -617,7 +734,7 @@
 (global_label "CBUCK_IN" (shape bidirectional) (at 491.49 35.56 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 2aeb1f97-876c-51c4-bd8f-509b64ec6385))
 (symbol (lib_id "Rover:BSZ060NE2LSATMA1_0f10d755") (at 481.33 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid c8b5d29b-c029-50ca-8b4d-1356482d3e29)
 (property "Reference" "Q402" (at 481.33 44.45 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "N-MOSFET" (at 481.33 46.99 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "BSZ060NE2LSATMA1 | N-MOSFET" (at 481.33 46.99 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Rover:Infineon_TSDSON8" (at 481.33 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "BSZ060NE2LSATMA1" (at 481.33 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -652,7 +769,7 @@
 (global_label "CBUCK_IN" (shape bidirectional) (at 501.65 62.23 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 7ba54c6a-e66c-5755-9d8f-dc839d745511))
 (symbol (lib_id "Rover:1N4448HWT-7_09cfb0e4") (at 481.33 85.09 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 12623503-4518-51c3-86a8-5b7e5d1a6bc1)
 (property "Reference" "D401" (at 481.33 78.74 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Bootstrap diode" (at 481.33 81.28 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "1N4448HWT-7 | Bootstrap diode" (at 481.33 81.28 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Diode_SMD:D_SOD-523" (at 481.33 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "1N4448HWT-7" (at 481.33 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -662,6 +779,7 @@
 (instances (project "rover-harness" (path "/554c462e-0330-5d34-8215-0ad9a2eaae82/2ae4789c-e7dd-5569-bee7-11e71d318e89" (reference "D401") (unit 1)))))
 (wire (pts (xy 473.71 85.09) (xy 471.17 85.09)) (stroke (width 0) (type default)) (uuid fd33c7bd-a753-5ff3-b564-8fc12d15f33b))
 (global_label "BST" (shape bidirectional) (at 471.17 85.09 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid ab1edc9c-7745-515d-b3ba-5564bbae1e13))
+(symbol (lib_id "power:PWR_FLAG") (at 471.17 85.09 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid dfd6f12a-e866-5198-b8bd-0a6231bff6d9) (property "Reference" "#FLG0009" (at 471.17 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 471.17 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "Charge from DRVCC through D401 to BST, local bootstrap capacitor returns to RES_SW." (at 471.17 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid 479415f5-c281-53cd-86a4-44352b15a41e)) (instances (project "rover-harness" (path "/554c462e-0330-5d34-8215-0ad9a2eaae82/2ae4789c-e7dd-5569-bee7-11e71d318e89" (reference "#FLG0009") (unit 1)))))
 (wire (pts (xy 488.95 85.09) (xy 491.49 85.09)) (stroke (width 0) (type default)) (uuid 3335bc79-3276-5997-86cc-240eb2e14eac))
 (global_label "INTVCC" (shape bidirectional) (at 491.49 85.09 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 25a72c3e-6a75-587c-8455-46eeac0332bb))
 (symbol (lib_id "Rover:WSL2010R1600FEA_51af1c98") (at 481.33 100.33 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid aa89a8b6-2b63-58f2-869f-65ebeaa880bd)

@@ -11,33 +11,158 @@
   },
   "normal_power": "Installed power is P126 plus one protected 2S pack. Both ESP USB jacks, Pi USB data/HDMI, debug adapters and charger/evaluation adapters empty. All engineering charge eligibility conditions evaluated with the physical pack-charge link open.",
   "service_modes": [
-    {"mode":"ESP bench USB", "connected":"one USB cable to either ESP service jack", "disconnect_first":"unmate ESP 5V header feed, isolate vehicle harness including UART/GPIO, disconnect drive power and PV", "power_source":"single USB host"},
-    {"mode":"ESP UART", "connected":"RX, TX and signal return; use a powered-off-safe 3.3V adapter", "disconnect_first":"remove both USB cables, isolate actuator energy; no adapter VCC connection", "power_source":"vehicle logic only"},
-    {"mode":"Pi USB / HDMI", "connected":"one isolated Pi bench configuration", "disconnect_first":"unmate PWRIN and Pi lifecycle header; remove CSI before independent powering; never power Pi through OTG while vehicle eFuse is attached", "power_source":"single bench source"},
-    {"mode":"Pack gauge setup", "connected":"isolated gauge programming interface", "disconnect_first":"disconnect installed charger, ESP bus and chassis. No grounded probe may bridge CELL_N and GND or bypass FETs", "power_source":"qualified standalone pack fixture"}
+    {
+      "mode": "ESP bench USB",
+      "connected": "one USB cable to either ESP service jack",
+      "disconnect_first": "unmate ESP 5V header feed, isolate vehicle harness including UART/GPIO, disconnect drive power and PV",
+      "power_source": "single USB host"
+    },
+    {
+      "mode": "ESP UART",
+      "connected": "RX, TX and signal return; use a powered-off-safe 3.3V adapter",
+      "disconnect_first": "remove both USB cables, isolate actuator energy; no adapter VCC connection",
+      "power_source": "vehicle logic only"
+    },
+    {
+      "mode": "Pi USB / HDMI",
+      "connected": "one isolated Pi bench configuration",
+      "disconnect_first": "unmate PWRIN and Pi lifecycle header; remove CSI before independent powering; never power Pi through OTG while vehicle eFuse is attached",
+      "power_source": "single bench source"
+    },
+    {
+      "mode": "Pack gauge setup",
+      "connected": "isolated gauge programming interface",
+      "disconnect_first": "disconnect installed charger, ESP bus and chassis. No grounded probe may bridge CELL_N and GND or bypass FETs",
+      "power_source": "qualified standalone pack fixture"
+    }
   ],
   "high_current_cut_schedule_mm": [
-    ["fused pack branch / stop", "F1102.2","SW701.11",160],
-    ["stop / ESC positive","SW701.12","ESC1.B+",170],
-    ["ESC negative","ESC1.B-","R109.4",190],
-    ["main positive","J1104.+","F101.1",55],
-    ["main return","J1104.-","R109.1",55],
-    ["protected battery to charger","Q102.1","U201.22",115],
-    ["charger return","R109.4","U201.27",115],
-    ["SYS feed to logic","U201.25","F701.1",95],
-    ["logic return","U706.GND","R109.4",95],
-    ["SYS feed to reserve","U201.25","F1103.1",125],
-    ["reserve return","U401.39","R109.4",125],
-    ["bank output","R301.4","U601.2",80],
-    ["bank return","C305.2","U601.12",80],
-    ["held supply to compute","U602.7","R801.1",70],
-    ["compute return","U802.8","U602.10",70],
-    ["Pi power pigtail","U802.6","J1303.1",115],
-    ["Pi power return","U802.8","J1303.5",115],
-    ["motor A","ESC1.M+","M1.A",140],
-    ["motor B","ESC1.M-","M1.B",140],
-    ["servo BEC positive","ESC1.V","M2.V",145],
-    ["servo BEC return","ESC1.R","M2.R",145]
+    [
+      "fused pack branch / stop",
+      "F1102.2",
+      "SW701.11",
+      160
+    ],
+    [
+      "stop / ESC positive",
+      "SW701.12",
+      "ESC1.B+",
+      170
+    ],
+    [
+      "ESC negative",
+      "ESC1.B-",
+      "R109.4",
+      190
+    ],
+    [
+      "main positive",
+      "J1104.+",
+      "F101.1",
+      55
+    ],
+    [
+      "main return",
+      "J1104.-",
+      "R109.1",
+      55
+    ],
+    [
+      "protected battery to charger",
+      "Q102.1",
+      "U201.22",
+      115
+    ],
+    [
+      "charger return",
+      "R109.4",
+      "U201.27",
+      115
+    ],
+    [
+      "SYS feed to logic",
+      "U201.25",
+      "F701.1",
+      95
+    ],
+    [
+      "logic return",
+      "U706.GND",
+      "R109.4",
+      95
+    ],
+    [
+      "SYS feed to reserve",
+      "U201.25",
+      "F1103.1",
+      125
+    ],
+    [
+      "reserve return",
+      "U401.39",
+      "R109.4",
+      125
+    ],
+    [
+      "bank output",
+      "R301.4",
+      "U601.2",
+      80
+    ],
+    [
+      "bank return",
+      "C305.2",
+      "U601.12",
+      80
+    ],
+    [
+      "held supply to compute",
+      "U602.7",
+      "R801.1",
+      70
+    ],
+    [
+      "compute return",
+      "U802.8",
+      "U602.10",
+      70
+    ],
+    [
+      "Pi power pigtail",
+      "U802.6",
+      "J1303.1",
+      115
+    ],
+    [
+      "Pi power return",
+      "U802.8",
+      "J1303.5",
+      115
+    ],
+    [
+      "motor A",
+      "ESC1.M+",
+      "M1.A",
+      140
+    ],
+    [
+      "motor B",
+      "ESC1.M-",
+      "M1.B",
+      140
+    ],
+    [
+      "servo BEC positive",
+      "ESC1.V",
+      "M2.V",
+      145
+    ],
+    [
+      "servo BEC return",
+      "ESC1.R",
+      "M2.R",
+      145
+    ]
   ],
   "physical_design_envelope": {
     "logic_signal": "3.3V logic (except 5V actuator output and 6V BEC). 24AWG stranded. Micro-Fit male/female and keyed shell use the same cavity numbering as viewed from the specified mating face. Mark each shell and check pin-1 continuity before mating.",
@@ -47,9 +172,14 @@
     "temperature": "TMP390 local 4.7k pull-ups attach at sensor VDD. Each receiving input has its own 47k pulldown. Disconnecting the module or sensor VDD inhibits charge. A broken ground with intact supply or an output short-to-supply requires separate detection or isolation; no single-fault qualification.",
     "reserve_ready": "U1003 threshold 0.405*(1+110k/10k)=4.86V nominal. At 12.6F aged, 4.0V endpoint and 75% efficiency gives about 36J before wiring/ESR. U1011 nominal timeout 2^21 * (237k / 50k) us = 9.94 s. These margins require the real workload and tolerances. Health and config clock require current, group, temperature and C/ESR readback before boot; withhold during learning. U1002 SYS threshold ~6.08V. TPS2121 ST high can mean IN1 or Hi-Z; SYS_GOOD and converter PG qualify boot.",
     "reserve_actions": "Bank low only inhibits starting. Main loss, GPIO11 or GPIO40 with Pi on sets held pending. Pending drops data OE and sinks BCM17. A low baseline and a new BCM26 rising edge with power-good can complete the same cycle; stale high cannot. 9.94s independent deadline overrides absence of completion. Lower 5V/3V3 held brownout resets power/control. Confirm asynchronous setup/hold, PG delay, failure cause capture, eFuse retries and rail decay on the bench.",
-    "reserve_config": "Write 2S readback num_caps=1, vshunt nominal ~2.56V at 183.5uV/LSB, verify full-scale target, alerts, pack health and GPI settings at each POR. Nominal 250mA set by 160mΩ parallel 640mΩ. 200mA input limit by independent 160mΩ. INA226 0x41 measures common terminal current; LTC3350 0x09 measures the distinct charge branch. Pi meter 0x40. Enable C/ESR only on healthy main with startup eligibility withdrawn. Retain failed zero-bank manager case for the superseded BQ33100.",
+    "reserve_config": "Write 2S readback num_caps=1, vshunt nominal ~2.56V at 183.5uV/LSB, verify full-scale target, alerts, pack health and GPI settings at each POR. Nominal 250mA set by 160m\u03a9 parallel 640m\u03a9. 200mA input limit by independent 160m\u03a9. INA226 0x41 measures common terminal current; LTC3350 0x09 measures the distinct charge branch. Pi meter 0x40. Enable C/ESR only on healthy main with startup eligibility withdrawn. Retain failed zero-bank manager case for the superseded BQ33100.",
     "charger_config": "BQ25798 host 7-bit 0x6B. Program and verify 2S 1.5MHz, ICHG <=370mA programmed example, 0.875 VOC MPPT, VREG, SYS_MIN, precharge/termination, IINDPM, timer, EN_MPPT and no OTG/backup at each reset. Raw pack limits unresolved; JP201 open blocks charging when defaults return. BQ28Z610-R1 2S image and independent overvoltage/current/temperature settings, chemistry, capacity and calibration require actual pack approval.",
     "pi_overlay": "Pi service image requires active-low gpio-shutdown on BCM17, active-high gpio-poweroff on BCM26 with distinct fresh low baseline, and application heartbeat on BCM27. Freeze and test exact kernel/overlay behavior before enabling. A timeout is an unclean power cut.",
-    "assembly": "Estimated skilled labor per custom power PCB is listed in the model in minutes. Material price ranges exclude those labor costs, freight, tax, tariff, stencil and tooling unless listed separately."
+    "assembly": "Estimated skilled labor per custom power PCB is listed in the model in minutes. Material price ranges exclude those labor costs, freight, tax, tariff, stencil and tooling unless listed separately.",
+    "converter_cutoff": "TI TPS63070 Rev B electrical characteristics p6: EN falling 0.67/0.70/0.73 V, rising 0.77/0.8/0.83 V. R610/R611 47.5k/10k, 0.1%, nominal 4.025V falling, 4.60V restarting at loaded MUX_OUT. Using resistor and threshold extrema plus 0.2uA input term gives approx 3.84\u20134.22V falling and 4.41\u20134.79V rising. Main recovery can repower held bias, but a new qualified GPIO10 edge must still be required. Test ripple/ESR rebound, repeated converter starts and reservoir drain after Pi cutoff. Source: https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+    "deadline_bound": "LTC6994-1 Rev C Table 1 DIVCODE7: 2^21 * 237k/50k microseconds = 9.9405s nominal. At 6W that is 59.64J. At 4.86V ready, 4.025V cutoff, 12.6F aged and 75% efficiency the ideal usable energy is 35.05J before ESR/standby. A full-timeout 6W case fails; unloaded capacitor voltage is an optimistic starting condition. Actual task shutdown latency, register retention, tolerance endpoints, slow input fall, and low temperature remain gates.",
+    "interconnect": "Three cavity groups distinguish chassis wiring: J1500 through J1538 are central signal branch positions off the 20AWG power harness; J1539/J1540 only join the raw-pack thermistor locally in both populations. Each populated central cavity gets a front and rear AWG24 lead. Harness male crimps reach solder terminations by 80mm tails; carrier male PCB headers connect to numbered integral MECH15 wire lands via traces, then 60mm tails to the same terminations. Local pack thermistor tails remain 55mm both ways on receiving side. These are engineering lengths, not measured. Land number=4*(group index starting from 0)+cavity. Solder and mechanically relieve wire at a board land on the named component net; never tack cable onto an IC pin. Dedicated 20AWG returns carry actuator current. Separate signals share an existing reference connection; no independent small-wire ESC battery return is installed.",
+    "boundary_wires": "PCB1 solar; PCB2 pack protection; PCB3 reserve LTC3350, metering and bank fuse/shunt; PCB4 independent inhibit; PCB5 mux/converter, Pi switch/isolation and held logic; PCB6 AON, actuator logic and monitoring bus. U507 and its four set/bias resistors and bypass move together on the remote thermal-sensor mount. Bank ballast and initial OV-divider resistors mount at the eight-cell bus to current-limit the external sense conductors. W1820 and W1824 enumerate the remaining point-to-point soldered board connections. Lengths use the study station coordinates, 30% dress slack and 25mm service allowance, rounded up to 5mm. Component pin IDs identify the copper net at an equipped board land. Six fabrication allowances include connectorless wire lands and their solder. Ground branch endpoints share the protected hub; board returns require validated copper, Kelvin routing and current sharing.",
+    "tolerance_energy": "Optimistic 35.05J at nominal thresholds. With 0.405V adjustable supervisor at -1.5% and 1% 110k/10k divider extrema, low ready can be ~4.70V; 4.22V high cutoff then gives ~20.2J at 12.6F and 75%, below 30J for even a 5s/6W shutdown. Charge target low bound (316k/100k 0.1% and ADI reference 1.176V) ~4.88V, while a +1.5% supervisor and 1% divider can require ~5.02V, so boot readiness can be unreachable. The pack stays charge-inhibited. Demonstrate timing/readiness across correlated tolerances, load, ESR and temperature before use."
   }
 }

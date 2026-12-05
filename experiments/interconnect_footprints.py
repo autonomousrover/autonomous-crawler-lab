@@ -37,6 +37,18 @@ def lands():
 
 def write_library(folder:Path):
     folder.mkdir(parents=True,exist_ok=True)
+    # Integral rear wire holes, keyed to the 13 central carrier headers.
+    # The isolated raw pack NTC remains on its local cable pair.
+    carrier=['(footprint "Carrier_Wire_Lands_044" (version 20240108) (generator "rover_interconnect") (layer "F.Cu")',
+             '(descr "Integral carrier wire lands. Pin (4*group + cavity), 1mm drill for stripped AWG24.") (attr exclude_from_bom)']
+    unused={7,8,10,12,47,48,51,52}
+    for n in range(1,53):
+        if n in unused: continue
+        group,cavity=divmod(n-1,4)
+        x=(group//7)*15.24+cavity*2.54; y=(group%7)*5.08
+        shape="rect" if cavity==0 else "circle"
+        carrier.append(f'(pad "{n}" thru_hole {shape} (at {x:.2f} {y:.2f}) (size 1.85 1.85) (drill 1) (layers "*.Cu" "*.Mask"))')
+    (folder/"Carrier_Wire_Lands_044.kicad_mod").write_text("\n".join(carrier+[')'])+"\n")
     for name,(source,w,h,pads) in lands().items():
         lines=[f'(footprint "{name}" (version 20240108) (generator "rover_interconnect") (layer "F.Cu")',
                f'(descr "{source}") (attr smd)',

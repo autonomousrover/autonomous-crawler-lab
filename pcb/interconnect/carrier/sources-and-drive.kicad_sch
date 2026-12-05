@@ -169,7 +169,123 @@
 (symbol "0451003.MRL_51af1c98_0_1" (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))) (polyline (pts (xy -3.81 0) (xy 3.81 0)) (stroke (width 0.254) (type default)) (fill (type none))))
 (symbol "0451003.MRL_51af1c98_1_1"
 (pin passive line (at -7.62 0 0) (length 3.81) (name "1" (effects (font (size 1.016 1.016)) )) (number "1" (effects (font (size 1.016 1.016)) )))
-(pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) ))))))
+(pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) )))))
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 (text "Sources and drive" (at 24.13 17.78 0) (effects (font (size 3.175 3.175)) (justify left)) (uuid b3f6a8dc-1b83-51ad-b7f0-560374f7cf31))
 (symbol (lib_id "Rover:P126_bda61191") (at 100.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 3f1a6d76-3027-55c4-a5de-d6f10eade37e)
 (property "Reference" "PV1" (at 100.33 29.21 0) (effects (font (size 1.27 1.27)) ))
@@ -187,7 +303,7 @@
 (global_label "GND" (shape bidirectional) (at 120.65 35.56 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 19172cfb-578b-5ada-9f88-e4bee1bda3ff))
 (symbol (lib_id "Rover:7201SYZQE_2a245946") (at 100.33 54.61 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 4a1306af-b3d4-58a5-acde-b55580543596)
 (property "Reference" "SW1101" (at 100.33 48.26 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "PV disconnect, DPDT pole A (throw 3 open)" (at 100.33 50.8 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "7201SYZQE | PV disconnect, DPDT pole A (throw 3 open)" (at 100.33 50.8 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 100.33 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "7201SYZQE" (at 100.33 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -209,7 +325,7 @@
 (no_connect (at 118.11 62.23) (uuid f56ed95c-aa3d-569c-add2-dc94a6babc67))
 (symbol (lib_id "Rover:XT60-M_b2ef1efe") (at 100.33 81.28 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 3265e0e6-48ef-5694-b3b9-70f0134ef644)
 (property "Reference" "J1104" (at 100.33 74.93 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Main mating service disconnect" (at 100.33 77.47 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "XT60-M | Main mating service disconnect" (at 100.33 77.47 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 100.33 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "XT60-M" (at 100.33 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -223,7 +339,7 @@
 (global_label "CELL_N" (shape bidirectional) (at 120.65 81.28 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid de2c4a6f-d4ce-5aa6-b0c9-ffd1a302ac23))
 (symbol (lib_id "Rover:MB100-G2_f5c86c2b") (at 100.33 100.33 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid c7615af7-10eb-5fe3-8865-b0d67dec18db)
 (property "Reference" "ESC1" (at 100.33 93.98 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Brushed motor ESC / 6V BEC setting" (at 100.33 96.52 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "MB100-G2 | Brushed motor ESC / 6V BEC setting" (at 100.33 96.52 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 100.33 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "MB100-G2" (at 100.33 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -252,7 +368,7 @@
 (global_label "GND" (shape bidirectional) (at 120.65 107.95 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid e1b846c8-dc57-57f9-ae8d-9df7a824947b))
 (symbol (lib_id "Rover:M3511_6a301121") (at 290.83 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid e0c60ae8-44eb-5711-8950-49c093ed3420)
 (property "Reference" "J1101" (at 290.83 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Factory panel plug" (at 290.83 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "M3511 | Factory panel plug" (at 290.83 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "M3511" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -278,9 +394,10 @@
 (global_label "PV_ISOLATED" (shape bidirectional) (at 280.67 54.61 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid 732f3265-f4e0-5638-8a2d-b944c7d93d72))
 (wire (pts (xy 298.45 54.61) (xy 300.99 54.61)) (stroke (width 0) (type default)) (uuid 67ac984b-4df6-528d-9a76-5581ac43fda7))
 (global_label "PV_FUSED" (shape bidirectional) (at 300.99 54.61 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 25dc3a87-50fe-58dd-9f98-c8c6978981e0))
+(symbol (lib_id "power:PWR_FLAG") (at 300.99 54.61 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 7222161d-530a-5748-ad90-220c65087752) (property "Reference" "#FLG0007" (at 300.99 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 300.99 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "P126 through disconnect and adjacent PV fuse." (at 300.99 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid 668e1900-181a-5d6f-8101-4bceffd4871c)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/a463f0d1-ad24-50ac-a876-888b3ab83457" (reference "#FLG0007") (unit 1)))))
 (symbol (lib_id "Rover:XT60-F_b2ef1efe") (at 290.83 69.85 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 0d75052a-1519-50d7-9636-73104708bf8b)
 (property "Reference" "J1103" (at 290.83 63.5 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Supplied pack power connector" (at 290.83 66.04 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "XT60-F | Supplied pack power connector" (at 290.83 66.04 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 290.83 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "XT60-F" (at 290.83 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -325,7 +442,7 @@
 (global_label "GND" (shape bidirectional) (at 311.15 107.95 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid a4afdf78-a0d6-5d38-9cc7-3581194ba16e))
 (symbol (lib_id "Rover:10-02875_6a301121") (at 481.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 18ada883-3c55-5380-9827-ca6f3607790d)
 (property "Reference" "J1102" (at 481.33 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Mating 305 mm barrel jack pigtail" (at 481.33 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "10-02875 | Mating 305 mm barrel jack pigtail" (at 481.33 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "10-02875" (at 481.33 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -339,7 +456,7 @@
 (global_label "GND" (shape bidirectional) (at 501.65 35.56 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 0dbb4966-a2fa-514e-9b6c-3a3e3d30c43a))
 (symbol (lib_id "Rover:GEA222S60X76GT_bf387bdd") (at 481.33 54.61 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 5e1879e2-48c2-5d38-b2c0-75fd99853789)
 (property "Reference" "BT1" (at 481.33 48.26 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "2S1P pack / main and provisional balance inter…" (at 481.33 50.8 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "2S1P pack / main and provisional balance interface" (at 481.33 50.8 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "" (at 481.33 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "GEA222S60X76GT" (at 481.33 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -355,6 +472,7 @@
 (global_label "CELL_P" (shape bidirectional) (at 461.01 54.61 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid b9858cee-6370-5df4-94ea-410aabfe1ab0))
 (wire (pts (xy 463.55 58.42) (xy 461.01 58.42)) (stroke (width 0) (type default)) (uuid 63e517c6-5acd-5735-902c-201726f49112))
 (global_label "CELL_N" (shape bidirectional) (at 461.01 58.42 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid 9aeb7924-1778-541e-b32e-bcaeae2ae633))
+(symbol (lib_id "power:PWR_FLAG") (at 461.01 58.42 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f3e12745-51d0-51f8-ad53-d8728884be8f) (property "Reference" "#FLG0001" (at 461.01 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 461.01 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "Raw pack negative reference on main connector, isolated from protected return except the shunt." (at 461.01 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid c444d7da-040c-5272-9645-00973634c16d)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/a463f0d1-ad24-50ac-a876-888b3ab83457" (reference "#FLG0001") (unit 1)))))
 (wire (pts (xy 463.55 62.23) (xy 461.01 62.23)) (stroke (width 0) (type default)) (uuid 27d31c9b-0915-5e40-a24d-3f2907f5be58))
 (global_label "CELL_N" (shape bidirectional) (at 461.01 62.23 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid e7283ee3-7ba4-51aa-b09f-439ee8bf2792))
 (wire (pts (xy 499.11 54.61) (xy 501.65 54.61)) (stroke (width 0) (type default)) (uuid 7df8b34f-07d8-5bd5-b367-8d202e4b68b5))
@@ -364,7 +482,7 @@
 (no_connect (at 499.11 62.23) (uuid 432581af-ecc9-5418-bdfc-45431d3cfca9))
 (symbol (lib_id "Rover:B3B-XH-A_LF_SN__5cd7a864") (at 481.33 81.28 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 76f05eef-321a-50a9-aee5-1777fd3b122f)
 (property "Reference" "J1105" (at 481.33 74.93 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Provisional G-Tech 3-contact receiver; ID unused" (at 481.33 77.47 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "B3B-XH-A(LF)(SN) | Provisional G-Tech 3-contact receiver; ID unused" (at 481.33 77.47 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" (at 481.33 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "B3B-XH-A(LF)(SN)" (at 481.33 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -407,4 +525,5 @@
 (global_label "SYS" (shape bidirectional) (at 471.17 119.38 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid 4075bcdc-7b45-5c65-a397-6794013a2d02))
 (wire (pts (xy 488.95 119.38) (xy 491.49 119.38)) (stroke (width 0) (type default)) (uuid 2b9fce5f-7448-5f61-be08-f7d75ee12335))
 (global_label "SYS_COMPUTE" (shape bidirectional) (at 491.49 119.38 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 50827566-32a2-5919-88ab-3e5315e33258))
+(symbol (lib_id "power:PWR_FLAG") (at 491.49 119.38 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 96f10d49-2976-571b-b3f5-95a9c6a5ad40) (property "Reference" "#FLG0011" (at 491.49 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 491.49 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "Protected charger SYS through dedicated 3 A branch fuse." (at 491.49 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid fa8a3447-aad8-586d-95ff-24d8596bc4ee)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/a463f0d1-ad24-50ac-a876-888b3ab83457" (reference "#FLG0011") (unit 1)))))
 (embedded_fonts no))

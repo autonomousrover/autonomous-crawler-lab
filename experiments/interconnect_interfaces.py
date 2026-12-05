@@ -45,7 +45,7 @@ for path,original in (("esp-to-pi","pi-uart"),("pi-to-esp","pi-uart"),("request"
 
 EXTRA={
  "panel-m3511-mate":"J1101 J1102", "pack-main-mate":"J1103 J1104",
- "gnss-sma-mate":"J1201 J1202 W1201", "gnss-antenna-bias":"W1201",
+ "gnss-sma-mate":"J1201 J1202 W1201 J1203", "gnss-antenna-bias":"W1201",
  "csi-camera-link":"W1301","pi-pwr-in":"J1303",
  "service-source-exclusion":"J1401 J1402 J1403 J1404",
  "vehicle-harness-interfaces":"J1500 J1503",

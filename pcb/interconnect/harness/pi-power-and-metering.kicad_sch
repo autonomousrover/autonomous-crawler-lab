@@ -215,7 +215,123 @@
 (pin input line (at 17.78 0 180) (length 3.81) (name "A2" (effects (font (size 1.016 1.016)) )) (number "5" (effects (font (size 1.016 1.016)) )))
 (pin tri_state line (at 17.78 -3.81 180) (length 3.81) (name "Y1" (effects (font (size 1.016 1.016)) )) (number "6" (effects (font (size 1.016 1.016)) )))
 (pin input line (at 17.78 -7.62 180) (length 3.81) (name "OE2_N" (effects (font (size 1.016 1.016)) )) (number "7" (effects (font (size 1.016 1.016)) )))
-(pin power_in line (at 17.78 -11.43 180) (length 3.81) (name "VCC" (effects (font (size 1.016 1.016)) )) (number "8" (effects (font (size 1.016 1.016)) ))))))
+(pin power_in line (at 17.78 -11.43 180) (length 3.81) (name "VCC" (effects (font (size 1.016 1.016)) )) (number "8" (effects (font (size 1.016 1.016)) )))))
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 (text "Pi power and metering" (at 24.13 17.78 0) (effects (font (size 3.175 3.175)) (justify left)) (uuid a0c39724-eb32-58d9-8ee0-8110bab63130))
 (symbol (lib_id "Rover:WSK2512R0100FEA_72308f62") (at 100.33 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid ed85357f-f8fe-55eb-9569-377353fdd46d)
 (property "Reference" "R801" (at 100.33 29.21 0) (effects (font (size 1.27 1.27)) ))
@@ -237,6 +353,7 @@
 (global_label "PI_K_OUT" (shape bidirectional) (at 120.65 35.56 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 672f4463-2bfe-5d2b-82a3-78a0b43883b6))
 (wire (pts (xy 118.11 39.37) (xy 120.65 39.37)) (stroke (width 0) (type default)) (uuid 55789c10-a025-599d-b902-10e4d63d7817))
 (global_label "5V_SHUNTED" (shape bidirectional) (at 120.65 39.37 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 81360e06-448a-5409-b0e3-81304c390190))
+(symbol (lib_id "power:PWR_FLAG") (at 120.65 39.37 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 03da1771-a8a3-51e8-ac70-38f8134e31a0) (property "Reference" "#FLG0014" (at 120.65 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 120.65 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "5V_HELD through four-terminal compute current shunt." (at 120.65 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid 8b07b2ce-e0e1-59d2-858e-64a827089cb0)) (instances (project "rover-harness" (path "/554c462e-0330-5d34-8215-0ad9a2eaae82/b87a99fe-611f-5731-9aa2-780bc21ee901" (reference "#FLG0014") (unit 1)))))
 (symbol (lib_id "Rover:GRM188R71H103KA01D_51af1c98") (at 100.33 58.42 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 22001145-ca15-52ac-8da3-176b8b94204b)
 (property "Reference" "C801" (at 100.33 52.07 0) (effects (font (size 1.27 1.27)) ))
 (property "Value" "10nF" (at 100.33 54.61 0) (effects (font (size 1.27 1.27)) ))
@@ -323,7 +440,7 @@
 (global_label "GND" (shape bidirectional) (at 110.49 134.62 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid e18a92d6-1945-51a4-9cdc-7aa5690714da))
 (symbol (lib_id "Rover:TPS3808G01DBVR_2d4d0bd0") (at 100.33 149.86 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 23cde28f-7b2e-548c-bb55-655f0958a2c8)
 (property "Reference" "U803" (at 100.33 143.51 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Voltage supervisor, 20 ms nominal release" (at 100.33 146.05 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "TPS3808G01DBVR | Voltage supervisor, 20 ms nominal release" (at 100.33 146.05 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 100.33 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 100.33 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "TPS3808G01DBVR" (at 100.33 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -362,7 +479,7 @@
 (global_label "GND" (shape bidirectional) (at 110.49 176.53 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 7706b552-ea4c-5a00-a056-f08565f0e38b))
 (symbol (lib_id "Rover:INA226AIDGSR_333be3a8") (at 290.83 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 906bb3b3-cfad-5d6d-80e0-b7e017fe978a)
 (property "Reference" "U801" (at 290.83 29.21 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Compute-only ammeter, 0x40" (at 290.83 31.75 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "INA226AIDGSR | Compute-only ammeter, 0x40" (at 290.83 31.75 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "INA226AIDGSR" (at 290.83 35.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -399,7 +516,7 @@
 (global_label "PI_IN_PLUS" (shape bidirectional) (at 311.15 50.8 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid f14ebfa9-0bf6-5bb7-a4f8-f008da55fa3a))
 (symbol (lib_id "Rover:TPS259470ARPWR_f6139936") (at 290.83 69.85 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 74edfa6c-10e5-54ad-80bb-39f6c794635a)
 (property "Reference" "U802" (at 290.83 63.5 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "Protected Pi supply / auto retry" (at 290.83 66.04 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "TPS259470ARPWR | Protected Pi supply / auto retry" (at 290.83 66.04 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Rover:TI_RPW0010A" (at 290.83 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "TPS259470ARPWR" (at 290.83 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -631,7 +748,7 @@
 (global_label "GND" (shape bidirectional) (at 491.49 157.48 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 2ef7b385-5269-5e5d-bcb0-68d75f910a60))
 (symbol (lib_id "Rover:SN74LVC2G125DCUR_d82f25d5") (at 481.33 172.72 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 4fa7d425-4542-5f4c-b9fd-919bb1fa2cbd)
 (property "Reference" "U804" (at 481.33 166.37 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "AON status receivers" (at 481.33 168.91 0) (effects (font (size 1.27 1.27)) ))
+(property "Value" "SN74LVC2G125DCUR | AON status receivers" (at 481.33 168.91 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm" (at 481.33 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 481.33 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "SN74LVC2G125DCUR" (at 481.33 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))

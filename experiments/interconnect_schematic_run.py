@@ -13,6 +13,7 @@ from pathlib import Path
 from .interconnect_candidate import BASE,ROOT
 from .interconnect_data import validate_model, variant_components
 from .interconnect_economics import variant_report
+from .interconnect_wiring import physical_rows, native_mates
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -95,13 +96,24 @@ def run(out):
         checks=compare_xml(destination/"netlist.xml",parts)
         save(destination/"pin-net-equivalence.json",checks)
         rows=bom_rows(parts);spreadsheet(destination/"installed-bom.csv",rows,list(rows[0]))
-        rows=schedule(model,parts);spreadsheet(destination/"interface-schedule.csv",rows,list(rows[0]))
+        cuts,mates=physical_rows(parts,json.loads((BASE/"construction.json").read_text()),variant)
+        mates.extend(native_mates(parts))
+        spreadsheet(destination/"wire-cut-list.csv",cuts,list(cuts[0]))
+        spreadsheet(destination/"mating-schedule.csv",mates,list(mates[0]))
+        rows=schedule(model,parts)
+        net_domains={n["id"]:n["domain"] for n in model["nets"]}
+        for row in rows:
+            names=row["native_segments"].split(" > ")
+            row["voltage_domains"]=" > ".join(dict.fromkeys(net_domains[n] for n in names))
+            row["wire_cut_pieces"]=" ".join(sorted({w["piece"] for w in cuts if w["net"] in names}))
+            row["mating_cavities"]=" ".join(m["end_a"]+"/"+m["end_b"] for m in mates if m["net"] in names)
+        spreadsheet(destination/"interface-schedule.csv",rows,list(rows[0]))
         for count in (1,5):save(destination/f"economics-{count}.json",variant_report(model,market,variant,count))
         erc=json.loads((destination/"erc.json").read_text())
         errors=[v for s in erc["sheets"] for v in s["violations"]]
         results[variant]={"sheets":len(erc["sheets"]),"rule_findings":dict(Counter(v["type"] for v in errors)),
                           "severity":dict(Counter(v["severity"] for v in errors)),"equivalence":checks}
-    sources=sorted(list(BASE.glob("*"))+list((ROOT/"pcb/interconnect").rglob("*.kicad_*"))
+    sources=sorted(list(BASE.glob("*"))+[p for p in (ROOT/"pcb/interconnect").rglob("*") if p.is_file() and (".kicad_" in p.name or p.name.endswith("-lib-table"))]
                    +list((ROOT/"experiments").glob("interconnect*.py"))+[ROOT/"tests/test_interconnect_schematic.py"])
     manifest={"start_utc":started,"finish_utc":datetime.now(timezone.utc).isoformat(),
               "commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),

@@ -12,12 +12,34 @@
     "architecture": "research/sources/interconnect-2026-12-04/power-reference-audit.md"
   },
   "candidate_limits": {
-    "pv_stc_v": 7.21, "pv_stc_a": 0.31, "raw_pack_max_v": 8.4,
-    "bench_pack_charge_code_a": 0.37, "installed_pack_charge_authorized": false,
-    "reserve_charge_target_v": 4.992, "reserve_charge_nominal_a": 0.25,
-    "reserve_lower_trip_v_per_group_nominal": 2.58, "bank_temp_window_c_nominal": [0,60],
-    "shutdown_energy_assumption_j": 30, "aged_capacitance_f": 12.6,
-    "bank_endpoint_v": 4, "nominal_converter_efficiency_assumption": 0.75
+    "pv_stc_v": 7.21,
+    "pv_stc_a": 0.31,
+    "raw_pack_max_v": 8.4,
+    "bench_pack_charge_code_a": 0.37,
+    "installed_pack_charge_authorized": false,
+    "reserve_charge_target_v": 4.992,
+    "reserve_charge_nominal_a": 0.25,
+    "reserve_lower_trip_v_per_group_nominal": 2.58,
+    "bank_temp_window_c_nominal": [
+      0,
+      60
+    ],
+    "shutdown_energy_assumption_j": 30,
+    "aged_capacitance_f": 12.6,
+    "bank_endpoint_v": 4.025,
+    "nominal_converter_efficiency_assumption": 0.75,
+    "loaded_converter_falling_v": [
+      3.84,
+      4.025,
+      4.22
+    ],
+    "loaded_converter_rising_v": [
+      4.41,
+      4.6,
+      4.79
+    ],
+    "shutdown_deadline_nominal_s": 9.9405,
+    "shutdown_timeout_at_6W_J": 59.64
   },
   "migration": "The LTC3350 GPI uses a bank thermistor. TMP390, independently bonded at the cells, now provides separate overtemperature and undertemperature inputs to the hardware enable chain. The reserve-charge-temperature interface retains its identity; explicit output, bias and return paths replace the old BQ24640 TS roles.",
   "failed_controls": [
@@ -25,8 +47,137 @@
     "A charge permit retained across an independent BQ25798 reset permits an unsafe register-default charge ceiling. Leave the physical authorizing link open.",
     "Powering lifecycle control from unbuffered AON loses shutdown ownership after source loss.",
     "Using CAPGD alone permits a low-energy startup at its lower threshold.",
-    "No old REG2, old 200 mm CSI cable, old 3 m magnetic antenna or second battery in installed quantity."
+    "No old REG2, old 200 mm CSI cable, old 3 m magnetic antenna or second battery in installed quantity.",
+    "Worst-case high ready threshold can exceed the low charger regulation target: retain the never-ready outcome.",
+    "At 6 W, a full 9.9405 s timeout requires 59.64 J; optimistic aged nominal reserve gives 35.05 J before parasitics. A low ready/high cutoff corner can fail even 30 J."
   ],
-  "acceptance": ["All 25 functions and 89 interface IDs populated and connected", "Every connected native pin reconciled with a physical model endpoint", "Every required package pin accounted for, with deliberate open pins explicitly annotated", "No unexplained ERC error or blanket waiver", "Separate startup, hot, cold, polarity, stale completion and removed-source cases"],
-  "physical_gates": ["No installed pack charging before pack manufacturer permissions, midpoint continuity and two independent pack thermistor placements are known", "Verify pack fault current, fuse breaking capacity and stop DC rating, BMS data flash and isolation on actual hardware", "Measure capacity, ESR, dropout, reserve-bank discharge and time available to Pi shutdown", "Verify connector polarity, pin numbering and service source exclusion on actual assemblies", "Validate loop stability, PCB switching-current loops, thermal limits, pack sense and leakage at power removal"]
+  "acceptance": [
+    "All 25 functions and 89 interface IDs populated and connected",
+    "Every connected native pin reconciled with a physical model endpoint",
+    "Every required package pin accounted for, with deliberate open pins explicitly annotated",
+    "No unexplained ERC error or blanket waiver",
+    "Separate startup, hot, cold, polarity, stale completion and removed-source cases"
+  ],
+  "physical_gates": [
+    "No installed pack charging before pack manufacturer permissions, midpoint continuity and two independent pack thermistor placements are known",
+    "Verify pack fault current, fuse breaking capacity and stop DC rating, BMS data flash and isolation on actual hardware",
+    "Measure capacity, ESR, dropout, reserve-bank discharge and time available to Pi shutdown",
+    "Verify connector polarity, pin numbering and service source exclusion on actual assemblies",
+    "Validate loop stability, PCB switching-current loops, thermal limits, pack sense and leakage at power removal"
+  ],
+  "erc_source_annotations": [
+    [
+      "CELL_N",
+      "BT1",
+      "N",
+      "Raw pack negative reference on main connector, isolated from protected return except the shunt."
+    ],
+    [
+      "GND",
+      "R109",
+      "4",
+      "Protected return hub supplied through 2 mOhm current shunt from raw pack negative."
+    ],
+    [
+      "PACK_SENSE",
+      "R106",
+      "1",
+      "BQ28 PACK analog power/sense supplied from PACK_P through 10 ohms."
+    ],
+    [
+      "PV_VBUS",
+      "Q202",
+      "5",
+      "PV_FUSED through source-to-source input pair in its enabled state."
+    ],
+    [
+      "BST1",
+      "C203",
+      "1",
+      "TI BQ25798 bootstrap circuit: internal REGN charging path with external 47 nF to SW1."
+    ],
+    [
+      "BST2",
+      "C204",
+      "1",
+      "TI BQ25798 bootstrap circuit: internal REGN charging path with external 47 nF to SW2."
+    ],
+    [
+      "PV_FUSED",
+      "F1101",
+      "2",
+      "P126 through disconnect and adjacent PV fuse."
+    ],
+    [
+      "PMID",
+      "U201",
+      "29",
+      "BQ25798 regulated midpoint after input current-sense/internal pass path, decoupled locally."
+    ],
+    [
+      "BST",
+      "D401",
+      "1",
+      "Charge from DRVCC through D401 to BST, local bootstrap capacitor returns to RES_SW."
+    ],
+    [
+      "CBUCK_PRE",
+      "Q401",
+      "5",
+      "Ideal-diode MOSFET drain; SYS_COMPUTE can cold-bias charger through the body diode."
+    ],
+    [
+      "SYS_COMPUTE",
+      "F1103",
+      "2",
+      "Protected charger SYS through dedicated 3 A branch fuse."
+    ],
+    [
+      "BANK_BUS",
+      "R301",
+      "4",
+      "Stack lead after F301 and common terminal shunt; charge branch and backup mux share this terminal."
+    ],
+    [
+      "SYS_LOGIC",
+      "F701",
+      "2",
+      "Charger SYS through 2 A logic fuse."
+    ],
+    [
+      "5V_SHUNTED",
+      "R801",
+      "4",
+      "5V_HELD through four-terminal compute current shunt."
+    ],
+    [
+      "ESC_BAT_PLUS",
+      "SW701",
+      "12",
+      "PACK_P through drive fuse and closed maintained physical energy pole."
+    ],
+    [
+      "PACK_P",
+      "Q102",
+      "1",
+      "Shared battery after fuse and both BMS high-side safety switches; solar charging otherwise physically inhibited."
+    ]
+  ],
+  "common_output_pads": {
+    "U601": [
+      "1",
+      "8"
+    ],
+    "U602": [
+      "7",
+      "8"
+    ]
+  },
+  "checks_for_stage045": [
+    "Force an individual HOT or COLD wire open with GPI telemetry still valid; each receiver must inhibit.",
+    "Remove remote TMP390 bias or unplug entire sensor: near-sensor pulls disappear, near-controller low defaults must inhibit. A ground-open fault with bias intact is separately unresolved.",
+    "Exhaust aged bank under 6 W until independent converter EN cutoff, keeping the real 9.9405 s deadline. Exercise threshold tolerance, ripple, rebound and recovered SYS while GPIO10 is held high.",
+    "Model BQ watchdog reset to 1 A while GPIO charge permit stays high and JP201 is physically open. Keep unqualified charging impossible; no jumper fitting assumed.",
+    "Test Pi data OE withdrawal, active-low shutdown, fresh low-to-high BCM26 complete after pending, stale levels, lost held supply and actuator independence. Preserve missing/stale completion and unclean cutoff outcomes."
+  ]
 }

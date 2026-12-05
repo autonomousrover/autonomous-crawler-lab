@@ -103,12 +103,25 @@ def label(net,x,y,degrees,k):
     return f'(global_label {q(net)} (shape bidirectional) (at {physical}) {font(1.016,"(justify "+("left" if degrees==0 else "right")+")")} (uuid {uid(k,"label")}))'
 
 
-def draw_part(part,x,y,project,path):
+def power_flag(x,y,reference,reason,project,path):
+    key=uid(project,path,reference)
+    return (f'(symbol (lib_id "power:PWR_FLAG") (at {number(x)} {number(y)} 0) (unit 1) '
+            f'(in_bom yes) (on_board yes) (dnp no) (uuid {key}) '
+            + prop("Reference", reference, x, y, False)
+            + prop("Value", "PWR_FLAG", x, y, False)
+            + prop("Source basis", reason, x, y, False)
+            + f'(pin "1" (uuid {uid(key,"1")})) '
+            + f'(instances (project {q(project)} (path {q(path)} (reference {q(reference)}) (unit 1)))))')
+
+
+def draw_part(part,x,y,project,path,flags):
     ref=part["reference"]; lib="Rover:"+symbol_id(part)
     positions,_,height,two=geometry(part)
     key=(project,path,ref); s=[f'(symbol (lib_id {q(lib)}) (at {number(x)} {number(y)} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {uid(*key)})']
     value=part["value"]
-    if len(value)>48:value=value[:46]+"…"
+    if part["kind"] in {"ic","mosfet","transistor","connector","module","antenna","diode","switch"}:
+        value = part["mpn"] + (" | " + value if part["mpn"] != value else "")
+    if len(value)>68:value=value[:66]+"…"
     s.extend([prop("Reference",ref,x,y-6.35),prop("Value",value,x,y-3.81),
               prop("Footprint",part["footprint"],x,y,False),prop("Datasheet","",x,y,False),
               prop("MPN",part["mpn"],x,y,False),prop("Assembly",part["assembly"],x,y,False)])
@@ -124,6 +137,9 @@ def draw_part(part,x,y,project,path):
             end=px+offset
             s.append(f'(wire (pts (xy {number(px)} {number(py)}) (xy {number(end)} {number(py)})) (stroke (width 0) (type default)) (uuid {uid(k,"wire")}))')
             s.append(label(data["net"],end,py,0 if a==180 else 180,k))
+            if (ref,pin) in flags:
+                flag_ref,reason=flags[ref,pin]
+                s.append(power_flag(end,py,flag_ref,reason,project,path))
     return s
 
 
@@ -145,6 +161,10 @@ def make_project(model,base,variant):
     root_id=uid(project,"root"); sheets=defaultdict(list)
     for p in model["components"]:
         if p["pins"] and variant in p["variants"]:sheets[p["sheet"]].append(p)
+    flags={(ref,pin):(f"#FLG{i:04}",reason) for i,(_,ref,pin,reason)
+           in enumerate(model.get("source_annotations",[]),1)}
+    stock_flag=(ROOT/"pcb/interconnect/library/PWR_FLAG.kicad_sym_fragment").read_text().replace(
+        '(symbol "PWR_FLAG"', '(symbol "power:PWR_FLAG"', 1)
     pages=[]
     for title,parts in sheets.items():
         splits=paginate(parts)
@@ -161,16 +181,19 @@ def make_project(model,base,variant):
                  f'{prop("Sheetname",title,x+78.74,y-2.54)} {prop("Sheetfile",fn,x+78.74,y+20.32)} '
                  f'(instances (project {q(project)} (path {q("/"+root_id)} (page {q(idx+2)})))))')
         referenced={symbol_id(p):p for col in cols for p,_ in col}
-        child=header(title,uid(project,fn,"doc"),[symbol(p) for p in referenced.values()])
+        library=[symbol(p) for p in referenced.values()]
+        if any((p["reference"],pin) in flags for col in cols for p,_ in col for pin in p["pins"]):
+            library.append(stock_flag)
+        child=header(title,uid(project,fn,"doc"),library)
         child.append(f'(text {q(title)} (at 24.13 17.78 0) {font(3.175,"(justify left)")} (uuid {uid(project,fn,"title")}))')
         path="/"+root_id+"/"+sheet_id
         for col_idx,col in enumerate(cols):
-            for p,offset in col:child.extend(draw_part(p,100.33+col_idx*190.50,35.56+offset,project,path))
+            for p,offset in col:child.extend(draw_part(p,100.33+col_idx*190.50,35.56+offset,project,path,flags))
         (folder/fn).write_text("\n".join(child+['(embedded_fonts no))'])+"\n")
     s.extend(['(sheet_instances (path "/" (page "1")))','(embedded_fonts no))'])
     (folder/(project+".kicad_sch")).write_text("\n".join(s)+"\n")
     (folder/(project+".kicad_pro")).write_text(json.dumps({"meta":{"filename":project+".kicad_pro","version":1}},indent=2)+"\n")
-    (folder/"sym-lib-table").write_text('(sym_lib_table (version 7) (lib (name "Rover") (type "KiCad") (uri "${KIPRJMOD}/../Rover.kicad_sym") (options "") (descr "Rover physical components")))\n')
+    (folder/"sym-lib-table").write_text('(sym_lib_table (version 7) (lib (name "Rover") (type "KiCad") (uri "${KIPRJMOD}/../Rover.kicad_sym") (options "") (descr "Rover physical components")) (lib (name "power") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/power.kicad_sym") (options "") (descr "")))\n')
     libraries=sorted({p["footprint"].split(":")[0] for p in model["components"] if p["footprint"]})
     lib_lines=[]
     for lib in libraries:
