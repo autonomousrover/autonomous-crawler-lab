@@ -1,7 +1,7 @@
 // Real browser integration check, invoked with an immutable stage viewer path.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -94,12 +94,23 @@ try {
       check(child().getElementById('caseInfo').textContent.includes('undervoltage'),'aged failure');
       await panel(4);await pick('layer','back.svg');await image('layout');check(has('drop','0.457'),'shared return');
       await panel(5);await until(()=>has('matches','520 matching'),'harness inventory');
+      const charts=total=>{
+        check(has('costBasis',total),'chart total '+total);
+        check(document.querySelectorAll('.cost-pie').length===2,'two pie charts');
+        check(get('componentPie').querySelectorAll('path').length===11,'component slices');
+        check(get('categoryPie').textContent.includes('Power & solar'),'category labels');
+        check(get('componentCosts').querySelectorAll('tbody tr').length>150,'complete component table');
+        check(document.documentElement.scrollWidth<=window.innerWidth+1,'chart overflow');
+      };
+      charts('1,235.12');
+      await pick('inventory','5');await until(()=>has('costBasis','4,539.58'),'five harness chart');charts('4,539.58');
+      await pick('inventory','bom');await until(()=>has('costBasis','1,235.12'),'one harness chart');
       get('more').click();check(get('rows').children.length===60,'more');
-      await pick('variant','carrier');await until(()=>has('matches','509 matching'),'carrier inventory');
+      await pick('variant','carrier');await until(()=>has('matches','509 matching'),'carrier inventory');charts('1,296.40');
       await pick('basis','mass');await pick('kind','design_assumption');
       check(!has('matches','509 matching')&&get('rows').children.length,'source filtering');
       get('query').value='U101';get('query').dispatchEvent(new Event('input'));check(has('rows','BQ28Z610'),'reference search');
-      await pick('inventory','5');await until(()=>has('rows','5 required'),'fleet order');
+      await pick('inventory','5');await until(()=>has('rows','5 required'),'fleet order');charts('4,597.61');
       check(get('downloads').querySelector('a').href.includes('order-5.csv')||get('downloads').querySelector('a').download==='order-5.csv','download');
       const failed=[];
       const expect=(ok,message)=>{if(!ok)failed.push(message)};
@@ -137,6 +148,17 @@ try {
       check(failed.length===0,failed.join(', '));
       check(get('status').hidden,'runtime error');
     })()`);
+    if(process.env.COST_CHART_CAPTURE_DIR){
+      await evaluate(`(async()=>{
+        document.getElementById('query').value='';
+        document.getElementById('query').dispatchEvent(new Event('input'));
+        document.getElementById('costBreakdown').scrollIntoView();
+      })()`);
+      const clip=await evaluate(`(()=>{const r=document.getElementById('costBreakdown').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1}})()`);
+      const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip});
+      await mkdir(process.env.COST_CHART_CAPTURE_DIR,{recursive:true});
+      await writeFile(path.join(process.env.COST_CHART_CAPTURE_DIR,'cost-charts-'+width+'.png'),Buffer.from(shot.data,'base64'));
+    }
   }
   assert.equal(events.filter(e=>e.method==='Runtime.exceptionThrown').length,0);
   const bad=events.filter(e=>e.method==='Network.responseReceived'&&e.params.response.status>=400&&!e.params.response.url.endsWith('favicon.ico'));

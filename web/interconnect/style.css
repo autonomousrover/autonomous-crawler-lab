@@ -47,3 +47,14 @@ body{margin:0;background:#f8f7f1;color:#232f2a}
 #study #more{margin-top:12px}
 #study footer{margin-top:36px;border-top:2px solid var(--green)}
 @media(max-width:640px){#study .hero,#study .pair{grid-template-columns:1fr}#study figure{min-height:155px}#study figure img{object-fit:contain}#views{gap:0 1em}#study{padding-top:24px}}
+
+#study .cost-charts{align-items:start;margin:20px 0 28px}
+#study .cost-charts h4{margin:0;font-size:1.1rem}
+#study .cost-pie{display:block;width:240px;max-width:100%;margin:16px auto}
+#study .cost-legend{list-style:none;padding:0;margin:0 0 18px;font-size:.85rem}
+#study .cost-legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+#study .cost-legend li>span{overflow-wrap:anywhere}
+#study .cost-swatch{width:12px;height:12px;border:1px solid #ffffff88}
+#study .cost-value{white-space:nowrap;font-variant-numeric:tabular-nums}
+#study .cost-charts article>p{font-size:.85rem}
+#study #componentCosts td:first-child{min-width:160px;overflow-wrap:anywhere}

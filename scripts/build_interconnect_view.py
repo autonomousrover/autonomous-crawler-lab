@@ -115,8 +115,8 @@ def main():
     args=parser.parse_args()
     data,archive=derive()
     paths=['scripts/build_interconnect_view.py','tests/test_interconnect_study_view.py',
-           'tests/check_interconnect_study_view.mjs',
-           *['web/interconnect/'+n for n in ('index.html','style.css','app.js')]]
+           'tests/check_interconnect_study_view.mjs','tests/test_cost_breakdown.cjs',
+           *['web/interconnect/'+n for n in ('index.html','style.css','costs.js','app.js')]]
     revision=git('log','-1','--format=%H','--',*paths).decode().strip()
     inputs={p:digest(blob(revision,p)) for p in paths}
     if any(inputs[p]!=digest((ROOT/p).read_bytes()) for p in paths):
