@@ -77,5 +77,5 @@ Work in the existing isolated lab checkout and synchronize the documentation ove
 - [x] Present three architectural approaches and fair comparison boundaries.
 - [x] Review proposal for scope omissions, contradictory units and unsupported completion claims.
 - [x] User approved the proposed scope before implementation (2026-12-04).
-- [ ] Write the implementation plan and register the studies.
+- [x] Write the implementation plan and register the studies.
 - [ ] Execute and independently review the deliverables against this checklist.
