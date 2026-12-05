@@ -138,7 +138,7 @@ def run(out):
         for side,layers in [('front','F.Cu,F.Silkscreen,Edge.Cuts'),('back','B.Cu,B.Silkscreen,Edge.Cuts')]:
             cmd(cli+['pcb','export','svg','--mode-single','--page-size-mode','2','--exclude-drawing-sheet','--layers',layers,'-o',rel(review/(side+'.svg')),pcb])
         cmd(cli+['pcb','export','step','--board-only','--include-tracks','--include-pads','--cut-vias-in-body','-o',rel(review/'drilled-board.step'),pcb])
-        cmd(base+['xvfb-run','-a','kicad-cli','pcb','render','--background','opaque','--width','1250','--height','900','--rotate=-25,0,15','-o',rel(review/'junction-3d.png'),pcb])
+        cmd(cli+['pcb','render','--background','opaque','--width','1250','--height','900','--rotate','25,0,15','-o',rel(review/'junction-3d.png'),pcb])
         artifacts=validate_fabrication(fab,len(pins)+len(board['via_drills_mm']))
         save(review/'fabrication-validation.json',artifacts)
         with (review/'placement.csv').open() as f:
