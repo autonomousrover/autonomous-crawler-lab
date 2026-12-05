@@ -41,7 +41,7 @@ def test_exact_carrier_boundary_ignores_retained_raw_pack_thermistor():
 def test_native_verifier_rejects_corrupt_board(mutation):
     from experiments.interconnect_carrier import expected_contacts,junction_parts,verify
     expected = expected_contacts(junction_parts())
-    evidence = dict(pads=copy.deepcopy(expected), unconnected=0, holes=[[3,3],[91,3],[3,63],[91,63]],
+    evidence = dict(pads=copy.deepcopy(expected), unconnected=0, holes=[[3,20],[91,20],[3,46],[91,46]],
                     dimensions_mm=[94,66], thickness_mm=1.6, layers=2, clearance_mm=.25,
                     widths_mm=[.35], copper_area_mm2=[300,180], drill_area_mm2=200,
                     faces={f'J{i}':'north' if i<1523 else 'south' for i in range(1502,1539,3)})

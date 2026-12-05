@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CAD = ROOT / 'pcb/interconnect/carrier'
 NAME = 'rover-junction'
 HEADERS = [f'J{i}' for i in range(1502, 1539, 3)]
-HOLES = [[3, 3], [91, 3], [3, 63], [91, 63]]
+HOLES = [[3, 20], [91, 20], [3, 46], [91, 46]]
 FACES = {ref: 'north' if i < 7 else 'south' for i, ref in enumerate(HEADERS)}
 SCHEDULE = ROOT / 'results/interconnect-schematic/run-09/carrier'
 

@@ -63,6 +63,13 @@ def make(out):
         else:
             x,y,a=12+(i-7)*14,56,180
         fp=footprint(p['footprint'],ref,sch.printed_value(p),x,y,a)
+        fp.SetAttributes(fp.GetAttributes() & ~k.FP_EXCLUDE_FROM_BOM)
+        for name,value in [('MPN',p['mpn']),('Assembly',p['assembly'])]:
+            field=k.PCB_FIELD(fp,k.FIELD_T_USER,name)
+            field.SetText(value)
+            field.SetVisible(False)
+            field.SetLayer(k.F_Fab)
+            fp.Add(field)
         root=sch.uid(NAME,'root')
         fp.SetPath(k.KIID_PATH('/'+sch.uid(NAME,'/'+root,ref)))
         fp.Reference().SetPosition(point(x+(1.5 if i<7 else -1.5),15.6 if i<7 else 50.6))
@@ -79,7 +86,7 @@ def make(out):
             pad.SetNet(nets[net])
         board.Add(fp)
     for i,(x,y) in enumerate(HOLES,1):
-        fp=footprint('MountingHole:MountingHole_2.7mm_M2.5',f'H{i}','M2.5',x,y)
+        fp=footprint('Rover:MountingHole_2.7mm_M2.5',f'H{i}','M2.5',x,y)
         fp.SetBoardOnly(True)
         fp.Reference().SetVisible(False)
         board.Add(fp)
@@ -163,7 +170,7 @@ def inspect(board):
                 widths_mm=sorted(widths),length_mm_by_layer=lengths,length_mm_by_net=bynet,via_drills_mm=vias,
                 pads=pads,pad_geometry=pad_geo,holes=holes,faces=faces,
                 clearance_mm=k.ToMM(board.GetAllNetClasses()['Default'].GetClearance()),
-                unconnected=board.GetConnectivity().GetUnconnectedCount())
+                unconnected=board.GetConnectivity().GetUnconnectedCount(False))
 
 
 def main():

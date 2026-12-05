@@ -7,7 +7,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .interconnect_carrier import CAD, NAME, ROOT
+from .interconnect_carrier import CAD, NAME, ROOT, write_schematic
 
 
 def sha(path):
@@ -33,6 +33,7 @@ def run(out):
                 result=subprocess.run(argv,stdout=log,stderr=subprocess.STDOUT)
             manifest['commands'].append({'argv':argv,'returncode':result.returncode})
             result.check_returncode()
+        write_schematic()  # pcbnew writes default project rules on SaveBoard; restore the explicit protocol.
         manifest['board_sha256']=sha(CAD/(NAME+'.kicad_pcb'))
     finally:
         manifest['end']=stamp()
