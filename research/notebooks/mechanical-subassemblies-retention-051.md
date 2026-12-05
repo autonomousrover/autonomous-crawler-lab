@@ -1,6 +1,6 @@
 # Source-sized cassette retention and service revision
 
-Status: planned. No native project case has executed for this stage.
+Status: executed desktop native CAD. Declared local checks pass; final production review and capture completion are pending. No physical acceptance.
 
 ## Question
 
@@ -33,7 +33,17 @@ The runner independently recomputes coverage before building and again from actu
 
 ## Observations and raw results
 
-Not executed. A passing synthetic test suite is not a rover CAD result. Append the actual native manifest, full failures, report-derived figure and separate inspected viewer screenshot after execution. Capture source commit/time/tool must remain distinct from the original native producer provenance.
+Hosted [run47556533302](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47556533302) passed106 covering tests with no skips, then executed this registered case from producing commit `856e82429ca4d898054d16ff6342e30bb44756a9`. The exact command was `python -m experiments.mechanical_r2_subassembly_run results/mechanical-r2/051-run-01`. The immutable [producing preregistration](https://github.com/pwdel/autonomous-crawler-lab/blob/856e82429ca4d898054d16ff6342e30bb44756a9/research/notebooks/mechanical-subassemblies-retention-051.md) predates execution. Python3.11.15, build123d0.13.0 and cadquery-ocp-novtk8.0.1.1.0 ran on Ubuntu24.04. Native execution began2026-12-05T18:59:33.230399+00:00 and finished19:01:55.756548+00:00. See the exact153 inputs and297 output hashes in [the manifest](../../results/mechanical-r2/051-run-01/manifest.json).
+
+All31 stations and1,524 solids passed the declared native screen:2,191 native boolean pairs, zero invalid solids, zero unintended intersections,384/384 directional bearing checks,38/38 staged motions and31/31 STEP count/volume round trips. The [aggregate report](../../results/mechanical-r2/051-run-01/subassemblies/report.json) links conceptually to the station directories; each station's report retains the individual pair/bearing/motion outcomes. [Descriptor coverage](../../results/mechanical-r2/051-run-01/descriptor-coverage.json) and [actual native-label coverage](../../results/mechanical-r2/051-run-01/native-coverage.json) independently reconcile all520 released references:460 local,47 deferred for integration,eight included children,four replaced andone distributed-solder entry.
+
+The service envelopes now include moving solids and virtual tools: battery minimumY−47mm; PCB8 minimumY−43.25mm and maximumZ85.5mm; PCB9 minimumY−41mm and maximumZ61.99mm. These are isolated station-local service bounds, not vehicle coordinates. The purchased local hardware schedule contains95 SSCF-M2.5-10-A2 screws,two SSCF-M2.5-16-A2 screws and97 HPN-M2.5-A2 nuts. Frame attachment hardware belongs to integration.
+
+![Corrected native local checks](../evidence/mechanical-subassemblies-retention-051/native-screen-summary.svg)
+
+Figure: actual report-derived counts and declared mm/mm³ thresholds, comparing the retained first screen with this corrected case. [Derivation script](../evidence/mechanical-subassemblies-retention-051/summarize-native-result.py). No new CAD execution occurs during figure derivation.
+
+The independent [export audit](../../results/mechanical-r2/051-run-01/independent-export-audit.json) verified all153 committed input and297 recorded output digests and independently inspected31 self-contained GLBs. It used the unchanged standard-library GLB parser, separately from native execution. [Download provenance](../evidence/mechanical-subassemblies-retention-051/download-provenance.json) retains the hosted artifact identity and archive digest. A separate actual replay screenshot is pending; it will have its own committed viewer source, capture time and isolated browser version.
 
 ## Failures and exclusions
 
@@ -41,7 +51,7 @@ The first case and its five findings remain unchanged in048. No delivered sensor
 
 ## Interpretation
 
-No result claimed. A future pass will apply to the declared finished local geometry, fitted-part assumptions and sampled operations. It will not prove physical retention strength, electrical performance or complete vehicle fit.
+The declared finished local model passes its frozen numerical criteria, including independently checked coverage, directional bearings and sampled operations. Delivered-part fitting remains conditional. The result does not establish physical retention strength, electrical performance or complete vehicle fit.
 
 ## Limitations
 
@@ -49,4 +59,4 @@ Missing supplier extrema and detailed profiles require delivered-part inspection
 
 ## Next steps
 
-Execute only after the input freeze is committed, inspect exports/captures and obtain focused independent review. The earlier integration/load IDs049/050 are unexecuted planning records. Register successors after051 for actual integrated and load cases so dependency chronology remains truthful.
+Complete the separate replay capture and focused production review before integration. The earlier integration/load IDs049/050 are unexecuted planning records. Register successors after051 for actual integrated and load cases so dependency chronology remains truthful.
