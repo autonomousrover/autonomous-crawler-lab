@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "subassemblies_frozen_integration_draft",
+  "status": "retention_subassemblies_frozen_integration_draft",
   "selection_path": "configs/mechanical-r2/selection.json",
   "assemblies_path": "configs/mechanical-r2/assemblies.json",
   "seed": null,
@@ -77,14 +77,14 @@
     "Freeze software versions, sourced envelopes, fastener and cable inputs, exact intentional pair contacts and the tolerance, service and control case definitions from committed inputs.",
     "Record case outcomes, including failures, with tool and source provenance."
   ],
-  "result_boundary": "Stage048 has committed frozen station descriptors, contacts, service regions and input hashes; no native project result exists before explicit execution. Integrated nominal, tolerance, service and control cases remain draft for049.",
+  "result_boundary": "048 executed first-case numerical screens passed but five independent review findings rejected retention. 051 preregistered corrected local case frozen; no051 native result exists before explicit execution. Earlier049/050 integration/load records are unexecuted planning; register successors after051 for actual cases.",
   "subassembly_execution": {
     "status": "frozen",
-    "stage_id": "mechanical-subassemblies-048",
-    "run_id": "048-run-01",
+    "stage_id": "mechanical-subassemblies-retention-051",
+    "run_id": "051-run-01",
     "case": "nominal-selected",
-    "execution_commit_subject": "Execute registered mechanical subassemblies 048 run-01",
-    "placement_freeze_path": "configs/mechanical-r2/subassembly-placement-freeze.json",
+    "execution_commit_subject": "Execute registered mechanical retention 051 run-01",
+    "placement_freeze_path": "configs/mechanical-r2/retention-placement-freeze.json",
     "input_preparation_tools": {
       "python": "3.11.15",
       "platform": "macOS",
@@ -96,13 +96,14 @@
       "cadquery-ocp-novtk": "8.0.1.1.0"
     },
     "commit_required_paths": [
+      ".github/workflows/mechanical-r2.yml",
       "configs/interconnect/construction.json",
       "configs/interconnect/model.json",
       "configs/mechanical-r2/assemblies.json",
       "configs/mechanical-r2/cad-requirements-lock.txt",
       "configs/mechanical-r2/protocol.json",
+      "configs/mechanical-r2/retention-placement-freeze.json",
       "configs/mechanical-r2/selection.json",
-      "configs/mechanical-r2/subassembly-placement-freeze.json",
       "configs/solar/revision-cad-protocol.json",
       "configs/solar/revision-inventory.json",
       "experiments/mechanical_r2_cad.py",
@@ -110,6 +111,8 @@
       "experiments/mechanical_r2_inventory.py",
       "experiments/mechanical_r2_subassembly_run.py",
       "experiments/packaging_cad.py",
+      "research/evidence/mechanical-subassemblies-048/independent-design-review.md",
+      "research/notebooks/mechanical-subassemblies-retention-051.md",
       "research/registry.json",
       "research/sources/mechanical-r2-2026-12-05/970250354-product-confirmation.json",
       "research/sources/mechanical-r2-2026-12-05/baseline-carrier-bom.json",
@@ -189,12 +192,16 @@
       "research/sources/mechanical-r2-2026-12-05/previews/followup/esp32-v1.1-outline.png",
       "research/sources/mechanical-r2-2026-12-05/previews/followup/harwin-m20-610.png",
       "research/sources/mechanical-r2-2026-12-05/previews/followup/harwin-m20-976.png",
+      "research/sources/mechanical-r2-2026-12-05/previews/followup/molex-43020-family-via-rapid.png",
+      "research/sources/mechanical-r2-2026-12-05/previews/followup/molex-43025-family-via-rapid.png",
       "research/sources/mechanical-r2-2026-12-05/previews/followup/omron-a22e-m-detail.png",
       "research/sources/mechanical-r2-2026-12-05/previews/followup/omron-a22e-m.png",
       "research/sources/mechanical-r2-2026-12-05/previews/followup/omron-a22e-onepiece.png",
       "research/sources/mechanical-r2-2026-12-05/previews/followup/omron-switch-blocks.png",
       "research/sources/mechanical-r2-2026-12-05/previews/followup/prusament-petg-properties.png",
       "research/sources/mechanical-r2-2026-12-05/previews/followup/samtec-ssw.png",
+      "research/sources/mechanical-r2-2026-12-05/previews/followup/semitec-at-cautions.png",
+      "research/sources/mechanical-r2-2026-12-05/previews/followup/semitec-at-manufacturer.png",
       "research/sources/mechanical-r2-2026-12-05/previews/hammond-1554VB2GY.png",
       "research/sources/mechanical-r2-2026-12-05/previews/rpi-camera3-standard.png",
       "research/sources/mechanical-r2-2026-12-05/previews/rpi-zero2-mechanical.png",
@@ -213,6 +220,8 @@
       "research/sources/mechanical-r2-2026-12-05/raw/hammond-1554VB2GY.pdf",
       "research/sources/mechanical-r2-2026-12-05/raw/harwin-m20-610.pdf",
       "research/sources/mechanical-r2-2026-12-05/raw/harwin-m20-976.pdf",
+      "research/sources/mechanical-r2-2026-12-05/raw/molex-43020-family-via-rapid.pdf",
+      "research/sources/mechanical-r2-2026-12-05/raw/molex-43025-family-via-rapid.pdf",
       "research/sources/mechanical-r2-2026-12-05/raw/omron-a22e-current-catalog.pdf",
       "research/sources/mechanical-r2-2026-12-05/raw/pololu-2850-dimensions.jpg",
       "research/sources/mechanical-r2-2026-12-05/raw/pololu-2850-product.html",
@@ -223,9 +232,13 @@
       "research/sources/mechanical-r2-2026-12-05/raw/rpi-zero2-mechanical.pdf",
       "research/sources/mechanical-r2-2026-12-05/raw/rpi-zero2-product-brief.pdf",
       "research/sources/mechanical-r2-2026-12-05/raw/samtec-ssw-series-drawing.pdf",
+      "research/sources/mechanical-r2-2026-12-05/raw/semitec-at-manufacturer.pdf",
       "research/sources/mechanical-r2-2026-12-05/raw/sparkfun-max-m10s-board-dimensions.png",
       "research/sources/mechanical-r2-2026-12-05/raw/sparkfun-max-m10s-board-v10.zip",
       "research/sources/mechanical-r2-2026-12-05/raw/vector-fr4-catalog.pdf",
+      "research/sources/mechanical-r2-2026-12-05/retention-revision-inspection-manifest.json",
+      "research/sources/mechanical-r2-2026-12-05/retention-revision-observations.json",
+      "research/sources/mechanical-r2-2026-12-05/retention-revision-source-manifest.json",
       "research/sources/mechanical-r2-2026-12-05/rpi-zero2-source.json",
       "research/sources/mechanical-r2-2026-12-05/signal-wire-candidate.json",
       "research/sources/mechanical-r2-2026-12-05/source-inspection-manifest.json",
@@ -233,9 +246,15 @@
       "research/sources/mechanical-r2-2026-12-05/sparkfun-native-mechanical-evidence.json",
       "results/junction-carrier/run-05/carrier/complete-bom.json",
       "results/junction-carrier/run-05/harness/complete-bom.json",
-      "results/junction-carrier/run-05/harness/wire-cut-list.csv"
+      "results/junction-carrier/run-05/harness/wire-cut-list.csv",
+      "tests/test_mechanical_r2_cad.py",
+      "tests/test_mechanical_r2_subassembly_run.py"
     ],
     "source_inputs": [
+      {
+        "path": ".github/workflows/mechanical-r2.yml",
+        "sha256": "90ec2c74c2e2454cdd2c1513b309c83e2d5511820eaa2ccb23f223b78e164223"
+      },
       {
         "path": "configs/interconnect/construction.json",
         "sha256": "ec1e0904056f95337a1706d7e2d276c77be314f28889834e2165bbc740d9b785"
@@ -246,19 +265,19 @@
       },
       {
         "path": "configs/mechanical-r2/assemblies.json",
-        "sha256": "f5a962fae4b6c76d19842b3b60b634a1f3f8f764994cb3b8a5e15d3e5e5c87e2"
+        "sha256": "ffb955aed87ced5dfc6fb0a5916d2173f7eb72920225bcfd00e7755f56d31aa1"
       },
       {
         "path": "configs/mechanical-r2/cad-requirements-lock.txt",
         "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b"
       },
       {
-        "path": "configs/mechanical-r2/selection.json",
-        "sha256": "e65e5b15cde9cc340c14b61206f3526ee077e30a70ef49be94d8cb2f8e696620"
+        "path": "configs/mechanical-r2/retention-placement-freeze.json",
+        "sha256": "added5ed2542a1ba487bb43b91141900d8c734eff8039b43f8af5c200c2c4b70"
       },
       {
-        "path": "configs/mechanical-r2/subassembly-placement-freeze.json",
-        "sha256": "9243e6b37b655b466fb8d286acfad32a4cf21b29a669d125cfd16aba7beb56f6"
+        "path": "configs/mechanical-r2/selection.json",
+        "sha256": "e65e5b15cde9cc340c14b61206f3526ee077e30a70ef49be94d8cb2f8e696620"
       },
       {
         "path": "configs/solar/revision-cad-protocol.json",
@@ -270,7 +289,7 @@
       },
       {
         "path": "experiments/mechanical_r2_cad.py",
-        "sha256": "c415a15f7a17e4632123b9738df786d6ed327f53be0434ac0baa4acdf53b3c50"
+        "sha256": "f2208c30d182e1c7481eeae2391342ccaae765e6c849b73346b499c5ea2b02ff"
       },
       {
         "path": "experiments/mechanical_r2_geometry.py",
@@ -282,15 +301,23 @@
       },
       {
         "path": "experiments/mechanical_r2_subassembly_run.py",
-        "sha256": "e2c105fccbd0ece7488b08caccbe1c9d3169bfa1c924c779a804cd51702bcec5"
+        "sha256": "42453a530056359312fabeded5e7c5c1574e2fa421e12a5c97bbfeed3a6dabda"
       },
       {
         "path": "experiments/packaging_cad.py",
         "sha256": "82d828020e95623f580cfe1a498dbd572fe14a472396d4022272661207e3838e"
       },
       {
+        "path": "research/evidence/mechanical-subassemblies-048/independent-design-review.md",
+        "sha256": "3db6174c29d2035b877e4dbfb8eb38616d44600dfb727d541bb91a99af093241"
+      },
+      {
+        "path": "research/notebooks/mechanical-subassemblies-retention-051.md",
+        "sha256": "0d1ff1c07218c977c893137e03bc06557fe3c42b5d2de1fea15b4de34a873d8f"
+      },
+      {
         "path": "research/registry.json",
-        "sha256": "82853e2aa3c8a0ce2337faa8f3145ffcd8bd254b4a09bc34b0c578a9a5d3f856"
+        "sha256": "7ea4c714a9a828c6ea5c917c3bf09e22b8be44f33ddcdba28ac03482bd42ce03"
       },
       {
         "path": "research/sources/mechanical-r2-2026-12-05/970250354-product-confirmation.json",
@@ -605,6 +632,14 @@
         "sha256": "7573ec451fe65288095d9905b2669920c49601f4beeb53316edb057c3b90fdd8"
       },
       {
+        "path": "research/sources/mechanical-r2-2026-12-05/previews/followup/molex-43020-family-via-rapid.png",
+        "sha256": "e3f48b0767e6c5ad496f50023a0e10b21d6f785c112227390a250247b119091d"
+      },
+      {
+        "path": "research/sources/mechanical-r2-2026-12-05/previews/followup/molex-43025-family-via-rapid.png",
+        "sha256": "a5b9fb30559129eacdb4e9e6b492f1f945762bfc49ae695b7fa5fdf32ac3b5ef"
+      },
+      {
         "path": "research/sources/mechanical-r2-2026-12-05/previews/followup/omron-a22e-m-detail.png",
         "sha256": "84ad418c899979e6e5fb7df95ad778bdf3ae00d7f214620ff1368f6dd31e8bb9"
       },
@@ -627,6 +662,14 @@
       {
         "path": "research/sources/mechanical-r2-2026-12-05/previews/followup/samtec-ssw.png",
         "sha256": "697f71834723eb44ed624eafd9da0d4f34c4a5a40d4706d8d25874a1fb7a6bd6"
+      },
+      {
+        "path": "research/sources/mechanical-r2-2026-12-05/previews/followup/semitec-at-cautions.png",
+        "sha256": "fc607246619014437a128b7ca1c5a29d6d271e65a4dd9127a66e24b76b8012c7"
+      },
+      {
+        "path": "research/sources/mechanical-r2-2026-12-05/previews/followup/semitec-at-manufacturer.png",
+        "sha256": "deb04968d14343f29deb21552b16b295bc349e36d6cc675669428c0bf3ac5fb7"
       },
       {
         "path": "research/sources/mechanical-r2-2026-12-05/previews/hammond-1554VB2GY.png",
@@ -701,6 +744,14 @@
         "sha256": "16212ab5256bfe0ec8c4181a9a967ddff583c2c0cabd7fa20d2dc6d28780d048"
       },
       {
+        "path": "research/sources/mechanical-r2-2026-12-05/raw/molex-43020-family-via-rapid.pdf",
+        "sha256": "454158390397aeb24de76b3b0a1cbb35ca53dd00f7a6f32257e36ecbb20e186d"
+      },
+      {
+        "path": "research/sources/mechanical-r2-2026-12-05/raw/molex-43025-family-via-rapid.pdf",
+        "sha256": "6b849a244c4d52b75411878e0b1ffc1f34fe1660b2d3551a52f6f6ee6edaf767"
+      },
+      {
         "path": "research/sources/mechanical-r2-2026-12-05/raw/omron-a22e-current-catalog.pdf",
         "sha256": "9cc2611ebbc6ebf6ec5cf212a30c8b78462d0eeb70f4731978b9702e09a02da2"
       },
@@ -741,6 +792,10 @@
         "sha256": "890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f"
       },
       {
+        "path": "research/sources/mechanical-r2-2026-12-05/raw/semitec-at-manufacturer.pdf",
+        "sha256": "389dc527ed8d783cbbf94db460504e26d17993020d8d3627056499a9264b3262"
+      },
+      {
         "path": "research/sources/mechanical-r2-2026-12-05/raw/sparkfun-max-m10s-board-dimensions.png",
         "sha256": "b741e4da55c205a83a9871a2390fa6dadd3eed5ef5669f216fabdc717d5bf1d1"
       },
@@ -751,6 +806,18 @@
       {
         "path": "research/sources/mechanical-r2-2026-12-05/raw/vector-fr4-catalog.pdf",
         "sha256": "115ad5dc53a32e0f07222c05443644d8197e4a9a8401978f44927698e661d87b"
+      },
+      {
+        "path": "research/sources/mechanical-r2-2026-12-05/retention-revision-inspection-manifest.json",
+        "sha256": "6cca5ca68297f0e9ad479a2261751d0ff395363ffa972d181b2482502f8cde0e"
+      },
+      {
+        "path": "research/sources/mechanical-r2-2026-12-05/retention-revision-observations.json",
+        "sha256": "47be1be514a385a191d601d1fa7c47d2310b3d13690a17fe3826924876d006b5"
+      },
+      {
+        "path": "research/sources/mechanical-r2-2026-12-05/retention-revision-source-manifest.json",
+        "sha256": "e5864b61315b70afdc546a20da7af76a46ad9c53cc0beb99c5e6430184b27a0b"
       },
       {
         "path": "research/sources/mechanical-r2-2026-12-05/rpi-zero2-source.json",
@@ -783,6 +850,14 @@
       {
         "path": "results/junction-carrier/run-05/harness/wire-cut-list.csv",
         "sha256": "9aaa22e09727bf51546af4fb39b2d02d3815ecef5eaa54c9691aafb0701fdf47"
+      },
+      {
+        "path": "tests/test_mechanical_r2_cad.py",
+        "sha256": "53ce79cee9d6cc325b02321bac8307db6d430f309b81aae87d72a61438dc58c6"
+      },
+      {
+        "path": "tests/test_mechanical_r2_subassembly_run.py",
+        "sha256": "5c046f29673a655182f233a8738ded1d57bcb2a4466d4da63b3a1fe554c07a4a"
       }
     ],
     "acceptance": {
@@ -792,12 +867,18 @@
       "unintended_intersections_above_kernel_threshold_mm3": 0,
       "local_service_obstructions": 0,
       "failed_nominal_fastener_stacks": 0,
-      "STEP_roundtrip_count_and_volume_failures": 0
+      "STEP_roundtrip_count_and_volume_failures": 0,
+      "required_bearing_failures": 0,
+      "required_local_motion_failures": 0,
+      "independent_descriptor_coverage_failures": 0,
+      "independent_native_label_coverage_failures": 0,
+      "missing_module_landing_interfaces": 0,
+      "missing_expected_bores": 0
     },
     "geometry_thresholds": {
       "native_intersection_volume_mm3": 1e-06,
       "AABB_overlap_mm": 1e-09
     },
-    "boundary": "Source-sized declared body envelopes, supplier upper pack, finished nominal carriers and local operations in isolation. Execute exact frozen descriptors, not a fresh placement proposal. Global cable reach, neighboring-cassette access, full vehicle controls and adverse print cases belong to049. Source gaps and raw-print nut-fit failure remain explicit; no physical qualification."
+    "boundary": "Revision051 exact frozen local descriptors, source-sized nominal bodies, fitted measured-part liner assumptions, named bearings and staged sampled removal checks. Independent released-BOM/config coverage recomputed before and after build. Includes negative synthetic missing-part/keeper/bore/blocker/gap checks. No global cable reach, neighboring cassette, adverse print or physical qualification claim. Preserve048 first case unchanged."
   }
 }
