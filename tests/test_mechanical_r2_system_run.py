@@ -24,7 +24,7 @@ class Freeze(unittest.TestCase):
         stage='mechanical-system-cad-052'
         (root/'research/registry.json').write_text(json.dumps({'nodes':[{'id':stage,'status':'planned'}]}))
         (root/'source.py').write_text('value=1\n')
-        (root/'design.json').write_text(json.dumps({'stage':stage,'source_paths':['source.py'],'cases':runner.CASES,'inventory':{},'instances':{},'exterior':{'panel_spec':{'path':'panel.step'}}}))
+        (root/'design.json').write_text(json.dumps({'stage':stage,'source_paths':['source.py'],'cases':runner.CASES,'inventory':{},'instances':{},'fixture_bool':False,'exterior':{'panel_spec':{'path':'panel.step'}}}))
         paths=['protocol.json','source.py','design.json',*sorted(runner.MANDATORY),'panel.step']
         for p in paths:
             target=root/p
@@ -197,11 +197,22 @@ class Pipeline(unittest.TestCase):
                         physical_acceptance=False,charging_enabled=False,pack_count=1,fixture_json_types={1:('id',2)})
             if mutation=='bad-report':report['cases']['nominal-selected']['pass']=True
             if mutation=='missing-reported':report['cases'].pop('commercial-comparator')
+            if mutation=='case-pass-type':report['cases']['nominal-selected']['pass']=0
+            if mutation=='summary-type':report['selected_static_pass']=0
             for k,v in result['cases'].items():
                 p=path/'cases'/(k+'.json');p.parent.mkdir(exist_ok=True)
                 if mutation=='missing-file' and k=='commercial-comparator':continue
-                p.write_text(json.dumps(v))
-            (path/'report.json').write_text(json.dumps(report))
+                p.write_text(json.dumps(dict(v,**{'pass':0}) if mutation=='persisted-case-type' and k=='nominal-selected' else v))
+            for name,value in {'design.json':result['design'],'inventory.json':result['design']['inventory'],
+                               'wire-schedule.json':result['design'].get('routing',{}),
+                               'exterior.json':result['design']['exterior'],
+                               'stock-schedule.json':result['design'].get('materials',{})}.items():
+                if mutation=='absent-'+name:continue
+                if mutation=='altered-'+name:value={'injected':'not the frozen value'}
+                if mutation=='type-flip' and name=='design.json':value=dict(value,fixture_bool=0)
+                (path/name).write_text(json.dumps(value))
+            (path/'report.json').write_text(json.dumps(dict(report,selected_static_pass=0) if mutation=='persisted-report-type' else report))
+            if mutation=='removed-returned-design':result.pop('design')
             return report
         with patch('experiments.mechanical_r2_study.runtime_coverage',side_effect=audit),patch('experiments.mechanical_r2_study.build_system',side_effect=build),patch('experiments.mechanical_r2_study.export_system',side_effect=export):
             runner.run(root/c['run_id'],root/'protocol.json')
@@ -232,8 +243,20 @@ class Pipeline(unittest.TestCase):
                 frozen=json.loads((root/'design.json').read_text())
                 self.assertEqual(manifest['frozen_descriptor_canonical_sha256'],hashlib.sha256(json.dumps(frozen,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest())
 
+    def test_missing_or_changed_persisted_descriptor_copies_are_rejected(self):
+        copies=('design.json','inventory.json','wire-schedule.json','exterior.json','stock-schedule.json')
+        mutations=[prefix+name for name in copies for prefix in ('absent-','altered-')]+['removed-returned-design','type-flip']
+        for mutation in mutations:
+            with self.subTest(mutation=mutation),TemporaryDirectory() as td,self.executing(td) as (root,c):
+                with self.assertRaises((ValueError,FileNotFoundError)):
+                    self.invoke(root,c,mutation=mutation)
+                target=root/c['run_id']
+                self.assertEqual(json.loads((target/'manifest.json').read_text())['status'],'execution_failed')
+                self.assertTrue((target/'payload').exists())
+                self.assertFalse((target/'report.json').exists())
+
     def test_case_mismatches_and_missing_case_file_preserve_failure(self):
-        for mutation in ('missing-built','extra-built','bad-report','missing-reported','missing-file'):
+        for mutation in ('missing-built','extra-built','bad-report','missing-reported','missing-file','case-pass-type','summary-type','persisted-case-type','persisted-report-type'):
             with self.subTest(mutation=mutation),TemporaryDirectory() as td,self.executing(td) as (root,c):
                 with self.assertRaises((ValueError,FileNotFoundError)):self.invoke(root,c,mutation=mutation)
                 target=root/c['run_id'];m=json.loads((target/'manifest.json').read_text())

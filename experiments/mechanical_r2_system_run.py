@@ -38,6 +38,10 @@ def canonical_paths(root, paths):
 
 
 
+def canonical(value):
+    return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)
+
+
 def dump(path, data):
     path.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
 
@@ -80,21 +84,27 @@ def preflight(root, protocol_path):
 
 
 
-def validate_export(result,report,path,stage):
+def validate_export(result,report,path,stage,design):
     cases=result['cases']
     def normalized(value):return json.loads(json.dumps(value,allow_nan=False))
+    copies={'design.json':design,'inventory.json':design['inventory'],
+            'wire-schedule.json':design.get('routing',{}),'exterior.json':design['exterior'],
+            'stock-schedule.json':design.get('materials',{})}
+    for name,value in copies.items():
+        if canonical(json.loads((path/name).read_text()))!=canonical(value):
+            raise ValueError('Persisted frozen descriptor copy disagrees: '+name)
     if set(cases)!=set(CASES) or set(report.get('cases',{}))!=set(CASES) or report.get('stage')!=stage:
         raise ValueError('Exported stage or cases disagree with execution')
     for key in CASES:
-        if type(cases[key].get('pass')) is not bool or report['cases'][key].get('pass')!=cases[key]['pass']:
+        if type(cases[key].get('pass')) is not bool or report['cases'][key].get('pass') is not cases[key]['pass']:
             raise ValueError('Exported case outcome disagreement: '+key)
-        if json.loads((path/'cases'/(key+'.json')).read_text())!=normalized(cases[key]):
+        if canonical(json.loads((path/'cases'/(key+'.json')).read_text()))!=canonical(normalized(cases[key])):
             raise ValueError('Persisted case outcome disagreement: '+key)
     static=cases['nominal-selected']['pass'];service=cases['service-extraction']['pass']
-    if any(report.get(k)!=v for k,v in {'selected_static_pass':static,'wired_service_pass':service,
+    if any(canonical(report.get(k))!=canonical(v) for k,v in {'selected_static_pass':static,'wired_service_pass':service,
             'fitted_screen_pass':static and service,'physical_acceptance':False,'charging_enabled':False,'pack_count':1}.items()):
         raise ValueError('Exported summary disagrees with case outcomes or scope')
-    if json.loads((path/'report.json').read_text())!=normalized(report):
+    if canonical(json.loads((path/'report.json').read_text()))!=canonical(normalized(report)):
         raise ValueError('Persisted report disagrees with returned summary')
 
 
@@ -109,10 +119,10 @@ def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
             for name in ['build123d','cadquery-ocp-novtk','numpy','scipy']}}
     if tools!=config['expected_tools']:raise RuntimeError(f'Frozen native runtime mismatch: {tools}')
     from experiments import mechanical_r2_study as study
-    frozen_digest=hashlib.sha256(json.dumps(design,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
-    def unchanged(phase,other=None):
-        for value in [design,*([other] if other is not None else [])]:
-            actual=hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+    frozen_digest=hashlib.sha256(canonical(design).encode()).hexdigest()
+    def unchanged(phase,*others):
+        for value in [design,*others]:
+            actual=hashlib.sha256(canonical(value).encode()).hexdigest()
             if actual!=frozen_digest:raise ValueError('Frozen descriptor mutated during '+phase)
     manifest=dict(frozen_descriptor_canonical_sha256=frozen_digest,stage_id=config['stage_id'],run_id=config['run_id'],cases=config['cases'],
                   source_repository='https://github.com/pwdel/autonomous-crawler-lab',
@@ -144,7 +154,7 @@ def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
         payload=output/'payload'
         report=study.export_system(result,payload)
         unchanged('native export',result.get('design'))
-        validate_export(result,report,payload,config['stage_id'])
+        validate_export(result,report,payload,config['stage_id'],design)
         for p in payload.iterdir():p.rename(output/p.name)
         payload.rmdir()
         manifest.update(status='executed',selected_static_pass=report['selected_static_pass'],
