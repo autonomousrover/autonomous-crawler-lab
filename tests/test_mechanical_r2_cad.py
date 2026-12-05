@@ -94,3 +94,67 @@ class Native(unittest.TestCase):
             self.assertAlmostEqual(b.import_step(output/"fixture/assembly.step").volume,24)
             self.assertGreater((output/"fixture/fixture-part.stl").stat().st_size,0)
 
+
+class BoardFixtures(unittest.TestCase):
+    def test_component_and_termination_bores_follow_placement(self):
+        fp=cad.footprint('(footprint "fixture" (pad "1" thru_hole circle (at 4 5) (size 2 2) (drill 1)))')
+        rules=dict(mount_keepin_mm=7,gap_mm=1,thermal_extra_per_side_mm=1,thermal_regex="U",
+                   termination_pitch_mm=4,land_diameter_mm=2.5,land_drill_mm=1.3,route_aisle_mm=3,
+                   body_height_mm={"default":4})
+        unit=cad.equipment("PCB1","energy",30,{"U1":{"footprint":"test"}},{"test":fp},
+                           [dict(segment_id="w",pin="U1.1",end="to_pin")],rules,{})
+        holes=unit['instances']['PCB1']['holes']
+        x,y,z=unit['instances']['U1']['xyz']
+        self.assertIn([x+1,y+1,1],holes)
+        a,b,c=unit['endpoints'][0]['xyz']
+        self.assertIn([a,b,1.3],holes)
+        self.assertGreater(b,y+2)
+        self.assertTrue(unit['layout']['capacity_pass'])
+        self.assertFalse(unit['layout']['routed'])
+
+    def test_custom_polygon_and_hash_extent(self):
+        fp=cad.footprint('(footprint "u" (pad "1" smd custom (at 0 0) (size 1 1) (primitives (gr_poly (pts (xy 0 0) (xy 3 0) (xy 2 2)) (width 0.2)))))')
+        self.assertAlmostEqual(fp['bounds'][2],3.1)
+
+
+class CrosswalkFixtures(unittest.TestCase):
+    def test_unknown_reference_is_reported(self):
+        data=cad.crosswalk([dict(reference='new',quantity=1,mpn='new',included_in=None)],{})
+        self.assertEqual(data['new']['status'],'unresolved')
+
+    def test_junction_retains_each_contact(self):
+        from collections import defaultdict
+        u=cad.junction("J1","J2","spine",[20,10,12],defaultdict(list))
+        cad.crimps(u,"J1","C1",3,False)
+        self.assertEqual(sum(p['reference']=='C1' for p in u['instances'].values()),3)
+        self.assertEqual(sum('J1' in c['pair'] for c in u['contacts']),3)
+
+
+@unittest.skipUnless(NATIVE,"local runtime lacks build123d")
+class RetentionFixtures(unittest.TestCase):
+    def test_junction_can_lift_after_removing_clip(self):
+        from collections import defaultdict
+        u=cad.junction("J1","J2","spine",[20,10,12],defaultdict(list))
+        cad.crimps(u,"J1","C1",3,False)
+        r=cad.inspect(u)['report']
+        self.assertTrue(r["local_intersection_pass"],r["collisions"])
+        self.assertTrue(r["service_pass"],r["service"])
+
+    def test_mated_header_shield_keeps_all_terminals(self):
+        fps={k:{'bounds':[0,0,5,51]} for k in ['J1301','J1302']}
+        u=cad.pi(fps,[],[],{})
+        pins=[v for k,v in u['instances'].items() if k.startswith("J1301-tail")]
+        self.assertEqual(len(pins),40)
+        self.assertTrue(all(x['size'][2]>=12.19 for x in pins))
+        r=cad.inspect(u)['report']
+        self.assertTrue(r['local_intersection_pass'],r['collisions'])
+        self.assertTrue(r['service_pass'],r['service'])
+
+    def test_cell_lips_fully_retain_eight_bodies(self):
+        fps={k:{'bounds':[0,0,6,4]} for k in ['R310','R311','R312','R501','R503','R506']}
+        u=cad.bank(fps,[],[],{})
+        self.assertEqual(sum(p['role']=='cell' for p in u['instances'].values()),8)
+        r=cad.inspect(u)['report']
+        self.assertTrue(r['local_intersection_pass'],r['collisions'])
+        self.assertTrue(r['service_pass'],r['service'])
+
