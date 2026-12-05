@@ -30015,6 +30015,78 @@
           "url": "https://pwdel.github.io/autonomous-crawler-docs/engineering/pi-wake-battery/index.html"
         }
       ]
+    },
+    {
+      "id": "interconnect-sourcing-043",
+      "title": "Low-volume connector and PCB sourcing",
+      "stage": "analysis",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-05T00:16:15.297878Z",
+      "updated_at": "2026-12-05T00:16:15.297878Z",
+      "question": "When do a complete connector harness or custom junction PCB minimize one- and five-rover procurement cost, lead time and installed mass?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/interconnect-sourcing-043.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "electrical-interface-closure-044",
+      "title": "Complete solar-rover electrical schematic and interfaces",
+      "stage": "design",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-05T00:16:16.303226Z",
+      "updated_at": "2026-12-05T00:16:16.303226Z",
+      "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/electrical-interface-closure-044.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "rover-breadboard-045",
+      "title": "Open-source rover breadboard layout and electrical checks",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-05T00:16:17.305723Z",
+      "updated_at": "2026-12-05T00:16:17.305723Z",
+      "question": "Can the entire rover be reviewed in an editable breadboard layout with off-board power boundaries and bounded fault/rail simulations?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/rover-breadboard-045.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "junction-carrier-046",
+      "title": "Routed junction carrier and final harness comparison",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-05T00:16:18.309645Z",
+      "updated_at": "2026-12-05T00:16:18.309645Z",
+      "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/junction-carrier-046.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -30641,6 +30713,30 @@
       "to": "pi-wake-control-039",
       "relation": "informs",
       "rationale": "Retain full-voltage transient admission and aged reserve failure"
+    },
+    {
+      "from": "pi-service-priority-042",
+      "to": "interconnect-sourcing-043",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "interconnect-sourcing-043",
+      "to": "electrical-interface-closure-044",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "electrical-interface-closure-044",
+      "to": "rover-breadboard-045",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "rover-breadboard-045",
+      "to": "junction-carrier-046",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-04",
+  "units": "g per listed component",
+  "classification": "Manufacturer published net mass; no delivered hardware weighing or tolerance verification",
+  "items": [
+    {"mpn": "0430250400", "mass_g": 0.422, "source": "https://www.molex.com/en-us/products/part-detail/430250400", "source_file": "component-mass-source-search.txt"},
+    {"mpn": "0430200400", "mass_g": 0.738, "source": "https://www.molex.com/en-us/products/part-detail/430200400", "source_file": "component-mass-source-search.txt"},
+    {"mpn": "0430450400", "mass_g": 0.833, "source": "https://www.molex.com/en-us/products/part-detail/430450400", "source_file": "component-mass-source-search.txt"},
+    {"mpn": "0430300007", "mass_g": 0.061, "source": "https://www.molex.com/en-us/products/part-detail/430300007", "source_file": "contact-and-large-connector-masses.txt"},
+    {"mpn": "0430310007", "mass_g": 0.061, "source": "https://www.molex.com/en-us/products/part-detail/430310007", "source_file": "contact-and-large-connector-masses.txt"},
+    {"mpn": "0430252400", "mass_g": 2.483, "source": "https://www.molex.com/en-us/products/part-detail/430252400", "source_file": "contact-and-large-connector-masses.txt"},
+    {"mpn": "0430452400", "mass_g": 3.643, "source": "https://www.molex.com/en-us/products/part-detail/430452400", "source_file": "contact-and-large-connector-masses.txt"}
+  ],
+  "derived_examples": {
+    "four_position_wire_to_wire_set_g": 1.648,
+    "four_position_board_mating_set_excluding_pcb_g": 1.499,
+    "twenty_four_position_board_mating_set_excluding_pcb_g": 7.590,
+    "six_four_position_board_mating_sets_excluding_pcb_g": 8.994
+  },
+  "exclusions": ["wire", "strain relief", "PCB", "solder", "enclosure mounting", "tools and purchased spares"],
+  "interpretation": "A PCB version is not automatically lighter. Replacing the example wire-to-wire interface saves only0.149g of connector hardware before board and wire-route changes. Actual complete assemblies require layout-dependent accounting."
+}
