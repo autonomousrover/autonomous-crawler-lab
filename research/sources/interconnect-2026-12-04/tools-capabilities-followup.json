@@ -1,0 +1,24 @@
+{
+  "evidence_boundary": "Manufacturer documentation capabilities. No Autodesk software executed; no claim of full-rover simulation.",
+  "sources": [
+    {
+      "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Autodesk-EAGLE-Announcement-Next-steps-and-FAQ.html",
+      "source_kind": "manufacturer_specification",
+      "facts": [
+        "Ordinary EAGLE entitlement and support endedJune7,2026; legacy perpetual licenses are a separate exception.",
+        "Autodesk directs users to Fusion Electronics for schematic, SPICE and PCB-layout workflows."
+      ]
+    },
+    {
+      "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/The-simulation-spice-model-for-a-device-is-not-included-in-a-Fusion-360-and-EAGLE-PCB-library.html",
+      "source_kind": "manufacturer_specification",
+      "facts": [
+        "A PCB library symbol/footprint does not necessarily supply a SPICE device/subcircuit model."
+      ]
+    }
+  ],
+  "study_interpretation": "Native CAD can enumerate connections, check geometric/electrical rules and provide manufacturing outputs. Simulation additionally requires applicable device models and scenario bounds. Neither a drawing nor SPICE substitutes for ESP/Pi firmware execution, RF reception, motor thermal tests or physical qualification. This study selects open-source KiCad/Fritzing/ngspice rather than proprietary EAGLE/Fusion.",
+  "checked_date_local": "2026-12-04",
+  "timezone": "America/Chicago",
+  "recorded_at": "2026-12-05T01:35:44.059099+00:00"
+}
