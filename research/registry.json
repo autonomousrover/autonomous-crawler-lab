@@ -30023,7 +30023,7 @@
       "status": "completed",
       "evidence_kind": "documentation",
       "created_at": "2026-12-05T00:16:15.297878Z",
-      "updated_at": "2026-12-05T04:41:24.587229Z",
+      "updated_at": "2026-12-05T05:32:10.997853Z",
       "question": "When do a complete connector harness or custom junction PCB minimize one- and five-rover procurement cost, lead time and installed mass?",
       "outcome": "Raw prototype PCB pricing can be cheaper than connector hardware, but equivalent full-system orders are quantity-dependent; source classes, minimum lots, tooling and delivered-cost unknowns retained. EAGLE proprietary/retired; open-source workflow executed downstream.",
       "notebook": "research/notebooks/interconnect-sourcing-043.md",
@@ -30053,6 +30053,11 @@
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
           "commit": "6358516f7d7359161a5e1bb9e2c91c69c9b63a3c",
           "path": "experiments/interconnect_economics.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "f045c7cf46878b6ff913170f7524585a27d9e947",
+          "path": "research/sources/interconnect-2026-12-04/wire-purchase-and-crimp-fit.json"
         }
       ],
       "artifacts": [
@@ -30195,9 +30200,14 @@
           "path": "results/interconnect-captures/stage-043/sourcing-five-final.jpg",
           "sha256": "42d5f805f6461aa047de67818cd7efd20600b4bc32aab059d7431ebc3acebcd8",
           "description": "results/interconnect-captures/stage-043/sourcing-five-final.jpg"
+        },
+        {
+          "path": "research/sources/interconnect-2026-12-04/wire-purchase-and-crimp-fit.json",
+          "sha256": "43173759786845e9eb04d95bc0f6d46b1bb26d26fe7ed20fd3b9113f14ddf5f7",
+          "description": "Post-review purchase-spool arithmetic and manufacturer wire/tooling fit qualification; original run05 raw evidence unchanged."
         }
       ],
-      "metadata_notes": "Desktop evidence only. No purchased, fabricated, energized or weighed vehicle. JP201 open: selected Gens guide excludes unattended installed charging. Prior mission mass/energy traces are unchanged; payload, motor heating, real stop, power-board layout/stability and whole-board energy remain unqualified. Primary stage summary; separate historical attempt nodes preserve every full native/numerical rerun. Original stage preregistration predates execution; detailed attempt registration is retrospective. Part-specific MPNs, revisions, product/manual links and mass/price bases are preserved in hashed source/model/complete-BOM records; the empty summary parts list does not denote absent hardware.",
+      "metadata_notes": "Desktop evidence only. No purchased, fabricated, energized or weighed vehicle. JP201 open: selected Gens guide excludes unattended installed charging. Prior mission mass/energy traces are unchanged; payload, motor heating, real stop, power-board layout/stability and whole-board energy remain unqualified. Primary stage summary; separate historical attempt nodes preserve every full native/numerical rerun. Original stage preregistration predates execution; detailed attempt registration is retrospective. Part-specific MPNs, revisions, product/manual links and mass/price bases are preserved in hashed source/model/complete-BOM records; the empty summary parts list does not denote absent hardware. Five-rover promotional purchase saving depends on one avoided $74.85 wire spool; sufficient existing wire changes paired purchase difference to +$38.72 carrier. Selected wire OD tolerance overlaps but extends below crimper specification; actual lot diameter/retention or a new recosted selection is required before assembly.",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "owner": "experiment_recorder",
       "links": [
@@ -32408,7 +32418,7 @@
       "status": "completed",
       "evidence_kind": "documentation",
       "created_at": "2026-12-05T00:16:18.309645Z",
-      "updated_at": "2026-12-05T04:54:27.554008Z",
+      "updated_at": "2026-12-05T05:32:12.783403Z",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "outcome": "94x66mm passive junction: 13 headers, 44 contacts, 33 nets, zero native DRC/unconnected/parity findings. Reference one/five materials harness $1235.12/$4539.58 vs carrier $1296.40/$4597.61; nominal mass 1593.67/1612.14g. Promotional offers conditional; physical acceptance pending.",
       "notebook": "research/notebooks/junction-carrier-046.md",
@@ -32450,6 +32460,11 @@
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
           "commit": "a019ecfc63d7610c69892f09fd2868c2f7ef4444",
           "path": "experiments/interconnect_carrier_run.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "f045c7cf46878b6ff913170f7524585a27d9e947",
+          "path": "research/sources/interconnect-2026-12-04/wire-purchase-and-crimp-fit.json"
         }
       ],
       "artifacts": [
@@ -33308,9 +33323,14 @@
           "path": "results/interconnect-captures/stage-046/unverified-minimum.jpg",
           "sha256": "0d7e9872bff2e5feff84e23d23f8affe83818fa0a736508bebe601dfa2eeb8d5",
           "description": "results/interconnect-captures/stage-046/unverified-minimum.jpg"
+        },
+        {
+          "path": "research/sources/interconnect-2026-12-04/wire-purchase-and-crimp-fit.json",
+          "sha256": "43173759786845e9eb04d95bc0f6d46b1bb26d26fe7ed20fd3b9113f14ddf5f7",
+          "description": "Post-review purchase-spool arithmetic and manufacturer wire/tooling fit qualification; original run05 raw evidence unchanged."
         }
       ],
-      "metadata_notes": "Desktop evidence only. No purchased, fabricated, energized or weighed vehicle. JP201 open: selected Gens guide excludes unattended installed charging. Prior mission mass/energy traces are unchanged; payload, motor heating, real stop, power-board layout/stability and whole-board energy remain unqualified. Primary stage summary; separate historical attempt nodes preserve every full native/numerical rerun. Original stage preregistration predates execution; detailed attempt registration is retrospective. Part-specific MPNs, revisions, product/manual links and mass/price bases are preserved in hashed source/model/complete-BOM records; the empty summary parts list does not denote absent hardware. Corrected parts provenance viewer independently approved at6f250d6; later actual captures retain separate source/time, manufacturer-typical versus study bounds and explicit modeled minimums.",
+      "metadata_notes": "Desktop evidence only. No purchased, fabricated, energized or weighed vehicle. JP201 open: selected Gens guide excludes unattended installed charging. Prior mission mass/energy traces are unchanged; payload, motor heating, real stop, power-board layout/stability and whole-board energy remain unqualified. Primary stage summary; separate historical attempt nodes preserve every full native/numerical rerun. Original stage preregistration predates execution; detailed attempt registration is retrospective. Part-specific MPNs, revisions, product/manual links and mass/price bases are preserved in hashed source/model/complete-BOM records; the empty summary parts list does not denote absent hardware. Corrected parts provenance viewer independently approved at6f250d6; later actual captures retain separate source/time, manufacturer-typical versus study bounds and explicit modeled minimums. Five-rover promotional purchase saving depends on one avoided $74.85 wire spool; sufficient existing wire changes paired purchase difference to +$38.72 carrier. Selected wire OD tolerance overlaps but extends below crimper specification; actual lot diameter/retention or a new recosted selection is required before assembly.",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "owner": "experiment_recorder",
       "links": [
