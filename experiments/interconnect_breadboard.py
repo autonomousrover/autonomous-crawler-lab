@@ -38,7 +38,7 @@ def rows(file):
 
 def write_csv(path, records):
     with path.open('w',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(records[0]))
+        w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n")
         w.writeheader()
         w.writerows(records)
 
