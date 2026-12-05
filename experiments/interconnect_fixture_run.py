@@ -89,7 +89,7 @@ def run(out):
     source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     inputs=[p for p in bb.OUT.rglob('*') if p.is_file()]
     inputs+=[ROOT/p for p in ['experiments/interconnect_breadboard.py','experiments/interconnect_electrical.py',
-                              'experiments/interconnect_fixture_run.py','tests/test_interconnect_breadboard.py','tests/test_interconnect_electrical.py',
+                              'experiments/interconnect_fixture_run.py','tests/test_interconnect_breadboard.py','tests/test_interconnect_electrical.py','tests/check_interconnect_fixture_view.mjs',
                               'configs/interconnect/model.json','configs/interconnect/construction.json','configs/interconnect/protocol.json',
                               'configs/interconnect/requirements.json','configs/interconnect/operating-envelopes.json',
                               'research/notebooks/rover-breadboard-045.md','research/sources/interconnect-2026-12-04/power-reference-audit.md']]
@@ -186,8 +186,12 @@ def run(out):
                   paths=bb.rows('interface-schedule'))
     html=(bb.OUT/'review-template.html').read_text().replace('__REVIEW_DATA__',json.dumps(viewdata).replace('</','<\\/'))
     svg=(folder/'rover_breadboard.svg').read_text()
-    html=html.replace('__NATIVE_SVG__',svg[svg.index('<svg '):])
+    # HTML parsing folds unrecognized SVG attributes such as partID to lowercase.
+    # Add a stable HTML data attribute on the embedded copy; the native export stays byte-for-byte original.
+    svg=svg[svg.index('<svg '):].replace(' partID="',' data-part-id="')
+    html=html.replace('__NATIVE_SVG__',svg)
     (out/'review.html').write_text(html)
+    man['commands'].append(run_command(['node','tests/check_interconnect_fixture_view.mjs',str(root_out/'review.html')],out,'chrome-view-check'))
     man.update(finish_utc=stamp(),analog_cases=len(analog),lifecycle_cases=len(outcomes),native_instances=audit['checked_instances'])
     man['outputs']={str(p.relative_to(out)):sha(p) for p in sorted(out.rglob('*')) if p.is_file() and p!=out/'manifest.json'}
     dump(out/'manifest.json',man)

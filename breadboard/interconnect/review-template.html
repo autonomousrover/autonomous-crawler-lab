@@ -7,19 +7,18 @@
 <header><h1>Solar rover interconnect</h1><p>Editable harness fixture and bounded electrical trials · Stage 045</p></header><main>
 <nav aria-label="Review sections"><button data-tab="layout">Fixture and wiring</button><button data-tab="functions">25 rover functions</button><button data-tab="trials">Electrical trials</button></nav>
 <section class="panel" id="layout"><div class="row"><h2>Harness and bench fixture</h2><a href="native/rover.fzz">Editable Fritzing project</a><a href="native/rover_breadboard.svg">Full native SVG</a></div>
-<div class="controls"><label>Assembly or breadboard<select id="assembly"></select></label><label>Individual connection<select id="wire"></select></label></div>
+<div class="controls"><label for="assembly">Assembly or breadboard<select id="assembly"></select></label><label for="wire">Individual connection<select id="wire"></select></label></div>
 <div id="canvas">__NATIVE_SVG__</div><p id="info"></p><div class="scroll" id="terminals"></div></section>
-<section class="panel" id="functions" hidden><h2>Rover function and circuit index</h2><label>Required function<select id="function"></select></label><div id="functionInfo"></div></section>
+<section class="panel" id="functions" hidden><h2>Rover function and circuit index</h2><label for="function">Required function<select id="function"></select></label><div id="functionInfo"></div></section>
 <section class="panel" id="trials" hidden><div class="row"><h2>Electrical trial results</h2><a href="cases.json">Machine-readable cases</a><a href="manifest.json">Run manifest</a></div>
-<img class="plot" src="electrical-results.png" alt="Four measured simulation panels covering Pi supply, eFuse inrush, reserve cutoff and lifecycle states.">
-<div class="controls"><label>Trial<select id="case"></select></label></div><div id="caseInfo"></div></section>
+<img class="plot" src="electrical-results.png" alt="Four recorded simulation panels covering Pi supply, eFuse inrush, reserve cutoff and lifecycle states.">
+<div class="controls"><label for="case">Trial<select id="case"></select></label></div><div id="caseInfo"></div></section>
 </main><script id="data" type="application/json">__REVIEW_DATA__</script><script>
 const d=JSON.parse(document.getElementById('data').textContent)
 const by=id=>document.getElementById(id)
 const svg=by('canvas').querySelector('svg')
 const initial=svg.getAttribute('viewBox')
-const ns='http://www.w3.org/2000/svg'
-const nodes=new Map([...svg.querySelectorAll('[partID]')].map(el=>[el.getAttribute('partID'),el]))
+const nodes=new Map([...svg.querySelectorAll('[data-part-id]')].map(el=>[el.getAttribute('data-part-id'),el]))
 const pins=new Map(d.pins.map(p=>[p.endpoint,p]))
 const inst=name=>nodes.get(String(d.ids[name]))
 const owner=pin=>pins.get(pin)?.assembly || pin.split('.')[0]
