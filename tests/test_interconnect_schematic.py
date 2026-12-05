@@ -504,3 +504,78 @@ def test_unreviewed_nets_and_return_roles_fail_closed():
     for net,role in (("UNREVIEWED_NEW_SIGNAL",""),("PV_UNREVIEWED","panel-m3511-mate"),("GND","new-harness-return")):
         with pytest.raises(ValueError,match="(?i)(unreviewed|unassigned|unknown)"):
             numeric_limits(net,role)
+
+
+def test_measured_ic_inputs_and_gauge_supply_budget_are_independent_of_force_paths():
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_schematic_run import schedule
+    from experiments.interconnect_wiring import native_mates,physical_rows
+    d=model();cfg=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    for v in d["variants"]:
+        parts=variant_components(d,v);w,m=physical_rows(parts,cfg,v)
+        records=schedule(d,parts,w,m+native_mates(parts))
+        rows={(r["interface"],r["conductor"]):r for r in records}
+        for k,end in (("kelvin-source","U401.22"),("kelvin-bank","U401.21")):
+            r=rows["reserve-charge-sense",k]
+            assert (r["to_pin"],r["voltage_limit_v"],r["current_limit_a"])==(end,5.4,.001)
+            assert "instrumentation" in r["limit_basis"]
+        for k,end in (("upper","R108.1"),("return","U101.1")):
+            r=rows["pack-cell-groups",k]
+            assert (r["to_pin"],r["voltage_limit_v"],r["current_limit_a"])==(end,8.4,.1)
+            assert set(json.loads(r["physical_current_allocations_a"]).values())=={10}
+        for key,vlim,amps in ((("pack-fet-shunt","kelvin-cell"),.05,.001),
+                 (("pack-fet-shunt","kelvin-protected"),.05,.001),
+                 (("reserve-manager-sense","kelvin-bank"),5.4,.015),
+                 (("reserve-manager-sense","kelvin-system"),5.4,.015),
+                 (("compute-current-sense","kelvin-source"),5.25,.015),
+                 (("compute-current-sense","kelvin-load"),5.25,.015),
+                 (("pack-fet-shunt","shunt"),8.4,10),(("reserve-bank-output","positive"),5.4,5),
+                 (("reserve-charge-bank-output","positive"),5.4,.30)):
+            assert (rows[key]["voltage_limit_v"],rows[key]["current_limit_a"])==(vlim,amps)
+        pfi=next(r for r in w if r["net"]=="PFI")
+        assert "SYS_COMPUTE" in pfi["limit_basis"] and "Q501" in pfi["limit_basis"]
+
+
+def test_physical_context_cannot_be_missing_unknown_or_another_reviewed_role_on_same_net():
+    import pytest
+    from experiments.interconnect_wiring import numeric_limits
+    for net in ("CELL_N","BANK_BUS","ESP_DEBUG_TX"):
+        for bad in ("","unregistered-sensor-return"):
+            with pytest.raises(ValueError,match="Unreviewed physical"):
+                numeric_limits(net,bad)
+    from experiments.interconnect_limits import physical_limits
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_wiring import native_mates,physical_rows
+    d=model();cfg=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    for v in d["variants"]:
+        parts=variant_components(d,v);w,m=physical_rows(parts,cfg,v);m+=native_mates(parts)
+        for r in w+m:
+            assert physical_limits(r)["current_limit_a"]==r["current_limit_a"]
+        for net,context in (("CELL_N","J1539"),("BANK_BUS","bank output"),("ESP_DEBUG_TX","local lead PCB11.41 > J1404.1")):
+            original=next(r for r in w if r["net"]==net and r["limit_context"]==context)
+            for changed in ("","unregistered-sensor-return"):
+                with pytest.raises(ValueError,match="Unreviewed physical"):
+                    physical_limits(dict(original,limit_context=changed))
+            absent=dict(original)
+            del absent["limit_context"]
+            with pytest.raises(ValueError,match="Unreviewed physical"):
+                physical_limits(absent)
+        raw=next(r for r in w if r["net"]=="CELL_N" and r["limit_context"]=="J1539")
+        with pytest.raises(ValueError,match="Unreviewed physical"):
+            physical_limits(dict(raw,limit_context="main return"))
+
+
+
+def test_same_net_functional_endpoint_substitution_requires_a_new_review():
+    import pytest
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_wiring import native_mates,physical_rows
+    from experiments.interconnect_schematic_run import schedule
+    d=model();cfg=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    path=next(i for i in d["interfaces"] if i["id"]=="reserve-charge-sense")
+    k=next(p for p in path["paths"] if p["id"]=="kelvin-bank")
+    k["pins"][-1]={"reference":"R301","pin":"4"}
+    for v in d["variants"]:
+        parts=variant_components(d,v);w,m=physical_rows(parts,cfg,v)
+        with pytest.raises(ValueError,match="Unreviewed operating path"):
+            schedule(d,parts,w,m+native_mates(parts))

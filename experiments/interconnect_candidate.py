@@ -183,8 +183,8 @@ def assemble(market):
 G="GND"
 def domain(n):
     if n is None:return "unused"
-    nets,_,_=limit_register()
-    if n in nets:return nets[n]["domain"]
+    domains=limit_register()["net_domains"]
+    if n in domains:return domains[n]
     if n in (G,"CELL_N"):return "ground"
     if n.startswith("RF_"):return "rf"
     if n.startswith("CSI_"):return "csi"

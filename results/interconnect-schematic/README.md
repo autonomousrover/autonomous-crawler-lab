@@ -1,6 +1,8 @@
 # Candidate electrical closure, stage 044
 
-## Run 08, branch and sense operating envelopes
+## Superseded run 08, branch and sense operating envelopes
+
+Independent review found that the LTC3350 shunt pickups and BQ gauge branch inherited trunk budgets and that a known rail could pass with an unknown physical context. These original results are retained.
 
 Open either 20-sheet project in `pcb/interconnect`. Its native PDF/SVG, raw ERC and dispositions, pin/net reconciliation, complete wiring schedules, installed BOM and procurement exports are under `run-08`. All 170 circuit paths, 159 cut wires and 182 mating rows per variant now carry an explicit voltage/current basis. The register covers 175 distinct nets used by these schedules, including the shared return. New functional net combinations and unknown return roles fail classification. Refer to `configs/interconnect/operating-envelopes.json` for per-net and per-role sources and assumptions.
 

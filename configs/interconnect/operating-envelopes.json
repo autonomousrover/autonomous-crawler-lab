@@ -1,274 +1,130 @@
 {
-  "semantics": "Magnitude and current budget of a routed branch. Named design headroom and per-lead allocations are not component absolute maximum ratings, measured voltages, fault survival or a connector ampacity certificate. Open/short analog cases appear where stated. Unknown nets and unknown common return roles stop the exporter.",
-  "net_groups": [
-    {
-      "name": "pack_force",
-      "domain": "power",
+  "semantics": "Functional current is an application allocation for the declared path and pin roles. Individual cut and mate budgets remain distinct. They are provisional wiring allocations, not certified device ratings. For each routed tuple, an explicit named envelope or an exception is required; no net-wide default is used to authorize emission.",
+  "references": {
+    "LTC3350": "ADI LTC3350 Rev D pp5–6 and pin descriptions pp10–11. https://www.analog.com/media/en/technical-documentation/data-sheets/ltc3350.pdf",
+    "103AT-2": "Semitec AT thermistor, 103AT-2 nominal resistance at 0 C, p2. https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf",
+    "BQ25798": "TI BQ25798 SLUSDV2C p15, REGN at 5 V and 15 V input. https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+    "BQ28Z610-R1": "TI BQ28Z610-R1 Figure 9-1. https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf",
+    "wiring": "configs/interconnect/model.json component values/pads; configs/interconnect/construction.json supply, fuse, branch and contact allocations; configs/interconnect/protocol.json operating/qualification limits."
+  },
+  "envelopes": {
+    "pack_force": {
       "voltage_v": 8.4,
       "current_a": 10,
-      "nets": [
-        "CELL_P",
-        "PACK_P",
-        "PACK_FUSED",
-        "FET_PAIR_D"
-      ],
       "basis": "2S pack main fuse F101, 10 A conductor allocation through Q101/Q102 and R109 force pads.",
       "references": [
         "wiring",
         "BQ28Z610-R1"
       ]
     },
-    {
-      "name": "raw_return",
-      "domain": "ground",
-      "voltage_v": 8.4,
-      "current_a": 10,
-      "nets": [
-        "CELL_N"
-      ],
-      "basis": "R109 raw main return referenced to the 2S source. Remote thermistor and low-side Kelvin branches have their own allocations.",
-      "references": [
-        "wiring"
-      ]
-    },
-    {
-      "name": "cell_mid",
-      "domain": "analog",
-      "voltage_v": 4.2,
-      "current_a": 0.042,
-      "nets": [
-        "CELL_MID"
-      ],
-      "basis": "Single LiPo cell maximum 4.2 V; R107 100 ohm tap.",
-      "references": [
-        "wiring"
-      ]
-    },
-    {
-      "name": "drive",
-      "domain": "power",
+    "drive": {
       "voltage_v": 8.4,
       "current_a": 2,
-      "nets": [
-        "DRIVE_FUSED",
-        "ESC_BAT_PLUS"
-      ],
       "basis": "2S drive branch F1102 2 A. Sustained study operating case 1.5 A.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "motor",
-      "domain": "switching",
+    "motor": {
       "voltage_v": 8.4,
       "current_a": 2,
-      "nets": [
-        "MOTOR_A",
-        "MOTOR_B"
-      ],
       "basis": "F1102 2 A motor branch, polarity-reversing 2S PWM. Switching transients and interruption unqualified.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "sys",
-      "domain": "power",
+    "sys": {
       "voltage_v": 8.4,
       "current_a": 3,
-      "nets": [
-        "SYS",
-        "SYS_COMPUTE"
-      ],
       "basis": "2S system rail, 3 A compute branch allocation through F1103.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "logic_input",
-      "domain": "power",
-      "voltage_v": 8.4,
-      "current_a": 2,
-      "nets": [
-        "SYS_LOGIC"
-      ],
-      "basis": "AON regulator U706 input from 2S via 2 A F701.",
-      "references": [
-        "wiring"
-      ]
-    },
-    {
-      "name": "cbuck",
-      "domain": "power",
+    "cbuck": {
       "voltage_v": 8.4,
       "current_a": 0.2,
-      "nets": [
-        "CBUCK_PRE",
-        "CBUCK_IN"
-      ],
       "basis": "Reserve startup/guard feed from the 2S bus, 0.2 A engineering allocation.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "bank",
-      "domain": "power",
+    "bank": {
       "voltage_v": 5.4,
       "current_a": 5,
-      "nets": [
-        "BANK_BUS",
-        "BANK_TOP",
-        "BANK_FUSED"
-      ],
       "basis": "Two series 2.7 V groups, 5 A bank discharge fuse.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "bank_mid",
-      "domain": "power",
+    "bank_mid": {
       "voltage_v": 2.7,
       "current_a": 5,
-      "nets": [
-        "BANK_MID"
-      ],
       "basis": "Midpoint of two 2.7 V groups; same series-stack current.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "5vheld",
-      "domain": "power",
+    "5vheld": {
       "voltage_v": 5.25,
       "current_a": 3,
-      "nets": [
-        "5V_HELD",
-        "5V_PI",
-        "5V_SHUNTED"
-      ],
       "basis": "5 V held/Pi rail with +5% design allowance and 3 A compute allocation.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "5vaon",
-      "domain": "power",
+    "5vaon": {
       "voltage_v": 5.25,
       "current_a": 2,
-      "nets": [
-        "5V_AON"
-      ],
       "basis": "5 V AON rail with +5% study allowance, 2 A branch allocation.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "pv",
-      "domain": "power",
+    "pv": {
       "voltage_v": 12,
       "current_a": 0.5,
-      "nets": [
-        "PV_RAW",
-        "PV_ISOLATED",
-        "PV_FUSED",
-        "PV_VBUS"
-      ],
       "basis": "P126 PV wiring allowance, open-circuit voltage below 12 V per study and 0.5 A F1101.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "bec",
-      "domain": "power",
+    "bec": {
       "voltage_v": 6,
       "current_a": 1.5,
-      "nets": [
-        "SERVO_BEC"
-      ],
       "basis": "6 V ESC BEC selection, 1.5 A provisional branch allocation. Servo stall unmeasured.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "stop_pack",
-      "domain": "analog",
-      "voltage_v": 8.4,
-      "current_a": 0.02,
-      "nets": [
-        "STOP_WET",
-        "STOP_FET_GATE"
-      ],
-      "basis": "R719 and R720/R721 input divider supplied from the fused protected pack.",
-      "references": [
-        "wiring"
-      ]
-    },
-    {
-      "name": "pi_kelvin",
-      "domain": "analog",
+    "pi_kelvin": {
       "voltage_v": 5.25,
       "current_a": 0.015,
-      "nets": [
-        "PI_K_IN",
-        "PI_K_OUT",
-        "PI_IN_PLUS",
-        "PI_IN_MINUS"
-      ],
       "basis": "R801 four-terminal shunt on 5 V held supply. 5.25 V common-mode study maximum; 15 mA lead allocation, actual ADC current smaller.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "pack_kelvin",
-      "domain": "analog",
+    "pack_kelvin": {
       "voltage_v": 0.05,
       "current_a": 0.001,
-      "nets": [
-        "PACK_K_CELL",
-        "PACK_K_OUT",
-        "SHUNT_PF",
-        "SHUNT_NF"
-      ],
       "basis": "R109 is 2 milliohm low-side at 10 A (20 mV nominal differential). 50 mV magnitude-to-local-return study allowance; R110/R111 100 ohm filters and 1 mA instrumentation allocation, excluding transients.",
       "references": [
         "wiring",
         "BQ28Z610-R1"
       ]
     },
-    {
-      "name": "bank_kelvin",
-      "domain": "analog",
+    "bank_kelvin": {
       "voltage_v": 5.4,
       "current_a": 0.015,
-      "nets": [
-        "BANK_K_BUS",
-        "BANK_K_RAW",
-        "BANK_IN_PLUS",
-        "BANK_IN_MINUS"
-      ],
       "basis": "R301 high-side bank shunt, 5.4 V stack common-mode maximum. Instrumentation lead allocation, separate from force current.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "thermal_bank",
-      "domain": "analog",
+    "thermal_bank": {
       "voltage_v": 5.5,
       "current_a": 0.00056,
-      "nets": [
-        "BANK_NTC"
-      ],
       "basis": "LTC3350 INTVCC nominal 5 V, R313 10k +/-1% and TH301 103AT-2. Open approaches INTVCC. 5.5 V is engineering headroom, not a specified LDO maximum. Shorted lead at 5.5 V/9.9k stays below 0.56 mA.",
       "references": [
         "wiring",
@@ -276,1543 +132,4645 @@
         "103AT-2"
       ]
     },
-    {
-      "name": "thermal_solar",
-      "domain": "analog",
+    "thermal_solar": {
       "voltage_v": 5.2,
       "current_a": 0.0011,
-      "nets": [
-        "SOL_TS"
-      ],
       "basis": "BQ25798 REGN specified up to 5.2 V at 15 V input (TI Rev C p15), R206 5.23k series and R207 30.1k to ground. 1.1 mA allocation covers shorted lead.",
       "references": [
         "wiring",
         "BQ25798"
       ]
     },
-    {
-      "name": "solar_ce",
-      "domain": "logic",
+    "solar_ce": {
       "voltage_v": 5.2,
       "current_a": 0.00053,
-      "nets": [
-        "SOLAR_CE_N"
-      ],
       "basis": "BQ25798 REGN up to 5.2 V (TI Rev C p15); R208 10k pulls CE high with JP201 open. 0.53 mA covers closed/sunk state at minimum resistance.",
       "references": [
         "wiring",
         "BQ25798"
       ]
     },
-    {
-      "name": "thermal_pack",
-      "domain": "analog",
+    "thermal_pack": {
       "voltage_v": 3.3,
       "current_a": 0.001,
-      "nets": [
-        "PACK_THERM"
-      ],
       "basis": "BQ28Z610-R1 TS1 switched internal thermistor bias. Conservative 3.3 V design allowance at the gauge side, 1 mA signal allocation. Raw CELL_N is the dedicated sensor reference.",
       "references": [
         "wiring",
         "BQ28Z610-R1"
       ]
     },
-    {
-      "name": "intvcc",
-      "domain": "power",
-      "voltage_v": 5.5,
-      "current_a": 0.1,
-      "nets": [
-        "INTVCC"
-      ],
-      "basis": "LTC3350 INTVCC nominal 5 V; 5.5 V design headroom used for external conductors.",
-      "references": [
-        "wiring",
-        "LTC3350"
-      ]
-    },
-    {
-      "name": "regn",
-      "domain": "power",
-      "voltage_v": 5.2,
-      "current_a": 0.03,
-      "nets": [
-        "REGN"
-      ],
-      "basis": "BQ25798 REGN electrical characteristics at VBUS 5 V and 15 V, up to 5.2 V in the latter test.",
-      "references": [
-        "wiring",
-        "BQ25798"
-      ]
-    },
-    {
-      "name": "bank_ic",
-      "domain": "power",
-      "voltage_v": 2.75,
-      "current_a": 0.015,
-      "nets": [
-        "VCC2P5"
-      ],
-      "basis": "LTC3350 internal 2.5 V bias/select: +10% engineering voltage allowance, high-impedance selector and local bypass.",
-      "references": [
-        "wiring",
-        "LTC3350"
-      ]
-    },
-    {
-      "name": "bank_sense_rails",
-      "domain": "analog",
+    "bank_sense_rails": {
       "voltage_v": 5.4,
       "current_a": 0.5,
-      "nets": [
-        "CAP2",
-        "ICAP"
-      ],
       "basis": "LTC3350 stack input/sense or charge-shunt terminal at maximum two-group stack voltage, 0.5 A allocation.",
       "references": [
         "wiring",
         "LTC3350"
       ]
     },
-    {
-      "name": "bank_mid_tap",
-      "domain": "analog",
+    "bank_mid_tap": {
       "voltage_v": 2.7,
       "current_a": 0.5,
-      "nets": [
-        "CAP1"
-      ],
       "basis": "LTC3350 first-cell tap from stack midpoint through R311. 2.7 V group; 0.5 A balance lead allocation.",
       "references": [
         "wiring",
         "LTC3350"
       ]
     },
-    {
-      "name": "bank_bottom",
-      "domain": "analog",
+    "bank_bottom": {
       "voltage_v": 5.4,
       "current_a": 0.5,
-      "nets": [
-        "CAPRTN"
-      ],
       "basis": "Return of LTC3350 balancing path through R310. Allocation references the 5.4 V stack and includes internal balance current.",
       "references": [
         "wiring",
         "LTC3350"
       ]
     },
-    {
-      "name": "bank_upper_div",
-      "domain": "analog",
+    "bank_upper_div": {
       "voltage_v": 5.4,
       "current_a": 0.002,
-      "nets": [
-        "HIGH_SAMPLE_R"
-      ],
       "basis": "R506/R507/R508 upper group comparator divider: wire after 3.2k R506 can approach stack top when remote leg opens; 5.4 V source limit.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "bank_lower_div",
-      "domain": "analog",
+    "bank_lower_div": {
       "voltage_v": 2.7,
       "current_a": 0.001,
-      "nets": [
-        "HIGH_REF_R",
-        "LOW_SAMPLE"
-      ],
       "basis": "R501/R503 3.2k taps from the bank midpoint. Include open remote leg up to 2.7 V group potential.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "capfb",
-      "domain": "analog",
-      "voltage_v": 5.4,
-      "current_a": 0.015,
-      "nets": [
-        "CAPFB"
-      ],
-      "basis": "LTC3350 stack regulation divider midpoint; conservative full 5.4 V source coverage for open divider.",
-      "references": [
-        "wiring",
-        "LTC3350"
-      ]
-    },
-    {
-      "name": "muxpr",
-      "domain": "analog",
+    "muxpr": {
       "voltage_v": 8.4,
       "current_a": 0.001,
-      "nets": [
-        "MUX_PR1"
-      ],
       "basis": "TPS2121 PR1 divided from SYS_COMPUTE by 33k/10k; include loss of the divider bottom up to 8.4 V.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "muxcp",
-      "domain": "analog",
+    "muxcp": {
       "voltage_v": 5.4,
       "current_a": 0.001,
-      "nets": [
-        "MUX_CP2"
-      ],
       "basis": "TPS2121 CP2 divided from bank by 23.2k/10k; include loss of divider bottom up to 5.4 V.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "heldfb",
-      "domain": "analog",
+    "heldfb": {
       "voltage_v": 5.25,
       "current_a": 0.001,
-      "nets": [
-        "HELD_FB",
-        "PI_SENSE"
-      ],
       "basis": "TPS63070 feedback / supervisor signal from the 5 V output; allow full source voltage at an open lower divider.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "pfi",
-      "domain": "analog",
+    "pfi": {
       "voltage_v": 8.4,
       "current_a": 0.001,
-      "nets": [
-        "PFI"
-      ],
-      "basis": "LTC3350 comparator fed by enabled R523/R524 from CBUCK_PRE. Include loss of lower divider at the 8.4 V source limit.",
+      "basis": "LTC3350 PFI sensing. Q501 source is SYS_COMPUTE, drain PFI_FEED supplies R523/R524. 8.4 V covers loss of the lower divider at the 2S source.",
       "references": [
         "wiring",
         "LTC3350"
       ]
     },
-    {
-      "name": "mosdrive",
-      "domain": "switching",
+    "mosdrive": {
       "voltage_v": 18,
       "current_a": 0.25,
-      "nets": [
-        "TGATE",
-        "BGATE"
-      ],
       "basis": "LTC3350 complementary switching gate-drive conductor; 18 V/0.25 A provisional pulsed allocation including bootstrap swing. Verify layout, ringing and peaks.",
       "references": [
         "wiring",
         "LTC3350"
       ]
     },
-    {
-      "name": "switch",
-      "domain": "switching",
+    "switch": {
       "voltage_v": 12,
       "current_a": 3,
-      "nets": [
-        "SW1",
-        "SW2",
-        "RES_SW"
-      ],
       "basis": "PV/2S converter switch nodes. 12 V / 3 A provisional switching allowance; ringing and pulse current remain unqualified.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "aux",
-      "domain": "logic",
+    "aux": {
       "voltage_v": 6,
       "current_a": 0.015,
-      "nets": [
-        "ESC_AUX_PARKED"
-      ],
       "basis": "MB100-G2 auxiliary cable is parked and insulated. 6 V BEC-side segregation allowance, 15 mA signal allocation. Actual OEM input drive level unverified; no load or power source fitted.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "aon33",
-      "domain": "power",
+    "aon33": {
       "voltage_v": 3.465,
       "current_a": 0.15,
-      "nets": [
-        "3V3_AON",
-        "3V3_PI",
-        "3V3_HELD",
-        "3V3_GUARD"
-      ],
       "basis": "Named 3.3 V module/guard/held rail with +5% design allowance; 0.15 A small feeder allocation.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "digital",
-      "domain": "logic",
+    "digital": {
       "voltage_v": 3.465,
       "current_a": 0.015,
-      "nets": [
-        "ACTUATOR_PERMIT_REQ",
-        "ACT_LATCH_Q",
-        "BANK_COLD_OK",
-        "BANK_HOT_OK",
-        "BANK_PERMIT",
-        "BMS_SCL",
-        "BMS_SDA",
-        "BQ_SCL",
-        "BQ_SDA",
-        "CAPGD",
-        "CONFIG_VALID",
-        "CYCLE_LIVE",
-        "DONE_HELD",
-        "EFUSE_EN",
-        "ESC_PWM_RAW",
-        "ESD_SCL",
-        "ESD_SDA",
-        "ESP_BANK_CFG_CLK",
-        "ESP_DEBUG_RX",
-        "ESP_DEBUG_TX",
-        "ESP_EN",
-        "ESP_HEALTH_READY",
-        "ESP_SOL_PERMIT",
-        "ESP_TX_TO_GNSS",
-        "ESP_TX_TO_PI",
-        "ESP_WATCHDOG_TICK",
-        "GAUGE_SCL",
-        "GAUGE_SDA",
-        "GNSS_PPS",
-        "GNSS_TX_TO_ESP",
-        "HELD_POR_N",
-        "LTC_SCL",
-        "LTC_SDA",
-        "MANUAL_SHUTDOWN",
-        "PENDING",
-        "PI_5V_GOOD",
-        "PI_APP_HEARTBEAT",
-        "PI_DONE_3V3",
-        "PI_HB_3V3",
-        "PI_IF_ENABLE",
-        "PI_OFF_COMPLETE",
-        "PI_ON",
-        "PI_PWR_OFF_REQ",
-        "PI_PWR_ON_REQ",
-        "PI_RAIL_GOOD",
-        "PI_RX_3V3",
-        "PI_SHUTDOWN_N",
-        "PI_TX_3V3",
-        "PI_TX_TO_ESP",
-        "POWER_CLEAR_N",
-        "POWER_FAULT_N",
-        "POWER_I2C_SCL",
-        "POWER_I2C_SDA",
-        "REARM_CLK",
-        "REARM_RC",
-        "REARM_SW",
-        "RES_SCL",
-        "RES_SDA",
-        "SOL_SCL",
-        "SOL_SDA",
-        "STEER_PWM_RAW",
-        "STOP_OK",
-        "STOP_SENSE_N"
-      ],
       "basis": "Explicitly assigned 3.3 V logic, open-drain pull-ups or logic RC pins in the source, guard, held, ESP, Pi or GNSS domains; +5% rail bound and 15 mA engineering signal allocation. Not a device drive guarantee.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "spare_gpio",
-      "domain": "logic",
+    "spare_gpio": {
       "voltage_v": 3.465,
       "current_a": 0.015,
-      "nets": [
-        "PI_SPARE_GPIO0",
-        "PI_SPARE_GPIO1",
-        "PI_SPARE_GPIO2",
-        "PI_SPARE_GPIO3",
-        "PI_SPARE_GPIO4",
-        "PI_SPARE_GPIO5",
-        "PI_SPARE_GPIO6",
-        "PI_SPARE_GPIO7",
-        "PI_SPARE_GPIO8",
-        "PI_SPARE_GPIO9",
-        "PI_SPARE_GPIO10",
-        "PI_SPARE_GPIO11",
-        "PI_SPARE_GPIO12",
-        "PI_SPARE_GPIO13",
-        "PI_SPARE_GPIO16",
-        "PI_SPARE_GPIO18",
-        "PI_SPARE_GPIO19",
-        "PI_SPARE_GPIO20",
-        "PI_SPARE_GPIO21",
-        "PI_SPARE_GPIO22",
-        "PI_SPARE_GPIO23",
-        "PI_SPARE_GPIO24",
-        "PI_SPARE_GPIO25"
-      ],
       "basis": "Individually identified 3.3 V Pi header GPIO contacts. No external active circuit on spare pads, +5% rail allowance.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "usb_data",
-      "domain": "logic",
+    "usb_data": {
       "voltage_v": 3.6,
       "current_a": 0.015,
-      "nets": [
-        "ESP_BRIDGE_DM",
-        "ESP_BRIDGE_DP",
-        "ESP_NATIVE_DM",
-        "ESP_NATIVE_DP",
-        "PI_USB_DM",
-        "PI_USB_DP"
-      ],
       "basis": "Native USB D+/D−; single-ended 3.6 V engineering envelope and 15 mA signal allocation, distinct from USB VBUS.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "rf",
-      "domain": "rf",
+    "rf": {
       "voltage_v": 3.3,
       "current_a": 0.05,
-      "nets": [
-        "RF_BOARD",
-        "RF_ANT"
-      ],
       "basis": "SparkFun GNSS antenna bias and 50 ohm coax on antenna center. 3.3 V / 50 mA allocation.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "csi_signals",
-      "domain": "csi",
+    "csi_signals": {
       "voltage_v": 3.3,
       "current_a": 0.02,
-      "nets": [
-        "CSI_CKN",
-        "CSI_CKP",
-        "CSI_D0N",
-        "CSI_D0P",
-        "CSI_D1N",
-        "CSI_D1P",
-        "CSI_IO0",
-        "CSI_IO1",
-        "CSI_SCL",
-        "CSI_SDA"
-      ],
       "basis": "Native camera cable signal and control contacts, 3.3 V covering bound across pin types, 20 mA per signal allocation. This is not a D-PHY swing specification.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "csi_power",
-      "domain": "csi",
+    "csi_power": {
       "voltage_v": 3.3,
       "current_a": 0.3,
-      "nets": [
-        "CSI_VCC"
-      ],
       "basis": "Native CSI 3.3 V supply, 0.3 A camera feeder allocation.",
       "references": [
         "wiring"
       ]
     },
-    {
-      "name": "pwm",
-      "domain": "logic",
+    "pwm": {
       "voltage_v": 5.25,
       "current_a": 0.025,
-      "nets": [
-        "ESC_PWM_SAFE",
-        "STEER_PWM_SAFE"
-      ],
       "basis": "Actuator safety buffer output powered from 5V_AON; +5% and 25 mA engineering signal lead allocation.",
       "references": [
         "wiring"
       ]
-    }
-  ],
-  "reviewed_functional_paths": {
-    "actuator-permission": {
-      "latched-permission": [
-        "ACT_LATCH_Q"
-      ]
-    },
-    "actuator-raw-pwm": {
-      "throttle": [
-        "ESC_PWM_RAW"
-      ],
-      "steer": [
-        "STEER_PWM_RAW"
-      ]
-    },
-    "actuator-safe-pwm": {
-      "throttle": [
-        "ESC_PWM_SAFE"
-      ],
-      "steer": [
-        "STEER_PWM_SAFE"
-      ]
-    },
-    "aon-3v3-distribution": {
-      "power": [
-        "3V3_AON"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "aon-5v-distribution": {
-      "power": [
-        "5V_AON"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "aon-enable-supervision": {
-      "sense": [
-        "3V3_AON"
-      ]
-    },
-    "aon-input": {
-      "power": [
-        "SYS_LOGIC"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "compute-current-sense": {
-      "kelvin-source": [
-        "PI_K_IN",
-        "PI_IN_PLUS"
-      ],
-      "kelvin-load": [
-        "PI_K_OUT",
-        "PI_IN_MINUS"
-      ]
-    },
-    "csi-camera-link": {
-      "clock_p": [
-        "CSI_CKP"
-      ],
-      "clock_n": [
-        "CSI_CKN"
-      ],
-      "data0_p": [
-        "CSI_D0P"
-      ],
-      "data0_n": [
-        "CSI_D0N"
-      ],
-      "data1_p": [
-        "CSI_D1P"
-      ],
-      "data1_n": [
-        "CSI_D1N"
-      ],
-      "scl": [
-        "CSI_SCL"
-      ],
-      "sda": [
-        "CSI_SDA"
-      ],
-      "power": [
-        "CSI_VCC"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "drive-branch-protection": {
-      "source": [
-        "PACK_P"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "esc-motor-output": {
-      "motor_a": [
-        "MOTOR_A"
-      ],
-      "motor_b": [
-        "MOTOR_B"
-      ]
-    },
-    "esc-power-return": {
-      "return": [
-        "GND"
-      ]
-    },
-    "esp-control-gpio": {
-      "raw-throttle": [
-        "ESC_PWM_RAW"
-      ],
-      "raw-steering": [
-        "STEER_PWM_RAW"
-      ],
-      "compute-fault": [
-        "POWER_FAULT_N"
-      ]
-    },
-    "esp-reset": {
-      "reset": [
-        "ESP_EN"
-      ]
-    },
-    "esp-uart-service": {
-      "esp-tx": [
-        "ESP_DEBUG_TX"
-      ],
-      "esp-rx": [
-        "ESP_DEBUG_RX"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "esp-usb-service": {
-      "native-plus": [
-        "ESP_NATIVE_DP"
-      ],
-      "native-minus": [
-        "ESP_NATIVE_DM"
-      ],
-      "uart-bridge-plus": [
-        "ESP_BRIDGE_DP"
-      ],
-      "uart-bridge-minus": [
-        "ESP_BRIDGE_DM"
-      ],
-      "native-return": [
-        "GND"
-      ],
-      "uart-bridge-return": [
-        "GND"
-      ]
-    },
-    "gnss-antenna-bias": {
-      "bias": [
-        "RF_BOARD",
-        "RF_ANT"
-      ]
-    },
-    "gnss-sma-mate": {
-      "center": [
-        "RF_BOARD",
-        "RF_ANT"
-      ],
-      "shield": [
-        "GND"
-      ]
-    },
-    "gnss-supply": {
-      "power": [
-        "3V3_AON"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "gnss-uart-pps": {
-      "esp-to-gnss": [
-        "ESP_TX_TO_GNSS"
-      ],
-      "gnss-to-esp": [
-        "GNSS_TX_TO_ESP"
-      ],
-      "pps": [
-        "GNSS_PPS"
-      ]
-    },
-    "held-compute-power": {
-      "power": [
-        "5V_HELD"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "held-control-power": {
-      "power": [
-        "3V3_HELD"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "held-latch-reset": {
-      "held-por": [
-        "HELD_POR_N",
-        "POWER_CLEAR_N"
-      ],
-      "shutdown-pending-reset": [
-        "HELD_POR_N",
-        "CYCLE_LIVE"
-      ]
-    },
-    "held-shutdown-path": {
-      "held-request": [
-        "PENDING",
-        "PI_SHUTDOWN_N"
-      ],
-      "held-completion": [
-        "PI_DONE_3V3",
-        "DONE_HELD"
-      ]
-    },
-    "local-rearm": {
-      "rearm": [
-        "REARM_SW",
-        "REARM_RC",
-        "REARM_CLK"
-      ]
-    },
-    "monitoring-bus": {
-      "scl": [
-        "POWER_I2C_SCL"
-      ],
-      "sda": [
-        "POWER_I2C_SDA"
-      ]
-    },
-    "monitoring-off-domain": {
-      "scl": [
-        "POWER_I2C_SCL",
-        "BMS_SCL"
-      ],
-      "sda": [
-        "POWER_I2C_SDA",
-        "BMS_SDA"
-      ]
-    },
-    "monitoring-pullups": {
-      "scl": [
-        "POWER_I2C_SCL"
-      ],
-      "sda": [
-        "POWER_I2C_SDA"
-      ]
-    },
-    "pack-bms-communications": {
-      "scl": [
-        "POWER_I2C_SCL",
-        "BMS_SCL",
-        "ESD_SCL",
-        "GAUGE_SCL"
-      ],
-      "sda": [
-        "POWER_I2C_SDA",
-        "BMS_SDA",
-        "ESD_SDA",
-        "GAUGE_SDA"
-      ]
-    },
-    "pack-bms-temperature": {
-      "sense": [
-        "PACK_THERM"
-      ],
-      "return": [
-        "CELL_N"
-      ]
-    },
-    "pack-cell-groups": {
-      "upper": [
-        "CELL_P"
-      ],
-      "midpoint": [
-        "CELL_MID"
-      ],
-      "return": [
-        "CELL_N"
-      ]
-    },
-    "pack-fet-shunt": {
-      "charge-discharge-fets": [
-        "CELL_P",
-        "PACK_FUSED",
-        "FET_PAIR_D",
-        "PACK_P"
-      ],
-      "shunt": [
-        "CELL_N",
-        "GND"
-      ],
-      "kelvin-cell": [
-        "PACK_K_CELL",
-        "SHUNT_PF"
-      ],
-      "kelvin-protected": [
-        "PACK_K_OUT",
-        "SHUNT_NF"
-      ]
-    },
-    "pack-main-mate": {
-      "positive": [
-        "CELL_P"
-      ],
-      "return": [
-        "CELL_N"
-      ]
-    },
-    "pack-main-protection": {
-      "positive": [
-        "CELL_P",
-        "PACK_FUSED",
-        "FET_PAIR_D",
-        "PACK_P"
-      ],
-      "return": [
-        "CELL_N",
-        "GND"
-      ]
-    },
-    "panel-m3511-mate": {
-      "positive": [
-        "PV_RAW"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "pi-efuse-control": {
-      "enable": [
-        "PI_ON",
-        "EFUSE_EN"
-      ],
-      "fault": [
-        "POWER_FAULT_N"
-      ]
-    },
-    "pi-esp-isolation": {
-      "esp-to-pi": [
-        "ESP_TX_TO_PI",
-        "PI_RX_3V3"
-      ],
-      "pi-to-esp": [
-        "PI_TX_3V3",
-        "PI_TX_TO_ESP"
-      ],
-      "request": [
-        "MANUAL_SHUTDOWN",
-        "PI_SHUTDOWN_N"
-      ],
-      "heartbeat": [
-        "PI_HB_3V3",
-        "PI_APP_HEARTBEAT"
-      ],
-      "completion": [
-        "PI_DONE_3V3",
-        "DONE_HELD",
-        "PI_OFF_COMPLETE"
-      ]
-    },
-    "pi-heartbeat": {
-      "heartbeat": [
-        "PI_HB_3V3",
-        "PI_APP_HEARTBEAT"
-      ]
-    },
-    "pi-interface-enable": {
-      "enable": [
-        "PI_IF_ENABLE"
-      ]
-    },
-    "pi-isolation-supplies": {
-      "pi_ref": [
-        "3V3_PI"
-      ],
-      "esp_ref": [
-        "3V3_AON"
-      ]
-    },
-    "pi-lifecycle-header": {
-      "uart-tx": [
-        "PI_TX_3V3"
-      ],
-      "uart-rx": [
-        "PI_RX_3V3"
-      ],
-      "shutdown": [
-        "PI_SHUTDOWN_N"
-      ],
-      "heartbeat": [
-        "PI_HB_3V3"
-      ],
-      "completion": [
-        "PI_DONE_3V3"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "pi-poweroff-complete": {
-      "completion": [
-        "PI_DONE_3V3",
-        "DONE_HELD",
-        "PI_OFF_COMPLETE"
-      ]
-    },
-    "pi-pwr-in": {
-      "power": [
-        "5V_PI"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "pi-rail-discharge": {
-      "rail": [
-        "5V_PI"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "pi-rail-supervision": {
-      "voltage-sense": [
-        "5V_PI",
-        "PI_SENSE"
-      ],
-      "power-good": [
-        "PI_RAIL_GOOD"
-      ]
-    },
-    "pi-service": {
-      "usb-plus": [
-        "PI_USB_DP"
-      ],
-      "usb-minus": [
-        "PI_USB_DM"
-      ],
-      "usb-return": [
-        "GND"
-      ]
-    },
-    "pi-shutdown-request": {
-      "request": [
-        "MANUAL_SHUTDOWN",
-        "PI_SHUTDOWN_N"
-      ]
-    },
-    "pi-uart": {
-      "esp-to-pi": [
-        "ESP_TX_TO_PI",
-        "PI_RX_3V3"
-      ],
-      "pi-to-esp": [
-        "PI_TX_3V3",
-        "PI_TX_TO_ESP"
-      ]
-    },
-    "protected-pack-path": {
-      "positive": [
-        "PACK_P"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "pv-input-protection": {
-      "source": [
-        "PV_RAW",
-        "PV_ISOLATED",
-        "PV_FUSED"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "reserve-bank-output": {
-      "positive": [
-        "BANK_TOP",
-        "BANK_FUSED",
-        "BANK_BUS"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "reserve-cell-midpoint": {
-      "midpoint": [
-        "BANK_MID",
-        "CAP1"
-      ]
-    },
-    "reserve-charge-bank-output": {
-      "positive": [
-        "BANK_BUS",
-        "BANK_FUSED",
-        "BANK_TOP"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "reserve-charge-enable": {
-      "charge-permission": [
-        "BANK_PERMIT"
-      ]
-    },
-    "reserve-charge-sense": {
-      "voltage": [
-        "BANK_BUS",
-        "CAPFB"
-      ],
-      "kelvin-source": [
-        "ICAP"
-      ],
-      "kelvin-bank": [
-        "BANK_BUS"
-      ]
-    },
-    "reserve-charge-switching": {
-      "high-drive": [
-        "TGATE"
-      ],
-      "low-drive": [
-        "BGATE"
-      ],
-      "phase": [
-        "RES_SW"
-      ]
-    },
-    "reserve-charge-sys-input": {
-      "sys": [
-        "SYS",
-        "SYS_COMPUTE"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "reserve-charge-temperature": {
-      "hot": [
-        "BANK_HOT_OK"
-      ],
-      "cold": [
-        "BANK_COLD_OK"
-      ],
-      "bias": [
-        "3V3_GUARD"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "reserve-converter-feedback": {
-      "feedback": [
-        "HELD_FB"
-      ]
-    },
-    "reserve-manager-balance": {
-      "upper": [
-        "BANK_TOP",
-        "CAP2"
-      ],
-      "midpoint": [
-        "BANK_MID",
-        "CAP1"
-      ],
-      "bottom": [
-        "GND",
-        "CAPRTN"
-      ]
-    },
-    "reserve-manager-communications": {
-      "scl": [
-        "POWER_I2C_SCL",
-        "RES_SCL",
-        "LTC_SCL"
-      ],
-      "sda": [
-        "POWER_I2C_SDA",
-        "RES_SDA",
-        "LTC_SDA"
-      ]
-    },
-    "reserve-manager-sense": {
-      "kelvin-bank": [
-        "BANK_K_RAW",
-        "BANK_IN_PLUS"
-      ],
-      "kelvin-system": [
-        "BANK_K_BUS",
-        "BANK_IN_MINUS"
-      ]
-    },
-    "reserve-manager-temperature": {
-      "sense": [
-        "BANK_NTC"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "reserve-mux-bank": {
-      "positive": [
-        "BANK_TOP",
-        "BANK_FUSED",
-        "BANK_BUS"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "reserve-mux-main": {
-      "sys": [
-        "SYS",
-        "SYS_COMPUTE"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "reserve-mux-priority": {
-      "main-priority": [
-        "MUX_PR1"
-      ],
-      "bank-priority": [
-        "MUX_CP2"
-      ]
-    },
-    "reserve-startup-bias": {
-      "bias": [
-        "CBUCK_PRE"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "safety-watchdog": {
-      "watchdog-tick": [
-        "ESP_WATCHDOG_TICK"
-      ]
-    },
-    "servo-bec-supply": {
-      "power": [
-        "SERVO_BEC"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "servo-steer-signal": {
-      "steer": [
-        "STEER_PWM_SAFE"
-      ]
-    },
-    "solar-charger-control": {
-      "charge-enable": [
-        "SOLAR_CE_N"
-      ],
-      "scl": [
-        "SOL_SCL",
-        "BQ_SCL"
-      ],
-      "sda": [
-        "SOL_SDA",
-        "BQ_SDA"
-      ]
-    },
-    "solar-charger-pack": {
-      "pack": [
-        "PACK_P"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "solar-charger-switching": {
-      "switch-a": [
-        "SW1"
-      ],
-      "switch-b": [
-        "SW2"
-      ]
-    },
-    "solar-charger-sys": {
-      "sys": [
-        "SYS",
-        "SYS_COMPUTE"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "solar-charger-temperature": {
-      "sense": [
-        "SOL_TS"
-      ],
-      "return": [
-        "GND"
-      ]
-    },
-    "stop-energy-pole": {
-      "upstream": [
-        "DRIVE_FUSED"
-      ],
-      "downstream": [
-        "ESC_BAT_PLUS"
-      ]
     },
-    "stop-sense-pole": {
-      "sense": [
-        "STOP_WET",
-        "STOP_FET_GATE",
-        "STOP_SENSE_N",
-        "STOP_OK"
+    "panel_loop": {
+      "voltage_v": 12,
+      "current_a": 0.5,
+      "basis": "P126 PV branch, F1101 0.5 A for both outgoing and return."
+    },
+    "aon_input": {
+      "voltage_v": 8.4,
+      "current_a": 2,
+      "basis": "2S input of U706, F701 2 A."
+    },
+    "aon5_loop": {
+      "voltage_v": 5.25,
+      "current_a": 2,
+      "basis": "U706 5 V regulated branch and its paired 20 AWG return."
+    },
+    "held_pi_loop": {
+      "voltage_v": 5.25,
+      "current_a": 3,
+      "basis": "5 V held/Pi branch, 3 A allocation."
+    },
+    "protected_charger": {
+      "voltage_v": 8.4,
+      "current_a": 3,
+      "basis": "Protected battery–charger trunk, 3 A branch allocation downstream of 10 A pack fuse."
+    },
+    "drive_loop": {
+      "voltage_v": 8.4,
+      "current_a": 2,
+      "basis": "F1102 limited ESC branch; power return paired with switched feed."
+    },
+    "reserve_startup": {
+      "voltage_v": 8.4,
+      "current_a": 0.2,
+      "basis": "2S reserve startup bias branch."
+    },
+    "sys_compute_trunk": {
+      "voltage_v": 8.4,
+      "current_a": 3,
+      "basis": "2S compute/reserve trunk F1103, 3 A allocation."
+    },
+    "reserve_charge": {
+      "voltage_v": 5.4,
+      "current_a": 0.3,
+      "basis": "Bank charging from LTC3350 around 0.25 A nominal; 0.30 A charge branch study allocation."
+    },
+    "reserve_discharge": {
+      "voltage_v": 5.4,
+      "current_a": 5,
+      "basis": "Bank discharge through 5 A stack fuse."
+    },
+    "pi_bleeder": {
+      "voltage_v": 5.25,
+      "current_a": 0.006,
+      "basis": "R810 1k local bleeder, 5.25 V source and 6 mA branch allocation."
+    },
+    "main_force": {
+      "voltage_v": 8.4,
+      "current_a": 10,
+      "basis": "R109 force return through pads 1 and 4 referenced to two-cell pack; 10 A main fuse allocation."
+    },
+    "logic_return": {
+      "voltage_v": 3.465,
+      "current_a": 0.15,
+      "basis": "Dedicated 3.3 V supply or signal return. 3.3 V +5%, 0.15 A small feeder allocation."
+    },
+    "esp_header_ground": {
+      "voltage_v": 5.25,
+      "current_a": 2,
+      "basis": "Common service and vehicle ESP header ground. Covers live 5 V supply and 3.3 V rail."
+    },
+    "pi_header_ground": {
+      "voltage_v": 5.25,
+      "current_a": 3,
+      "basis": "Common Pi header ground with both 5 V and 3.3 V accessible. Covers live 5 V rail."
+    },
+    "usb_ground": {
+      "voltage_v": 5.25,
+      "current_a": 0.5,
+      "basis": "USB accessory common return with 5 V VBUS and data, 0.5 A study allocation."
+    },
+    "rf_ground": {
+      "voltage_v": 3.3,
+      "current_a": 0.05,
+      "basis": "Coax shield return paired with the biased GNSS antenna center conductor."
+    },
+    "camera_ground": {
+      "voltage_v": 3.3,
+      "current_a": 0.3,
+      "basis": "Native camera cable shared signal/supply return, bound by the 3.3 V camera supply."
+    },
+    "bec_ground": {
+      "voltage_v": 6,
+      "current_a": 1.5,
+      "basis": "ESC receiver/servo common return includes the 6 V BEC supply."
+    },
+    "bank_ntc_return": {
+      "voltage_v": 5.5,
+      "current_a": 0.00056,
+      "basis": "TH301 analog return paired with the R313 INTVCC-biased thermistor. Includes cold and sensor-open envelope."
+    },
+    "solar_ntc_return": {
+      "voltage_v": 5.2,
+      "current_a": 0.0011,
+      "basis": "TH201 analog return paired with the R206/R207 REGN-biased temperature divider."
+    },
+    "gauge_ntc_return": {
+      "voltage_v": 3.3,
+      "current_a": 0.001,
+      "basis": "Dedicated TS1 sensor return to raw CELL_N, same switched bias allocation as TH101 sense; no main load current in this lead."
+    },
+    "balance_bottom": {
+      "voltage_v": 5.4,
+      "current_a": 0.5,
+      "basis": "LTC3350 CAPRTN return via R310, balance-lead current allocation distinct from bank high-current return."
+    },
+    "ltc_charge_sense": {
+      "voltage_v": 5.4,
+      "current_a": 0.001,
+      "basis": "LTC3350 U401.21 VCAP and U401.22 ICAP take Kelvin pickups from R402.2 and R402.1. 5.4 V stack common mode, 1 mA instrumentation allocation. ADI gives ICAP 30 µA typical at 32 mV in step-down; this is not a guaranteed maximum for either pin. The external charge shunt carries converter current.",
+      "references": [
+        "LTC3350",
+        "wiring"
+      ]
+    },
+    "bq_gauge_supply": {
+      "voltage_v": 8.4,
+      "current_a": 0.1,
+      "basis": "BQ28Z610-R1 VC2 supply/sense through R108 and the corresponding U101 VSS branch. 8.4 V common operating envelope; 100 mA gauge-branch engineering allowance including possible balancing and programming, not main pack current. TI lists 250 µA typical NORMAL with CHG/DSG on and no flash write. Gauge transient and balance currents need verification.",
+      "references": [
+        "BQ28Z610-R1",
+        "wiring"
+      ]
+    },
+    "gauge_midpoint": {
+      "voltage_v": 4.2,
+      "current_a": 0.045,
+      "basis": "BQ28Z610-R1 midpoint via R107 100 ohm, 1%: 4.2 V / 99 ohm below a 45 mA allocation; actual cell-sense and balancing duty requires verification.",
+      "references": [
+        "BQ28Z610-R1",
+        "wiring"
+      ]
+    },
+    "aon_sense": {
+      "voltage_v": 3.465,
+      "current_a": 0.001,
+      "basis": "U705.5 is TPS3808 SENSE on the 3.3 V AON rail. 1 mA instrumentation branch allocation, not the 150 mA feeder.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "capfb_tap": {
+      "voltage_v": 5.4,
+      "current_a": 2.5e-05,
+      "basis": "R407 316k / R408 100k divider to U401.6 CAPFB. At 5.4 V, grounded sense line current is below 18 µA even at minimum R407. 25 µA instrumentation allowance.",
+      "references": [
+        "LTC3350",
+        "wiring"
+      ]
+    },
+    "pi_supervisor_tap": {
+      "voltage_v": 5.25,
+      "current_a": 1e-05,
+      "basis": "R811 1.05M / R812 100k to U803.5 SENSE. 10 µA instrumentation allocation covers 5.25 V / minimum upper resistance.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "logic_buffer_bias": {
+      "voltage_v": 3.465,
+      "current_a": 0.015,
+      "basis": "Individual receiver-domain Pi/U901 or AON/U902 buffer supply, 15 mA application allocation. Fitted 3.3 V distribution leads retain their wider feeder allowance.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "pack_io_branch": {
+      "voltage_v": 8.4,
+      "current_a": 0.15,
+      "basis": "Dedicated protected pack lead to U1401 TPS70933 and its local bus isolator. 150 mA branch wiring allowance; F101 main pack and ESC paths are separate.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "sys_monitor_tap": {
+      "voltage_v": 8.4,
+      "current_a": 0.0001,
+      "basis": "Only R1001 140k / R1002 10k monitor SYS at the far PCB5 end. 100 µA covers the 8.4 V / minimum upper-resistor shorted-sense current.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "pfi_branch_feed": {
+      "voltage_v": 8.4,
+      "current_a": 0.001,
+      "basis": "SYS_COMPUTE branch to Q501 source, R521 and the Q501-gated R523/R524 PFI divider on PCB4. 1 mA instrumentation/bias allocation; Q401 is on separate PCB3.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "vcc2p5_monitor": {
+      "voltage_v": 2.75,
+      "current_a": 0.0001,
+      "basis": "LTC3350 VCC2P5 via 47k R512 and 10k R513 to U504 SENSE. 100 µA branch wiring allocation includes grounded sense node.",
+      "references": [
+        "LTC3350",
+        "wiring"
+      ]
+    },
+    "stop_microload_feed": {
+      "voltage_v": 8.4,
+      "current_a": 0.003,
+      "basis": "F1102.2 to separate SW704 microload pole; R719 4.7k and R720/R721 divider. 3 mA allocation includes the maintained pack-side wetting and divider currents.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "stop_wet_output": {
+      "voltage_v": 8.4,
+      "current_a": 0.003,
+      "basis": "SW704.22 feeds R719 and R720/R721; 3 mA pack-side allocation across the microload contact. Q702 gate is a separate high-impedance branch.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "wet_gate": {
+      "voltage_v": 8.4,
+      "current_a": 0.0001,
+      "basis": "R720/R721 level-sense divider to Q702 gate. At 8.4 V, DC divider current is under 80 µA; 100 µA allocation, gate switching transients unqualified.",
+      "references": [
+        "wiring"
+      ]
+    },
+    "wet_logic": {
+      "voltage_v": 3.465,
+      "current_a": 0.001,
+      "basis": "Q702 open-drain output and U702 STOP_OK logic. 1 mA DC branch allocation around the 10k pull-ups/pull-downs; MCU/logic input leakage and timing need qualification.",
+      "references": [
+        "wiring"
       ]
     }
   },
-  "role_overrides": [
-    {
-      "voltage_v": 12,
-      "current_a": 0.5,
-      "nets": [
-        "GND",
-        "PV_RAW",
-        "PV_ISOLATED",
-        "PV_FUSED"
-      ],
-      "contexts": [
-        "panel-m3511-mate",
-        "pv-input-protection"
-      ],
-      "basis": "P126 PV branch, F1101 0.5 A for both outgoing and return."
+  "net_domains": {
+    "CELL_P": "power",
+    "PACK_P": "power",
+    "PACK_FUSED": "power",
+    "FET_PAIR_D": "power",
+    "CELL_N": "ground",
+    "CELL_MID": "analog",
+    "DRIVE_FUSED": "power",
+    "ESC_BAT_PLUS": "power",
+    "MOTOR_A": "switching",
+    "MOTOR_B": "switching",
+    "SYS": "power",
+    "SYS_COMPUTE": "power",
+    "SYS_LOGIC": "power",
+    "CBUCK_PRE": "power",
+    "CBUCK_IN": "power",
+    "BANK_BUS": "power",
+    "BANK_TOP": "power",
+    "BANK_FUSED": "power",
+    "BANK_MID": "power",
+    "5V_HELD": "power",
+    "5V_PI": "power",
+    "5V_SHUNTED": "power",
+    "5V_AON": "power",
+    "PV_RAW": "power",
+    "PV_ISOLATED": "power",
+    "PV_FUSED": "power",
+    "PV_VBUS": "power",
+    "SERVO_BEC": "power",
+    "STOP_WET": "analog",
+    "STOP_FET_GATE": "analog",
+    "PI_K_IN": "analog",
+    "PI_K_OUT": "analog",
+    "PI_IN_PLUS": "analog",
+    "PI_IN_MINUS": "analog",
+    "PACK_K_CELL": "analog",
+    "PACK_K_OUT": "analog",
+    "SHUNT_PF": "analog",
+    "SHUNT_NF": "analog",
+    "BANK_K_BUS": "analog",
+    "BANK_K_RAW": "analog",
+    "BANK_IN_PLUS": "analog",
+    "BANK_IN_MINUS": "analog",
+    "BANK_NTC": "analog",
+    "SOL_TS": "analog",
+    "SOLAR_CE_N": "logic",
+    "PACK_THERM": "analog",
+    "INTVCC": "power",
+    "REGN": "power",
+    "VCC2P5": "power",
+    "CAP2": "analog",
+    "ICAP": "analog",
+    "CAP1": "analog",
+    "CAPRTN": "analog",
+    "HIGH_SAMPLE_R": "analog",
+    "HIGH_REF_R": "analog",
+    "LOW_SAMPLE": "analog",
+    "CAPFB": "analog",
+    "MUX_PR1": "analog",
+    "MUX_CP2": "analog",
+    "HELD_FB": "analog",
+    "PI_SENSE": "analog",
+    "PFI": "analog",
+    "TGATE": "switching",
+    "BGATE": "switching",
+    "SW1": "switching",
+    "SW2": "switching",
+    "RES_SW": "switching",
+    "ESC_AUX_PARKED": "logic",
+    "3V3_AON": "power",
+    "3V3_PI": "power",
+    "3V3_HELD": "power",
+    "3V3_GUARD": "power",
+    "ACTUATOR_PERMIT_REQ": "logic",
+    "ACT_LATCH_Q": "logic",
+    "BANK_COLD_OK": "logic",
+    "BANK_HOT_OK": "logic",
+    "BANK_PERMIT": "logic",
+    "BMS_SCL": "logic",
+    "BMS_SDA": "logic",
+    "BQ_SCL": "logic",
+    "BQ_SDA": "logic",
+    "CAPGD": "logic",
+    "CONFIG_VALID": "logic",
+    "CYCLE_LIVE": "logic",
+    "DONE_HELD": "logic",
+    "EFUSE_EN": "logic",
+    "ESC_PWM_RAW": "logic",
+    "ESD_SCL": "logic",
+    "ESD_SDA": "logic",
+    "ESP_BANK_CFG_CLK": "logic",
+    "ESP_DEBUG_RX": "logic",
+    "ESP_DEBUG_TX": "logic",
+    "ESP_EN": "logic",
+    "ESP_HEALTH_READY": "logic",
+    "ESP_SOL_PERMIT": "logic",
+    "ESP_TX_TO_GNSS": "logic",
+    "ESP_TX_TO_PI": "logic",
+    "ESP_WATCHDOG_TICK": "logic",
+    "GAUGE_SCL": "logic",
+    "GAUGE_SDA": "logic",
+    "GNSS_PPS": "logic",
+    "GNSS_TX_TO_ESP": "logic",
+    "HELD_POR_N": "logic",
+    "LTC_SCL": "logic",
+    "LTC_SDA": "logic",
+    "MANUAL_SHUTDOWN": "logic",
+    "PENDING": "logic",
+    "PI_5V_GOOD": "logic",
+    "PI_APP_HEARTBEAT": "logic",
+    "PI_DONE_3V3": "logic",
+    "PI_HB_3V3": "logic",
+    "PI_IF_ENABLE": "logic",
+    "PI_OFF_COMPLETE": "logic",
+    "PI_ON": "logic",
+    "PI_PWR_OFF_REQ": "logic",
+    "PI_PWR_ON_REQ": "logic",
+    "PI_RAIL_GOOD": "logic",
+    "PI_RX_3V3": "logic",
+    "PI_SHUTDOWN_N": "logic",
+    "PI_TX_3V3": "logic",
+    "PI_TX_TO_ESP": "logic",
+    "POWER_CLEAR_N": "logic",
+    "POWER_FAULT_N": "logic",
+    "POWER_I2C_SCL": "logic",
+    "POWER_I2C_SDA": "logic",
+    "REARM_CLK": "logic",
+    "REARM_RC": "logic",
+    "REARM_SW": "logic",
+    "RES_SCL": "logic",
+    "RES_SDA": "logic",
+    "SOL_SCL": "logic",
+    "SOL_SDA": "logic",
+    "STEER_PWM_RAW": "logic",
+    "STOP_OK": "logic",
+    "STOP_SENSE_N": "logic",
+    "PI_SPARE_GPIO0": "logic",
+    "PI_SPARE_GPIO1": "logic",
+    "PI_SPARE_GPIO2": "logic",
+    "PI_SPARE_GPIO3": "logic",
+    "PI_SPARE_GPIO4": "logic",
+    "PI_SPARE_GPIO5": "logic",
+    "PI_SPARE_GPIO6": "logic",
+    "PI_SPARE_GPIO7": "logic",
+    "PI_SPARE_GPIO8": "logic",
+    "PI_SPARE_GPIO9": "logic",
+    "PI_SPARE_GPIO10": "logic",
+    "PI_SPARE_GPIO11": "logic",
+    "PI_SPARE_GPIO12": "logic",
+    "PI_SPARE_GPIO13": "logic",
+    "PI_SPARE_GPIO16": "logic",
+    "PI_SPARE_GPIO18": "logic",
+    "PI_SPARE_GPIO19": "logic",
+    "PI_SPARE_GPIO20": "logic",
+    "PI_SPARE_GPIO21": "logic",
+    "PI_SPARE_GPIO22": "logic",
+    "PI_SPARE_GPIO23": "logic",
+    "PI_SPARE_GPIO24": "logic",
+    "PI_SPARE_GPIO25": "logic",
+    "ESP_BRIDGE_DM": "logic",
+    "ESP_BRIDGE_DP": "logic",
+    "ESP_NATIVE_DM": "logic",
+    "ESP_NATIVE_DP": "logic",
+    "PI_USB_DM": "logic",
+    "PI_USB_DP": "logic",
+    "RF_BOARD": "rf",
+    "RF_ANT": "rf",
+    "CSI_CKN": "csi",
+    "CSI_CKP": "csi",
+    "CSI_D0N": "csi",
+    "CSI_D0P": "csi",
+    "CSI_D1N": "csi",
+    "CSI_D1P": "csi",
+    "CSI_IO0": "csi",
+    "CSI_IO1": "csi",
+    "CSI_SCL": "csi",
+    "CSI_SDA": "csi",
+    "CSI_VCC": "csi",
+    "ESC_PWM_SAFE": "logic",
+    "STEER_PWM_SAFE": "logic"
+  },
+  "physical_contexts": {
+    "J1500": {
+      "3V3_AON": "aon33",
+      "GND": "logic_return",
+      "GNSS_TX_TO_ESP": "digital",
+      "ESP_TX_TO_GNSS": "digital"
     },
-    {
-      "voltage_v": 8.4,
-      "current_a": 2,
-      "nets": [
-        "GND",
-        "SYS_LOGIC"
-      ],
-      "contexts": [
-        "aon-input",
-        "logic return"
-      ],
-      "basis": "2S input of U706, F701 2 A."
+    "J1503": {
+      "GNSS_PPS": "digital",
+      "GND": "logic_return"
     },
-    {
-      "voltage_v": 5.25,
-      "current_a": 2,
-      "nets": [
-        "GND",
-        "5V_AON"
-      ],
-      "contexts": [
-        "aon-5v-distribution",
-        "AON regulator to ESP dedicated return"
-      ],
-      "basis": "U706 5 V regulated branch and its paired 20 AWG return."
+    "J1506": {
+      "ESC_PWM_SAFE": "pwm",
+      "STEER_PWM_SAFE": "pwm"
     },
-    {
-      "voltage_v": 5.25,
-      "current_a": 3,
-      "nets": [
-        "GND",
-        "5V_PI",
-        "5V_HELD"
-      ],
-      "contexts": [
-        "held-compute-power",
-        "pi-pwr-in",
-        "Pi power return",
-        "compute return"
-      ],
-      "basis": "5 V held/Pi branch, 3 A allocation."
+    "J1509": {
+      "STOP_OK": "digital",
+      "GND": "logic_return",
+      "ACT_LATCH_Q": "digital",
+      "ESP_WATCHDOG_TICK": "digital"
     },
-    {
-      "voltage_v": 8.4,
-      "current_a": 3,
-      "nets": [
-        "GND",
-        "PACK_P"
-      ],
-      "contexts": [
-        "protected-pack-path",
-        "solar-charger-pack",
-        "charger return"
-      ],
-      "basis": "Protected battery–charger trunk, 3 A branch allocation downstream of 10 A pack fuse."
+    "J1512": {
+      "ESP_TX_TO_PI": "digital",
+      "PI_TX_TO_ESP": "digital",
+      "PI_APP_HEARTBEAT": "digital",
+      "GND": "logic_return"
     },
-    {
-      "voltage_v": 8.4,
-      "current_a": 2,
-      "nets": [
-        "GND",
-        "PACK_P",
-        "DRIVE_FUSED",
-        "ESC_BAT_PLUS"
-      ],
-      "contexts": [
-        "drive-branch-protection",
-        "stop-energy-pole",
-        "esc-input-mate",
-        "esc-power-return",
-        "ESC negative"
-      ],
-      "basis": "F1102 limited ESC branch; power return paired with switched feed."
+    "J1515": {
+      "PI_PWR_ON_REQ": "digital",
+      "MANUAL_SHUTDOWN": "digital",
+      "PI_PWR_OFF_REQ": "digital",
+      "GND": "logic_return"
     },
-    {
-      "voltage_v": 8.4,
-      "current_a": 0.2,
-      "nets": [
-        "GND",
-        "CBUCK_PRE"
-      ],
-      "contexts": [
-        "reserve-startup-bias"
-      ],
-      "basis": "2S reserve startup bias branch."
+    "J1518": {
+      "PI_5V_GOOD": "digital",
+      "POWER_FAULT_N": "digital",
+      "PI_OFF_COMPLETE": "digital",
+      "GND": "logic_return"
     },
-    {
-      "voltage_v": 8.4,
-      "current_a": 3,
-      "nets": [
-        "GND",
-        "SYS",
-        "SYS_COMPUTE"
-      ],
-      "contexts": [
-        "reserve-charge-sys-input",
-        "reserve-mux-main",
-        "solar-charger-sys",
-        "main compute return to protected hub",
-        "reserve return"
-      ],
-      "basis": "2S compute/reserve trunk F1103, 3 A allocation."
+    "J1521": {
+      "POWER_I2C_SCL": "digital",
+      "POWER_I2C_SDA": "digital",
+      "3V3_AON": "aon33",
+      "GND": "logic_return"
     },
-    {
-      "voltage_v": 5.4,
-      "current_a": 0.3,
-      "nets": [
-        "GND",
-        "BANK_BUS",
-        "BANK_FUSED",
-        "BANK_TOP"
-      ],
-      "contexts": [
-        "reserve-charge-bank-output"
-      ],
-      "basis": "Bank charging from LTC3350 around 0.25 A nominal; 0.30 A charge branch study allocation."
+    "J1524": {
+      "ESP_BANK_CFG_CLK": "digital",
+      "ESP_HEALTH_READY": "digital",
+      "ESP_SOL_PERMIT": "digital",
+      "GND": "logic_return"
     },
-    {
-      "voltage_v": 5.4,
-      "current_a": 5,
-      "nets": [
-        "GND",
-        "BANK_TOP",
-        "BANK_FUSED",
-        "BANK_BUS"
-      ],
-      "contexts": [
-        "reserve-bank-output",
-        "reserve-mux-bank",
-        "bank return",
-        "bank bottom to protected hub"
-      ],
-      "basis": "Bank discharge through 5 A stack fuse."
+    "J1527": {
+      "PI_IF_ENABLE": "digital",
+      "ACTUATOR_PERMIT_REQ": "digital",
+      "ESC_PWM_RAW": "digital",
+      "STEER_PWM_RAW": "digital"
     },
-    {
-      "voltage_v": 5.25,
-      "current_a": 0.006,
-      "nets": [
-        "GND",
-        "5V_PI"
-      ],
-      "contexts": [
-        "pi-rail-discharge"
-      ],
-      "basis": "R810 1k local bleeder, 5.25 V source and 6 mA branch allocation."
+    "J1530": {
+      "BANK_HOT_OK": "digital",
+      "BANK_COLD_OK": "digital",
+      "3V3_GUARD": "aon33",
+      "GND": "logic_return"
     },
-    {
-      "voltage_v": 8.4,
-      "current_a": 10,
-      "nets": [
-        "GND",
-        "CELL_N",
-        "CELL_P",
-        "PACK_P",
-        "PACK_FUSED",
-        "FET_PAIR_D"
-      ],
-      "contexts": [
-        "pack-fet-shunt/shunt",
-        "pack-main-protection",
-        "pack-main-mate",
-        "main return"
-      ],
-      "basis": "R109 force return through pads 1 and 4 referenced to two-cell pack; 10 A main fuse allocation."
+    "J1533": {
+      "BANK_NTC": "thermal_bank",
+      "GND": "bank_ntc_return"
     },
-    {
-      "voltage_v": 3.465,
-      "current_a": 0.15,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "aon-3v3-distribution",
-        "gnss-supply",
-        "held-control-power",
-        "reserve-charge-temperature",
-        "esp-uart-service",
-        "J1500",
-        "J1503",
-        "J1509",
-        "J1512",
-        "J1515",
-        "J1518",
-        "J1521",
-        "J1524",
-        "J1530"
-      ],
-      "basis": "Dedicated 3.3 V supply or signal return. 3.3 V +5%, 0.15 A small feeder allocation."
+    "J1536": {
+      "SOL_TS": "thermal_solar",
+      "GND": "solar_ntc_return"
     },
-    {
-      "voltage_v": 5.25,
-      "current_a": 2,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "esp-header-J1",
-        "esp-header-J3"
-      ],
-      "basis": "Common service and vehicle ESP header ground. Covers live 5 V supply and 3.3 V rail."
+    "J1539": {
+      "PACK_THERM": "thermal_pack",
+      "CELL_N": "gauge_ntc_return"
     },
-    {
-      "voltage_v": 5.25,
-      "current_a": 3,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "pi-lifecycle-header"
-      ],
-      "basis": "Common Pi header ground with both 5 V and 3.3 V accessible. Covers live 5 V rail."
+    "fused pack branch / stop": {
+      "DRIVE_FUSED": "drive"
     },
-    {
-      "voltage_v": 5.25,
-      "current_a": 0.5,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "pi-service",
-        "esp-usb-service"
-      ],
-      "basis": "USB accessory common return with 5 V VBUS and data, 0.5 A study allocation."
+    "stop / ESC positive": {
+      "ESC_BAT_PLUS": "drive"
     },
-    {
-      "voltage_v": 3.3,
-      "current_a": 0.05,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "gnss-sma-mate"
-      ],
-      "basis": "Coax shield return paired with the biased GNSS antenna center conductor."
+    "ESC negative": {
+      "GND": "drive_loop"
     },
-    {
-      "voltage_v": 3.3,
-      "current_a": 0.3,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "csi-camera-link"
-      ],
-      "basis": "Native camera cable shared signal/supply return, bound by the 3.3 V camera supply."
+    "main positive": {
+      "CELL_P": "pack_force"
     },
-    {
-      "voltage_v": 6,
-      "current_a": 1.5,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "esc-rx-mate",
-        "esc-jr-mate",
-        "servo-mate",
-        "servo-bec-supply"
-      ],
-      "basis": "ESC receiver/servo common return includes the 6 V BEC supply."
+    "main return": {
+      "CELL_N": "main_force"
     },
-    {
-      "voltage_v": 5.5,
-      "current_a": 0.00056,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "reserve-manager-temperature",
-        "J1533"
-      ],
-      "basis": "TH301 analog return paired with the R313 INTVCC-biased thermistor. Includes cold and sensor-open envelope."
+    "protected battery to charger": {
+      "PACK_P": "pack_force"
     },
-    {
-      "voltage_v": 5.2,
-      "current_a": 0.0011,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "solar-charger-temperature",
-        "J1536"
-      ],
-      "basis": "TH201 analog return paired with the R206/R207 REGN-biased temperature divider."
+    "charger return": {
+      "GND": "protected_charger"
     },
-    {
-      "voltage_v": 3.3,
-      "current_a": 0.001,
-      "nets": [
-        "CELL_N"
-      ],
-      "contexts": [
-        "pack-bms-temperature",
-        "J1539"
-      ],
-      "basis": "Dedicated TS1 sensor return to raw CELL_N, same switched bias allocation as TH101 sense; no main load current in this lead."
+    "SYS feed to logic": {
+      "SYS": "sys"
     },
-    {
-      "voltage_v": 5.4,
-      "current_a": 0.5,
-      "nets": [
-        "GND"
-      ],
-      "contexts": [
-        "reserve-manager-balance/bottom"
-      ],
-      "basis": "LTC3350 CAPRTN return via R310, balance-lead current allocation distinct from bank high-current return."
+    "logic return": {
+      "GND": "aon_input"
+    },
+    "SYS feed to reserve": {
+      "SYS": "sys"
+    },
+    "reserve return": {
+      "GND": "sys_compute_trunk"
+    },
+    "bank output": {
+      "BANK_BUS": "bank"
+    },
+    "bank return": {
+      "GND": "reserve_discharge"
+    },
+    "held supply to compute": {
+      "5V_HELD": "5vheld"
+    },
+    "compute return": {
+      "GND": "held_pi_loop"
+    },
+    "Pi power pigtail": {
+      "5V_PI": "5vheld"
+    },
+    "Pi power return": {
+      "GND": "held_pi_loop"
+    },
+    "motor A": {
+      "MOTOR_A": "motor"
+    },
+    "motor B": {
+      "MOTOR_B": "motor"
+    },
+    "main compute return to protected hub": {
+      "GND": "sys_compute_trunk"
+    },
+    "bank bottom to protected hub": {
+      "GND": "reserve_discharge"
+    },
+    "AON regulator to ESP dedicated return": {
+      "GND": "aon5_loop"
+    },
+    "local lead PCB11.36 > U706.VOUT": {
+      "5V_AON": "5vaon"
+    },
+    "local lead C301.1 > F301.1": {
+      "BANK_TOP": "bank"
+    },
+    "local lead Q102.1 > U1401.1": {
+      "PACK_P": "pack_io_branch"
+    },
+    "local lead U201.25 > R1001.1": {
+      "SYS": "sys_monitor_tap"
+    },
+    "local lead F1103.2 > Q501.2": {
+      "SYS_COMPUTE": "pfi_branch_feed"
+    },
+    "local lead F1103.2 > U401.34": {
+      "SYS_COMPUTE": "sys"
+    },
+    "local lead F1103.2 > U601.7": {
+      "SYS_COMPUTE": "sys"
+    },
+    "Dedicated microload NC supply, direct stranded lead clamped under M3.5 square washer": {
+      "DRIVE_FUSED": "stop_microload_feed"
+    },
+    "local lead PCB11.37 > U801.6": {
+      "3V3_AON": "aon33"
+    },
+    "local lead PCB11.38 > U301.2": {
+      "3V3_AON": "aon33"
+    },
+    "local lead U501.5 > U1405.5": {
+      "3V3_GUARD": "aon33"
+    },
+    "local lead U901.7 > J1301.1": {
+      "3V3_PI": "aon33"
+    },
+    "local lead R112.1 > U1403.7": {
+      "BMS_SCL": "digital"
+    },
+    "local lead R114.1 > U1403.6": {
+      "BMS_SDA": "digital"
+    },
+    "local lead R311.2 > U401.13": {
+      "CAP1": "bank_mid_tap"
+    },
+    "local lead R312.2 > U401.14": {
+      "CAP2": "bank_sense_rails"
+    },
+    "local lead U401.4 > R511.2": {
+      "CAPGD": "digital"
+    },
+    "local lead U401.4 > U1012.2": {
+      "CAPGD": "digital"
+    },
+    "local lead R310.2 > U401.12": {
+      "CAPRTN": "bank_bottom"
+    },
+    "local lead U401.31 > U501.1": {
+      "CBUCK_PRE": "cbuck"
+    },
+    "local lead U505.12 > U1012.1": {
+      "CONFIG_VALID": "digital"
+    },
+    "local lead PCB11.39 > R1008.1": {
+      "ESP_BANK_CFG_CLK": "digital"
+    },
+    "local lead PCB11.40 > J1404.2": {
+      "ESP_DEBUG_RX": "digital"
+    },
+    "local lead PCB11.41 > J1404.1": {
+      "ESP_DEBUG_TX": "digital"
+    },
+    "local lead PCB11.42 > SW703.1": {
+      "ESP_EN": "digital"
+    },
+    "local lead R503.2 > R504.1": {
+      "HIGH_REF_R": "bank_lower_div"
+    },
+    "local lead R506.2 > R507.1": {
+      "HIGH_SAMPLE_R": "bank_upper_div"
+    },
+    "local lead R501.2 > U503.2": {
+      "LOW_SAMPLE": "bank_lower_div"
+    },
+    "local lead U401.37 > R523.2": {
+      "PFI": "pfi"
+    },
+    "local lead U903.2 > J1301.37": {
+      "PI_DONE_3V3": "digital"
+    },
+    "local lead U902.5 > J1301.13": {
+      "PI_HB_3V3": "digital"
+    },
+    "local lead U901.6 > J1301.10": {
+      "PI_RX_3V3": "digital"
+    },
+    "local lead R912.2 > J1301.11": {
+      "PI_SHUTDOWN_N": "digital"
+    },
+    "local lead U902.2 > J1301.8": {
+      "PI_TX_3V3": "digital"
+    },
+    "local lead R1401.2 > U301.5": {
+      "POWER_I2C_SCL": "digital"
+    },
+    "local lead R1401.2 > U801.5": {
+      "POWER_I2C_SCL": "digital"
+    },
+    "local lead R1402.2 > U301.4": {
+      "POWER_I2C_SDA": "digital"
+    },
+    "local lead R1402.2 > U801.4": {
+      "POWER_I2C_SDA": "digital"
+    },
+    "local lead F1101.1 > SW1101.2": {
+      "PV_ISOLATED": "pv"
+    },
+    "local lead R314.2 > U1405.7": {
+      "RES_SCL": "digital"
+    },
+    "local lead R315.2 > U1405.6": {
+      "RES_SDA": "digital"
+    },
+    "local lead R221.1 > U1404.7": {
+      "SOL_SCL": "digital"
+    },
+    "local lead R222.1 > U1404.6": {
+      "SOL_SDA": "digital"
+    },
+    "local lead R719.1 > SW704.22": {
+      "STOP_WET": "stop_wet_output"
+    },
+    "local lead U401.23 > R512.1": {
+      "VCC2P5": "vcc2p5_monitor"
+    },
+    "gnss-sma-mate": {
+      "RF_BOARD": "rf",
+      "GND": "rf_ground",
+      "RF_ANT": "rf"
+    },
+    "panel-m3511-mate": {
+      "PV_RAW": "panel_loop",
+      "GND": "panel_loop"
+    },
+    "pack-main-mate": {
+      "CELL_P": "main_force",
+      "CELL_N": "main_force"
+    },
+    "pack-cell-groups": {
+      "CELL_MID": "gauge_midpoint"
+    },
+    "csi-camera-link": {
+      "GND": "camera_ground",
+      "CSI_D0N": "csi_signals",
+      "CSI_D0P": "csi_signals",
+      "CSI_D1N": "csi_signals",
+      "CSI_D1P": "csi_signals",
+      "CSI_CKN": "csi_signals",
+      "CSI_CKP": "csi_signals",
+      "CSI_IO0": "csi_signals",
+      "CSI_IO1": "csi_signals",
+      "CSI_SCL": "csi_signals",
+      "CSI_SDA": "csi_signals",
+      "CSI_VCC": "csi_power"
+    },
+    "pi-lifecycle-header": {
+      "3V3_PI": "aon33",
+      "5V_PI": "5vheld",
+      "PI_SPARE_GPIO2": "spare_gpio",
+      "PI_SPARE_GPIO3": "spare_gpio",
+      "GND": "pi_header_ground",
+      "PI_SPARE_GPIO4": "spare_gpio",
+      "PI_TX_3V3": "digital",
+      "PI_RX_3V3": "digital",
+      "PI_SHUTDOWN_N": "digital",
+      "PI_SPARE_GPIO18": "spare_gpio",
+      "PI_HB_3V3": "digital",
+      "PI_SPARE_GPIO22": "spare_gpio",
+      "PI_SPARE_GPIO23": "spare_gpio",
+      "PI_SPARE_GPIO24": "spare_gpio",
+      "PI_SPARE_GPIO10": "spare_gpio",
+      "PI_SPARE_GPIO9": "spare_gpio",
+      "PI_SPARE_GPIO25": "spare_gpio",
+      "PI_SPARE_GPIO11": "spare_gpio",
+      "PI_SPARE_GPIO8": "spare_gpio",
+      "PI_SPARE_GPIO7": "spare_gpio",
+      "PI_SPARE_GPIO0": "spare_gpio",
+      "PI_SPARE_GPIO1": "spare_gpio",
+      "PI_SPARE_GPIO5": "spare_gpio",
+      "PI_SPARE_GPIO6": "spare_gpio",
+      "PI_SPARE_GPIO12": "spare_gpio",
+      "PI_SPARE_GPIO13": "spare_gpio",
+      "PI_SPARE_GPIO19": "spare_gpio",
+      "PI_SPARE_GPIO16": "spare_gpio",
+      "PI_DONE_3V3": "digital",
+      "PI_SPARE_GPIO20": "spare_gpio",
+      "PI_SPARE_GPIO21": "spare_gpio"
+    },
+    "pi-pwr-in": {
+      "5V_PI": "held_pi_loop",
+      "GND": "held_pi_loop"
+    },
+    "esc-input-mate": {
+      "ESC_BAT_PLUS": "drive_loop",
+      "GND": "drive_loop"
+    },
+    "esc-motor-mate": {
+      "MOTOR_A": "motor",
+      "MOTOR_B": "motor"
+    },
+    "motor-blades": {
+      "MOTOR_A": "motor",
+      "MOTOR_B": "motor"
+    },
+    "esc-rx-mate": {
+      "ESC_PWM_SAFE": "pwm",
+      "SERVO_BEC": "bec",
+      "GND": "bec_ground",
+      "ESC_AUX_PARKED": "aux"
+    },
+    "esc-jr-mate": {
+      "ESC_PWM_SAFE": "pwm",
+      "SERVO_BEC": "bec",
+      "GND": "bec_ground"
+    },
+    "servo-mate": {
+      "STEER_PWM_SAFE": "pwm",
+      "SERVO_BEC": "bec",
+      "GND": "bec_ground"
+    },
+    "esp-header-J1": {
+      "3V3_AON": "aon33",
+      "ESP_EN": "digital",
+      "GNSS_TX_TO_ESP": "digital",
+      "ESP_TX_TO_GNSS": "digital",
+      "GNSS_PPS": "digital",
+      "ESC_PWM_RAW": "digital",
+      "ESP_TX_TO_PI": "digital",
+      "PI_TX_TO_ESP": "digital",
+      "ESP_WATCHDOG_TICK": "digital",
+      "STOP_OK": "digital",
+      "STEER_PWM_RAW": "digital",
+      "ACTUATOR_PERMIT_REQ": "digital",
+      "PI_PWR_ON_REQ": "digital",
+      "MANUAL_SHUTDOWN": "digital",
+      "PI_OFF_COMPLETE": "digital",
+      "PI_APP_HEARTBEAT": "digital",
+      "PI_5V_GOOD": "digital",
+      "5V_AON": "5vaon",
+      "GND": "esp_header_ground"
+    },
+    "esp-header-J3": {
+      "GND": "esp_header_ground",
+      "ESP_DEBUG_TX": "digital",
+      "ESP_DEBUG_RX": "digital",
+      "PI_IF_ENABLE": "digital",
+      "ESP_BANK_CFG_CLK": "digital",
+      "ACT_LATCH_Q": "digital",
+      "POWER_I2C_SCL": "digital",
+      "PI_PWR_OFF_REQ": "digital",
+      "POWER_FAULT_N": "digital",
+      "ESP_HEALTH_READY": "digital",
+      "ESP_SOL_PERMIT": "digital",
+      "POWER_I2C_SDA": "digital",
+      "ESP_NATIVE_DP": "usb_data",
+      "ESP_NATIVE_DM": "usb_data"
     }
-  ],
-  "references": {
-    "LTC3350": "ADI LTC3350 Rev D pp5–6 and pin descriptions pp10–11. https://www.analog.com/media/en/technical-documentation/data-sheets/ltc3350.pdf",
-    "103AT-2": "Semitec AT thermistor, 103AT-2 nominal resistance at 0 C, p2. https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf",
-    "BQ25798": "TI BQ25798 SLUSDV2C p15, REGN at 5 V and 15 V input. https://www.ti.com/lit/ds/symlink/bq25798.pdf",
-    "BQ28Z610-R1": "TI BQ28Z610-R1 Figure 9-1. https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf",
-    "wiring": "configs/interconnect/model.json component values/pads; configs/interconnect/construction.json supply, fuse, branch and contact allocations; configs/interconnect/protocol.json operating/qualification limits."
+  },
+  "physical_segments": {
+    "cut MOD2.3V3 > J1500.1": {
+      "net": "3V3_AON",
+      "context": "J1500"
+    },
+    "cut J1501.1 > PCB11.1": {
+      "net": "3V3_AON",
+      "context": "J1500"
+    },
+    "cut MOD2.G > J1500.2": {
+      "net": "GND",
+      "context": "J1500"
+    },
+    "cut J1501.2 > PCB11.2": {
+      "net": "GND",
+      "context": "J1500"
+    },
+    "cut MOD2.TX > J1500.3": {
+      "net": "GNSS_TX_TO_ESP",
+      "context": "J1500"
+    },
+    "cut J1501.3 > PCB11.3": {
+      "net": "GNSS_TX_TO_ESP",
+      "context": "J1500"
+    },
+    "cut MOD2.RX > J1500.4": {
+      "net": "ESP_TX_TO_GNSS",
+      "context": "J1500"
+    },
+    "cut J1501.4 > PCB11.4": {
+      "net": "ESP_TX_TO_GNSS",
+      "context": "J1500"
+    },
+    "cut MOD2.PPS > J1503.1": {
+      "net": "GNSS_PPS",
+      "context": "J1503"
+    },
+    "cut J1504.1 > PCB11.5": {
+      "net": "GNSS_PPS",
+      "context": "J1503"
+    },
+    "cut MOD2.G > J1503.2": {
+      "net": "GND",
+      "context": "J1503"
+    },
+    "cut J1504.2 > PCB11.6": {
+      "net": "GND",
+      "context": "J1503"
+    },
+    "cut PCB10.1 > J1506.1": {
+      "net": "ESC_PWM_SAFE",
+      "context": "J1506"
+    },
+    "cut J1507.1 > R715.2": {
+      "net": "ESC_PWM_SAFE",
+      "context": "J1506"
+    },
+    "cut PCB10.2 > J1506.3": {
+      "net": "STEER_PWM_SAFE",
+      "context": "J1506"
+    },
+    "cut J1507.3 > R716.2": {
+      "net": "STEER_PWM_SAFE",
+      "context": "J1506"
+    },
+    "cut PCB11.7 > J1509.1": {
+      "net": "STOP_OK",
+      "context": "J1509"
+    },
+    "cut J1510.1 > U703.1": {
+      "net": "STOP_OK",
+      "context": "J1509"
+    },
+    "cut PCB11.8 > J1509.2": {
+      "net": "GND",
+      "context": "J1509"
+    },
+    "cut J1510.2 > U703.7": {
+      "net": "GND",
+      "context": "J1509"
+    },
+    "cut PCB11.9 > J1509.3": {
+      "net": "ACT_LATCH_Q",
+      "context": "J1509"
+    },
+    "cut J1510.3 > U704.5": {
+      "net": "ACT_LATCH_Q",
+      "context": "J1509"
+    },
+    "cut PCB11.10 > J1509.4": {
+      "net": "ESP_WATCHDOG_TICK",
+      "context": "J1509"
+    },
+    "cut J1510.4 > U701.6": {
+      "net": "ESP_WATCHDOG_TICK",
+      "context": "J1509"
+    },
+    "cut PCB11.11 > J1512.1": {
+      "net": "ESP_TX_TO_PI",
+      "context": "J1512"
+    },
+    "cut J1513.1 > U901.2": {
+      "net": "ESP_TX_TO_PI",
+      "context": "J1512"
+    },
+    "cut PCB11.12 > J1512.2": {
+      "net": "PI_TX_TO_ESP",
+      "context": "J1512"
+    },
+    "cut J1513.2 > U902.6": {
+      "net": "PI_TX_TO_ESP",
+      "context": "J1512"
+    },
+    "cut PCB11.13 > J1512.3": {
+      "net": "PI_APP_HEARTBEAT",
+      "context": "J1512"
+    },
+    "cut J1513.3 > U902.3": {
+      "net": "PI_APP_HEARTBEAT",
+      "context": "J1512"
+    },
+    "cut PCB11.14 > J1512.4": {
+      "net": "GND",
+      "context": "J1512"
+    },
+    "cut J1513.4 > U901.4": {
+      "net": "GND",
+      "context": "J1512"
+    },
+    "cut PCB11.15 > J1515.1": {
+      "net": "PI_PWR_ON_REQ",
+      "context": "J1515"
+    },
+    "cut J1516.1 > U1008.3": {
+      "net": "PI_PWR_ON_REQ",
+      "context": "J1515"
+    },
+    "cut PCB11.16 > J1515.2": {
+      "net": "MANUAL_SHUTDOWN",
+      "context": "J1515"
+    },
+    "cut J1516.2 > U1005.5": {
+      "net": "MANUAL_SHUTDOWN",
+      "context": "J1515"
+    },
+    "cut PCB11.17 > J1515.3": {
+      "net": "PI_PWR_OFF_REQ",
+      "context": "J1515"
+    },
+    "cut J1516.3 > U1005.10": {
+      "net": "PI_PWR_OFF_REQ",
+      "context": "J1515"
+    },
+    "cut PCB11.18 > J1515.4": {
+      "net": "GND",
+      "context": "J1515"
+    },
+    "cut J1516.4 > U1005.7": {
+      "net": "GND",
+      "context": "J1515"
+    },
+    "cut PCB11.19 > J1518.1": {
+      "net": "PI_5V_GOOD",
+      "context": "J1518"
+    },
+    "cut J1519.1 > U804.6": {
+      "net": "PI_5V_GOOD",
+      "context": "J1518"
+    },
+    "cut PCB11.20 > J1518.2": {
+      "net": "POWER_FAULT_N",
+      "context": "J1518"
+    },
+    "cut J1519.2 > U802.4": {
+      "net": "POWER_FAULT_N",
+      "context": "J1518"
+    },
+    "cut PCB11.21 > J1518.3": {
+      "net": "PI_OFF_COMPLETE",
+      "context": "J1518"
+    },
+    "cut J1519.3 > U804.3": {
+      "net": "PI_OFF_COMPLETE",
+      "context": "J1518"
+    },
+    "cut PCB11.22 > J1518.4": {
+      "net": "GND",
+      "context": "J1518"
+    },
+    "cut J1519.4 > U804.4": {
+      "net": "GND",
+      "context": "J1518"
+    },
+    "cut PCB11.23 > J1521.1": {
+      "net": "POWER_I2C_SCL",
+      "context": "J1521"
+    },
+    "cut J1522.1 > U1403.2": {
+      "net": "POWER_I2C_SCL",
+      "context": "J1521"
+    },
+    "cut PCB11.24 > J1521.2": {
+      "net": "POWER_I2C_SDA",
+      "context": "J1521"
+    },
+    "cut J1522.2 > U1403.3": {
+      "net": "POWER_I2C_SDA",
+      "context": "J1521"
+    },
+    "cut PCB11.25 > J1521.3": {
+      "net": "3V3_AON",
+      "context": "J1521"
+    },
+    "cut J1522.3 > U1403.1": {
+      "net": "3V3_AON",
+      "context": "J1521"
+    },
+    "cut PCB11.26 > J1521.4": {
+      "net": "GND",
+      "context": "J1521"
+    },
+    "cut J1522.4 > U1403.4": {
+      "net": "GND",
+      "context": "J1521"
+    },
+    "cut PCB11.27 > J1524.1": {
+      "net": "ESP_BANK_CFG_CLK",
+      "context": "J1524"
+    },
+    "cut J1525.1 > U506.3": {
+      "net": "ESP_BANK_CFG_CLK",
+      "context": "J1524"
+    },
+    "cut PCB11.28 > J1524.2": {
+      "net": "ESP_HEALTH_READY",
+      "context": "J1524"
+    },
+    "cut J1525.2 > U1004.5": {
+      "net": "ESP_HEALTH_READY",
+      "context": "J1524"
+    },
+    "cut PCB11.29 > J1524.3": {
+      "net": "ESP_SOL_PERMIT",
+      "context": "J1524"
+    },
+    "cut J1525.3 > R210.1": {
+      "net": "ESP_SOL_PERMIT",
+      "context": "J1524"
+    },
+    "cut PCB11.30 > J1524.4": {
+      "net": "GND",
+      "context": "J1524"
+    },
+    "cut J1525.4 > U506.7": {
+      "net": "GND",
+      "context": "J1524"
+    },
+    "cut PCB11.31 > J1527.1": {
+      "net": "PI_IF_ENABLE",
+      "context": "J1527"
+    },
+    "cut J1528.1 > U904.1": {
+      "net": "PI_IF_ENABLE",
+      "context": "J1527"
+    },
+    "cut PCB11.32 > J1527.2": {
+      "net": "ACTUATOR_PERMIT_REQ",
+      "context": "J1527"
+    },
+    "cut J1528.2 > U703.2": {
+      "net": "ACTUATOR_PERMIT_REQ",
+      "context": "J1527"
+    },
+    "cut PCB11.33 > J1527.3": {
+      "net": "ESC_PWM_RAW",
+      "context": "J1527"
+    },
+    "cut J1528.3 > U707.2": {
+      "net": "ESC_PWM_RAW",
+      "context": "J1527"
+    },
+    "cut PCB11.34 > J1527.4": {
+      "net": "STEER_PWM_RAW",
+      "context": "J1527"
+    },
+    "cut J1528.4 > U707.5": {
+      "net": "STEER_PWM_RAW",
+      "context": "J1527"
+    },
+    "cut U507.6 > J1530.1": {
+      "net": "BANK_HOT_OK",
+      "context": "J1530"
+    },
+    "cut J1531.1 > U508.1": {
+      "net": "BANK_HOT_OK",
+      "context": "J1530"
+    },
+    "cut U507.4 > J1530.2": {
+      "net": "BANK_COLD_OK",
+      "context": "J1530"
+    },
+    "cut J1531.2 > U508.2": {
+      "net": "BANK_COLD_OK",
+      "context": "J1530"
+    },
+    "cut U507.5 > J1530.3": {
+      "net": "3V3_GUARD",
+      "context": "J1530"
+    },
+    "cut J1531.3 > U501.5": {
+      "net": "3V3_GUARD",
+      "context": "J1530"
+    },
+    "cut U507.3 > J1530.4": {
+      "net": "GND",
+      "context": "J1530"
+    },
+    "cut J1531.4 > U508.7": {
+      "net": "GND",
+      "context": "J1530"
+    },
+    "cut TH301.1 > J1533.1": {
+      "net": "BANK_NTC",
+      "context": "J1533"
+    },
+    "cut J1534.1 > U401.10": {
+      "net": "BANK_NTC",
+      "context": "J1533"
+    },
+    "cut TH301.2 > J1533.2": {
+      "net": "GND",
+      "context": "J1533"
+    },
+    "cut J1534.2 > U401.39": {
+      "net": "GND",
+      "context": "J1533"
+    },
+    "cut TH201.1 > J1536.1": {
+      "net": "SOL_TS",
+      "context": "J1536"
+    },
+    "cut J1537.1 > U201.16": {
+      "net": "SOL_TS",
+      "context": "J1536"
+    },
+    "cut TH201.2 > J1536.2": {
+      "net": "GND",
+      "context": "J1536"
+    },
+    "cut J1537.2 > U201.27": {
+      "net": "GND",
+      "context": "J1536"
+    },
+    "cut TH101.1 > J1539.1": {
+      "net": "PACK_THERM",
+      "context": "J1539"
+    },
+    "cut J1540.1 > U101.4": {
+      "net": "PACK_THERM",
+      "context": "J1539"
+    },
+    "cut TH101.2 > J1539.2": {
+      "net": "CELL_N",
+      "context": "J1539"
+    },
+    "cut J1540.2 > U101.1": {
+      "net": "CELL_N",
+      "context": "J1539"
+    },
+    "cut F1102.2 > SW701.11": {
+      "net": "DRIVE_FUSED",
+      "context": "fused pack branch / stop"
+    },
+    "cut SW701.12 > J1111.+": {
+      "net": "ESC_BAT_PLUS",
+      "context": "stop / ESC positive"
+    },
+    "cut J1111.- > R109.4": {
+      "net": "GND",
+      "context": "ESC negative"
+    },
+    "cut J1104.+ > F101.1": {
+      "net": "CELL_P",
+      "context": "main positive"
+    },
+    "cut J1104.- > R109.1": {
+      "net": "CELL_N",
+      "context": "main return"
+    },
+    "cut Q102.1 > U201.22": {
+      "net": "PACK_P",
+      "context": "protected battery to charger"
+    },
+    "cut R109.4 > U201.27": {
+      "net": "GND",
+      "context": "charger return"
+    },
+    "cut U201.25 > F701.1": {
+      "net": "SYS",
+      "context": "SYS feed to logic"
+    },
+    "cut U706.GND > R109.4": {
+      "net": "GND",
+      "context": "logic return"
+    },
+    "cut U201.25 > F1103.1": {
+      "net": "SYS",
+      "context": "SYS feed to reserve"
+    },
+    "cut U401.39 > R109.4": {
+      "net": "GND",
+      "context": "reserve return"
+    },
+    "cut R301.4 > U601.2": {
+      "net": "BANK_BUS",
+      "context": "bank output"
+    },
+    "cut C305.2 > U601.12": {
+      "net": "GND",
+      "context": "bank return"
+    },
+    "cut U602.7 > R801.1": {
+      "net": "5V_HELD",
+      "context": "held supply to compute"
+    },
+    "cut U802.8 > U602.10": {
+      "net": "GND",
+      "context": "compute return"
+    },
+    "cut U802.6 > J1303.1": {
+      "net": "5V_PI",
+      "context": "Pi power pigtail"
+    },
+    "cut U802.8 > J1303.5": {
+      "net": "GND",
+      "context": "Pi power return"
+    },
+    "cut J1113.A > J1114.A": {
+      "net": "MOTOR_A",
+      "context": "motor A"
+    },
+    "cut J1113.B > J1114.B": {
+      "net": "MOTOR_B",
+      "context": "motor B"
+    },
+    "cut U602.10 > R109.4": {
+      "net": "GND",
+      "context": "main compute return to protected hub"
+    },
+    "cut C305.2 > R109.4": {
+      "net": "GND",
+      "context": "bank bottom to protected hub"
+    },
+    "cut U706.GND > PCB11.35": {
+      "net": "GND",
+      "context": "AON regulator to ESP dedicated return"
+    },
+    "cut PCB11.36 > U706.VOUT": {
+      "net": "5V_AON",
+      "context": "local lead PCB11.36 > U706.VOUT"
+    },
+    "cut C301.1 > F301.1": {
+      "net": "BANK_TOP",
+      "context": "local lead C301.1 > F301.1"
+    },
+    "cut Q102.1 > U1401.1": {
+      "net": "PACK_P",
+      "context": "local lead Q102.1 > U1401.1"
+    },
+    "cut U201.25 > R1001.1": {
+      "net": "SYS",
+      "context": "local lead U201.25 > R1001.1"
+    },
+    "cut F1103.2 > Q501.2": {
+      "net": "SYS_COMPUTE",
+      "context": "local lead F1103.2 > Q501.2"
+    },
+    "cut F1103.2 > U401.34": {
+      "net": "SYS_COMPUTE",
+      "context": "local lead F1103.2 > U401.34"
+    },
+    "cut F1103.2 > U601.7": {
+      "net": "SYS_COMPUTE",
+      "context": "local lead F1103.2 > U601.7"
+    },
+    "cut F1102.2 > SW704.21": {
+      "net": "DRIVE_FUSED",
+      "context": "Dedicated microload NC supply, direct stranded lead clamped under M3.5 square washer"
+    },
+    "cut PCB11.37 > U801.6": {
+      "net": "3V3_AON",
+      "context": "local lead PCB11.37 > U801.6"
+    },
+    "cut PCB11.38 > U301.2": {
+      "net": "3V3_AON",
+      "context": "local lead PCB11.38 > U301.2"
+    },
+    "cut U501.5 > U1405.5": {
+      "net": "3V3_GUARD",
+      "context": "local lead U501.5 > U1405.5"
+    },
+    "cut U901.7 > J1301.1": {
+      "net": "3V3_PI",
+      "context": "local lead U901.7 > J1301.1"
+    },
+    "cut R112.1 > U1403.7": {
+      "net": "BMS_SCL",
+      "context": "local lead R112.1 > U1403.7"
+    },
+    "cut R114.1 > U1403.6": {
+      "net": "BMS_SDA",
+      "context": "local lead R114.1 > U1403.6"
+    },
+    "cut R311.2 > U401.13": {
+      "net": "CAP1",
+      "context": "local lead R311.2 > U401.13"
+    },
+    "cut R312.2 > U401.14": {
+      "net": "CAP2",
+      "context": "local lead R312.2 > U401.14"
+    },
+    "cut U401.4 > R511.2": {
+      "net": "CAPGD",
+      "context": "local lead U401.4 > R511.2"
+    },
+    "cut U401.4 > U1012.2": {
+      "net": "CAPGD",
+      "context": "local lead U401.4 > U1012.2"
+    },
+    "cut R310.2 > U401.12": {
+      "net": "CAPRTN",
+      "context": "local lead R310.2 > U401.12"
+    },
+    "cut U401.31 > U501.1": {
+      "net": "CBUCK_PRE",
+      "context": "local lead U401.31 > U501.1"
+    },
+    "cut U505.12 > U1012.1": {
+      "net": "CONFIG_VALID",
+      "context": "local lead U505.12 > U1012.1"
+    },
+    "cut PCB11.39 > R1008.1": {
+      "net": "ESP_BANK_CFG_CLK",
+      "context": "local lead PCB11.39 > R1008.1"
+    },
+    "cut PCB11.40 > J1404.2": {
+      "net": "ESP_DEBUG_RX",
+      "context": "local lead PCB11.40 > J1404.2"
+    },
+    "cut PCB11.41 > J1404.1": {
+      "net": "ESP_DEBUG_TX",
+      "context": "local lead PCB11.41 > J1404.1"
+    },
+    "cut PCB11.42 > SW703.1": {
+      "net": "ESP_EN",
+      "context": "local lead PCB11.42 > SW703.1"
+    },
+    "cut R503.2 > R504.1": {
+      "net": "HIGH_REF_R",
+      "context": "local lead R503.2 > R504.1"
+    },
+    "cut R506.2 > R507.1": {
+      "net": "HIGH_SAMPLE_R",
+      "context": "local lead R506.2 > R507.1"
+    },
+    "cut R501.2 > U503.2": {
+      "net": "LOW_SAMPLE",
+      "context": "local lead R501.2 > U503.2"
+    },
+    "cut U401.37 > R523.2": {
+      "net": "PFI",
+      "context": "local lead U401.37 > R523.2"
+    },
+    "cut U903.2 > J1301.37": {
+      "net": "PI_DONE_3V3",
+      "context": "local lead U903.2 > J1301.37"
+    },
+    "cut U902.5 > J1301.13": {
+      "net": "PI_HB_3V3",
+      "context": "local lead U902.5 > J1301.13"
+    },
+    "cut U901.6 > J1301.10": {
+      "net": "PI_RX_3V3",
+      "context": "local lead U901.6 > J1301.10"
+    },
+    "cut R912.2 > J1301.11": {
+      "net": "PI_SHUTDOWN_N",
+      "context": "local lead R912.2 > J1301.11"
+    },
+    "cut U902.2 > J1301.8": {
+      "net": "PI_TX_3V3",
+      "context": "local lead U902.2 > J1301.8"
+    },
+    "cut R1401.2 > U301.5": {
+      "net": "POWER_I2C_SCL",
+      "context": "local lead R1401.2 > U301.5"
+    },
+    "cut R1401.2 > U801.5": {
+      "net": "POWER_I2C_SCL",
+      "context": "local lead R1401.2 > U801.5"
+    },
+    "cut R1402.2 > U301.4": {
+      "net": "POWER_I2C_SDA",
+      "context": "local lead R1402.2 > U301.4"
+    },
+    "cut R1402.2 > U801.4": {
+      "net": "POWER_I2C_SDA",
+      "context": "local lead R1402.2 > U801.4"
+    },
+    "cut F1101.1 > SW1101.2": {
+      "net": "PV_ISOLATED",
+      "context": "local lead F1101.1 > SW1101.2"
+    },
+    "cut R314.2 > U1405.7": {
+      "net": "RES_SCL",
+      "context": "local lead R314.2 > U1405.7"
+    },
+    "cut R315.2 > U1405.6": {
+      "net": "RES_SDA",
+      "context": "local lead R315.2 > U1405.6"
+    },
+    "cut R221.1 > U1404.7": {
+      "net": "SOL_SCL",
+      "context": "local lead R221.1 > U1404.7"
+    },
+    "cut R222.1 > U1404.6": {
+      "net": "SOL_SDA",
+      "context": "local lead R222.1 > U1404.6"
+    },
+    "cut R719.1 > SW704.22": {
+      "net": "STOP_WET",
+      "context": "local lead R719.1 > SW704.22"
+    },
+    "cut U401.23 > R512.1": {
+      "net": "VCC2P5",
+      "context": "local lead U401.23 > R512.1"
+    },
+    "mate J1500.1 > J1501.1": {
+      "net": "3V3_AON",
+      "context": "J1500"
+    },
+    "mate J1500.2 > J1501.2": {
+      "net": "GND",
+      "context": "J1500"
+    },
+    "mate J1500.3 > J1501.3": {
+      "net": "GNSS_TX_TO_ESP",
+      "context": "J1500"
+    },
+    "mate J1500.4 > J1501.4": {
+      "net": "ESP_TX_TO_GNSS",
+      "context": "J1500"
+    },
+    "mate J1503.1 > J1504.1": {
+      "net": "GNSS_PPS",
+      "context": "J1503"
+    },
+    "mate J1503.2 > J1504.2": {
+      "net": "GND",
+      "context": "J1503"
+    },
+    "mate J1506.1 > J1507.1": {
+      "net": "ESC_PWM_SAFE",
+      "context": "J1506"
+    },
+    "mate J1506.3 > J1507.3": {
+      "net": "STEER_PWM_SAFE",
+      "context": "J1506"
+    },
+    "mate J1509.1 > J1510.1": {
+      "net": "STOP_OK",
+      "context": "J1509"
+    },
+    "mate J1509.2 > J1510.2": {
+      "net": "GND",
+      "context": "J1509"
+    },
+    "mate J1509.3 > J1510.3": {
+      "net": "ACT_LATCH_Q",
+      "context": "J1509"
+    },
+    "mate J1509.4 > J1510.4": {
+      "net": "ESP_WATCHDOG_TICK",
+      "context": "J1509"
+    },
+    "mate J1512.1 > J1513.1": {
+      "net": "ESP_TX_TO_PI",
+      "context": "J1512"
+    },
+    "mate J1512.2 > J1513.2": {
+      "net": "PI_TX_TO_ESP",
+      "context": "J1512"
+    },
+    "mate J1512.3 > J1513.3": {
+      "net": "PI_APP_HEARTBEAT",
+      "context": "J1512"
+    },
+    "mate J1512.4 > J1513.4": {
+      "net": "GND",
+      "context": "J1512"
+    },
+    "mate J1515.1 > J1516.1": {
+      "net": "PI_PWR_ON_REQ",
+      "context": "J1515"
+    },
+    "mate J1515.2 > J1516.2": {
+      "net": "MANUAL_SHUTDOWN",
+      "context": "J1515"
+    },
+    "mate J1515.3 > J1516.3": {
+      "net": "PI_PWR_OFF_REQ",
+      "context": "J1515"
+    },
+    "mate J1515.4 > J1516.4": {
+      "net": "GND",
+      "context": "J1515"
+    },
+    "mate J1518.1 > J1519.1": {
+      "net": "PI_5V_GOOD",
+      "context": "J1518"
+    },
+    "mate J1518.2 > J1519.2": {
+      "net": "POWER_FAULT_N",
+      "context": "J1518"
+    },
+    "mate J1518.3 > J1519.3": {
+      "net": "PI_OFF_COMPLETE",
+      "context": "J1518"
+    },
+    "mate J1518.4 > J1519.4": {
+      "net": "GND",
+      "context": "J1518"
+    },
+    "mate J1521.1 > J1522.1": {
+      "net": "POWER_I2C_SCL",
+      "context": "J1521"
+    },
+    "mate J1521.2 > J1522.2": {
+      "net": "POWER_I2C_SDA",
+      "context": "J1521"
+    },
+    "mate J1521.3 > J1522.3": {
+      "net": "3V3_AON",
+      "context": "J1521"
+    },
+    "mate J1521.4 > J1522.4": {
+      "net": "GND",
+      "context": "J1521"
+    },
+    "mate J1524.1 > J1525.1": {
+      "net": "ESP_BANK_CFG_CLK",
+      "context": "J1524"
+    },
+    "mate J1524.2 > J1525.2": {
+      "net": "ESP_HEALTH_READY",
+      "context": "J1524"
+    },
+    "mate J1524.3 > J1525.3": {
+      "net": "ESP_SOL_PERMIT",
+      "context": "J1524"
+    },
+    "mate J1524.4 > J1525.4": {
+      "net": "GND",
+      "context": "J1524"
+    },
+    "mate J1527.1 > J1528.1": {
+      "net": "PI_IF_ENABLE",
+      "context": "J1527"
+    },
+    "mate J1527.2 > J1528.2": {
+      "net": "ACTUATOR_PERMIT_REQ",
+      "context": "J1527"
+    },
+    "mate J1527.3 > J1528.3": {
+      "net": "ESC_PWM_RAW",
+      "context": "J1527"
+    },
+    "mate J1527.4 > J1528.4": {
+      "net": "STEER_PWM_RAW",
+      "context": "J1527"
+    },
+    "mate J1530.1 > J1531.1": {
+      "net": "BANK_HOT_OK",
+      "context": "J1530"
+    },
+    "mate J1530.2 > J1531.2": {
+      "net": "BANK_COLD_OK",
+      "context": "J1530"
+    },
+    "mate J1530.3 > J1531.3": {
+      "net": "3V3_GUARD",
+      "context": "J1530"
+    },
+    "mate J1530.4 > J1531.4": {
+      "net": "GND",
+      "context": "J1530"
+    },
+    "mate J1533.1 > J1534.1": {
+      "net": "BANK_NTC",
+      "context": "J1533"
+    },
+    "mate J1533.2 > J1534.2": {
+      "net": "GND",
+      "context": "J1533"
+    },
+    "mate J1536.1 > J1537.1": {
+      "net": "SOL_TS",
+      "context": "J1536"
+    },
+    "mate J1536.2 > J1537.2": {
+      "net": "GND",
+      "context": "J1536"
+    },
+    "mate J1539.1 > J1540.1": {
+      "net": "PACK_THERM",
+      "context": "J1539"
+    },
+    "mate J1539.2 > J1540.2": {
+      "net": "CELL_N",
+      "context": "J1539"
+    },
+    "mate J1201.C > J1202.C": {
+      "net": "RF_BOARD",
+      "context": "gnss-sma-mate"
+    },
+    "mate J1201.S > J1202.S": {
+      "net": "GND",
+      "context": "gnss-sma-mate"
+    },
+    "mate J1203.C > AE1.C": {
+      "net": "RF_ANT",
+      "context": "gnss-sma-mate"
+    },
+    "mate J1203.S > AE1.S": {
+      "net": "GND",
+      "context": "gnss-sma-mate"
+    },
+    "mate J1101.C > J1102.C": {
+      "net": "PV_RAW",
+      "context": "panel-m3511-mate"
+    },
+    "mate J1101.S > J1102.S": {
+      "net": "GND",
+      "context": "panel-m3511-mate"
+    },
+    "mate J1103.+ > J1104.+": {
+      "net": "CELL_P",
+      "context": "pack-main-mate"
+    },
+    "mate J1103.- > J1104.-": {
+      "net": "CELL_N",
+      "context": "pack-main-mate"
+    },
+    "mate BT1.B1 > J1105.2": {
+      "net": "CELL_MID",
+      "context": "pack-cell-groups"
+    },
+    "mate MOD3.CSI.1 > W1301.P1": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.2 > W1301.P2": {
+      "net": "CSI_D0N",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.3 > W1301.P3": {
+      "net": "CSI_D0P",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.4 > W1301.P4": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.5 > W1301.P5": {
+      "net": "CSI_D1N",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.6 > W1301.P6": {
+      "net": "CSI_D1P",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.7 > W1301.P7": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.8 > W1301.P8": {
+      "net": "CSI_CKN",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.9 > W1301.P9": {
+      "net": "CSI_CKP",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.10 > W1301.P10": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.13 > W1301.P13": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.16 > W1301.P16": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.17 > W1301.P17": {
+      "net": "CSI_IO0",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.18 > W1301.P18": {
+      "net": "CSI_IO1",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.19 > W1301.P19": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.20 > W1301.P20": {
+      "net": "CSI_SCL",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.21 > W1301.P21": {
+      "net": "CSI_SDA",
+      "context": "csi-camera-link"
+    },
+    "mate MOD3.CSI.22 > W1301.P22": {
+      "net": "CSI_VCC",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C1 > MOD4.1": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C2 > MOD4.2": {
+      "net": "CSI_D0N",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C3 > MOD4.3": {
+      "net": "CSI_D0P",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C4 > MOD4.4": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C5 > MOD4.5": {
+      "net": "CSI_D1N",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C6 > MOD4.6": {
+      "net": "CSI_D1P",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C7 > MOD4.7": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C8 > MOD4.8": {
+      "net": "CSI_CKN",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C9 > MOD4.9": {
+      "net": "CSI_CKP",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C10 > MOD4.10": {
+      "net": "GND",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C11 > MOD4.11": {
+      "net": "CSI_IO0",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C12 > MOD4.12": {
+      "net": "CSI_IO1",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C13 > MOD4.13": {
+      "net": "CSI_SCL",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C14 > MOD4.14": {
+      "net": "CSI_SDA",
+      "context": "csi-camera-link"
+    },
+    "mate W1301.C15 > MOD4.15": {
+      "net": "CSI_VCC",
+      "context": "csi-camera-link"
+    },
+    "mate J1301.1 > J1302.1": {
+      "net": "3V3_PI",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.2 > J1302.2": {
+      "net": "5V_PI",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.3 > J1302.3": {
+      "net": "PI_SPARE_GPIO2",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.4 > J1302.4": {
+      "net": "5V_PI",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.5 > J1302.5": {
+      "net": "PI_SPARE_GPIO3",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.6 > J1302.6": {
+      "net": "GND",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.7 > J1302.7": {
+      "net": "PI_SPARE_GPIO4",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.8 > J1302.8": {
+      "net": "PI_TX_3V3",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.9 > J1302.9": {
+      "net": "GND",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.10 > J1302.10": {
+      "net": "PI_RX_3V3",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.11 > J1302.11": {
+      "net": "PI_SHUTDOWN_N",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.12 > J1302.12": {
+      "net": "PI_SPARE_GPIO18",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.13 > J1302.13": {
+      "net": "PI_HB_3V3",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.14 > J1302.14": {
+      "net": "GND",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.15 > J1302.15": {
+      "net": "PI_SPARE_GPIO22",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.16 > J1302.16": {
+      "net": "PI_SPARE_GPIO23",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.17 > J1302.17": {
+      "net": "3V3_PI",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.18 > J1302.18": {
+      "net": "PI_SPARE_GPIO24",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.19 > J1302.19": {
+      "net": "PI_SPARE_GPIO10",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.20 > J1302.20": {
+      "net": "GND",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.21 > J1302.21": {
+      "net": "PI_SPARE_GPIO9",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.22 > J1302.22": {
+      "net": "PI_SPARE_GPIO25",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.23 > J1302.23": {
+      "net": "PI_SPARE_GPIO11",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.24 > J1302.24": {
+      "net": "PI_SPARE_GPIO8",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.25 > J1302.25": {
+      "net": "GND",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.26 > J1302.26": {
+      "net": "PI_SPARE_GPIO7",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.27 > J1302.27": {
+      "net": "PI_SPARE_GPIO0",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.28 > J1302.28": {
+      "net": "PI_SPARE_GPIO1",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.29 > J1302.29": {
+      "net": "PI_SPARE_GPIO5",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.30 > J1302.30": {
+      "net": "GND",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.31 > J1302.31": {
+      "net": "PI_SPARE_GPIO6",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.32 > J1302.32": {
+      "net": "PI_SPARE_GPIO12",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.33 > J1302.33": {
+      "net": "PI_SPARE_GPIO13",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.34 > J1302.34": {
+      "net": "GND",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.35 > J1302.35": {
+      "net": "PI_SPARE_GPIO19",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.36 > J1302.36": {
+      "net": "PI_SPARE_GPIO16",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.37 > J1302.37": {
+      "net": "PI_DONE_3V3",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.38 > J1302.38": {
+      "net": "PI_SPARE_GPIO20",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.39 > J1302.39": {
+      "net": "GND",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1301.40 > J1302.40": {
+      "net": "PI_SPARE_GPIO21",
+      "context": "pi-lifecycle-header"
+    },
+    "mate J1303.1 > MOD3.PWR.1": {
+      "net": "5V_PI",
+      "context": "pi-pwr-in"
+    },
+    "mate J1303.5 > MOD3.PWR.5": {
+      "net": "GND",
+      "context": "pi-pwr-in"
+    },
+    "mate J1110.+ > J1111.+": {
+      "net": "ESC_BAT_PLUS",
+      "context": "esc-input-mate"
+    },
+    "mate J1110.- > J1111.-": {
+      "net": "GND",
+      "context": "esc-input-mate"
+    },
+    "mate J1112.A > J1113.A": {
+      "net": "MOTOR_A",
+      "context": "esc-motor-mate"
+    },
+    "mate J1112.B > J1113.B": {
+      "net": "MOTOR_B",
+      "context": "esc-motor-mate"
+    },
+    "mate J1114.A > M1.A": {
+      "net": "MOTOR_A",
+      "context": "motor-blades"
+    },
+    "mate J1114.B > M1.B": {
+      "net": "MOTOR_B",
+      "context": "motor-blades"
+    },
+    "mate J1115.S > W1115.S": {
+      "net": "ESC_PWM_SAFE",
+      "context": "esc-rx-mate"
+    },
+    "mate J1115.V > W1115.V": {
+      "net": "SERVO_BEC",
+      "context": "esc-rx-mate"
+    },
+    "mate J1115.R > W1115.R": {
+      "net": "GND",
+      "context": "esc-rx-mate"
+    },
+    "mate J1115.AUX > W1115.AUX": {
+      "net": "ESC_AUX_PARKED",
+      "context": "esc-rx-mate"
+    },
+    "mate W1115.J1 > J1116.1": {
+      "net": "ESC_PWM_SAFE",
+      "context": "esc-jr-mate"
+    },
+    "mate W1115.J2 > J1116.2": {
+      "net": "SERVO_BEC",
+      "context": "esc-jr-mate"
+    },
+    "mate W1115.J3 > J1116.3": {
+      "net": "GND",
+      "context": "esc-jr-mate"
+    },
+    "mate J1117.1 > J1118.1": {
+      "net": "STEER_PWM_SAFE",
+      "context": "servo-mate"
+    },
+    "mate J1117.2 > J1118.2": {
+      "net": "SERVO_BEC",
+      "context": "servo-mate"
+    },
+    "mate J1117.3 > J1118.3": {
+      "net": "GND",
+      "context": "servo-mate"
+    },
+    "mate MOD1.J1.1 > J1410.1": {
+      "net": "3V3_AON",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.2 > J1410.2": {
+      "net": "3V3_AON",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.3 > J1410.3": {
+      "net": "ESP_EN",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.4 > J1410.4": {
+      "net": "GNSS_TX_TO_ESP",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.5 > J1410.5": {
+      "net": "ESP_TX_TO_GNSS",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.6 > J1410.6": {
+      "net": "GNSS_PPS",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.7 > J1410.7": {
+      "net": "ESC_PWM_RAW",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.8 > J1410.8": {
+      "net": "ESP_TX_TO_PI",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.9 > J1410.9": {
+      "net": "PI_TX_TO_ESP",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.10 > J1410.10": {
+      "net": "ESP_WATCHDOG_TICK",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.11 > J1410.11": {
+      "net": "STOP_OK",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.12 > J1410.12": {
+      "net": "STEER_PWM_RAW",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.15 > J1410.15": {
+      "net": "ACTUATOR_PERMIT_REQ",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.16 > J1410.16": {
+      "net": "PI_PWR_ON_REQ",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.17 > J1410.17": {
+      "net": "MANUAL_SHUTDOWN",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.18 > J1410.18": {
+      "net": "PI_OFF_COMPLETE",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.19 > J1410.19": {
+      "net": "PI_APP_HEARTBEAT",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.20 > J1410.20": {
+      "net": "PI_5V_GOOD",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.21 > J1410.21": {
+      "net": "5V_AON",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J1.22 > J1410.22": {
+      "net": "GND",
+      "context": "esp-header-J1"
+    },
+    "mate MOD1.J3.1 > J1411.1": {
+      "net": "GND",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.2 > J1411.2": {
+      "net": "ESP_DEBUG_TX",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.3 > J1411.3": {
+      "net": "ESP_DEBUG_RX",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.4 > J1411.4": {
+      "net": "PI_IF_ENABLE",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.5 > J1411.5": {
+      "net": "ESP_BANK_CFG_CLK",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.6 > J1411.6": {
+      "net": "ACT_LATCH_Q",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.7 > J1411.7": {
+      "net": "POWER_I2C_SCL",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.8 > J1411.8": {
+      "net": "PI_PWR_OFF_REQ",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.9 > J1411.9": {
+      "net": "POWER_FAULT_N",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.16 > J1411.16": {
+      "net": "ESP_HEALTH_READY",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.17 > J1411.17": {
+      "net": "ESP_SOL_PERMIT",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.18 > J1411.18": {
+      "net": "POWER_I2C_SDA",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.19 > J1411.19": {
+      "net": "ESP_NATIVE_DP",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.20 > J1411.20": {
+      "net": "ESP_NATIVE_DM",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.21 > J1411.21": {
+      "net": "GND",
+      "context": "esp-header-J3"
+    },
+    "mate MOD1.J3.22 > J1411.22": {
+      "net": "GND",
+      "context": "esp-header-J3"
+    },
+    "cut MECH15.1 > PCB11.1": {
+      "net": "3V3_AON",
+      "context": "J1500"
+    },
+    "cut MECH15.2 > PCB11.2": {
+      "net": "GND",
+      "context": "J1500"
+    },
+    "cut MECH15.3 > PCB11.3": {
+      "net": "GNSS_TX_TO_ESP",
+      "context": "J1500"
+    },
+    "cut MECH15.4 > PCB11.4": {
+      "net": "ESP_TX_TO_GNSS",
+      "context": "J1500"
+    },
+    "cut MECH15.5 > PCB11.5": {
+      "net": "GNSS_PPS",
+      "context": "J1503"
+    },
+    "cut MECH15.6 > PCB11.6": {
+      "net": "GND",
+      "context": "J1503"
+    },
+    "cut MECH15.9 > R715.2": {
+      "net": "ESC_PWM_SAFE",
+      "context": "J1506"
+    },
+    "cut MECH15.11 > R716.2": {
+      "net": "STEER_PWM_SAFE",
+      "context": "J1506"
+    },
+    "cut MECH15.13 > U703.1": {
+      "net": "STOP_OK",
+      "context": "J1509"
+    },
+    "cut MECH15.14 > U703.7": {
+      "net": "GND",
+      "context": "J1509"
+    },
+    "cut MECH15.15 > U704.5": {
+      "net": "ACT_LATCH_Q",
+      "context": "J1509"
+    },
+    "cut MECH15.16 > U701.6": {
+      "net": "ESP_WATCHDOG_TICK",
+      "context": "J1509"
+    },
+    "cut MECH15.17 > U901.2": {
+      "net": "ESP_TX_TO_PI",
+      "context": "J1512"
+    },
+    "cut MECH15.18 > U902.6": {
+      "net": "PI_TX_TO_ESP",
+      "context": "J1512"
+    },
+    "cut MECH15.19 > U902.3": {
+      "net": "PI_APP_HEARTBEAT",
+      "context": "J1512"
+    },
+    "cut MECH15.20 > U901.4": {
+      "net": "GND",
+      "context": "J1512"
+    },
+    "cut MECH15.21 > U1008.3": {
+      "net": "PI_PWR_ON_REQ",
+      "context": "J1515"
+    },
+    "cut MECH15.22 > U1005.5": {
+      "net": "MANUAL_SHUTDOWN",
+      "context": "J1515"
+    },
+    "cut MECH15.23 > U1005.10": {
+      "net": "PI_PWR_OFF_REQ",
+      "context": "J1515"
+    },
+    "cut MECH15.24 > U1005.7": {
+      "net": "GND",
+      "context": "J1515"
+    },
+    "cut MECH15.25 > U804.6": {
+      "net": "PI_5V_GOOD",
+      "context": "J1518"
+    },
+    "cut MECH15.26 > U802.4": {
+      "net": "POWER_FAULT_N",
+      "context": "J1518"
+    },
+    "cut MECH15.27 > U804.3": {
+      "net": "PI_OFF_COMPLETE",
+      "context": "J1518"
+    },
+    "cut MECH15.28 > U804.4": {
+      "net": "GND",
+      "context": "J1518"
+    },
+    "cut MECH15.29 > U1403.2": {
+      "net": "POWER_I2C_SCL",
+      "context": "J1521"
+    },
+    "cut MECH15.30 > U1403.3": {
+      "net": "POWER_I2C_SDA",
+      "context": "J1521"
+    },
+    "cut MECH15.31 > U1403.1": {
+      "net": "3V3_AON",
+      "context": "J1521"
+    },
+    "cut MECH15.32 > U1403.4": {
+      "net": "GND",
+      "context": "J1521"
+    },
+    "cut MECH15.33 > U506.3": {
+      "net": "ESP_BANK_CFG_CLK",
+      "context": "J1524"
+    },
+    "cut MECH15.34 > U1004.5": {
+      "net": "ESP_HEALTH_READY",
+      "context": "J1524"
+    },
+    "cut MECH15.35 > R210.1": {
+      "net": "ESP_SOL_PERMIT",
+      "context": "J1524"
+    },
+    "cut MECH15.36 > U506.7": {
+      "net": "GND",
+      "context": "J1524"
+    },
+    "cut MECH15.37 > U904.1": {
+      "net": "PI_IF_ENABLE",
+      "context": "J1527"
+    },
+    "cut MECH15.38 > U703.2": {
+      "net": "ACTUATOR_PERMIT_REQ",
+      "context": "J1527"
+    },
+    "cut MECH15.39 > U707.2": {
+      "net": "ESC_PWM_RAW",
+      "context": "J1527"
+    },
+    "cut MECH15.40 > U707.5": {
+      "net": "STEER_PWM_RAW",
+      "context": "J1527"
+    },
+    "cut MECH15.41 > U508.1": {
+      "net": "BANK_HOT_OK",
+      "context": "J1530"
+    },
+    "cut MECH15.42 > U508.2": {
+      "net": "BANK_COLD_OK",
+      "context": "J1530"
+    },
+    "cut MECH15.43 > U501.5": {
+      "net": "3V3_GUARD",
+      "context": "J1530"
+    },
+    "cut MECH15.44 > U508.7": {
+      "net": "GND",
+      "context": "J1530"
+    },
+    "cut MECH15.45 > U401.10": {
+      "net": "BANK_NTC",
+      "context": "J1533"
+    },
+    "cut MECH15.46 > U401.39": {
+      "net": "GND",
+      "context": "J1533"
+    },
+    "cut MECH15.49 > U201.16": {
+      "net": "SOL_TS",
+      "context": "J1536"
+    },
+    "cut MECH15.50 > U201.27": {
+      "net": "GND",
+      "context": "J1536"
+    },
+    "mate J1500.1 > J1502.1": {
+      "net": "3V3_AON",
+      "context": "J1500"
+    },
+    "mate J1500.2 > J1502.2": {
+      "net": "GND",
+      "context": "J1500"
+    },
+    "mate J1500.3 > J1502.3": {
+      "net": "GNSS_TX_TO_ESP",
+      "context": "J1500"
+    },
+    "mate J1500.4 > J1502.4": {
+      "net": "ESP_TX_TO_GNSS",
+      "context": "J1500"
+    },
+    "mate J1503.1 > J1505.1": {
+      "net": "GNSS_PPS",
+      "context": "J1503"
+    },
+    "mate J1503.2 > J1505.2": {
+      "net": "GND",
+      "context": "J1503"
+    },
+    "mate J1506.1 > J1508.1": {
+      "net": "ESC_PWM_SAFE",
+      "context": "J1506"
+    },
+    "mate J1506.3 > J1508.3": {
+      "net": "STEER_PWM_SAFE",
+      "context": "J1506"
+    },
+    "mate J1509.1 > J1511.1": {
+      "net": "STOP_OK",
+      "context": "J1509"
+    },
+    "mate J1509.2 > J1511.2": {
+      "net": "GND",
+      "context": "J1509"
+    },
+    "mate J1509.3 > J1511.3": {
+      "net": "ACT_LATCH_Q",
+      "context": "J1509"
+    },
+    "mate J1509.4 > J1511.4": {
+      "net": "ESP_WATCHDOG_TICK",
+      "context": "J1509"
+    },
+    "mate J1512.1 > J1514.1": {
+      "net": "ESP_TX_TO_PI",
+      "context": "J1512"
+    },
+    "mate J1512.2 > J1514.2": {
+      "net": "PI_TX_TO_ESP",
+      "context": "J1512"
+    },
+    "mate J1512.3 > J1514.3": {
+      "net": "PI_APP_HEARTBEAT",
+      "context": "J1512"
+    },
+    "mate J1512.4 > J1514.4": {
+      "net": "GND",
+      "context": "J1512"
+    },
+    "mate J1515.1 > J1517.1": {
+      "net": "PI_PWR_ON_REQ",
+      "context": "J1515"
+    },
+    "mate J1515.2 > J1517.2": {
+      "net": "MANUAL_SHUTDOWN",
+      "context": "J1515"
+    },
+    "mate J1515.3 > J1517.3": {
+      "net": "PI_PWR_OFF_REQ",
+      "context": "J1515"
+    },
+    "mate J1515.4 > J1517.4": {
+      "net": "GND",
+      "context": "J1515"
+    },
+    "mate J1518.1 > J1520.1": {
+      "net": "PI_5V_GOOD",
+      "context": "J1518"
+    },
+    "mate J1518.2 > J1520.2": {
+      "net": "POWER_FAULT_N",
+      "context": "J1518"
+    },
+    "mate J1518.3 > J1520.3": {
+      "net": "PI_OFF_COMPLETE",
+      "context": "J1518"
+    },
+    "mate J1518.4 > J1520.4": {
+      "net": "GND",
+      "context": "J1518"
+    },
+    "mate J1521.1 > J1523.1": {
+      "net": "POWER_I2C_SCL",
+      "context": "J1521"
+    },
+    "mate J1521.2 > J1523.2": {
+      "net": "POWER_I2C_SDA",
+      "context": "J1521"
+    },
+    "mate J1521.3 > J1523.3": {
+      "net": "3V3_AON",
+      "context": "J1521"
+    },
+    "mate J1521.4 > J1523.4": {
+      "net": "GND",
+      "context": "J1521"
+    },
+    "mate J1524.1 > J1526.1": {
+      "net": "ESP_BANK_CFG_CLK",
+      "context": "J1524"
+    },
+    "mate J1524.2 > J1526.2": {
+      "net": "ESP_HEALTH_READY",
+      "context": "J1524"
+    },
+    "mate J1524.3 > J1526.3": {
+      "net": "ESP_SOL_PERMIT",
+      "context": "J1524"
+    },
+    "mate J1524.4 > J1526.4": {
+      "net": "GND",
+      "context": "J1524"
+    },
+    "mate J1527.1 > J1529.1": {
+      "net": "PI_IF_ENABLE",
+      "context": "J1527"
+    },
+    "mate J1527.2 > J1529.2": {
+      "net": "ACTUATOR_PERMIT_REQ",
+      "context": "J1527"
+    },
+    "mate J1527.3 > J1529.3": {
+      "net": "ESC_PWM_RAW",
+      "context": "J1527"
+    },
+    "mate J1527.4 > J1529.4": {
+      "net": "STEER_PWM_RAW",
+      "context": "J1527"
+    },
+    "mate J1530.1 > J1532.1": {
+      "net": "BANK_HOT_OK",
+      "context": "J1530"
+    },
+    "mate J1530.2 > J1532.2": {
+      "net": "BANK_COLD_OK",
+      "context": "J1530"
+    },
+    "mate J1530.3 > J1532.3": {
+      "net": "3V3_GUARD",
+      "context": "J1530"
+    },
+    "mate J1530.4 > J1532.4": {
+      "net": "GND",
+      "context": "J1530"
+    },
+    "mate J1533.1 > J1535.1": {
+      "net": "BANK_NTC",
+      "context": "J1533"
+    },
+    "mate J1533.2 > J1535.2": {
+      "net": "GND",
+      "context": "J1533"
+    },
+    "mate J1536.1 > J1538.1": {
+      "net": "SOL_TS",
+      "context": "J1536"
+    },
+    "mate J1536.2 > J1538.2": {
+      "net": "GND",
+      "context": "J1536"
+    }
+  },
+  "functional_paths": {
+    "actuator-permission": {
+      "latched-permission": {
+        "terminals": [
+          "U704.5 ACT_LATCH_Q",
+          "R710.1 ACT_LATCH_Q"
+        ],
+        "segments": {
+          "ACT_LATCH_Q": "digital"
+        }
+      }
+    },
+    "actuator-raw-pwm": {
+      "throttle": {
+        "terminals": [
+          "MOD1.J1.7 ESC_PWM_RAW",
+          "U707.2 ESC_PWM_RAW"
+        ],
+        "segments": {
+          "ESC_PWM_RAW": "digital"
+        }
+      },
+      "steer": {
+        "terminals": [
+          "MOD1.J1.12 STEER_PWM_RAW",
+          "U707.5 STEER_PWM_RAW"
+        ],
+        "segments": {
+          "STEER_PWM_RAW": "digital"
+        }
+      }
+    },
+    "actuator-safe-pwm": {
+      "throttle": {
+        "terminals": [
+          "R715.2 ESC_PWM_SAFE",
+          "ESC1.S ESC_PWM_SAFE"
+        ],
+        "segments": {
+          "ESC_PWM_SAFE": "pwm"
+        }
+      },
+      "steer": {
+        "terminals": [
+          "R716.2 STEER_PWM_SAFE",
+          "M2.S STEER_PWM_SAFE"
+        ],
+        "segments": {
+          "STEER_PWM_SAFE": "pwm"
+        }
+      }
+    },
+    "aon-3v3-distribution": {
+      "power": {
+        "terminals": [
+          "C705.1 3V3_AON",
+          "MOD1.J1.1 3V3_AON"
+        ],
+        "segments": {
+          "3V3_AON": "aon33"
+        }
+      },
+      "return": {
+        "terminals": [
+          "C705.2 GND",
+          "MOD1.J1.22 GND"
+        ],
+        "segments": {
+          "GND": "logic_return"
+        }
+      }
+    },
+    "aon-5v-distribution": {
+      "power": {
+        "terminals": [
+          "U706.VOUT 5V_AON",
+          "MOD1.J1.21 5V_AON"
+        ],
+        "segments": {
+          "5V_AON": "aon5_loop"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U706.GND GND",
+          "MOD1.J1.22 GND"
+        ],
+        "segments": {
+          "GND": "aon5_loop"
+        }
+      }
+    },
+    "aon-enable-supervision": {
+      "sense": {
+        "terminals": [
+          "C705.1 3V3_AON",
+          "U705.5 3V3_AON"
+        ],
+        "segments": {
+          "3V3_AON": "aon_sense"
+        }
+      }
+    },
+    "aon-input": {
+      "power": {
+        "terminals": [
+          "F701.2 SYS_LOGIC",
+          "U706.VIN SYS_LOGIC"
+        ],
+        "segments": {
+          "SYS_LOGIC": "aon_input"
+        }
+      },
+      "return": {
+        "terminals": [
+          "C704.2 GND",
+          "U706.GND GND"
+        ],
+        "segments": {
+          "GND": "aon_input"
+        }
+      }
+    },
+    "compute-current-sense": {
+      "kelvin-source": {
+        "terminals": [
+          "R801.2 PI_K_IN",
+          "R802.1 PI_K_IN",
+          "R802.2 PI_IN_PLUS",
+          "U801.10 PI_IN_PLUS"
+        ],
+        "segments": {
+          "PI_K_IN": "pi_kelvin",
+          "PI_IN_PLUS": "pi_kelvin"
+        }
+      },
+      "kelvin-load": {
+        "terminals": [
+          "R801.3 PI_K_OUT",
+          "R803.1 PI_K_OUT",
+          "R803.2 PI_IN_MINUS",
+          "U801.9 PI_IN_MINUS"
+        ],
+        "segments": {
+          "PI_K_OUT": "pi_kelvin",
+          "PI_IN_MINUS": "pi_kelvin"
+        }
+      }
+    },
+    "csi-camera-link": {
+      "clock_p": {
+        "terminals": [
+          "MOD3.CSI.9 CSI_CKP",
+          "W1301.P9 CSI_CKP",
+          "W1301.C9 CSI_CKP",
+          "MOD4.9 CSI_CKP"
+        ],
+        "segments": {
+          "CSI_CKP": "csi_signals"
+        }
+      },
+      "clock_n": {
+        "terminals": [
+          "MOD3.CSI.8 CSI_CKN",
+          "W1301.P8 CSI_CKN",
+          "W1301.C8 CSI_CKN",
+          "MOD4.8 CSI_CKN"
+        ],
+        "segments": {
+          "CSI_CKN": "csi_signals"
+        }
+      },
+      "data0_p": {
+        "terminals": [
+          "MOD3.CSI.3 CSI_D0P",
+          "W1301.P3 CSI_D0P",
+          "W1301.C3 CSI_D0P",
+          "MOD4.3 CSI_D0P"
+        ],
+        "segments": {
+          "CSI_D0P": "csi_signals"
+        }
+      },
+      "data0_n": {
+        "terminals": [
+          "MOD3.CSI.2 CSI_D0N",
+          "W1301.P2 CSI_D0N",
+          "W1301.C2 CSI_D0N",
+          "MOD4.2 CSI_D0N"
+        ],
+        "segments": {
+          "CSI_D0N": "csi_signals"
+        }
+      },
+      "data1_p": {
+        "terminals": [
+          "MOD3.CSI.6 CSI_D1P",
+          "W1301.P6 CSI_D1P",
+          "W1301.C6 CSI_D1P",
+          "MOD4.6 CSI_D1P"
+        ],
+        "segments": {
+          "CSI_D1P": "csi_signals"
+        }
+      },
+      "data1_n": {
+        "terminals": [
+          "MOD3.CSI.5 CSI_D1N",
+          "W1301.P5 CSI_D1N",
+          "W1301.C5 CSI_D1N",
+          "MOD4.5 CSI_D1N"
+        ],
+        "segments": {
+          "CSI_D1N": "csi_signals"
+        }
+      },
+      "scl": {
+        "terminals": [
+          "MOD3.CSI.20 CSI_SCL",
+          "W1301.P20 CSI_SCL",
+          "W1301.C13 CSI_SCL",
+          "MOD4.13 CSI_SCL"
+        ],
+        "segments": {
+          "CSI_SCL": "csi_signals"
+        }
+      },
+      "sda": {
+        "terminals": [
+          "MOD3.CSI.21 CSI_SDA",
+          "W1301.P21 CSI_SDA",
+          "W1301.C14 CSI_SDA",
+          "MOD4.14 CSI_SDA"
+        ],
+        "segments": {
+          "CSI_SDA": "csi_signals"
+        }
+      },
+      "power": {
+        "terminals": [
+          "MOD3.CSI.22 CSI_VCC",
+          "W1301.P22 CSI_VCC",
+          "W1301.C15 CSI_VCC",
+          "MOD4.15 CSI_VCC"
+        ],
+        "segments": {
+          "CSI_VCC": "csi_power"
+        }
+      },
+      "return": {
+        "terminals": [
+          "MOD3.CSI.1 GND",
+          "W1301.P1 GND",
+          "W1301.C1 GND",
+          "MOD4.1 GND"
+        ],
+        "segments": {
+          "GND": "camera_ground"
+        }
+      }
+    },
+    "drive-branch-protection": {
+      "source": {
+        "terminals": [
+          "Q102.1 PACK_P",
+          "F1102.1 PACK_P"
+        ],
+        "segments": {
+          "PACK_P": "drive_loop"
+        }
+      },
+      "return": {
+        "terminals": [
+          "R109.4 GND",
+          "ESC1.R GND"
+        ],
+        "segments": {
+          "GND": "drive_loop"
+        }
+      }
+    },
+    "esc-motor-output": {
+      "motor_a": {
+        "terminals": [
+          "ESC1.M+ MOTOR_A",
+          "M1.A MOTOR_A"
+        ],
+        "segments": {
+          "MOTOR_A": "motor"
+        }
+      },
+      "motor_b": {
+        "terminals": [
+          "ESC1.M- MOTOR_B",
+          "M1.B MOTOR_B"
+        ],
+        "segments": {
+          "MOTOR_B": "motor"
+        }
+      }
+    },
+    "esc-power-return": {
+      "return": {
+        "terminals": [
+          "ESC1.B- GND",
+          "ESC1.R GND"
+        ],
+        "segments": {
+          "GND": "drive_loop"
+        }
+      }
+    },
+    "esp-control-gpio": {
+      "raw-throttle": {
+        "terminals": [
+          "MOD1.J1.7 ESC_PWM_RAW",
+          "U707.2 ESC_PWM_RAW"
+        ],
+        "segments": {
+          "ESC_PWM_RAW": "digital"
+        }
+      },
+      "raw-steering": {
+        "terminals": [
+          "MOD1.J1.12 STEER_PWM_RAW",
+          "U707.5 STEER_PWM_RAW"
+        ],
+        "segments": {
+          "STEER_PWM_RAW": "digital"
+        }
+      },
+      "compute-fault": {
+        "terminals": [
+          "MOD1.J3.9 POWER_FAULT_N",
+          "R809.2 POWER_FAULT_N"
+        ],
+        "segments": {
+          "POWER_FAULT_N": "digital"
+        }
+      }
+    },
+    "esp-reset": {
+      "reset": {
+        "terminals": [
+          "SW703.1 ESP_EN",
+          "MOD1.J1.3 ESP_EN"
+        ],
+        "segments": {
+          "ESP_EN": "digital"
+        }
+      }
+    },
+    "esp-uart-service": {
+      "esp-tx": {
+        "terminals": [
+          "MOD1.J3.2 ESP_DEBUG_TX",
+          "J1404.1 ESP_DEBUG_TX"
+        ],
+        "segments": {
+          "ESP_DEBUG_TX": "digital"
+        }
+      },
+      "esp-rx": {
+        "terminals": [
+          "MOD1.J3.3 ESP_DEBUG_RX",
+          "J1404.2 ESP_DEBUG_RX"
+        ],
+        "segments": {
+          "ESP_DEBUG_RX": "digital"
+        }
+      },
+      "return": {
+        "terminals": [
+          "MOD1.J1.22 GND",
+          "J1404.3 GND"
+        ],
+        "segments": {
+          "GND": "logic_return"
+        }
+      }
+    },
+    "esp-usb-service": {
+      "native-plus": {
+        "terminals": [
+          "J1401.3 ESP_NATIVE_DP",
+          "MOD1.USB.3 ESP_NATIVE_DP"
+        ],
+        "segments": {
+          "ESP_NATIVE_DP": "usb_data"
+        }
+      },
+      "native-minus": {
+        "terminals": [
+          "J1401.2 ESP_NATIVE_DM",
+          "MOD1.USB.2 ESP_NATIVE_DM"
+        ],
+        "segments": {
+          "ESP_NATIVE_DM": "usb_data"
+        }
+      },
+      "uart-bridge-plus": {
+        "terminals": [
+          "J1402.3 ESP_BRIDGE_DP",
+          "MOD1.UARTUSB.3 ESP_BRIDGE_DP"
+        ],
+        "segments": {
+          "ESP_BRIDGE_DP": "usb_data"
+        }
+      },
+      "uart-bridge-minus": {
+        "terminals": [
+          "J1402.2 ESP_BRIDGE_DM",
+          "MOD1.UARTUSB.2 ESP_BRIDGE_DM"
+        ],
+        "segments": {
+          "ESP_BRIDGE_DM": "usb_data"
+        }
+      },
+      "native-return": {
+        "terminals": [
+          "J1401.5 GND",
+          "MOD1.USB.5 GND"
+        ],
+        "segments": {
+          "GND": "usb_ground"
+        }
+      },
+      "uart-bridge-return": {
+        "terminals": [
+          "J1402.5 GND",
+          "MOD1.UARTUSB.5 GND"
+        ],
+        "segments": {
+          "GND": "usb_ground"
+        }
+      }
+    },
+    "gnss-antenna-bias": {
+      "bias": {
+        "terminals": [
+          "J1201.C RF_BOARD",
+          "W1201.P.C RF_BOARD",
+          "W1201.J.C RF_ANT",
+          "AE1.C RF_ANT"
+        ],
+        "segments": {
+          "RF_BOARD": "rf",
+          "RF_ANT": "rf"
+        }
+      }
+    },
+    "gnss-sma-mate": {
+      "center": {
+        "terminals": [
+          "J1201.C RF_BOARD",
+          "W1201.P.C RF_BOARD",
+          "W1201.J.C RF_ANT",
+          "AE1.C RF_ANT"
+        ],
+        "segments": {
+          "RF_BOARD": "rf",
+          "RF_ANT": "rf"
+        }
+      },
+      "shield": {
+        "terminals": [
+          "J1201.S GND",
+          "W1201.P.S GND",
+          "W1201.J.S GND",
+          "AE1.S GND"
+        ],
+        "segments": {
+          "GND": "rf_ground"
+        }
+      }
+    },
+    "gnss-supply": {
+      "power": {
+        "terminals": [
+          "C705.1 3V3_AON",
+          "MOD2.3V3 3V3_AON"
+        ],
+        "segments": {
+          "3V3_AON": "aon33"
+        }
+      },
+      "return": {
+        "terminals": [
+          "C705.2 GND",
+          "MOD2.G GND"
+        ],
+        "segments": {
+          "GND": "logic_return"
+        }
+      }
+    },
+    "gnss-uart-pps": {
+      "esp-to-gnss": {
+        "terminals": [
+          "MOD1.J1.5 ESP_TX_TO_GNSS",
+          "MOD2.RX ESP_TX_TO_GNSS"
+        ],
+        "segments": {
+          "ESP_TX_TO_GNSS": "digital"
+        }
+      },
+      "gnss-to-esp": {
+        "terminals": [
+          "MOD1.J1.4 GNSS_TX_TO_ESP",
+          "MOD2.TX GNSS_TX_TO_ESP"
+        ],
+        "segments": {
+          "GNSS_TX_TO_ESP": "digital"
+        }
+      },
+      "pps": {
+        "terminals": [
+          "MOD1.J1.6 GNSS_PPS",
+          "MOD2.PPS GNSS_PPS"
+        ],
+        "segments": {
+          "GNSS_PPS": "digital"
+        }
+      }
+    },
+    "held-compute-power": {
+      "power": {
+        "terminals": [
+          "U602.7 5V_HELD",
+          "R801.1 5V_HELD"
+        ],
+        "segments": {
+          "5V_HELD": "held_pi_loop"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U601.12 GND",
+          "U802.8 GND"
+        ],
+        "segments": {
+          "GND": "held_pi_loop"
+        }
+      }
+    },
+    "held-control-power": {
+      "power": {
+        "terminals": [
+          "U603.5 3V3_HELD",
+          "U1008.14 3V3_HELD"
+        ],
+        "segments": {
+          "3V3_HELD": "aon33"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U601.12 GND",
+          "U1008.7 GND"
+        ],
+        "segments": {
+          "GND": "logic_return"
+        }
+      }
+    },
+    "held-latch-reset": {
+      "held-por": {
+        "terminals": [
+          "U1001.1 HELD_POR_N",
+          "U1007.2 HELD_POR_N",
+          "U1007.3 POWER_CLEAR_N",
+          "U1008.1 POWER_CLEAR_N"
+        ],
+        "segments": {
+          "HELD_POR_N": "digital",
+          "POWER_CLEAR_N": "digital"
+        }
+      },
+      "shutdown-pending-reset": {
+        "terminals": [
+          "U1001.1 HELD_POR_N",
+          "U1007.5 HELD_POR_N",
+          "U1007.6 CYCLE_LIVE",
+          "U1008.13 CYCLE_LIVE"
+        ],
+        "segments": {
+          "HELD_POR_N": "digital",
+          "CYCLE_LIVE": "digital"
+        }
+      }
+    },
+    "held-shutdown-path": {
+      "held-request": {
+        "terminals": [
+          "U1008.9 PENDING",
+          "Q904.1 PENDING",
+          "Q904.3 PI_SHUTDOWN_N",
+          "MOD3.J8.11 PI_SHUTDOWN_N"
+        ],
+        "segments": {
+          "PENDING": "digital",
+          "PI_SHUTDOWN_N": "digital"
+        }
+      },
+      "held-completion": {
+        "terminals": [
+          "MOD3.J8.37 PI_DONE_3V3",
+          "U903.2 PI_DONE_3V3",
+          "U903.6 DONE_HELD",
+          "U1006.9 DONE_HELD"
+        ],
+        "segments": {
+          "PI_DONE_3V3": "digital",
+          "DONE_HELD": "digital"
+        }
+      }
+    },
+    "local-rearm": {
+      "rearm": {
+        "terminals": [
+          "SW702.1 REARM_SW",
+          "R702.2 REARM_SW",
+          "R702.1 REARM_RC",
+          "U702.1 REARM_RC",
+          "U702.2 REARM_CLK",
+          "U704.3 REARM_CLK"
+        ],
+        "segments": {
+          "REARM_SW": "digital",
+          "REARM_RC": "digital",
+          "REARM_CLK": "digital"
+        }
+      }
+    },
+    "monitoring-bus": {
+      "scl": {
+        "terminals": [
+          "U1403.2 POWER_I2C_SCL",
+          "MOD1.J3.7 POWER_I2C_SCL"
+        ],
+        "segments": {
+          "POWER_I2C_SCL": "digital"
+        }
+      },
+      "sda": {
+        "terminals": [
+          "U1403.3 POWER_I2C_SDA",
+          "MOD1.J3.18 POWER_I2C_SDA"
+        ],
+        "segments": {
+          "POWER_I2C_SDA": "digital"
+        }
+      }
+    },
+    "monitoring-off-domain": {
+      "scl": {
+        "terminals": [
+          "U1403.2 POWER_I2C_SCL",
+          "U1403.7 BMS_SCL"
+        ],
+        "segments": {
+          "POWER_I2C_SCL": "digital",
+          "BMS_SCL": "digital"
+        }
+      },
+      "sda": {
+        "terminals": [
+          "U1403.3 POWER_I2C_SDA",
+          "U1403.6 BMS_SDA"
+        ],
+        "segments": {
+          "POWER_I2C_SDA": "digital",
+          "BMS_SDA": "digital"
+        }
+      }
+    },
+    "monitoring-pullups": {
+      "scl": {
+        "terminals": [
+          "R1401.2 POWER_I2C_SCL",
+          "U1403.2 POWER_I2C_SCL"
+        ],
+        "segments": {
+          "POWER_I2C_SCL": "digital"
+        }
+      },
+      "sda": {
+        "terminals": [
+          "R1402.2 POWER_I2C_SDA",
+          "U1403.3 POWER_I2C_SDA"
+        ],
+        "segments": {
+          "POWER_I2C_SDA": "digital"
+        }
+      }
+    },
+    "pack-bms-communications": {
+      "scl": {
+        "terminals": [
+          "U1403.2 POWER_I2C_SCL",
+          "U1403.7 BMS_SCL",
+          "R112.1 BMS_SCL",
+          "R112.2 ESD_SCL",
+          "R113.1 ESD_SCL",
+          "R113.2 GAUGE_SCL",
+          "U101.5 GAUGE_SCL"
+        ],
+        "segments": {
+          "POWER_I2C_SCL": "digital",
+          "BMS_SCL": "digital",
+          "ESD_SCL": "digital",
+          "GAUGE_SCL": "digital"
+        }
+      },
+      "sda": {
+        "terminals": [
+          "U1403.3 POWER_I2C_SDA",
+          "U1403.6 BMS_SDA",
+          "R114.1 BMS_SDA",
+          "R114.2 ESD_SDA",
+          "R115.1 ESD_SDA",
+          "R115.2 GAUGE_SDA",
+          "U101.6 GAUGE_SDA"
+        ],
+        "segments": {
+          "POWER_I2C_SDA": "digital",
+          "BMS_SDA": "digital",
+          "ESD_SDA": "digital",
+          "GAUGE_SDA": "digital"
+        }
+      }
+    },
+    "pack-bms-temperature": {
+      "sense": {
+        "terminals": [
+          "TH101.1 PACK_THERM",
+          "U101.4 PACK_THERM"
+        ],
+        "segments": {
+          "PACK_THERM": "thermal_pack"
+        }
+      },
+      "return": {
+        "terminals": [
+          "TH101.2 CELL_N",
+          "U101.1 CELL_N"
+        ],
+        "segments": {
+          "CELL_N": "gauge_ntc_return"
+        }
+      }
+    },
+    "pack-cell-groups": {
+      "upper": {
+        "terminals": [
+          "BT1.P CELL_P",
+          "R108.1 CELL_P"
+        ],
+        "segments": {
+          "CELL_P": "bq_gauge_supply"
+        }
+      },
+      "midpoint": {
+        "terminals": [
+          "BT1.B1 CELL_MID",
+          "J1105.2 CELL_MID"
+        ],
+        "segments": {
+          "CELL_MID": "gauge_midpoint"
+        }
+      },
+      "return": {
+        "terminals": [
+          "BT1.N CELL_N",
+          "U101.1 CELL_N"
+        ],
+        "segments": {
+          "CELL_N": "bq_gauge_supply"
+        }
+      }
+    },
+    "pack-fet-shunt": {
+      "charge-discharge-fets": {
+        "terminals": [
+          "J1104.+ CELL_P",
+          "F101.1 CELL_P",
+          "F101.2 PACK_FUSED",
+          "Q101.1 PACK_FUSED",
+          "Q101.5 FET_PAIR_D",
+          "Q102.5 FET_PAIR_D",
+          "Q102.1 PACK_P"
+        ],
+        "segments": {
+          "CELL_P": "pack_force",
+          "PACK_FUSED": "pack_force",
+          "FET_PAIR_D": "pack_force",
+          "PACK_P": "pack_force"
+        }
+      },
+      "shunt": {
+        "terminals": [
+          "J1104.- CELL_N",
+          "R109.1 CELL_N",
+          "R109.4 GND"
+        ],
+        "segments": {
+          "CELL_N": "main_force",
+          "GND": "main_force"
+        }
+      },
+      "kelvin-cell": {
+        "terminals": [
+          "R109.2 PACK_K_CELL",
+          "R110.1 PACK_K_CELL",
+          "R110.2 SHUNT_PF",
+          "U101.3 SHUNT_PF"
+        ],
+        "segments": {
+          "PACK_K_CELL": "pack_kelvin",
+          "SHUNT_PF": "pack_kelvin"
+        }
+      },
+      "kelvin-protected": {
+        "terminals": [
+          "R109.3 PACK_K_OUT",
+          "R111.1 PACK_K_OUT",
+          "R111.2 SHUNT_NF",
+          "U101.2 SHUNT_NF"
+        ],
+        "segments": {
+          "PACK_K_OUT": "pack_kelvin",
+          "SHUNT_NF": "pack_kelvin"
+        }
+      }
+    },
+    "pack-main-mate": {
+      "positive": {
+        "terminals": [
+          "J1103.+ CELL_P",
+          "J1104.+ CELL_P"
+        ],
+        "segments": {
+          "CELL_P": "main_force"
+        }
+      },
+      "return": {
+        "terminals": [
+          "J1103.- CELL_N",
+          "J1104.- CELL_N"
+        ],
+        "segments": {
+          "CELL_N": "main_force"
+        }
+      }
+    },
+    "pack-main-protection": {
+      "positive": {
+        "terminals": [
+          "BT1.P CELL_P",
+          "F101.1 CELL_P",
+          "F101.2 PACK_FUSED",
+          "Q101.1 PACK_FUSED",
+          "Q101.5 FET_PAIR_D",
+          "Q102.5 FET_PAIR_D",
+          "Q102.1 PACK_P"
+        ],
+        "segments": {
+          "CELL_P": "main_force",
+          "PACK_FUSED": "main_force",
+          "FET_PAIR_D": "main_force",
+          "PACK_P": "main_force"
+        }
+      },
+      "return": {
+        "terminals": [
+          "BT1.N CELL_N",
+          "R109.1 CELL_N",
+          "R109.4 GND"
+        ],
+        "segments": {
+          "CELL_N": "main_force",
+          "GND": "main_force"
+        }
+      }
+    },
+    "panel-m3511-mate": {
+      "positive": {
+        "terminals": [
+          "J1101.C PV_RAW",
+          "J1102.C PV_RAW"
+        ],
+        "segments": {
+          "PV_RAW": "panel_loop"
+        }
+      },
+      "return": {
+        "terminals": [
+          "J1101.S GND",
+          "J1102.S GND"
+        ],
+        "segments": {
+          "GND": "panel_loop"
+        }
+      }
+    },
+    "pi-efuse-control": {
+      "enable": {
+        "terminals": [
+          "R804.1 PI_ON",
+          "R804.2 EFUSE_EN",
+          "U802.1 EFUSE_EN"
+        ],
+        "segments": {
+          "PI_ON": "digital",
+          "EFUSE_EN": "digital"
+        }
+      },
+      "fault": {
+        "terminals": [
+          "U802.4 POWER_FAULT_N",
+          "R809.2 POWER_FAULT_N"
+        ],
+        "segments": {
+          "POWER_FAULT_N": "digital"
+        }
+      }
+    },
+    "pi-esp-isolation": {
+      "esp-to-pi": {
+        "terminals": [
+          "MOD1.J1.8 ESP_TX_TO_PI",
+          "U901.2 ESP_TX_TO_PI",
+          "U901.6 PI_RX_3V3",
+          "MOD3.J8.10 PI_RX_3V3"
+        ],
+        "segments": {
+          "ESP_TX_TO_PI": "digital",
+          "PI_RX_3V3": "digital"
+        }
+      },
+      "pi-to-esp": {
+        "terminals": [
+          "MOD3.J8.8 PI_TX_3V3",
+          "U902.2 PI_TX_3V3",
+          "U902.6 PI_TX_TO_ESP",
+          "MOD1.J1.9 PI_TX_TO_ESP"
+        ],
+        "segments": {
+          "PI_TX_3V3": "digital",
+          "PI_TX_TO_ESP": "digital"
+        }
+      },
+      "request": {
+        "terminals": [
+          "MOD1.J1.17 MANUAL_SHUTDOWN",
+          "Q903.1 MANUAL_SHUTDOWN",
+          "Q903.3 PI_SHUTDOWN_N",
+          "MOD3.J8.11 PI_SHUTDOWN_N"
+        ],
+        "segments": {
+          "MANUAL_SHUTDOWN": "digital",
+          "PI_SHUTDOWN_N": "digital"
+        }
+      },
+      "heartbeat": {
+        "terminals": [
+          "MOD3.J8.13 PI_HB_3V3",
+          "U902.5 PI_HB_3V3",
+          "U902.3 PI_APP_HEARTBEAT",
+          "MOD1.J1.19 PI_APP_HEARTBEAT"
+        ],
+        "segments": {
+          "PI_HB_3V3": "digital",
+          "PI_APP_HEARTBEAT": "digital"
+        }
+      },
+      "completion": {
+        "terminals": [
+          "MOD3.J8.37 PI_DONE_3V3",
+          "U903.2 PI_DONE_3V3",
+          "U903.6 DONE_HELD",
+          "U804.5 DONE_HELD",
+          "U804.3 PI_OFF_COMPLETE",
+          "MOD1.J1.18 PI_OFF_COMPLETE"
+        ],
+        "segments": {
+          "PI_DONE_3V3": "digital",
+          "DONE_HELD": "digital",
+          "PI_OFF_COMPLETE": "digital"
+        }
+      }
+    },
+    "pi-heartbeat": {
+      "heartbeat": {
+        "terminals": [
+          "MOD3.J8.13 PI_HB_3V3",
+          "U902.5 PI_HB_3V3",
+          "U902.3 PI_APP_HEARTBEAT",
+          "MOD1.J1.19 PI_APP_HEARTBEAT"
+        ],
+        "segments": {
+          "PI_HB_3V3": "digital",
+          "PI_APP_HEARTBEAT": "digital"
+        }
+      }
+    },
+    "pi-interface-enable": {
+      "enable": {
+        "terminals": [
+          "MOD1.J3.4 PI_IF_ENABLE",
+          "U904.1 PI_IF_ENABLE"
+        ],
+        "segments": {
+          "PI_IF_ENABLE": "digital"
+        }
+      }
+    },
+    "pi-isolation-supplies": {
+      "pi_ref": {
+        "terminals": [
+          "MOD3.J8.1 3V3_PI",
+          "U901.8 3V3_PI"
+        ],
+        "segments": {
+          "3V3_PI": "logic_buffer_bias"
+        }
+      },
+      "esp_ref": {
+        "terminals": [
+          "C705.1 3V3_AON",
+          "U902.8 3V3_AON"
+        ],
+        "segments": {
+          "3V3_AON": "logic_buffer_bias"
+        }
+      }
+    },
+    "pi-lifecycle-header": {
+      "uart-tx": {
+        "terminals": [
+          "MOD3.J8.8 PI_TX_3V3",
+          "J1301.8 PI_TX_3V3"
+        ],
+        "segments": {
+          "PI_TX_3V3": "digital"
+        }
+      },
+      "uart-rx": {
+        "terminals": [
+          "MOD3.J8.10 PI_RX_3V3",
+          "J1301.10 PI_RX_3V3"
+        ],
+        "segments": {
+          "PI_RX_3V3": "digital"
+        }
+      },
+      "shutdown": {
+        "terminals": [
+          "MOD3.J8.11 PI_SHUTDOWN_N",
+          "J1301.11 PI_SHUTDOWN_N"
+        ],
+        "segments": {
+          "PI_SHUTDOWN_N": "digital"
+        }
+      },
+      "heartbeat": {
+        "terminals": [
+          "MOD3.J8.13 PI_HB_3V3",
+          "J1301.13 PI_HB_3V3"
+        ],
+        "segments": {
+          "PI_HB_3V3": "digital"
+        }
+      },
+      "completion": {
+        "terminals": [
+          "MOD3.J8.37 PI_DONE_3V3",
+          "J1301.37 PI_DONE_3V3"
+        ],
+        "segments": {
+          "PI_DONE_3V3": "digital"
+        }
+      },
+      "return": {
+        "terminals": [
+          "MOD3.J8.6 GND",
+          "J1301.6 GND"
+        ],
+        "segments": {
+          "GND": "pi_header_ground"
+        }
+      }
+    },
+    "pi-poweroff-complete": {
+      "completion": {
+        "terminals": [
+          "MOD3.J8.37 PI_DONE_3V3",
+          "U903.2 PI_DONE_3V3",
+          "U903.6 DONE_HELD",
+          "U804.5 DONE_HELD",
+          "U804.3 PI_OFF_COMPLETE",
+          "MOD1.J1.18 PI_OFF_COMPLETE"
+        ],
+        "segments": {
+          "PI_DONE_3V3": "digital",
+          "DONE_HELD": "digital",
+          "PI_OFF_COMPLETE": "digital"
+        }
+      }
+    },
+    "pi-pwr-in": {
+      "power": {
+        "terminals": [
+          "U802.6 5V_PI",
+          "MOD3.PWR.1 5V_PI"
+        ],
+        "segments": {
+          "5V_PI": "held_pi_loop"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U802.8 GND",
+          "MOD3.PWR.5 GND"
+        ],
+        "segments": {
+          "GND": "held_pi_loop"
+        }
+      }
+    },
+    "pi-rail-discharge": {
+      "rail": {
+        "terminals": [
+          "U802.6 5V_PI",
+          "R810.1 5V_PI"
+        ],
+        "segments": {
+          "5V_PI": "pi_bleeder"
+        }
+      },
+      "return": {
+        "terminals": [
+          "R810.2 GND",
+          "U802.8 GND"
+        ],
+        "segments": {
+          "GND": "pi_bleeder"
+        }
+      }
+    },
+    "pi-rail-supervision": {
+      "voltage-sense": {
+        "terminals": [
+          "U802.6 5V_PI",
+          "R811.1 5V_PI",
+          "R811.2 PI_SENSE",
+          "U803.5 PI_SENSE"
+        ],
+        "segments": {
+          "5V_PI": "pi_supervisor_tap",
+          "PI_SENSE": "pi_supervisor_tap"
+        }
+      },
+      "power-good": {
+        "terminals": [
+          "U803.1 PI_RAIL_GOOD",
+          "U804.2 PI_RAIL_GOOD"
+        ],
+        "segments": {
+          "PI_RAIL_GOOD": "digital"
+        }
+      }
+    },
+    "pi-service": {
+      "usb-plus": {
+        "terminals": [
+          "J1403.3 PI_USB_DP",
+          "MOD3.USB.3 PI_USB_DP"
+        ],
+        "segments": {
+          "PI_USB_DP": "usb_data"
+        }
+      },
+      "usb-minus": {
+        "terminals": [
+          "J1403.2 PI_USB_DM",
+          "MOD3.USB.2 PI_USB_DM"
+        ],
+        "segments": {
+          "PI_USB_DM": "usb_data"
+        }
+      },
+      "usb-return": {
+        "terminals": [
+          "J1403.5 GND",
+          "MOD3.USB.5 GND"
+        ],
+        "segments": {
+          "GND": "usb_ground"
+        }
+      }
+    },
+    "pi-shutdown-request": {
+      "request": {
+        "terminals": [
+          "MOD1.J1.17 MANUAL_SHUTDOWN",
+          "Q903.1 MANUAL_SHUTDOWN",
+          "Q903.3 PI_SHUTDOWN_N",
+          "MOD3.J8.11 PI_SHUTDOWN_N"
+        ],
+        "segments": {
+          "MANUAL_SHUTDOWN": "digital",
+          "PI_SHUTDOWN_N": "digital"
+        }
+      }
+    },
+    "pi-uart": {
+      "esp-to-pi": {
+        "terminals": [
+          "MOD1.J1.8 ESP_TX_TO_PI",
+          "U901.2 ESP_TX_TO_PI",
+          "U901.6 PI_RX_3V3",
+          "MOD3.J8.10 PI_RX_3V3"
+        ],
+        "segments": {
+          "ESP_TX_TO_PI": "digital",
+          "PI_RX_3V3": "digital"
+        }
+      },
+      "pi-to-esp": {
+        "terminals": [
+          "MOD3.J8.8 PI_TX_3V3",
+          "U902.2 PI_TX_3V3",
+          "U902.6 PI_TX_TO_ESP",
+          "MOD1.J1.9 PI_TX_TO_ESP"
+        ],
+        "segments": {
+          "PI_TX_3V3": "digital",
+          "PI_TX_TO_ESP": "digital"
+        }
+      }
+    },
+    "protected-pack-path": {
+      "positive": {
+        "terminals": [
+          "Q102.1 PACK_P",
+          "U201.22 PACK_P"
+        ],
+        "segments": {
+          "PACK_P": "protected_charger"
+        }
+      },
+      "return": {
+        "terminals": [
+          "R109.4 GND",
+          "U201.27 GND"
+        ],
+        "segments": {
+          "GND": "protected_charger"
+        }
+      }
+    },
+    "pv-input-protection": {
+      "source": {
+        "terminals": [
+          "J1101.C PV_RAW",
+          "SW1101.1 PV_RAW",
+          "SW1101.2 PV_ISOLATED",
+          "F1101.1 PV_ISOLATED",
+          "F1101.2 PV_FUSED"
+        ],
+        "segments": {
+          "PV_RAW": "panel_loop",
+          "PV_ISOLATED": "panel_loop",
+          "PV_FUSED": "panel_loop"
+        }
+      },
+      "return": {
+        "terminals": [
+          "J1101.S GND",
+          "J1102.S GND"
+        ],
+        "segments": {
+          "GND": "panel_loop"
+        }
+      }
+    },
+    "reserve-bank-output": {
+      "positive": {
+        "terminals": [
+          "C301.1 BANK_TOP",
+          "F301.1 BANK_TOP",
+          "F301.2 BANK_FUSED",
+          "R301.1 BANK_FUSED",
+          "R301.4 BANK_BUS",
+          "U601.2 BANK_BUS"
+        ],
+        "segments": {
+          "BANK_TOP": "reserve_discharge",
+          "BANK_FUSED": "reserve_discharge",
+          "BANK_BUS": "reserve_discharge"
+        }
+      },
+      "return": {
+        "terminals": [
+          "C305.2 GND",
+          "U601.12 GND"
+        ],
+        "segments": {
+          "GND": "reserve_discharge"
+        }
+      }
+    },
+    "reserve-cell-midpoint": {
+      "midpoint": {
+        "terminals": [
+          "C301.2 BANK_MID",
+          "R311.1 BANK_MID",
+          "R311.2 CAP1",
+          "U401.13 CAP1"
+        ],
+        "segments": {
+          "BANK_MID": "bank_mid",
+          "CAP1": "bank_mid_tap"
+        }
+      }
+    },
+    "reserve-charge-bank-output": {
+      "positive": {
+        "terminals": [
+          "R402.2 BANK_BUS",
+          "R301.4 BANK_BUS",
+          "R301.1 BANK_FUSED",
+          "F301.2 BANK_FUSED",
+          "F301.1 BANK_TOP",
+          "C301.1 BANK_TOP"
+        ],
+        "segments": {
+          "BANK_BUS": "reserve_charge",
+          "BANK_FUSED": "reserve_charge",
+          "BANK_TOP": "reserve_charge"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U401.8 GND",
+          "C305.2 GND"
+        ],
+        "segments": {
+          "GND": "reserve_charge"
+        }
+      }
+    },
+    "reserve-charge-enable": {
+      "charge-permission": {
+        "terminals": [
+          "U505.11 BANK_PERMIT",
+          "Q502.1 BANK_PERMIT"
+        ],
+        "segments": {
+          "BANK_PERMIT": "digital"
+        }
+      }
+    },
+    "reserve-charge-sense": {
+      "voltage": {
+        "terminals": [
+          "R407.1 BANK_BUS",
+          "R407.2 CAPFB",
+          "U401.6 CAPFB"
+        ],
+        "segments": {
+          "BANK_BUS": "capfb_tap",
+          "CAPFB": "capfb_tap"
+        }
+      },
+      "kelvin-source": {
+        "terminals": [
+          "R402.1 ICAP",
+          "U401.22 ICAP"
+        ],
+        "segments": {
+          "ICAP": "ltc_charge_sense"
+        }
+      },
+      "kelvin-bank": {
+        "terminals": [
+          "R402.2 BANK_BUS",
+          "U401.21 BANK_BUS"
+        ],
+        "segments": {
+          "BANK_BUS": "ltc_charge_sense"
+        }
+      }
+    },
+    "reserve-charge-switching": {
+      "high-drive": {
+        "terminals": [
+          "U401.25 TGATE",
+          "Q402.4 TGATE"
+        ],
+        "segments": {
+          "TGATE": "mosdrive"
+        }
+      },
+      "low-drive": {
+        "terminals": [
+          "U401.27 BGATE",
+          "Q403.4 BGATE"
+        ],
+        "segments": {
+          "BGATE": "mosdrive"
+        }
+      },
+      "phase": {
+        "terminals": [
+          "U401.24 RES_SW",
+          "L401.1 RES_SW"
+        ],
+        "segments": {
+          "RES_SW": "switch"
+        }
+      }
+    },
+    "reserve-charge-sys-input": {
+      "sys": {
+        "terminals": [
+          "U201.25 SYS",
+          "F1103.1 SYS",
+          "F1103.2 SYS_COMPUTE",
+          "U401.34 SYS_COMPUTE"
+        ],
+        "segments": {
+          "SYS": "sys_compute_trunk",
+          "SYS_COMPUTE": "sys_compute_trunk"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U201.27 GND",
+          "U401.8 GND"
+        ],
+        "segments": {
+          "GND": "sys_compute_trunk"
+        }
+      }
+    },
+    "reserve-charge-temperature": {
+      "hot": {
+        "terminals": [
+          "U507.6 BANK_HOT_OK",
+          "U508.1 BANK_HOT_OK"
+        ],
+        "segments": {
+          "BANK_HOT_OK": "digital"
+        }
+      },
+      "cold": {
+        "terminals": [
+          "U507.4 BANK_COLD_OK",
+          "U508.2 BANK_COLD_OK"
+        ],
+        "segments": {
+          "BANK_COLD_OK": "digital"
+        }
+      },
+      "bias": {
+        "terminals": [
+          "U507.5 3V3_GUARD",
+          "U508.14 3V3_GUARD"
+        ],
+        "segments": {
+          "3V3_GUARD": "aon33"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U507.3 GND",
+          "U508.7 GND"
+        ],
+        "segments": {
+          "GND": "logic_return"
+        }
+      }
+    },
+    "reserve-converter-feedback": {
+      "feedback": {
+        "terminals": [
+          "R606.2 HELD_FB",
+          "U602.5 HELD_FB"
+        ],
+        "segments": {
+          "HELD_FB": "heldfb"
+        }
+      }
+    },
+    "reserve-manager-balance": {
+      "upper": {
+        "terminals": [
+          "C301.1 BANK_TOP",
+          "R312.1 BANK_TOP",
+          "R312.2 CAP2",
+          "U401.14 CAP2"
+        ],
+        "segments": {
+          "BANK_TOP": "bank",
+          "CAP2": "bank_sense_rails"
+        }
+      },
+      "midpoint": {
+        "terminals": [
+          "C301.2 BANK_MID",
+          "R311.1 BANK_MID",
+          "R311.2 CAP1",
+          "U401.13 CAP1"
+        ],
+        "segments": {
+          "BANK_MID": "bank_mid",
+          "CAP1": "bank_mid_tap"
+        }
+      },
+      "bottom": {
+        "terminals": [
+          "C305.2 GND",
+          "R310.1 GND",
+          "R310.2 CAPRTN",
+          "U401.12 CAPRTN"
+        ],
+        "segments": {
+          "GND": "balance_bottom",
+          "CAPRTN": "bank_bottom"
+        }
+      }
+    },
+    "reserve-manager-communications": {
+      "scl": {
+        "terminals": [
+          "U1403.2 POWER_I2C_SCL",
+          "U1405.2 POWER_I2C_SCL",
+          "U1405.7 RES_SCL",
+          "R314.2 RES_SCL",
+          "R314.1 LTC_SCL",
+          "U401.1 LTC_SCL"
+        ],
+        "segments": {
+          "POWER_I2C_SCL": "digital",
+          "RES_SCL": "digital",
+          "LTC_SCL": "digital"
+        }
+      },
+      "sda": {
+        "terminals": [
+          "U1403.3 POWER_I2C_SDA",
+          "U1405.3 POWER_I2C_SDA",
+          "U1405.6 RES_SDA",
+          "R315.2 RES_SDA",
+          "R315.1 LTC_SDA",
+          "U401.2 LTC_SDA"
+        ],
+        "segments": {
+          "POWER_I2C_SDA": "digital",
+          "RES_SDA": "digital",
+          "LTC_SDA": "digital"
+        }
+      }
+    },
+    "reserve-manager-sense": {
+      "kelvin-bank": {
+        "terminals": [
+          "R301.2 BANK_K_RAW",
+          "R302.1 BANK_K_RAW",
+          "R302.2 BANK_IN_PLUS",
+          "U301.10 BANK_IN_PLUS"
+        ],
+        "segments": {
+          "BANK_K_RAW": "bank_kelvin",
+          "BANK_IN_PLUS": "bank_kelvin"
+        }
+      },
+      "kelvin-system": {
+        "terminals": [
+          "R301.3 BANK_K_BUS",
+          "R303.1 BANK_K_BUS",
+          "R303.2 BANK_IN_MINUS",
+          "U301.9 BANK_IN_MINUS"
+        ],
+        "segments": {
+          "BANK_K_BUS": "bank_kelvin",
+          "BANK_IN_MINUS": "bank_kelvin"
+        }
+      }
+    },
+    "reserve-manager-temperature": {
+      "sense": {
+        "terminals": [
+          "TH301.1 BANK_NTC",
+          "U401.10 BANK_NTC"
+        ],
+        "segments": {
+          "BANK_NTC": "thermal_bank"
+        }
+      },
+      "return": {
+        "terminals": [
+          "TH301.2 GND",
+          "C311.2 GND"
+        ],
+        "segments": {
+          "GND": "bank_ntc_return"
+        }
+      }
+    },
+    "reserve-mux-bank": {
+      "positive": {
+        "terminals": [
+          "C301.1 BANK_TOP",
+          "F301.1 BANK_TOP",
+          "F301.2 BANK_FUSED",
+          "R301.1 BANK_FUSED",
+          "R301.4 BANK_BUS",
+          "U601.2 BANK_BUS"
+        ],
+        "segments": {
+          "BANK_TOP": "reserve_discharge",
+          "BANK_FUSED": "reserve_discharge",
+          "BANK_BUS": "reserve_discharge"
+        }
+      },
+      "return": {
+        "terminals": [
+          "C305.2 GND",
+          "U601.12 GND"
+        ],
+        "segments": {
+          "GND": "reserve_discharge"
+        }
+      }
+    },
+    "reserve-mux-main": {
+      "sys": {
+        "terminals": [
+          "U201.25 SYS",
+          "F1103.1 SYS",
+          "F1103.2 SYS_COMPUTE",
+          "U601.7 SYS_COMPUTE"
+        ],
+        "segments": {
+          "SYS": "sys_compute_trunk",
+          "SYS_COMPUTE": "sys_compute_trunk"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U201.27 GND",
+          "U601.12 GND"
+        ],
+        "segments": {
+          "GND": "sys_compute_trunk"
+        }
+      }
+    },
+    "reserve-mux-priority": {
+      "main-priority": {
+        "terminals": [
+          "R601.2 MUX_PR1",
+          "U601.6 MUX_PR1"
+        ],
+        "segments": {
+          "MUX_PR1": "muxpr"
+        }
+      },
+      "bank-priority": {
+        "terminals": [
+          "R603.2 MUX_CP2",
+          "U601.3 MUX_CP2"
+        ],
+        "segments": {
+          "MUX_CP2": "muxcp"
+        }
+      }
+    },
+    "reserve-startup-bias": {
+      "bias": {
+        "terminals": [
+          "C311.1 CBUCK_PRE",
+          "U401.31 CBUCK_PRE"
+        ],
+        "segments": {
+          "CBUCK_PRE": "reserve_startup"
+        }
+      },
+      "return": {
+        "terminals": [
+          "C311.2 GND",
+          "U401.8 GND"
+        ],
+        "segments": {
+          "GND": "reserve_startup"
+        }
+      }
+    },
+    "safety-watchdog": {
+      "watchdog-tick": {
+        "terminals": [
+          "MOD1.J1.10 ESP_WATCHDOG_TICK",
+          "U701.6 ESP_WATCHDOG_TICK"
+        ],
+        "segments": {
+          "ESP_WATCHDOG_TICK": "digital"
+        }
+      }
+    },
+    "servo-bec-supply": {
+      "power": {
+        "terminals": [
+          "ESC1.V SERVO_BEC",
+          "M2.V SERVO_BEC"
+        ],
+        "segments": {
+          "SERVO_BEC": "bec"
+        }
+      },
+      "return": {
+        "terminals": [
+          "ESC1.R GND",
+          "M2.R GND"
+        ],
+        "segments": {
+          "GND": "bec_ground"
+        }
+      }
+    },
+    "servo-steer-signal": {
+      "steer": {
+        "terminals": [
+          "R716.2 STEER_PWM_SAFE",
+          "M2.S STEER_PWM_SAFE"
+        ],
+        "segments": {
+          "STEER_PWM_SAFE": "pwm"
+        }
+      }
+    },
+    "solar-charger-control": {
+      "charge-enable": {
+        "terminals": [
+          "R208.2 SOLAR_CE_N",
+          "U201.13 SOLAR_CE_N"
+        ],
+        "segments": {
+          "SOLAR_CE_N": "solar_ce"
+        }
+      },
+      "scl": {
+        "terminals": [
+          "R221.1 SOL_SCL",
+          "R221.2 BQ_SCL",
+          "U201.14 BQ_SCL"
+        ],
+        "segments": {
+          "SOL_SCL": "digital",
+          "BQ_SCL": "digital"
+        }
+      },
+      "sda": {
+        "terminals": [
+          "R222.1 SOL_SDA",
+          "R222.2 BQ_SDA",
+          "U201.15 BQ_SDA"
+        ],
+        "segments": {
+          "SOL_SDA": "digital",
+          "BQ_SDA": "digital"
+        }
+      }
+    },
+    "solar-charger-pack": {
+      "pack": {
+        "terminals": [
+          "U201.22 PACK_P",
+          "Q102.1 PACK_P"
+        ],
+        "segments": {
+          "PACK_P": "protected_charger"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U201.27 GND",
+          "R109.4 GND"
+        ],
+        "segments": {
+          "GND": "protected_charger"
+        }
+      }
+    },
+    "solar-charger-switching": {
+      "switch-a": {
+        "terminals": [
+          "U201.28 SW1",
+          "L201.1 SW1"
+        ],
+        "segments": {
+          "SW1": "switch"
+        }
+      },
+      "switch-b": {
+        "terminals": [
+          "U201.26 SW2",
+          "L201.2 SW2"
+        ],
+        "segments": {
+          "SW2": "switch"
+        }
+      }
+    },
+    "solar-charger-sys": {
+      "sys": {
+        "terminals": [
+          "U201.25 SYS",
+          "F1103.1 SYS",
+          "F1103.2 SYS_COMPUTE",
+          "U601.7 SYS_COMPUTE"
+        ],
+        "segments": {
+          "SYS": "sys_compute_trunk",
+          "SYS_COMPUTE": "sys_compute_trunk"
+        }
+      },
+      "return": {
+        "terminals": [
+          "U201.27 GND",
+          "U601.12 GND"
+        ],
+        "segments": {
+          "GND": "sys_compute_trunk"
+        }
+      }
+    },
+    "solar-charger-temperature": {
+      "sense": {
+        "terminals": [
+          "TH201.1 SOL_TS",
+          "U201.16 SOL_TS"
+        ],
+        "segments": {
+          "SOL_TS": "thermal_solar"
+        }
+      },
+      "return": {
+        "terminals": [
+          "TH201.2 GND",
+          "U201.27 GND"
+        ],
+        "segments": {
+          "GND": "solar_ntc_return"
+        }
+      }
+    },
+    "stop-energy-pole": {
+      "upstream": {
+        "terminals": [
+          "F1102.2 DRIVE_FUSED",
+          "SW701.11 DRIVE_FUSED"
+        ],
+        "segments": {
+          "DRIVE_FUSED": "drive_loop"
+        }
+      },
+      "downstream": {
+        "terminals": [
+          "SW701.12 ESC_BAT_PLUS",
+          "ESC1.B+ ESC_BAT_PLUS"
+        ],
+        "segments": {
+          "ESC_BAT_PLUS": "drive_loop"
+        }
+      }
+    },
+    "stop-sense-pole": {
+      "sense": {
+        "terminals": [
+          "SW704.22 STOP_WET",
+          "R720.1 STOP_WET",
+          "R720.2 STOP_FET_GATE",
+          "Q702.1 STOP_FET_GATE",
+          "Q702.3 STOP_SENSE_N",
+          "U702.3 STOP_SENSE_N",
+          "U702.4 STOP_OK",
+          "MOD1.J1.11 STOP_OK"
+        ],
+        "segments": {
+          "STOP_WET": "stop_wet_output",
+          "STOP_FET_GATE": "wet_gate",
+          "STOP_SENSE_N": "wet_logic",
+          "STOP_OK": "wet_logic"
+        }
+      }
+    }
   }
 }

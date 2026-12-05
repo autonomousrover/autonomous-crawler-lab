@@ -7,7 +7,7 @@ from collections import defaultdict
 from math import dist, ceil
 
 from .interconnect_vehicle import mechanical
-from .interconnect_limits import numeric_limits
+from .interconnect_limits import numeric_limits, physical_limits
 
 SHEETS={
     "Pack protection":"PCB2", "Solar charger":"PCB1","Bank and metering":"PCB3",
@@ -153,15 +153,17 @@ def physical_rows(parts,construction,variant):
         for row in wire.get("wire_cuts",[]):
             net=row["net"];awg=row["awg"]
             role=row["termination"].split(";")[0]
+            if role=="Strain-relieved solder land at each local trace":
+                role=f"local lead {row['from_pin']} > {row['to_pin']}"
             cuts.append(dict(piece=wire["reference"],net=net,from_pin=row["from_pin"],to_pin=row["to_pin"],
                              awg=awg,length_mm=row["length_mm"],limits=numeric_limits(net,role)["limit_basis"],limit_context=role,termination=row["termination"]))
     sleeve_ends=set(by_ref["MECH19"]["splice_endpoints"])
     for row in cuts:
         row["sleeve_endpoints"]=" ".join(x for x in (row["from_pin"],row["to_pin"]) if x in sleeve_ends)
-        row.update(numeric_limits(row["net"],row["limit_context"]))
+        row.update(physical_limits(row))
         row["segment_id"]="wire:"+row["piece"]+":"+row["from_pin"]+">"+row["to_pin"]
     for row in mates:
-        row.update(numeric_limits(row["net"],row["limit_context"]))
+        row.update(physical_limits(row))
     return cuts,mates
 
 
@@ -213,5 +215,5 @@ def native_mates(parts):
             row["limits"]={"5V_PI":"Pi live 5V rail, J8 contact mated with no external 5V lead",
                            "3V3_PI":"Pi live 3.3V regulator output",
                            "GND":"Pi ground return, including all eight J8 ground contacts"}.get(net,"3.3V Pi GPIO")
-        row.update(numeric_limits(net,row["reference_a"]))
+        row.update(physical_limits(row))
     return rows

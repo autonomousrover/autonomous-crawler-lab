@@ -1,4 +1,5 @@
 """Walk only real wire, mate, fitted board and native-cable segments for each functional path."""
+import json
 from collections import defaultdict
 from heapq import heappop, heappush
 from itertools import count
@@ -123,18 +124,15 @@ class PhysicalRoutes:
             else:
                 ids.extend(self.walk(src,dst,heavy and net_at(a) in ("GND","PACK_P","BANK_BUS","SYS","SYS_COMPUTE","5V_PI")))
         mats=[self.details[k] for k in ids]
-        limits=path_limits(i,conductor,[net_at(e) for e in refs])
-        # A shared return can carry a higher-voltage branch elsewhere. Its wiring
-        # allocation does not raise the operating voltage of the traced circuit.
-        operating_voltage=max(x["voltage_limit_v"] for x in limits)
-        aperture=min(x["current_limit_a"] for x in limits)
-        physical=[x["limits"] for x in mats if "limits" in x]
-        limiting=[x for x in physical if x["current_limit_a"]<aperture]
-        basis=" | ".join(dict.fromkeys(x["limit_basis"] for x in limits+limiting))
-        limits.extend(physical)
+        segments=path_limits(i,conductor,[net_at(e) for e in refs],[".".join(e) for e in refs])
+        limits=list(segments.values())
+        physical={key:self.details[key]["limits"]["current_limit_a"] for key in ids if "limits" in self.details[key]}
+        basis=" | ".join(dict.fromkeys(x["limit_basis"] for x in limits))
         return {"physical_segment_ids":" > ".join(ids),
                 "mating_cavities":" > ".join(x["mate"] for x in mats if "mate" in x),
                 "wire_cut_pieces":" > ".join(x["wire"] for x in mats if "wire" in x),
-                "voltage_limit_v":operating_voltage,"limit_basis":basis,
+                "voltage_limit_v":max(x["voltage_limit_v"] for x in limits),"limit_basis":basis,
+                "application_envelopes":json.dumps({net:x["envelope_id"] for net,x in segments.items()},sort_keys=True),
+                "physical_current_allocations_a":json.dumps(physical,sort_keys=True),
                 "current_limit_a":min(x["current_limit_a"] for x in limits)}
 
