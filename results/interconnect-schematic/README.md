@@ -1,5 +1,28 @@
 # Candidate electrical closure, stage 044
 
+## Run 09, application current and shared conductors
+
+The harness and carrier each have 20 native KiCad sheets and 170 functional conductor paths. Open the matching PDF, SVGs, XML, ERC, physical schedules, installed BOM or fleet orders in `run-09`. The functional schedule's `current_limit_a` describes its application. `application_envelopes` identifies the budget for each segment net. `physical_current_allocations_a` lists the separately traced cuts and plugs, including any higher-current shared trunk. Local PCB traces or internal component paths have no cut/mate entries.
+
+| Native branch | Application allocation | Shared physical wiring |
+| --- | --- | --- |
+| R402.1 → U401.22 ICAP and R402.2 → U401.21 VCAP | 5.4 V common mode, 1 mA per instrumentation branch. ADI specifies 30 µA **typical** ICAP current at 32 mV in step-down. | Local pickups at the charge shunt. The external charge application remains 0.30 A and bank discharge remains 5 A. |
+| BT1.P → R108.1 and BT1.N → U101.1 | 8.4 V / 100 mA gauge supply/sense and reference allowance, including possible balancing and programming. Typical no-flash NORMAL current is 250 µA. Charge-pump and startup peaks require bench checks. | The associated XT60 contacts and main wires each carry a 10 A allocation. |
+| R109, R301 and R801 Kelvin pins | 50 mV / 1 mA at the 2 mΩ pack shunt, 5.4 V / 15 mA at the bank shunt, 5.25 V / 15 mA at the compute shunt. | The associated force branches retain their own 10 A, 5 A and 3 A allocations. |
+| PFI divider | Q501 switches SYS_COMPUTE onto PFI_FEED, which feeds R523/R524. Both the dedicated input lead and PFI wire use 8.4 V / 1 mA. | Q401 and the converter charge path are on PCB3. |
+
+The register positively assigns 429 distinct physical cut/mate endpoint pairs and 215 authorized physical net/context combinations across both populations. Every functional path checks its ordered native endpoints and all 239 segment-net assignments. Each variant exports 159 cuts and 182 mating rows. The physical resolver rejects unknown or missing contexts on raw pack, shared power, signal and ground nets. A same-net endpoint substitution also requires a new functional review.
+
+All 33 schematic tests and 66 data/economics tests passed. KiCad 10.0.8 matched the model and deliberate opens in both variants. It reported three reviewed BQ25798 pin/flag findings per variant, with zero unexplained findings. All 380 footprint assignments reconciled. Forty page rasters matched the previous visual review.
+
+| Complete population | Harness low / nominal / high | Carrier low / nominal / high |
+| --- | ---: | ---: |
+| One rover material, USD | 994.20 / 1,223.12 / 1,910.74 | 1,001.71 / 1,237.38 / 1,945.25 |
+| Five rovers material, USD | 3,877.12 / 4,527.58 / 6,479.82 | 3,814.62 / 4,465.83 / 6,420.32 |
+| Installed g per rover | 1,109.87 / 1,585.67 / 2,078.56 | 1,107.08 / 1,584.34 / 2,078.89 |
+
+Fleet tooling costs $184.72 separately. Shipping, tax, tariff, labor and assembly need quotes. The selected Gens pack requires supervised external charging. JP201 remains open. Bank energy at the 9.94 s deadline, switching and inrush current, motor interruption, ADC configuration and installed mass require physical qualification.
+
 ## Superseded run 08, branch and sense operating envelopes
 
 Independent review found that the LTC3350 shunt pickups and BQ gauge branch inherited trunk budgets and that a known rail could pass with an unknown physical context. These original results are retained.
