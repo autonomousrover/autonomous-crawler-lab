@@ -1,8 +1,11 @@
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
+from experiments import mechanical_r2_inventory as inventory
 from experiments.mechanical_r2_inventory import load_baseline, load_selection, reconcile
 
 
@@ -135,6 +138,255 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(set(completed[0]["unresolved_sources"]), {"price"})
         completed = reconcile(completed, {"BT1": {"price": 31.49}})
         self.assertFalse(completed[0].get("unresolved_sources"))
+
+    def test_rejects_missing_and_stale_sources_for_each_frozen_pack_population(self):
+        selection = load_selection()
+        for variant in ("harness", "carrier"):
+            baseline = load_baseline(selection, variant)
+            original = next(row for row in baseline if row["reference"] == "BT1")
+            for field in ("source", "mass", "price_basis"):
+                for mode in ("missing", "stale"):
+                    with self.subTest(variant=variant, field=field, mode=mode):
+                        patch = deepcopy(selection["replacements"]["BT1"])
+                        if field == "source" and mode == "missing":
+                            del patch["source"]
+                        elif field == "source":
+                            patch["source"] = original["source"]
+                        elif field == "mass":
+                            patch["mass"]["provenance"] = (
+                                None if mode == "missing"
+                                else {**original["mass"]["provenance"], "observed_date": "2026-12-05"}
+                            )
+                        elif mode == "missing":
+                            del patch["price_basis"]["source"]
+                        else:
+                            patch["cost"] = deepcopy(original["cost"])
+                            patch["price_basis"] = {
+                                **original["price_basis"], "observed_date": "2026-12-05"
+                            }
+                        with self.assertRaisesRegex(ValueError, f"BT1.*{field}"):
+                            reconcile(baseline, {"BT1": patch})
+
+    def test_accepts_a_shared_family_source_explicitly_verified_for_the_new_part(self):
+        family = "https://maker.example/family-data.pdf"
+        initial_attribution = {
+            "source_scope": "manufacturer_family",
+            "verified_for_mpn": "old",
+            "basis": "Product table lists the old part.",
+        }
+        verified_for_new = {
+            "source_scope": "manufacturer_family",
+            "verified_for_mpn": "larger",
+            "basis": "Product table also lists the replacement and its mass.",
+        }
+        baseline = [
+            component("BT1", "old", source=family,
+                      source_attribution={"source": initial_attribution},
+                      mass={"nominal": 107, "provenance": {"source": family, **initial_attribution}})
+        ]
+        patch = {
+            "mpn": "larger",
+            "source": family,
+            "source_attribution": {"source": verified_for_new},
+            "mass": {"nominal": 171, "provenance": {"source": family, **verified_for_new}},
+        }
+        revised = reconcile(baseline, {"BT1": patch})
+        self.assertEqual(revised[0]["mass"]["provenance"]["verified_for_mpn"], "larger")
+        stale = deepcopy(patch)
+        stale["mass"]["provenance"]["verified_for_mpn"] = "old"
+        with self.assertRaisesRegex(ValueError, "BT1.*mass"):
+            reconcile(baseline, {"BT1": stale})
+        stale = deepcopy(patch)
+        stale["source_attribution"]["source"]["verified_for_mpn"] = "old"
+        with self.assertRaisesRegex(ValueError, "BT1.*source"):
+            reconcile(baseline, {"BT1": stale})
+
+    def test_rejects_outdated_attribution_even_when_the_source_url_changes(self):
+        old_attribution = {
+            "source_scope": "manufacturer_family",
+            "verified_for_mpn": "old",
+            "basis": "Family drawing documents the old part.",
+        }
+        baseline = [component("BT1", "old", source="https://maker.example/family",
+                              source_attribution={"source": old_attribution})]
+        replacement = {"mpn": "larger", "source": "https://maker.example/larger"}
+        with self.assertRaisesRegex(ValueError, "BT1.*source.*mpn"):
+            reconcile(baseline, {
+                "BT1": {**replacement, "source_attribution": {"source": old_attribution}}
+            })
+        revised = reconcile(baseline, {"BT1": replacement})
+        self.assertFalse(revised[0].get("source_attribution"))
+
+    def test_can_explicitly_clear_the_previous_product_source(self):
+        baseline = [component("BT1", "old", source="https://maker.example/old")]
+        revised = reconcile(baseline, {"BT1": {"mpn": "larger", "source": None}})
+        self.assertIsNone(revised[0]["source"])
+        self.assertIn("source", revised[0]["unresolved_sources"])
+
+    def test_validates_edited_accounting_before_reconciling(self):
+        selection = load_selection()
+        baseline = load_baseline(selection, "harness")
+        invalid = [
+            ("mass", float("nan")),
+            ("mass", {"installed_quantity": 2, "installed_mass_g": {"nominal": 171}}),
+            ("mass", {"installed_quantity": True, "installed_mass_g": {"nominal": 171}}),
+            ("mass", {"unit_mass_g": {"low": 151, "nominal": 171, "high": float("inf")}}),
+            ("mass", {"unit_mass_g": {"low": 191, "nominal": 171, "high": 151}}),
+            ("mass", {"unexpected": 171}),
+            ("mass_g", -1),
+            ("cost", {"nominal": -1}),
+            ("cost", {"nominal": "31.49"}),
+            ("cost", {}),
+            ("price", True),
+            ("price_usd", [-1]),
+            ("price_basis", "unknown"),
+        ]
+        for field, value in invalid:
+            with self.subTest(field=field, value=value):
+                patch = deepcopy(selection["replacements"]["BT1"])
+                patch[field] = value
+                with self.assertRaisesRegex(ValueError, f"BT1.*{field}"):
+                    reconcile(baseline, {"BT1": patch})
+
+    def test_canonical_local_paths_resolve_from_repository_root(self):
+        selection = load_selection()
+        self.assertEqual(selection["local_path_base"], "repository_root")
+        local_paths = (
+            selection["battery"]["regional_observations"][0]["retained_current_snapshot"]["path"],
+            selection["battery_comparison"]["retained_current_snapshot"]["path"],
+            selection["charging_boundary"]["manual_source_snapshot"]["path"],
+            selection["hardware"]["insulating_tray_stock"]["raw_archive_file"],
+            selection["battery_comparison"]["additional_evidence"]["path"],
+            selection["marginal_vs_released_pack"]["legacy_whole_vehicle_source_path"],
+            selection["charging_boundary"]["previous_solar_model"]["source_ref"],
+        )
+        for reference in local_paths:
+            path = Path(reference.partition("#")[0])
+            with self.subTest(reference=reference):
+                self.assertFalse(path.is_absolute())
+                self.assertNotIn("..", path.parts)
+                self.assertTrue((ROOT / path).is_file())
+
+    def test_preflight_verifies_nested_source_hashes(self):
+        for evidence_path, hash_field in (
+            (("battery", "regional_observations", 0, "retained_current_snapshot"), "sha256"),
+            (("battery_comparison", "retained_current_snapshot"), "sha256"),
+            (("charging_boundary", "manual_source_snapshot"), "sha256"),
+            (("hardware", "insulating_tray_stock"), "raw_archive_sha256"),
+            (("enclosure_comparator", "box"), "raw_archive_sha256"),
+        ):
+            with self.subTest(evidence_path=evidence_path):
+                selection = load_selection()
+                record = selection
+                for key in evidence_path:
+                    record = record[key]
+                record[hash_field] = "0" * 64
+                with self.assertRaisesRegex(ValueError, "SHA-256"):
+                    inventory.verify_selection(selection)
+
+    def test_preflight_rejects_charge_and_pack_accounting_drift(self):
+        for path, replacement, label in (
+            (("charging_boundary", "research_pack_charge_default"), "enabled", "charging_boundary"),
+            (("charging_boundary", "charge_enable_link_state"), "closed", "charging_boundary"),
+            (("battery", "installed_count_per_vehicle"), 2, "BT1"),
+            (("replacements", "BT1", "mass", "installed_mass_g", "nominal"), 170, "BT1.*mass"),
+            (("replacements", "BT1", "cost", "nominal"), 32, "BT1.*cost"),
+            (("replacements", "J1103", "factory_connector", "mating_verified"), True, "J1103"),
+            (("replacements", "J1103", "mpn"), "XT60-F", "J1103"),
+            (("replacements", "J1103", "cost"), 1, "J1103.*cost"),
+        ):
+            with self.subTest(path=path):
+                selection = load_selection()
+                mapping = selection
+                for key in path[:-1]:
+                    mapping = mapping[key]
+                mapping[path[-1]] = replacement
+                with self.assertRaisesRegex(ValueError, label):
+                    inventory.verify_selection(selection)
+
+    def test_preflight_rejects_an_additional_installed_battery(self):
+        selection = load_selection()
+        for mpn in (PACK_MPN, "RER31100", "GEA222S60X76GT", "GEA402S60DGT"):
+            with self.subTest(mpn=mpn):
+                candidate = deepcopy(selection)
+                candidate["replacements"]["J1104"] = {
+                    "mpn": mpn, "mass": None, "cost": None, "price_basis": None, "source": None,
+                }
+                with self.assertRaisesRegex(ValueError, "harness.*pack"):
+                    inventory.verify_selection(candidate)
+
+    def test_preflight_requires_both_population_roles_and_off_vehicle_comparators(self):
+        selection = load_selection()
+        for role in ("battery_comparison", "adverse_battery_comparison"):
+            with self.subTest(role=role):
+                candidate = deepcopy(selection)
+                candidate[role]["installed"] = True
+                with self.assertRaisesRegex(ValueError, f"{role}.*installed"):
+                    inventory.verify_selection(candidate)
+        candidate = deepcopy(selection)
+        candidate["excluded_spares"][0]["installed"] = True
+        with self.assertRaisesRegex(ValueError, "750 mAh.*installed"):
+            inventory.verify_selection(candidate)
+        for variant in ("harness", "carrier"):
+            with self.subTest(variant=variant):
+                candidate = deepcopy(selection)
+                del candidate["baseline"]["populations"][variant]
+                with self.assertRaisesRegex(ValueError, "harness.*carrier"):
+                    inventory.verify_selection(candidate)
+        candidate = deepcopy(selection)
+        candidate["baseline"]["primary_variant"] = "carrier"
+        with self.assertRaisesRegex(ValueError, "primary.*harness"):
+            inventory.verify_selection(candidate)
+
+    def test_accounting_checks_the_installed_mass_of_each_matching_endpoint(self):
+        baseline = [component("X", "old", quantity=2)]
+        for unit, installed in (
+            ({"nominal": 171}, {"nominal": 1}),
+            ({"low": 151, "nominal": 171, "high": 191},
+             {"low": 1, "nominal": 342, "high": 382}),
+        ):
+            with self.subTest(unit=unit, installed=installed):
+                mass = {"installed_quantity": 2, "unit_mass_g": unit, "installed_mass_g": installed}
+                with self.assertRaisesRegex(ValueError, "X.*installed_mass_g.*quantity"):
+                    reconcile(baseline, {"X": {"mpn": "new", "mass": mass}})
+
+        rounded = {"unit_mass_g": {"nominal": 171.1234}, "installed_mass_g": {"nominal": 342.247}}
+        result = reconcile(baseline, {"X": {"mpn": "new", "mass": rounded}})
+        self.assertEqual(result[0]["mass"], rounded)
+
+    def test_preflight_rejects_parallel_mass_with_conflicting_values(self):
+        for field in ("mass_g", "unit_mass_g", "installed_mass_g"):
+            with self.subTest(field=field):
+                selection = load_selection()
+                selection["replacements"]["BT1"][field] = 1
+                with self.assertRaisesRegex(ValueError, f"BT1.*{field}.*mass"):
+                    inventory.verify_selection(selection)
+
+    def test_preflight_rejects_manufacturer_evidence_reported_as_measurement(self):
+        for field in ("mass", "price_basis"):
+            with self.subTest(field=field):
+                selection = load_selection()
+                record = selection["replacements"]["BT1"][field]
+                if field == "mass":
+                    record = record["provenance"]
+                record["source_kind"] = "measured"
+                with self.assertRaisesRegex(ValueError, f"BT1.*{field}.*source_kind"):
+                    inventory.verify_selection(selection)
+
+    def test_load_selection_verifies_all_six_declared_baseline_files(self):
+        selection = load_selection()
+        manifest = json.loads((ROOT / selection["baseline"]["manifest"]["path"]).read_bytes())
+        self.assertEqual(len(manifest["source_files"]), 6)
+        read_bytes = Path.read_bytes
+        for source in manifest["source_files"]:
+            with self.subTest(source=source["path"]):
+                def mutated_bytes(path):
+                    data = read_bytes(path)
+                    return data + b" " if path == ROOT / source["path"] else data
+
+                with patch.object(Path, "read_bytes", mutated_bytes):
+                    with self.assertRaisesRegex(ValueError, f"{source['path']}.*SHA-256"):
+                        load_selection()
 
     def test_source_populations_reconcile_to_one_pack_with_every_reference(self):
         selection = load_selection()
