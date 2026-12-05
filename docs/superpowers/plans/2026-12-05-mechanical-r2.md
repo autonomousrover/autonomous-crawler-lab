@@ -12,6 +12,7 @@
 
 - The user approved the proposal on 2026-12-05 and explicitly directed larger-capacity batteries because the marginal cost is low.
 - Keep one shared 2S pack: do not increase voltage or add a second installed pack.
+- Do not use native Google Chrome or user browser profiles. Use isolated headless Chromium with fresh temporary profiles for browser checks.
 - Do not select the old 750 mAh alternative to reduce packaging work.
 - Every released reference is accounted exactly once as installed, included in a parent, replaced or excluded; no silent subsystem deletion.
 - Retain supplier nominal, tolerance/maximum and engineering clearance as separate fields.

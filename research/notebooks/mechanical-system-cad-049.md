@@ -1,6 +1,6 @@
 # Complete integrated rover enclosure revision
 
-Status: planned. The user approved the complete revision and larger-battery direction on 2026-12-05.
+Status: superseded before execution. [Integration successor052](mechanical-system-cad-052.md) follows the reviewed corrective cassette trial051. No CAD/model result belongs to049.
 
 ## Question
 

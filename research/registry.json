@@ -48336,19 +48336,19 @@
       "id": "mechanical-system-cad-049",
       "title": "Complete integrated rover enclosure revision",
       "stage": "design",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "superseded",
+      "evidence_kind": "documentation",
       "created_at": "2026-12-05T16:15:30.381104Z",
-      "updated_at": "2026-12-05T16:15:30.381104Z",
+      "updated_at": "2026-12-05T19:20:18.372041Z",
       "question": "Which enclosure fits the entire populated tray assembly with cable and service clearances?",
-      "outcome": "Planned; no execution or physical validation claimed.",
+      "outcome": "Unexecuted integration planning record superseded by052 after the corrective051 cassette trial; no CAD/model result belongs to049.",
       "notebook": "research/notebooks/mechanical-system-cad-049.md",
       "software": [],
       "parts": [],
       "sources": [],
       "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "metadata_notes": "Superseded before execution. New052 preserves truthful dependency chronology after051; no historical run date or result is inferred.",
+      "next_steps": "Follow mechanical-system-cad-052 for the actual frozen integration study."
     },
     {
       "id": "mechanical-retention-load-050",
@@ -51748,6 +51748,24 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical-system-cad-052",
+      "title": "Full rover enclosure, routing and original-form integration",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-05T19:20:16.824951Z",
+      "updated_at": "2026-12-05T19:20:16.824951Z",
+      "question": "Can the reviewed local cassettes, exact sourced cables and original solar roof, mast and chassis fit in a serviceable complete native assembly?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/mechanical-system-cad-052.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -52548,6 +52566,18 @@
       "to": "mechanical-subassemblies-retention-051",
       "relation": "informs",
       "rationale": "The first native screen passed its declared proxy geometry, but independent review identified uncaptured sensors, oversized clamp datums, missing regulator landings, incomplete removal checks and a cached coverage gate."
+    },
+    {
+      "from": "mechanical-subassemblies-retention-051",
+      "to": "mechanical-system-cad-052",
+      "relation": "informs",
+      "rationale": "Integrate the reviewed051 cassettes; earlier049 is an unexecuted planning record predating the corrective local trial."
+    },
+    {
+      "from": "mechanical-system-cad-049",
+      "to": "mechanical-system-cad-052",
+      "relation": "superseded_by",
+      "rationale": "Unexecuted049 planning is superseded by the integration study registered after reviewed051; original dates and no-result status are preserved."
     }
   ]
 }
