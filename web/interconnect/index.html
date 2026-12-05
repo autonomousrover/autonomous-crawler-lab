@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rover interconnect study · Autonomous crawler lab</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body><main id="study">
+<header><div class="eyebrow">Autonomous crawler lab / Electrical systems</div><h1>Wiring the solar rover</h1><p>Compare a modular wire harness with a routed junction board for the same vehicle.</p></header>
+<nav aria-label="Study views" id="views"><a href="#comparison">Comparison</a><a href="#interconnect-sourcing-043">Sourcing</a><a href="#electrical-interface-closure-044">Schematic</a><a href="#rover-breadboard-045">Breadboard</a><a href="#junction-carrier-046">Carrier</a><a href="#parts">Parts &amp; orders</a></nav>
+<p id="status" role="status">Loading recorded results…</p><noscript>Enable JavaScript to explore the recorded results. <a href="system-schematics.zip">Download both native schematics</a>.</noscript>
+<div hidden id="panels">
+<section id="comparison" aria-labelledby="decision-title">
+<div class="hero"><div><div class="eyebrow">Design decision / Material &amp; mass</div><h2 id="decision-title">Start with the harness.</h2><p>For a single rover, the harness costs less in every priced scenario and carries less mass. At five rovers, two advertised board lots can reverse the material decision.</p><a href="#interconnect-sourcing-043">Inspect supplier terms →</a></div>
+<figure><img data-art="board/review/junction-3d.png" alt="Ray-traced green junction board with empty through-hole footprints"><figcaption>KiCad render · Bare junction board</figcaption></figure></div>
+<h3>Compare complete builds</h3><div class="controls"><div><label for="fleet">Fleet size</label><select id="fleet"><option value="1">1 rover</option><option value="5">5 rovers</option></select></div><div><label for="vendor">Bare-board source</label><select id="vendor"></select></div></div>
+<div id="totals" class="pair"></div><p class="callout" id="delta" aria-live="polite"></p><p id="scope"></p>
+<details><summary>Purchase ranges, labor &amp; freight · OSH Park</summary><div id="labor"></div></details>
+<details><summary>Replace the 2200 mAh pack with the bundled 750 mAh pack</summary><div id="replacement"></div><p>One installed pack per rover. Adapter, cell taps and charging permission need separate evaluation. Material values use OSH Park.</p></details>
+<details><summary>Screen a single 50-position connector</summary><p id="large"></p><div data-links="large"></div></details>
+<p class="warning">The pack guide excludes unattended charging inside the vehicle. JP201 stays open. Payload, heating, interruption and shutdown timing need physical qualification. Earlier mission distances used different mass and energy assumptions.</p><div data-links="compare"></div></section>
+<section id="interconnect-sourcing-043" aria-labelledby="source-title"><div class="eyebrow">043 / Market observations · 4 December 2026</div><h2 id="source-title">The price beyond the board</h2><p>Both builds buy the same power electronics, fanouts and cable mates. Fabrication offers cover bare copper boards. Delivery dates, landed prices and assembly require quotes.</p>
+<div class="controls"><div><label for="lot">Supplier comparison</label><select id="lot"><option value="1">1 rover</option><option value="5">5 rovers</option></select></div></div><div class="pair" id="vendors"></div>
+<h3>Connector sourcing</h3><p>Count both housings, terminals and tooling. A listed contact price depends on packaging, stock and the selected quantity break. The final order tables consolidate repeated parts across the fleet.</p><a href="#parts">Explore part numbers and lot sizes →</a>
+<div data-links="source"></div><details><summary>Preliminary four-contact comparison · figure</summary><img loading="lazy" data-art="figures/sourcing-043.png" alt="Preliminary part-level procurement and installed mass for two connector arrangements"></details>
+<h3>Software used in this study</h3><p id="versions"></p><p>Autodesk retired ordinary EAGLE access and support on 7 June 2026, with exceptions for legacy perpetual licenses. EAGLE and its successor Fusion Electronics use proprietary licenses. SPICE analysis requires a device model for each simulated function. Firmware execution, RF performance and motor heating remain outside these cases.</p><div data-links="software"></div></section>
+<section id="electrical-interface-closure-044" aria-labelledby="cad-title"><div class="eyebrow">044 / Hierarchical KiCad design · Run 09</div><h2 id="cad-title">Trace the full circuit</h2><p>Follow the P126 panel and shared pack through protection, charge, reserve and power conversion. The ESP32 handles Wi-Fi and GNSS and controls the switched Pi and camera. Drive and independent stop have separate paths.</p>
+<div class="controls"><div><label for="design">Schematic variant</label><select id="design"><option value="harness">Harness</option><option value="carrier">Carrier</option></select></div><div><label for="sheet">Circuit sheet</label><select id="sheet"></select></div></div>
+<div class="drawing"><img id="circuit" alt=""></div><div id="cadLinks" class="links"></div>
+<p><a href="system-schematics.zip">Both editable KiCad projects · ZIP</a> includes shared Rover symbols and footprints. Extract together and use the KiCad 10.0.8 standard libraries. The junction drawing reflects the stage 044 design. <a href="#junction-carrier-046">Open the revised 046 board release →</a></p>
+<details><summary>Required assemblies &amp; interface coverage</summary><div id="requirements"></div><div data-links="requirements"></div></details>
+<details><summary>Native reconciliation · figure</summary><img loading="lazy" data-art="figures/schematic-044.png" alt="Native schematic reconciliation of references, pins and nets for both designs"></details></section>
+<section id="rover-breadboard-045" aria-labelledby="fixture-title"><div class="eyebrow">045 / Fritzing &amp; electrical models · Run 03</div><h2 id="fixture-title">Inspect the fixture</h2><p>Choose an assembly, numbered lead, required function or trial in the recorded viewer. Solar, battery, motor and reserve power paths use external assemblies.</p><div data-links="fixture"></div>
+<iframe id="fixture" title="Recorded Fritzing layout and electrical trial explorer"></iframe>
+<h3>Where the models reach their limits</h3><p id="reserve"></p><p>GPIO40 requests graceful shutdown. GPIO1 independently enables the data path. With healthy main power and an absent ESP, a normal Pi session remains on throughout the observation window. The held-rearm case exercises independent clear inputs.</p><div data-links="trials"></div></section>
+<section id="junction-carrier-046" aria-labelledby="board-title"><div class="eyebrow">046 / Junction carrier · Run 05</div><h2 id="board-title">Inside the junction board</h2><p id="geometry"></p>
+<div class="controls"><div><label for="layer">Board view</label><select id="layer"><option value="junction-3d.png">Bare board · 3D</option><option value="front.svg">Front copper</option><option value="back.svg">Back copper</option><option value="assembly-top.svg">Assembly drawing</option></select></div></div>
+<div class="drawing board"><img id="layout" alt=""></div><p class="warning" id="drop"></p>
+<p>The raw thermistor pair stays external and CELL_N stays isolated from GND. CSI, RF and high-current paths retain their native wiring. The 3D model shows the drilled board. Connector bodies, cable bends and installed clearances need physical fit checks.</p>
+<div data-links="board"></div><details><summary>Mounting, footprint and assembly records</summary><p id="mount"></p><div data-links="assembly"></div></details></section>
+<section id="parts" aria-labelledby="parts-title"><div class="eyebrow">046 / Complete vehicle inventory</div><h2 id="parts-title">Parts &amp; procurement</h2><p>Installed references describe one rover. Orders pool matching part numbers across the fleet. Wire quantities use millimetres. Bundled parts name the parent carrying their cost and mass.</p>
+<div class="controls"><div><label for="variant">Build</label><select id="variant"><option value="harness">Harness</option><option value="carrier">Carrier</option></select></div>
+<div><label for="inventory">Inventory</label><select id="inventory"><option value="bom">Installed references</option><option value="1">Order · 1 rover</option><option value="5">Order · 5 rovers</option></select></div>
+<div><label for="basis">Evidence field</label><select id="basis"><option value="price">Price</option><option value="mass">Mass</option></select></div>
+<div><label for="kind">Source class</label><select id="kind"></select></div>
+<div><label for="query">Find a part or assembly</label><input type="search" id="query" placeholder="Reference, assembly or MPN"></div></div>
+<div id="downloads" class="links"></div><p id="matches" aria-live="polite"></p><div id="rows"></div><button id="more" type="button">Show more parts</button>
+<details><summary>Installed mass by source class</summary><div id="massClasses"></div></details></section>
+</div>
+<footer><h3>Study records</h3><div id="records" class="links"></div><details><summary>Source snapshots, figures &amp; captures</summary><div id="evidence"></div><p><a href="display-manifest.json">Display derivation</a> · <a href="display.json">Asset index &amp; source hashes</a></p></details></footer>
+</main></body></html>
