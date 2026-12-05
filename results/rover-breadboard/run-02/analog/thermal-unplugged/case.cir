@@ -1,0 +1,22 @@
+045 thermal-unplugged | explicit engineering equivalents; see protocol
+Vbias vs 0 3.3
+Vlogic receiver 0 3.3
+R517 vs hremote 4700.0
+R518 vs cremote 4700.0
+Rhot hremote hot 1e12
+Rcold cremote cold 1e12
+R519 hot 0 47000.0
+R520 cold 0 47000.0
+Rfault receiver hot 1e12
+Bsensor hdrive 0 V=0
+Ssensor hremote 0 hdrive 0 sensor
+.model sensor sw(Ron=10 Roff=1e12 Vt=1.5)
+Bpermit permit 0 V=(min(v(hot),v(cold))>2) ? 3.3 : 0
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1m 80m 0 0.1m uic
+wrdata trace.dat v(hot) v(cold) v(permit)
+quit
+.endc
+.end
