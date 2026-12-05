@@ -121,10 +121,21 @@ function sourceClass(r){
 function provenance(parent,label,record){
   if(!record)return;
   const p=node(parent,'p',label+' · '+human(record.source_kind||'unclassified')+'. ');
-  for(const value of [record.rationale,record.source_note,record.observed_date])if(value)node(p,'span',value+' ');
+  for(const value of [record.basis,record.rationale,record.source_note,record.observed_date])if(value)node(p,'span',value+' ');
   if(record.stock_observed!=null)node(p,'span','Listed stock '+record.stock_observed+'. ');
-  if(typeof record.source==='string'&&record.source.startsWith('https://'))link(p,'Source record',record.source);
-  else if(record.source)node(p,'span',record.source);
+  const cite=(source,role)=>{
+    p.append(' ');
+    if(typeof source==='string'&&source.startsWith('https://')){
+      link(p,label+' '+role+' · '+new URL(source).hostname,source);
+    }else node(p,'span',source);
+  };
+  if(record.source)cite(record.source,'source');
+  for(const source of record.basis_sources||[])cite(source,'basis');
+}
+function minimum(record){
+  if(record?.minimum_order==null)return 'Minimum order unknown';
+  const status=record.minimum_order_verified===true?'verified':'modeled, unverified';
+  return 'Minimum order '+record.minimum_order+' ('+status+')';
 }
 const unit=r=>r==null?'Unknown':[r.low,r.nominal,r.high].map(x=>Number(x.toPrecision(5))).join(' / ');
 function drawParts(append=false){
@@ -143,10 +154,11 @@ function drawParts(append=false){
       else{
         node(card,'p','Low / nominal / high · Installed mass (g) '+unit(r.mass?.installed_mass_g)+' · Unit cost (USD) '+unit(r.cost));
         provenance(card,'Mass',r.mass?.provenance);provenance(card,'Price',r.price_basis);
+        node(card,'p',minimum(r.purchase)+' · Single-rover procurement record');
       }
     }else{
       node(card,'p',r.description+' · '+r.reference+' · '+r.assembly);
-      node(card,'p',r.required_quantity+' required · '+r.spares+' spare · '+r.package+' · Order increment '+r.order_multiple+' · Price break '+(r.selected_price_break??'unknown')+' · Minimum '+(r.minimum_order??'unknown'));
+      node(card,'p',r.required_quantity+' required · '+r.spares+' spare · '+r.package+' · Order increment '+r.order_multiple+' · Price break '+(r.selected_price_break??'unknown')+' · '+minimum(r));
       node(card,'p','Unit price USD '+unit(r.unit_material_cost_range_usd)+' · Lot USD '+unit(r.material_cost_range_usd));
       provenance(card,'Lot price',r.provenance);provenance(card,'Order increment',r.order_multiple_basis);
     }
@@ -163,17 +175,21 @@ function classes(){
 async function inventory(){
   const seq=++inventoryRequest,v=val('variant'),n=val('inventory'),dir='board/'+v+'/',bom=n==='bom';
   refs=[];order=[];empty('rows');empty('downloads');set('matches','Loading inventory…');by('more').hidden=true;
+  const fleet=bom?'1':n;
+  const outlay=comparison.variants[v][fleet].material_usd.nominal;
+  set('orderBasis','OSH Park reference · '+usd(outlay)+' material purchase for '+fleet+' '+v+' rover'+(fleet==='1'?'':'s')+'. The reference prices the carrier board at the OSH Park area rate. Comparison lets you substitute another bare-board offer. The inventory and downloads use the reference.');
   by('basis').disabled=!bom;if(!bom)by('basis').value='price';
   const path=bom?'complete-bom':'order-'+n;
-  const [items,lots]=await Promise.all([json(dir+'complete-bom.json'),bom?null:json(dir+path+'.json')]);
+  const [items,lots]=await Promise.all([json(dir+'complete-bom.json'),json(dir+'order-'+fleet+'.json')]);
   if(seq!==inventoryRequest)return;
-  refs=items;
-  if(lots)order=Object.values(lots.procurement.items).map(r=>{
+  if(bom)refs=items.map(r=>({...r,purchase:lots.procurement.items[r.mpn]}));
+  else order=Object.values(lots.procurement.items).map(r=>{
     const group=items.filter(i=>i.mpn===r.mpn);
     const names=k=>[...new Set(group.map(i=>i[k]))].join(', ');
     return {...r,reference:names('reference'),assembly:names('assembly'),description:names('description')};
   });
-  links(by('downloads'),[[(bom?'Complete BOM':'Fleet order')+' · CSV',dir+path+'.csv'],['Source data · JSON',dir+path+'.json'],['Mass breakdown · CSV',dir+'mass-breakdown.csv'],['Wire cut list · CSV',dir+'wire-cut-list.csv']]);
+  const download=bom?'Complete BOM':'OSH Park reference order';
+  links(by('downloads'),[[download+' · CSV',dir+path+'.csv'],[download+' · JSON',dir+path+'.json'],['Mass breakdown · CSV',dir+'mass-breakdown.csv'],['Wire cut list · CSV',dir+'wire-cut-list.csv']]);
   table(empty('massClasses'),['Evidence','Nominal g','Range g'],Object.entries(comparison.variants[v]['1'].mass_by_source_g).map(([k,r])=>[human(k),fmt(r.nominal),bounds(r)]));
   classes();
 }

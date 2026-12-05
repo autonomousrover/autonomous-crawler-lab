@@ -95,13 +95,47 @@ try {
       get('query').value='U101';get('query').dispatchEvent(new Event('input'));check(has('rows','BQ28Z610'),'reference search');
       await pick('inventory','5');await until(()=>has('rows','5 required'),'fleet order');
       check(get('downloads').querySelector('a').href.includes('order-5.csv')||get('downloads').querySelector('a').download==='order-5.csv','download');
+      const failed=[];
+      const expect=(ok,message)=>{if(!ok)failed.push(message)};
+      const search=part=>{
+        get('query').value=part;
+        get('query').dispatchEvent(new Event('input'));
+        const row=get('rows').querySelector('details');
+        check(row,'missing '+part);
+        row.open=true;
+        return row;
+      };
+      const cites=(row,href,label)=>[...row.querySelectorAll('a')].some(a=>a.href===href&&a.innerText.includes(label));
+      const osh='https://docs.oshpark.com/services/two-layer/';
+      const pcb='JUNCTION-046-94X66';
+      const capacitor='HV1030-2R7106-R';
+      const min='Minimum order 3 (modeled, unverified)';
+      await panel(0);await pick('vendor','JLCPCB');
+      check(has('totals','4,503.45'),'JLC five-rover sensitivity');
+      await panel(5);await until(()=>has('rows','5 required'),'reopened order');
+      const baseline=get('orderBasis')?.innerText||'';
+      expect(baseline.includes('OSH Park')&&baseline.includes('4,597.61')&&baseline.includes('Comparison'),'reference order basis');
+      expect([...get('downloads').querySelectorAll('a')].slice(0,2).every(a=>a.innerText.includes('OSH Park')),'order download labels');
+      let row=search(pcb);
+      expect(cites(row,osh,'Lot price basis'),'order board price citation');
+      expect(row.innerText.includes(min),'order modeled minimum');
+      expect(search('1422103').innerText.includes('Minimum order 200 (verified)'),'verified screw minimum');
+      expect(search(capacitor).innerText.includes('Minimum order unknown'),'unknown capacitor minimum');
+      await pick('inventory','bom');await until(()=>has('rows','Installed quantity'),'installed inventory');
+      row=search(capacitor);
+      expect(row.innerText.includes('2.88 / 3.2 / 3.52')&&row.innerText.includes('manufacturer specification')&&row.innerText.includes('3.2 g typical per cell')&&row.innerText.includes('endpoints are study sensitivities'),'Eaton mixed mass basis');
+      expect(search(pcb).innerText.includes(min),'installed modeled minimum');
+      expect(cites(search(pcb),osh,'Price basis'),'installed board price citation');
+      expect(cites(search('970120144'),'https://www.we-online.com/components/products/datasheet/970xx0xx4_Customer.pdf#page=2','Mass basis'),'standoff drawing citation');
+      expect(cites(search('1422103'),'https://www.tme.com/us/en-us/details/b2.5x6_bn610/bolts/bossard/1422103/','Mass basis'),'screw mass citation');
+      check(failed.length===0,failed.join(', '));
       check(get('status').hidden,'runtime error');
     })()`);
   }
   assert.equal(events.filter(e=>e.method==='Runtime.exceptionThrown').length,0);
   const bad=events.filter(e=>e.method==='Network.responseReceived'&&e.params.response.status>=400&&!e.params.response.url.endsWith('favicon.ico'));
   assert.deepEqual(bad.map(e=>e.params.response.url),[]);
-  console.log(version.product,widths,'comparison, suppliers, sheets, trial failure, layer, BOM filters and orders, keyboard focus, accessible names, runtime/network OK');
+  console.log(version.product,widths,'comparison, suppliers, sheets, trial failure, layer, BOM filters, mass basis, citations, order minima and OSH Park baseline, keyboard focus, accessible names, runtime/network OK');
 } finally {
   clearTimeout(limit);
   const closed=new Promise(r=>chrome.once('exit',r));
