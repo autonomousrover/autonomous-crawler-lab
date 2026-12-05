@@ -18,10 +18,14 @@ MANDATORY={
     'results/mechanical-r2/051-run-01/design.json','pcb/export_glb.py',
     'experiments/packaging_cad.py','experiments/solar_revision.py','experiments/solar_packaging.py',
     'experiments/mechanics.py','configs/mechanical-r2/retention-population.json',
+    'configs/mechanical-r2/routing-retention-053.json',
+    'research/sources/mechanical-r2-materials-2026-12-05/solder-stock.json',
+    'research/sources/mechanical-r2-routing-053/routing-materials.json',
+    'research/sources/mechanical-r2-routing-053/routing-epotek-301.pdf',
     'research/sources/mechanical-r2-materials-2026-12-05/materials.json',
     'research/sources/mechanical-r2-system-2026-12-05/sheet-stock.json',
     *('experiments/mechanical_r2_'+n+'.py' for n in
-      ('system_run','study','system_cad','cad','docking','exterior','routing','geometry','inventory','population','features','material_plan')),
+      ('system_run','study','system_cad','cad','docking','exterior','routing','geometry','inventory','population','features','material_plan','routing_support')),
     *('results/solar-routed-clearance/revision-P126-camera100-upright/'+n+'.step' for n in ('base','lid','tray'))}
 
 
@@ -102,10 +106,15 @@ def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
     if output.name!=config['run_id']:
         raise ValueError('Output directory must have the frozen run ID')
     tools={'python':platform.python_version(),**{name:importlib.metadata.version(name)
-            for name in ['build123d','cadquery-ocp-novtk']}}
+            for name in ['build123d','cadquery-ocp-novtk','numpy','scipy']}}
     if tools!=config['expected_tools']:raise RuntimeError(f'Frozen native runtime mismatch: {tools}')
     from experiments import mechanical_r2_study as study
-    manifest=dict(stage_id=config['stage_id'],run_id=config['run_id'],cases=config['cases'],
+    frozen_digest=hashlib.sha256(json.dumps(design,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+    def unchanged(phase,other=None):
+        for value in [design,*([other] if other is not None else [])]:
+            actual=hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+            if actual!=frozen_digest:raise ValueError('Frozen descriptor mutated during '+phase)
+    manifest=dict(frozen_descriptor_canonical_sha256=frozen_digest,stage_id=config['stage_id'],run_id=config['run_id'],cases=config['cases'],
                   source_repository='https://github.com/pwdel/autonomous-crawler-lab',
                   source_commit=snapshot['commit'],inputs=snapshot['inputs'],tools=tools,
                   started_at=datetime.now(timezone.utc).isoformat(),seed=None,
@@ -122,15 +131,19 @@ def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
     audits={}
     try:
         audits['descriptor']=study.runtime_coverage(ROOT,design,design['inventory'],design['instances'])
+        unchanged('descriptor coverage')
         if not audits['descriptor']['pass']:raise RuntimeError('Independent descriptor coverage failed')
         if study.CASES!=CASES:raise ValueError('Native case definitions disagree with guard')
         result=study.build_system(design)
+        unchanged('native build',result.get('design'))
         if result.get('design')!=design or set(result.get('cases',{}))!=set(CASES):
             raise ValueError('Built design or cases disagree with frozen request')
         audits['native']=study.runtime_coverage(ROOT,design,design['inventory'],result['shapes'])
+        unchanged('native coverage',result.get('design'))
         if not audits['native']['pass']:raise RuntimeError('Independent native coverage failed')
         payload=output/'payload'
         report=study.export_system(result,payload)
+        unchanged('native export',result.get('design'))
         validate_export(result,report,payload,config['stage_id'])
         for p in payload.iterdir():p.rename(output/p.name)
         payload.rmdir()

@@ -5,6 +5,7 @@ import json
 import math
 from experiments import mechanical_r2_material_plan as mfg
 
+SOLDER='research/sources/mechanical-r2-materials-2026-12-05/solder-stock.json'
 POPULATION='configs/mechanical-r2/retention-population.json'
 MATERIALS='research/sources/mechanical-r2-materials-2026-12-05/materials.json'
 
@@ -23,6 +24,12 @@ def stock_groups(plan):
 def apply_materials(root,d):
     path=Path(root)/MATERIALS
     plan=mfg.finished_plan(read(path))
+    solder=read(Path(root)/SOLDER)
+    d['solder_stock']=solder['items']['MAT046']
+    d['source_paths'].extend(solder['source_paths'])
+    for p in d['instances'].values():
+        if p.get('parent')=='MAT046':
+            p['reference']='MAT046'
     mfg.splice_revision(d)
     stock_groups(plan)
     d['materials']=plan
@@ -57,12 +64,74 @@ def apply_inventory(plan,rows):
                        disposition='stock for fabrication',mass=None,installed_mass_g=0,
                        reason='Used in the listed cuts. Unused material stays off vehicle.')
 
+GUIDES='configs/mechanical-r2/routing-retention-053.json'
+TACK='custom/301-8OZ'
+
+def tack_sites(plan):
+    for wire,sites in plan['sites'].items():
+        for index,(at,branch) in enumerate(sites):
+            k=f"tack/{wire.removeprefix('harness/')}-{index}"
+            yield k,wire,at,branch
+
+def tack_row(plan):
+    labels=[k for k,*_ in tack_sites(plan)]
+    return dict(mpn='301/8OZ',quantity=len(labels),quantity_unit='bonded tack band',
+                procurement_quantity=1,procurement_unit='8 oz two-component kit',instances=labels)
+
+def guide_errors(plan,parts,shapes):
+    """Compare the sites and rooted branches against the separate support plan.
+
+    Native parts are accompanied by the actual bored ribs used in their union.
+    This is an identity check. Topology and bearing require native evaluation.
+    """
+    groups=defaultdict(list)
+    branch={}
+    for b in plan['blocks']:
+        if b['id'] in branch:raise ValueError('Duplicate source branch '+b['id'])
+        groups[b['tree']].append(b)
+        branch[b['id']]=b['tree']
+    errors=[]
+    seats=defaultdict(list)
+    native=defaultdict(set)
+    for key,wire,at,bid in tack_sites(plan):
+        tree=branch[bid]
+        seats[tree].append(dict(wire=wire,at=at,branch=bid,bond=key))
+        p=parts.get(key,{})
+        if (key not in shapes or wire not in shapes or p.get('kind')!='tack' or
+            p.get('role')!='adhesive' or p.get('wire')!=wire or p.get('retainer')!=tree):
+            errors.append(dict(error='wrong_tack_identity',id=key,wire=wire,tree=tree))
+    seen=set()
+    def ordered(seq):return sorted(seq,key=lambda e:e['bond'])
+    for parent,p in parts.items():
+        for tree in p.get('integral_guides',[]):
+            key=tree['id']
+            if (key in seen or key not in groups or groups[key][0]['base']!=parent or
+                tree.get('anchor')!=parent or tree.get('blocks')!=groups[key] or
+                ordered(tree.get('wire_seats',[]))!=ordered(seats[key])):
+                errors.append(dict(error='wrong_integral_guide',id=key,parent=parent))
+            seen.add(key)
+    for key,blocks in groups.items():
+        parent=blocks[0]['base']
+        native[parent].add(key)
+        if key not in seen:errors.append(dict(error='missing_integral_guide',id=key,parent=parent))
+    for parent,shape in shapes.items():
+        if isinstance(shape,dict):continue
+        ribs=set(getattr(shape,'retention_ribs',{}))
+        if ribs!=native.get(parent,set()):
+            errors.append(dict(error='wrong_native_ribs',parent=parent,
+                               missing=sorted(native.get(parent,set())-ribs),
+                               extra=sorted(ribs-native.get(parent,set()))))
+    return errors
+
 def contract(root):
     # Frozen prior labels and independently approved associations. The caller
     # supplies only its actual inventory and geometry, never a required list.
     root=Path(root)
     prior=read(root/POPULATION)
     rows=prior['inventory']
+    rows['MAT046'].update(read(root/SOLDER)['items']['MAT046'])
+    rows['MAT046']['instances']=[k for k,p in prior['parents'].items()if p=='MAT046']
+    rows[TACK]=tack_row(read(root/GUIDES))
     material=root/MATERIALS
     apply_inventory(mfg.finished_plan(read(material)),rows)
     return prior['parents'],rows
@@ -70,7 +139,7 @@ def contract(root):
 def functional_errors(root,d,rows,shapes):
     parents,expected=contract(root)
     labels=set(parents)
-    issues=[]
+    issues=guide_errors(read(Path(root)/GUIDES),d['instances'],shapes)
     required_plan=mfg.finished_plan(read(Path(root)/MATERIALS))
     if required_plan!=d.get('materials'):issues.append(dict(error='wrong_material_plan'))
     for label,material in required_plan['parts'].items():
@@ -89,7 +158,8 @@ def functional_errors(root,d,rows,shapes):
         if actual is None:
             issues.append(dict(error='missing_row',ref=ref,members=items))
             continue
-        for field in ['quantity','quantity_unit','procurement_quantity','procurement_unit','mpn','included_in','instances','stock_ref','supplies']:
+        extra_fields=['stock_mpn','mass','vendor_url','manual_url','source_paths'] if ref=='MAT046' else []
+        for field in extra_fields+['quantity','quantity_unit','procurement_quantity','procurement_unit','mpn','included_in','instances','stock_ref','supplies']:
             value=required.get(field)
             v=actual.get(field)
             # Original nominal quantities for wire stock are independently

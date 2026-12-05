@@ -13,6 +13,10 @@ jobs:
   native-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v7.0.1
         with:

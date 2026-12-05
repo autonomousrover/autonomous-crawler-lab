@@ -142,13 +142,13 @@ function showLedger(){
  const q=$('search').value.trim().toLowerCase(),body=$('rows'),frag=document.createDocumentFragment();
  let n=0;
  for(const [ref,r] of Object.entries(ledger)){
-  if(q&&![ref,r.description,r.mpn].join(' ').toLowerCase().includes(q))continue;
+  if(q&&![ref,r.description,r.mpn,r.stock_mpn].join(' ').toLowerCase().includes(q))continue;
   n++;const tr=document.createElement('tr'),c=make('td',''),part=make('td',r.mpn),sources=make('td','');
   const target=r.instances[0];
   if(target){
    const btn=make('button',ref);btn.onclick=async()=>{if($('case').value!=='nominal-selected'){$('case').value='nominal-selected';await switchCase();}for(const [g,el] of Object.entries(groups))el.checked=g===model.find(o=>o.userData.id===target)?.userData.group;preset('complete');inspect(target);$('item').focus();host.scrollIntoView({block:'center'});};c.append(btn);
   } else c.textContent=ref;
-  part.append(make('small',r.description));if(r.vendor_url)sources.append(link(r.vendor_url_via_parent?'Parent vendor':r.stock_ref?'Stock vendor':'Vendor',r.vendor_url));if(r.manual_url)sources.append(link(r.manual_url_via_parent?'Parent manual':r.stock_ref?'Stock data':'Technical',r.manual_url));if(parts[target]?.features)sources.append(link('Features',url(parts[target].features)));if(parts[target]?.plan)sources.append(link('Drawing',url(parts[target].plan)));if(!sources.children.length)sources.textContent=r.quantity===0?'Superseded':'Unresolved';
+  part.append(make('small',r.description));if(r.stock_mpn&&r.stock_mpn!==r.mpn)part.append(make('small','Stock '+r.stock_mpn));if(r.vendor_url)sources.append(link(r.vendor_url_via_parent?'Parent vendor':r.stock_ref?'Stock vendor':'Vendor',r.vendor_url));if(r.manual_url)sources.append(link(r.manual_url_via_parent?'Parent manual':r.stock_ref?'Stock data':'Technical',r.manual_url));if(parts[target]?.features)sources.append(link('Features',url(parts[target].features)));if(parts[target]?.plan)sources.append(link('Drawing',url(parts[target].plan)));if(!sources.children.length)sources.textContent=r.quantity===0?'Superseded':'Unresolved';
   tr.append(c,part,make('td',r.quantity+' '+(r.quantity_unit||'')+' · buy '+r.procurement_quantity+' '+(r.procurement_unit||r.quantity_unit||'')),make('td',r.included_in?'Included in '+r.included_in:r.disposition),sources);frag.append(tr);
  }
  body.replaceChildren(frag);$('results').textContent=n+' matching inventory rows';

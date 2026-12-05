@@ -364,6 +364,7 @@ def inventory(d):
             row['source']='053 custom geometry and manufacturing features. See cut schedule for this installed item.'
         elif row['quantity']==0:row['source']='Superseded by the 053 design. Earlier evidence retained in baseline_source.'
         else:row['source']=next((s for s in links if s),'Released component declaration. Source document unresolved.')
+    if 'solder_stock' in d:rows['MAT046'].update(d['solder_stock'])
     if 'materials' in d:pop.apply_inventory(d['materials'],rows)
     for row in rows.values():
         row['geometry_sources']=sorted({d['instances'][k]['source'] for k in row['instances']})

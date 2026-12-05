@@ -321,3 +321,29 @@ class DriverFixture(unittest.TestCase):
         self.assertTrue(nc.release_screw(shapes,keys,screw,1)['pass'])
         shapes[screw]=shapes[screw].translate((0,-13,0))
         self.assertFalse(nc.release_screw(shapes,keys,screw,1)['driver']['pass'])
+
+class SolderStock(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):cls.d=st.design(ROOT)
+
+    def test_installed_solder_deposit_budget_and_exact_spool(self):
+        d=self.d
+        r=d['inventory']['MAT046']
+        self.assertEqual((r['stock_mpn'],r['procurement_quantity'],r['procurement_unit']),('24-7068-7617',1,'spool'))
+        self.assertEqual(r['quantity'],160)
+        self.assertEqual(r['mass']['installed_mass_g'],dict(low=4,nominal=8,high=16))
+        self.assertEqual(len(r['instances']),199)
+        self.assertEqual(set(r['instances']),{k for k,p in d['instances'].items()if p.get('parent')=='MAT046'})
+        self.assertIn('kester.com',r['manual_url'])
+        self.assertIn('24-7068-7617',r['vendor_url'])
+        self.assertEqual(sum(v.get('procurement_quantity',0)for v in d['inventory'].values() if v.get('stock_mpn')=='24-7068-7617' or v.get('mpn')=='24-7068-7617'),1)
+        self.assertLessEqual(set(r['source_paths']),set(d['source_paths']))
+
+    def test_wrong_alloy_or_spool_procurement_fails(self):
+        d=deepcopy(self.d)
+        for key,value in [('stock_mpn','unknown'),('procurement_quantity',199),('mass',{'installed_mass_g':454})]:
+            row=deepcopy(d['inventory']['MAT046'])
+            d['inventory']['MAT046'][key]=value
+            result=st.runtime_coverage(ROOT,d,d['inventory'],d['instances'])
+            self.assertFalse(result['pass'],key)
+            d['inventory']['MAT046']=row

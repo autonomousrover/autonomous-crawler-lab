@@ -31,7 +31,7 @@ class Freeze(unittest.TestCase):
             if p!='protocol.json' and not target.exists():
                 target.parent.mkdir(parents=True,exist_ok=True);target.write_text('fixture input\n')
         config=dict(status='frozen',stage_id=stage,run_id='052-run-01',placement_freeze_path='design.json',
-                    cases=runner.CASES.copy(),expected_tools={'python':'fixture','build123d':'fixture','cadquery-ocp-novtk':'fixture'},commit_required_paths=paths,
+                    cases=runner.CASES.copy(),expected_tools={'python':'fixture','build123d':'fixture','cadquery-ocp-novtk':'fixture','numpy':'fixture','scipy':'fixture'},commit_required_paths=paths,
                     source_inputs=[{'path':p,'sha256':hashlib.sha256((root/p).read_bytes()).hexdigest()} for p in paths if p!='protocol.json'])
         (root/'protocol.json').write_text(json.dumps({'system_execution':config}))
         self.commit(root,initial=True)
@@ -172,6 +172,8 @@ class Pipeline(unittest.TestCase):
         def audit(r,d,rows,shapes):
             nonlocal audit_count
             calls.append(('coverage',shapes));value=coverage[audit_count];audit_count+=1
+            if mutation=='mutated-descriptor' and audit_count==1:d['instances']['injected']='audit changed input'
+            if mutation=='mutated-native' and audit_count==2:d['instances']['injected']='native audit changed input'
             return {'pass':value}
         def build(d):
             calls.append(('build',d))
@@ -180,9 +182,11 @@ class Pipeline(unittest.TestCase):
             built['cases']['nominal-selected']['native_pairs']=[{'pair':[('part',0),('other',1)],'counts':{1:2}}]
             if mutation=='missing-built':built['cases'].pop('larger-pack-adverse')
             if mutation=='extra-built':built['cases']['extra']={'pass':True}
+            if mutation=='mutated-input':d['instances']['injected']='not frozen'
             return built
         def export(result,path):
             calls.append(('export',path));path.mkdir()
+            if mutation=='mutated-export':result['design']['instances']['injected']='export changed input'
             (path/'partial.txt').write_text('preserve partial export')
             if export_error:raise RuntimeError('synthetic export failure')
             # Reimport can change the nominal verdict during actual export.
@@ -216,6 +220,16 @@ class Pipeline(unittest.TestCase):
                 b=(target/row['path']).read_bytes();self.assertEqual(len(b),row['bytes']);self.assertEqual(hashlib.sha256(b).hexdigest(),row['sha256'])
             self.assertNotIn('manifest.json',[v['path'] for v in m['outputs']])
             self.assertFalse((target/'payload').exists())
+
+    def test_shared_design_mutation_is_rejected(self):
+        for mutation in ('mutated-descriptor','mutated-input','mutated-native','mutated-export'):
+            with self.subTest(phase=mutation),TemporaryDirectory() as td,self.executing(td) as (root,c):
+                with self.assertRaisesRegex(ValueError,'Frozen descriptor mutated'):
+                    self.invoke(root,c,mutation=mutation)
+                manifest=json.loads((root/c['run_id']/'manifest.json').read_text())
+                self.assertEqual(manifest['status'],'execution_failed')
+                frozen=json.loads((root/'design.json').read_text())
+                self.assertEqual(manifest['frozen_descriptor_canonical_sha256'],hashlib.sha256(json.dumps(frozen,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest())
 
     def test_case_mismatches_and_missing_case_file_preserve_failure(self):
         for mutation in ('missing-built','extra-built','bad-report','missing-reported','missing-file'):

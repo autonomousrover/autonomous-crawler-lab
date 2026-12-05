@@ -1,4 +1,4 @@
-"""052 static harness. Frozen tangent arcs in world millimetres, no native work at import."""
+"""053 retained harness. Frozen tangent arcs in world millimetres, no native work at import."""
 from collections import Counter, defaultdict
 import csv
 import hashlib
@@ -502,6 +502,8 @@ def prepare(root,d):
         'The five donor contacts end at the chassis surface. Verify chassis routing, exact motor and servo hardware and cable travel separately.',
         'All paths represent nominal static geometry. Position fixation, flex during motion and heat dissipation require bench validation.',
         'Power off and disconnect pack before maintenance. Charging inhibited, JP201 open.']
+    from experiments import mechanical_r2_routing_support as rs
+    rs.prepare(root,d)
     return m
 
 def cross(a,b):
@@ -532,7 +534,10 @@ def tube(record):
     return shape
 
 def build(d):
-    return {k:tube(v) for k,v in d['instances'].items() if v.get('kind')=='routing'}
+    from experiments import mechanical_r2_routing_support as rs
+    shapes={k:tube(v) for k,v in d['instances'].items() if v.get('kind')=='routing'}
+    if 'retention' in d.get('routing',{}):shapes.update(rs.build(d))
+    return shapes
 
 def properties(seg,od,inner):
     volume=math.pi*(od**2-inner**2)*.25*seg['length_mm']
@@ -576,7 +581,9 @@ def audit(d,shapes):
         v=inspect(items[k],rec['path'])
         if not v['pass'] or rec['od_mm']!=items[k]['od_mm']:faults[k]=v
     if set(items)!=set(m['routes']):faults['identity']=sorted(set(items)^set(m['routes']))
-    return {'pass':cov['pass'] and not faults and all(q['pass'] for q in checks.values()),
+    from experiments import mechanical_r2_routing_support as rs
+    retention=rs.audit(d,shapes)
+    return {'pass':retention['pass'] and cov['pass'] and not faults and all(q['pass'] for q in checks.values()),'retention':retention,
             'identity':cov,'geometry_failures':faults,'native_volume_and_centroid':checks,
             'endpoint_and_length_tolerance_mm':TOL,'normalized_tangent_tolerance':TOL,
             'volume_abs_tol_mm3':1e-4,'volume_rel_tol':1e-6,'com_tol_mm':1e-4,

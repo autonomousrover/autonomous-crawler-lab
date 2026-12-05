@@ -754,6 +754,8 @@ def export_system(result,path):
                 physical_acceptance=False,charging_enabled=False,pack_count=1,reference_count=len(d['required_refs']),
                 station_count=len(d['placements']),parts=len(schedule),inventory_rows=len(d['inventory']),
                 limits=['Liner profiles, 0.5 mm annular walls, encapsulated splices and the three 2.9 mm inserts require trial workholding and fit verification. Fabrication readiness is open.',
+                        'Wire clearance under gravity depends on assumed conductor stiffness, mass, guide fixation and bonded joints. Verify assembly and resin access, slip, peel, creep and dynamic response on the bench.',
+                        'The passive rack is a field unit. Individual bonded leads require dismantling, bond removal and rethreading on the bench.',
                         'Fitted parts require finished shoulders, pockets and bores.',
                         'The Pi tray stanchion has a 1.5 mm relief for the provisional 16 mm ribbon width. Verify width and remaining section strength.',
                         'PV barrel engagement uses a conditional 5 mm insertion depth. Verify recess, contact retention and continuity against delivered hardware.',
