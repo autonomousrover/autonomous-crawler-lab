@@ -883,6 +883,7 @@ class BranchDock:
         z=33.
         pts=[(x,y) for x in (-16,-13) for y in (1,5)]
         self.board=self.place('plug-wing',self.box([-18,-6,z],[25,20,1.6]),'board')
+        self.cb(self.board,[0,12.6,z-.1],[7.1,1.5,1.8])
         self.ub(self.board,[-9.5,14,z],[9,10,1.6])
         self.bore(self.board,[-5,10],z-.1,7,1.8)
         for i,y in enumerate((-1,19)):self.moving_support(i,-5,y,z)
@@ -902,7 +903,7 @@ class BranchDock:
         self.strip=self.d['instances']['dock/PCB10-strip']
         # Same strip, shifted spare holes in one 2.54 mm row beside the two
         # existing control wires. Avoid drilling through the adjacent M3 support.
-        self.ub(self.strip,[24.5,16.7,self.mouth-2.24],[1.5,4.5,1.6])
+        self.ub(self.strip,[23.0,16.7,self.mouth-2.24],[3.,4.5,1.6])
         self.cb(self.tray,[23.0,16.4,-.1],[3.3,5.1,3.2])
         for i,pt in enumerate(pts):
             e=dict(segment_id=f'servo/{i}',pin='J1117.'+str(i+1),end='from_pin',awg='22')

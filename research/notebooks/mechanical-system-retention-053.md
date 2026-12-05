@@ -4,31 +4,41 @@
 Can the corrected connected tray, complete screw service paths, retained wiring and fully accounted custom material set pass the integrated native assembly screens?
 
 ## Hypothesis
-Planned: state the predicted outcome and numerical acceptance criteria before running.
+Before project execution, predict that the corrected nominal assembly will construct as valid native solids and pass the selected installed and service screens under their stated assumptions. Execute all six cases and report the adverse controls separately. Require one selected GEA352S60X6GT 3500 mAh 2S pack, all 520 original references and independently accounted custom parts, no unapproved intersection above 1e−6 mm³, and successful solid matching after STEP reimport. Every manufactured printed primitive must remain connected.
+
+The service criterion requires actual external tool approach, screw disengagement/withdrawal or explicitly retained captive motion, attached wire boundaries, source-length cable release and the complete staged removal of equipment and rack units. The unsupported long-wire problem requires physical retained guides and an explicit motion envelope. Any restraint dependent on a tack or friction must state its qualification requirement and retain an unrestrained negative control. Geometric model acceptance does not establish physical retention or dynamic qualification.
+
+The raw print/tolerance, fixed original enclosure, conservative obstructed Hammond enclosure and adverse 4000 mAh body remain separately reported controls. Their expected failure must not be converted into failure to execute. The adverse body must retain GEA402S60DGT identity, source links and its own native download.
 
 ## Inputs and assumptions
-Planned: record units, measured inputs, manufacturer specifications and modeled assumptions separately.
-Record input paths/hashes, random seeds, dataset revisions, hardware revision and environmental conditions.
+The parent [052 trial](mechanical-system-cad-052.md) failed during construction. Its raw records, frozen descriptor, producing source commit and later actual failure replay remain unchanged. Corrections address its complete independent review, including the severed PCB2 insulation barrier, PCB11 tool obstruction, full screw paths, soldered Pi wing, custom population and materials, receiver inclusion and comparison identity.
+
+The source-derived material schedule separates finished parts from seven proposed stock purchases. Precision liners, thin rings, encapsulated joints and board workholding/final machining require explicit process and gauge limits. Vendor listing, comparable material properties and unqualified fabrication assumptions remain distinct. No ownership or current quote is inferred.
+
+The original donor remains unconfirmed. JP201 remains open. The conditional PV engagement, camera ribbon profile/radius, coax datum and fitted print limits remain disclosed. Loaded mass, CG, inertia, structural and field acceptance belong to the following stage after reviewed integration.
 
 ## Procedure
-Planned: record the exact reproduction command, working directory, operating system,
-runtime/package versions, simulator, layout/CAD/3-D software and export versions.
-Attach version-command output or the committed execution manifest as evidence.
+Only after the exact new source closure and descriptors have been frozen and committed, execute from the repository root:
+
+```sh
+python -m experiments.mechanical_r2_system_run results/mechanical-r2/053-run-01
+```
+
+The guard requires a planned stage, a frozen protocol, committed bytes/hashes, canonical complete dependencies, the exact six cases, locked native tools and exclusive new output ownership. It reads the frozen JSON rather than rerunning the exploratory route search. Producer OS/packages, start/end time, source commit and all output digests accompany the results. Later actual viewer capture retains separate source/time/tool provenance in isolated headless Chromium, with no user browser/profile access.
+
+Before the project trial, run covering synthetic and source-derived isolated component fixtures. These do not construct the installed assembly or evaluate fit. The broader fixture tests each regular printed/feature-bearing primitive at an artificial origin, discards it, and records source IDs and topology results. Retain its deliberately severed negative examples.
 
 ## Observations and raw results
-Not executed. Link raw data and figures with units, hashes, run IDs and timestamps when available.
-Visual recorder: add a figure and a separate actual experiment/replay screenshot through
-the visual-evidence skill. Record capture source commit/path, time and capture tool
-separately from the original execution versions. Planned work shows diagrams only.
+No 053 project study has executed. The first source-derived fixture checkpoint `c834385b4fcf8cf31f1258e9688653e0513ec50d` ran 220 tests on the pinned host. 219 passed; one isolated `dock/PCB10-strip` construction failed. The fixture mapped 1,744 source labels into 288 unique artificial-origin constructions and detected a 0.78 mm gap beneath the final contact tab. This is unit topology evidence, not a global fit result. The [development records](../evidence/mechanical-system-retention-053/development-checks/c834385/acquisition.json) preserve the exact IDs, source, environment and artifact hash. The revised tab is being checked before the project freeze.
 
 ## Failures and exclusions
-Not executed. Retain failed runs and explain every exclusion.
+Preserve the failed unit fixture and all subsequent project outcomes. Do not weaken the one-connected-solid check. Do not modify or rerun 048, 051 or 052 as part of this revision. A changed project trial after 053 execution requires another registered stage. No complete native result, fit, service, screenshot or deployed capability is claimed here yet.
 
 ## Interpretation
-No result claimed. Distinguish numerical/model findings from bench or field validation.
+Work is in preparation. Source-derived component topology tests can expose disconnected fabrication features, while global assembly collision, retention, service and reimport remain untested for this revision.
 
 ## Limitations
-Planned: state uncertain parameters, unmodeled effects and what this stage cannot establish.
+Physical fit, guide finishing, PVC restraint, swaging, paired contact current, connector forces, electrical layout, charging, printed strength/creep, adhesive performance, environmental sealing and donor capacity remain explicit gates. Nominal and conditional model results are not bench qualification. Retain missing manufacturer limits rather than substituting typical values as guaranteed bounds.
 
 ## Next steps
-Specify the next experiment or decision and register its relationship to this stage.
+Complete the consolidated corrections and retained harness, pass the covering native fixtures and independent review, freeze new inputs, then execute the six-case study once. Inspect all real exports, figures, actual desktop/mobile controls and failure states. Only reviewed integration advances to loaded-platform analysis and authorized publication.

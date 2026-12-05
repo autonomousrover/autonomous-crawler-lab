@@ -116,13 +116,15 @@ def seats(d,shapes):
         checks.append(dict(m,probes=checks0,passed=m['engagement_mm']>=2.4-1e-6 and m['projection_mm']>.01 and all(c['volume_mm3']>EPS for c in checks0)))
     return {'pass':bool(checks) and all(c['passed'] for c in checks),'joints':checks}
 
-def travel(shapes,moving,fixed,distance,bb=None):
-    """Continuous broad phase; narrow phase sampled only over candidate Z interval."""
+def travel(shapes,moving,fixed,distance,bb=None,axis=2):
+    """Continuous broad phase; narrow phase sampled only over candidate interval along one axis."""
+    if axis not in (0,1,2):raise ValueError('Invalid axis')
+    def vec(value):return [value if i==axis else 0 for i in range(3)]
     if distance==0:raise ValueError('nonzero lift required')
     bb=bb or {k:bounds(v) for k,v in shapes.items()}
     if not moving:raise ValueError('Empty moving population')
     group=[[fn(bb[k][side][i] for k in moving) for i in range(3)] for side,fn in enumerate((min,max))]
-    group_swept=cad.travel_bounds(group,[0,0,distance])
+    group_swept=cad.travel_bounds(group,vec(distance))
     def block(border):
         return cad.native(cad.primitive(border[0], [b-a for a,b in zip(*border)]))
     gauge=block(group_swept)
@@ -130,21 +132,56 @@ def travel(shapes,moving,fixed,distance,bb=None):
     obstacles=[];n=0
     for i in moving:
         a=bb[i]
-        swept=cad.travel_bounds(a,[0,0,distance])
+        swept=cad.travel_bounds(a,vec(distance))
         for j in fixed:
             b=bb[j]
             if not cad.intersects(swept,b):continue
             if cad.intersection(block(swept),shapes[j])<=EPS:continue
-            t0=max(min(0,distance),b[0][2]-a[1][2])
-            t1=min(max(0,distance),b[1][2]-a[0][2])
+            t0=max(min(0,distance),b[0][axis]-a[1][axis])
+            t1=min(max(0,distance),b[1][axis]-a[0][axis])
             count=max(2,math.ceil((t1-t0)/.5))
+            if distance<0:t1,t0=t0,t1
             for f in range(count+1):
                 t=t0+(t1-t0)*f/count
-                v=cad.intersection(shapes[i].translate((0,0,t)),shapes[j]);n+=1
+                v=cad.intersection(shapes[i].translate(tuple(vec(t))),shapes[j]);n+=1
                 if v>EPS:
                     obstacles.append(dict(pair=[i,j],travel_mm=t,outside_mm3=v))
                     break
-    return {'pass':not obstacles,'travel_mm':distance,'obstacles':obstacles,'samples':n,'max_step_mm':.5}
+    return {'pass':not obstacles,'travel_mm':distance,'axis':'xyz'[axis],'obstacles':obstacles,'samples':n,'max_step_mm':.5}
+
+def exit_path(stations,distance):
+    if stations==['PCB9']:
+        if distance<=28:raise ValueError('Incomplete Pi lift')
+        # Rear socket assembly stays in its recessed frame. Lift clear of
+        # it first, then pass west of the fixed isolation switch.
+        return [[0,0,28],[-6,0,0],[0,0,distance-28]]
+    return [[0,0,distance]]
+
+def translation_path(shapes,moving,fixed,path,bb):
+    if not path:raise ValueError('Missing path')
+    state=dict(shapes);bounds_now=dict(bb)
+    stages=[]
+    offset=[0,0,0]
+    for i,delta in enumerate(path):
+        axis,=[n for n,t in enumerate(delta) if t]
+        r=travel(state,moving,fixed,delta[axis],bounds_now,axis)
+        stages.append(dict(r,start_offset_mm=offset,delta_mm=delta))
+        offset=st.plus(offset,delta)
+        if i+1<len(path):
+            for k in moving:
+                state[k]=shapes[k].translate(tuple(offset))
+                bounds_now[k]=[st.plus(p,offset)for p in bb[k]]
+    hits=[dict(v,stage=i+1)for i,q in enumerate(stages)for v in q['obstacles']]
+    return {'pass':all(s['pass'] for s in stages),'stages':stages,
+            'travel_mm':offset[2],'final_offset_mm':offset,'samples':sum(s['samples'] for s in stages),
+            'obstacles':hits,'max_step_mm':.5}
+
+def separation_z(moving,fixed,bb,nominal):
+    if nominal>0:
+        delta=max(bb[k][1][2]for k in fixed)+5-min(bb[k][0][2]for k in moving)
+        return max(nominal,delta)
+    delta=min(bb[k][0][2]for k in fixed)-5-max(bb[k][1][2]for k in moving)
+    return min(nominal,delta)
 
 def region_check(name,region,shapes,bb,fixed):
     obs=[];s=cad.native(region);a=cad.bounds(region)
@@ -232,7 +269,9 @@ def equipment_lift(d,shapes,remaining,stations,bb):
         fixed.remove(m['screw']);removed.append(m['screw'])
     moving=carried(rec,fixed,stations)
     issues=wire_boundaries(d,fixed,set(moving),stations)
-    result=travel(shapes,moving,sorted(fixed-set(moving)),-80 if side==0 else 95,bb)
+    obstacles=sorted(fixed-set(moving))
+    distance=separation_z(moving,obstacles,bb,-80 if side==0 else 95)
+    result=translation_path(shapes,moving,obstacles,exit_path(stations,distance),bb)
     result.update(name=' + '.join(stations)+' wired removal',stations=stations,tools=tools,moving=moving,removed=removed,
                   connection_errors=issues,from_side='underside' if side==0 else 'roof')
     result['pass'] &= not issues and all(r['pass'] for r in tools)
@@ -359,7 +398,7 @@ def tolerance(d):
     gap=st.installation_gaps(d,3)
     checks=raw_stacks(d,.5)
     bore=[q['screw']for q in checks if not q['bore_pass']]
-    pocket=[q['screw']for q in checks if not q['pocket_pass']]
+    pocket=[q['screw']for q in checks if q['pocket_pass'] is False]
     def minimum(field):return min((q[field] for q in checks if q[field] is not None),default=None)
     return {'pass':bool(checks) and not(gap or bore or pocket),'assembly_spacing_failures':gap,
             'fasteners':checks,'pocket_failures':pocket,'bore_failures':bore,
@@ -580,7 +619,7 @@ def dimensions(svg,box,title):
           f'<text x="{right+10}" y="{(y+top)/2+1}">{h:.2f} mm</text></g>')
     return svg.removesuffix('</svg>')+note+'</svg>'
 
-def drawings(parts,name):
+def drawings(parts,name,datum=None):
     """Native triangle projections for plan and side elevation."""
     def project(v,plan):
         return v if plan else [v[0],v[2],-v[1]]
@@ -595,6 +634,12 @@ def drawings(parts,name):
         if not objs:continue
         text=cad.projected_plan(u,dict(objects=objs)).replace(' · crosses mark frame axes','')
         if kind=='elevation':text=text.replace('view from +Z · X right · Y up','view from −Y · X right · Z up')
+        if datum is not None:
+            x,y=datum[0],-datum[1 if kind=='plan' else 2]
+            mark=(f'<g transform="translate({x},{y})"><title>Feature datum D</title>'
+                  '<path d="M-2 0h4 M0 -2v4" stroke="#c14031" stroke-width=".35"/>'
+                  '<text x="-4.5" y="-1" font-family="sans-serif" font-size="2.6" fill="#c14031">D</text></g>')
+            text=text.removesuffix('</svg>')+mark+'</svg>'
         yield kind,dimensions(text,cad.envelope(u),name)
 
 def summary(cases):
@@ -662,7 +707,7 @@ def export_system(result,path):
         if p['role']=='printed':
             if not b.export_stl(s,path/(file+'.stl'),tolerance=.12,angular_tolerance=.35):raise ValueError(k)
             schedule[k]['stl']=file+'.stl'
-        for view,text in drawings([by_key[k]],k):
+        for view,text in drawings([by_key[k]],k,p['xyz']):
             drawing=file+'-'+view+'.svg'
             (path/drawing).write_text(text)
             schedule[k][view]=drawing

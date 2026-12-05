@@ -21,13 +21,21 @@ def fixtures(parts):
     families=defaultdict(list)
     for key,p in sorted(parts.items()):
         if p['kind'] not in ('box','hex','cylinder'):continue
-        if not nc.has_drawing(p) and not any(name in p for name in ('holes','cuts','union')):continue
+        if not nc.has_drawing(p) and not any(name in p for name in ('holes','cuts','union','drill_y')):continue
         geom={field:p[field] for field in ('kind','size','holes','cuts','union') if field in p}
+        if 'drill_y' in p:
+            geom['drill_y']=[[a-b for a,b in zip(hole,p['xyz'])]+hole[3:] for hole in p['drill_y']]
         geom['xyz']=[0.,0.,0.]
         families[json.dumps(geom,sort_keys=True,separators=(',',':'))].append(key)
     return families
 
 class Topology(unittest.TestCase):
+    def test_local_y_axis_feature(self):
+        p=cad.primitive([10,20,30],[15,2,12],role='printed')
+        p['drill_y']=[[13,21,36,1.5,5]]
+        family,=fixtures({'plate':p})
+        self.assertEqual(json.loads(family)['drill_y'],[[3,1,6,1.5,5]])
+
     def test_fixture_family_tracks_all_labels_and_dimensions(self):
         p=cad.primitive([10,20,30],[15,2,12],role='printed')
         q=dict(p,xyz=[100,200,300])
@@ -48,6 +56,9 @@ class Topology(unittest.TestCase):
             r=dict(sha256=hashlib.sha256(geom.encode()).hexdigest(),source_ids=labels)
             try:
                 shape=cad.native(dict(json.loads(geom),id='fixture '+labels[0]))
+                for x,y,z,diam,span in json.loads(geom).get('drill_y',[]):
+                    from experiments.solar_revision import tube_between
+                    shape=shape.cut(tube_between([x,y-span/2,z],[x,y+span/2,z],diam,0))
                 r.update(valid=bool(shape.is_valid),solids=len(shape.solids()),volume_mm3=shape.volume)
                 r['pass']=r['valid'] and r['solids']==1 and shape.volume>1e-6
                 del shape

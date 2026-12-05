@@ -71,15 +71,25 @@ def functional_errors(root,d,rows,shapes):
     parents,expected=contract(root)
     labels=set(parents)
     issues=[]
+    required_plan=mfg.finished_plan(read(Path(root)/MATERIALS))
+    if required_plan!=d.get('materials'):issues.append(dict(error='wrong_material_plan'))
+    for label,material in required_plan['parts'].items():
+        key='stock/'+material['stock']
+        p=d['instances'].get(label,{})
+        if p.get('stock_ref')!=key or p.get('stock_part')!=material:
+            issues.append(dict(error='wrong_material_cut',part=label,required=key))
+    physical=defaultdict(set)
     associated=set()
     for ref,required in expected.items():
         items=required['instances']
         labels.update(items)
+        if not ref.startswith(('custom/','stock/')):
+            for k in items:physical[k].add(ref)
         actual=rows.get(ref)
         if actual is None:
             issues.append(dict(error='missing_row',ref=ref,members=items))
             continue
-        for field in ['quantity','procurement_quantity','mpn','included_in','instances','stock_ref','supplies']:
+        for field in ['quantity','quantity_unit','procurement_quantity','procurement_unit','mpn','included_in','instances','stock_ref','supplies']:
             value=required.get(field)
             v=actual.get(field)
             # Original nominal quantities for wire stock are independently
@@ -90,6 +100,10 @@ def functional_errors(root,d,rows,shapes):
             if not ok:issues.append(dict(error='wrong_'+field,ref=ref,expected=value,actual=v))
         associated.update(actual['instances'])
     parts=d['instances']
+    for k,p in parts.items():
+        refs=set(p.get('references',[]))
+        if p.get('reference'):refs.add(p['reference'])
+        if refs!=physical[k]:issues.append(dict(error='wrong_physical_identity',id=k,actual=sorted(refs),expected=sorted(physical[k])))
     for ref in sorted(rows.keys()-expected.keys()):issues.append(dict(error='unregistered_row',ref=ref))
     for key in sorted(labels-(parts.keys()&shapes.keys())):issues.append(dict(error='missing_part',id=key))
     for key in sorted((parts.keys()|shapes.keys())-labels):issues.append(dict(error='unexpected_part',id=key))

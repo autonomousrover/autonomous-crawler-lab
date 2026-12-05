@@ -132,9 +132,9 @@ function inspect(id){
  const unit=!comparison&&Object.entries(units).find(([,r])=>r.members.includes(id));
  if(unit)$('partfiles').append(link(unit[0]+' STEP · gzip',url(unit[1].step)));
  const [lo,hi]=p.bounds_mm;
- list($('properties'),[['Group',p.group],['Role',p.role],['Reference',p.reference||item?.reference],['MPN',p.mpn||item?.mpn],['Stock',item?.stock_mpn||item?.stock_vendor_sku],['Material',item?.material],['Geometry basis',p.evidence],['Size',hi.map((x,i)=>(x-lo[i]).toFixed(2)).join(' × ')+' mm'],['Evidence',p.source],['Display',selected.visible?'In view':'Hidden by display controls']]);
- if(item?.vendor_url)$('partfiles').append(link(item.vendor_url_via_parent?'Parent vendor':'Vendor',item.vendor_url));
- if(item?.manual_url)$('partfiles').append(link(item.manual_url_via_parent?'Parent manual':'Technical source',item.manual_url));
+ list($('properties'),[['Group',p.group],['Role',p.role],['Reference',p.reference||item?.reference],['MPN',p.mpn||item?.mpn],['Stock',item?.stock_mpn||item?.stock_vendor_sku],['Material',item?.material],['Supply row',item?.stock_ref],['Geometry basis',p.evidence],['Size',hi.map((x,i)=>(x-lo[i]).toFixed(2)).join(' × ')+' mm'],['Evidence',p.source],['Display',selected.visible?'In view':'Hidden by display controls']]);
+ if(item?.vendor_url)$('partfiles').append(link(item.vendor_url_via_parent?'Parent vendor':item.stock_ref?'Stock vendor':'Vendor',item.vendor_url));
+ if(item?.manual_url)$('partfiles').append(link(item.manual_url_via_parent?'Parent manual':item.stock_ref?'Stock data':'Technical source',item.manual_url));
  for(const k of ['step','stl','plan','elevation','features'])if(parts[id]?.[k])$('partfiles').append(link(k.toUpperCase(),url(parts[id][k])));
  paint();
 }
@@ -148,7 +148,7 @@ function showLedger(){
   if(target){
    const btn=make('button',ref);btn.onclick=async()=>{if($('case').value!=='nominal-selected'){$('case').value='nominal-selected';await switchCase();}for(const [g,el] of Object.entries(groups))el.checked=g===model.find(o=>o.userData.id===target)?.userData.group;preset('complete');inspect(target);$('item').focus();host.scrollIntoView({block:'center'});};c.append(btn);
   } else c.textContent=ref;
-  part.append(make('small',r.description));if(r.vendor_url)sources.append(link(r.vendor_url_via_parent?'Parent vendor':'Vendor',r.vendor_url));if(r.manual_url)sources.append(link(r.manual_url_via_parent?'Parent manual':'Technical',r.manual_url));if(parts[target]?.features)sources.append(link('Features',url(parts[target].features)));if(parts[target]?.plan)sources.append(link('Drawing',url(parts[target].plan)));if(!sources.children.length)sources.textContent=r.quantity===0?'Superseded':'Unresolved';
+  part.append(make('small',r.description));if(r.vendor_url)sources.append(link(r.vendor_url_via_parent?'Parent vendor':r.stock_ref?'Stock vendor':'Vendor',r.vendor_url));if(r.manual_url)sources.append(link(r.manual_url_via_parent?'Parent manual':r.stock_ref?'Stock data':'Technical',r.manual_url));if(parts[target]?.features)sources.append(link('Features',url(parts[target].features)));if(parts[target]?.plan)sources.append(link('Drawing',url(parts[target].plan)));if(!sources.children.length)sources.textContent=r.quantity===0?'Superseded':'Unresolved';
   tr.append(c,part,make('td',r.quantity+' '+(r.quantity_unit||'')+' · buy '+r.procurement_quantity+' '+(r.procurement_unit||r.quantity_unit||'')),make('td',r.included_in?'Included in '+r.included_in:r.disposition),sources);frag.append(tr);
  }
  body.replaceChildren(frag);$('results').textContent=n+' matching inventory rows';

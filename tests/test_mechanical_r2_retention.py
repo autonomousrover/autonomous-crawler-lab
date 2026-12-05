@@ -197,3 +197,127 @@ class ProductReporting(unittest.TestCase):
                 self.assertTrue(s.is_valid)
                 self.assertEqual(len(s.solids()),1)
 
+
+class StagedRemoval(unittest.TestCase):
+    def test_pi_and_endpoint_report_three_actual_axes(self):
+        self.assertEqual(nc.exit_path(['PCB9'],110),[[0,0,28],[-6,0,0],[0,0,82]])
+        self.assertEqual(nc.exit_path(['PCB8'],100),[[0,0,100]])
+        with self.assertRaises(ValueError):nc.exit_path(['PCB9'],23)
+
+    @unittest.skipUnless(importlib.util.find_spec('build123d'),'Hosted synthetic fixture')
+    def test_lateral_dogleg_avoids_console_after_undocking(self):
+        box=st.cad.primitive
+        shapes={k:st.cad.native(box(*pair))for k,pair in [('tray',([0,0,0],[4,1,3])),
+                    ('dock',([-3,0,-3],[2,1,9])),('console',([1,0,45],[6,5,5]))]}
+        bb={k:nc.bounds(s)for k,s in shapes.items()}
+        self.assertFalse(nc.travel(shapes,['tray'],['console','dock'],80)['pass'])
+        self.assertFalse(nc.translation_path(shapes,['tray'],['console','dock'],[[-6,0,0],[0,0,80]],bb)['pass'])
+        r=nc.translation_path(shapes,['tray'],['console','dock'],nc.exit_path(['PCB9'],80),bb)
+        self.assertTrue(r['pass']);self.assertEqual(r['final_offset_mm'],[-6,0,80])
+        self.assertEqual(nc.bounds(shapes['tray']),bb['tray'])
+
+class DrawingDatums(unittest.TestCase):
+    def test_drill_parallel_to_y_has_datum_relative_xz_axis(self):
+        p=st.cad.primitive([11,20,35],[10,12,20],drill_y=[[13,24,39,3,14]])
+        q=nc.features(p)['features'][0]
+        self.assertEqual(q['axis_direction'],'Y')
+        self.assertEqual(q['axis_mm'],[2,4])
+        self.assertAlmostEqual(q['diameter_mm'],3)
+        self.assertEqual(q['size_mm'],[3,14,3])
+
+    def test_each_supplied_datum_is_visible_on_both_drawings(self):
+        p=dict(id='block',role='printed',vertices=[[10,20,30],[19,20,30],[10,41,34]],triangles=[[0,1,2]])
+        views=dict(nc.drawings([p],'block',[11,22,32]))
+        self.assertIn('translate(11,-22)',views['plan'])
+        self.assertIn('translate(11,-32)',views['elevation'])
+        self.assertIn('Feature datum D',views['plan'])
+
+    def test_free_regulator_nut_and_unfinished_donor_are_not_fictitious_raw_print_pockets(self):
+        q=nc.tolerance(st.design(ROOT))
+        rows={r['screw']:r for r in q['fasteners']}
+        for k in ('PCB6/regulator0-screw','exterior/chassis-anchor-00-screw'):
+            self.assertIsNone(rows[k]['pocket_pass'])
+            self.assertTrue(rows[k]['pocket_exclusion'])
+            self.assertNotIn(k,q['pocket_failures'])
+
+
+class IdentityContracts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):cls.d=st.design(ROOT)
+
+    def test_stock_coverage_rejects_unit_and_part_mapping_mismatch(self):
+        for kind in ['unit','stock_ref','plan']:
+            d=deepcopy(self.d)
+            k='wing/TH101-pin-insert'
+            row=d['inventory']['custom/'+k]
+            if kind=='unit': d['inventory'][row['stock_ref']]['procurement_unit']='finished board'
+            if kind=='stock_ref':d['instances'][k]['stock_ref']='stock/epoxy-832b'
+            if kind=='plan':d['materials']['parts'].pop(k)
+            with self.subTest(kind=kind):
+                q=st.runtime_coverage(ROOT,d,d['inventory'],d['instances'])
+                self.assertFalse(q['pass'])
+
+    def test_physical_reference_must_agree_with_independent_row_membership(self):
+        d=deepcopy(self.d)
+        d['instances']['ESC/ESC-rx-mate']['reference']='MECH1'
+        q=st.runtime_coverage(ROOT,d,d['inventory'],d['instances'])
+        self.assertFalse(q['pass'])
+        self.assertIn('ESC/ESC-rx-mate',str(q['functional_errors']))
+
+    def test_prior_population_snapshot_hash(self):
+        import hashlib
+        p=st.read(ROOT/st.pop.POPULATION)
+        self.assertEqual(hashlib.sha256((ROOT/p['source']).read_bytes()).hexdigest(),p['sha256'])
+        old=st.read(ROOT/p['source'])
+        labels=set(p['parents']) | {k for v in p['inventory'].values()for k in v['instances']}
+        self.assertEqual(labels,set(old['instances']))
+        self.assertEqual(set(p['inventory']),set(old['inventory'])-{'custom/ESC/ESC-rx-mate'})
+
+
+class ServoStrip(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):cls.strip=st.frame_design(ROOT)['instances']['dock/PCB10-strip']
+
+    def test_servo_tab_extends_from_body_to_final_hole_with_full_ring(self):
+        r=self.strip
+        tab=r['union'][0]
+        last=max(q['xyz'][0]+q['size'][0]for q in r['cuts'])
+        self.assertGreater(r['size'][0]-tab['xyz'][0],.7)
+        self.assertGreater(tab['xyz'][0]+tab['size'][0]-last,1)
+        self.assertAlmostEqual(tab['xyz'][0]+tab['size'][0],18.78)
+        self.assertEqual(tab['size'][1:],[4.5,1.6])
+
+    @unittest.skipUnless(NATIVE,'Hosted source-derived isolated fixture')
+    def test_severed_servo_strip_negative_and_repaired_volume(self):
+        import math
+        r=dict(self.strip,xyz=[0,0,0])
+        bad=deepcopy(r)
+        bad['union'][0]['xyz'][0]=17.28
+        bad['union'][0]['size'][0]=1.5
+        with self.assertRaisesRegex(ValueError,'one connected solid'):st.cad.native(bad)
+        shape=st.cad.native(r)
+        self.assertTrue(shape.is_valid)
+        self.assertEqual(len(shape.solids()),1)
+        holes=2*math.pi*1.75**2+5*math.pi*(1.549/2)**2
+        self.assertAlmostEqual(shape.volume,1.6*(16.5*12.4+2.28*4.5-holes))
+
+
+class DriverFixture(unittest.TestCase):
+    def test_tool_access_recomputed_from_remaining_solids(self):
+        d=st.design(ROOT)
+        for m in d['mounts']:
+            self.assertNotIn('tool',m)
+            self.assertEqual(m['tool_od_mm'],4)
+
+    @unittest.skipUnless(NATIVE,'Hosted CAD')
+    def test_j1402_blocks_original_shaft_at_fixture_origin(self):
+        parts=st.frame_design(ROOT)['instances']
+        keys=['frame/PCB11-1-screw','PCB11/J1402']
+        screw=keys[0]
+        def local(k):
+            p=parts[k]
+            return st.cad.native(dict(p,xyz=[a-b for a,b in zip(p['xyz'],parts[screw]['xyz'])]))
+        shapes={k:local(k)for k in keys}
+        self.assertTrue(nc.release_screw(shapes,keys,screw,1)['pass'])
+        shapes[screw]=shapes[screw].translate((0,-13,0))
+        self.assertFalse(nc.release_screw(shapes,keys,screw,1)['driver']['pass'])

@@ -365,6 +365,8 @@ def inventory(d):
         elif row['quantity']==0:row['source']='Superseded by the 053 design. Earlier evidence retained in baseline_source.'
         else:row['source']=next((s for s in links if s),'Released component declaration. Source document unresolved.')
     if 'materials' in d:pop.apply_inventory(d['materials'],rows)
+    for row in rows.values():
+        row['geometry_sources']=sorted({d['instances'][k]['source'] for k in row['instances']})
     return rows
 
 def coverage(d,rows,shapes):
@@ -417,7 +419,10 @@ def design(root):
     for name,module in helpers():
         module.prepare(root,d)
         d['source_paths']+=['experiments/mechanical_r2_'+name+'.py',*d[name].get('source_paths',[])]
-    d['source_paths']+=[pop.POPULATION,'experiments/mechanical_r2_population.py','experiments/mechanical_r2_features.py']
+    d['source_paths']+=['configs/mechanical-r2/system-placement-freeze.json',pop.POPULATION,'experiments/mechanical_r2_population.py','experiments/mechanical_r2_features.py']
+    for m in d['mounts']:
+        m['tool_od_mm']=m.pop('tool')['size'][0]
+        m['tool_reach']='Head to 5 mm beyond remaining exterior at each release.'
     pop.apply_materials(root,d)
     d['source_paths']=sorted(set(d['source_paths']))
     d['cases']=CASES
