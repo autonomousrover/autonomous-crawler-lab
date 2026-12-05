@@ -185,9 +185,39 @@ function classes(){
   for(const k of [...new Set((val('inventory')==='bom'?refs:order).map(sourceClass))].sort())s.add(new Option(human(k),k));
   drawParts();
 }
+const costColors=['#14563c','#b65b28','#347f97','#ae872a','#796696','#427f67','#b25362','#687b30','#4d6396','#9c6c48','#8a8d86'];
+function costPie(id,rows,total){
+  const box=empty(id),ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 240 240');svg.classList.add('cost-pie');
+  svg.setAttribute('role','img');svg.setAttribute('aria-label',rows.map(r=>r.label+' '+usd(r.cents/100)+' ('+fmt(100*r.cents/total,1)+'%)').join('; '));
+  let angle=-Math.PI/2;
+  rows.forEach((r,i)=>{
+    if(!r.cents)return;
+    const next=angle+2*Math.PI*r.cents/total,point=a=>[120+112*Math.cos(a),120+112*Math.sin(a)];
+    const path=document.createElementNS(ns,'path'),title=document.createElementNS(ns,'title');
+    path.setAttribute('d','M120 120 L'+point(angle).join(' ')+' A112 112 0 '+(next-angle>Math.PI?1:0)+' 1 '+point(next).join(' ')+' Z');
+    path.setAttribute('fill',costColors[i%costColors.length]);path.setAttribute('stroke','#fffefa');path.setAttribute('stroke-width','1.5');
+    title.textContent=r.label+' · '+usd(r.cents/100)+' · '+fmt(100*r.cents/total,1)+'%';
+    path.append(title);svg.append(path);angle=next;
+  });
+  box.append(svg);
+  const list=node(box,'ul');list.className='cost-legend';
+  rows.forEach((r,i)=>{
+    const item=node(list,'li'),swatch=node(item,'span');swatch.className='cost-swatch';swatch.style.backgroundColor=costColors[i%costColors.length];swatch.setAttribute('aria-hidden','true');
+    const label=node(item,'span',r.label);label.title=r.description||r.label;
+    node(item,'span',usd(r.cents/100)+' · '+fmt(100*r.cents/total,1)+'%').className='cost-value';
+  });
+}
+function costBreakdown(items,lots,v,fleet){
+  const r=CostBreakdown.summarize(items,lots),total=r.totalCents;
+  set('costBasis',(v==='harness'?'Harness':'Carrier')+' · '+fleet+' rover'+(fleet==='1'?'':'s')+' · '+usd(total/100)+' total materials · OSH Park reference order.');
+  costPie('componentPie',r.slices,total);costPie('categoryPie',r.categories,total);
+  table(empty('componentCosts'),['Part number / component','Purchase USD','Share'],r.components.map(x=>[x.mpn+' · '+x.description,usd(x.cents/100),fmt(100*x.cents/total,2)+'%']));
+}
 async function inventory(){
   const seq=++inventoryRequest,v=val('variant'),n=val('inventory'),dir='board/'+v+'/',bom=n==='bom';
-  refs=[];order=[];empty('rows');empty('downloads');set('matches','Loading inventory…');by('more').hidden=true;
+  by('costBreakdown').hidden=true;refs=[];order=[];empty('rows');empty('downloads');set('matches','Loading inventory…');by('more').hidden=true;
   const fleet=bom?'1':n;
   const outlay=comparison.variants[v][fleet].material_usd.nominal;
   set('orderBasis','OSH Park reference · '+usd(outlay)+' material purchase for '+fleet+' '+v+' rover'+(fleet==='1'?'':'s')+'. The reference prices the carrier board at the OSH Park area rate. Comparison lets you substitute another bare-board offer. The inventory and downloads use the reference.');
@@ -195,6 +225,7 @@ async function inventory(){
   const path=bom?'complete-bom':'order-'+n;
   const [items,lots]=await Promise.all([json(dir+'complete-bom.json'),json(dir+'order-'+fleet+'.json')]);
   if(seq!==inventoryRequest)return;
+  costBreakdown(items,lots,v,fleet);by('costBreakdown').hidden=false;
   if(bom)refs=items.map(r=>({...r,purchase:lots.procurement.items[r.mpn]}));
   else order=Object.values(lots.procurement.items).map(r=>{
     const group=items.filter(i=>i.mpn===r.mpn);
