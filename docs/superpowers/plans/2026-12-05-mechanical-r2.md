@@ -86,11 +86,11 @@ assert not contains(([0,0,0],[10,10,10]), ([1,1,1],[11,9,9]))
 
 **Produces:** native battery cradle, energy/reserve/compute/control trays, drive/service brackets and harness spine, with reference-to-native-instance crosswalk and exact fastener/cut schedules.
 
-- [ ] Inspect actual KiCad footprint extents and lands for populated custom equipment boards; produce capacity layouts with mounting holes, edge clearance and explicit routing/thermal reservations. Expand board/tray dimensions when needed. Keep unrouted circuit status visible.
-- [ ] Add synthetic native tests before the builder: tray native volume equals solid-minus-holes, a module hole pattern reaches its intended spacer axes, a removed required assembly fails coverage, and battery tolerance changes resize the cradle rather than shrinking the battery.
-- [ ] Build each subassembly using build123d and the existing export helpers. Include every connector body/envelope, fuse access, cell vent, bus insulation and long header tails. Split structural contacts from accidental intersections at pair level.
-- [ ] Freeze and commit the complete 048 input/protocol/source, then execute the exact registered case with version and input hashes. Save native STEP/part STL where appropriate, assembly drawings and result reports. Inspect native validity, per-solid intersections, extraction/tool access and actual exports.
-- [ ] Capture a result figure and separate actual viewer screenshot with immutable capture-source provenance. Review the complete crosswalk and counts before integration.
+- [x] Inspect actual KiCad footprint extents and lands for populated custom equipment boards; produce capacity layouts with mounting holes, edge clearance and explicit routing/thermal reservations. Expand board/tray dimensions when needed. Keep unrouted circuit status visible.
+- [x] Add synthetic native tests before the builder: tray native volume equals solid-minus-holes, a module hole pattern reaches its intended spacer axes, a removed required assembly fails coverage, and battery tolerance changes resize the cradle rather than shrinking the battery.
+- [x] Build each subassembly using build123d and the existing export helpers. Include every connector body/envelope, fuse access, cell vent, bus insulation and long header tails. Split structural contacts from accidental intersections at pair level.
+- [x] Freeze and commit the complete 048 input/protocol/source, then execute the exact registered case with version and input hashes. Save native STEP/part STL where appropriate, assembly drawings and result reports. Inspect native validity, per-solid intersections, extraction/tool access and actual exports.
+- [x] Capture a result figure and separate actual viewer screenshot with immutable capture-source provenance. Review the complete crosswalk and counts before integration.
 
 ### Task 4: Enclosure, full routing and original-form integration
 
