@@ -390,3 +390,16 @@ class HousingSections(unittest.TestCase):
             if v['id'].startswith('J1-seattop'):
                 self.assertFalse(cad.intersects(cad.bounds(v),cad.bounds(u['instances']['J1-latch'])))
 
+
+class ServiceEnvelope(unittest.TestCase):
+    def test_installed_static_moving_and_virtual_bounds(self):
+        u=cad.station('fixture','demo')
+        cad.add(u,'pod',[0,0,0],[3,4,5],union=[cad.primitive([-1,0,0],[1,2,2])])
+        cad.access(u,'static',[0,0,-3],[1,1,3])
+        cad.motion(u,'slide',['pod'],[-2,-14,8])
+        u['service_tools']={'tool':cad.primitive([15,7,1],[1,2,3])}
+        cad.motion(u,'tool travel',['tool'],[-4,2,18])
+        self.assertEqual(cad.envelope(u),[[-1,0,0],[3,4,5]])
+        # Min X includes the tab, max X the initial tool, max Z its end.
+        self.assertEqual(cad.envelope(u,service=True),[[-3,-14,-3],[16,11,22]])
+

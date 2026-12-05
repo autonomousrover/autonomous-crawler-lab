@@ -290,9 +290,22 @@ def bounds(p):
             [max([hi[i]]+[s[1][i]+lo[i] for s in sub]) for i in range(3)]]
 
 
+def travel_bounds(border,travel):
+    """Exact union AABB of the start and end of a straight translation."""
+    return [[x+min(d,0) for x,d in zip(border[0],travel)],
+            [x+max(d,0) for x,d in zip(border[1],travel)]]
+
+
 def envelope(u,service=False):
-    bb=[bounds(p) for p in u['instances'].values()]
-    if service:bb.extend(bounds(s['region']) for s in u['sweeps'])
+    by_id={k:bounds(p) for k,p in u['instances'].items()}
+    bb=list(by_id.values())
+    if service:
+        bb.extend(bounds(s['region']) for s in u['sweeps'])
+        by_id.update({k:bounds(p) for k,p in u.get('service_tools',{}).items()})
+        for step in u.get('motions',[]):
+            # Missing instances are reported by check_motions as failed stages.
+            bb.extend(travel_bounds(by_id[k],step['travel_mm'])
+                      for k in step['moving'] if k in by_id)
     return [[min(b[0][i] for b in bb) for i in range(3)],
             [max(b[1][i] for b in bb) for i in range(3)]]
 
@@ -1231,7 +1244,7 @@ def check_motions(u, shapes, bb):
             if key not in shapes: continue
             shifted_cache={0:shapes[key]}
             border=bb[key]
-            sweep=[[x+min(d,0) for x,d in zip(border[0],travel)],[x+max(d,0) for x,d in zip(border[1],travel)]]
+            sweep=travel_bounds(border,travel)
             for obstacle,static in shapes.items():
                 if obstacle in removed or obstacle in moving or not intersects(sweep,bb[obstacle]):continue
                 candidates+=1
