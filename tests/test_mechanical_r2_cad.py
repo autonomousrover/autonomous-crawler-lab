@@ -158,3 +158,36 @@ class RetentionFixtures(unittest.TestCase):
         self.assertTrue(r['local_intersection_pass'],r['collisions'])
         self.assertTrue(r['service_pass'],r['service'])
 
+
+class FinishingTests(unittest.TestCase):
+    def test_slot_retains_smallest_nut_and_accepts_largest_only_after_finishing(self):
+        r=cad.nut_fit(5.2,0.05,0.5,4.82,5)
+        self.assertTrue(r['finished_pass'])
+        self.assertFalse(r['as_printed_pass'])
+        self.assertLess(r['raw_clearance_mm'],0)
+        self.assertFalse(cad.nut_fit(5.8,0.05,0.5,4.82,5)['finished_pass'])
+
+    def test_cap_lands_use_both_original_drill_positions(self):
+        fp=cad.footprint('(footprint "fixture" (pad "1" thru_hole circle (at 0 0) (size 1 1) (drill 0.8)) (pad "2" thru_hole circle (at 5 0) (size 1 1) (drill 0.8)))')
+        u=cad.station('PCB8','reserve')
+        cad.add(u,'PCB8',[0,0,0],[30,20,1],reference='PCB8')
+        cad.add(u,'C301',[4.75,4.75,1],[10.5,10.5,31.5],reference='C301')
+        d=cad.special_layout(u,{'C301':fp})
+        self.assertEqual(d['lands']['C301'],[[7.5,10.0],[12.5,10.0]])
+        self.assertEqual(d["reservations"]["C301"],[7.0,9.5,6.0,1.0])
+        self.assertTrue(d['capacity_pass'])
+
+
+class InsulationTests(unittest.TestCase):
+    def test_raw_and_protected_lands_separated(self):
+        r=[{'net':k} for k in ['GND','CELL_N','PACK_P','PACK_THERM','CELL_P']]
+        positions=cad.raw_lands(r,20)
+        for p,(x,y) in zip(r,positions):
+            self.assertLess(x,15) if p['net'] in ['CELL_N','PACK_THERM','CELL_P'] else self.assertGreater(x,21)
+
+    def test_solder_tail_under_wire_land(self):
+        u=cad.station('test','test')
+        cad.add(u,'board',[0,0,8],[20,20,2],holes=[])
+        cad.landing(u,'board',{'segment_id':'s'},8,9,dict(land_drill_mm=1,land_diameter_mm=2))
+        self.assertEqual(u['instances']['test-solder-1']['xyz'][2],6)
+

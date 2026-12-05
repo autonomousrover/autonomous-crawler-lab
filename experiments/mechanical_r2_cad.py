@@ -203,7 +203,7 @@ def mount(u,board,size,axes,thickness=1.6,source="custom FR4 capacity board, unr
     for i,(x,y,d) in enumerate(axes):
         a,b=x+9,y+2
         base['union'].append(round_at(a,b,3,6,z-3))
-        base['cuts'] += [round_at(a,b,-.1,3.6,z+.2),round_at(a,b,-.1,6.35,2.5,'hex')]
+        base['cuts'] += [round_at(a,b,-.1,3.6,z+.2),round_at(a,b,-.1,5.2/math.cos(math.pi/6),2.5,'hex')]
         s,n=bolt(u,x,y,10,.4,tray+str(i))
         contact(u,s,board,[x-2.25,y-2.25,9.99],[4.5,4.5,.02],"head seats on board")
         contact(u,n,tray,[x-3,y-3,2.39],[6,6,.02],"nut bears against recessed ceiling")
@@ -238,7 +238,7 @@ def cradle(nominal,tolerance):
         removed.extend([key,key+'-pad'])
         for j,y in enumerate((-4.5,w+14.5)):
             floor['union'].append(primitive([x-5,y-4.5,h+1],[10,9,6]))
-            floor['cuts'] += [round_at(x,y,h+.9,3.6,6.2),round_at(x,y,h+.9,6.35,2.5,'hex')]
+            floor['cuts'] += [round_at(x,y,h+.9,3.6,6.2),round_at(x,y,h+.9,5.2/math.cos(math.pi/6),2.5,'hex')]
             lid['holes'].append([5,y+9,3.6])
             s,n=bolt(u,x,y,h+10,h+1.4,key+str(j))
             removed.append(s)
@@ -450,6 +450,25 @@ def landing(u,board,e,x,y,rules):
                                access_direction=[0,0,1],drill_mm=rules['land_drill_mm']))
 
 
+    # Conductor end and underside fillet have finite extent. They are
+    # deliberately outside the copper/board proxy, counted within MAT046.
+    d=rules['land_diameter_mm']*.78
+    rec=round_at(x,y,z-2,d,2)
+    rec['union']=[round_at(d/2,d/2,2,rules['land_drill_mm']*.8,pcb['size'][2])]
+    insert(u,u['id']+'-solder-'+str(len(u['endpoints'])),rec,role='solder',parent="MAT046",
+           source="local deposited-solder and stripped-wire allowance, mass only from distributed ledger")
+
+
+def raw_lands(ends,start):
+    columns=[2,6]
+    counts=[0,0]
+    for e in ends:
+        group=0 if e['net'] in ('PACK_THERM','CELL_N','CELL_P') else 1
+        n=counts[group]
+        counts[group]+=1
+        yield [([9,23][group]+n%columns[group]*4),start+2+n//columns[group]*4]
+
+
 def check_layout(size,rects,margin,gap):
     fails=[]
     l,w=size
@@ -491,8 +510,16 @@ def equipment(name,group,width,parts,lib,ends,rules,provisional):
         contact(u,name,k,[x,y,9.99],[a,b,.02],"soldered body at board face")
         if k.startswith(('F','SW','J')):
             access(u,k+' service',[x,y,10+h],[a,b,22],operation='axial tool or plug approach, isolated cassette')
-    for i,e in enumerate(ends):
-        x,y=margin+(i%cols+.5)*pitch,start+(i//cols+.5)*pitch
+    positions=[(margin+(i%cols+.5)*pitch,start+(i//cols+.5)*pitch) for i in range(len(ends))]
+    if name=='PCB2':
+        positions=list(raw_lands(ends,start))
+        # Fin passes through a copper-free slot with 1.1 mm clearance
+        # on both faces. No fastener crosses the raw termination region.
+        u['instances'][name+'-tray']['union'].append(primitive([26,start+2,3],[2,8,16]))
+        u['instances'][name]['cuts']=[primitive([15.9,start-1.1,-.1],[4.2,10.2,1.8])]
+        u['interfaces'].append(dict(name="raw terminal insulation",barrier_x_mm=[17,19],raw_nets=["PACK_THERM","CELL_N","CELL_P"],
+                                    scope="local lands, copper-free slot. Remote trace routing remains unresolved."))
+    for i,(e,(x,y)) in enumerate(zip(ends,positions)):
         landing(u,name,e,x,y,rules)
         d=rules['land_diameter_mm']
         rects['wire'+str(i)]=[x-d/2,y-d/2,d,d]
@@ -540,7 +567,7 @@ def tower(u,key,x,y,top,seat,base_name=None):
     n=seat-9
     if n+2>top-1: raise ValueError("insufficient wall above nut")
     base.setdefault('cuts',[]).extend([round_at(a,b,seat-bz-11,3.6,12),
-                                        primitive([a-4.1,b-2.65,n-bz-.3],[7.2,5.3,2.3])])
+                                        primitive([a-4.1,b-2.6,n-bz-.3],[7.2,5.2,2.3])])
     return bolt(u,x,y,seat,n,key)
 
 
@@ -633,8 +660,8 @@ def pi(fps,ends,power,rules):
 def esp(fps,ends):
     u=station("PCB11","control")
     mount(u,"PCB11",[68,47],corners(68,47))
-    # Antenna projects beyond left edge. First centre x=0+8, last=61.34.
-    board=add(u,"MOD1",[0,8,21.4],[62.74,25.4,1.6],reference="MOD1",role="board",
+    # First header 1.27 mm from antenna end, last 8.13 mm from USB end.
+    board=add(u,"MOD1",[6.86,8,21.4],[62.74,25.4,1.6],reference="MOD1",role="board",
               source="Espressif v1.1 20220429 nominal XY, board thickness assumed")
     for key,y in [("J1410",9.27),("J1411",32.13)]:
         add(u,key,[6.07,y-1.55,10],[57.2,3.1,8.8],reference=key,role="connector",
@@ -646,21 +673,24 @@ def esp(fps,ends):
             add(u,key+f"-pin{i}",[x-.32,y-.32,7.23],[.64,.64,2.77],parent=key)
     # 42 lands run alongside the ESP, not under the radio or its mating pins.
     numbered(u,"PCB11",fps['PCB11'],ends,10,35,True)
-    add(u,"antenna",[-8,12,23],[8,18,3],parent="MOD1")
-    add(u,"RF-module",[0,12,23],[20,18,4],parent="MOD1")
-    add(u,"esp-logic",[21,13,23],[22,14,4],parent="MOD1")
+    add(u,"antenna",[-1.14,12,23],[8,18,3],parent="MOD1")
+    add(u,"RF-module",[6.86,12,23],[20,18,4],parent="MOD1")
+    add(u,"esp-logic",[28,13,23],[20,14,4],parent="MOD1")
     for i,key in enumerate(["J1401","J1402"]):
         y=11+i*11
-        add(u,key,[57,y,23],[7.5,8,4],reference=key,role='connector')
-        access(u,key+" unplug",[64.5,y,23],[25,8,5],operation="isolated service after detaching ESP")
+        add(u,key,[63.8,y,23],[7.5,8,4],reference=key,role='connector')
+        access(u,key+" unplug",[71.3,y,23],[25,8,5],operation="isolated service after detaching ESP")
     for y in [9,28]:
         add(u,"button"+str(y),[47,y,23],[5,4,4],parent="MOD1")
         access(u,"button"+str(y),[47,y,27],[5,4,14])
-    plate,screws=bridge(u,'esp-retainer',34,8,47,29)
+    plate,screws=bridge(u,'esp-retainer',61,8,47,29)
+    for sweep in u['sweeps'][:4]:
+        sweep['removed']=['esp-retainer',*screws]
+        sweep['operation']='unclamp ESP before removing base screws'
     # Foam pads press header-backed edges, leaving space above the logic.
     for y in [8,31.4]:
-        add(u,'esp-pad'+str(y),[32,y,23],[4,2,6],role='padding')
-    access(u,"antenna in air",[-23,0,21.4],[15,42,15])
+        add(u,'esp-pad'+str(y),[59,y,23],[4,2,6],role='padding')
+    access(u,"antenna in air",[-16.14,0,21.4],[15,42,15])
     u['layout']=dict(size_mm=[68,47],lead_footprint=fps['PCB11']['bounds'],routed=False,
                      antenna_keepout="No copper/metal under antenna extension, ensure 15 mm outside at integration")
     u['limitations'].append("Antenna extension, module/header seat, bow, USB and button heights, component coordinates and RF clearance are envelopes. Copper-free region required on module end. Verify delivered v1.1 geometry.")
@@ -855,17 +885,19 @@ def panel(name,group,l,w,hole):
 
 
 def stop(ends):
-    u=panel('stop','service',60,45,22.3)
+    u=panel('stop','service',60,45,22.5)
+    u['instances']['stop-panel']['cuts']=[primitive([28.35,32.5,-.1],[3.3,3.05,2.2])]
+    u['interfaces'].append(dict(name='A22E keyed opening',diameter_mm=22.5,width_mm=3.3,overall_mm=24.3,finish='22.3–22.7 bore, 3.2–3.4 slot, 24.1–24.5 overall, inspect supplied ring against key'))
     # Panel front z2. Catalog depth references the panel surface.
     insert(u,'SW701',round_at(0,0,2,40.8,32.8),reference='SW701',source="A22E-M separated contact assembly envelope")
     insert(u,'stop-neck',round_at(0,0,-5,22,7),parent='SW701')
-    insert(u,'stop-lockring',round_at(0,0,-5,30,5),holes=[[15,15,22]],parent='SW701')
-    add(u,'stop-latch',[-17.4,-17.4,-24],[34.8,34.8,19],parent='SW701')
+    insert(u,'stop-lockring',round_at(0,0,-5,30,5),union=[primitive([13.5,26,5],[3,1.8,1.5])],holes=[[15,15,22]],parent='SW701')
+    add(u,'stop-latch',[-17.4,-17.4,-22],[34.8,34.8,17],parent='SW701')
     for ref,side,k in [('SW701',-1,'A22-01'),('SW704',1,'SW704')]:
         x=side*8
-        add(u,k,[x-6,-17.4,-55.5],[12,34.8,31.5],reference='SW704' if side>0 else None,parent='SW701' if side<0 else None)
-        attach_ends(u,ends[ref],lambda pin,i:([x,(-1 if pin.endswith("1") else 1)*11,-55.5],[0,0,-1]))
-        for y in (-11,11):access(u,k+str(y)+' terminal driver',[x-3,y-3,-85.5],[6,6,30])
+        add(u,k,[x-6,-17.4,-53.5],[12,34.8,31.5],reference='SW704' if side>0 else None,parent='SW701' if side<0 else None)
+        attach_ends(u,ends[ref],lambda pin,i:([x,(-1 if pin.endswith("1") else 1)*11,-53.5],[0,0,-1]))
+        for y in (-11,11):access(u,k+str(y)+' terminal driver',[x-3,y-3,-83.5],[6,6,30])
     access(u,'actuator reach',[-22,-22,34.8],[44,44,35])
     u['limitations'].append("Panel lock hardware, antirotation key, terminal coordinates and individual block seating provisional. Panel to rear 54.7+0.8 and front 32+0.8. Treat separately from one-piece suffix.")
     return u
@@ -873,14 +905,24 @@ def stop(ends):
 
 def switch(ends):
     u=panel('pv-switch','service',32,25,6.35)
-    add(u,'SW1101',[-8,-8,-23],[16,16,23],reference='SW1101')
-    insert(u,'pv-neck',round_at(0,0,0,6,8),parent='SW1101')
-    insert(u,'pv-nut',round_at(0,0,2,11,2,'hex'),holes=[[5.5,5.5,6]],parent='SW1101')
-    add(u,'pv-lever',[-2,-2,8],[4,4,14],parent='SW1101')
-    attach_ends(u,ends,lambda pin,i:([0,0,-23],[0,0,-1]))
-    u["interfaces"].append(dict(name="J1102",xyz=[0,-4,-23],access_direction=[0,0,-1]))
-    access(u,'toggle actuation',[-10,-7,8],[20,14,23],['pv-lever'])
-    u['limitations'].append("C&K switch cutout, bushing, lock and lever travel are engineering allocations.")
+    u['instances']['pv-switch-panel']['holes'].append([9.9,12.5,2.39])
+    add(u,'SW1101',[-6.75,-6,-11.5],[13.5,12,9.5],reference='SW1101',
+        source="C&K 7201SYZQE 12.7 × 11.43 × 8.89 nominal, design envelope")
+    for x in [-2.5,2.5]:
+        for y in [-4,0,4]:
+            add(u,f'pv-lug-{x}-{y}',[x-.6,y-.8,-15.44],[1.2,1.6,3.94],parent='SW1101')
+    insert(u,'pv-neck',round_at(0,0,-2,6.35,8.89),parent='SW1101',source="Y bushing 1/4-40 UNS-2A")
+    for i,z in enumerate([-2,2.5]):
+        insert(u,'pv-nut'+str(i),round_at(0,0,z,11,1.5,'hex'),holes=[[5.5,5.5,6.35]],parent='SW1101',
+               source="included 1/4-40 UNS nut, assumed envelope")
+    insert(u,'pv-lockwasher',round_at(0,0,2,11,.5),holes=[[5.5,5.5,6.35]],parent='SW1101')
+    insert(u,'pv-lockring',round_at(0,0,-.5,14,.5),holes=[[7,7,6.35]],
+           union=[round_at(.9,7,.5,1.6,1.2)],parent='SW1101')
+    insert(u,'pv-lever',round_at(0,0,6.89,2.92,10.67),parent='SW1101')
+    attach_ends(u,ends,lambda pin,i:([-2.5,0,-15.44],[0,0,-1]))
+    u["interfaces"].append(dict(name="J1102",xyz=[-2.5,-4,-15.44],access_direction=[0,0,-1]))
+    access(u,'toggle actuation',[-10,-7,6.89],[20,14,23],['pv-lever'])
+    u['limitations'].append("C&K 7000 p6 1/4 inch panel bore 6.35 with 2.39 locking-ring hole at 6.10 pitch. Finish to part, verify bushing clearance, accessory thickness and lever travel. Access envelope bounds 25 degree tilt.")
     return u
 
 
@@ -968,10 +1010,14 @@ def local_cases(cfg,selection,baseline,parts,wires,assigned,ends,lib,gnss_src):
         members={j:parts[j] for j,board in assigned.items() if board==k and j!=k}
         units[k]=equipment(k,group,width,members,lib,ends[k],r,provisional)
     regulator(units['PCB6'])
+    for ref,h in [('L401',4),('L601',2.1)]:
+        units[assigned[ref]]['instances'][ref]['supplier_max_height_mm']=h
     units['PCB8']=bank(fp,ends['PCB8'],outside['TH301'],r)
     units['PCB9']=pi(fp,ends['PCB9'],outside['J1303'],r)
     units['PCB10']=splitter(fp,ends['PCB10'])
     units['PCB11']=esp(fp,ends['PCB11'])
+    for name in ('PCB8','PCB9','PCB10','PCB11'):
+        units[name]['layout'].update(special_layout(units[name],fp))
     units['GNSS']=gnss(gnss_src,outside['MOD2'])
     units['ESC']=esc(outside,provisional['ESC1'])
     units['stop']=stop(outside)
@@ -1048,6 +1094,8 @@ def design(root,case='nominal-selected'):
     units=local_cases(*data,load("sparkfun-native-mechanical-evidence.json"))
     ledger=crosswalk(baseline,units)
     stock=schedule(units,load('mechanical-followup-observations.json'))
+    stock['finishing']=cfg['finishing']
+    stock['nut_fit']=nut_fit(5.2,.05,.5,4.82,5)
     index=wirepoints(units)
     missing=[]
     cable=[]
@@ -1072,4 +1120,62 @@ def design(root,case='nominal-selected'):
         if 'layout' in u and not u['layout'].get('capacity_pass',True):audit['pass']=False
     return dict(case=case,revision=cfg['revision'],stations=units,coverage=audit,crosswalk=ledger,
                 wire_schedule=cable,footprints=lib,cut_schedule=stock,limitations=cfg['remaining'])
+
+
+def nut_fit(pocket,finish,raw,nut_min,nut_max):
+    """Opposed flats block a complete turn if narrower than the nut corners."""
+    across_min=nut_min/math.cos(math.pi/6)
+    return dict(raw_clearance_mm=pocket-2*raw-nut_max,
+                as_printed_pass=pocket-2*raw>nut_max and pocket+2*raw<across_min,
+                finished_clearance_mm=pocket-finish-nut_max,
+                minimum_nut_corner_span_mm=across_min,
+                finished_pass=pocket-finish>nut_max and pocket+finish<across_min,
+                limits="Sharp hex assumption. Gauge actual nut and reject spinning or rocking pockets. Chamfer, wear and torque untested.")
+
+
+def special_layout(u,fp):
+    """Audit the bank, fanout and splitter top-face land placement."""
+    board=u['id']
+    pcb=u['instances'][board]
+    bx,by,_=pcb['xyz']
+    size=pcb['size'][:2]
+    rects={}
+    lands={}
+    faults=[]
+    for ref,p in u['instances'].items():
+        if ref not in fp or ref in (board,"J1302"):continue
+        f=fp[ref]
+        a,b=fp_dims(f)
+        x,y,_=p['xyz']
+        if ref=='J1301':
+            mapping=lambda a,b:(8.37+b,25.23-a)
+        elif ref in ('J1410','J1411'):
+            mapping=lambda a,b:(8.13+b,(9.27 if ref=='J1410' else 32.13)-a)
+        else:
+            cx=x+p['size'][0]/2
+            cy=y+p['size'][1]/2
+            x0,y0,x1,y1=f['bounds']
+            mapping=lambda a,b,mx=(x0+x1)/2,my=(y0+y1)/2:(cx+a-mx,cy+b-my)
+        lands[ref]=[]
+        for pad in f['lands']:
+            x,y=mapping(*pad['xy'])
+            lands[ref].append([x,y])
+            if pad['drill'] and 'holes' in pcb:
+                expected=[x-bx,y-by,float(pad['drill'][0])]
+                if not any(math.dist(expected,t)<1e-5 for t in pcb['holes']):
+                    faults.append([ref,pad['number'],'missing bore'])
+        x0,y0=mapping(*f['bounds'][:2])
+        x1,y1=mapping(*f['bounds'][2:])
+        t=p.get('thermal_extra_mm',0)
+        rects[ref]=[min(x0,x1)-bx-t,min(y0,y1)-by-t,abs(x1-x0)+2*t,abs(y1-y0)+2*t]
+    for i,e in enumerate(u['endpoints']):
+        if 'land_diameter_mm' not in e:continue
+        x,y,_=e['xyz']
+        d=e['land_diameter_mm']
+        rects[f'wire{i}']=[x-bx-d/2,y-by-d/2,d,d]
+    for i,(x,y,d) in enumerate(pcb.get('holes',[])):
+        if d>=2.75:rects[f'mount{i}']=[x-2.25,y-2.25,4.5,4.5]
+    faults+=check_layout(size,rects,1,.5)
+    return dict(reservations=rects,lands=lands,failures=faults,margin_mm=1,gap_mm=.5,
+                capacity_pass=not faults,thermal_qualified=False,routed=False)
 

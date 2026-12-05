@@ -57,10 +57,26 @@ jobs:
         env:
           MECHANICAL_R2_REQUIRE_NATIVE: '1'
         run: python -m unittest discover -s tests -p 'test_mechanical_r2*.py' -v
+      - name: Execute an explicitly requested registered subassembly study
+        run: |
+          python - <<'PYRUN'
+          import json, subprocess
+          from pathlib import Path
+          protocol = json.loads(Path('configs/mechanical-r2/protocol.json').read_text())
+          request = protocol.get('subassembly_execution', {})
+          subject = subprocess.check_output(['git', 'log', '-1', '--format=%s'], text=True).strip()
+          if request.get('status') == 'frozen' and subject == request.get('execution_commit_subject'):
+              target = Path('results/mechanical-r2') / request['run_id']
+              subprocess.run(['python', '-m', 'experiments.mechanical_r2_subassembly_run', str(target)], check=True)
+          else:
+              print('No project execution requested by this exact commit; synthetic checks only.')
+          PYRUN
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: mechanical-r2-toolchain-${{ github.event.pull_request.head.sha || github.sha }}
-          path: .tools/mechanical-r2-runner/
+          path: |
+            .tools/mechanical-r2-runner/
+            results/mechanical-r2/
           if-no-files-found: error
           retention-days: 14
