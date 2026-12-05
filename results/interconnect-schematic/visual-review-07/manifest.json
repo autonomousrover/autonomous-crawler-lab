@@ -1,0 +1,71 @@
+{
+  "reviewed_utc": "2026-12-05T02:37:07.534532+00:00",
+  "tools": "Poppler 26.11.0 pdftoppm, Pillow 13.0.0",
+  "previous_review": "../visual-review-04/manifest.json",
+  "source_run": "../run-07/manifest.json",
+  "commands": [
+    "pdftoppm -png -scale-to 1000 results/interconnect-schematic/run-07/VARIANT/schematic.pdf TMP/sheet",
+    "pdftoppm -f 20 -l 20 -scale-to 4000 -png -singlefile results/interconnect-schematic/run-07/VARIANT/schematic.pdf TMP/fanout"
+  ],
+  "changed_from_run06": {
+    "harness": [
+      "sheet-20.png"
+    ],
+    "carrier": [
+      "sheet-20.png"
+    ]
+  },
+  "pdf_sha256": {
+    "harness": "2ece10c98dd7e47c29d5743191acf5a1cf98e137fa79d4c2d0707a81063ba98a",
+    "carrier": "6b2f656637d6f1b595074b484b38167661cd11a9709b4f34f14f51137dad3837"
+  },
+  "full_page_raster_sha256": {
+    "harness/sheet-01.png": "530797520608bdffed18846dd7672d7170a31045030908e9463d6b8f5c093ee2",
+    "harness/sheet-02.png": "3351f6d8f9fb76c426b72b48494e2776e08cf537d39f70b41f0e2c75b3c17d6a",
+    "harness/sheet-03.png": "831436ee40ba961c98609ef24da58ca8b77f2a93fe9809e907d149e4611f15cc",
+    "harness/sheet-04.png": "d9c19776011384eb09886e4e717d533c15ada48b1634c7364cdc4abdfa8daaaf",
+    "harness/sheet-05.png": "0586167ddafa4cc991a13002e68260fa3ace0d6cc04989c103074e10aec9995e",
+    "harness/sheet-06.png": "cb13c9cc880c014186d495d0eea653b7759668b9a97bf7ad4a474cc56ee3a1ac",
+    "harness/sheet-07.png": "e0820c8136050614d5aa2821e3b4e167ca0a0ae446fbc9bf5bb7d67757c9aaa8",
+    "harness/sheet-08.png": "b261c352275bde1d20fbea661c730959690566cc01090badb505722d29d2bf32",
+    "harness/sheet-09.png": "fcde5b2c6bc7f3dbe16e541edae83bef202e1f0e15bb7f7b2386121e12f34413",
+    "harness/sheet-10.png": "9bbf0b1917918546c09832db6ae2cc5cef69b0553a9985d3079da220b1da54d6",
+    "harness/sheet-11.png": "9c02e62e82eba2147bc9d4432f4820c89b07db8bd2bbe3b18b985a937e60b7dc",
+    "harness/sheet-12.png": "5ff7c81a44374d5438a68789b6a7b1cf6fa0badd371e1376567d7002c945410f",
+    "harness/sheet-13.png": "43027076dda0c035ff2e2f7927650e609683013fce0c629a95fabe60969655bf",
+    "harness/sheet-14.png": "b29ddc621b2c4f3d06b2ea8801cfc895290441cb412ab74f50935288069b08c9",
+    "harness/sheet-15.png": "865cc4beb0fc67bcc89a3df39b650f7d6d7c066463646e00b83cd0695a9d3fd8",
+    "harness/sheet-16.png": "59953f3b9e87399d9a72cb34fd0407eefa57189da9c68d0bb606504efba0ecc9",
+    "harness/sheet-17.png": "10bd786b32aaa9d6e00790652ddf1117e13f1c2e0283addfae4110d60cfd2794",
+    "harness/sheet-18.png": "512b1914dd95a8bf3f3ee9460b54a97066a9155abb0a6fe424558ffd6a801fa9",
+    "harness/sheet-19.png": "e576a0baf5b1429e0f19483b11f5eef6f44a011ab32ef2ac7bdc0f2a09af1363",
+    "harness/sheet-20.png": "55090cdde200f5342bc179edb872840239dc16ee01583634fa42c0a1087c7c68",
+    "carrier/sheet-01.png": "ebc67d29c15d75b66786b2dee238dde785b14685c4fb1a7a04af0c83cef2aab3",
+    "carrier/sheet-02.png": "3351f6d8f9fb76c426b72b48494e2776e08cf537d39f70b41f0e2c75b3c17d6a",
+    "carrier/sheet-03.png": "831436ee40ba961c98609ef24da58ca8b77f2a93fe9809e907d149e4611f15cc",
+    "carrier/sheet-04.png": "d9c19776011384eb09886e4e717d533c15ada48b1634c7364cdc4abdfa8daaaf",
+    "carrier/sheet-05.png": "0586167ddafa4cc991a13002e68260fa3ace0d6cc04989c103074e10aec9995e",
+    "carrier/sheet-06.png": "cb13c9cc880c014186d495d0eea653b7759668b9a97bf7ad4a474cc56ee3a1ac",
+    "carrier/sheet-07.png": "e0820c8136050614d5aa2821e3b4e167ca0a0ae446fbc9bf5bb7d67757c9aaa8",
+    "carrier/sheet-08.png": "b261c352275bde1d20fbea661c730959690566cc01090badb505722d29d2bf32",
+    "carrier/sheet-09.png": "fcde5b2c6bc7f3dbe16e541edae83bef202e1f0e15bb7f7b2386121e12f34413",
+    "carrier/sheet-10.png": "9bbf0b1917918546c09832db6ae2cc5cef69b0553a9985d3079da220b1da54d6",
+    "carrier/sheet-11.png": "9c02e62e82eba2147bc9d4432f4820c89b07db8bd2bbe3b18b985a937e60b7dc",
+    "carrier/sheet-12.png": "5ff7c81a44374d5438a68789b6a7b1cf6fa0badd371e1376567d7002c945410f",
+    "carrier/sheet-13.png": "43027076dda0c035ff2e2f7927650e609683013fce0c629a95fabe60969655bf",
+    "carrier/sheet-14.png": "b29ddc621b2c4f3d06b2ea8801cfc895290441cb412ab74f50935288069b08c9",
+    "carrier/sheet-15.png": "865cc4beb0fc67bcc89a3df39b650f7d6d7c066463646e00b83cd0695a9d3fd8",
+    "carrier/sheet-16.png": "59953f3b9e87399d9a72cb34fd0407eefa57189da9c68d0bb606504efba0ecc9",
+    "carrier/sheet-17.png": "10bd786b32aaa9d6e00790652ddf1117e13f1c2e0283addfae4110d60cfd2794",
+    "carrier/sheet-18.png": "6939eee93fd6b36edab8970f98abcc2d3c43460d17926e434a599f22edd4601e",
+    "carrier/sheet-19.png": "e576a0baf5b1429e0f19483b11f5eef6f44a011ab32ef2ac7bdc0f2a09af1363",
+    "carrier/sheet-20.png": "55090cdde200f5342bc179edb872840239dc16ee01583634fa42c0a1087c7c68"
+  },
+  "retained_sha256": {
+    "harness-fanout.png": "8773ace67864fc94573a17a9a0e4e577e212ee2d910525968333a17487525983",
+    "harness-page20.png": "1b02aed44cdb7df2980f357e6b0a4be285ada225235b96c48650aa687837b445",
+    "carrier-page20.png": "1b02aed44cdb7df2980f357e6b0a4be285ada225235b96c48650aa687837b445",
+    "carrier-fanout.png": "8773ace67864fc94573a17a9a0e4e577e212ee2d910525968333a17487525983"
+  },
+  "review_scope": "All forty pages rasterized. Thirty-eight were byte-identical to inspected run-06 images. Page 20 of each variant changed to show 42 solder lands. Checked page boundaries and enlarged fanout supply/return labels; no clipping observed. Stage publication screenshot is separately owned by integration."
+}

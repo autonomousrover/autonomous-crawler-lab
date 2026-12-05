@@ -1,5 +1,21 @@
 # Candidate electrical closure, stage 044
 
+## Run 07, corrected physical wiring candidate
+
+Both 20-page KiCad projects under `pcb/interconnect` have printable PDF/SVG, numbered pad and net comparisons, raw ERC, physical cut and mating schedules, service-source injection, BOMs and one/five-rover orders in `run-07`. Each covers 25 assemblies and 89 closures, with 170 functional conductor paths, 182 mating rows and 159 wire cuts. KiCad 10.0.8 reported three reviewed BQ25798 pin/flag conflicts per variant, one error and two warnings, and exited 5. No unexplained findings remained. The native field, net and NC checks matched 434 harness and 435 carrier references, 1,656 and 1,700 connected pins, and 123 intentional opens each. All 380 footprint assignments reconciled. The 110 covering tests passed.
+
+A dedicated 20 AWG feed connects F1102.2 to the Omron power contact and a separate 24 AWG feed connects F1102.2 to its sensing contact. Removing either cut in the physical model opens only its destination screw terminal. Both AON 5 V feed and return now run 115 mm on 20 AWG to the ESP fanout. Their lands are PCB11.36 and PCB11.35 respectively. The PV feed and return share a 12 V / 0.5 A envelope, and the 5 V compute shunt Kelvin conductors allow 5.25 V common mode. The J8.2/.4 mating rows identify live 5 V contacts. Each of the six fitted OEM cable splices appears in its cut row and has one billed 20 mm sleeve.
+
+With the stop released, R719 and the R720/R721 divider load the protected pack. R722 and R703 each draw 0.33 mA at 3.3 V. Absolute sensing loss is **0.244–0.428 Wh/day** across 6–8.4 V before regulator losses. Use the **0.218–0.402 Wh/day increment** only with an energy baseline that already includes R703 at 0.026136 Wh/day.
+
+| Complete material order or installed mass | Harness, low / nominal / high | Carrier, low / nominal / high |
+| --- | ---: | ---: |
+| One rover, USD | 994.20 / 1,223.12 / 1,910.74 | 1,001.71 / 1,237.38 / 1,945.25 |
+| Five rovers, USD | 3,877.12 / 4,527.58 / 6,479.82 | 3,814.62 / 4,465.83 / 6,420.32 |
+| Installed g per rover | 1,109.87 / 1,585.67 / 2,078.56 | 1,107.08 / 1,584.34 / 2,078.89 |
+
+The carrier adds $14.26 for a single material order and saves $61.75 for five. The nominal installed mass difference is 1.33 g within overlapping estimates. Separate crimp tooling costs $184.72 per fleet. Shipping, tax, tariff, labor and assembly remain unquoted. Single-donor/one-installed-pack accounting includes explicit off-vehicle spares. The Gens pack requires supervised charging outside the vehicle, so JP201 remains open. Actual connector fit, inductive interruption and stall current, reserve energy at temperature, the 9.94 s timeout and assembled mass remain qualification gates.
+
 ## Superseded candidate, run 06
 
 Independent re-review rejected its stop-terminal graph, branch limits, four-sleeve BOM and released-stop loss. The original measurements and estimates below are retained to show the correction.
