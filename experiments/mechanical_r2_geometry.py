@@ -1,6 +1,7 @@
 """Deterministic millimetre geometry checks for Mechanical R2."""
 
 from collections.abc import Sequence
+from fractions import Fraction
 import math
 from numbers import Real
 
@@ -44,6 +45,21 @@ def _bounds(box, name):
     return low, high
 
 
+def _expanded_axis(origin, length, tolerance):
+    origin = Fraction(origin)
+    lower = origin - tolerance
+    upper = origin + Fraction(length) + tolerance
+    low = _finite(lower, "expanded lower bound")
+    high = _finite(upper, "expanded upper bound")
+    if low >= high:
+        raise ValueError("expanded bounds must have distinct finite endpoints")
+    if low > lower:
+        low = math.nextafter(low, -math.inf)
+    if high < upper:
+        high = math.nextafter(high, math.inf)
+    return low, high
+
+
 def bounds_min_max(origin, size, tolerance_mm=0.0):
     """Return (lower, upper) XYZ corners, expanding each face by the tolerance."""
     origin = _dimensions(origin, 3, "origin")
@@ -51,8 +67,9 @@ def bounds_min_max(origin, size, tolerance_mm=0.0):
     tolerance = _nonnegative(tolerance_mm, "tolerance_mm")
     if any(length <= 0 for length in size):
         raise ValueError("size must have positive side lengths")
-    low = tuple(axis - tolerance for axis in origin)
-    high = tuple(axis + length + tolerance for axis, length in zip(origin, size))
+    tolerance = Fraction(tolerance)
+    axes = [_expanded_axis(axis, length, tolerance) for axis, length in zip(origin, size)]
+    low, high = zip(*axes)
     return _bounds((low, high), "expanded bounds")
 
 
@@ -78,7 +95,8 @@ def contains(outer, inner, margin_mm=0.0):
     inner_low, inner_high = _bounds(inner, "inner")
     margin = _nonnegative(margin_mm, "margin_mm")
     return all(
-        in_low - out_low >= margin and out_high - in_high >= margin
+        Fraction(in_low) - Fraction(out_low) >= margin
+        and Fraction(out_high) - Fraction(in_high) >= margin
         for out_low, out_high, in_low, in_high in zip(
             outer_low, outer_high, inner_low, inner_high
         )
@@ -109,8 +127,10 @@ def screw_stack(
     if any(screw <= 0 for screw in screws) or any(stack < 0 for stack in stacks):
         raise ValueError("screw lengths must be positive and stack thicknesses nonnegative")
 
-    engagement = tuple(max(0.0, screw - stack) for screw, stack in zip(screws, stacks))
-    tip_gap = _finite(spacer - engagement[0] - engagement[1], "opposing screw tip gap")
+    engagement = tuple(
+        max(0, Fraction(screw) - Fraction(stack)) for screw, stack in zip(screws, stacks)
+    )
+    tip_gap = Fraction(spacer) - sum(engagement)
     failures = []
     for end, penetration in enumerate(engagement, start=1):
         if penetration == 0 or penetration < minimum_engagement:
@@ -122,15 +142,32 @@ def screw_stack(
     elif tip_gap < minimum_gap:
         failures.append("insufficient_tip_gap")
     return {
-        "engagement_mm": engagement,
-        "tip_gap_mm": tip_gap,
+        "engagement_mm": tuple(map(float, engagement)),
+        "tip_gap_mm": _finite(tip_gap, "opposing screw tip gap"),
         "passed": not failures,
         "failures": tuple(failures),
     }
 
 
+def _segment_upper_bound(a, b):
+    squared = sum((Fraction(start) - Fraction(end)) ** 2 for start, end in zip(a, b))
+    if not squared:
+        raise ValueError("route segments must have positive length")
+
+    numerator = math.isqrt(squared.numerator)
+    denominator = math.isqrt(squared.denominator)
+    if numerator ** 2 == squared.numerator and denominator ** 2 == squared.denominator:
+        return Fraction(numerator, denominator)
+
+    # A norm can round inward. Check the squared length before accepting it as a bound.
+    upper = _finite(math.dist(a, b), "route segment length")
+    while Fraction(upper) ** 2 < squared:
+        upper = _finite(math.nextafter(upper, math.inf), "route segment length")
+    return Fraction(upper)
+
+
 def route_budget(points_mm, available_mm, slack_allowance_mm=0):
-    """Check a polyline's total Euclidean length plus its reserved cable slack."""
+    """Budget Euclidean segment lengths plus slack, bounding irrational lengths above."""
     available = _nonnegative(available_mm, "available_mm")
     slack = _nonnegative(slack_allowance_mm, "slack_allowance_mm")
     if not isinstance(points_mm, Sequence) or len(points_mm) < 2:
@@ -138,22 +175,12 @@ def route_budget(points_mm, available_mm, slack_allowance_mm=0):
     points = tuple(
         _dimensions(point, 3, f"points_mm[{index}]") for index, point in enumerate(points_mm)
     )
-    segments = [
-        _finite(math.dist(a, b), "route segment length")
-        for a, b in zip(points, points[1:])
-    ]
-    if any(length == 0 for length in segments):
-        raise ValueError("route segments must have positive length")
-    try:
-        path_length = math.fsum(segments)
-        required = math.fsum((*segments, slack))
-        # Sum the signed terms together so a small deficit survives cancellation.
-        remaining = math.fsum((available, -slack, *(-length for length in segments)))
-    except OverflowError:
-        raise ValueError("route budget lengths must be finite") from None
+    path_length = sum(_segment_upper_bound(a, b) for a, b in zip(points, points[1:]))
+    required = path_length + Fraction(slack)
+    remaining = Fraction(available) - required
     return {
-        "path_length_mm": path_length,
-        "required_mm": required,
-        "remaining_mm": remaining,
+        "path_length_mm": _finite(path_length, "route path length"),
+        "required_mm": _finite(required, "required cable length"),
+        "remaining_mm": _finite(remaining, "remaining cable length"),
         "passed": remaining >= 0,
     }

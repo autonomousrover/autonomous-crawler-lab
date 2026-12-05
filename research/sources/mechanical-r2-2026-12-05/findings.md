@@ -12,7 +12,7 @@ Use this newer population before the older solar-envelope allocations. Eleven eq
 
 ## Sizing findings
 
-- Battery upper body bounds are 97.8 × 33.8 × 19.6 mm before connectors and factory leads. Retain the 80 mm main and 65 mm balance leads.
+- Selected larger pack GEA352S60X6GT is 3500 mAh 2S, 106 × 35 × 22 mm nominal with 111 × 37 × 24 mm supplier upper body bounds before connectors, leads and padding. Retain its 120 mm main and 65 mm balance leads. The former 2200 mAh reference remains a comparison, with 97.8 × 33.8 × 19.6 mm upper bounds, 80 mm main and 65 mm balance leads. See [battery decision](battery-decision.md) for current prices, regional source conflicts and charging restrictions.
 - Each of the eight Eaton reserve cells needs a 10.5 mm maximum diameter and 31.5 mm body height, plus terminals, buses, insulation and vent clearance.
 - The SparkFun native Eagle source gives a 38.1 × 30.48 mm PCB with an SMA edge notch and four 3.302 mm mounting holes. The approximate 44.196 mm assembled length includes the SMA overhang. Hole centres and outline wires are retained in [native source extraction](sparkfun-native-mechanical-evidence.json).
 - Camera Module 3 Standard drawing RP-008153-DS-1 gives a 25 × 23.862 mm board, four 2.2 mm mounting holes and 11.3 mm depth. The central circular lens feature is not a fifth mounting hole.
@@ -27,7 +27,7 @@ Candidates are neither installed selections nor owned-stock claims.
 
 | MPN | Role | Vendor or product | Technical source |
 | --- | --- | --- | --- |
-| GEA222S60X76GT | retained one shared pack | [Part](https://www.genstattu.com/gens-ace-2200mah-2s-60c-7-4v-hardcase-g-tech-lipo-battery-pack-with-xt60-plug/) | [Reference](https://www.genstattu.com/gens-ace-2200mah-2s-60c-7-4v-hardcase-g-tech-lipo-battery-pack-with-xt60-plug/) |
+| GEA222S60X76GT | former 2200 mAh comparison pack | [Part](https://www.genstattu.com/gens-ace-2200mah-2s-60c-7-4v-hardcase-g-tech-lipo-battery-pack-with-xt60-plug/) | [Reference](https://www.genstattu.com/gens-ace-2200mah-2s-60c-7-4v-hardcase-g-tech-lipo-battery-pack-with-xt60-plug/) |
 | HV1030-2R7106-R | retained eight-cell reserve bank | [Part](https://www.eaton.com/gb/en-gb/skuPage.HV1030-2R7106-R.html) | [Reference](https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf) |
 | 1554VB2GY | commercial enclosure comparator, not selected | [Part](https://www.digikey.com/en/products/detail/hammond-manufacturing/1554VB2GY/6816976) | [Reference](https://www.hammfg.com/files/parts/pdf/1554VB2GY.pdf) |
 | 1554VAPL | compatible steel inner panel comparator, not selected | [Part](https://www.digikey.com/en/products/detail/hammond-manufacturing/1554VAPL/5189678) | [Reference](https://www.hammfg.com/files/parts/pdf/1554VAPL.pdf) |
@@ -49,8 +49,8 @@ The enclosure and camera PDFs were rendered and visually inspected using pdftopp
 
 The original Redcat Ascent-18 chassis remains unconfirmed. An enclosure airspace check cannot establish wheel clearance, payload capacity, mounting retention, cooling or ingress protection. Keep the latest pack-use and reserve-margin failures visible; earlier solar conclusions do not override them.
 
-The standard research CLI attempted stage registration and rolled back because the sparse checkout omits historical result artifacts required by global validation. No 047–050 registry nodes were created. They remain proposed stages in the design specification. Restore the required evidence before registering or publishing; do not disable validation or insert placeholder results. The existing GitHub Actions workflow uses complete checkouts for source/hash and research-build validation and is a possible validation environment after implementation is authorized.
+Initial registration failed because the sparse checkout lacked historical evidence. Restoring unchanged historical artifacts by hard link allowed the standard CLI to register stages 047–050 as planned; registry validation passed with 88 nodes and 132 edges. Registration is not execution. The pinned hosted native-CAD runtime has passed a synthetic STEP round-trip check; no R2 project fit case has run yet.
 
 Cloud-placeholder Git files in the original workspace return timeouts. Isolated source clones are now preserved under the Codex worktree directory. The clone-local commit-graph workaround did not change shared Git or MCP configuration. A failed task-owned fetch pack was removed after disk exhaustion; user files and historical evidence were left intact. Roughly 240 MB was available before this small source bundle was added.
 
-Next: obtain design approval, complete dimensional and manual coverage, register before new CAD/model execution, design the subassemblies, select the enclosure, verify whole-system fit and retention, then publish the evidence and refresh MCP through its maintainer workflow.
+The user approved the design on 2026-12-05 and explicitly directed use of larger batteries. Next: finish component dimensional coverage, freeze exact subassembly inputs, execute registered cases, select the enclosure, verify whole-system fit and retention, then publish evidence and refresh MCP through its maintainer workflow.

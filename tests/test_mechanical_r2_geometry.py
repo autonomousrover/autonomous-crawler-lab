@@ -19,6 +19,20 @@ class BoundsTests(unittest.TestCase):
         second = bounds_min_max((10.25, 0, 0), (10, 10, 10))
         self.assertEqual(overlap_mm3(first, second), 25)
 
+    def test_rounds_expanded_faces_outward_to_preserve_interference(self):
+        right = ((100, 0, 0), (200, 10, 10))
+        expanded = bounds_min_max((1e-15, 0, 0), (99.5, 10, 10), tolerance_mm=0.5)
+        self.assertGreater(overlap_mm3(expanded, right), 0)
+
+        left = ((-200, 0, 0), (-100, 10, 10))
+        expanded = bounds_min_max(
+            (-99.5, 0, 0), (10, 10, 10), tolerance_mm=0.500000000000001
+        )
+        self.assertGreater(overlap_mm3(expanded, left), 0)
+
+        exact = bounds_min_max((0, 0, 0), (99.5, 10, 10), tolerance_mm=0.5)
+        self.assertEqual(overlap_mm3(exact, right), 0)
+
     def test_rejects_invalid_origins_sizes_and_tolerances(self):
         for origin, size, tolerance in (
             ((0, 0), (1, 1, 1), 0),
@@ -74,6 +88,11 @@ class FitTests(unittest.TestCase):
         self.assertFalse(
             contains(self.outer, ([0.999999, 2, 3], [8, 8, 7]), margin_mm=1)
         )
+
+    def test_rejects_wall_margin_deficit_below_a_rounding_step(self):
+        outer = ((1e-16, 0, 0), (200, 200, 200))
+        inner = ((2, 2, 2), (100, 100, 100))
+        self.assertFalse(contains(outer, inner, margin_mm=2))
 
     def test_rejects_nonpositive_or_nonfinite_bounds(self):
         for invalid in (
@@ -147,6 +166,25 @@ class ScrewStackTests(unittest.TestCase):
             screw_stack(16.99999, 10, (10, 10), (2, 2), 8, 1)["passed"]
         )
 
+    def test_reports_engagement_deficit_below_a_rounding_step(self):
+        report = screw_stack(25, 10, (8, 8), (2.0000000000000004, 2), 6, 0)
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["failures"], ("end_1_insufficient_engagement",))
+
+    def test_reports_opposing_tip_gap_deficit_below_a_rounding_step(self):
+        stacks = (0.1, 0.8999999999999999)
+        report = screw_stack(25, 10, (10, 10), stacks, 1, 6)
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["failures"], ("insufficient_tip_gap",))
+
+        report = screw_stack(25, 18, (18, 8), stacks, 1, 0)
+        self.assertLess(report["tip_gap_mm"], 0)
+        self.assertEqual(report["failures"], ("opposing_tip_contact",))
+
+    def test_accepts_a_positive_thread_bottom_gap_below_a_rounding_step(self):
+        report = screw_stack(25, 10, (10, 8), (1e-20, 2), 1, 0)
+        self.assertTrue(report["passed"])
+
     def test_rejects_malformed_or_impossible_stack_dimensions(self):
         for args in (
             (0, 10, (10, 10), (2, 2), 4, 1),
@@ -186,6 +224,17 @@ class RouteBudgetTests(unittest.TestCase):
         report = route_budget([(0, 0, 0), (100, 0, 0)], 100, 1e-20)
         self.assertEqual(report["remaining_mm"], -1e-20)
         self.assertFalse(report["passed"])
+
+    def test_slightly_diagonal_segment_cannot_pass_an_axis_aligned_budget(self):
+        report = route_budget([(0, 0, 0), (100, 1e-7, 0)], 100)
+        self.assertFalse(report["passed"])
+        self.assertLess(report["remaining_mm"], 0)
+
+    def test_axis_aligned_segments_keep_exact_budget_after_cancellation(self):
+        points = [(1e-20, 0, 0), (100, 0, 0), (100, 1e-20, 0)]
+        report = route_budget(points, 100)
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["remaining_mm"], 0)
 
     def test_closed_service_loop_has_positive_length(self):
         report = route_budget([(0, 0, 0), (0, 3, 4), (0, 0, 0)], 10)
