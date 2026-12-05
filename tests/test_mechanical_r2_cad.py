@@ -170,7 +170,7 @@ class FinishingTests(unittest.TestCase):
     def test_cap_lands_use_both_original_drill_positions(self):
         fp=cad.footprint('(footprint "fixture" (pad "1" thru_hole circle (at 0 0) (size 1 1) (drill 0.8)) (pad "2" thru_hole circle (at 5 0) (size 1 1) (drill 0.8)))')
         u=cad.station('PCB8','reserve')
-        cad.add(u,'PCB8',[0,0,0],[30,20,1],reference='PCB8')
+        cad.add(u,'PCB8',[0,0,0],[30,20,1],reference='PCB8',holes=[[7.5,10,.8],[12.5,10,.8]])
         cad.add(u,'C301',[4.75,4.75,1],[10.5,10.5,31.5],reference='C301')
         d=cad.special_layout(u,{'C301':fp})
         self.assertEqual(d['lands']['C301'],[[7.5,10.0],[12.5,10.0]])
@@ -236,4 +236,105 @@ class MeshEncoding(unittest.TestCase):
                     self.assertTrue(all(0<=i<len(o['vertices']) for i in tri))
             for file in ('assembly.glb','assembly.step'):
                 self.assertGreater((output/'fixture'/file).stat().st_size,0)
+
+
+def mock_pi():
+    fp={k:{'bounds':[0,0,5,51]} for k in ['J1301','J1302']}
+    return cad.pi(fp,[],[],{})
+
+
+def mock_esp():
+    return cad.esp({"PCB11":{'bounds':[0,0,9,45],'lands':[]}},[])
+
+
+def mock_bank():
+    fp={k:{'bounds':[0,0,6,4]} for k in ['R310','R311','R312','R501','R503','R506']}
+    return cad.bank(fp,[],[],{})
+
+
+def mock_regulator():
+    u=cad.station('PCB6','control')
+    cad.mount(u,'PCB6',[60,42],cad.corners(60,42))
+    cad.add(u,'U706',[8,8,10],[37,23,15],reference='U706')
+    cad.regulator(u)
+    return u
+
+
+def mock_microfit():
+    es={k:[dict(pin=k+'.1')] for k in ['J1','J2']}
+    return cad.microfit('J1','J2','spine',es)
+
+
+class RetentionMetadata(unittest.TestCase):
+    def test_mated_exit_datums(self):
+        u=mock_microfit()
+        self.assertAlmostEqual(u['endpoints'][1]['xyz'][0]-u['endpoints'][0]['xyz'][0],24.77)
+        self.assertAlmostEqual(cad.bounds(u['instances']['J1'])[1][0]-cad.bounds(u['instances']['J1'])[0][0],14)
+        self.assertAlmostEqual(u['instances']['J2']['size'][0],16.89)
+
+    def test_regulator_has_five_terminal_lands_on_host(self):
+        u=mock_regulator()
+        p=u['instances']['U706']
+        self.assertEqual(p['size'],[17.78,17.78,8.89])
+        term=u['regulator_landing']['terminals']
+        self.assertEqual([e['name'] for e in term],['EN','VIN','GND','GND','VOUT'])
+        self.assertTrue(cad.regulator_audit(u)['pass'])
+        u['instances']['PCB6']['holes'].pop()
+        self.assertFalse(cad.regulator_audit(u)['pass'])
+
+    def test_service_lists_include_actual_required_movements(self):
+        pi=mock_pi()
+        self.assertIn('J1403 USB service',[s['name'] for s in pi['sweeps']])
+        for u,names in [(pi,['remove tail guard','lift Pi fanout']),
+                        (mock_esp(),['remove ESP bridge','lift ESP']),
+                        (mock_bank(),['lift bank collar'])]:
+            self.assertTrue(set(names)<={m['name'] for m in u['motions']})
+
+    def test_missing_all_bores_rejected(self):
+        fp=cad.footprint('(footprint "fixture" (pad "1" thru_hole circle (at 0 0) (size 1 1) (drill 0.8)))')
+        u=cad.station('PCB8','reserve')
+        cad.add(u,'PCB8',[0,0,0],[30,20,1],reference='PCB8')
+        cad.add(u,'C301',[5,5,1],[10,10,31.5],reference='C301')
+        self.assertFalse(cad.special_layout(u,{'C301':fp})['capacity_pass'])
+
+
+@unittest.skipUnless(NATIVE,"local runtime lacks build123d")
+class NativeCaptureAndMotion(unittest.TestCase):
+    def test_gap_and_deleted_keeper_fail_capture(self):
+        u=mock_microfit()
+        self.assertTrue(cad.inspect(u)['report']['bearing_pass'])
+        clip=u['instances']['J1-clip']
+        clip['xyz'][2]+=1
+        self.assertFalse(cad.inspect(u)['report']['bearing_pass'])
+        del u['instances']['J1-clip']
+        self.assertFalse(cad.inspect(u)['report']['bearing_pass'])
+
+    def test_regulator_and_esc_nominal_seats(self):
+        from collections import defaultdict
+        for u in [mock_regulator(),cad.esc(defaultdict(list),[27,20,16])]:
+            r=cad.inspect(u)['report']
+            self.assertTrue(r['local_intersection_pass'],r['collisions'])
+            self.assertTrue(r['bearing_pass'],r['bearings'])
+
+    def test_pack_and_cell_sensors_cannot_escape_but_removal_is_possible(self):
+        u=cad.cradle([60,25,22],[1,1,1])
+        cad.pad_sensor(u,'TH101',28,[])
+        for station,ref in [(u,'TH101'),(mock_bank(),'TH301')]:
+            r=cad.inspect(station)['report']
+            self.assertTrue(r['local_intersection_pass'],r['collisions'])
+            self.assertTrue(r['bearing_pass'],r['bearings'])
+            self.assertTrue(r['motion_pass'],r['motions'])
+            del station['instances'][ref+'-backing']
+            self.assertFalse(cad.inspect(station)['report']['bearing_pass'])
+
+    def test_staged_motion_fails_on_intermediate_blocker(self):
+        for u,key,where in [(mock_pi(),'lift Pi fanout',[28,39,33]),
+                            (mock_esp(),'lift ESP',[13,15,34]),
+                            (mock_bank(),'lift bank collar',[20,8,50])]:
+            before=cad.inspect(u)['report']
+            self.assertTrue(before['motion_pass'],before['motions'])
+            cad.add(u,'blocker',where,[1,1,.5])
+            r=cad.inspect(u)['report']
+            stage=next(m for m in r['motions'] if m['name']==key)
+            self.assertTrue(any(x['obstacle']=='blocker' for x in stage['failures']),stage)
 

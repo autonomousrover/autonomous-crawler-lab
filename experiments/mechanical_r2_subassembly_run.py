@@ -1,4 +1,4 @@
-"""Execute the committed stage-048 case only after its explicit input freeze."""
+"""Execute the committed local subassembly case only after its explicit input freeze."""
 from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
@@ -43,6 +43,66 @@ def preflight(root, protocol_path):
     return config,snapshot
 
 
+def recompute(design, config, baseline, components, executed=None):
+    """Reconcile independently supplied requirements with actual station contents.
+
+    For post-build verification, executed maps station IDs to lists of labels
+    read from the native assembly. Restrict the second audit to those solids.
+    """
+    from collections import Counter
+    from experiments import mechanical_r2_cad as cad
+    stations = design['stations']
+    required = set(config['stations']) | set(config['additional_stations'])
+    known = {r['reference'] for r in baseline}
+    assignments = cad.assignments({k:v for k,v in components.items() if k in known})
+    reqrefs = set(config['required_refs']) | assignments.keys()
+    mismatches = []
+    if executed is not None:
+        for key in set(stations) | set(executed):
+            expected = stations.get(key, {}).get('instances', {})
+            if Counter(expected.keys()) != Counter(executed.get(key, [])):
+                mismatches.append(key)
+        stations = {k:dict(stations[k],instances={n:p for n,p in stations[k]['instances'].items() if n in ids})
+                    for k,ids in executed.items() if k in stations}
+    audit = cad.coverage(stations, required, reqrefs)
+    ledger = cad.crosswalk(baseline, stations)
+    checks = {}
+    for key, field in (('required_motion','motions'), ('required_bearings','bearings'),('required_access','sweeps')):
+        checks[key] = {}
+        for s, operations in config.get(key,{}).items():
+            names = [e['name'] for e in stations.get(s,{}).get(field,[])]
+            missing = [name for name in operations if names.count(name)!=1]
+            if missing: checks[key][s]=missing
+    if 'PCB6' in required:
+        checks['missing_regulator_interface'] = not cad.regulator_audit(stations.get('PCB6',{}))['pass']
+    checks.update(
+        native_instance_mismatches=sorted(mismatches),
+        unexpected_stations=sorted(set(stations)-required),
+        unknown_refs=sorted({p['reference'] for s in stations.values() for p in s['instances'].values()
+                             if p['reference'] and p['reference'] not in known}),
+        identity_errors=[k for k,u in stations.items() if u['id']!=k or any(n!=p['id'] for n,p in u['instances'].items())],
+        misplaced=[k for k,s in assignments.items() if ledger[k]['instances'] and
+                   any(st!=s for st,_ in ledger[k]['instances'])],
+        unresolved=[k for k,v in ledger.items() if v['status']=='unresolved'],
+        quantities=[k for k,v in ledger.items() if v['status']=='native' and v['quantity']!=len(v['instances'])],
+        ledger_difference=sorted(k for k in set(ledger)|set(design.get('crosswalk',{}))
+                                 if ledger.get(k)!=design.get('crosswalk',{}).get(k)))
+    audit['pass'] = audit['pass'] and not any(checks.values())
+    return dict(audit, **checks, reference_count=len(ledger), station_count=len(stations),
+                statuses=dict(Counter(r['status'] for r in ledger.values())))
+
+
+def independent_inputs(root, config):
+    from experiments import mechanical_r2_cad as cad
+    paths = [cad.CFG/'assemblies.json', cad.SRC/'baseline-harness-bom.json', Path('configs/interconnect/model.json')]
+    required = [*paths, Path(config['placement_freeze_path'])]
+    missing = [p.as_posix() for p in required if p.as_posix() not in config['commit_required_paths']]
+    if missing: raise ValueError('Independent coverage inputs absent from freeze: '+str(missing))
+    settings, baseline, model = [json.loads((root/p).read_text()) for p in paths]
+    return settings, baseline, {p['reference']:p for p in model['components']}
+
+
+
 def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
     output=Path(output)
     require_fresh_output(output)
@@ -67,9 +127,21 @@ def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
         if design['case']!=config['case']:
             raise ValueError('Frozen placement case differs from the protocol')
         dump(output/'design.json',design)
-        if not design['coverage']['pass']:
-            raise RuntimeError('Independent reference/station coverage failed; see design.json')
+        requirements=independent_inputs(ROOT,config)
+        coverage=recompute(design,*requirements)
+        dump(output/'descriptor-coverage.json',coverage)
+        if not coverage['pass'] or not design['coverage']['pass']:
+            raise RuntimeError('Reference/station coverage failed; see descriptor-coverage.json')
         result=cad.build_subassemblies(design)
+        labels={k:[p.label for p in unit['assembly'].children] for k,unit in result['units'].items()}
+        coverage=recompute(design,*requirements,executed=labels)
+        shape_maps={k:list(unit['shapes']) for k,unit in result['units'].items()}
+        if {k:sorted(v) for k,v in labels.items()}!={k:sorted(v) for k,v in shape_maps.items()}:
+            coverage.update({'pass':False,'native_shape_map_differs':True})
+        dump(output/'native-coverage.json',coverage)
+        if not coverage['pass']:
+            raise RuntimeError('Native reference/station coverage failed; see native-coverage.json')
+        result['runtime_coverage']=coverage
         report=cad.export_subassemblies(result,output/'subassemblies')
         manifest['status']='executed'
         manifest['station_screen_pass']=report['station_screen_pass']

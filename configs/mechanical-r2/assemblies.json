@@ -1,6 +1,6 @@
 {
-  "revision": "R2-A",
-  "scope": "Stage 048 station local coordinates in mm. Derived placement from source lands and configuration. Open-air service with surrounding stations removed. Chassis placement, fasteners to frame and complete routing belong to 049.",
+  "revision": "R2-B",
+  "scope": "Stage 051 station local coordinates in mm. Derived placement from source lands and configuration. Open-air service with surrounding stations removed. Chassis placement, fasteners to frame and complete routing belong to 049.",
   "material": {
     "trays": "Fused filament PETG, nominally solid, model net geometry. Vector perforated FR4 excluded from tray stock.",
     "insulation": "Copper-free mounting rings and dielectric printed floors. Cover PETG screws with insulating boots where exposed to raw leads. No chassis return path.",
@@ -103,17 +103,12 @@
     "U706": [
       37,
       23,
-      12
+      15
     ],
     "ESC1": [
       27,
       20,
       16
-    ],
-    "junction_half": [
-      20,
-      12,
-      12
     ]
   },
   "remaining": [
@@ -206,7 +201,9 @@
     "CR1524",
     "CR1525",
     "CR1526",
-    "CR1527"
+    "CR1527",
+    "J1118",
+    "W1115"
   ],
   "finishing": {
     "status": "Mandatory proposed finishing dimensions and gauges. No fabrication or finishing capability established.",
@@ -219,5 +216,451 @@
       "kernel_volume_mm3": 1e-06,
       "aabb_overlap_mm": 1e-09
     }
-  }
+  },
+  "required_access": {
+    "PCB9": [
+      "J1403 USB service"
+    ]
+  },
+  "required_motion": {
+    "PCB9": [
+      "unplug Pi power",
+      "remove tail guard",
+      "lift Pi fanout",
+      "withdraw service plug"
+    ],
+    "PCB11": [
+      "remove ESP bridge",
+      "lift ESP"
+    ],
+    "PCB8": [
+      "TH301 pod withdrawal",
+      "lift bank collar"
+    ],
+    "battery": [
+      "TH101 pod withdrawal",
+      "TH201 pod withdrawal"
+    ],
+    "J1500": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1503": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1506": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1509": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1512": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1515": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1518": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1521": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1524": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1527": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1530": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1533": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1536": [
+      "remove yoke",
+      "lift mated pair"
+    ],
+    "J1539": [
+      "remove yoke",
+      "lift mated pair"
+    ]
+  },
+  "required_bearings": {
+    "battery": [
+      "TH101 sensing face",
+      "TH101 rear pad",
+      "TH101 closed back",
+      "TH101 left",
+      "TH101 right",
+      "TH101 roof",
+      "TH101 floor",
+      "TH101 pod seat",
+      "TH101 pod clamp",
+      "TH101 cap lock",
+      "TH101-joint0 throat",
+      "TH101-joint0 cap",
+      "TH101-joint1 throat",
+      "TH101-joint1 cap",
+      "TH201 sensing face",
+      "TH201 rear pad",
+      "TH201 closed back",
+      "TH201 left",
+      "TH201 right",
+      "TH201 roof",
+      "TH201 floor",
+      "TH201 pod seat",
+      "TH201 pod clamp",
+      "TH201 cap lock",
+      "TH201-joint0 throat",
+      "TH201-joint0 cap",
+      "TH201-joint1 throat",
+      "TH201-joint1 cap"
+    ],
+    "PCB8": [
+      "TH301 sensing face",
+      "TH301 rear pad",
+      "TH301 closed back",
+      "TH301 left",
+      "TH301 right",
+      "TH301 roof",
+      "TH301 floor",
+      "TH301 pod seat",
+      "TH301 pod clamp",
+      "TH301 cap lock",
+      "TH301-joint0 throat",
+      "TH301-joint0 cap",
+      "TH301-joint1 throat",
+      "TH301-joint1 cap"
+    ],
+    "PCB6": [
+      "U706 foot 0",
+      "U706 lip 0",
+      "U706 backing 0",
+      "U706 foot 1",
+      "U706 lip 1",
+      "U706 backing 1"
+    ],
+    "ESC": [
+      "ESC floor",
+      "ESC front",
+      "ESC front backing",
+      "ESC rear",
+      "ESC rear backing",
+      "ESC side-a",
+      "ESC side-a backing",
+      "ESC side-b",
+      "ESC side-b backing",
+      "ESC lid",
+      "ESC lid backing"
+    ],
+    "J1500": [
+      "housing shoulders",
+      "J1500 top",
+      "J1500 top backing",
+      "J1500 base",
+      "J1500 base backing",
+      "J1500 side0",
+      "J1500 side0 backing",
+      "J1500 side1",
+      "J1500 side1 backing",
+      "J1501 top",
+      "J1501 top backing",
+      "J1501 base",
+      "J1501 base backing",
+      "J1501 side0",
+      "J1501 side0 backing",
+      "J1501 side1",
+      "J1501 side1 backing",
+      "J1500 end",
+      "J1501 end"
+    ],
+    "J1503": [
+      "housing shoulders",
+      "J1503 top",
+      "J1503 top backing",
+      "J1503 base",
+      "J1503 base backing",
+      "J1503 side0",
+      "J1503 side0 backing",
+      "J1503 side1",
+      "J1503 side1 backing",
+      "J1504 top",
+      "J1504 top backing",
+      "J1504 base",
+      "J1504 base backing",
+      "J1504 side0",
+      "J1504 side0 backing",
+      "J1504 side1",
+      "J1504 side1 backing",
+      "J1503 end",
+      "J1504 end"
+    ],
+    "J1506": [
+      "housing shoulders",
+      "J1506 top",
+      "J1506 top backing",
+      "J1506 base",
+      "J1506 base backing",
+      "J1506 side0",
+      "J1506 side0 backing",
+      "J1506 side1",
+      "J1506 side1 backing",
+      "J1507 top",
+      "J1507 top backing",
+      "J1507 base",
+      "J1507 base backing",
+      "J1507 side0",
+      "J1507 side0 backing",
+      "J1507 side1",
+      "J1507 side1 backing",
+      "J1506 end",
+      "J1507 end"
+    ],
+    "J1509": [
+      "housing shoulders",
+      "J1509 top",
+      "J1509 top backing",
+      "J1509 base",
+      "J1509 base backing",
+      "J1509 side0",
+      "J1509 side0 backing",
+      "J1509 side1",
+      "J1509 side1 backing",
+      "J1510 top",
+      "J1510 top backing",
+      "J1510 base",
+      "J1510 base backing",
+      "J1510 side0",
+      "J1510 side0 backing",
+      "J1510 side1",
+      "J1510 side1 backing",
+      "J1509 end",
+      "J1510 end"
+    ],
+    "J1512": [
+      "housing shoulders",
+      "J1512 top",
+      "J1512 top backing",
+      "J1512 base",
+      "J1512 base backing",
+      "J1512 side0",
+      "J1512 side0 backing",
+      "J1512 side1",
+      "J1512 side1 backing",
+      "J1513 top",
+      "J1513 top backing",
+      "J1513 base",
+      "J1513 base backing",
+      "J1513 side0",
+      "J1513 side0 backing",
+      "J1513 side1",
+      "J1513 side1 backing",
+      "J1512 end",
+      "J1513 end"
+    ],
+    "J1515": [
+      "housing shoulders",
+      "J1515 top",
+      "J1515 top backing",
+      "J1515 base",
+      "J1515 base backing",
+      "J1515 side0",
+      "J1515 side0 backing",
+      "J1515 side1",
+      "J1515 side1 backing",
+      "J1516 top",
+      "J1516 top backing",
+      "J1516 base",
+      "J1516 base backing",
+      "J1516 side0",
+      "J1516 side0 backing",
+      "J1516 side1",
+      "J1516 side1 backing",
+      "J1515 end",
+      "J1516 end"
+    ],
+    "J1518": [
+      "housing shoulders",
+      "J1518 top",
+      "J1518 top backing",
+      "J1518 base",
+      "J1518 base backing",
+      "J1518 side0",
+      "J1518 side0 backing",
+      "J1518 side1",
+      "J1518 side1 backing",
+      "J1519 top",
+      "J1519 top backing",
+      "J1519 base",
+      "J1519 base backing",
+      "J1519 side0",
+      "J1519 side0 backing",
+      "J1519 side1",
+      "J1519 side1 backing",
+      "J1518 end",
+      "J1519 end"
+    ],
+    "J1521": [
+      "housing shoulders",
+      "J1521 top",
+      "J1521 top backing",
+      "J1521 base",
+      "J1521 base backing",
+      "J1521 side0",
+      "J1521 side0 backing",
+      "J1521 side1",
+      "J1521 side1 backing",
+      "J1522 top",
+      "J1522 top backing",
+      "J1522 base",
+      "J1522 base backing",
+      "J1522 side0",
+      "J1522 side0 backing",
+      "J1522 side1",
+      "J1522 side1 backing",
+      "J1521 end",
+      "J1522 end"
+    ],
+    "J1524": [
+      "housing shoulders",
+      "J1524 top",
+      "J1524 top backing",
+      "J1524 base",
+      "J1524 base backing",
+      "J1524 side0",
+      "J1524 side0 backing",
+      "J1524 side1",
+      "J1524 side1 backing",
+      "J1525 top",
+      "J1525 top backing",
+      "J1525 base",
+      "J1525 base backing",
+      "J1525 side0",
+      "J1525 side0 backing",
+      "J1525 side1",
+      "J1525 side1 backing",
+      "J1524 end",
+      "J1525 end"
+    ],
+    "J1527": [
+      "housing shoulders",
+      "J1527 top",
+      "J1527 top backing",
+      "J1527 base",
+      "J1527 base backing",
+      "J1527 side0",
+      "J1527 side0 backing",
+      "J1527 side1",
+      "J1527 side1 backing",
+      "J1528 top",
+      "J1528 top backing",
+      "J1528 base",
+      "J1528 base backing",
+      "J1528 side0",
+      "J1528 side0 backing",
+      "J1528 side1",
+      "J1528 side1 backing",
+      "J1527 end",
+      "J1528 end"
+    ],
+    "J1530": [
+      "housing shoulders",
+      "J1530 top",
+      "J1530 top backing",
+      "J1530 base",
+      "J1530 base backing",
+      "J1530 side0",
+      "J1530 side0 backing",
+      "J1530 side1",
+      "J1530 side1 backing",
+      "J1531 top",
+      "J1531 top backing",
+      "J1531 base",
+      "J1531 base backing",
+      "J1531 side0",
+      "J1531 side0 backing",
+      "J1531 side1",
+      "J1531 side1 backing",
+      "J1530 end",
+      "J1531 end"
+    ],
+    "J1533": [
+      "housing shoulders",
+      "J1533 top",
+      "J1533 top backing",
+      "J1533 base",
+      "J1533 base backing",
+      "J1533 side0",
+      "J1533 side0 backing",
+      "J1533 side1",
+      "J1533 side1 backing",
+      "J1534 top",
+      "J1534 top backing",
+      "J1534 base",
+      "J1534 base backing",
+      "J1534 side0",
+      "J1534 side0 backing",
+      "J1534 side1",
+      "J1534 side1 backing",
+      "J1533 end",
+      "J1534 end"
+    ],
+    "J1536": [
+      "housing shoulders",
+      "J1536 top",
+      "J1536 top backing",
+      "J1536 base",
+      "J1536 base backing",
+      "J1536 side0",
+      "J1536 side0 backing",
+      "J1536 side1",
+      "J1536 side1 backing",
+      "J1537 top",
+      "J1537 top backing",
+      "J1537 base",
+      "J1537 base backing",
+      "J1537 side0",
+      "J1537 side0 backing",
+      "J1537 side1",
+      "J1537 side1 backing",
+      "J1536 end",
+      "J1537 end"
+    ],
+    "J1539": [
+      "housing shoulders",
+      "J1539 top",
+      "J1539 top backing",
+      "J1539 base",
+      "J1539 base backing",
+      "J1539 side0",
+      "J1539 side0 backing",
+      "J1539 side1",
+      "J1539 side1 backing",
+      "J1540 top",
+      "J1540 top backing",
+      "J1540 base",
+      "J1540 base backing",
+      "J1540 side0",
+      "J1540 side0 backing",
+      "J1540 side1",
+      "J1540 side1 backing",
+      "J1539 end",
+      "J1540 end"
+    ]
+  },
+  "motion_scope": "Native translations sampled at no more than 0.5 mm spacing. Prior operations and target/obstacle pairs are named. Between-sample collisions and external wiring are outside this test. AABB broad phase covers continuous travel.",
+  "bearing_scope": "Gap \u22641e\u22126 mm at each named interface and a 0.05 mm directed perturbation into its stop must create >1e\u22126 mm\u00b3 common volume. Geometric obstruction only. Fitted liners, preload and delivered profiles require verification."
 }

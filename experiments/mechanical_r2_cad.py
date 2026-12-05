@@ -1,4 +1,4 @@
-"""Stage 048. Deterministic station-local design in mm, native execution opt-in.
+"""Stage 051. Deterministic station-local design in mm, native execution opt-in.
 
 No project cases at import. All rectangular descriptors use the minimum corner.
 Cut and union primitive coordinates are offsets from the base primitive minimum.
@@ -337,10 +337,14 @@ def inspect(u):
     net={k:dict(volume_mm3=float(p.volume),com_mm=list(p.center()),bounds_mm=bb[k]) for k,p in shapes.items()}
     assembly=b.Compound(children=list(shapes.values()))
     assembly.label=u['id']
-    report=dict(station=u['id'],pair_count=len(shapes)*(len(shapes)-1)//2,native_pair_count=tested,
+    bearings=test_bearings(u,shapes)
+    probes={k:native(p) for k,p in u.get('service_tools',{}).items()}
+    motions=check_motions(u,dict(shapes,**probes),dict(bb,**{k:bounds(v) for k,v in u.get('service_tools',{}).items()}))
+    report=dict(bearings=bearings,bearing_pass=all(v['pass'] for v in bearings),
+                motions=motions,motion_pass=all(v['pass'] for v in motions),station=u['id'],pair_count=len(shapes)*(len(shapes)-1)//2,native_pair_count=tested,
                 solids=net,invalid=invalid,collisions=collisions,allowed= intentional,
                 local_intersection_pass=not invalid and not collisions,
-                service=checks,service_pass=all(not c['obstacles'] for c in checks),
+                service=checks,service_pass=all(not c['obstacles'] for c in checks) and all(m['pass'] for m in motions),
                 fasteners_pass=all(m['pass_engagement'] for m in u['mounts']),
                 bounds_mm=envelope(u),service_bounds_mm=envelope(u,True),
                 physical_acceptance=False,limitations=u['limitations'])
@@ -350,31 +354,6 @@ def inspect(u):
 def build_subassemblies(design):
     units={k:inspect(u) for k,u in design['stations'].items()}
     return dict(design=design,units=units)
-
-
-def drawing(u):
-    """Plan of the station envelope, component keepouts, bores and wire lands."""
-    from xml.sax.saxutils import escape
-    lo,hi=envelope(u)
-    l,w,h=[b-a for a,b in zip(lo,hi)]
-    size=max(l,95)
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{lo[0]-5} {lo[1]-16} {size+10} {w+25}" role="img">',
-         f'<title>{escape(u["id"])} station footprint</title>',
-         f'<rect x="{lo[0]-5}" y="{lo[1]-16}" width="{size+10}" height="{w+25}" fill="#f4f2ec"/>',
-         f'<g font-family="sans-serif" fill="#13273b"><text x="{lo[0]}" y="{lo[1]-8}" font-size="4">{escape(u["id"])}  /  {l:.1f} × {w:.1f} × {h:.1f} mm</text>',
-         f'<text x="{lo[0]}" y="{lo[1]-3}" font-size="2.4">Plan envelopes · local +x right, +y down · hover for ID</text></g>']
-    for k,p in sorted(u['instances'].items(),key=lambda item:item[1]['xyz'][2]):
-        x,y,_=p['xyz']
-        a,c,_=p['size']
-        fill=dict(printed='#6089af',board='#418a77',fastener='#c4c5cf',connector='#d79c50').get(p['role'],'#233343')
-        out.append(f'<g><title>{escape(k)}</title><rect x="{x}" y="{y}" width="{a}" height="{c}" fill="{fill}"/>')
-        for dx,dy,d in p.get('holes',[]):
-            out.append(f'<circle cx="{x+dx}" cy="{y+dy}" r="{d/2}" fill="#faf5ea"/>')
-        if a>4 and c>2 and p['reference']:
-            label=escape(k)
-            out.append(f'<text x="{x+a/2}" y="{y+c/2}" font-family="sans-serif" font-size="{min(c*.4,a/len(k)*1.25,2.7)}" text-anchor="middle" fill="white">{label}</text>')
-        out.append('</g>')
-    return ''.join(out)+'</svg>'
 
 
 def encode_mesh(payload):
@@ -433,16 +412,19 @@ def export_subassemblies(result,path):
                 if not b.export_step(s,dest/f'{k}.step'):raise ValueError(k)
                 if u['instances'][k]['role']=='printed':
                     if not b.export_stl(s,dest/f'{k}.stl',tolerance=.12,angular_tolerance=.35):raise ValueError(k)
-        (dest/'mesh.json.gz').write_bytes(encode_mesh(station_mesh(u, unit['shapes'])))
+        mesh=station_mesh(u,unit['shapes'])
+        (dest/'mesh.json.gz').write_bytes(encode_mesh(mesh))
         if not b.export_gltf(unit['assembly'],dest/'assembly.glb',binary=True,
                              linear_deflection=.12,angular_deflection=.35):raise ValueError(name)
-        (dest/'plan.svg').write_text(drawing(u))
+        (dest/'plan.svg').write_text(projected_plan(u,mesh))
         dump(dest/'report.json',r)
         reports[name]={k:v for k,v in r.items() if k not in ('solids','service')}
-    coverage_report=result['design'].get('coverage')
+    coverage_report=dict(result['design'].get('coverage') or {})
+    if 'runtime_coverage' in result:
+        coverage_report.update(result['runtime_coverage'])
     report=dict(stations=reports,coverage=coverage_report,
                 station_screen_pass=bool(reports and (coverage_report or {}).get('pass') and
-                    all(all(r[key] for key in ('roundtrip_pass','local_intersection_pass','service_pass','fasteners_pass')) for r in reports.values())),
+                    all(all(r[key] for key in ('roundtrip_pass','local_intersection_pass','service_pass','fasteners_pass','bearing_pass','motion_pass')) for r in reports.values())),
                 limitations=result['design'].get('limitations',[]),physical_acceptance=False)
     dump(path/'report.json',report)
     return report
@@ -681,6 +663,15 @@ def pi(fps,ends,power,rules):
     add(u,"CSI-port",[61,6,10],[4,18,4],parent="MOD3",role="connector")
     access(u,"CSI latch",[65,6,10],[20,15,6])
     u['interfaces'].append(dict(name="W1301",xyz=[65,15,12],access_direction=[1,0,0],length_mm=500))
+    motion(u,"unplug Pi power",["J1303"],[0,-24,0])
+    motion(u,"remove tail guard",["tail-shroud"],[0,0,22],["fanout0-screw","fanout1-screw"],["unplug Pi power"])
+    fanout=[k for k in u["instances"] if k=="PCB9" or k.startswith(("J1301","PCB9-solder"))]
+    motion(u,"lift Pi fanout",fanout,[0,0,20],prereq=["remove tail guard"],
+           allowed=[["J1301",f"J1302-mate{i+1}"] for i in range(40)])
+    # Virtual tool exists for this operation only, not an installed accessory.
+    u['service_tools']={'USB-service-plug':primitive([36.4,-17,10],[10,16,5])}
+    motion(u,"withdraw service plug",["USB-service-plug"],[0,-22,0],prereq=["lift Pi fanout"])
+    access(u,"J1403 USB service",[36.4,-39,10],[10,38,5],['J1303'],operation="isolated Pi, after removing PWR IN, CSI and fanout")
     access(u,"thermal headroom",[19,8,15],[31,13,5])
     u['layout']=dict(size_mm=board['size'][:2],header_footprints={k:fps[k]['bounds'] for k in ('J1301','J1302')},
                       pitch_mm=2.54,tail_max_mm=tail,routed=False)
@@ -702,6 +693,9 @@ def esp(fps,ends):
             x=8.13+i*2.54
             u['instances']['PCB11']['holes'].append([x,y,1.0])
             add(u,key+f"-pin{i}",[x-.32,y-.32,7.23],[.64,.64,2.77],parent=key)
+            pin=f"MOD1-mate-{key}-{i}"
+            add(u,pin,[x-.32,y-.32,13],[.64,.64,5.8],parent="MOD1",socket=key)
+            contact(u,pin,key,[x-.32,y-.32,13],[.64,.64,5.8],"ESP header engagement, assumed insertion length")
     # 42 lands run alongside the ESP, not under the radio or its mating pins.
     numbered(u,"PCB11",fps['PCB11'],ends,10,35,True)
     add(u,"antenna",[-1.14,12,23],[8,18,3],parent="MOD1")
@@ -721,6 +715,10 @@ def esp(fps,ends):
     # Foam pads press header-backed edges, leaving space above the logic.
     for y in [8,31.4]:
         add(u,'esp-pad'+str(y),[59,y,23],[4,2,6],role='padding')
+    motion(u,"remove ESP bridge",['esp-retainer','esp-pad8','esp-pad31.4'],[0,0,21],screws)
+    esp_parts=[k for k,v in u['instances'].items() if v.get('parent')=='MOD1' or k in ('MOD1','J1401','J1402')]
+    mates=[[k,v['socket']] for k,v in u['instances'].items() if 'socket' in v]
+    motion(u,'lift ESP',esp_parts,[0,0,19],prereq=['remove ESP bridge'],allowed=mates)
     access(u,"antenna in air",[-16.14,0,21.4],[15,42,15])
     u['layout']=dict(size_mm=[68,47],lead_footprint=fps['PCB11']['bounds'],routed=False,
                      antenna_keepout="No copper/metal under antenna extension, ensure 15 mm outside at integration")
@@ -796,10 +794,11 @@ def bank(fps,ends,therm,rules):
     for i in range(8):
         x,y=14+(i%4)*14,14+(i//4)*14
         insert(u,f"cell-sleeve{i}",round_at(x,y,12,11.5,5),holes=[[5.75,5.75,10.5]],role="padding")
-    # Sensor is supported against one cell, its pair exits via cheek slot.
-    high['cuts'].append(primitive([55.9,5,-18],[2.2,4,6]))
-    add(u,'TH301',[61.25,12.5,22],[3.75,3,4],reference='TH301')
-    attach_ends(u,therm,lambda pin,i:([65,13+i*2,24],[1,0,0]))
+    high['cuts'].append(primitive([28-7-4.25,-2.1,20-39-.25],[8.5,2.2,6.9]))
+    thermistor_pod(u,"TH301",28,8.75,22,"C302",therm)
+    motion(u,'lift bank collar',['upper-collar'],[0,0,40],
+           [f'bank-cap{i}{j}-screw' for i in range(2) for j in range(2)],
+           prereq=['TH301 pod withdrawal'])
     for i,ref in enumerate(['R310','R311','R312','R501','R503','R506']):
         a,b=fp_dims(fps[ref])
         add(u,ref,[69+(i//3)*14,9+(i%3)*10,10],[a,b,3],reference=ref,thermal_extra_mm=1.5)
@@ -841,16 +840,6 @@ def splitter(fps,ends):
     return u
 
 
-def pad_sensor(u,ref,x,ends):
-    # Recessed into one side pad and wall against the outer pack wrap.
-    pad=u['instances']['left-pad']
-    pad.setdefault('cuts',[]).append(primitive([x-5,-.1,8],[6,2.2,6]))
-    tray=u['instances']['battery-tray']
-    tray['cuts'].append(primitive([x,-.1,13],[6,3.2,6]))
-    add(u,ref,[x+.5,1,13.5],[5,4,5],reference=ref)
-    attach_ends(u,ends,lambda pin,i:([x+1.5+i*2,1,16],[0,-1,0]))
-
-
 def carrier(name,group,l,w):
     u=station(name,group)
     p=add(u,name+'-tray',[-9,-2,0],[l+18,w+4,3],role="printed",union=[],cuts=[])
@@ -865,23 +854,6 @@ def walls(u,l,w,h):
     # Short shoulders at both ends locate longitudinally below lead exits.
     for x,y,a,b,c in [(-2,0,2,w,2),(l,0,2,w,2),(0,-2,l,2,h),(0,w,l,2,h)]:
         tray["union"].append(primitive([x+9,y+2,3],[a,b,c]))
-
-
-def esc(ends,body):
-    l,w,h=body
-    u=carrier("ESC","drive",l,w)
-    walls(u,l,w,4)
-    add(u,'ESC1',[0,0,3],body,reference='ESC1',source='INJORA MB100-G2 nominal 25.2 × 18.3 × 14 + assumed allowance')
-    plate,s=bridge(u,'esc-bridge',l*.5,8,w,3+h)
-    for i,(port,mate) in enumerate([('J1110','J1111'),('J1112','J1113'),('J1115','ESC-rx-mate')]):
-        y=1+i*6.5
-        add(u,port,[0,y,3+h],[6,5,3],reference=port,role="connector")
-        add(u,mate,[0,y,6+h],[6,5,8],reference=mate if i<2 else None,role='connector')
-        if i<2:attach_ends(u,ends[mate],lambda pin,j:([1+j*3,y+2.5,14+h],[0,0,1]))
-        else:u['interfaces'].append(dict(name="W1115",xyz=[3,y+2.5,14+h],access_direction=[0,0,1]))
-        access(u,port+' unplug',[0,y,14+h],[6,5,16])
-    u['limitations'].append("Delivered cable orientation, connector position/size and coupling need confirmation. Retainer uses upper body bearing and requires thermal assessment.")
-    return u
 
 
 def junction(name,second,group,half,ends):
@@ -976,26 +948,6 @@ def crimps(u,housing,ref,count,reverse):
             if housing in sweep['removed']:sweep['removed'].append(k)
 
 
-def regulator(u):
-    p=u['instances']['U706']
-    x,y,z=p['xyz']
-    p['xyz']=[x+9,y+2,z]
-    p['size']=[18.8,18.8,10]
-    p['source']="Pololu 2850 17.78 × 17.78 × 8.89; positive sizing allowances, excludes optional headers"
-    # Insulating bridge clamps the body to PCB6, with locating lips.
-    frame=add(u,'regulator-frame',[x,y,z],[36.8,22.8,10],role='printed',
-              cuts=[primitive([9,2,-.1],[18.8,18.8,10.2])],
-              union=[primitive([0,8,10],[36.8,6,2])])
-    for i,a in enumerate([x+4,x+32.8]):
-        frame['cuts'].append(round_at(a-x,11,-.1,3.6,12.2))
-        u["instances"]["PCB6"]["holes"].append([a,y+11,2.9])
-        bolt(u,a,y+11,z+12,6.4,'regulator'+str(i),16)
-    # Windows expose wire pads. Exact hardware pin positions still pending.
-    for v in [0,20.8]:
-        frame['cuts'].append(primitive([10,v-.1,2],[16,2.2,8.1]))
-    u['limitations'].append("Pololu edge frame avoids its 2.1844 mm M2 bores. Actual allowable pressure and terminal positions require inspection.")
-
-
 def crosswalk(baseline,units):
     placed=defaultdict(list)
     for station_id,u in units.items():
@@ -1024,7 +976,7 @@ def crosswalk(baseline,units):
                       included_in=parent,instances=instances)
         if ref in replacements:out[ref]['replacement']=replacements[ref]
         if ref=='BT1':out[ref]['replacement']='GEA352S60X6GT'
-        if ref.startswith('PCB'):out[ref]['replacement']='R2-A-'+ref
+        if ref.startswith('PCB'):out[ref]['replacement']='R2-B-'+ref
         if ref=='W1115':out[ref]['boundary']='receiver mate at PCB10 only, cable route in 049'
     return out
 
@@ -1041,6 +993,7 @@ def local_cases(cfg,selection,baseline,parts,wires,assigned,ends,lib,gnss_src):
         members={j:parts[j] for j,board in assigned.items() if board==k and j!=k}
         units[k]=equipment(k,group,width,members,lib,ends[k],r,provisional)
     regulator(units['PCB6'])
+    units['PCB6']['layout']['capacity_pass'] &= regulator_audit(units['PCB6'])['pass']
     for ref,h in [('L401',4),('L601',2.1)]:
         units[assigned[ref]]['instances'][ref]['supplier_max_height_mm']=h
     units['PCB8']=bank(fp,ends['PCB8'],outside['TH301'],r)
@@ -1077,10 +1030,10 @@ def local_cases(cfg,selection,baseline,parts,wires,assigned,ends,lib,gnss_src):
     for i in range(14):
         a='J'+str(1500+3*i)
         b='J'+str(1501+3*i)
-        v=junction(a,b,"harness-spine" if i<13 else "isolated-pack-sense",provisional['junction_half'],outside)
+        v=microfit(a,b,"harness-spine" if i<13 else "isolated-pack-sense",outside)
         for j,k in enumerate((a,b)):
             ref='CR'+str(1500+2*i+j)
-            crimps(v,k,ref,int(parts[ref]['quantity']),bool(j))
+            micro_crimps(v,k,ref,int(parts[ref]['quantity']),bool(j))
         units[a]=v
     return units
 
@@ -1091,7 +1044,7 @@ def wirepoints(units):
         for e in u['endpoints']:
             key=(e['segment_id'],e['end'])
             if key in index:raise ValueError("duplicate endpoint "+str(key))
-            index[key]=dict(station=k,xyz=e['xyz'],direction=e['access_direction'])
+            index[key]=dict(station=k,xyz=e['xyz'],direction=e['access_direction'], internal_cut_allowance_mm=e.get('internal_cut_allowance_mm',0))
     return index
 
 
@@ -1105,19 +1058,19 @@ def schedule(units,observations):
                 stock[p['mpn']]+=1
                 p['source']='mechanical-followup-observations.json'
             if p['role'] in ('board','printed','padding','bus','insulator') and k not in ['MOD1','MOD2','MOD3']:
-                customs.append(dict(station=name,id=k,revision="R2-A",role=p['role'],count=1,geometry=f"stations/{name}/instances/{k}",
+                customs.append(dict(station=name,id=k,revision="R2-B",role=p['role'],count=1,geometry=f"stations/{name}/instances/{k}",
                                     material=dict(board="FR4",printed="Prusament PETG",padding="insulating foam",bus="C110",insulator="insulating sheet")[p['role']]))
     return dict(custom=customs,hardware=[dict(details[k],quantity=v) for k,v in stock.items()],
                 material=details['Prusament PETG'])
 
 
 def design(root,case='nominal-selected'):
-    """Stage 048 selects one maximum-pack, nominal-print station study.
+    """Stage 051 selects one maximum-pack, nominal-print station study.
 
     049 adverse cases insert replacement bodies into these fixed trays.
     The cavity design itself must stay invariant across integration cases.
     """
-    if case!='nominal-selected':raise ValueError("048 case unknown: "+case)
+    if case!='nominal-selected':raise ValueError("051 case unknown: "+case)
     root=Path(root)
     data=inputs(root)
     cfg,selection,baseline,parts,wires,assigned,ends,lib=data
@@ -1191,9 +1144,9 @@ def special_layout(u,fp):
         for pad in f['lands']:
             x,y=mapping(*pad['xy'])
             lands[ref].append([x,y])
-            if pad['drill'] and 'holes' in pcb:
+            if pad['drill']:
                 expected=[x-bx,y-by,float(pad['drill'][0])]
-                if not any(math.dist(expected,t)<1e-5 for t in pcb['holes']):
+                if not any(math.dist(expected,t)<1e-5 for t in pcb.get('holes',[])):
                     faults.append([ref,pad['number'],'missing bore'])
         x0,y0=mapping(*f['bounds'][:2])
         x1,y1=mapping(*f['bounds'][2:])
@@ -1209,4 +1162,391 @@ def special_layout(u,fp):
     faults+=check_layout(size,rects,1,.5)
     return dict(reservations=rects,lands=lands,failures=faults,margin_mm=1,gap_mm=.5,
                 capacity_pass=not faults,thermal_qualified=False,routed=False)
+
+
+def bearing(u, name, moving, anchor, direction, probe=.05):
+    """Require a named stop to oppose a small outward translation."""
+    u.setdefault('bearings',[]).append(dict(name=name, moving=moving, anchor=anchor,
+                                           direction=list(direction),probe_mm=probe))
+
+
+def test_bearings(u, shapes):
+    results=[]
+    for spec in u.get('bearings',[]):
+        a,b=spec['moving'],spec['anchor']
+        missing=[k for k in (a,b) if k not in shapes]
+        record=dict(spec,missing=missing)
+        if missing:
+            record['pass']=False
+        else:
+            v=[x*spec['probe_mm'] for x in spec['direction']]
+            gap=float(shapes[a].distance_to(shapes[b]))
+            penetration=intersection(shapes[a].translate(tuple(v)),shapes[b])
+            record.update(gap_mm=gap,obstruction_volume_mm3=penetration)
+            record['pass']=gap<=1e-6 and penetration>EPS
+        results.append(record)
+    return results
+
+
+def motion(u, name, moving, travel, removed=(), prereq=(), allowed=()):
+    u.setdefault('motions',[]).append(dict(name=name,moving=list(moving),travel_mm=list(travel),
+        removed=list(removed),prerequisites=list(prereq),initial_mating_pairs=[list(x) for x in allowed],
+        max_step_mm=.5))
+
+
+def shifted(bb, v):
+    return [[a+b for a,b in zip(pt,v)] for pt in bb]
+
+
+def check_motions(u, shapes, bb):
+    """Staged, sampled translations with a continuous AABB broad phase.
+
+    Only named initial mating intersections are subtracted, bounded to
+    their actual initial common volume. A failed prerequisite fails its
+    successors even if their individual paths are clear.
+    """
+    results={}
+    for step in u.get('motions',[]):
+        removed=set(step['removed'])
+        unmet=[]
+        for prev in step['prerequisites']:
+            prev_result=results.get(prev)
+            if prev_result is None or not prev_result['pass']:
+                unmet.append(prev)
+            if prev_result:
+                removed.update(prev_result['removed'])
+                removed.update(prev_result['moving'])
+        moving=step['moving']
+        missing=sorted((set(moving)|removed)-shapes.keys())
+        failures=[]
+        allowed={tuple(pair) for pair in step['initial_mating_pairs']}
+        travel=step['travel_mm']
+        distance=math.hypot(*travel)
+        n=math.ceil(distance/step['max_step_mm'])
+        if not moving or n<=0 or set(moving)&removed: raise ValueError(step)
+        offsets=[[x*j/n for x in travel] for j in range(n+1)]
+        candidates=0
+        for key in moving:
+            if key not in shapes: continue
+            border=bb[key]
+            sweep=[[x+min(d,0) for x,d in zip(border[0],travel)],[x+max(d,0) for x,d in zip(border[1],travel)]]
+            for obstacle,static in shapes.items():
+                if obstacle in removed or obstacle in moving or not intersects(sweep,bb[obstacle]):continue
+                candidates+=1
+                start=None
+                if (key,obstacle) in allowed:
+                    start=shapes[key] & static
+                for index,delta in enumerate(offsets):
+                    if not intersects(shifted(border,delta),bb[obstacle]):continue
+                    common=shapes[key].translate(tuple(delta)) & static
+                    if common is None or common.volume<=EPS:continue
+                    outside=float(common.volume)
+                    if start is not None and index<n:
+                        outside-=intersection(common,start)
+                    if outside>EPS:
+                        failures.append(dict(moving=key,obstacle=obstacle,offset_mm=delta,outside_mm3=outside))
+                        break
+        record=dict(name=step['name'],moving=moving,removed=sorted(removed),travel_mm=travel,
+                    pose_count=n+1,step_mm=distance/n,candidate_pairs=candidates,
+                    missing=missing,prerequisites_failed=unmet,failures=failures)
+        record['pass']=not (missing or unmet or failures)
+        results[step['name']]=record
+    return list(results.values())
+
+
+def projected_plan(u, mesh):
+    """Draw visible upward-facing triangles of the native tessellation in plan."""
+    from xml.sax.saxutils import escape
+    lo,hi=envelope(u)
+    l,w,h=[b-a for a,b in zip(lo,hi)]
+    name=escape(u['id'])
+    title=f'{name}  /  {l:.2f} × {w:.2f} × {h:.2f} mm'
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{lo[0]-6} {-hi[1]-18} {max(110,l+12)} {w+26}" role="img">',
+         f'<title>{title}</title><rect x="{lo[0]-6}" y="{-hi[1]-18}" width="100%" height="100%" fill="#f4f2ec"/>',
+         f'<g font-family="sans-serif" fill="#112438"><text x="{lo[0]}" y="{-hi[1]-11}" font-size="4">{title}</text>',
+         f'<text x="{lo[0]}" y="{-hi[1]-5}" font-size="2.2">Native mesh · view from +Z · X right · Y up · crosses mark frame axes</text></g>']
+    paths=defaultdict(list)
+    for obj in mesh['objects']:
+        for tri in obj['triangles']:
+            a,b,c=(obj['vertices'][i] for i in tri)
+            if (b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])<=1e-9:continue
+            z=round((a[2]+b[2]+c[2])/3,4)
+            paths[z,obj['id'],obj['role']].append('M'+' '.join(f'{p[0]:.2f},{-p[1]:.2f}' for p in (a,b,c))+'Z')
+    for (z,k,role),path in sorted(paths.items()):
+        fill=dict(printed='#6089af',board='#418a77',fastener='#c4c5cf',connector='#d79c50',padding='#71777c').get(role,'#233343')
+        out.append(f'<path fill="{fill}" d="{"".join(path)}"><title>{escape(k)}</title></path>')
+    for i in u['interfaces']:
+        if i['name']!='frame mount': continue
+        x,y=i['axis_mm']
+        out.append(f'<path d="M{x-3},{-y}h6M{x},{-y-3}v6" stroke="#dc4a37" stroke-width=".24"><title>Frame axis ({x:.2f}, {y:.2f}) bore {i["bore_mm"]:.2f} mm</title></path>')
+    return ''.join(out)+'</svg>'
+
+
+def thermistor_pod(u,ref,x,face,z,target,ends):
+    """103AT-2 tip toward +Y. A keyed sleeve is captured behind a throat.
+
+    Insert the thermistor through the face, feed leads through the paired
+    channels, then join the outer wires in the open receptacles. A bolted
+    common lid closes both splice pockets. Remove the whole pod for service.
+    """
+    base=u['instances'][u['id']+'-tray']
+    bx,by,_=base['xyz']
+    body=add(u,ref,[x-1.85,face-4,z],[3.7,4,2.4],reference=ref,
+             source="Semitec 103AT-2 Fig. 2, head maximum, total 17 ±1.5, pitch 2.54 ±.25",
+             supplier_nominal_mm=None,supplier_max_mm=[3.7,4,2.4],
+             lead_pitch_mm=2.54,lead_pitch_tolerance_mm=.25,axial_overall_mm=[15.5,17,18.5])
+    before=set(u['instances'])-{ref}
+    name=ref+'-pod'
+    pod=add(u,name,[x-4,face-24,z-2],[8,23.75,6.4],role='printed',
+            cuts=[primitive([2.15,19,2],[3.7,5.1,2.4])],
+            union=[primitive([8,1,3.4],[8.5,8,3])])
+    # Recessed nose: only thermistor body touches pack wrap or cell.
+    back=add(u,ref+'-backing',[x-1.85,face-5,z],[3.7,1,2.4],role='padding',cuts=[],
+             source="fitted resilient dielectric backing, 1 mm installed, face sized to actual head")
+    lid=add(u,ref+'-cap',[x-4,face-24,z+4.4],[16.5,11,2],role='printed',union=[],holes=[[12.5,5,3.6]])
+    for i,dx in enumerate([-1.27,1.27]):
+        a=4+dx
+        # First 9.5 mm includes resin. Preserve the full 18.5 mm lead tip envelope.
+        pod['cuts'].append(primitive([a-.525,9,2.675],[1.05,10.1,1.05]))
+        back['cuts'].append(primitive([1.85+dx-.45,-.1,.75],[.9,1.2,.9]))
+        stem=ref+'-stem'+str(i)
+        add(u,stem,[x+dx-.35,face-9.5,z+.85],[.7,5.5,.7],parent=ref)
+        wire=ref+'-lead'+str(i)
+        add(u,wire,[x+dx-.25,face-18.5,z+.95],[.5,9,.5],parent=ref)
+        # The soldered and insulated sleeve is wider than the cable throat.
+        pod['cuts'] += [primitive([a-1,3,2.2],[2,7,4.3]),
+                        primitive([a-.85,-.1,2.35],[1.7,3.1,4.15])]
+        splice=ref+'-joint'+str(i)
+        add(u,splice,[x+dx-1,face-21,z+.2],[2,7,2],role='insulator',
+            source="insulated splice sleeve, measured fit required, nominal 2 × 2 section",
+            cuts=[primitive([.75,2.5,.75],[.5,4.6,.5])])
+        add(u,ref+'-tail'+str(i),[x+dx-.81,face-24,z+.39],[1.62,3,1.62],
+            role='wire',parent=ref,source="local insulated wire allowance, 3 mm beyond splice")
+        lid['union'].append(primitive([a-.85,3,-2.2],[1.7,7,2.2]))
+        bearing(u,splice+' throat',splice,name,[0,-1,0])
+        bearing(u,splice+' cap',splice,lid['id'],[0,0,1])
+    xx,yy=x+8.5,face-19
+    pod['cuts'].append(round_at(12.5,5,3.3,3.6,3.2))
+    base.setdefault('union',[]).append(primitive([xx-4-bx,yy-4-by,0],[8,by-(yy-4)+1,3]))
+    s,n=tower(u,ref+'-pod-lock',xx,yy,z+1.4,z+6.4)
+    bearing(u,ref+' sensing face',ref,target,[0,1,0])
+    bearing(u,ref+' rear pad',ref,back['id'],[0,-1,0])
+    bearing(u,ref+' closed back',back['id'],name,[0,-1,0])
+    for axis,d in [('left',[-1,0,0]),('right',[1,0,0]),('roof',[0,0,1]),('floor',[0,0,-1])]:
+        bearing(u,ref+' '+axis,ref,name,d)
+    bearing(u,ref+' pod seat',name,base['id'],[0,0,-1])
+    bearing(u,ref+' pod clamp',name,lid['id'],[0,0,1])
+    bearing(u,ref+' cap lock',lid['id'],s,[0,0,1])
+    attach_ends(u,ends,lambda pin,i:([x+(-1 if i==0 else 1)*1.27,face-24,z+1.2],[0,-1,0]))
+    for e in u['endpoints']:
+        if e['pin'].startswith(ref+'.'):
+            e.update(internal_cut_allowance_mm=8.5,
+                     allowance_basis="cable exit to shortest lead tip, allow extra overlap in integrated cut")
+    moving=[k for k in u['instances'] if k not in before and k not in (s,n)]
+    motion(u,ref+' pod withdrawal',moving,[0,-28,0],[s])
+    u['limitations'].append(ref+" uses a fitted head socket and compliant backing. Gauge actual body, pitch, lead coating, splice OD and throat. Verify strain transfer, contact pressure, sensing response and electrical insulation. Pod withdrawal assumes cable slack and released screw.")
+
+
+def pad_sensor(u,ref,x,ends):
+    z=13.5
+    pad=u['instances']['left-pad']
+    pad.setdefault('cuts',[]).append(primitive([x-9.25,-.1,z-7.25],[8.5,2.2,6.9]))
+    u['instances']['battery-tray']['cuts'].append(primitive([x-4.25,-.1,z-2.25],[8.5,3.2,6.9]))
+    thermistor_pod(u,ref,x,5,z,'BT1',ends)
+
+
+def regulator(u):
+    p=u['instances']['U706']
+    x,y,z=p['xyz']
+    a,b=x+9,y+2
+    nominal=[17.78,17.78,8.89]
+    p.update(xyz=[a,b,z+2.54],size=nominal,supplier_nominal_mm=nominal,
+             supplier_limits_mm=None,allocation_mm=[37,23,15],
+             source="Pololu 2850, nominal outline and height excluding included headers",
+             holes=[],cuts=[])
+    # PCB edge clamping with a 2.54 mm riser, avoiding load on capacitors.
+    # Thermal envelope and edge shoulder dimensions require physical review.
+    frame=add(u,'regulator-frame',[x,y,z],[36.8,22.8,12],role='printed',
+              cuts=[primitive([9,2,-.1],[17.78,17.78,12.2])])
+    for i,dx in enumerate([0,17.08]):
+        p['cuts'].append(primitive([dx-.01,6,1.6],[.72,6,7.4]))
+        foot=add(u,'U706-foot'+str(i),[a+dx,b+6,z],[.7,6,2.54],role='insulator')
+        lip=primitive([9+dx,8,5.14],[.7,6,2])
+        # Place the lip after the central void cut, not within its volume.
+        lip['xyz'][0]+=(-1 if i==0 else 0)
+        lip['size'][0]+=1
+        lip['xyz']=[v-off for v,off in zip(lip['xyz'],[9,2,-.1])]
+        frame['cuts'][0].setdefault('cuts',[]).append(lip)
+        pad=add(u,'U706-pad'+str(i),[a+dx,b+6,z+4.14],[.7,6,1],role='padding')
+        bearing(u,'U706 foot '+str(i),'U706',foot['id'],[0,0,-1])
+        bearing(u,'U706 lip '+str(i),'U706',pad['id'],[0,0,1])
+        bearing(u,'U706 backing '+str(i),pad['id'],frame['id'],[0,0,1])
+    for i,cx in enumerate([x+4,x+32.8]):
+        frame['cuts'].append(round_at(cx-x,11,-.1,3.6,12.2))
+        u["instances"]["PCB6"]["holes"].append([cx,y+11,2.9])
+        bolt(u,cx,y+11,z+12,6.4,'regulator'+str(i),16)
+    # Open upper edge containing the five plated holes, identified in the
+    # supplier photo. Terminals are soldered to host and module.
+    p['cuts'].append(primitive([4.4,-.1,1.6],[12.8,2.75,7.4]))
+    header=add(u,'U706-header',[a+4.445,b,z],[12.7,2.54,2.54],parent='U706',
+               role='connector',source="included Pololu 965 straight 5×1 strip, body height and pin span assumed",holes=[])
+    terminals=[]
+    for i,name in enumerate(['EN','VIN','GND','GND','VOUT']):
+        dx,dy=5.715+i*2.54,1.27
+        cx,cy=a+dx,b+dy
+        p['holes'].append([dx,dy,1.1])
+        header['holes'].append([dx-4.445,dy,1.0])
+        u['instances']['PCB6']['holes'].append([cx,cy,1.1])
+        pin=add(u,'U706-terminal'+str(i),[cx-.32,cy-.32,z-3],[.64,.64,11.54],parent='U706')
+        terminals.append(dict(name=name,pin=pin['id'],xy_mm=[cx,cy],bore_mm=1.1,land_diameter_mm=1.9,
+                              circuit='unconnected enable' if i==0 else 'route '+name+' to PCB6 copper'))
+    u['regulator_landing']=dict(terminals=terminals,header='Pololu 965 supplied with 2850',
+                                  pitch_mm=2.54,first_offset_mm=[5.715,1.27],
+                                  origin_basis='Approximation from scaled product photograph, verify origin on board',
+                                  routed=False)
+    u['regulator_landing']['audit']=regulator_audit(u)
+    u['limitations'].append("Regulator nominal body, five terminal sequence and 2.54 mm pitch from product page/photo. First pin origin, pin diameter, stand-off, exposed PCB edges and operating temperature require verification. EN unconnected. Soldered header and two screwed edge lips retain the module.")
+
+
+def regulator_audit(u):
+    terms=u.get('regulator_landing',{}).get('terminals',[])
+    body=u.get('instances',{}).get('U706')
+    pcb=u.get('instances',{}).get('PCB6')
+    header=u.get('instances',{}).get('U706-header')
+    faults=[]
+    if [t['name'] for t in terms]!=['EN','VIN','GND','GND','VOUT'] or not all([body,pcb,header]):
+        return {'pass':False,'faults':['missing terminals, body or header']}
+    for i,t in enumerate(terms):
+        x,y=t['xy_mm']
+        pin=u['instances'].get(t['pin'])
+        if not pin or math.dist([x,y],[pin['xyz'][k]+pin['size'][k]/2 for k in (0,1)])>EPS:
+            faults.append([i,'pin axis'])
+        elif pin['xyz'][2]>=pcb['xyz'][2] or pin['xyz'][2]+pin['size'][2]<=body['xyz'][2]+1.6:
+            faults.append([i,'lead length'])
+        if i:
+            d=math.dist([x,y],terms[i-1]['xy_mm'])
+            if abs(d-2.54)>EPS or d-t['land_diameter_mm']<.5:faults.append([i,'pitch or land spacing'])
+        for board in (body,pcb,header):
+            a,b=x-board['xyz'][0],y-board['xyz'][1]
+            if not any(math.dist([a,b],q[:2])<EPS and q[2]>=1 for q in board.get('holes',[])):
+                faults.append([i,board['id'],'bore'])
+            if min(a,b,board['size'][0]-a,board['size'][1]-b)<t['land_diameter_mm']/2+.2:
+                faults.append([i,board['id'],'land edge'])
+    return {'pass':not faults,'faults':faults}
+
+
+def esc(ends,body):
+    l,w,h=body
+    dx,dy=(l-25.2)/2,(w-18.3)/2
+    u=carrier("ESC","drive",l,w)
+    walls(u,l,w,4)
+    dims=[25.2,18.3,14]
+    add(u,'ESC1',[dx,dy,3],dims,reference='ESC1',source='INJORA MB100-G2 nominal',
+        supplier_nominal_mm=dims,supplier_limits_mm=None,allocation_mm=body)
+    plate,s=bridge(u,'esc-bridge',l*.5,8,w,3+h)
+    for key,pt,size,vector in [
+        ('front',[0,dy,3],[dx,18.3,2],[-1,0,0]),('rear',[l-dx,dy,3],[dx,18.3,2],[1,0,0]),
+        ('side-a',[dx,0,3],[25.2,dy,4],[0,-1,0]),('side-b',[dx,w-dy,3],[25.2,dy,4],[0,1,0]),
+        ('lid',[l*.5-4,dy,17],[8,18.3,h-14],[0,0,1])]:
+        pad=add(u,'esc-pad-'+key,pt,size,role='padding')
+        bearing(u,'ESC '+key,'ESC1',pad['id'],vector)
+        bearing(u,'ESC '+key+' backing',pad['id'],'esc-bridge' if key=='lid' else 'ESC-tray',vector)
+    bearing(u,'ESC floor','ESC1','ESC-tray',[0,0,-1])
+    for i,(port,mate) in enumerate([('J1110','J1111'),('J1112','J1113'),('J1115','ESC-rx-mate')]):
+        y=dy+.25+i*6.25
+        add(u,port,[dx,y,17],[6,5,3],reference=port,role="connector")
+        add(u,mate,[dx,y,20],[6,5,8],reference=mate if i<2 else None,role='connector')
+        if i<2:attach_ends(u,ends[mate],lambda pin,j:([dx+1+j*3,y+2.5,28],[0,0,1]))
+        else:u['interfaces'].append(dict(name="W1115",xyz=[dx+3,y+2.5,28],access_direction=[0,0,1]))
+        access(u,port+' unplug',[dx,y,28],[6,5,16])
+    u['limitations'].append("ESC nominal installed against fitted end, side and top pads. Measure and adjust actual thickness and pressure. Ports, permissible bearing surfaces and heat sink cooling unverified.")
+    return u
+
+
+def microfit(name,second,group,ends):
+    """43025-0400 × 43020-0400, drawing axial datums and fitted cable-end saddles."""
+    L=24.77
+    W=22
+    depth=7.2  # fitted thickness pending supplied section verification
+    width=6.85
+    u=carrier(name,group,L,W)
+    base=u['instances'][name+'-tray']
+    y=(W-width)/2
+    z=9
+    cy=W/2
+    cut=L-16.89
+    rec=add(u,name,[0,y,z],[cut,width,depth],reference=name,role='connector',union=[],
+            source="Molex 430250000-SD, 14 mm axial, 6.85 datum A, section and posts approximate",
+            supplier_nominal_mm=[14,6.85,None],supplier_width_bounds_mm=[6.60,7.20])
+    plug=add(u,second,[cut,y,z],[16.89,width,depth],reference=second,role='connector',cuts=[],
+             source="SDA-43020 family G4, 16.89 mm reference length, datum A 6.85, section approximate",
+             supplier_axial_ref_mm=16.89,supplier_nominal_mm=[None,6.85,None])
+    for dy,dz in itertools.product([-1.5,1.5],repeat=2):
+        rec['union'].append(primitive([cut,width/2+dy-1.05,depth/2+dz-1.05],[14-cut,2.1,2.1]))
+        plug['cuts'].append(primitive([-.1,width/2+dy-1.1,depth/2+dz-1.1],[14-cut+.2,2.2,2.2]))
+    for rev,key in enumerate((name,second)):
+        def pin(p,i):
+            col=int(p.split('.')[1])-1
+            return [L if rev else 0,cy-1.5+(col%2)*3,z+depth/2-1.5+(col//2)*3],[1 if rev else -1,0,0]
+        attach_ends(u,ends[key],pin)
+    # One removable yoke with two bearing lands. Leave the middle open
+    # around ears and latch, which are explicitly separate clearance proxies.
+    cap,s=bridge(u,name+'-clip',L/2,8,W,z+depth+6)
+    cap['union']=[primitive([-(L/2-4),cy+7,0],[L,4,3])]
+    removable=[cap['id'],*s]
+    for i,(ref,x) in enumerate([(name,0),(second,L-2.0)]):
+        # 2-mm axial band at the housing cable face. Interchangeable pads
+        # are cut to the measured local section rather than the free envelope.
+        tag=ref+'-seat'
+        stopx=-2 if i==0 else L
+        base['union'].extend([primitive([x+9,2+y-2,3],[2,width+4,5]),
+                              primitive([stopx+9,2+y,3],[2,width,6.7])])
+        for side,low in enumerate([y-2,y+width+1]):
+            base['union'].append(primitive([x+9,2+low,8],[2,1,4]))
+        cap['union'].append(primitive([x-cap['xyz'][0],cy+7,-5],[2,4,5]))
+        for key,p,d,v in [
+            ("top",[x,cy-2,z+depth],[2,4,1],[0,0,1]),
+            ("base",[x,y,z-1],[2,width,1],[0,0,-1]),
+            ("side0",[x,y-1,z],[2,1,3],[0,-1,0]),
+            ("side1",[x,y+width,z],[2,1,3],[0,1,0])]:
+            pad=add(u,tag+key,p,d,role='padding',source='fitted liner, 1 mm installed thickness at housing cable-end band')
+            bearing(u,ref+' '+key,ref,pad['id'],v)
+            bearing(u,ref+' '+key+' backing',pad['id'],cap['id'] if key=='top' else base['id'],v)
+            if key=='top':removable.append(pad['id'])
+        bearing(u,ref+' end',ref,base['id'],[-1 if i==0 else 1,0,0])
+    bearing(u,'housing shoulders',name,second,[1,0,0])
+    # Outside the saddle bands, reserve an 18 mm span and a further
+    # 4 mm above/below for flexible features, without bearing on those proxies.
+    moving=[name,second]
+    for i,low in enumerate([cy-9,y+width]):
+        key=second+'-ear'+str(i)
+        add(u,key,[12,low,z+1],[8,9-width/2,depth-2],parent=second,role='connector',
+            source='panel ear clearance reservation, uncompressed span unresolved')
+        moving.append(key)
+    key=name+'-latch'
+    add(u,key,[2.1,cy-1.8,z+depth],[11,3.6,4],parent=name,role='connector',
+        source="latch clearance reservation")
+    moving.append(key)
+    motion(u,'remove yoke',[k for k in removable if k not in s],[0,0,25],s)
+    motion(u,'lift mated pair',moving,[0,0,26],prereq=['remove yoke'])
+    access(u,name+' unplug',[-20,cy-9,z+26],[L+40,18,depth+4],removable,
+           'unlatch and separate pair in air after 26 mm lift')
+    u['connector_datums']=dict(mated_length_mm=L,receptacle_length_mm=14,plug_reference_length_mm=16.89,
+        derived_insertion_mm=14-cut,exits_x_mm=[0,L],section_assumption_mm=[width,depth],
+        ear_reservation_span_mm=18,ear_maximum_mm=None,backing_band_axial_mm=2,liner_mm=1)
+    u['limitations'].append("Manufacturer mated/end planes determine wire exits. Datum A is local. Latch, exposed rear bearing faces, uncompressed ears and contact section require measurement. Fit 2 mm saddle bands to actual cable-end surfaces. Verify clamp and wire exit clearance, latch release and bend radius.")
+    return u
+
+
+def micro_crimps(u,ref,mpn_ref,count,reverse):
+    # Equivalent crimp bodies bounded by each populated cavity. Actual
+    # electrical insertion and contact resistance remain unqualified.
+    locations={e['pin'].split('.')[1]:e['xyz'] for e in u['endpoints'] if e['pin'].startswith(ref+'.')}
+    if len(locations)!=count:raise ValueError((ref,count,locations))
+    for n,(_,y,z) in locations.items():
+        k=mpn_ref+'-'+n
+        p=add(u,k,[14 if reverse else 4,y-.7,z-.7],[10,1.4,1.4],reference=mpn_ref,
+              role='contact',parent=ref,cavity=n,source='assigned occupied crimp envelope')
+        contact(u,k,ref,p['xyz'],p['size'],'inserted crimp in specified housing')
+        next(m for m in u['motions'] if m['name']=='lift mated pair')['moving'].append(k)
 
