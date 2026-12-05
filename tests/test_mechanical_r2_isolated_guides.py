@@ -198,6 +198,11 @@ class ClippedTravel(unittest.TestCase):
                     self.assertGreaterEqual(b[i]-(p[1][i]+delta[i]*n/20),.01-1e-9)
 
 class StaticWindows(unittest.TestCase):
+    def test_default_profiled_native_query_enabled(self):
+        import inspect
+        for q in (nc.pairs,nc.reimport):
+            self.assertIs(inspect.signature(q).parameters['clip_heavy'].default,True)
+
     def test_complete_target_box_including_all_boundaries(self):
         for span in [.015,3.,32.,32.001,64.,80.,400.]:
             for shift in [-32.,-1e-8,0,31.999,350.]:
@@ -221,7 +226,8 @@ class StaticWindows(unittest.TestCase):
         contacts=[dict(pair=['parent','within'],region=items['within']),
                   dict(pair=['parent','partial'],region=box([64,3,3],[.45,.2,.4]))]
         direct=nc.pairs(shapes,contacts,clip_heavy=False)
-        cut=nc.pairs(shapes,contacts,clip_heavy=True)
+        cut=nc.pairs(shapes,contacts)
+        self.assertGreater(cut['windows']['built'],0)
         self.assertFalse(direct['pass'])
         self.assertEqual(len(direct['collisions']),3)
         self.assertEqual(static_diff(direct,cut),[])
@@ -229,7 +235,7 @@ class StaticWindows(unittest.TestCase):
             path=Path(tmp)/'probes.step'
             b.export_step(nc.assembly(shapes),path)
             base=nc.reimport(path,shapes,contacts,(),clip_heavy=False)
-            local=nc.reimport(path,shapes,contacts,(),clip_heavy=True)
+            local=nc.reimport(path,shapes,contacts,())
             self.assertEqual(base['matched'],len(shapes))
             self.assertEqual(base['matched'],local['matched'])
             self.assertEqual(static_diff(base['pair_report'],local['pair_report']),[])

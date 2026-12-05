@@ -96,7 +96,7 @@ def solid_pairs(solids,contacts,intrinsic=(),filter_pair=None,*,clip_ids=()):
             'invalid':bad,'collisions':hits,'errors':errors,'intrinsic_supplier_overlaps':supplier,
             'candidate_count':len(results)+len(errors),'native_pairs':results,'windows':stats}
 
-def pairs(shapes,contacts,intrinsic=(),filter_pair=None,*,clip_heavy=False):
+def pairs(shapes,contacts,intrinsic=(),filter_pair=None,*,clip_heavy=True):
     dangling=[c['pair'] for c in contacts if set(c['pair'])-shapes.keys()]
     empty=[k for k,s in shapes.items() if not s.solids()]
     r=solid_pairs(flatten(shapes),contacts,intrinsic,filter_pair,clip_ids=heavy_ids(shapes,clip_heavy))
@@ -104,7 +104,7 @@ def pairs(shapes,contacts,intrinsic=(),filter_pair=None,*,clip_heavy=False):
     r['pass']=r['pass'] and not dangling and not empty
     return r
 
-def reimport(path,shapes,contacts,intrinsic,*,clip_heavy=False):
+def reimport(path,shapes,contacts,intrinsic,*,clip_heavy=True):
     """Match imported solids to original by geometry without relying on STEP order."""
     import build123d as b
     loaded=b.import_step(path)
