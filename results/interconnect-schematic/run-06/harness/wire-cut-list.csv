@@ -1,0 +1,159 @@
+piece,net,from_pin,to_pin,awg,length_mm,limits,termination,voltage_limit_v,current_limit_a,segment_id
+W1500,3V3_AON,MOD2.3V3,J1500.1,24,140,3.3V bias; 0.15A provisional per small-gauge feeder,Individual female crimp,3.465,0.15,wire:W1500:MOD2.3V3>J1500.1
+W1600,3V3_AON,J1501.1,PCB11.1,24,80,3.3V bias; 0.15A provisional per small-gauge feeder,Male crimp rear,3.465,0.15,wire:W1600:J1501.1>PCB11.1
+W1500,GND,MOD2.G,J1500.2,24,140,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1500:MOD2.G>J1500.2
+W1600,GND,J1501.2,PCB11.2,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1600:J1501.2>PCB11.2
+W1500,GNSS_TX_TO_ESP,MOD2.TX,J1500.3,24,140,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1500:MOD2.TX>J1500.3
+W1600,GNSS_TX_TO_ESP,J1501.3,PCB11.3,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1600:J1501.3>PCB11.3
+W1500,ESP_TX_TO_GNSS,MOD2.RX,J1500.4,24,140,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1500:MOD2.RX>J1500.4
+W1600,ESP_TX_TO_GNSS,J1501.4,PCB11.4,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1600:J1501.4>PCB11.4
+W1501,GNSS_PPS,MOD2.PPS,J1503.1,24,140,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1501:MOD2.PPS>J1503.1
+W1602,GNSS_PPS,J1504.1,PCB11.5,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1602:J1504.1>PCB11.5
+W1501,GND,MOD2.G,J1503.2,24,140,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1501:MOD2.G>J1503.2
+W1602,GND,J1504.2,PCB11.6,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1602:J1504.2>PCB11.6
+W1502,ESC_PWM_SAFE,PCB10.1,J1506.1,24,130,0–5V actuator logic; signal only,Individual female crimp,5.25,0.025,wire:W1502:PCB10.1>J1506.1
+W1604,ESC_PWM_SAFE,J1507.1,R715.2,24,80,0–5V actuator logic; signal only,Male crimp rear,5.25,0.025,wire:W1604:J1507.1>R715.2
+W1502,STEER_PWM_SAFE,PCB10.2,J1506.3,24,130,0–5V actuator logic; signal only,Individual female crimp,5.25,0.025,wire:W1502:PCB10.2>J1506.3
+W1604,STEER_PWM_SAFE,J1507.3,R716.2,24,80,0–5V actuator logic; signal only,Male crimp rear,5.25,0.025,wire:W1604:J1507.3>R716.2
+W1503,STOP_OK,PCB11.7,J1509.1,24,110,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1503:PCB11.7>J1509.1
+W1606,STOP_OK,J1510.1,U703.1,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1606:J1510.1>U703.1
+W1503,GND,PCB11.8,J1509.2,24,110,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1503:PCB11.8>J1509.2
+W1606,GND,J1510.2,U703.7,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1606:J1510.2>U703.7
+W1503,ACT_LATCH_Q,PCB11.9,J1509.3,24,110,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1503:PCB11.9>J1509.3
+W1606,ACT_LATCH_Q,J1510.3,U704.5,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1606:J1510.3>U704.5
+W1503,ESP_WATCHDOG_TICK,PCB11.10,J1509.4,24,110,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1503:PCB11.10>J1509.4
+W1606,ESP_WATCHDOG_TICK,J1510.4,U701.6,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1606:J1510.4>U701.6
+W1504,ESP_TX_TO_PI,PCB11.11,J1512.1,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1504:PCB11.11>J1512.1
+W1608,ESP_TX_TO_PI,J1513.1,U901.2,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1608:J1513.1>U901.2
+W1504,PI_TX_TO_ESP,PCB11.12,J1512.2,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1504:PCB11.12>J1512.2
+W1608,PI_TX_TO_ESP,J1513.2,U902.6,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1608:J1513.2>U902.6
+W1504,PI_APP_HEARTBEAT,PCB11.13,J1512.3,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1504:PCB11.13>J1512.3
+W1608,PI_APP_HEARTBEAT,J1513.3,U902.3,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1608:J1513.3>U902.3
+W1504,GND,PCB11.14,J1512.4,24,120,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1504:PCB11.14>J1512.4
+W1608,GND,J1513.4,U901.4,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1608:J1513.4>U901.4
+W1505,PI_PWR_ON_REQ,PCB11.15,J1515.1,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1505:PCB11.15>J1515.1
+W1610,PI_PWR_ON_REQ,J1516.1,U1008.3,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1610:J1516.1>U1008.3
+W1505,MANUAL_SHUTDOWN,PCB11.16,J1515.2,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1505:PCB11.16>J1515.2
+W1610,MANUAL_SHUTDOWN,J1516.2,U1005.5,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1610:J1516.2>U1005.5
+W1505,PI_PWR_OFF_REQ,PCB11.17,J1515.3,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1505:PCB11.17>J1515.3
+W1610,PI_PWR_OFF_REQ,J1516.3,U1005.10,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1610:J1516.3>U1005.10
+W1505,GND,PCB11.18,J1515.4,24,120,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1505:PCB11.18>J1515.4
+W1610,GND,J1516.4,U1005.7,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1610:J1516.4>U1005.7
+W1506,PI_5V_GOOD,PCB11.19,J1518.1,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1506:PCB11.19>J1518.1
+W1612,PI_5V_GOOD,J1519.1,U804.6,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1612:J1519.1>U804.6
+W1506,POWER_FAULT_N,PCB11.20,J1518.2,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1506:PCB11.20>J1518.2
+W1612,POWER_FAULT_N,J1519.2,U802.4,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1612:J1519.2>U802.4
+W1506,PI_OFF_COMPLETE,PCB11.21,J1518.3,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1506:PCB11.21>J1518.3
+W1612,PI_OFF_COMPLETE,J1519.3,U804.3,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1612:J1519.3>U804.3
+W1506,GND,PCB11.22,J1518.4,24,120,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1506:PCB11.22>J1518.4
+W1612,GND,J1519.4,U804.4,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1612:J1519.4>U804.4
+W1507,POWER_I2C_SCL,PCB11.23,J1521.1,24,115,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1507:PCB11.23>J1521.1
+W1614,POWER_I2C_SCL,J1522.1,U1403.2,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1614:J1522.1>U1403.2
+W1507,POWER_I2C_SDA,PCB11.24,J1521.2,24,115,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1507:PCB11.24>J1521.2
+W1614,POWER_I2C_SDA,J1522.2,U1403.3,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1614:J1522.2>U1403.3
+W1507,3V3_AON,PCB11.25,J1521.3,24,115,3.3V bias; 0.15A provisional per small-gauge feeder,Individual female crimp,3.465,0.15,wire:W1507:PCB11.25>J1521.3
+W1614,3V3_AON,J1522.3,U1403.1,24,80,3.3V bias; 0.15A provisional per small-gauge feeder,Male crimp rear,3.465,0.15,wire:W1614:J1522.3>U1403.1
+W1507,GND,PCB11.26,J1521.4,24,115,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1507:PCB11.26>J1521.4
+W1614,GND,J1522.4,U1403.4,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1614:J1522.4>U1403.4
+W1508,ESP_BANK_CFG_CLK,PCB11.27,J1524.1,24,105,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1508:PCB11.27>J1524.1
+W1616,ESP_BANK_CFG_CLK,J1525.1,U506.3,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1616:J1525.1>U506.3
+W1508,ESP_HEALTH_READY,PCB11.28,J1524.2,24,105,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1508:PCB11.28>J1524.2
+W1616,ESP_HEALTH_READY,J1525.2,U1004.5,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1616:J1525.2>U1004.5
+W1508,ESP_SOL_PERMIT,PCB11.29,J1524.3,24,105,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1508:PCB11.29>J1524.3
+W1616,ESP_SOL_PERMIT,J1525.3,R210.1,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1616:J1525.3>R210.1
+W1508,GND,PCB11.30,J1524.4,24,105,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1508:PCB11.30>J1524.4
+W1616,GND,J1525.4,U506.7,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1616:J1525.4>U506.7
+W1509,PI_IF_ENABLE,PCB11.31,J1527.1,24,110,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1509:PCB11.31>J1527.1
+W1618,PI_IF_ENABLE,J1528.1,U904.1,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1618:J1528.1>U904.1
+W1509,ACTUATOR_PERMIT_REQ,PCB11.32,J1527.2,24,110,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1509:PCB11.32>J1527.2
+W1618,ACTUATOR_PERMIT_REQ,J1528.2,U703.2,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1618:J1528.2>U703.2
+W1509,ESC_PWM_RAW,PCB11.33,J1527.3,24,110,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1509:PCB11.33>J1527.3
+W1618,ESC_PWM_RAW,J1528.3,U707.2,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1618:J1528.3>U707.2
+W1509,STEER_PWM_RAW,PCB11.34,J1527.4,24,110,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1509:PCB11.34>J1527.4
+W1618,STEER_PWM_RAW,J1528.4,U707.5,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1618:J1528.4>U707.5
+W1510,BANK_HOT_OK,U507.6,J1530.1,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1510:U507.6>J1530.1
+W1620,BANK_HOT_OK,J1531.1,U508.1,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1620:J1531.1>U508.1
+W1510,BANK_COLD_OK,U507.4,J1530.2,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1510:U507.4>J1530.2
+W1620,BANK_COLD_OK,J1531.2,U508.2,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1620:J1531.2>U508.2
+W1510,3V3_GUARD,U507.5,J1530.3,24,80,3.3V bias; 0.15A provisional per small-gauge feeder,Individual female crimp,3.465,0.15,wire:W1510:U507.5>J1530.3
+W1620,3V3_GUARD,J1531.3,U501.5,24,80,3.3V bias; 0.15A provisional per small-gauge feeder,Male crimp rear,3.465,0.15,wire:W1620:J1531.3>U501.5
+W1510,GND,U507.3,J1530.4,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1510:U507.3>J1530.4
+W1620,GND,J1531.4,U508.7,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1620:J1531.4>U508.7
+W1511,BANK_NTC,TH301.1,J1533.1,24,75,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1511:TH301.1>J1533.1
+W1622,BANK_NTC,J1534.1,U401.10,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1622:J1534.1>U401.10
+W1511,GND,TH301.2,J1533.2,24,75,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1511:TH301.2>J1533.2
+W1622,GND,J1534.2,U401.39,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1622:J1534.2>U401.39
+W1512,SOL_TS,TH201.1,J1536.1,24,90,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,8.4,0.25,wire:W1512:TH201.1>J1536.1
+W1624,SOL_TS,J1537.1,U201.16,24,80,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,8.4,0.25,wire:W1624:J1537.1>U201.16
+W1512,GND,TH201.2,J1536.2,24,90,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,0.15,wire:W1512:TH201.2>J1536.2
+W1624,GND,J1537.2,U201.27,24,80,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,0.15,wire:W1624:J1537.2>U201.27
+W1513,PACK_THERM,TH101.1,J1539.1,24,90,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Individual female crimp,3.465,0.015,wire:W1513:TH101.1>J1539.1
+W1626,PACK_THERM,J1540.1,U101.4,24,55,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Male crimp rear,3.465,0.015,wire:W1626:J1540.1>U101.4
+W1513,CELL_N,TH101.2,J1539.2,24,90,Return to corresponding source on same branch; CELL_N local shunt boundary,Individual female crimp,8.4,10,wire:W1513:TH101.2>J1539.2
+W1626,CELL_N,J1540.2,U101.1,24,55,Return to corresponding source on same branch; CELL_N local shunt boundary,Male crimp rear,8.4,10,wire:W1626:J1540.2>U101.1
+MECH11,DRIVE_FUSED,F1102.2,SW701.11,20,160,"0–8.4V, 2A branch fuse, 1.5A operating assumption; stall and interruption unqualified","fused pack branch / stop; fused/soldered terminal, strain-relieved",8.4,2,wire:MECH11:F1102.2>SW701.11
+MECH11,ESC_BAT_PLUS,SW701.12,J1111.+,20,170,"0–8.4V, 2A branch fuse, 1.5A operating assumption; stall and interruption unqualified","stop / ESC positive; fused/soldered terminal, strain-relieved",8.4,2,wire:MECH11:SW701.12>J1111.+
+MECH11,GND,J1111.-,R109.4,20,190,Return to corresponding source on same branch; CELL_N local shunt boundary,"ESC negative; fused/soldered terminal, strain-relieved",8.4,2,wire:MECH11:J1111.->R109.4
+MECH11,CELL_P,J1104.+,F101.1,20,55,0–8.4V; main 10A fuse. Branches separately protected,"main positive; fused/soldered terminal, strain-relieved",8.4,10,wire:MECH11:J1104.+>F101.1
+MECH11,CELL_N,J1104.-,R109.1,20,55,Return to corresponding source on same branch; CELL_N local shunt boundary,"main return; fused/soldered terminal, strain-relieved",8.4,10,wire:MECH11:J1104.->R109.1
+MECH11,PACK_P,Q102.1,U201.22,20,115,0–8.4V; main 10A fuse. Branches separately protected,"protected battery to charger; fused/soldered terminal, strain-relieved",8.4,10,wire:MECH11:Q102.1>U201.22
+MECH11,GND,R109.4,U201.27,20,115,Return to corresponding source on same branch; CELL_N local shunt boundary,"charger return; fused/soldered terminal, strain-relieved",5.25,3,wire:MECH11:R109.4>U201.27
+MECH11,SYS,U201.25,F701.1,20,95,"2S system bus, 0–8.4V study envelope; compute 3A, logic 2A branch fuses","SYS feed to logic; fused/soldered terminal, strain-relieved",8.4,3,wire:MECH11:U201.25>F701.1
+MECH11,GND,U706.GND,R109.4,20,95,Return to corresponding source on same branch; CELL_N local shunt boundary,"logic return; fused/soldered terminal, strain-relieved",5.25,3,wire:MECH11:U706.GND>R109.4
+MECH11,SYS,U201.25,F1103.1,20,125,"2S system bus, 0–8.4V study envelope; compute 3A, logic 2A branch fuses","SYS feed to reserve; fused/soldered terminal, strain-relieved",8.4,3,wire:MECH11:U201.25>F1103.1
+MECH11,GND,U401.39,R109.4,20,125,Return to corresponding source on same branch; CELL_N local shunt boundary,"reserve return; fused/soldered terminal, strain-relieved",5.25,3,wire:MECH11:U401.39>R109.4
+MECH11,BANK_BUS,R301.4,U601.2,20,80,0–5.4V stack; bank 5A fuse; sense taps high impedance,"bank output; fused/soldered terminal, strain-relieved",5.4,5,wire:MECH11:R301.4>U601.2
+MECH11,GND,C305.2,U601.12,20,80,Return to corresponding source on same branch; CELL_N local shunt boundary,"bank return; fused/soldered terminal, strain-relieved",5.4,5,wire:MECH11:C305.2>U601.12
+MECH11,5V_HELD,U602.7,R801.1,20,70,5V nominal; up to 3A branch fuse; Pi control envelope 6W,"held supply to compute; fused/soldered terminal, strain-relieved",5.25,3,wire:MECH11:U602.7>R801.1
+MECH11,GND,U802.8,U602.10,20,70,Return to corresponding source on same branch; CELL_N local shunt boundary,"compute return; fused/soldered terminal, strain-relieved",5.25,3,wire:MECH11:U802.8>U602.10
+MECH11,5V_PI,U802.6,J1303.1,20,115,5V nominal; up to 3A branch fuse; Pi control envelope 6W,"Pi power pigtail; fused/soldered terminal, strain-relieved",5.25,3,wire:MECH11:U802.6>J1303.1
+MECH11,GND,U802.8,J1303.5,20,115,Return to corresponding source on same branch; CELL_N local shunt boundary,"Pi power return; fused/soldered terminal, strain-relieved",5.25,3,wire:MECH11:U802.8>J1303.5
+MECH11,MOTOR_A,J1113.A,J1114.A,20,65,"0–8.4V, 2A branch fuse, 1.5A operating assumption; stall and interruption unqualified","motor A; fused/soldered terminal, strain-relieved",8.4,2,wire:MECH11:J1113.A>J1114.A
+MECH11,MOTOR_B,J1113.B,J1114.B,20,65,"0–8.4V, 2A branch fuse, 1.5A operating assumption; stall and interruption unqualified","motor B; fused/soldered terminal, strain-relieved",8.4,2,wire:MECH11:J1113.B>J1114.B
+MECH11,GND,U602.10,R109.4,20,135,Return to corresponding source on same branch; CELL_N local shunt boundary,"main compute return to protected hub; fused/soldered terminal, strain-relieved",5.25,3,wire:MECH11:U602.10>R109.4
+MECH11,GND,C305.2,R109.4,20,130,Return to corresponding source on same branch; CELL_N local shunt boundary,"bank bottom to protected hub; fused/soldered terminal, strain-relieved",5.4,5,wire:MECH11:C305.2>R109.4
+W1820,5V_AON,PCB11.35,U706.VOUT,20,115,5V AON module output power feed; 2A allocation,Strain-relieved solder land at each local trace,5.25,2,wire:W1820:PCB11.35>U706.VOUT
+W1820,BANK_TOP,C301.1,F301.1,20,70,0–5.4V stack; bank 5A fuse; sense taps high impedance,Strain-relieved solder land at each local trace,5.4,5,wire:W1820:C301.1>F301.1
+W1820,PACK_P,Q102.1,U1401.1,20,135,0–8.4V; main 10A fuse. Branches separately protected,Strain-relieved solder land at each local trace,8.4,10,wire:W1820:Q102.1>U1401.1
+W1820,SYS,U201.25,R1001.1,20,200,"2S system bus, 0–8.4V study envelope; compute 3A, logic 2A branch fuses",Strain-relieved solder land at each local trace,8.4,3,wire:W1820:U201.25>R1001.1
+W1820,SYS_COMPUTE,F1103.2,Q501.2,20,110,"2S system bus, 0–8.4V study envelope; compute 3A, logic 2A branch fuses",Strain-relieved solder land at each local trace,8.4,3,wire:W1820:F1103.2>Q501.2
+W1820,SYS_COMPUTE,F1103.2,U401.34,20,135,"2S system bus, 0–8.4V study envelope; compute 3A, logic 2A branch fuses",Strain-relieved solder land at each local trace,8.4,3,wire:W1820:F1103.2>U401.34
+W1820,SYS_COMPUTE,F1103.2,U601.7,20,200,"2S system bus, 0–8.4V study envelope; compute 3A, logic 2A branch fuses",Strain-relieved solder land at each local trace,8.4,3,wire:W1820:F1103.2>U601.7
+W1824,DRIVE_FUSED,F1102.2,SW704.21,24,160,"0–8.4V, 2A branch fuse, 1.5A operating assumption; stall and interruption unqualified","Dedicated microload NC supply, direct stranded lead clamped under M3.5 square washer",8.4,2,wire:W1824:F1102.2>SW704.21
+W1824,3V3_AON,PCB11.36,U801.6,24,95,3.3V bias; 0.15A provisional per small-gauge feeder,Strain-relieved solder land at each local trace,3.465,0.15,wire:W1824:PCB11.36>U801.6
+W1824,3V3_AON,PCB11.37,U301.2,24,140,3.3V bias; 0.15A provisional per small-gauge feeder,Strain-relieved solder land at each local trace,3.465,0.15,wire:W1824:PCB11.37>U301.2
+W1824,3V3_GUARD,U501.5,U1405.5,24,160,3.3V bias; 0.15A provisional per small-gauge feeder,Strain-relieved solder land at each local trace,3.465,0.15,wire:W1824:U501.5>U1405.5
+W1824,3V3_PI,U901.7,J1301.1,24,65,3.3V bias; 0.15A provisional per small-gauge feeder,Strain-relieved solder land at each local trace,3.465,0.15,wire:W1824:U901.7>J1301.1
+W1824,BMS_SCL,R112.1,U1403.7,24,135,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R112.1>U1403.7
+W1824,BMS_SDA,R114.1,U1403.6,24,135,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R114.1>U1403.6
+W1824,CAP1,R311.2,U401.13,24,70,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:R311.2>U401.13
+W1824,CAP2,R312.2,U401.14,24,70,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:R312.2>U401.14
+W1824,CAPGD,U401.4,R511.2,24,85,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:U401.4>R511.2
+W1824,CAPGD,U401.4,U1012.2,24,105,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:U401.4>U1012.2
+W1824,CAPRTN,R310.2,U401.12,24,70,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:R310.2>U401.12
+W1824,CBUCK_PRE,U401.31,U501.1,24,85,"Protected reserve input/guard power bias, 0–8.4V, 0.2A input limit",Strain-relieved solder land at each local trace,8.4,0.2,wire:W1824:U401.31>U501.1
+W1824,CONFIG_VALID,U505.12,U1012.1,24,120,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:U505.12>U1012.1
+W1824,ESP_BANK_CFG_CLK,PCB11.38,R1008.1,24,95,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:PCB11.38>R1008.1
+W1824,ESP_DEBUG_RX,PCB11.39,J1404.2,24,115,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:PCB11.39>J1404.2
+W1824,ESP_DEBUG_TX,PCB11.40,J1404.1,24,115,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:PCB11.40>J1404.1
+W1824,ESP_EN,PCB11.41,SW703.1,24,115,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:PCB11.41>SW703.1
+W1824,HIGH_REF_R,R503.2,R504.1,24,75,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:R503.2>R504.1
+W1824,HIGH_SAMPLE_R,R506.2,R507.1,24,75,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:R506.2>R507.1
+W1824,LOW_SAMPLE,R501.2,U503.2,24,75,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:R501.2>U503.2
+W1824,PFI,U401.37,R523.2,24,85,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.25,wire:W1824:U401.37>R523.2
+W1824,PI_DONE_3V3,U903.2,J1301.37,24,65,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:U903.2>J1301.37
+W1824,PI_HB_3V3,U902.5,J1301.13,24,65,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:U902.5>J1301.13
+W1824,PI_RX_3V3,U901.6,J1301.10,24,65,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:U901.6>J1301.10
+W1824,PI_SHUTDOWN_N,R912.2,J1301.11,24,65,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R912.2>J1301.11
+W1824,PI_TX_3V3,U902.2,J1301.8,24,65,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:U902.2>J1301.8
+W1824,POWER_I2C_SCL,R1401.2,U301.5,24,100,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R1401.2>U301.5
+W1824,POWER_I2C_SCL,R1401.2,U801.5,24,130,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R1401.2>U801.5
+W1824,POWER_I2C_SDA,R1402.2,U301.4,24,100,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R1402.2>U301.4
+W1824,POWER_I2C_SDA,R1402.2,U801.4,24,130,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R1402.2>U801.4
+W1824,PV_ISOLATED,F1101.1,SW1101.2,24,45,"P126 input; 12V wiring assumption, 0.5A fuse",Strain-relieved solder land at each local trace,12,0.5,wire:W1824:F1101.1>SW1101.2
+W1824,RES_SCL,R314.2,U1405.7,24,100,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R314.2>U1405.7
+W1824,RES_SDA,R315.2,U1405.6,24,100,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R315.2>U1405.6
+W1824,SOL_SCL,R221.1,U1404.7,24,195,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R221.1>U1404.7
+W1824,SOL_SDA,R222.1,U1404.6,24,195,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,3.465,0.015,wire:W1824:R222.1>U1404.6
+W1824,STOP_WET,R719.1,SW704.22,24,125,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.02,wire:W1824:R719.1>SW704.22
+W1824,VCC2P5,U401.23,R512.1,24,85,"Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)",Strain-relieved solder land at each local trace,8.4,0.5,wire:W1824:U401.23>R512.1
