@@ -65,7 +65,7 @@ def apply_inventory(plan,rows):
                        reason='Used in the listed cuts. Unused material stays off vehicle.')
 
 GUIDES='configs/mechanical-r2/routing-retention-053.json'
-TACK='custom/301-8OZ'
+TACK='custom/301/8OZ'
 
 def tack_sites(plan):
     for wire,sites in plan['sites'].items():
@@ -100,6 +100,18 @@ def guide_errors(plan,parts,shapes):
         if (key not in shapes or wire not in shapes or p.get('kind')!='tack' or
             p.get('role')!='adhesive' or p.get('wire')!=wire or p.get('retainer')!=tree):
             errors.append(dict(error='wrong_tack_identity',id=key,wire=wire,tree=tree))
+    from experiments.mechanical_r2_routing import subpath
+    bores=defaultdict(list)
+    for key,seq in plan.get('bores',{}).items():
+        for wire,section,relief,*extent in seq:
+            try:
+                path=[parts[wire]['path'][section]]
+                if extent:path=subpath(path,*extent)
+                diameter=parts[wire]['od_mm']+2*relief
+            except (IndexError,KeyError,TypeError,ValueError):
+                errors.append(dict(error='missing_bore_reference',id=key,wire=wire,section=section))
+                continue
+            bores[key].append(dict(wire=wire,section=section,extent=extent,diameter_mm=diameter,path=path))
     seen=set()
     def ordered(seq):return sorted(seq,key=lambda e:e['bond'])
     for parent,p in parts.items():
@@ -109,6 +121,8 @@ def guide_errors(plan,parts,shapes):
                 tree.get('anchor')!=parent or tree.get('blocks')!=groups[key] or
                 ordered(tree.get('wire_seats',[]))!=ordered(seats[key])):
                 errors.append(dict(error='wrong_integral_guide',id=key,parent=parent))
+            if tree.get('bores',[])!=bores[key]:
+                errors.append(dict(error='wrong_bore_schedule',id=key,parent=parent))
             seen.add(key)
     for key,blocks in groups.items():
         parent=blocks[0]['base']

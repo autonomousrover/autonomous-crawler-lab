@@ -102,14 +102,15 @@ class NewSourceClosure(unittest.TestCase):
     fixture=Freeze.fixture
     commit=Freeze.commit
     amend=Freeze.amend
-    def test_new_functional_population_module_cannot_be_omitted(self):
-        with TemporaryDirectory() as td:
-            root,c=self.fixture(td)
-            name='experiments/mechanical_r2_population.py'
-            target=root/name;target.parent.mkdir(exist_ok=True);target.write_text('new execution source\n')
-            if name in c['commit_required_paths']:c['commit_required_paths'].remove(name)
-            self.amend(root,c)
-            with self.assertRaisesRegex(ValueError,'mandatory'):runner.preflight(root,root/'protocol.json')
+    def test_new_execution_modules_cannot_be_omitted(self):
+        for module in ('population','routing_support','loads','ligaments'):
+            with self.subTest(module=module),TemporaryDirectory() as td:
+                root,c=self.fixture(td)
+                name='experiments/mechanical_r2_'+module+'.py'
+                target=root/name;target.parent.mkdir(exist_ok=True);target.write_text('new execution source\n')
+                if name in c['commit_required_paths']:c['commit_required_paths'].remove(name)
+                self.amend(root,c)
+                with self.assertRaisesRegex(ValueError,'mandatory'):runner.preflight(root,root/'protocol.json')
 
 class Orchestration(unittest.TestCase):
     fixture=Freeze.fixture

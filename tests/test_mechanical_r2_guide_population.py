@@ -95,3 +95,26 @@ class IntegratedGuidePopulation(unittest.TestCase):
         self.assertIn(pop.GUIDES,d['source_paths'])
         self.assertEqual(pop.guide_errors(plan,d['instances'],d['instances']),[])
         self.assertEqual(sorted(d['inventory'][pop.TACK]['instances']),sorted(pop.tack_row(plan)['instances']))
+
+    def test_sourced_bore_extent_and_membership(self):
+        parts=deepcopy(self.d['instances'])
+        plan=pop.read(ROOT/pop.GUIDES)
+        tree=next(v for parent in parts.values() for v in parent.get('integral_guides',[]) if any(b['extent'] for b in v['bores']))
+        bore=next(b for b in tree['bores'] if b['extent'])
+        for key in ('extent','path','wire','diameter_mm','section'):
+            with self.subTest(key=key):
+                old=bore.pop(key)
+                self.assertTrue(pop.guide_errors(plan,parts,parts))
+                bore[key]=old
+        tree['bores'].pop()
+        self.assertTrue(pop.guide_errors(plan,parts,parts))
+
+    def test_print_feature_links_to_exact_wire_and_arc(self):
+        parts=self.d['instances']
+        p=next(q for q in parts.values()if q.get('integral_guides'))
+        tree=p['integral_guides'][0]
+        bore=tree['bores'][0]
+        key=tree['id']+'.B1.1'
+        row=next(r for r in ft.features(p)['features'] if r['id']==key)
+        self.assertEqual((row['wire'],row['section'],row['extent_mm']),
+                         (bore['wire'],bore['section'],bore['extent']))

@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 from experiments import mechanical_r2_cad as cad
 from experiments import mechanical_r2_study as st
+from experiments import mechanical_r2_loads as loads, mechanical_r2_ligaments as lg
 
 from experiments.mechanical_r2_features import features,feature_html,raw_fastener,raw_stacks
 
@@ -116,7 +117,18 @@ def seats(d,shapes):
         checks.append(dict(m,probes=checks0,passed=m['engagement_mm']>=2.4-1e-6 and m['projection_mm']>.01 and all(c['volume_mm3']>EPS for c in checks0)))
     return {'pass':bool(checks) and all(c['passed'] for c in checks),'joints':checks}
 
-def travel(shapes,moving,fixed,distance,bb=None,axis=2):
+def sweep_window(bb):
+    """Bounds containing the entire translation, with a 0.01 mm exterior pad."""
+    a,b=bb
+    return cad.primitive([x-.01 for x in a],[y-x+.02 for x,y in zip(a,b)])
+
+def clip_to_sweep(shape,bb):
+    part=shape & cad.native(sweep_window(bb))
+    # Empty or invalid auxiliary clips do not exclude a candidate.
+    if part is None or not part.is_valid:return shape
+    return part
+
+def travel(shapes,moving,fixed,distance,bb=None,axis=2,*,clip_heavy=True,trace=None):
     """Continuous broad phase; narrow phase sampled only over candidate interval along one axis."""
     if axis not in (0,1,2):raise ValueError('Invalid axis')
     def vec(value):return [value if i==axis else 0 for i in range(3)]
@@ -128,26 +140,38 @@ def travel(shapes,moving,fixed,distance,bb=None,axis=2):
     def block(border):
         return cad.native(cad.primitive(border[0], [b-a for a,b in zip(*border)]))
     gauge=block(group_swept)
-    fixed=[k for k in fixed if cad.intersects(group_swept,bb[k]) and cad.intersection(gauge,shapes[k])>EPS]
+    fixed=list(fixed)
+    selected={}
+    heavy=set()
+    for k in fixed:
+        if not cad.intersects(group_swept,bb[k]):continue
+        s=shapes[k]
+        if clip_heavy and hasattr(s,'retention_ribs'):
+            heavy.add(k)
+            s=clip_to_sweep(s,group_swept)
+        if s is not None and cad.intersection(gauge,s)>EPS:selected[k]=s
     obstacles=[];n=0
     for i in moving:
         a=bb[i]
         swept=cad.travel_bounds(a,vec(distance))
-        for j in fixed:
+        for j in selected:
             b=bb[j]
             if not cad.intersects(swept,b):continue
-            if cad.intersection(block(swept),shapes[j])<=EPS:continue
+            target=selected[j]
+            if j in heavy and len(moving)>1:target=clip_to_sweep(target,swept)
+            if target is None or cad.intersection(block(swept),target)<=EPS:continue
             t0=max(min(0,distance),b[0][axis]-a[1][axis])
             t1=min(max(0,distance),b[1][axis]-a[0][axis])
             count=max(2,math.ceil((t1-t0)/.5))
             if distance<0:t1,t0=t0,t1
             for f in range(count+1):
                 t=t0+(t1-t0)*f/count
-                v=cad.intersection(shapes[i].translate(tuple(vec(t))),shapes[j]);n+=1
+                v=cad.intersection(shapes[i].translate(tuple(vec(t))),target);n+=1
+                if trace is not None:trace.append((i,j,t,v))
                 if v>EPS:
                     obstacles.append(dict(pair=[i,j],travel_mm=t,outside_mm3=v))
                     break
-    return {'pass':not obstacles,'travel_mm':distance,'axis':'xyz'[axis],'obstacles':obstacles,'samples':n,'max_step_mm':.5}
+    return {'pass':not obstacles,'travel_mm':distance,'axis':'xyz'[axis],'obstacles':obstacles,'samples':n,'max_step_mm':.5,'clipped_fixed_count':len(heavy),'clip_pad_mm':.01}
 
 def exit_path(stations,distance):
     if stations==['PCB9']:
@@ -555,6 +579,9 @@ def build_system(d):
         pairs=pairs(shapes,d['contacts'],intrinsic(d)),
         containment=containment(d,shapes,[[2,2,2],[st.L-2,st.W-2,st.H-2]]),
         clearance=clearance(d,shapes),seating=seats(d,shapes),**helpers)
+    response=nominal['routing'].get('retention',{}).get('gravity')
+    nominal['printed_ligaments']=lg.audit(d,shapes)
+    nominal['reaction_coverage']=loads.coverage(d,response)
     nominal['pass']=all(v['pass'] for v in nominal.values())
     cases['nominal-selected']=nominal
     cases['worst-supplier-print-tolerance']=tolerance(d)
@@ -685,6 +712,8 @@ def export_system(result,path):
     for k,v in cases.items():dump('cases/'+k+'.json',v)
     props={k:dict(properties(s),group=records[k]['group'],role=records[k]['role'],
                   references=sorted(st.refs(records[k])),parent=records[k].get('parent'),stock_ref=records[k].get('stock_ref')) for k,s in shapes.items()}
+    bases={k:properties(s.retention_base) for k,s in shapes.items() if hasattr(s,'retention_base')}
+    dump(loads.FILE,loads.report(d,cases['nominal-selected'],props,bases))
     outer=outside_sizes(d,props)
     dump('native-properties.json',dict(outside_envelopes=outer,frame='053 enclosure',chassis_origin_mm=d['chassis_origin_mm'],
         tensor='central volume inertia in mm⁵, axes of enclosure. Multiply by mass in g / volume in mm³ for g mm². Proxy shapes need independent mass assignment.',instances=props))
@@ -754,6 +783,8 @@ def export_system(result,path):
                 physical_acceptance=False,charging_enabled=False,pack_count=1,reference_count=len(d['required_refs']),
                 station_count=len(d['placements']),parts=len(schedule),inventory_rows=len(d['inventory']),
                 limits=['Liner profiles, 0.5 mm annular walls, encapsulated splices and the three 2.9 mm inserts require trial workholding and fit verification. Fabrication readiness is open.',
+                        'The 0.50 mm ligament and eye checks are nominal CAD criteria. Confirm print orientation, extrusion, finished thickness and perforated stiffness on representative parts.',
+                        'The wire-load record covers incremental 1g about an assumed stress-free curved path and constrained terminals. Confirm preload and individual joint properties. Two meshes estimate numerical sensitivity.',
                         'Wire clearance under gravity depends on assumed conductor stiffness, mass, guide fixation and bonded joints. Verify assembly and resin access, slip, peel, creep and dynamic response on the bench.',
                         'The passive rack is a field unit. Individual bonded leads require dismantling, bond removal and rethreading on the bench.',
                         'Fitted parts require finished shoulders, pockets and bores.',

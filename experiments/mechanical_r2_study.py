@@ -408,7 +408,7 @@ def design(root):
     d['comparator']=read(root/COMPARATOR)
     d['source_paths']=[LOCAL,BASE,SEL,COMPARATOR,COMP_LINKS,PLACEMENT,OBSERVATIONS,*OLD,
        'experiments/mechanical_r2_study.py','experiments/mechanical_r2_cad.py',
-       'experiments/mechanical_r2_system_cad.py']
+       'experiments/mechanical_r2_system_cad.py','experiments/mechanical_r2_loads.py','experiments/mechanical_r2_ligaments.py']
     d['source_paths']+=[SHEET_STOCK,*[(Path(SHEET_STOCK).parent/n).as_posix() for n in d['sheet_stock']['raw_paths']]]
     d['source_paths']+=d['docking']['source_paths']+d['comparator'].get('source_paths',[])
     if (root/ROUTING_POSES).exists():d['source_paths'].append(ROUTING_POSES)

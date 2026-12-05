@@ -201,12 +201,19 @@ class ServiceExports(unittest.TestCase):
                local={'stations':{}},shell_mm=[8,8,8],chassis_origin_mm=[0,0,0],required_refs=[],placements={})
         for i,(group,role) in enumerate([('PCB1','printed'),('loom','board')]):
             study.place(d,'artificial/'+role,study.cad.primitive([i*4,0,0],[2,2,2]),group,2,role,source='fixture')
+        def canonical(v):return json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False)
+        frozen=canonical(d)
         shapes={k:study.cad.native(p)for k,p in d['instances'].items()}
+        self.assertEqual(canonical(d),frozen)
         cases={'nominal-selected':{'pass':True,'pairs':nc.pairs(shapes,[])},'service-extraction':{'pass':False,'checks':[]}}
         r=dict(design=d,shapes=shapes,cases=cases,extra={})
         with tempfile.TemporaryDirectory() as td:
             target=Path(td)/'out'
             report=nc.export_system(r,target)
+            self.assertEqual(canonical(d),frozen)
+            self.assertEqual(canonical(r['design']),frozen)
+            self.assertEqual(canonical(json.loads((target/'design.json').read_text())),frozen)
+            self.assertFalse(json.loads((target/'wire-loads.json').read_text())['available'])
             self.assertTrue(report['selected_static_pass'])
             self.assertFalse(report['fitted_screen_pass'])
             for name in ['assembly.step.gz','assembly.glb','all-plan.svg.gz','units/PCB1.step.gz','parts/artificial--printed.stl']:
@@ -214,6 +221,7 @@ class ServiceExports(unittest.TestCase):
             volumes=json.loads((target/'native-properties.json').read_text())['instances']
             self.assertAlmostEqual(volumes['artificial/board']['volume_mm3'],8)
             with self.assertRaises(FileExistsError):nc.export_system(r,target)
+            self.assertEqual(canonical(r['design']),frozen)
 
 class NewSheetStock(unittest.TestCase):
     def test_cut_quantity_is_separate_from_sheet_purchase(self):

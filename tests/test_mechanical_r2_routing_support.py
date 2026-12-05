@@ -20,7 +20,7 @@ class Retention053(unittest.TestCase):
         self.assertTrue(h['coverage']['pass'])
         self.assertEqual(len(h['spans']),176)
         self.assertTrue(all(v['max_span_mm']<=v['limit_mm']+1e-6 for v in h['spans'].values()))
-        purchase=self.d['inventory']['custom/301-8OZ']
+        purchase=self.d['inventory']['custom/301/8OZ']
         self.assertEqual(set(purchase['instances']),set(h['bonds']))
         self.assertEqual(purchase['procurement_quantity'],1)
         self.assertLess(purchase['gross_mass_g'],purchase['package_mass_g'])
@@ -68,6 +68,7 @@ class Retention053(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec('build123d'),'Requires pinned native stack')
 class RetentionNative053(unittest.TestCase):
+    maxDiff=None
     def test_synthetic_cast_captures_wire_and_contacts_root(self):
         from experiments import mechanical_r2_routing_support as rs
         import build123d as b
@@ -118,10 +119,12 @@ class RetentionNative053(unittest.TestCase):
                 if not one.is_valid or len(one.solids())!=1:errors.append((k,'invalid'))
                 for v in rec['wire_seats']:
                     p=d['instances'][v['wire']]
-                    if not rs.section_retained(rib,dict(od_mm=p['od_mm'],path=pa(p['path'])),v['at'])['pass']:
-                        errors.append((k,v['bond']))
-            except Exception as e:errors.append((k,str(e)))
-        self.assertEqual(errors,[])
+                    eye=rs.section_retained(rib,dict(od_mm=p['od_mm'],path=pa(p['path'])),v['at'])
+                    if not eye['pass']:errors.append((k,v['bond'],eye))
+            except Exception as e:errors.append((k,dict(coupon_origin_mm=datum),str(e)))
+        if errors:
+            import json
+            self.fail('Isolated guide failures '+json.dumps(errors))
 
     def test_boring_through_a_root_rejects_both_disconnected_pieces(self):
         from experiments import mechanical_r2_routing_support as rs
@@ -160,3 +163,159 @@ class ElasticFixtures(unittest.TestCase):
         self.assertGreater(max(g+p),.13)
         self.assertLess(clamped['deflection_mm'],.01)
 
+    def test_post_mesh_and_couple_refinement(self):
+        from experiments import mechanical_r2_routing_support as rs
+        d=post_fixture()
+        results=[rs.elastic_network(d,h)for h in (4.,2.,.5)]
+        for key,expected in [(lambda x:x['support_center']['tree'],.00151605),
+                             (lambda x:x['tack']['bond']['moment_n_mm'],.00362018)]:
+            a,b,c=map(key,results)
+            self.assertNotEqual(a,b)
+            self.assertAlmostEqual(c,expected,delta=.00001)
+            self.assertLess(abs(c-b),abs(c-a))
+        self.assertGreater(results[-1]['support']['tree'],results[-1]['support_center']['tree'])
+
+    def test_reject_zero_sparse_solve(self):
+        import numpy as np
+        from unittest.mock import patch
+        from experiments import mechanical_r2_routing_support as rs
+        d=post_fixture(60.)
+        with patch('scipy.sparse.linalg.spsolve',side_effect=lambda k,b:np.zeros_like(b)):
+            a=rs.elastic_network(d,2.)
+            self.assertGreater(a['force_balance_n'],.001)
+            self.assertGreater(a['equilibrium']['moment_balance_n_mm'],.01)
+            self.assertGreater(a['residual_n'],1e-6)
+            self.assertFalse(a['equilibrium']['pass'])
+            self.assertFalse(rs.displacement(d)['numerics_pass'])
+
+    def test_split_refined_and_reactions_reported(self):
+        from experiments import mechanical_r2_routing_support as rs
+        d=post_fixture()
+        k='harness/pack/main/0'
+        d['instances'][k]=dict(path=[[[0,0,0],[1,0,0],[60,0,0]]],od_mm=3.5)
+        h=d['routing']['retention']
+        h['spans'][k]=dict(stiffness_n_mm2=400.,line_mass_g_mm=.033,sites=[[0,'A'],[28,'split'],[60,'B']])
+        h['split']=dict(sites={k:[28]},halves=['floor','deck'],radial_gap_mm=.125*math.sqrt(2))
+        x=rs.displacement(d)
+        self.assertTrue(x['numerics_pass'])
+        self.assertGreater(x['split_change_mm'][k],0)
+        self.assertGreater(x['modeled_peaks_mm'][k],.17)
+        self.assertEqual(set(x['terminal_reactions'][k]),{'A','B'})
+        self.assertEqual(len(x['split_reactions'][k]),1)
+        self.assertGreater(x['tack_proof']['bond']['moment_change_n_mm'],0)
+
+    def test_refinement_gates_change_in_support_and_proof(self):
+        from unittest.mock import patch
+        from experiments import mechanical_r2_routing_support as rs
+        solver=rs.elastic_network
+        def biased(d,step_mm,measurements):
+            x=solver(d,step_mm,measurements)
+            if step_mm==4:
+                x['support']['tree']+=.02
+                x['tack']['bond']['moment_n_mm']+=.04
+            return x
+        with patch.object(rs,'elastic_network',side_effect=biased):
+            m=rs.displacement(post_fixture())
+        self.assertFalse(m['numerics_pass'])
+        self.assertIn('refinement',[row[0]for row in m['numerics_failures']])
+        self.assertIn('bond',[row[0]for row in m['numerics_failures']])
+
+    def test_reaction_export_conserves_force_and_moment(self):
+        import numpy as np
+        from experiments import mechanical_r2_routing_support as rs
+        d=post_fixture()
+        x=rs.elastic_network(d,2.)
+        loads=[*x['anchors'].values(),*x['terminals']['wire'].values()]
+        weight=.00980665
+        post=58*3.45**2*.00127
+        tip=.006*8+.0015
+        mass=post+tip
+        first=np.array([0,0,29*post+56*tip])
+        def check(loads,mass,first):
+            force=sum(np.asarray(v['force_matrix_n'])for v in loads)
+            moment=sum(np.cross(v['xyz_mm'],np.asarray(v['force_matrix_n']).T).T+v['moment_matrix_n_mm']for v in loads)
+            np.testing.assert_allclose(force,mass*weight*np.eye(3),atol=1e-8)
+            np.testing.assert_allclose(moment,weight*np.cross(first,np.eye(3)).T,atol=1e-8)
+        check(loads,mass,first)
+        path=[[[15,20,12],[1,0,0],[75,20,12]]]
+        p=rs.pin_response(path,[25],400,.033,[.125],detail=True)
+        check([*p['terminals'].values(),*p['posts']],60*.033,np.array([45,20,12])*60*.033)
+
+    def test_spatial_curve_matches_independent_complementary_energy(self):
+        from experiments import mechanical_r2_routing_support as rs
+        path=[[[0,0,0],[1,0,0],[20,20,0]],[[20,20,0],[0,1,0],[20,40,20]]]
+        span=dict(stiffness_n_mm2=100.,line_mass_g_mm=.006,sites=[[0,None],[20*math.pi,None]])
+        d=dict(instances=dict(w=dict(path=path)),routing=dict(retention=dict(trees={},spans=dict(w=span))))
+        x=rs.elastic_network(d,.5)
+        check=rs.clamped_response(path,100.,.006,.5)
+        self.assertTrue(x['equilibrium']['pass'])
+        self.assertAlmostEqual(max(x['sections']['w']),check['deflection_mm'],delta=1e-5)
+
+    def test_nonpositive_and_nonfinite_rejected(self):
+        from experiments import mechanical_r2_routing_support as rs
+        for val in (0,-1,float('nan'),float('inf')):
+            d=post_fixture()
+            d['routing']['retention']['spans']['wire']['line_mass_g_mm']=val
+            with self.assertRaises(ValueError):rs.elastic_network(d)
+
+    def test_unbored_receiver_is_considered(self):
+        from experiments import mechanical_r2_routing_support as rs
+        d,a,k=receiver_fixture()
+        self.assertEqual(rs.bore_schedule(d)['tree'],[])
+        self.assertGreater(a['jacket_allowance_mm'][k][0],.056)
+        self.assertIn((k,0),rs.nearby_sections(d,a)['tree'])
+
+def post_fixture(length=8.):
+    w=3.45
+    wire=dict(path=[[[-length/2,0,56],[1,0,0],[length/2,0,56]]],od_mm=1.6)
+    span=dict(stiffness_n_mm2=100.,line_mass_g_mm=.006,sites=[[0,'A'],[length/2,'tree'],[length,'B']])
+    block=dict(low=[-w/2,-w/2,0],high=[w/2,w/2,58],axis=2,sign=-1,id='tree',base='deck')
+    tree=dict(blocks=[block],anchor='deck',wire_seats=[dict(wire='wire',at=length/2,branch='tree',bond='bond')])
+    return dict(instances=dict(wire=wire,bond=dict(inner_mm=1.6)),routing=dict(retention=dict(
+        trees=dict(tree=tree),spans=dict(wire=span),split=dict(sites={}))))
+
+def receiver_fixture():
+    from experiments import mechanical_r2_routing_support as rs
+    k='harness/receiver/0'
+    wire=dict(path=[[[0,0,0],[1,0,0],[60,0,0]]],od_mm=1.6)
+    delta=rs.clamped_response(wire['path'],35.,.006,.1)['deflection_mm']
+    dummy=dict(path=[[[0,20,0],[1,0,0],[60,20,0]]],od_mm=1.6)
+    tree=dict(anchor='base',blocks=[dict(low=[29,.81,-1],high=[31,2,1])],wire_seats=[])
+    d=dict(instances={k:wire,'dummy':dummy},routing=dict(retention=dict(trees=dict(tree=tree),spans={k:{},'dummy':{}})))
+    return d,dict(jacket_allowance_mm={k:[delta],'dummy':[delta]},rib_allowance_mm=dict(tree=0.)),k
+
+@unittest.skipUnless(importlib.util.find_spec('build123d'),'Requires pinned native stack')
+class EngagementFixtures(unittest.TestCase):
+    def test_reject_detached_slit_and_short_engagement(self):
+        import build123d as b
+        from experiments import mechanical_r2_routing_support as rs
+        wire=dict(path=[[[0,0,0],[1,0,0],[60,0,0]]],od_mm=1.6)
+        def annulus(radius,width):
+            return r.tube(dict(path=r.subpath(wire['path'],30-width/2,30+width/2),od_mm=4,inner_mm=2*radius)).solids()[0]
+        good=annulus(.88,2)
+        self.assertTrue(rs.section_retained(good,wire,30)['pass'])
+        thin=r.tube(dict(path=r.subpath(wire['path'],29,31),od_mm=2*(.88+.49),inner_mm=1.76)).solids()[0]
+        self.assertFalse(rs.section_retained(thin,wire,30)['pass'])
+        slit=b.Solid.make_box(2,2,.01).translate((29,0,.15))
+        for post in (annulus(.97,2),annulus(.88,.05),good.cut(slit)):
+            self.assertFalse(rs.section_retained(post,wire,30)['pass'])
+
+    def test_actual_band_and_jacket_must_cover_bond_length(self):
+        from experiments import mechanical_r2_routing_support as rs
+        wire=dict(path=[[[0,0,0],[1,0,0],[60,0,0]]],od_mm=1.6)
+        band=r.tube(dict(path=r.subpath(wire['path'],30-rs.LENGTH/2,30+rs.LENGTH/2),od_mm=1.76,inner_mm=1.6)).solids()[0]
+        self.assertTrue(rs.band_engaged(band,wire,30))
+        self.assertFalse(rs.band_engaged(band,wire,30.02))
+        self.assertTrue(rs.jacket_engaged(r.tube(wire),wire,30))
+        self.assertFalse(rs.jacket_engaged(r.tube(dict(wire,od_mm=1.59)),wire,30))
+
+    def test_unbored_receiver_collision_and_remote_bearing(self):
+        from experiments import mechanical_r2_routing_support as rs
+        d,a,k=receiver_fixture()
+        tree=d['routing']['retention']['trees']['tree']
+        post=rs.cast(tree['blocks'],[])
+        for seats in ([],[dict(wire=k,at=10)]):
+            tree['wire_seats']=seats
+            x=rs.rib_clearance(d,dict(tree=post),a)
+            self.assertFalse(x['pass'])
+            self.assertLess(x['minimum_reserve_mm'],0)

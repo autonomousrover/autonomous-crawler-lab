@@ -14,13 +14,15 @@ MANUAL='https://products.meridianadhesives.com/storage/downloads/bjmbyotbrbkyg8d
 VENDOR='https://www.hisco.com/Product/301-8OZ-17997'
 COPPER='https://alloys.copper.org/alloy/C11000'
 DENSITY=25/(20/1.15+5/.87)
-MPN='301-8OZ'
+MPN='301/8OZ'
 STOCK='custom/'+MPN
 ROOT_BUDGET=.012
 RELIEF=.82
 RELIEF_FINISH=.10
 INCIDENTAL_MARGIN=.50
 EYE_HALF_LENGTH=8.
+BORE_HALF_LENGTH=5.
+WALL=.50
 
 def split_guide(d):
     from experiments import mechanical_r2_study as st
@@ -60,6 +62,11 @@ def prepare(root,d):
     from experiments import mechanical_r2_study as st
     h=d['routing'];ins=d['instances']
     cfg=json.loads((root/PLAN).read_text())
+    import hashlib
+    if hashlib.sha256((root/r.PATHS).read_bytes()).hexdigest()!=cfg['provenance']['fixed_path_sha256']:
+        raise ValueError('Guide plan wire path digest mismatch')
+    if set(cfg['sites'])-{rt['shape'] for rt in h['routes'].values()}:
+        raise ValueError('Unknown wire in support plan')
     h['source_paths'].extend([PLAN,PDF,PETG,MATERIALS,MODULE])
     split=split_guide(d)
     groups=defaultdict(list);mapping={}
@@ -102,7 +109,7 @@ def prepare(root,d):
         trees[t]=rec
         ins[base].setdefault('integral_guides',[]).append(rec)
     kit=8*28.349523125
-    h['inventory_overrides'][STOCK]=dict(mpn='301/8OZ',quantity=len(bonds),quantity_unit='bonded tack band',
+    h['inventory_overrides'][STOCK]=dict(mpn=MPN,quantity=len(bonds),quantity_unit='bonded tack band',
         description='EPO-TEK 301 metered into retained wire eyes after threading',
         procurement_quantity=1,procurement_unit='8 oz two-component kit',
         package_mass_g=kit,gross_volume_mm3=gross,alpha_tolerance_max_tack_mm3=max_volume,gross_mass_g=gross*DENSITY/1000,density_g_cm3=DENSITY,
@@ -114,19 +121,27 @@ def prepare(root,d):
         printed=dict(parent_ids=sorted(set(v['anchor']for v in trees.values())),
                      gross_added_volume_mm3=sum(math.prod(r.sub(b['high'],b['low']))for b in cfg['blocks']),
                      manual=PETG,density_g_cm3=1.27,procurement='Integral to existing printed parents. Count final native parent volumes only.'),
-        eyes=dict(tack_length_mm=LENGTH,radial_gap_mm=EYE,bore_diameter_allowance_mm=.02,
+        eyes=dict(minimum_wall_mm=WALL,aperture_half_length_mm=BORE_HALF_LENGTH,bearing_half_length_mm=EYE_HALF_LENGTH,tack_length_mm=LENGTH,radial_gap_mm=EYE,bore_diameter_allowance_mm=.02,
                   alpha3051_od_mm=[1.524,1.6256],alpha3053_od_mm=[1.7018,1.8034],
                   alpha3051_bore_mm=[1.7656,1.8056],alpha3053_bore_mm=[1.9434,1.9834],
                   free_center_play_mm=[.07,.1408],bonded_play_proof_mm=.010,
-                  other_crossings='Unrelated bore diameter is 1.64 mm larger than the maximum jacket diameter. Allow 0.10 mm radial finishing error. Require at least 0.50 mm remaining after both 1g motions. An intended eye extends at most 8 mm in either direction from its assigned tack.'),
+                  other_crossings='Unrelated bore diameter is 1.64 mm larger than the maximum jacket diameter. Allow 0.10 mm radial finishing error. Require at least 0.50 mm remaining after both 1g motions. An intended aperture extends at most 5 mm in either direction from its assigned tack. A further 3 mm transition on each side remains inside the local bearing region. Verify a 0.50 mm continuous PETG wall over the entire bonded length and a 0.50 mm connected ligament to the substrate. Demonstrate print resolution after finish on sectioned coupons.'),
         procedure='Print the integral skeleton and finish the curved guides with flexible abrasive cord and diameter gauges. Assemble the empty rack. Thread jacketed, unterminated ends through marked guides in route order with a draw cord. For J1102 draw the split, tinned ends before soldering. Stage a temporary draw line through each guide sequence while stacking the empty decks, and leave flexible dispensing access before fitting crowded neighbors. Verify bore finish and stock OD at each guide. Fixture all paths and inspect bends and continuity. Meter capillary tack bands into assigned eyes from an accessible guide mouth. The nominal band represents a minimum engagement within the bore. Actual resin may wick along the channel. Verify delivered mass and wetting on sectioned coupons and each installed band by optical inspection. Respect resin working time and product handling instructions. Cure before terminating or installing boards, battery and moving leads. Check assembly and dispensing access on the physical rack.',
         service='Closed eyes retain the wire mechanically. The tack must arrest axial slip and rotation. Replace the passive rack as a unit for field service. Bench wire replacement needs terminal extraction, cutting old leads, removal of cured bonds, bore requalification and rethreading. Split battery support opens with the underside. Receiver and donor leads are free of permanent rack bonds.',
         load_basis=dict(acceleration_g=1.,axis='arbitrary static direction',root_motion_budget_mm=ROOT_BUDGET,
                         source=COPPER,elastic_modulus_ksi=17000,rigidity_modulus_ksi=6400,
                         source_scope='Reference C11000. Actual tinned wire alloy, strand lay and effective stiffness require coupon testing.',
                         strand_mm=.254,strand_count=[7,10],bending_formula='n E π d⁴ / 64',torsion_formula='n G π d⁴ / 32',
-                        alpha_criteria='Use isotropic bending/torsional rigidity below the independent straight-strand sums. No jacket stiffness credit. Effective minima 100/145 N mm² and mass ceilings 6/8 g/m must be verified on finished cables.',
-                        oem_criteria='Factory wire stiffness and mass are required coupon limits. Verify terminal stiffness, residual bending stress, creep and delivered shape. The calculated envelope covers 1g at rest. Shock, vibration and handling require separate bench tests.'))
+                        alpha_criteria='Use isotropic bending/torsional rigidity below the independent straight-strand sums. No jacket stiffness credit. Scenario values 100/145 N mm² and mass 6/8 g/m require fitted measurements and recalculation.',
+                        oem_criteria='Factory wire stiffness and mass are scenario inputs to verify on coupons. Verify terminal stiffness, residual bending stress, creep and delivered shape. The calculated envelope covers 1g at rest. Shock, vibration and handling require separate bench tests.'))
+    h['retention']['load_basis'].update(
+        scenario='One deterministic set of isotropic effective properties. Coupling redistributes reaction and displacement as stiffness changes. No certification over a property interval. Fit and rerun using measured stiffness, mass, section and joint response.',
+        reference='Incremental gravity from stress-free preformed curved stock of exact installed length. No curvature mismatch, cure shrinkage, prestress stiffness, terminal preload or residual stress. Measure released shape, springback, retained forces and couples at zero gravity. Require negligible initial demand and mismatch relative to the verified budget or solve an initially stressed contact model. Test combined measured preload and gravity proof on formed assemblies.',
+        boundary='Six fixed translation and rotation coordinates at both lead ends and each rib root. Requires verified strain relief at each crimp and OEM exit, rigid donor termination beyond the proxy and positive clamping at parked AUX. Provisional boundary positions do not establish such restraint. For a straight span the pinned bending deflection can be five times the fixed-end value. Measure restraint rotation, compliance and differential movement.',
+        displacement_budget='0.012 mm root/terminal and 0.010 mm residual play must bound their contributions everywhere along each path, including rotations and differential motion. Requires installed measurement or coupled frame analysis.',
+        ligaments='Net volume is a stiffness proxy only. A nearly severed local ligament may control bending and torsion. Gross square section for axial/shear and mass. Test minimum ligaments, branches and roots under combined force and couple. Correlate the complete assembly.',
+        reactions='Forces and couples applied by network to external restraints, at xyz_mm in world coordinates. Rows are XYZ components and columns are +XYZ unit gravity cases. Gross rib, lead and 0.0015 g per band gravity included. Avoid counting these loads again. Split reactions assume zero transverse offset and omit unilateral contact and load sharing between halves.',
+        surface='Surface allowance adds section radius times rotation magnitude to centerline translation. Independent maxima are conservative at each discrete point. Mesh comparisons are engineering estimates with no continuous error bound.')
     h['retention']['coverage']=coverage(d,ins)
 
 def coverage(d,shapes):
@@ -135,10 +150,22 @@ def coverage(d,shapes):
     present={k for k in shapes if k.startswith('tack/')}
     guide_ids=[x['id'] for k in shapes if k in d['instances']for x in d['instances'][k].get('integral_guides',[])]
     missing=set(h['trees'])-set(guide_ids)
+    from collections import Counter
     failures=[]
+    seats=Counter((v['wire'],v['at'],t)for t,tree in h['trees'].items()for v in tree['wire_seats'])
+    bonds=Counter(v['bond']for tree in h['trees'].values()for v in tree['wire_seats'])
+    seats.update((k,at,t)for k,ps in h['split']['sites'].items()for at,t in ps)
+    required=Counter((k,at,t)for k,row in h['spans'].items()for at,t in row['sites'][1:-1])
+    if seats!=required or bonds!=Counter(expected) or len(expected)!=len(h['bonds']):failures.append('site coverage')
+    if set(h['spans'])!={rt['shape']for rt in d['routing']['routes'].values()}:failures.append('route coverage')
     for k,p in h['spans'].items():
         if k not in shapes:failures.append(k);continue
         sites=p['sites']
+        length=sum(arc(v)['length_mm']for v in d['instances'][k]['path'])
+        if (len(sites)<2 or sites[0][0]!=0 or abs(length-sites[-1][0])>1e-5
+            or not all(math.isfinite(x)for x,_ in sites)
+            or not all(math.isfinite(x)and x>0 for x in (length,p['limit_mm'],p['stiffness_n_mm2'],p['line_mass_g_mm'],d['instances'][k]['od_mm']))):
+            failures.append(k)
         for a,b in zip(sites,sites[1:]):
             if b[0]<=a[0] or b[0]-a[0]>p['limit_mm']+1e-5:failures.append(k)
         for at,t in sites[1:-1]:
@@ -151,9 +178,19 @@ def coverage(d,shapes):
     return {'pass':expected==present and not (failures or missing) and len(guide_ids)==len(h['trees']),
             'missing':sorted(expected-present),'extra':sorted(present-expected),'missing_features':sorted(missing),
             'broken':failures,'feature_count':len(guide_ids),'tack_count':len(expected)}
+def positive(*values):
+    if any(not math.isfinite(v) or v<=0 for v in values):
+        raise ValueError('Expected positive finite section or integration parameters')
+
+def reaction_record(x,f,m):
+    import numpy as np
+    return dict(xyz_mm=list(map(float,x)),force_matrix_n=f.tolist(),moment_matrix_n_mm=m.tolist(),
+                force_n=float(np.linalg.norm(f,ord=2)),moment_n_mm=float(np.linalg.norm(m,ord=2)))
+
 def clamped_response(path,stiffness,line_mass,step_mm=1.):
     """Linear 3D elastic rod at 1g. Terminal reaction enforces six fixed end coordinates."""
     import numpy as np
+    positive(step_mm,stiffness,line_mass)
     seg=list(map(arc,path))
     pos=[];width=[]
     for p in seg:
@@ -202,12 +239,17 @@ def stiffness_spec(route):
     if '/receiver' in key:return 35.,.006,75.
     if '/pigtail' in key:return 130.,.014,70.
     return (145.,.008,70.) if route['spec']['awg']==20 else (100.,.006,70.)
-def pin_response(path,sites,stiffness,line_mass,play,step_mm=1.):
+def pin_response(path,sites,stiffness,line_mass,play,step_mm=1.,radius=0.,detail=False):
     """3D rod pinned transversely at each guide, free to rotate and slide axially."""
     import numpy as np
+    positive(step_mm,stiffness,line_mass)
+    if len(play)!=len(sites) or any(not math.isfinite(v) or v<0 for v in [radius,*play]):
+        raise ValueError('Invalid pin play or wire radius')
+    bases=[]
     length=sum(v['length_mm']for v in map(arc,path))
     pos=[];width=[];bands=[];pins=[];directions=[]
     for i,(a,b)in enumerate(zip([0,*sites],[*sites,length])):
+        positive(b-a)
         seg=list(map(arc,r.subpath(path,a,b)))
         for p in seg:
             n=max(1,math.ceil(p['length_mm']/step_mm))
@@ -237,6 +279,7 @@ def pin_response(path,sites,stiffness,line_mass,play,step_mm=1.):
         t=directions[i]
         n=r.unit(r.cross(t,[0,1,0]if abs(t[1])<.8 else [1,0,0]))
         b=np.array([n,r.cross(t,n)]).T
+        bases.append(b)
         active=(bands<=i)[:,None,None]
         ma.append((skew(pt-x)@b)*active)
         mb.append(b*active)
@@ -251,10 +294,32 @@ def pin_response(path,sites,stiffness,line_mass,play,step_mm=1.):
     force=b@reaction;force[:,:,:3]+=f
     u=integrate(force*h/axial+cross_x@rot)-cross_x@integrate(rot)
     def mag(m):return np.linalg.svd(m,compute_uv=False)[...,0]
-    gravity=mag(u[:,:,:3])
+    theta=integrate(rot)
+    gravity=mag(u[:,:,:3])+radius*mag(theta[:,:,:3])
     offset=np.zeros(len(u))
-    for i in range(len(sites)):offset+=mag(u[:,:,3+i*2:5+i*2])
+    for i in range(len(sites)):offset+=mag(u[:,:,3+i*2:5+i*2])+radius*mag(theta[:,:,3+i*2:5+i*2])
     reactions=[float(mag(reaction[6+i*2:8+i*2,:3]))for i in range(len(sites))]
+    if detail:
+        # End A is recovered by statics. Equilibrium constructed this way
+        # cannot validate the solve, so gate compatibility independently.
+        residual=K@reaction-rhs
+        translation=np.r_[0:3,6:len(rhs)]
+        err=float(np.abs(residual[translation]).max())
+        ang=float(np.abs(residual[3:6]).max())
+        valid=np.isfinite(reaction).all() and err<=1e-9 and ang<=1e-10
+        origin=np.asarray(path[0][0])
+        Bf,Bm=reaction[:3,:3],reaction[3:6,:3]
+        Af=q*h.sum()*np.eye(3)+Bf
+        Am=q*np.sum(h*cross_x,axis=0)+skew(pins[-1:])[0]@Bf+Bm
+        posts=[]
+        for i,basis in enumerate(bases):
+            f=basis@reaction[6+2*i:8+2*i,:3]
+            Af+=f;Am+=skew(pins[i:i+1])[0]@f
+            posts.append(reaction_record(origin+pins[i],-f,np.zeros((3,3))))
+        return dict(load_peak_mm=float(gravity.max()),play_peak_mm=float(offset.max()),
+                    combined_mm=float((gravity+offset).max()),reactions_n=reactions,
+                    compatibility=dict(translation_mm=err,rotation_rad=ang,valid=bool(valid)),
+                    terminals=dict(A=reaction_record(origin,Af,Am),B=reaction_record(origin+pins[-1],-Bf,-Bm)),posts=posts)
     return gravity,offset,np.cumsum(width)-np.array(width)*.5,reactions
 def elastic_network(d,step_mm=3.,measurements=None):
     """Condensed shear-flexible isotropic 3D beam elements, solved at all free nodes."""
@@ -272,11 +337,15 @@ def elastic_network(d,step_mm=3.,measurements=None):
     def skew(v):
         x,y,z=v
         return np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
+    positive(step_mm)
+    terminals={};radii={}
     ends={};sections={}
     for k,span in h['spans'].items():
+        positive(span['stiffness_n_mm2'],span['line_mass_g_mm'])
         if '/pack/main/' in k:continue
         path=d['instances'][k]['path']
         at=0.;last=node(path[0][0]);fixed.add(last)
+        first=last
         pmap={}
         zones=[]
         sites=[a for a,b in span['sites'][1:-1]]
@@ -293,6 +362,10 @@ def elastic_network(d,step_mm=3.,measurements=None):
                     if abs(at+t-x)<1e-6:pmap[x]=last
             zones.append(ids);at+=l
         fixed.add(last)
+        terminals[k]=dict(A=first,B=last)
+        if 'od_mm' in d['instances'][k]:
+            positive(d['instances'][k]['od_mm'])
+            radii.update({n:d['instances'][k]['od_mm']/2 for n in range(first,last+1)})
         ends[k]=pmap;sections[k]=zones
     roots={};Rgroup=defaultdict(list)
     for tree,rec in h['trees'].items():
@@ -301,6 +374,7 @@ def elastic_network(d,step_mm=3.,measurements=None):
             a=np.array(b['low']);z=np.array(b['high']);axis=b['axis']
             loc=(a+z)/2;loc[axis]=z[axis] if b['sign']>0 else a[axis]
             direction=np.eye(3)[axis]*-b['sign'];length=z[axis]-a[axis]
+            positive(*(z-a))
             w=min(z[x]-a[x]for x in range(3)if x!=axis)
             local[b['id']]=(loc,direction,length,w)
         def socket(b,p):
@@ -325,10 +399,19 @@ def elastic_network(d,step_mm=3.,measurements=None):
         for block in blocks:
             q=block['id'];loc,t,l,w=local[q]
             ratio=(measurements or {}).get('retained_volume_fraction',{}).get(tree,1.)
+            positive(ratio)
             K=min(.40,.6*ratio)*1400*w**4/12
             nodes=sorted(ports[q].items())
+            radius=.5*math.hypot(*(block['high'][k]-block['low'][k]for k in range(3)if k!=block['axis']))
             for (a,i),(b,j) in zip(nodes,nodes[1:]):
-                beam(i,j,K,500*w*w,(b-a)*w*w*.00127)
+                n=max(1,math.ceil((b-a)/step_mm))
+                radii[i]=radius
+                for v in range(1,n+1):
+                    end=j if v==n else node(loc+t*(a+(b-a)*v/n))
+                    if v<n:Rgroup[tree].append(end)
+                    radii[end]=radius
+                    beam(i,end,K,500*w*w,(b-a)*w*w*.00127/n)
+                    i=end
     ii=[];jj=[];values=[];special={}
     I=np.eye(3);I6=np.eye(6)
     def prepare(i,j):
@@ -363,19 +446,45 @@ def elastic_network(d,step_mm=3.,measurements=None):
     delta=result.reshape(-1,6,3)
     x=delta[:,:3,:]
     mag=lambda a:np.linalg.svd(a,compute_uv=False)[...,0]
-    peak=mag(x)
+    center=mag(x)
+    rotation=mag(delta[:,3:,:])
+    rotational_sweep=rotation*np.array([radii.get(i,0.)for i in range(len(x))])
+    peak=center+rotational_sweep
     stresses={}
     for label,(q,ids) in special.items():
         fm=q@result[ids]
         f=float(mag(fm[:3]));m=float(mag(fm[3:]))
         stresses[label]=dict(force_n=f,moment_n_mm=m,slip_mm=f/5,rotation_rad=m/100,
+                              force_matrix=fm[:3].tolist(),moment_matrix=fm[3:].tolist(),
                               proof_force_n=max(.03,3*f),proof_moment_n_mm=max(.1,3*m))
-    root_load=K@result-load
-    balance=(root_load+load).reshape(-1,6,3)[:,:3].sum(axis=0)
-    return dict(count=len(xyz),mesh_step_mm=step_mm,force_balance_n=float(np.abs(balance).max()),residual_n=float(np.abs(root_load[free]).max()),
+    residual=(K@result-load).reshape(-1,6,3)
+    load=load.reshape(-1,6,3)
+    # Constrained reactions ON network only. Sum moment about world origin.
+    total=load.copy()
+    idx=sorted(fixed)
+    total[idx]+=residual[idx]
+    lever=np.array([skew(p)for p in xyz])
+    fr=residual[free[::6]]
+    norm=lambda a:float(mag(a).max(initial=0.))
+    eq=dict(force_balance_n=norm(total[:,:3].sum(axis=0)),
+            moment_balance_n_mm=norm((lever@total[:,:3]+total[:,3:]).sum(axis=0)),
+            free_force_n=norm(fr[:,:3]),free_moment_n_mm=norm(fr[:,3:]))
+    fs=float(sum(mass)*.00980665)
+    ms=float(mag(lever@load[:,:3]).sum())
+    local=norm(load[:,:3])
+    limits=dict(force_balance_n=1e-8+fs*1e-6,moment_balance_n_mm=1e-6+ms*1e-6,
+                free_force_n=1e-9+local*1e-6,free_moment_n_mm=1e-8+step_mm*local*1e-6)
+    eq.update(limits=limits,**{'pass':all(eq[k]<=v for k,v in limits.items())})
+    def restraint(i):return reaction_record(xyz[i],-residual[i,:3],-residual[i,3:])
+    return dict(count=len(xyz),mesh_step_mm=step_mm,force_balance_n=eq['force_balance_n'],residual_n=eq['free_force_n'],equilibrium=eq,
         tack=stresses,sections={k:[float(peak[g].max())for g in z]for k,z in sections.items()},
         support={k:float(peak[g].max())for k,g in Rgroup.items()},
-        anchors={k:dict(force_n=float(mag(root_load[6*i:6*i+3])),moment_n_mm=float(mag(root_load[6*i+3:6*i+6])))for k,i in roots.items()})
+        section_rotation_sweep={k:[float(rotational_sweep[g].max())for g in z]for k,z in sections.items()},
+        support_rotation_sweep={k:float(rotational_sweep[g].max())for k,g in Rgroup.items()},
+        support_center={k:float(center[g].max())for k,g in Rgroup.items()},
+        support_rotation={k:float(rotation[g].max())for k,g in Rgroup.items()},
+        terminals={k:{end:restraint(i)for end,i in pair.items()}for k,pair in terminals.items()},
+        anchors={k:dict(restraint(i),parent=h['trees'][k].get('anchor'))for k,i in roots.items()})
 
 
 def bore_schedule(d):
@@ -390,6 +499,7 @@ def bore_schedule(d):
             pts=list(r.sample([segment],.8))
             sec.extend([len(names)]*len(pts));allp.extend(pts)
             names.append((k,i));radii.append(p['od_mm']/2)
+    if not allp:return {t:[] for t in d['routing']['retention']['trees']}
     pts=np.array(allp);idx=cKDTree(pts)
     sections=np.array(sec);rad=np.array(radii)
     result={}
@@ -412,11 +522,11 @@ def bore_schedule(d):
             origin=sum(arc(v)['length_mm']for v in wire['path'][:i])
             path=[wire['path'][i]]
             length=arc(path[0])['length_mm']
-            stops={q-origin+h for q in sites for h in (-EYE_HALF_LENGTH,EYE_HALF_LENGTH)}
+            stops={q-origin+h for q in sites for h in (-BORE_HALF_LENGTH,BORE_HALF_LENGTH)}
             marks=[0]+sorted(x for x in stops if 1e-5<x<length-1e-5)+[length]
             for a,b in zip(marks,marks[1:]):
                 midpoint=origin+.5*(a+b)
-                gap=EYE if min(abs(p-midpoint)for p in sites)<EYE_HALF_LENGTH else RELIEF
+                gap=EYE if min(abs(p-midpoint)for p in sites)<BORE_HALF_LENGTH else RELIEF
                 if len(marks)==2:
                     rows.append((k,i,gap))
                     continue
@@ -437,28 +547,45 @@ def cast(blocks,cutters):
     if len(solids)!=1 or not solids[0].is_valid or solids[0].volume<=1e-6:
         ids=[b.get('id',str(i))for i,b in enumerate(blocks)]
         volumes={str(i):float(v.volume)for i,v in enumerate(solids)}
-        raise ValueError(f'Expected one valid connected guide {ids}, volumes_mm3={volumes}')
+        boxes={str(i):[list(v.bounding_box().min),list(v.bounding_box().max)]for i,v in enumerate(solids)}
+        raise ValueError(f'Expected one valid connected guide {ids}, volumes_mm3={volumes}, boxes_mm={boxes}')
     return solids[0]
 
 def integrated(base,posts):
     shapes=base.fuse(*posts)
     if len(shapes.solids())!=1:raise ValueError('Disconnected integral guides: '+base.label)
     core=shapes.solids()[0]
+    if not core.is_valid:raise ValueError('Invalid integrated parent: '+base.label)
     core.label=base.label
     if base.color:core.color=base.color
     return core
 
+def missing_volume(parts,material):
+    volume=0.
+    for part in parts:
+        cut=part.cut(material)
+        volume+=sum(abs(float(v.volume))for v in cut.solids()) if cut is not None else 0.
+    return volume
+
 def section_retained(post,wire,at):
-    # Material witnesses around the installed ring. Exact root fusion separately required.
-    p,t,_=r.subpath(wire['path'],at,at+.01)[0]
-    v=r.unit(r.cross(t,[0,1,0]if abs(t[1])<.8 else [1,0,0]));w=r.cross(t,v)
-    radius=wire['od_mm']/2+EYE+.18
-    witnesses=[]
-    for i in range(16):
-        a=math.pi*i/8
-        pt=r.add(p,r.add(r.scale(v,radius*math.cos(a)),r.scale(w,radius*math.sin(a))))
-        witnesses.append(bool(post.is_inside(tuple(pt))))
-    return {'pass':all(witnesses),'count':sum(witnesses),'probe_radius_mm':radius}
+    """Continuous material immediately outside the full length and circumference."""
+    path=r.subpath(wire['path'],at-LENGTH/2,at+LENGTH/2)
+    inner=wire['od_mm']+2*EYE
+    thickness=WALL
+    shell=[r.segment_solid(v,inner+2*thickness,inner) for v in map(arc,path)]
+    missing=missing_volume(shell,post)
+    return {'pass':missing<=1e-7,'missing_mm3':missing,'length_mm':LENGTH,'thickness_mm':thickness,
+            'volume_tolerance_mm3':1e-7}
+
+def band_engaged(band,wire,at):
+    path=r.subpath(wire['path'],at-LENGTH/2,at+LENGTH/2)
+    required=[r.segment_solid(v,wire['od_mm']+2*EYE,wire['od_mm'])for v in map(arc,path)]
+    return missing_volume(required,band)<=1e-7 and abs(band.volume-sum(v.volume for v in required))<=1e-7
+
+def jacket_engaged(installed,wire,at):
+    path=r.subpath(wire['path'],at-LENGTH/2,at+LENGTH/2)
+    required=[r.segment_solid(v,wire['od_mm'],wire['od_mm']-.10)for v in map(arc,path)]
+    return missing_volume(required,installed)<=1e-7
 
 def bond_test(post,base,block):
     p=[(a+b)/2 for a,b in zip(block['low'],block['high'])]
@@ -524,29 +651,56 @@ def displacement(d,measurements=None):
     fine=elastic_network(d,2.,measurements)
     coarse=elastic_network(d,4.,measurements)
     h=d['routing']['retention']
-    allowances={};sliding={};worst=0.;change=0.
+    allowances={};sliding={};change=0.;split_change={};modeled={}
+    terminals=fine['terminals'];split_loads={}
+    failures=[]
+    for label,run in [('fine',fine),('coarse',coarse)]:
+        if not run['equilibrium']['pass']:failures.append([label,'equilibrium'])
     for k,row in h['spans'].items():
         site=[p[0]for p in row['sites'][1:-1]]
         path=d['instances'][k]['path']
         split=k in h['split']['sites']
         if site:
             play=h['split']['radial_gap_mm'] if split else .1408
-            g,e,s,reactions=pin_response(path,site,row['stiffness_n_mm2'],row['line_mass_g_mm'],[play]*len(site))
-            sliding[k]=dict(load_peak_mm=float(g.max()),play_peak_mm=float(e.max()),
-                            combined_mm=float((g+e).max()),reactions_n=reactions)
+            def sliding_run(step):
+                return pin_response(path,site,row['stiffness_n_mm2'],row['line_mass_g_mm'],[play]*len(site),
+                                    step,d['instances'][k]['od_mm']/2,detail=True)
+            g,g0=sliding_run(.5),sliding_run(1.)
+            diff_peak=max(abs(g[key]-g0[key])for key in ('combined_mm','load_peak_mm','play_peak_mm'))
+            valid=g['compatibility']['valid'] and g0['compatibility']['valid']
+            sliding[k]={key:g[key]for key in ('combined_mm','load_peak_mm','play_peak_mm','reactions_n','compatibility')}
+            sliding[k].update(mesh_change_mm=diff_peak,coarse_compatibility=g0['compatibility'])
+            if not valid:failures.append([k,'pin compatibility'])
         if split:
-            v=[float((g+e).max())]*len(path)
-            diff=[0]*len(path)
+            terminals[k]=g['terminals']
+            split_loads[k]=[dict(v,parents=h['split']['halves'])for v in g['posts']]
+            split_change[k]=diff_peak
+            v=[g['combined_mm']]*len(path)
+            diff=[diff_peak]*len(path)
         else:
             v=fine['sections'][k]
-            diff=[abs(a-b)for a,b in zip(v,coarse['sections'][k])]
+            diff=[max(abs(a-b),abs(c-e))for a,b,c,e in zip(v,coarse['sections'][k],
+                    fine['section_rotation_sweep'][k],coarse['section_rotation_sweep'][k])]
+        modeled[k]=max(v)
         change=max(change,max(diff))
         allowances[k]=[1.05*(a+2*b)+ROOT_BUDGET+.010 for a,b in zip(v,diff)]
-    margin={}
+    margin={};post_change={}
     for t,v in fine['support'].items():
-        err=abs(v-coarse['support'][t])
+        err=max(abs(v-coarse['support'][t]),abs(fine['support_rotation_sweep'][t]-coarse['support_rotation_sweep'][t]))
+        post_change[t]=err
+        change=max(change,err)
         margin[t]=ROOT_BUDGET+1.05*(v+2*err)
+    if change>=.01:failures.append(['refinement',change])
     for label,v in fine['tack'].items():
+        for name,units,floor in [('force','n',.03),('moment','n_mm',.1)]:
+            key=name+'_'+units
+            field=name+'_matrix'
+            err=max(abs(v[key]-coarse['tack'][label][key]),
+                    float(np.linalg.norm(np.asarray(v.pop(field))-coarse['tack'][label][field],ord=2)))
+            v[name+'_change_'+units]=err
+            # Gate refinement against the unpadded proof scale.
+            if 3*err>.1*max(floor,3*v[key]):failures.append([label,key,err])
+            v['proof_'+key]=max(floor,3*1.05*(v[key]+2*err))
         diameter=d['instances'][label]['inner_mm']
         area=math.pi*diameter*LENGTH
         v.update(nominal_contact_mm2=area,direct_shear_mpa=v['proof_force_n']/area,
@@ -556,15 +710,18 @@ def displacement(d,measurements=None):
                  proof_rotation_limit_rad=v['proof_moment_n_mm']/100)
     return dict(conditional=True,step_mm=2,comparison_step_mm=4,mesh_nodes=fine['count'],
         mesh_peak_change_mm=change,free_residual_n=fine['residual_n'],
-        modeled_peaks_mm={k:max(v) for k,v in fine['sections'].items()},
+        modeled_peaks_mm=modeled,split_change_mm=split_change,support_change_mm=post_change,
+        split_steps_mm=[1.,.5],support_center_mm=fine['support_center'],support_rotation_rad=fine['support_rotation'],
+        numerics_pass=not failures,numerics_failures=failures,equilibrium=dict(fine=fine['equilibrium'],coarse=coarse['equilibrium']),
+        terminal_reactions=terminals,split_reactions=split_loads,load_basis=h.get('load_basis',{}),
         support_peaks_mm=fine['support'],jacket_allowance_mm=allowances,rib_allowance_mm=margin,
         tack_proof=fine['tack'],frame_reactions=fine['anchors'],unbonded_sliding=sliding,
-        negative_sliding_exceeds_design=sum(v['load_peak_mm']>max(allowances[k]) for k,v in sliding.items()),
+        negative_sliding_exceeds_design=sum(v['combined_mm']>max(allowances[k]) for k,v in sliding.items()),
         force_balance_n=fine['force_balance_n'],qualification_3g='Task 5 remains pending. Native envelopes use 1g. A factor of three sets local coupon proof loads only.',
-        materials=dict(petg_modulus_mpa=1400,net_inertia_fraction=.40,axial_shear_mpa=500,
+        materials=dict(tack_gravity_mass_g=.0015,branch_shear_n_mm=1000.,branch_moment_n_mm_rad=10000.,petg_modulus_mpa=1400,net_inertia_fraction=.40,axial_shear_mpa=500,
                        source=PETG,wire_axial_shear_n=1000,adhesive_shear_n_mm=5,adhesive_moment_n_mm_rad=100),
-        scope='3D isotropic shear-flexible beams on arc chords, coupled to printed ribs via translation and rotation springs. Three unit gravity solutions combine by largest singular value at each node. Use the peak for the whole native arc, plus twice the refinement change, 5% and 0.022 mm for frame positioning and residual junction play. Full PETG blanks contribute gravity. 40% of square section inertia is the proposed effective floor after boring and layer anisotropy. The observed volume fraction further limits stiffness to 60% of its value. Local ligament and root stiffness require measurement. The split pack guide uses a transverse sliding pin with ±0.125 mm per-axis clearance. The unbonded comparison allows axial slip and free rotation at each guide.',
-        proof='Test retained jackets in the actual apertures at each tabulated force and moment separately and in combination. Confirm stiffness ≥5 N/mm and ≥100 N mm/rad, residual play ≤0.010 mm and frame/terminal movement contribution ≤0.012 mm. The loaded ladder, neighboring equipment and attachment rotation are outside the local network. Task 5 must assess whether the frame can actually meet this bound. Repeat under dwell, temperature, humidity and vibration. The manufacturer storage modulus cannot establish adhesion, slip, creep or perforated rib stiffness. Add manufacturing alignment and joint rotation effects to the measured installed excursion and verify it remains inside every stated envelope.')
+        scope='3D isotropic shear-flexible beams on arc chords, coupled to printed ribs via translation and rotation springs. Three unit gravity solutions combine by largest singular value at each node. Mesh each wire and post between ports. Use surface translation plus radius times rotation for the whole native arc, plus twice the refinement change, 5% and 0.022 mm for frame positioning and residual junction play. Full PETG blanks contribute gravity. 40% of square section inertia is a scenario estimate after boring and layer anisotropy. The fraction used is the lesser of 0.40 and 0.60 times the retained volume ratio. Two meshes give an engineering allowance without a continuous error bound. Gate surface changes below 0.01 mm and three times the demand change within 10% of the unpadded proof load. Sliding pin solutions compare 1 and 0.5 mm integration steps. Local ligament and root stiffness require measurement. The split pack guide uses a transverse sliding pin with ±0.125 mm per-axis clearance. The unbonded comparison allows axial slip and free rotation at each guide.',
+        proof='Test retained jackets in the actual apertures at each tabulated force and moment separately and in combination. Measure spring response against 5 N/mm and 100 N mm/rad and rerun with actual parameters. Verify residual play ≤0.010 mm and frame/terminal movement contribution ≤0.012 mm. The loaded ladder, neighboring equipment and attachment rotation are outside the local network. Task 5 must assess whether the frame can actually meet this bound. Repeat under dwell, temperature, humidity and vibration. The manufacturer storage modulus cannot establish adhesion, slip, creep or perforated rib stiffness. Add manufacturing alignment and joint rotation effects to the measured installed excursion and verify it remains inside every stated envelope.')
 
 def local_contact_allowances(d):
     from experiments import mechanical_r2_study as st
@@ -578,6 +735,77 @@ def local_contact_allowances(d):
             x,y,z=spec[side]
             perms.append(dict(pair=[comb['anchor'],k],region=st.cad.primitive([lo-.001,y-1,z-1],[hi-lo+.002,2,2])))
     return perms
+
+def nearby_sections(d,analysis):
+    """Broad phase independent of the bore authoring schedule and wire class."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    pts=[];reach=[];names=[]
+    for k in d['routing']['retention']['spans']:
+        p=d['instances'][k]
+        for i,seg in enumerate(p['path']):
+            ps=list(r.sample([seg],.8))
+            names.extend([(k,i)]*len(ps));pts.extend(ps)
+            radius=(p['od_mm']/2+analysis['jacket_allowance_mm'][k][i]+.401
+                    +RELIEF_FINISH+INCIDENTAL_MARGIN)
+            positive(radius)
+            reach.extend([radius]*len(ps))
+    pts=np.asarray(pts);idx=cKDTree(pts)
+    reach=np.asarray(reach);largest=reach.max()
+    found={}
+    for t,rec in d['routing']['retention']['trees'].items():
+        rows=set();allowance=analysis['rib_allowance_mm'][t]
+        for b in rec['blocks']:
+            lo,hi=np.array(b['low']),np.array(b['high'])
+            pick=np.array(idx.query_ball_point(.5*(hi+lo),.5*np.linalg.norm(hi-lo)+largest+allowance),dtype=int)
+            distance=np.maximum(0,np.maximum(lo-pts[pick],pts[pick]-hi))
+            rows.update(names[j]for j in pick[np.linalg.norm(distance,axis=1)<=reach[pick]+allowance])
+        found[t]=sorted(rows)
+    return found
+
+def bearing_intervals(path,index,at):
+    origin=sum(arc(v)['length_mm']for v in path[:index])
+    length=arc(path[index])['length_mm']
+    marks={0.,length}
+    for seat in at:
+        for sign in (-1,1):
+            x=seat-origin+sign*EYE_HALF_LENGTH
+            if 1e-7<x<length-1e-7:marks.add(x)
+    marks=sorted(marks)
+    for a,b in zip(marks,marks[1:]):
+        local=any(abs(origin+.5*(a+b)-x)<=EYE_HALF_LENGTH for x in at)
+        yield a,b,local
+
+def rib_clearance(d,posts,analysis):
+    h=d['routing']['retention']
+    failures=[];minimum=None;count=0;local_count=0;cache={}
+    for t,sections in nearby_sections(d,analysis).items():
+        seats=h['trees'][t]['wire_seats']
+        for k,i in sections:
+            at=[v['at']for v in seats if v['wire']==k]
+            wire=d['instances'][k]
+            need=analysis['jacket_allowance_mm'][k][i]+analysis['rib_allowance_mm'][t]+RELIEF_FINISH
+            for start,stop,bearing in bearing_intervals(wire['path'],i,at):
+                if bearing:
+                    local_count+=1
+                    continue
+                key=k,i,start,stop
+                if key not in cache:
+                    seg=r.subpath([wire['path'][i]],start,stop)[0]
+                    cache[key]=r.segment_solid(arc(seg),wire['od_mm'])
+                # Euclidean distance to the actual solid includes cut ends,
+                # shoulders, and unbored or unrelated exterior faces.
+                gap=float(cache[key].distance_to(posts[t]))
+                reserve=gap-need
+                if not math.isfinite(reserve):raise ValueError('Undefined wire-to-rib distance')
+                count+=1
+                if minimum is None or reserve<minimum:minimum=reserve
+                if reserve<INCIDENTAL_MARGIN:
+                    failures.append(dict(tree=t,wire=k,section=i,start_mm=start,stop_mm=stop,gap_mm=gap,
+                                         finish_and_motion_mm=need,reserve_mm=reserve))
+    return {'pass':not failures,'failures':failures,'minimum_reserve_mm':minimum,'measured_intervals':count,
+            'bearing_intervals':local_count,'bearing_half_length_mm':EYE_HALF_LENGTH,
+            'scope':'All routed jackets including pack, donor and receiver. Broad phase samples ≤0.8 mm apart with 0.401 mm padding, maximum radius, two motion allowances, 0.10 mm finish and 0.50 mm required reserve. Minimum reported among narrow-phase intervals only. Only an assigned wire within ±8 mm arclength of its own seat may bear. The beam model omits extra bearing forces outside the 1.25 mm bond. Verify no load-bearing contact there during proof or rerun with unilateral contact. Split pin loads require independent verification.'}
 
 def envelopes(d,shapes,analysis):
     import build123d as b
@@ -601,7 +829,9 @@ def envelopes(d,shapes,analysis):
             if available<INCIDENTAL_MARGIN:faults.append([t,k,i,available])
     check.update(required_unassigned_reserve_mm=INCIDENTAL_MARGIN,radial_finish_allowance_mm=RELIEF_FINISH,unassigned_aperture_failures=faults,minimum_unassigned_aperture_reserve_mm=min(unused,default=None),
                  scope='Expanded sweeps against all other nominal parts, excluding the bearing surfaces of mating combs, split floor guide and matched tack. Integral bores checked separately by relative-motion allowance. Positive eye containment and tack proof are required at designated sites.')
-    check['pass'] &= not faults
+    posts={t:shapes[tree['anchor']].retention_ribs[t]for t,tree in h['trees'].items()}
+    check['rib_clearance']=rib_clearance(d,posts,analysis)
+    check['pass'] &= not faults and check['rib_clearance']['pass']
     return check
 
 def audit(d,shapes):
@@ -610,6 +840,14 @@ def audit(d,shapes):
     if not cov['pass']:return {'pass':False,'coverage':cov}
     eyes=shapes['frame/deck-1'].native_construction['eyes']
     failures=[(t,k) for t,v in eyes.items()for k,p in v.items()if not p['pass']]
+    for t,tree in h['trees'].items():
+        for seat in tree['wire_seats']:
+            if not eyes.get(t,{}).get(seat['bond'],{}).get('pass',False):
+                failures.append((t,seat['bond'],'missing full-length PETG engagement'))
+            if not jacket_engaged(shapes[seat['wire']],d['instances'][seat['wire']],seat['at']):
+                failures.append((t,seat['bond'],'incomplete jacket engagement'))
+            if not band_engaged(shapes[seat['bond']],d['instances'][seat['wire']],seat['at']):
+                failures.append((t,seat['bond'],'incomplete bond engagement'))
     import build123d as b
     for label in h['bonds']:
         tack=d['instances'][label]
@@ -621,7 +859,7 @@ def audit(d,shapes):
             failures.append((tack['retainer'],label,'wrong installed bond geometry'))
     response=displacement(d,shapes['frame/deck-1'].native_construction)
     clearance=envelopes(d,shapes,response)
-    return {'pass':not failures and clearance['pass'] and response['mesh_peak_change_mm']<.01 and response['force_balance_n']<1e-4,
+    return {'pass':not failures and clearance['pass'] and response['numerics_pass'],
             'qualification':'Conditional static 1g model. No physical retention or clearance established.',
             'coverage':cov,'unretained_sections':failures,'manufactured':shapes['frame/deck-1'].native_construction,
             'gravity':response,'clearance':clearance}
