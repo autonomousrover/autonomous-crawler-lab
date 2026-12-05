@@ -1,0 +1,24 @@
+2026-12-04 21:59:42.662 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-04 21:59:42.663 INFO   Hardware: 10 CPU cores, 13107 MB RAM
+2026-12-04 21:59:42.664 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-04 21:59:42.664 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-04 21:59:42.919 INFO   [F2F519\793311] Loading board file 'junction.dsn'...
+2026-12-04 21:59:42.922 INFO   [F2F519\793311] Job 'F2F519\793311' started at 2026-12-05T03:59:42.922975Z.
+2026-12-04 21:59:42.927 INFO   [F2F519\793311] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-04 21:59:42.927 INFO   [F2F519\793311] Fanout stage is enabled but skipped because the board has no SMD pins.
+2026-12-04 21:59:42.928 INFO   [F2F519\793311] Auto-routing stage started on board '2c70e8d5b1b3c219385df77f0416ce1b' with baseline score 0.00 for 55 unrouted items.
+2026-12-04 21:59:43.418 INFO   [F2F519\793311] Auto-routing pass #1 on board '2c70e8d5b1b3c219385df77f0416ce1b' was completed in 0.49 seconds with score 781.82 (9 unrouted and 0 violations).
+2026-12-04 21:59:43.913 INFO   [F2F519\793311] Auto-routing pass #2 on board '68e653a5510a6c8dba6a8bc68ebfd0e8' was completed in 0.49 seconds with score 951.52 (2 unrouted and 0 violations).
+2026-12-04 21:59:43.983 INFO   [F2F519\793311] Auto-routing pass #3 on board '2e640b036092dc44e674342321638798' was completed in 0.07 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-04 21:59:43.987 INFO   [F2F519\793311] Auto-routing pass #4 on board '7502b833e28f041598936f0458ac939a' was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-04 21:59:43.990 INFO   [F2F519\793311] Auto-routing stage completed: started with 55 unrouted nets, completed in 1.06 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 53.1 MB peak heap usage.
+2026-12-04 21:59:43.993 INFO   [F2F519\793311] Optimization stage started on board '7502b833e28f041598936f0458ac939a'. Baseline router score: 1000.00, optimizer score: 217.72, incomplete connections: 0, clearance violations: 0.
+2026-12-04 21:59:44.555 INFO   [F2F519\793311] Stopping optimization pass #1 early after 12 consecutive items could not be improved.
+2026-12-04 21:59:44.618 INFO   [F2F519\793311] Optimizer pass #1 on board '14c0727e5f5479c4d99f21a3198bd06a' was completed in 0.62 seconds with the score of 217.77 (0 unrouted and 0 violations).
+2026-12-04 21:59:44.621 INFO   [F2F519\793311] Optimizer pass #1: optimizer score 217.72 -> 217.77 (IMPROVED, 0.0197%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-04 21:59:44.621 INFO   [F2F519\793311] Stopping optimizer because the improvement in this pass (0.0197%) is below the threshold (2.50%).
+2026-12-04 21:59:44.724 INFO   [F2F519\793311] Step slide: 12 of 505 tried moves kept in 3 passes, trace length 1728.37 -> 1725.99 mm, bends 224 -> 222, vias 11 -> 11, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.10 seconds using 0.10 CPU seconds.
+2026-12-04 21:59:44.726 INFO   [F2F519\793311] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 217.72, final router score: 1000.00, final optimizer score: 224.61, completed in 0.73 seconds, using 0.73 total CPU seconds, 1.42 GB total allocated, and 85.1 MB peak heap usage.
+2026-12-04 21:59:44.727 INFO   [F2F519\793311] Job 'F2F519\793311' finished with state: COMPLETED (elapsed: 1.80 seconds, finished at UTC: 2026-12-05T03:59:44.727024Z).
+2026-12-04 21:59:44.757 INFO   Saving output file '/private/tmp/afton72-lab/results/junction-carrier/routing-03/junction.ses' (SES)...
+2026-12-04 21:59:44.757 INFO   Successfully saved output file '/private/tmp/afton72-lab/results/junction-carrier/routing-03/junction.ses' (18312 bytes).
