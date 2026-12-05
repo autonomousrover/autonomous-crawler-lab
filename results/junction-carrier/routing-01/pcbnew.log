@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/experiments/interconnect_carrier_native.py", line 187, in <module>
+    main()
+    ~~~~^^
+  File "/work/experiments/interconnect_carrier_native.py", line 175, in main
+    make(args.out)
+    ~~~~^^^^^^^^^^
+  File "/work/experiments/interconnect_carrier_native.py", line 97, in make
+    netclass=board.GetDesignSettings().GetDefaultNetClass()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'BOARD_DESIGN_SETTINGS' object has no attribute 'GetDefaultNetClass'

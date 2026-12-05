@@ -94,7 +94,7 @@ def make(out):
     silk(board,'REV 046',78,35)
     k.SaveBoard(str(out/'unrouted.kicad_pcb'),board)
     # KiCad's DSN exporter uses the board's effective default net class.
-    netclass=board.GetDesignSettings().GetDefaultNetClass()
+    netclass=board.GetAllNetClasses()['Default']
     netclass.SetTrackWidth(MM(.35))
     netclass.SetClearance(MM(.25))
     netclass.SetViaDiameter(MM(.8))
@@ -162,7 +162,7 @@ def inspect(board):
                 copper_area_mm2=areas,drill_area_mm2=drill_area,plated_perimeter_mm=plated_mm,
                 widths_mm=sorted(widths),length_mm_by_layer=lengths,length_mm_by_net=bynet,via_drills_mm=vias,
                 pads=pads,pad_geometry=pad_geo,holes=holes,faces=faces,
-                clearance_mm=k.ToMM(board.GetDesignSettings().GetDefaultNetClass().GetClearance()),
+                clearance_mm=k.ToMM(board.GetAllNetClasses()['Default'].GetClearance()),
                 unconnected=board.GetConnectivity().GetUnconnectedCount())
 
 
