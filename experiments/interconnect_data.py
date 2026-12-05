@@ -7,7 +7,7 @@ Requirements are maintained independently of installed model records.
 """
 
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -148,6 +148,13 @@ def variant_components(model: dict, variant: str) -> list[dict]:
     return [component for component in model["components"] if variant in component["variants"]]
 
 
+def _bought_evidence(record, label):
+    if _provenance(record, label) not in {
+        "manufacturer_specification", "distributor_observation", "measured",
+    }:
+        raise ValueError(f"{label} needs evidence of the bought assembly or supplied contents")
+
+
 def _accounted_components(components):
     """Resolve included rows within one installed population before totaling it."""
     by_reference = {component["reference"]: component for component in components}
@@ -160,10 +167,14 @@ def _accounted_components(components):
             continue
         parent_ref = _text(component["included_in"], f"{reference} included_in")
         parent = by_reference.get(parent_ref)
-        if not parent or parent.get("kind") != "purchased_module" or "included_in" in parent:
-            raise ValueError(f"{reference} included_in must name an installed purchased_module: {parent_ref}")
+        if not parent or "included_in" in parent:
+            raise ValueError(f"{reference} included_in must name an installed bought assembly: {parent_ref}")
+        _bought_evidence(parent.get("bought_assembly"), f"{reference} {parent_ref} bought_assembly")
         if "mass_g" in component or "cost" in component:
             raise ValueError(f"{reference} included part cannot declare separate mass or cost")
+        inclusion = component.get("inclusion")
+        _bought_evidence(inclusion, f"{reference} inclusion")
+        _text(inclusion.get("detail"), f"{reference} inclusion detail")
         if component.get("kind") == "battery":
             raise ValueError(f"{reference} battery must be accounted explicitly")
         if component.get("assembly") != parent.get("assembly"):
@@ -178,6 +189,8 @@ def _validate_components(components, assemblies, domains):
         _text(component.get("mpn"), f"{reference} MPN")
         _text(component.get("kind"), f"{reference} component kind")
         _positive_integer(component.get("quantity"), f"{reference} quantity")
+        if "bought_assembly" in component:
+            _bought_evidence(component["bought_assembly"], f"{reference} bought_assembly")
         if "included_in" not in component:
             _range(component.get("mass_g"), f"{reference} mass_g")
             _provenance(component["mass_g"], f"{reference} mass_g")
@@ -187,6 +200,8 @@ def _validate_components(components, assemblies, domains):
             domain = _text(_mapping(fields, f"{reference}.{pin}").get("domain"), f"{reference}.{pin} domain")
             if domain not in domains:
                 raise ValueError(f"{reference}.{pin} unknown domain: {domain}")
+            if "ports" in fields:
+                _names(fields["ports"], f"{reference}.{pin} ports")
 
 
 def _validate_nets(nets, domains, components, net_variants, component_variants):
@@ -251,8 +266,148 @@ def _validate_nets(nets, domains, components, net_variants, component_variants):
     return active_connections
 
 
+def _pin_pair(record, label):
+    record = _mapping(record, label)
+    return (
+        _text(record.get("reference"), f"{label} reference"),
+        _text(record.get("pin"), f"{label} pin"),
+    )
+
+
+def _member_variants(record, variants, label):
+    if "variants" not in record:
+        return variants
+    members = _names(record["variants"], f"{label} variants")
+    _coverage(variants, members, f"{label} unknown variants")
+    return members
+
+
+def _path_records(interface, variants, label):
+    rows = interface.get("paths", [])
+    if not isinstance(rows, list):
+        raise ValueError(f"{label} paths must be an array")
+    occupied = defaultdict(set)
+    result = []
+    for row in rows:
+        row = _mapping(row, f"{label} path")
+        name = _text(row.get("id"), f"{label} path id")
+        members = _member_variants(row, variants, f"{label} {name}")
+        if occupied[name] & members:
+            raise ValueError(f"{label} duplicate path in an active variant: {name}")
+        occupied[name].update(members)
+        pins = row.get("pins")
+        if not isinstance(pins, list) or len(pins) < 2:
+            raise ValueError(f"{label} {name} path needs at least two pins")
+        endpoints = [_pin_pair(pin, f"{label} {name} path pin") for pin in pins]
+        if len(set(endpoints)) != len(endpoints):
+            raise ValueError(f"{label} {name} path repeats a pin")
+        result.append((name, endpoints, members))
+    return result
+
+
+def _transfer_records(interface, variants, label, references):
+    rows = interface.get("transfers", [])
+    if not isinstance(rows, list):
+        raise ValueError(f"{label} transfers must be an array")
+    result = []
+    for row in rows:
+        row = _mapping(row, f"{label} transfer")
+        reference = _text(row.get("reference"), f"{label} transfer reference")
+        if reference not in references:
+            raise ValueError(f"{label} transfer reference is outside the interface: {reference}")
+        pins = _names(row.get("pins"), f"{label} {reference} transfer pins")
+        if len(pins) != 2:
+            raise ValueError(f"{label} {reference} transfer needs exactly two distinct pins")
+        _provenance(row, f"{label} {reference} transfer")
+        members = _member_variants(row, variants, f"{label} {reference} transfer")
+        result.append((frozenset((reference, pin) for pin in pins), members))
+    return result
+
+
+def _native_path_nets(label, pin_nets, references, components, net_rows, spec):
+    candidates = {
+        reference for reference in references
+        if components[reference].get("kind") == "cable"
+        and isinstance(components[reference].get("native_link"), dict)
+        and all(components[reference]["native_link"].get(key) == value for key, value in spec.items())
+    }
+    native_nets = {
+        net for (reference, _), net in pin_nets.items()
+        if reference in candidates and "native_cable" in net_rows[net]["media"]
+    }
+    if not native_nets:
+        raise ValueError(f"{label} needs a connected native cable and native_cable media matching {spec}")
+    return native_nets
+
+
+def _check_path_connections(label, pin_nets, active_paths, transfers, references, components, net_rows, spec):
+    required = spec.get("paths", {})
+    native_nets = (
+        _native_path_nets(label, pin_nets, references, components, net_rows, spec["native"])
+        if spec.get("native") else set()
+    )
+    _coverage(set(active_paths), set(required), f"{label} missing required electrical paths")
+    for name, pins in active_paths.items():
+        for pin in pins:
+            if pin not in pin_nets or pin[0] not in references:
+                raise ValueError(f"{label} {name} disconnected or unlisted path pin: {pin[0]}.{pin[1]}")
+        if name in required:
+            for (reference, pin), endpoint in zip((pins[0], pins[-1]), required[name]):
+                component = components[reference]
+                if (component["assembly"] != endpoint["assembly"]
+                        or endpoint["port"] not in component["pins"][pin].get("ports", [])):
+                    raise ValueError(
+                        f"{label} {name} requires {endpoint['assembly']}.{endpoint['port']} "
+                        f"at endpoint {reference}.{pin}"
+                    )
+        traversed = set()
+        transferred_assemblies = set()
+        for left, right in zip(pins, pins[1:]):
+            if pin_nets[left] == pin_nets[right]:
+                traversed.add(pin_nets[left])
+            elif frozenset((left, right)) in transfers:
+                transferred_assemblies.add(components[left[0]]["assembly"])
+            else:
+                raise ValueError(f"{label} {name} disconnected between pins {left} and {right}")
+        required_transfer = spec.get("transfer_assemblies", {}).get(name)
+        if required_transfer and required_transfer not in transferred_assemblies:
+            raise ValueError(f"{label} {name} requires a {required_transfer} transfer between nets")
+        if name in required and native_nets and not traversed & native_nets:
+            raise ValueError(f"{label} {name} does not traverse the required native cable media")
+
+
+def _connected_from(graph, first):
+    seen = {first}
+    pending = [first]
+    while pending:
+        linked = graph[pending.pop()] - seen
+        seen.update(linked)
+        pending.extend(linked)
+    return seen
+
+
+def _check_assembly_connections(label, pin_nets, transfers, references, components, required):
+    if len(required) < 2:
+        return
+    graph = defaultdict(set)
+    for (reference, _), net in pin_nets.items():
+        if reference in references and components[reference]["assembly"] in required:
+            assembly = ("assembly", components[reference]["assembly"])
+            node = ("net", net)
+            graph[assembly].add(node)
+            graph[node].add(assembly)
+    for left, right in transfers:
+        a, b = ("net", pin_nets[left]), ("net", pin_nets[right])
+        graph[a].add(b)
+        graph[b].add(a)
+    first = ("assembly", min(required))
+    connected = _connected_from(graph, first)
+    covered = {identifier for kind, identifier in connected if kind == "assembly" and graph[kind, identifier]}
+    _coverage(covered, required, f"{label} disconnected required assemblies")
+
+
 def _validate_interfaces(interfaces, connections, components, interface_variants,
-                         component_variants, mechanical_ids, required_kinds):
+                         component_variants, mechanical_ids, required_kinds, requirements, net_rows):
     linked_by_variant = {}
     for interface, row in interfaces.items():
         references = _names(row.get("components"), f"{interface} interface components")
@@ -269,23 +424,43 @@ def _validate_interfaces(interfaces, connections, components, interface_variants
             _text(row.get("mechanical_detail"), f"{interface} mechanical_detail")
         _coverage(set(components), references, f"{interface} unknown interface components")
         _coverage(set(connections), nets, f"{interface} unknown interface nets")
-        for variant in interface_variants[interface]:
+        variants = interface_variants[interface]
+        schema = requirements.get(interface, {"assemblies": set()})
+        paths = _path_records(row, variants, interface)
+        transfers = _transfer_records(row, variants, interface, references)
+        if mechanical and (paths or transfers):
+            raise ValueError(f"{interface} mechanical interface cannot declare electrical paths or transfers")
+        for variant in sorted(variants):
             active_references = {
                 reference for reference in references if variant in component_variants[reference]
             }
             if not active_references:
                 raise ValueError(f"{variant} {interface} lacks populated components")
             if not mechanical:
-                linked = set()
-                for net in nets:
-                    pins = connections[net].get(variant)
-                    if not pins:
-                        continue
-                    endpoints = {reference for reference, _ in pins}
-                    if not endpoints & active_references:
+                active_nets = {
+                    net: connections[net][variant] for net in nets if variant in connections[net]
+                }
+                for net, pins in active_nets.items():
+                    if not {reference for reference, _ in pins} & active_references:
                         raise ValueError(f"{variant} {interface} has no listed components on net {net}")
-                    linked.update(endpoints)
-                _coverage(linked, active_references, f"{variant} {interface} components lack linked endpoints")
+                pin_nets = {pin: net for net, pins in active_nets.items() for pin in pins}
+                _coverage(
+                    {reference for reference, _ in pin_nets}, active_references,
+                    f"{variant} {interface} components lack linked endpoints",
+                )
+                active_transfers = [pins for pins, members in transfers if variant in members]
+                label = f"{variant} {interface}"
+                for pins in active_transfers:
+                    if any(pin not in pin_nets for pin in pins):
+                        raise ValueError(f"{label} transfer needs two active interface pins: {pins}")
+                active_paths = {name: pins for name, pins, members in paths if variant in members}
+                _check_path_connections(
+                    label, pin_nets, active_paths, active_transfers, active_references,
+                    components, net_rows, schema,
+                )
+                _check_assembly_connections(
+                    label, pin_nets, active_transfers, active_references, components, schema["assemblies"]
+                )
             kinds = Counter(components[reference]["kind"] for reference in active_references)
             for name, minimum in required_kinds.get(interface, {}).items():
                 if kinds[name] < minimum:
@@ -326,6 +501,35 @@ def validate_model(model: dict, requirements: dict) -> dict:
     required_interface_ids = set().union(*required_interfaces.values())
     if not required_interface_ids:
         raise ValueError("requirements need independent assembly and interface IDs")
+    link_requirements = {interface: {"assemblies": set()} for interface in required_interface_ids}
+    for assembly, interface_ids in required_interfaces.items():
+        for interface in interface_ids:
+            link_requirements[interface]["assemblies"].add(assembly)
+    for field, key in (
+        ("electrical_paths", "paths"), ("native_links", "native"),
+        ("required_path_transfers", "transfer_assemblies"),
+    ):
+        configured = _mapping(requirements.get(field, {}), field)
+        _coverage(required_interface_ids, set(configured), f"unknown {field} interface IDs")
+        for interface, fields in configured.items():
+            spec = _mapping(fields, f"{interface} {field}")
+            if key == "paths":
+                for name, ends in spec.items():
+                    _text(name, f"{interface} path name")
+                    if not isinstance(ends, list) or len(ends) != 2:
+                        raise ValueError(f"{interface} {name} requires two endpoint roles")
+                    for end in ends:
+                        _mapping(end, f"{interface} {name} endpoint")
+                        _text(end.get("port"), f"{interface} {name} endpoint port")
+                        if end.get("assembly") not in link_requirements[interface]["assemblies"]:
+                            raise ValueError(f"{interface} {name} endpoint needs a required assembly")
+            if key == "transfer_assemblies":
+                for name, assembly in spec.items():
+                    if name not in link_requirements[interface].get("paths", {}):
+                        raise ValueError(f"{interface} transfer names an unknown required path: {name}")
+                    if assembly not in link_requirements[interface]["assemblies"]:
+                        raise ValueError(f"{interface} {name} transfer needs a required assembly")
+            link_requirements[interface][key] = spec
     mechanical_ids = _names(
         requirements.get("mechanical_interfaces", []), "required mechanical interfaces", allow_empty=True
     )
@@ -376,7 +580,7 @@ def validate_model(model: dict, requirements: dict) -> dict:
         raise ValueError(f"{', '.join(sorted(disguised))} required electrical interface is marked mechanical")
     interface_assemblies = _validate_interfaces(
         interfaces, connections, components, interface_variants, component_variants,
-        mechanical_ids, required_kinds,
+        mechanical_ids, required_kinds, link_requirements, nets,
     )
     for interface in sorted(off_solderless):
         for net_id in interfaces[interface]["nets"]:

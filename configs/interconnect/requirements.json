@@ -63,7 +63,11 @@
         "protected-pack-path",
         "pack-fet-shunt",
         "pack-bms-temperature",
-        "pack-bms-communications"
+        "pack-bms-communications",
+        "pack-main-mate",
+        "pack-main-protection",
+        "solar-charger-pack",
+        "drive-branch-protection"
       ]
     },
     {
@@ -76,7 +80,11 @@
         "solar-charger-sys",
         "solar-charger-switching",
         "solar-charger-control",
-        "solar-charger-temperature"
+        "solar-charger-temperature",
+        "panel-m3511-mate",
+        "protected-pack-path",
+        "reserve-charge-sys-input",
+        "reserve-mux-main"
       ]
     },
     {
@@ -87,7 +95,9 @@
         "aon-input",
         "aon-5v-distribution",
         "aon-3v3-distribution",
-        "aon-enable-supervision"
+        "aon-enable-supervision",
+        "gnss-supply",
+        "pi-isolation-supplies"
       ]
     },
     {
@@ -102,7 +112,15 @@
         "safety-watchdog",
         "monitoring-bus",
         "esp-reset",
-        "esp-usb-service"
+        "esp-usb-service",
+        "actuator-raw-pwm",
+        "stop-sense-pole",
+        "pi-uart",
+        "pi-shutdown-request",
+        "pi-heartbeat",
+        "pi-poweroff-complete",
+        "pi-interface-enable",
+        "esp-uart-service"
       ]
     },
     {
@@ -134,7 +152,9 @@
         "drive-branch-protection",
         "stop-energy-pole",
         "esc-power-return",
-        "esc-motor-output"
+        "esc-motor-output",
+        "servo-bec-supply",
+        "actuator-safe-pwm"
       ]
     },
     {
@@ -143,7 +163,8 @@
       "function": "Steering servo and isolated BEC source",
       "interfaces": [
         "servo-bec-supply",
-        "servo-steer-signal"
+        "servo-steer-signal",
+        "actuator-safe-pwm"
       ]
     },
     {
@@ -153,7 +174,8 @@
       "interfaces": [
         "actuator-raw-pwm",
         "actuator-permission",
-        "actuator-safe-pwm"
+        "actuator-safe-pwm",
+        "servo-steer-signal"
       ]
     },
     {
@@ -193,7 +215,9 @@
         "pi-heartbeat",
         "pi-poweroff-complete",
         "pi-interface-enable",
-        "pi-isolation-supplies"
+        "pi-isolation-supplies",
+        "pi-lifecycle-header",
+        "held-shutdown-path"
       ]
     },
     {
@@ -204,7 +228,14 @@
         "pi-pwr-in",
         "pi-lifecycle-header",
         "pi-media",
-        "pi-service"
+        "pi-service",
+        "pi-esp-isolation",
+        "pi-uart",
+        "pi-shutdown-request",
+        "pi-heartbeat",
+        "pi-poweroff-complete",
+        "pi-isolation-supplies",
+        "csi-camera-link"
       ]
     },
     {
@@ -223,7 +254,9 @@
       "interfaces": [
         "reserve-bank-output",
         "reserve-cell-midpoint",
-        "reserve-bank-retention"
+        "reserve-bank-retention",
+        "reserve-charge-bank-output",
+        "reserve-mux-bank"
       ]
     },
     {
@@ -261,7 +294,10 @@
         "reserve-mux-bank",
         "reserve-mux-priority",
         "reserve-converter-feedback",
-        "held-compute-power"
+        "held-compute-power",
+        "solar-charger-sys",
+        "reserve-bank-output",
+        "held-control-power"
       ]
     },
     {
@@ -281,7 +317,9 @@
       "interfaces": [
         "monitoring-bus",
         "monitoring-pullups",
-        "monitoring-off-domain"
+        "monitoring-off-domain",
+        "pack-bms-communications",
+        "reserve-manager-communications"
       ]
     },
     {
@@ -342,5 +380,874 @@
     "reserve-charge-switching",
     "reserve-mux-main",
     "reserve-mux-bank"
-  ]
+  ],
+  "electrical_paths": {
+    "panel-m3511-mate": {
+      "positive": [
+        {
+          "assembly": "solar-panel",
+          "port": "panel_positive"
+        },
+        {
+          "assembly": "solar-charger",
+          "port": "pv_input_positive"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "solar-panel",
+          "port": "panel_return"
+        },
+        {
+          "assembly": "solar-charger",
+          "port": "pv_input_return"
+        }
+      ]
+    },
+    "pack-main-mate": {
+      "positive": [
+        {
+          "assembly": "shared-pack",
+          "port": "pack_main_positive"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "pack_main_input_positive"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "shared-pack",
+          "port": "pack_main_return"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "pack_main_input_return"
+        }
+      ]
+    },
+    "pack-cell-groups": {
+      "upper": [
+        {
+          "assembly": "shared-pack",
+          "port": "pack_tap_upper"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "bms_tap_upper"
+        }
+      ],
+      "midpoint": [
+        {
+          "assembly": "shared-pack",
+          "port": "pack_tap_midpoint"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "bms_tap_midpoint"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "shared-pack",
+          "port": "pack_tap_return"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "bms_tap_return"
+        }
+      ]
+    },
+    "gnss-uart-pps": {
+      "esp-to-gnss": [
+        {
+          "assembly": "esp32-controller",
+          "port": "gnss_uart_tx"
+        },
+        {
+          "assembly": "gnss-receiver",
+          "port": "gnss_uart_rx"
+        }
+      ],
+      "gnss-to-esp": [
+        {
+          "assembly": "esp32-controller",
+          "port": "gnss_uart_rx"
+        },
+        {
+          "assembly": "gnss-receiver",
+          "port": "gnss_uart_tx"
+        }
+      ],
+      "pps": [
+        {
+          "assembly": "esp32-controller",
+          "port": "gnss_pps_in"
+        },
+        {
+          "assembly": "gnss-receiver",
+          "port": "gnss_pps_out"
+        }
+      ]
+    },
+    "gnss-sma-mate": {
+      "center": [
+        {
+          "assembly": "gnss-receiver",
+          "port": "sma_center"
+        },
+        {
+          "assembly": "gnss-antenna",
+          "port": "sma_center"
+        }
+      ],
+      "shield": [
+        {
+          "assembly": "gnss-receiver",
+          "port": "sma_shield"
+        },
+        {
+          "assembly": "gnss-antenna",
+          "port": "sma_shield"
+        }
+      ]
+    },
+    "gnss-antenna-bias": {
+      "bias": [
+        {
+          "assembly": "gnss-receiver",
+          "port": "sma_center"
+        },
+        {
+          "assembly": "gnss-antenna",
+          "port": "sma_center"
+        }
+      ]
+    },
+    "servo-bec-supply": {
+      "power": [
+        {
+          "assembly": "motor-esc",
+          "port": "bec_out"
+        },
+        {
+          "assembly": "steering-servo",
+          "port": "servo_bec_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "motor-esc",
+          "port": "bec_return"
+        },
+        {
+          "assembly": "steering-servo",
+          "port": "servo_bec_return"
+        }
+      ]
+    },
+    "servo-steer-signal": {
+      "steer": [
+        {
+          "assembly": "actuator-gate",
+          "port": "steer_pwm_safe_out"
+        },
+        {
+          "assembly": "steering-servo",
+          "port": "servo_pwm_in"
+        }
+      ]
+    },
+    "actuator-safe-pwm": {
+      "throttle": [
+        {
+          "assembly": "actuator-gate",
+          "port": "esc_pwm_safe_out"
+        },
+        {
+          "assembly": "motor-esc",
+          "port": "esc_pwm_in"
+        }
+      ],
+      "steer": [
+        {
+          "assembly": "actuator-gate",
+          "port": "steer_pwm_safe_out"
+        },
+        {
+          "assembly": "steering-servo",
+          "port": "servo_pwm_in"
+        }
+      ]
+    },
+    "pi-pwr-in": {
+      "power": [
+        {
+          "assembly": "pi-power-switch",
+          "port": "switched_pi_power_out"
+        },
+        {
+          "assembly": "pi-compute",
+          "port": "pi_pwr_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "pi-power-switch",
+          "port": "switched_pi_return"
+        },
+        {
+          "assembly": "pi-compute",
+          "port": "pi_power_return"
+        }
+      ]
+    },
+    "pi-uart": {
+      "esp-to-pi": [
+        {
+          "assembly": "esp32-controller",
+          "port": "pi_uart_tx"
+        },
+        {
+          "assembly": "pi-compute",
+          "port": "pi_uart_rx"
+        }
+      ],
+      "pi-to-esp": [
+        {
+          "assembly": "pi-compute",
+          "port": "pi_uart_tx"
+        },
+        {
+          "assembly": "esp32-controller",
+          "port": "pi_uart_rx"
+        }
+      ]
+    },
+    "pi-shutdown-request": {
+      "request": [
+        {
+          "assembly": "esp32-controller",
+          "port": "pi_shutdown_request_out"
+        },
+        {
+          "assembly": "pi-compute",
+          "port": "pi_shutdown_request_in"
+        }
+      ]
+    },
+    "pi-heartbeat": {
+      "heartbeat": [
+        {
+          "assembly": "pi-compute",
+          "port": "pi_heartbeat_out"
+        },
+        {
+          "assembly": "esp32-controller",
+          "port": "pi_heartbeat_in"
+        }
+      ]
+    },
+    "pi-poweroff-complete": {
+      "completion": [
+        {
+          "assembly": "pi-compute",
+          "port": "pi_poweroff_complete_out"
+        },
+        {
+          "assembly": "esp32-controller",
+          "port": "pi_poweroff_complete_in"
+        }
+      ]
+    },
+    "pi-interface-enable": {
+      "enable": [
+        {
+          "assembly": "esp32-controller",
+          "port": "pi_interface_enable_out"
+        },
+        {
+          "assembly": "pi-isolation",
+          "port": "pi_interface_enable_in"
+        }
+      ]
+    },
+    "reserve-cell-midpoint": {
+      "midpoint": [
+        {
+          "assembly": "reserve-bank",
+          "port": "reserve_bank_midpoint"
+        },
+        {
+          "assembly": "reserve-management",
+          "port": "reserve_manager_midpoint"
+        }
+      ]
+    },
+    "held-compute-power": {
+      "power": [
+        {
+          "assembly": "reserve-power-path",
+          "port": "held_compute_out"
+        },
+        {
+          "assembly": "pi-power-switch",
+          "port": "held_compute_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "reserve-power-path",
+          "port": "held_compute_return"
+        },
+        {
+          "assembly": "pi-power-switch",
+          "port": "held_compute_return"
+        }
+      ]
+    },
+    "held-control-power": {
+      "power": [
+        {
+          "assembly": "reserve-power-path",
+          "port": "held_control_out"
+        },
+        {
+          "assembly": "held-lifecycle",
+          "port": "held_control_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "reserve-power-path",
+          "port": "held_control_return"
+        },
+        {
+          "assembly": "held-lifecycle",
+          "port": "held_control_return"
+        }
+      ]
+    },
+    "pv-input-protection": {
+      "source": [
+        {
+          "assembly": "solar-panel",
+          "port": "panel_positive"
+        },
+        {
+          "assembly": "solar-charger",
+          "port": "pv_protected_positive"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "solar-panel",
+          "port": "panel_return"
+        },
+        {
+          "assembly": "solar-charger",
+          "port": "pv_input_return"
+        }
+      ]
+    },
+    "solar-charger-pack": {
+      "pack": [
+        {
+          "assembly": "solar-charger",
+          "port": "solar_bat"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "pack_charge_positive"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "solar-charger",
+          "port": "solar_bat_return"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "pack_charge_return"
+        }
+      ]
+    },
+    "solar-charger-sys": {
+      "sys": [
+        {
+          "assembly": "solar-charger",
+          "port": "charger_sys_out"
+        },
+        {
+          "assembly": "reserve-power-path",
+          "port": "reserve_main_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "solar-charger",
+          "port": "charger_sys_return"
+        },
+        {
+          "assembly": "reserve-power-path",
+          "port": "reserve_main_return"
+        }
+      ]
+    },
+    "gnss-supply": {
+      "power": [
+        {
+          "assembly": "always-on-supply",
+          "port": "gnss_supply_out"
+        },
+        {
+          "assembly": "gnss-receiver",
+          "port": "gnss_supply_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "always-on-supply",
+          "port": "gnss_supply_return"
+        },
+        {
+          "assembly": "gnss-receiver",
+          "port": "gnss_supply_return"
+        }
+      ]
+    },
+    "drive-branch-protection": {
+      "source": [
+        {
+          "assembly": "pack-protection",
+          "port": "drive_protected_out"
+        },
+        {
+          "assembly": "motor-esc",
+          "port": "drive_fused_input"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "pack-protection",
+          "port": "drive_power_return"
+        },
+        {
+          "assembly": "motor-esc",
+          "port": "drive_power_return"
+        }
+      ]
+    },
+    "stop-energy-pole": {
+      "upstream": [
+        {
+          "assembly": "motor-esc",
+          "port": "drive_fuse_output"
+        },
+        {
+          "assembly": "stop-watchdog-rearm",
+          "port": "stop_energy_in"
+        }
+      ],
+      "downstream": [
+        {
+          "assembly": "stop-watchdog-rearm",
+          "port": "stop_energy_out"
+        },
+        {
+          "assembly": "motor-esc",
+          "port": "esc_main_in"
+        }
+      ]
+    },
+    "stop-sense-pole": {
+      "sense": [
+        {
+          "assembly": "stop-watchdog-rearm",
+          "port": "stop_sense_out"
+        },
+        {
+          "assembly": "esp32-controller",
+          "port": "stop_sense_in"
+        }
+      ]
+    },
+    "esc-motor-output": {
+      "motor_a": [
+        {
+          "assembly": "motor-esc",
+          "port": "esc_motor_a"
+        },
+        {
+          "assembly": "motor-esc",
+          "port": "motor_input_a"
+        }
+      ],
+      "motor_b": [
+        {
+          "assembly": "motor-esc",
+          "port": "esc_motor_b"
+        },
+        {
+          "assembly": "motor-esc",
+          "port": "motor_input_b"
+        }
+      ]
+    },
+    "actuator-raw-pwm": {
+      "throttle": [
+        {
+          "assembly": "esp32-controller",
+          "port": "esc_pwm_raw_out"
+        },
+        {
+          "assembly": "actuator-gate",
+          "port": "esc_pwm_raw_in"
+        }
+      ],
+      "steer": [
+        {
+          "assembly": "esp32-controller",
+          "port": "steer_pwm_raw_out"
+        },
+        {
+          "assembly": "actuator-gate",
+          "port": "steer_pwm_raw_in"
+        }
+      ]
+    },
+    "pi-isolation-supplies": {
+      "pi_ref": [
+        {
+          "assembly": "pi-compute",
+          "port": "pi_isolation_ref_out"
+        },
+        {
+          "assembly": "pi-isolation",
+          "port": "pi_isolation_ref_in"
+        }
+      ],
+      "esp_ref": [
+        {
+          "assembly": "always-on-supply",
+          "port": "esp_isolation_ref_out"
+        },
+        {
+          "assembly": "pi-isolation",
+          "port": "esp_isolation_ref_in"
+        }
+      ]
+    },
+    "reserve-mux-main": {
+      "sys": [
+        {
+          "assembly": "solar-charger",
+          "port": "charger_sys_out"
+        },
+        {
+          "assembly": "reserve-power-path",
+          "port": "reserve_main_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "solar-charger",
+          "port": "charger_sys_return"
+        },
+        {
+          "assembly": "reserve-power-path",
+          "port": "reserve_main_return"
+        }
+      ]
+    },
+    "reserve-charge-sys-input": {
+      "sys": [
+        {
+          "assembly": "solar-charger",
+          "port": "charger_sys_out"
+        },
+        {
+          "assembly": "reserve-charger",
+          "port": "reserve_charge_sys_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "solar-charger",
+          "port": "charger_sys_return"
+        },
+        {
+          "assembly": "reserve-charger",
+          "port": "reserve_charge_sys_return"
+        }
+      ]
+    },
+    "reserve-charge-bank-output": {
+      "positive": [
+        {
+          "assembly": "reserve-charger",
+          "port": "reserve_charge_out"
+        },
+        {
+          "assembly": "reserve-bank",
+          "port": "reserve_bank_positive"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "reserve-charger",
+          "port": "reserve_charge_return"
+        },
+        {
+          "assembly": "reserve-bank",
+          "port": "reserve_bank_return"
+        }
+      ]
+    },
+    "reserve-bank-output": {
+      "positive": [
+        {
+          "assembly": "reserve-bank",
+          "port": "reserve_bank_positive"
+        },
+        {
+          "assembly": "reserve-power-path",
+          "port": "reserve_mux_bank_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "reserve-bank",
+          "port": "reserve_bank_return"
+        },
+        {
+          "assembly": "reserve-power-path",
+          "port": "reserve_mux_bank_return"
+        }
+      ]
+    },
+    "reserve-mux-bank": {
+      "positive": [
+        {
+          "assembly": "reserve-bank",
+          "port": "reserve_bank_positive"
+        },
+        {
+          "assembly": "reserve-power-path",
+          "port": "reserve_mux_bank_in"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "reserve-bank",
+          "port": "reserve_bank_return"
+        },
+        {
+          "assembly": "reserve-power-path",
+          "port": "reserve_mux_bank_return"
+        }
+      ]
+    },
+    "monitoring-bus": {
+      "scl": [
+        {
+          "assembly": "monitoring-bus",
+          "port": "monitor_scl"
+        },
+        {
+          "assembly": "esp32-controller",
+          "port": "esp_monitor_scl"
+        }
+      ],
+      "sda": [
+        {
+          "assembly": "monitoring-bus",
+          "port": "monitor_sda"
+        },
+        {
+          "assembly": "esp32-controller",
+          "port": "esp_monitor_sda"
+        }
+      ]
+    },
+    "pack-bms-communications": {
+      "scl": [
+        {
+          "assembly": "monitoring-bus",
+          "port": "monitor_scl"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "bms_monitor_scl"
+        }
+      ],
+      "sda": [
+        {
+          "assembly": "monitoring-bus",
+          "port": "monitor_sda"
+        },
+        {
+          "assembly": "pack-protection",
+          "port": "bms_monitor_sda"
+        }
+      ]
+    },
+    "reserve-manager-communications": {
+      "scl": [
+        {
+          "assembly": "monitoring-bus",
+          "port": "monitor_scl"
+        },
+        {
+          "assembly": "reserve-management",
+          "port": "reserve_monitor_scl"
+        }
+      ],
+      "sda": [
+        {
+          "assembly": "monitoring-bus",
+          "port": "monitor_sda"
+        },
+        {
+          "assembly": "reserve-management",
+          "port": "reserve_monitor_sda"
+        }
+      ]
+    },
+    "csi-camera-link": {
+      "clock_p": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_clock_p"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_clock_p"
+        }
+      ],
+      "clock_n": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_clock_n"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_clock_n"
+        }
+      ],
+      "data0_p": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_data0_p"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_data0_p"
+        }
+      ],
+      "data0_n": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_data0_n"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_data0_n"
+        }
+      ],
+      "data1_p": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_data1_p"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_data1_p"
+        }
+      ],
+      "data1_n": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_data1_n"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_data1_n"
+        }
+      ],
+      "scl": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_scl"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_scl"
+        }
+      ],
+      "sda": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_sda"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_sda"
+        }
+      ],
+      "power": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_power"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_power"
+        }
+      ],
+      "return": [
+        {
+          "assembly": "pi-compute",
+          "port": "csi_return"
+        },
+        {
+          "assembly": "camera",
+          "port": "csi_return"
+        }
+      ]
+    }
+  },
+  "native_links": {
+    "csi-camera-link": {
+      "standard": "csi-fpc",
+      "connector_positions": [
+        22,
+        15
+      ],
+      "length_mm": 500
+    },
+    "gnss-sma-mate": {
+      "standard": "sma-coax",
+      "length_mm": 200
+    },
+    "gnss-antenna-bias": {
+      "standard": "sma-coax",
+      "length_mm": 200
+    }
+  },
+  "required_path_transfers": {
+    "pi-uart": {
+      "esp-to-pi": "pi-isolation",
+      "pi-to-esp": "pi-isolation"
+    },
+    "pi-shutdown-request": {
+      "request": "pi-isolation"
+    },
+    "pi-heartbeat": {
+      "heartbeat": "pi-isolation"
+    },
+    "pi-poweroff-complete": {
+      "completion": "pi-isolation"
+    }
+  }
 }

@@ -96,6 +96,11 @@ def _order_item(mpn, required, offer):
     breaks = _priced_breaks(offer, mpn, estimated)
     package = _text(offer.get("package"), f"{mpn} package")
     multiple = _positive_integer(offer.get("order_multiple"), f"{mpn} order_multiple")
+    increment_basis = offer.get("order_multiple_basis", {
+        "source_kind": "design_assumption",
+        "rationale": "Order uses the modeled package increment. No verification evidence was supplied.",
+    })
+    _provenance(increment_basis, f"{mpn} order_multiple_basis")
     minimum = offer.get("minimum_order")
     verified = offer.get("minimum_order_verified")
     if type(verified) is not bool or (verified and minimum is None):
@@ -112,7 +117,7 @@ def _order_item(mpn, required, offer):
     candidates = []
     for quantity in quantities:
         threshold = max(value for value in breaks if value <= quantity)
-        candidates.append((breaks[threshold][1] * quantity, quantity, threshold))
+        candidates.append((_money(breaks[threshold][1] * quantity), quantity, threshold))
     _, purchased, selected = min(candidates)
     unit_costs = breaks[selected]
     extended = tuple(_money(amount * purchased) for amount in unit_costs)
@@ -123,6 +128,7 @@ def _order_item(mpn, required, offer):
         "spares": purchased - required,
         "package": package,
         "order_multiple": multiple,
+        "order_multiple_basis": increment_basis,
         "minimum_order": minimum,
         "minimum_order_verified": verified,
         "minimum_displayed_price_quantity": displayed,

@@ -244,6 +244,13 @@ def test_included_internals_cannot_declare_separate_mass_and_cost(connection):
     model, requirements = connection
     part = {**model["components"][1], "reference": "R1", "included_in": "U1", "pins": {}}
     part["assembly"] = "load"
+    model["components"][2]["bought_assembly"] = {
+        "source_kind": "manufacturer_specification", "source": "Fixture module datasheet",
+    }
+    part["inclusion"] = {
+        "source_kind": "manufacturer_specification", "source": "Fixture module assembly drawing",
+        "detail": "Module includes the resistor.",
+    }
     model["components"].append(part)
     with pytest.raises(ValueError, match="R1.*included.*mass or cost"):
         validate_model(model, requirements)
@@ -261,3 +268,231 @@ def test_requirements_cover_each_independent_checklist_row():
     assert all(row["interfaces"] for row in rows)
     assert requirements["exact_component_counts"]["battery"] == 1
     json.dumps(requirements, allow_nan=False)
+
+
+def _split_link_fixture(connection):
+    model, requirements = connection
+    requirements["assemblies"][1]["interfaces"].append("pack-output")
+    bridge = model["components"][1]
+    bridge["pins"]["2"] = {"domain": "bec"}
+    model["components"][2]["pins"]["1"]["domain"] = "bec"
+    net = model["nets"][0]
+    net["endpoints"] = net["endpoints"][:2]
+    model["nets"].append({
+        **net, "id": "LOAD_IN", "domain": "bec", "endpoints": [
+            {"reference": "J1", "pin": "2"}, {"reference": "U1", "pin": "1"},
+        ],
+    })
+    for interface in model["interfaces"]:
+        interface["nets"].append("LOAD_IN")
+    return model, requirements
+
+
+def test_disconnected_interface_fails_with_every_component_and_net_retained(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _split_link_fixture(connection)
+    local = {**model["components"][2], "reference": "R_LOCAL"}
+    model["components"].append(local)
+    model["nets"][1]["endpoints"][0] = {"reference": "R_LOCAL", "pin": "1"}
+    for interface in model["interfaces"]:
+        interface["components"].append("R_LOCAL")
+    with pytest.raises(ValueError, match="pack-output.*disconnected"):
+        validate_model(model, requirements)
+
+
+def test_converted_multiconductor_interface_keeps_independent_valid_routes(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _split_link_fixture(connection)
+    requirements["electrical_paths"] = {
+        "pack-output": {
+            "supply": [{"assembly": "pack", "port": "source"}, {"assembly": "load", "port": "sink"}],
+            "return": [{"assembly": "pack", "port": "return"}, {"assembly": "load", "port": "return"}],
+        },
+    }
+    pack, bridge, load = model["components"]
+    bridge["kind"] = "converter"
+    pack["pins"]["1"]["ports"] = ["source"]
+    load["pins"]["1"]["ports"] = ["sink"]
+    for part in (pack, load):
+        part["pins"]["G"] = {"domain": "protected", "ports": ["return"]}
+    model["nets"].append({
+        **model["nets"][0], "id": "RETURN", "endpoints": [
+            {"reference": "B1", "pin": "G"}, {"reference": "U1", "pin": "G"},
+        ],
+    })
+    interface = model["interfaces"][0]
+    interface["nets"].append("RETURN")
+    interface["transfers"] = [{
+        "reference": bridge["reference"], "pins": ["1", "2"],
+        "source_kind": "manufacturer_specification", "source": "Fixture converter application drawing",
+    }]
+    interface["paths"] = [
+        {"id": "supply", "pins": [
+            {"reference": "B1", "pin": "1"}, {"reference": "J1", "pin": "1"},
+            {"reference": "J1", "pin": "2"}, {"reference": "U1", "pin": "1"},
+        ]},
+        {"id": "return", "pins": [
+            {"reference": "B1", "pin": "G"}, {"reference": "U1", "pin": "G"},
+        ]},
+    ]
+    assert validate_model(model, requirements)["variants"]["harness"]["net_count"] == 3
+    del interface["transfers"]
+    with pytest.raises(ValueError, match="pack-output.*supply.*disconnected"):
+        validate_model(model, requirements)
+
+
+def _real_requirement_fixture(connection, interface_id, first_assembly, second_assembly):
+    from experiments.interconnect_data import load_json
+
+    model, _ = connection
+    full = load_json("configs/interconnect/requirements.json")
+    requirements = {"schema_version": 1, "variants": full["variants"], "assemblies": []}
+    for row in full["assemblies"]:
+        if interface_id in row["interfaces"]:
+            requirements["assemblies"].append({**row, "interfaces": [interface_id]})
+    for field in ("electrical_paths", "native_links", "required_path_transfers"):
+        if interface_id in full.get(field, {}):
+            requirements[field] = {interface_id: full[field][interface_id]}
+    model["assemblies"] = [{"id": assembly} for assembly in (first_assembly, second_assembly)]
+    part, cable, far = model["components"]
+    part["assembly"] = cable["assembly"] = first_assembly
+    far["assembly"] = second_assembly
+    cable["kind"] = "cable"
+    model["interfaces"] = [{**model["interfaces"][0], "id": interface_id}]
+    return model, requirements
+
+
+def test_real_csi_requirement_rejects_absent_pi_assembly(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _real_requirement_fixture(connection, "csi-camera-link", "camera", "pi-compute")
+    model["assemblies"].pop()
+    model["components"].pop()
+    model["interfaces"][0]["components"].remove("U1")
+    model["nets"][0]["endpoints"].pop()
+    with pytest.raises(ValueError, match="required assemblies.*pi-compute"):
+        validate_model(model, requirements)
+
+
+@pytest.mark.parametrize("native, media", [
+    ({"standard": "csi-fpc", "connector_positions": [22, 15], "length_mm": 500}, ["wire_harness"]),
+    ({"standard": "csi-fpc", "connector_positions": [15, 15], "length_mm": 500}, ["native_cable"]),
+    ({"standard": "csi-fpc", "connector_positions": [22, 15], "length_mm": 200}, ["native_cable"]),
+])
+def test_real_csi_requirement_rejects_wrong_media_pin_count_or_length(connection, native, media):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _real_requirement_fixture(connection, "csi-camera-link", "camera", "pi-compute")
+    model["components"][1]["native_link"] = native
+    model["nets"][0]["media"] = media
+    with pytest.raises(ValueError, match="csi-camera-link.*native"):
+        validate_model(model, requirements)
+
+
+def test_real_csi_data_lane_open_fails_even_with_ground_and_other_lanes_intact(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _real_requirement_fixture(connection, "csi-camera-link", "camera", "pi-compute")
+    camera, cable, pi = model["components"]
+    camera["kind"] = "camera"
+    cable["native_link"] = {"standard": "csi-fpc", "connector_positions": [22, 15], "length_mm": 500}
+    for part in model["components"]:
+        part["pins"] = {}
+    prototype = {**model["nets"][0], "media": ["native_cable"]}
+    model["nets"] = []
+    interface = model["interfaces"][0]
+    interface["nets"] = []
+    interface["paths"] = []
+
+    for number, (lane, endpoints) in enumerate(requirements["electrical_paths"]["csi-camera-link"].items(), 1):
+        pin = str(number)
+        for part, end in zip((pi, camera), endpoints):
+            part["pins"][pin] = {"domain": "protected", "ports": [end["port"]]}
+        cable["pins"][pin] = {"domain": "protected"}
+        relevant_pins = [{"reference": part["reference"], "pin": pin} for part in (pi, cable, camera)]
+        model["nets"].append({**prototype, "id": lane, "endpoints": relevant_pins})
+        interface["nets"].append(lane)
+        interface["paths"].append({"id": lane, "pins": [relevant_pins[0], relevant_pins[-1]]})
+
+    assert validate_model(model, requirements)["required_interface_count"] == 1
+    data = next(net for net in model["nets"] if net["id"] == "data0_p")
+    data["endpoints"].pop(0)
+    with pytest.raises(ValueError, match="csi-camera-link.*data0_p.*disconnected"):
+        validate_model(model, requirements)
+
+
+def test_real_rf_requirement_rejects_noncoaxial_media(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _real_requirement_fixture(
+        connection, "gnss-sma-mate", "gnss-antenna", "gnss-receiver"
+    )
+    model["components"][1]["native_link"] = {"standard": "sma-coax", "length_mm": 200}
+    with pytest.raises(ValueError, match="gnss-sma-mate.*native"):
+        validate_model(model, requirements)
+
+
+def test_real_lifecycle_requirement_rejects_a_connected_but_wrong_pi_pin(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _real_requirement_fixture(connection, "pi-poweroff-complete", "pi-isolation", "pi-compute")
+    isolation, common, pi = model["components"]
+    esp = {**isolation, "reference": "ESP1", "assembly": "esp32-controller",
+           "pins": {"1": {"domain": "protected", "ports": ["pi_poweroff_complete_in"]}}}
+    model["components"].append(esp)
+    model["assemblies"].append({"id": "esp32-controller"})
+    model["nets"][0]["endpoints"].append({"reference": "ESP1", "pin": "1"})
+    model["interfaces"][0]["components"].append("ESP1")
+    pi["pins"]["1"]["ports"] = ["pi_heartbeat_out"]
+    model["interfaces"][0]["paths"] = [{"id": "completion", "pins": [
+        {"reference": "U1", "pin": "1"}, {"reference": "ESP1", "pin": "1"},
+    ]}]
+    with pytest.raises(ValueError, match="pi-poweroff-complete.*completion.*pi_poweroff_complete_out"):
+        validate_model(model, requirements)
+    pi["pins"]["1"]["ports"] = ["pi_poweroff_complete_out"]
+    with pytest.raises(ValueError, match="pi-poweroff-complete.*completion.*pi-isolation.*transfer"):
+        validate_model(model, requirements)
+
+    isolation["pins"]["2"] = {"domain": "protected"}
+    model["nets"][0]["endpoints"] = [
+        {"reference": reference, "pin": "1"} for reference in ("B1", "J1", "U1")
+    ]
+    model["nets"].append({
+        **model["nets"][0], "id": "COMPLETION_ISOLATED", "endpoints": [
+            {"reference": "B1", "pin": "2"}, {"reference": "ESP1", "pin": "1"},
+        ],
+    })
+    interface = model["interfaces"][0]
+    interface["nets"].append("COMPLETION_ISOLATED")
+    interface["paths"][0]["pins"][1:1] = [
+        {"reference": "B1", "pin": "1"}, {"reference": "B1", "pin": "2"},
+    ]
+    interface["transfers"] = [{
+        "reference": "B1", "pins": ["1", "2"],
+        "source_kind": "manufacturer_specification", "source": "Fixture Ioff buffer drawing",
+    }]
+    assert validate_model(model, requirements)["required_interface_count"] == 1
+
+
+def test_factory_battery_inclusion_requires_content_evidence_without_changing_battery_kind(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = connection
+    battery = model["components"][0]
+    connector = model["components"][1]
+    battery["bought_assembly"] = {
+        "source_kind": "manufacturer_specification", "source": "Fixture 2S pack datasheet",
+    }
+    connector["included_in"] = "B1"
+    del connector["mass_g"], connector["cost"]
+    with pytest.raises(ValueError, match="J1.*inclusion"):
+        validate_model(model, requirements)
+    connector["inclusion"] = {
+        "source_kind": "manufacturer_specification", "source": "Fixture 2S pack wiring drawing, Figure 1",
+        "detail": "PACK is supplied with the illustrated PLUG and leads already present.",
+    }
+    coverage = validate_model(model, requirements)["variants"]["harness"]
+    assert coverage["included_component_count"] == 1
+    assert battery["kind"] == "battery"

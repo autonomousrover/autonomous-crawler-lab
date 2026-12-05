@@ -152,9 +152,16 @@ def test_included_module_internals_do_not_require_a_second_purchase():
 
     model = model_for_order()
     model["components"][0]["kind"] = "purchased_module"
+    model["components"][0]["bought_assembly"] = {
+        "source_kind": "manufacturer_specification", "source": "Fixture module manual",
+    }
     model["components"].append({
         "reference": "R_INSIDE", "assembly": "interface", "mpn": "RESISTOR", "quantity": 99,
         "variants": ["harness"], "kind": "resistor", "pins": {}, "included_in": "X1",
+        "inclusion": {
+            "source_kind": "manufacturer_specification", "source": "Fixture module manual",
+            "detail": "The resistor is installed on X1 by the manufacturer.",
+        },
     })
     market = {"currency": "USD", "items": {"CONTACT": offer({"1": 0.2})}}
     report = variant_report(model, market, "harness", 1)
@@ -192,3 +199,25 @@ def test_source_snapshot_retains_price_history_and_matches_sourcing_examples():
     assert market["items"]["0430300007"]["mass_g"]["nominal"] == 0.061
     assert market["items"]["0797580002"]["stock_observed"] == 0
     assert market["items"]["SXH-001T-P0.6N"]["minimum_order"] is None
+
+
+def test_payable_cent_tie_uses_fewer_pieces_within_one_offer():
+    from experiments.interconnect_economics import procurement_order
+
+    market = {"currency": "USD", "items": {"CONTACT": offer({"1": 0.051, "2": 0.025})}}
+    item = procurement_order({"CONTACT": 1}, market)["items"]["CONTACT"]
+    assert item["extended_material_cost_usd"] == 0.05
+    assert item["purchased_quantity"] == 1
+
+
+def test_observed_price_and_modeled_package_increment_preserve_distinct_provenance():
+    from experiments.interconnect_data import load_json
+    from experiments.interconnect_economics import procurement_order
+
+    market = load_json("configs/interconnect/market.json")
+    for quantity, selected_increment in ((4, 1), (4600, 5000)):
+        item = procurement_order({"SXH-001T-P0.6N": quantity}, market)["items"]["SXH-001T-P0.6N"]
+        assert item["provenance"]["source_kind"] == "distributor_observation"
+        assert item["order_multiple"] == selected_increment
+        assert item["order_multiple_basis"]["source_kind"] == "design_assumption"
+        assert item["order_multiple_basis"]["rationale"]
