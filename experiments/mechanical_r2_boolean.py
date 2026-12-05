@@ -6,6 +6,8 @@ https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___builder_algo.htm
 https://github.com/gumyr/build123d/blob/v0.13.0/src/build123d/topology/shape_core.py
 """
 
+import math
+
 def raw(operation,a,*tools):
     from OCP.BRepAlgoAPI import BRepAlgoAPI_Common,BRepAlgoAPI_Cut,BRepAlgoAPI_Fuse
     from OCP.collections import List_TopoDS_Shape
@@ -30,6 +32,8 @@ def operate(operation,a,*tools):
     import build123d as b
     result=b.Compound.cast(raw(operation,a,*tools))
     if not result.is_valid:raise InvalidResult("Invalid OCCT "+operation+" result")
+    size=float(result.volume)
+    if not math.isfinite(size) or size<0:raise InvalidResult(f"Invalid OCCT {operation} volume {size}")
     return result
 
 def common(a,b):return operate('common',a,b)

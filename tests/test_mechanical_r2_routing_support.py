@@ -412,3 +412,117 @@ class CurvedShellFixtures(unittest.TestCase):
                     self.assertNotEqual(canonical_bytes,state(bad))
                     self.assertFalse(rs.band_engaged(bad,wire,at))
                 self.assertFalse(rs.jacket_engaged(r.tube(dict(wire,od_mm=1.6156)),wire,at))
+
+    def test_band_phase_trace(self):
+        """Diagnostics for object state and coincident surface operations."""
+        import json
+        import build123d as b
+        from experiments import mechanical_r2_routing_support as rs, mechanical_r2_boolean as bo
+        from build123d.persistence import serialize_shape,deserialize_shape
+        import hashlib
+        from OCP.BRep import BRep_Tool
+        digest=lambda x:hashlib.sha256(x).hexdigest()
+        data=lambda s:serialize_shape(s.wrapped)
+        def copy(s):return b.Compound.cast(deserialize_shape(data(s)))
+        def subs(s):
+            # Inspection on a fresh independent deserialization.
+            yield s.wrapped
+            for key in ('shells','faces','wires','edges','vertices'):
+                for v in getattr(s,key)():yield v.wrapped
+        def neutral(s):
+            u=copy(s)
+            for v in subs(u):
+                for name in ('Modified','Checked','Free'):
+                    getattr(v,name)(False)
+            return data(u)
+        def properties(s):
+            p=copy(s)
+            states=['Free','Modified','Checked','Orientable','Closed','Infinite','Convex']
+            flags=[''.join('1' if getattr(v,name)()else '0'for name in states)for v in subs(p)]
+            tol={k:[BRep_Tool.Tolerance_s(v.wrapped)for v in getattr(p,k)()]for k in ['vertices','edges','faces']}
+            bounds=p.bounding_box()
+            return dict(volume_mm3=p.volume,valid=p.is_valid,centre_mm=list(p.center(b.CenterOf.MASS)),
+                        bounds_mm=[list(bounds.min),list(bounds.max)],tolerances_mm=tol,flags=flags)
+        def trial(fn):
+            try:return fn()
+            except Exception as exc:return dict(error=repr(exc))
+        # Test identical construction, a two-sector orthogonal join, and changes
+        # on the copies only. No proposed certificate decides production status.
+        for R in [17.416,175.525,5155.256,0]:
+            path=curve(R) if R else [[[0,0,0],[1,0,0],[20,20,0]],[[20,20,0],[0,1,0],[20,40,20]]]
+            at=18.765 if R else math.pi*10+.1
+            wire=dict(path=path,od_mm=1.6256)
+            inner=wire['od_mm'];outer=inner+2*rs.EYE
+            T=rs.tack_solid(wire,at)
+            initial=data(T);baseline=trial(lambda:properties(T));before=trial(lambda:digest(neutral(T)))
+            canonical=rs.tack_solid(wire,at)
+            parts=rs.band_parts(wire,at)
+            raw=rs.interval_solid(*parts[0],outer,inner)
+            trace=[];snapshot=initial
+            proof=dict(radius=R,split=not R,baseline=baseline,
+                       canonical_initial_equal=data(canonical)==initial,
+                       raw_initial_equal=data(raw)==initial,original_sha256=digest(initial),phases=trace)
+            def trace_step(name,action):
+                nonlocal snapshot
+                result=trial(action)
+                new=data(T)
+                row=dict(phase=name,changed=new!=snapshot)
+                if isinstance(result,(float,int,str,dict)):row['result']=result
+                if new!=snapshot:
+                    current=trial(lambda:properties(T))
+                    row.update(sha256=digest(new),bytes=len(new),normalized_equal=before==trial(lambda:digest(neutral(T))),
+                               changes={k:v for k,v in current.items()if baseline.get(k)!=v},
+                               byte_changes=sum(x!=y for x,y in zip(new,snapshot)))
+                snapshot=new
+                trace.append(row)
+                return result
+            trace_step('serialize and baseline only',lambda:None)
+            trace_step('validity',lambda:T.is_valid)
+            trace_step('checked_volume',lambda:rs.checked_volume(T.wrapped))
+            for idx,part in enumerate(parts):
+                O=rs.interval_solid(*part,outer);I=rs.interval_solid(*part,inner)
+                ann=rs.interval_solid(*part,outer,inner)
+                for name,p,op in [('outer',O,'common'),('inner',I,'common'),('direct',ann,'cut')]:
+                    q=trace_step(f'{idx} {name} {op}',lambda:bo.raw(op,p,T))
+                    trace_step(f'{idx} {name} volume',lambda:rs.checked_volume(q))
+            proof['copied_nested']=trial(lambda:rs.band_engaged(copy(canonical),wire,at,detail=True))
+            proof['reference_after_copy_equal']=data(canonical)==initial
+            if R:
+                v,a,z=parts[0]
+                probes=dict(radial_outer=rs.interval_solid(v,a-1,z+1,outer),
+                            radial_inner=rs.interval_solid(v,a-1,z+1,inner),
+                            axial=rs.interval_solid(v,a,z,outer+1))
+                proof['separate_probes']={k:trial(lambda:rs.boolean_volume(piece,copy(canonical),'common'))for k,piece in probes.items()}
+                center,tan,_=r.subpath(path,at,at+.01)[0]
+                n=r.unit(r.cross(tan,[1,0,0]))
+                n2=r.cross(tan,n)
+                def membership(shape):
+                    from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+                    from OCP.TopAbs import TopAbs_OUT
+                    item=copy(shape).solids()[0]
+                    c=BRepClass3d_SolidClassifier(item.wrapped)
+                    c.PerformInfinitePoint(1e-7)
+                    def orbit(radius):
+                        pts=[r.add(center,r.scale(q,h*radius))for q in (n,n2)for h in (-1,1)]
+                        return sum(item.is_inside(tuple(p))for p in pts)
+                    return dict(infinity_out=c.State()==TopAbs_OUT,axis_inside=item.is_inside(tuple(center)),
+                                hole_hits=orbit(inner/2-.03),annular_hits=orbit((inner+outer)/4),
+                                exterior_hits=orbit(outer/2+.03))
+                proof['canonical_membership']=trial(lambda:membership(canonical))
+                def reconstruction(extra):
+                    def ring(start=a,stop=z,i=inner):
+                        op=bo.cut(rs.interval_solid(v,start,stop,outer),rs.interval_solid(v,start-extra,stop+extra,i))
+                        if not op.is_valid or len(op.solids())!=1:raise ValueError('Invalid reconstructed band')
+                        return op.solids()[0]
+                    x=ring()
+                    result=dict(membership=trial(lambda:membership(x)),
+                                nested=trial(lambda:rs.band_engaged(copy(x),wire,at,detail=True)))
+                    plane=b.Plane(origin=tuple(r.add(center,r.scale(tan,-.02))),x_dir=tuple(tan),z_dir=tuple(n))
+                    slit=b.Solid.make_box(.04,.12,2,plane=plane)
+                    wrong=dict(shift=lambda:ring(a+.01,z+.01),short=lambda:ring(a+.02,z-.02),
+                               move=lambda:x.translate((0,.01,0)),thin=lambda:ring(i=inner+.01),slit=lambda:bo.cut(x,slit))
+                    result['negatives']={k:trial(lambda:rs.band_engaged(f(),wire,at))for k,f in wrong.items()}
+                    return result
+                proof['filled_minus_hole']=trial(lambda:reconstruction(0))
+                proof['filled_minus_extended_hole']=trial(lambda:reconstruction(.5))
+            print('Band phase trace '+json.dumps(proof),flush=True)

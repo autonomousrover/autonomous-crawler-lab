@@ -41,11 +41,21 @@ jobs:
           python -m pip freeze > .tools/mechanical-r2-runner/requirements-lock.txt
           echo 'Isolated artificial-origin unit fixtures only. No installed assembly, project solve or registered study.' > .tools/mechanical-r2-runner/probe-scope.txt
       - name: Check the specific native geometry failures in isolation
-        run: >-
-          python -B -m unittest
-          tests.test_mechanical_r2_isolated_guides.QuickNativeProbes
-          tests.test_mechanical_r2_isolated_guides.StaticWindows
-          tests.test_mechanical_r2_routing_support.CurvedShellFixtures -v
+        run: |
+          python -B - <<'PYPROBE'
+          import build123d, importlib.metadata, json, platform, unittest
+          from pathlib import Path
+          expected={'python':'3.11.15','build123d':'0.13.0','cadquery-ocp-novtk':'8.0.1.1.0','numpy':'2.4.6','scipy':'1.17.1'}
+          actual={'python':platform.python_version(),**{k:importlib.metadata.version(k) for k in expected if k!='python'}}
+          if actual!=expected:raise RuntimeError(f'Probe runtime differs from pins: {actual}')
+          names=['tests.test_mechanical_r2_isolated_guides.QuickNativeProbes',
+                 'tests.test_mechanical_r2_isolated_guides.StaticWindows',
+                 'tests.test_mechanical_r2_routing_support.CurvedShellFixtures']
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names))
+          if not result.wasSuccessful() or result.skipped or result.testsRun<9:raise SystemExit(1)
+          record=json.loads(Path('.tools/mechanical-r2-runner/quick-native.json').read_text())
+          if len(record['results'])!=2 or not all(v['pass'] for v in record['results']):raise RuntimeError('Missing or failed native probe records')
+          PYPROBE
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

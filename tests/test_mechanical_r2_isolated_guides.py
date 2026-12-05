@@ -202,6 +202,25 @@ class ClippedTravel(unittest.TestCase):
                     self.assertGreaterEqual(b[i]-(p[1][i]+delta[i]*n/20),.01-1e-9)
 
 class StaticWindows(unittest.TestCase):
+    def test_invalid_volume_cannot_establish_region_or_travel_clearance(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        import sys
+        from experiments import mechanical_r2_boolean as bo
+        result=SimpleNamespace(is_valid=True,volume=0.)
+        mock=SimpleNamespace(Compound=SimpleNamespace(cast=lambda wrapped:result))
+        region=st.cad.primitive([0,0,0],[1,1,1])
+        shapes=dict(fixed=object(),moving=object())
+        bb={k:st.cad.bounds(region)for k in shapes}
+        checks=(lambda:nc.region_check('test',region,shapes,bb,['fixed']),
+                lambda:nc.travel(shapes,['moving'],['fixed'],2,bb))
+        with patch.dict(sys.modules,build123d=mock),patch.object(bo,'raw'),patch.object(st.cad,'native'):
+            for check in checks:self.assertTrue(check()['pass'])
+            for value in (float('nan'),float('inf'),-.2):
+                result.volume=value
+                for check in checks:
+                    with self.subTest(value=value),self.assertRaises(bo.InvalidResult):check()
+
     def test_impossible_measurements_fail_closed(self):
         for gross,cap in [(float('nan'),1),(float('inf'),1),(-1e-7,1),(1.1,1),(0,float('nan'))]:
             with self.assertRaises(ValueError):nc.limited(gross,cap)
