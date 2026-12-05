@@ -1,0 +1,15 @@
+045 isolated-aon | explicit engineering equivalents; see protocol
+Vexternal src 0 3.3
+Vmeasure src input 0
+Rpath input a 330k
+Rcontact a off .02
+Roff off 0 10000
+Coff off 0 10u
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1m 80m 0 0.1m uic
+wrdata trace.dat v(off) i(Vmeasure)
+quit
+.endc
+.end

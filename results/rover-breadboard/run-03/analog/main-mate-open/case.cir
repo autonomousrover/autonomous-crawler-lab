@@ -1,0 +1,27 @@
+045 main-mate-open | explicit engineering equivalents; see protocol
+Vlower mid neg 3.7
+Vupper pos mid 3.7
+RmainP pos fused 1e12
+RmainN neg hub 1e12
+Rlowref neg 0 10meg
+Rsense mid sense 100
+Rvc1 sense hub 10meg
+Vreturn hub 0 0
+Rdrive fused esc .04
+Resc esc eret 5
+Rdedicated eret hub .04
+Rsignal eret hub 1e12
+Vbank cap hub 4.86
+Rbankfeed cap mux .04
+Rcompute mux cret 4
+Rbankreturn cret hub .04
+Rsignal2 cret hub 1e12
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1m 80m 0 0.1m uic
+wrdata trace.dat v(esc,eret) v(eret) v(cret) v(mux,cret) v(sense) i(Vupper)
+quit
+.endc
+.end
