@@ -111,7 +111,10 @@ def make(out):
 
 
 def inspect(board):
-    bbox=board.GetBoardEdgesBoundingBox()
+    outline=k.SHAPE_POLY_SET()
+    if not board.GetBoardPolygonOutlines(outline):
+        raise ValueError('no closed native outline')
+    bbox=outline.BBox()
     widths=set()
     lengths={}
     vias=[]
@@ -185,6 +188,8 @@ def main():
         if not k.ImportSpecctraSES(board,str(args.out/'junction.ses')):
             raise ValueError('Failed to import routed session')
         k.SaveBoard(str(BOARD),board)
+        text=BOARD.read_text()
+        BOARD.write_text(text.replace('(setup\n', '(setup\n'+(CAD/'junction-stackup.sexp').read_text(),1))
     else:
         data=inspect(k.LoadBoard(str(BOARD)))
         (args.out/'native-board.json').write_text(json.dumps(data,indent=2)+'\n')

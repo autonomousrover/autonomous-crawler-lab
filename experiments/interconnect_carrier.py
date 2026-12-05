@@ -21,6 +21,7 @@ def junction_parts():
                 (p['mpn']=='0430450400' or p['footprint']=='Rover:Carrier_Wire_Lands_044')}
     if set(selected) != {*HEADERS,'MECH15'}:
         raise ValueError('Reviewed junction population changed')
+    selected['MECH15']['value']='046 junction PCB / 94 x 66 mm / rear wire lands'
     return [selected[r] for r in [*HEADERS,'MECH15']]
 
 
