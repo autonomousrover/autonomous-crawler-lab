@@ -39,16 +39,45 @@ def candidates(boxes):
 def flatten(shapes):
     return {(k,i):v for k,s in shapes.items() for i,v in enumerate(s.solids())}
 
-def solid_pairs(solids,contacts,intrinsic=(),filter_pair=None):
+def pair_window(bb):
+    """An aligned window containing the entire other solid's bounding box."""
+    a,b=bb
+    side=32
+    while any(y-x>side for x,y in zip(a,b)):side*=2
+    mid=[math.floor((x+y)*.5/side)*side for x,y in zip(a,b)]
+    return (tuple(x-.5*side for x in mid),tuple(x+1.5*side for x in mid))
+
+def heavy_ids(shapes,clip):
+    return {k for k,v in shapes.items()if hasattr(v,'retention_ribs')} if clip else set()
+
+def solid_pairs(solids,contacts,intrinsic=(),filter_pair=None,*,clip_ids=()):
     regs=defaultdict(list)
     for c in contacts:regs[frozenset(c['pair'])].append(c['region'])
     boxes={k:bounds(s) for k,s in solids.items()}
+    windows={k:{} for k in solids if k[0] in clip_ids}
+    stats=dict(enabled=bool(windows),built=0,reused=0,fallback=0,pad_mm=.01,max_per_parent=64)
+    def operand(key,other):
+        parent=solids[key]
+        if key not in windows:return parent
+        width=pair_window(other)
+        # Larger operands use the original solid. Bounded cache, insertion order.
+        if width[1][0]-width[0][0]>128:return parent
+        cache=windows[key]
+        if width in cache:
+            stats['reused']+=1
+            return cache[width]
+        local=clip_to_sweep(parent,width)
+        stats['built']+=1
+        if local is parent:stats['fallback']+=1
+        if len(cache)>=64:del cache[next(iter(cache))]
+        cache[width]=local
+        return local
     hits=[];results=[];errors=[];supplier=[]
     for i,j in candidates(boxes):
         if filter_pair and not filter_pair(i[0],j[0]):continue
         row=dict(pair=[i,j])
         try:
-            intersection=solids[i]&solids[j]
+            intersection=operand(i,boxes[j])&operand(j,boxes[i]) if windows else solids[i]&solids[j]
             volume=0 if intersection is None else intersection.volume
             row['gross_mm3']=float(volume)
             if volume>EPS:
@@ -65,17 +94,17 @@ def solid_pairs(solids,contacts,intrinsic=(),filter_pair=None):
     bad=[k for k,s in solids.items() if not s.is_valid or s.volume<EPS]
     return {'pass':bool(solids) and not(hits or bad or errors),'solid_count':len(solids),
             'invalid':bad,'collisions':hits,'errors':errors,'intrinsic_supplier_overlaps':supplier,
-            'candidate_count':len(results)+len(errors),'native_pairs':results}
+            'candidate_count':len(results)+len(errors),'native_pairs':results,'windows':stats}
 
-def pairs(shapes,contacts,intrinsic=(),filter_pair=None):
+def pairs(shapes,contacts,intrinsic=(),filter_pair=None,*,clip_heavy=False):
     dangling=[c['pair'] for c in contacts if set(c['pair'])-shapes.keys()]
     empty=[k for k,s in shapes.items() if not s.solids()]
-    r=solid_pairs(flatten(shapes),contacts,intrinsic,filter_pair)
+    r=solid_pairs(flatten(shapes),contacts,intrinsic,filter_pair,clip_ids=heavy_ids(shapes,clip_heavy))
     r.update(dangling_contacts=dangling,empty_objects=empty)
     r['pass']=r['pass'] and not dangling and not empty
     return r
 
-def reimport(path,shapes,contacts,intrinsic):
+def reimport(path,shapes,contacts,intrinsic,*,clip_heavy=False):
     """Match imported solids to original by geometry without relying on STEP order."""
     import build123d as b
     loaded=b.import_step(path)
@@ -100,7 +129,7 @@ def reimport(path,shapes,contacts,intrinsic):
                 break
         if k not in mapped:missing.append(k)
     extra=[prop for matches in spare.values() for prop,s in matches]
-    checked=solid_pairs(mapped,contacts,intrinsic)
+    checked=solid_pairs(mapped,contacts,intrinsic,clip_ids=heavy_ids(shapes,clip_heavy))
     return {'pass':loaded.is_valid and checked['pass'] and not(missing or extra),'valid':loaded.is_valid,
             'missing':missing,'extra':extra,'matched':len(mapped),'pair_report':checked}
 

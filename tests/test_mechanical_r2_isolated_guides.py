@@ -56,6 +56,49 @@ def trial(rec,mount,diameter,shape):
     return dict(diameter_mm=diameter,movement_mm=distance,full=full,clipped=clipped,
                 direct_seconds=direct_s,clipped_seconds=clipped_s,**{'pass':ok})
 
+def static_diff(a,b):
+    errors=[]
+    for field in ('pass','solid_count','invalid','errors','candidate_count'):
+        if a[field]!=b[field]:errors.append(field)
+    for key in ('native_pairs','collisions','intrinsic_supplier_overlaps'):
+        if len(a[key])!=len(b[key]):errors.append(key+' count')
+        for u,v in zip(a[key],b[key]):
+            if u['pair']!=v['pair'] or any(abs(u.get(k,0)-v.get(k,0))>nc.EPS for k in ('gross_mm3','outside_mm3')):
+                errors.append(dict(group=key,direct=u,clipped=v))
+    return errors
+
+def benchmark_static(rec,shape):
+    """Synthetic probes at four root regions of one stand-alone printed part."""
+    parts={'parent':shape}
+    features=rec['integral_guides']
+    permitted=[]
+    for j in range(4):
+        r=features[len(features)*j//4]['blocks'][0]
+        loc=[(a+b)/2-v for a,b,v in zip(r['low'],r['high'],rec['xyz'])]
+        axis=r['axis']
+        loc[axis]=r['high' if r['sign']>0 else 'low'][axis]-rec['xyz'][axis]
+        for i in range(12):
+            p=list(loc)
+            # Cluster near a rib with intersecting, permitted, and disjoint queries.
+            p[axis]-=r['sign']*(.8+1.2*(i%4))
+            p[(axis+1)%3]+=[0,1.5,6.][i//4]
+            label='gauge%d.%d'%(j,i)
+            q=st.cad.primitive([x-.4 for x in p],[.8,.8,.8])
+            parts[label]=st.cad.native(q)
+            if i in (0,2):
+                scope=q if i==0 else dict(q,size=[.4,.8,.8])
+                permitted.append(dict(pair=['parent',label],region=scope))
+    records=[]
+    for clip in (False,True):
+        start=perf_counter()
+        report=nc.pairs(parts,permitted,filter_pair=lambda i,j:'parent' in (i,j),clip_heavy=clip)
+        records.append(dict(seconds=perf_counter()-start,result=report))
+    direct,clipped=records
+    a,b=[v['result']for v in records]
+    diff=static_diff(a,b)
+    ok=not diff and not a['errors'] and a['collisions'] and any(p['gross_mm3']<=nc.EPS for p in a['native_pairs'])
+    return dict(direct=direct,clipped=clipped,differences=diff,**{'pass':bool(ok)})
+
 class IsolatedGuides(unittest.TestCase):
     def test_signed_gauge_relative_to_parent_datum(self):
         rec=dict(xyz=[10,20,30])
@@ -86,6 +129,9 @@ class IsolatedGuides(unittest.TestCase):
                     check=lg.one(v,d['instances'],shape,offset=p['xyz'])
                     if not check['pass']:bad.append(check)
                 row.update(core_failures=bad,core_seconds=perf_counter()-t0,diameter_mm=lg.DIAMETER)
+                if k=='frame/deck-1':
+                    row['static']=benchmark_static(p,shape)
+                    if not row['static']['pass']:bad.append({'static':row['static']['differences']})
                 if k in GAUGES:
                     for diam in [3,4]:
                         row['trials'].append(trial(p,mounts[GAUGES[k]],diam,shape))
@@ -150,3 +196,41 @@ class ClippedTravel(unittest.TestCase):
                 for i in range(3):
                     self.assertGreaterEqual(p[0][i]+delta[i]*n/20-a[i],.01-1e-9)
                     self.assertGreaterEqual(b[i]-(p[1][i]+delta[i]*n/20),.01-1e-9)
+
+class StaticWindows(unittest.TestCase):
+    def test_complete_target_box_including_all_boundaries(self):
+        for span in [.015,3.,32.,32.001,64.,80.,400.]:
+            for shift in [-32.,-1e-8,0,31.999,350.]:
+                a=[shift-span/2,-5.,9.]
+                b=[shift+span/2,-4.,10.]
+                low,high=nc.pair_window([a,b])
+                for i in range(3):
+                    self.assertLessEqual(low[i],a[i])
+                    self.assertGreaterEqual(high[i],b[i])
+
+    @unittest.skipUnless(importlib.util.find_spec('build123d'),'Pinned CAD toolchain required')
+    def test_static_contact_and_reimport(self):
+        import build123d as b
+        import tempfile
+        box=st.cad.primitive
+        items={'parent':box([-64,2,2],[192,3,3]),'left':box([-64.5,1.9,1.9],[1,1,1]),
+              'touch':box([31.999,4.999,2.5],[.002,.501,1.]),
+              'partial':box([64,3,3],[.9,.2,.4]),'within':box([0,3,3],[1,.2,.4])}
+        shapes={k:st.cad.native(p)for k,p in items.items()}
+        shapes['parent'].retention_ribs={}
+        contacts=[dict(pair=['parent','within'],region=items['within']),
+                  dict(pair=['parent','partial'],region=box([64,3,3],[.45,.2,.4]))]
+        direct=nc.pairs(shapes,contacts,clip_heavy=False)
+        cut=nc.pairs(shapes,contacts,clip_heavy=True)
+        self.assertFalse(direct['pass'])
+        self.assertEqual(len(direct['collisions']),3)
+        self.assertEqual(static_diff(direct,cut),[])
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'probes.step'
+            b.export_step(nc.assembly(shapes),path)
+            base=nc.reimport(path,shapes,contacts,(),clip_heavy=False)
+            local=nc.reimport(path,shapes,contacts,(),clip_heavy=True)
+            self.assertEqual(base['matched'],len(shapes))
+            self.assertEqual(base['matched'],local['matched'])
+            self.assertEqual(static_diff(base['pair_report'],local['pair_report']),[])
+            self.assertGreater(local['pair_report']['windows']['built'],0)
