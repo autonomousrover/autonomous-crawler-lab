@@ -1,5 +1,26 @@
 # Candidate electrical closure, stage 044
 
+## Run 08, branch and sense operating envelopes
+
+Open either 20-sheet project in `pcb/interconnect`. Its native PDF/SVG, raw ERC and dispositions, pin/net reconciliation, complete wiring schedules, installed BOM and procurement exports are under `run-08`. All 170 circuit paths, 159 cut wires and 182 mating rows per variant now carry an explicit voltage/current basis. The register covers 175 distinct nets used by these schedules, including the shared return. New functional net combinations and unknown return roles fail classification. Refer to `configs/interconnect/operating-envelopes.json` for per-net and per-role sources and assumptions.
+
+| Conductor | Operating envelope for the candidate |
+| --- | --- |
+| Bank thermistor and its own return | The nominal 5 V INTVCC bias and 10 kΩ R313 give 3.66 V at 0°C using the Semitec nominal 27.28 kΩ. An open sensor approaches the bias rail. The wiring table uses 5.5 V engineering headroom and 0.56 mA. ADI specifies a 5 V nominal regulator. Buffered ADC measurement covers 0–3.5 V, so cold or open sensors can exceed its measurement range. |
+| Solar charger CE | Open JP201 leaves U201.13 high through R208 from REGN. The 5.2 V bound comes from TI's 15 V VBUS test. A 0.53 mA allocation covers the 10 kΩ pull-up. |
+| Protected pack shunt | R109 force pads 1 and 4 carry the 10 A main return. The separate Kelvin pads 2 and 3 sense 20 mV nominal differential at 10 A. Their engineering allocations are 50 mV magnitude relative to the local return and 1 mA per sensing lead. |
+| Dedicated logic and service returns | AON, GNSS, held-control and TMP390 3.3 V returns each use the same 3.465 V and 0.15 A envelope as their feeder. Combined Pi and ESP header grounds cover the live 5 V rails. |
+
+The evidence includes the original 2 failing controls, 30 passing schematic tests, and 66 passing interconnect data/economics tests. KiCad 10.0.8 reported one error and two warnings per variant. Its raw ERC exit was 5. All three exact BQ25798 pin/flag dispositions matched, with zero unexplained findings. The native reference, net and open-pin checks and all 380 footprint assignments passed. All 40 rendered pages matched the previous visual review.
+
+| Complete population | Harness low / nominal / high | Carrier low / nominal / high |
+| --- | ---: | ---: |
+| One rover material, USD | 994.20 / 1,223.12 / 1,910.74 | 1,001.71 / 1,237.38 / 1,945.25 |
+| Five rovers material, USD | 3,877.12 / 4,527.58 / 6,479.82 | 3,814.62 / 4,465.83 / 6,420.32 |
+| Installed g per rover | 1,109.87 / 1,585.67 / 2,078.56 | 1,107.08 / 1,584.34 / 2,078.89 |
+
+Separate tooling costs $184.72 per fleet. Shipping, tax, tariff, labor and assembly remain unquoted. JP201 stays open under the selected pack's supervised external charging restrictions. Motor interruption, reserve energy at 9.94 s, transients, ADC configuration, thermal response and installed mass require physical qualification.
+
 ## Superseded run 07, physical wiring corrections
 
 Independent review identified inaccurate operating limits for the bank NTC, charger enable, main shunt force return and single-rail signal returns. Run 07 retains the original outputs.
