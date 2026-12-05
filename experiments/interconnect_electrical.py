@@ -42,7 +42,7 @@ def settings():
 # Each trial retains the generated netlist, native console streams, ASCII vector file, and command.
 ANALOG=('rail-nominal','rail-low','rail-dropout','inrush-nominal','inrush-large','inrush-overload',
         'isolated-data','isolated-aon','usb-injection','usb-isolated','esp-usb-injection','esp-usb-isolated',
-        'stop-reset','stop-watchdog','returns-intact','returns-unplugged','main-mate-open',
+        'stop-reset','stop-watchdog','stop-held-rearm','returns-intact','returns-unplugged','main-mate-open',
         'pack-forward-off','pack-reverse-off','pack-on','assist-body-diode','assist-reverse',
         'thermal-healthy','thermal-hot-open','thermal-cold-open','thermal-bias-lost','thermal-unplugged','thermal-stuck-high',
         'stop-wetting-6V','stop-wetting-8.4V','reserve-fresh','reserve-aged')
@@ -113,28 +113,40 @@ R722 aon 0 {s['wet_pull']}
 R703 aon 0 {s['ok_pull']}"""
         vectors='v(wet) i(Vpack) i(Vlogic)'
     elif case.startswith('stop-'):
-        # HC74 abstraction: Schmitt edge pulses feed a memory capacitor, asynchronous clear dominates.
-        watchdog=case.endswith('watchdog')
-        # Last WDI edge at 15 ms, fixed nominal 200 ms watchdog selection on U701.
+        # U704 D tied high, rising-edge clock and dominant asynchronous clear.
+        watchdog=case=='stop-watchdog'
+        held_button=case=='stop-held-rearm'
+        # Last WDI edge at 15 ms, fixed nominal 200 ms interval on U701.
         wd='PWL(0 3.3 215m 3.3 215.01m 0)' if watchdog else '3.3'
         operator='3.3' if watchdog else 'PWL(0 3.3 50m 3.3 50.01m 0)'
+        clock='PWL(0 0 5m 0 5.01m 3.3 6m 3.3 6.01m 0 34m 0 34.01m 3.3 35m 3.3 35.01m 0)'
+        req=por='3.3'
+        if held_button:
+            clock=('PWL(0 0 5m 0 5.01m 3.3 36m 3.3 36.01m 0 42m 0 42.01m 3.3 '
+                   '52m 3.3 52.01m 0 54m 0 54.01m 3.3 68m 3.3 68.01m 0 70m 0 70.01m 3.3)')
+            req='PWL(0 3.3 39m 3.3 39.01m 0 48m 0 48.01m 3.3)'
+            por='PWL(0 3.3 58m 3.3 58.01m 0 64m 0 64.01m 3.3)'
+            operator='PWL(0 3.3 75m 3.3 75.01m 0)'
         if watchdog:end='250m'
         body=f"""Vpack pack 0 7.4
 Voperator op 0 {operator}
 Vesp esp 0 PWL(0 3.3 20m 3.3 20.01m 0 29m 0 29.01m 3.3)
 Vwatch wd 0 {wd}
-Vrearm clk 0 PWL(0 0 5m 0 5.01m 3.3 6m 3.3 6.01m 0 34m 0 34.01m 3.3 35m 3.3 35.01m 0)
+Vgpio9 req 0 {req}
+Vpor por 0 {por}
+Vrearm clk 0 {clock}
 Vlogic aon 0 3.3
 Senergy pack esc op 0 contact
 Resc esc 0 8
-Bsense clr 0 V=(min(v(op),min(v(esp),v(wd)))<1.6) ? 3.3 : 0
-Bset arm 0 V=(v(clr)<1 && v(clk)>2) ? 3.3 : 0
-Sset aon q arm 0 contact
-Sreset q 0 clr 0 contact
-Clatch q 0 1u ic=0
-Rleak q 0 100meg
+Bsense clr 0 V=(min(min(v(req),v(por)),min(v(op),min(v(esp),v(wd))))<1.6) ? 3.3 : 0
+Adigitize [aon clk clr] [d_data d_clk d_clear] adc
+Aflipflop d_data d_clk NULL d_clear d_q NULL hc74
+Aoutput [d_q] [q] dac
+.model adc adc_bridge(in_low=1.65 in_high=1.65)
+.model dac dac_bridge(out_low=0 out_high=3.3 t_rise=10n t_fall=10n)
+.model hc74 d_dff(ic=0 clk_delay=10n reset_delay=10n)
 .model contact sw(Ron=.02 Roff=1e12 Vt=1.65 Vh=.05)"""
-        vectors='v(esc) v(q) v(esp) v(wd) v(op)'
+        vectors='v(esc) v(q) v(esp) v(wd) v(op) v(req) v(por) v(clk) v(clr)'
     elif case.startswith('returns-') or case=='main-mate-open':
         # Floating cell and protected ground distinct. Open midpoint is never tied to either end of the cell stack.
         opened=case=='main-mate-open'
@@ -238,6 +250,7 @@ LIFECYCLE={
     'stale-then-fresh':{'stale_done':True,'done_low':1.5,'done':2},
     'slow-source-warning':{'done':5,'aged':True,'delay':.20},
     'capgd-only':{'aged':True,'weak_admission':True,'done':5},
+    'gpio1-low':{'keep_main':True,'done':None,'disable_interface':(1,2)},
     'por-config-missing':{'no_config':True},'rail-dips-at-done':{'done':1,'false_pg':True,'keep_main':True,'manual':True},
 }
 
@@ -266,20 +279,27 @@ def lifecycle(case,dt=.005):
     since=None
     loss_load=loss_conv=loss_r=0.
     output=[]
+    def bank_current(load_w,cap_v):
+        input_w=load_w/eta
+        return 2*input_w/(cap_v+sqrt(max(0,cap_v*cap_v-4*r*input_w)))
+
     for i in range(round(13/dt)+1):
         t=i*dt
         normal_main=cfg.get('keep_main') or t<1 or t>=cfg.get('recover',99)
         boot=t>=(0 if cfg.get('stale_boot') else .25)
-        ready=t>=.15 and normal_main and v>=ready_v-1e-9 and not cfg.get('no_config')
         esp=not (cfg.get('esp_lost') and t>=1)
+        ready=t>=.15 and normal_main and esp and v>=ready_v-1e-9 and not cfg.get('no_config')
+        gate_low=cfg.get('disable_interface')
+        gpio1=esp and not (gate_low and gate_low[0]<=t<gate_low[1])
         main_ok=bool(normal_main or t<1+cfg.get('delay',0))
         demand=(6 if on else 0)+.030
-        p=demand/eta
-        current=2*p/(v+sqrt(max(0,v*v-4*r*p))) if converter and not normal_main else 0.
-        terminal=v-current*r+(cfg.get('ripple',0)*sin(tau*7*t) if not normal_main else 0.)
+        current=bank_current(demand,v) if converter and not normal_main else 0.
+        ripple=cfg.get('ripple',0)*sin(tau*7*t) if not normal_main else 0.
+        terminal=v-current*r+ripple
+        tripped=bool(not normal_main and converter and terminal<cut)
         if normal_main:
             converter=True
-        elif converter and terminal<cut:
+        elif tripped:
             converter=False
         elif not converter and terminal>=s['restart']:
             converter=True
@@ -300,34 +320,39 @@ def lifecycle(case,dt=.005):
             done=False
         dt_done=cfg.get('done',2)
         if dt_done is not None and t>=1+dt_done:done=True
-        pg=on and not(cfg.get('false_pg') and 1.98<t<2.1)
+        pg_valid=not(cfg.get('false_pg') and 1.98<t<2.1)
+        pg=on and pg_valid
         if pending and pg and not done:armed=True
         if not pg:armed=False
         clean=bool(on and pending and pg and armed and done and not old_done)
         old_done=done
         timeout=bool(pending and t-since>=s['deadline'])
-        data=bool(esp and on and pg and not pending)
-        request_low=bool(on and pending)
         if on and (clean or timeout):
             on=False
             status='clean' if clean else 'timeout'
         if not on:
             armed=pending=False
-        if i < round(13/dt) and converter and not normal_main:
-            # Midpoint integral for a constant output power plus held-domain overhead.
-            out_w=(6 if on else 0)+.030
+        # Record the settled digital state at t and the capacitor state/energy
+        # accumulated over [0,t). Transition causes are separate, instantaneous columns.
+        pg=on and pg_valid
+        out_w=(6 if on else 0)+.030
+        ia=bank_current(out_w,v) if converter and not normal_main else 0.
+        bank_terminal=v-ia*r
+        output.append(dict(time_s=t,main_present=int(bool(normal_main)),esp_present=int(esp),boot=int(boot),
+                           converter=int(converter),held_control=int(held),ready=int(bool(ready)),pi_on=int(on),
+                           pending=int(pending),pi_if_enable=int(gpio1),data_oe=int(gpio1 and pg and not pending),
+                           shutdown_low=int(on and pending),rail_good=int(pg),done=int(done),armed=int(armed),
+                           event_clean=int(clean),event_timeout=int(timeout),event_uvlo=int(tripped),
+                           event_uvlo_input_v=terminal if tripped else None,cap_v=v,bank_terminal_v=bank_terminal,
+                           input_v=7.4 if normal_main else bank_terminal+ripple,bank_current_a=ia,
+                           cutoff_v=cut,restart_v=s['restart'],load_j=loss_load,capacitor_loss_j=loss_r))
+        if i < round(13/dt) and ia:
+            # Forward Euler: use start-of-interval current for the next interval [t,t+dt).
             inp_w=out_w/eta
-            ia=2*inp_w/(v+sqrt(max(0,v*v-4*r*inp_w)))
-            v_next=v-ia*dt/c
+            v-=ia*dt/c
             loss_load+=out_w*dt
             loss_conv+=(inp_w-out_w)*dt
             loss_r+=ia*ia*r*dt
-            v=v_next
-        output.append(dict(time_s=t,main_present=int(bool(normal_main)),esp_present=int(esp),boot=int(boot),
-                           converter=int(converter),held_control=int(held),ready=int(bool(ready)),pi_on=int(on),
-                           pending=int(pending),data_oe=int(data),shutdown_low=int(request_low),rail_good=int(pg),
-                           done=int(done),armed=int(armed),clean=int(clean),timeout=int(timeout),cap_v=v,input_v=terminal,
-                           cutoff_v=cut,restart_v=s['restart'],load_j=loss_load,capacitor_loss_j=loss_r))
     delta=.5*c*(start_v**2-v*v)
     return dict(end=status,boot_edges=started,capacitance_f=c,start_v=start_v,ready_v=ready_v,cutoff_v=cut,
                 load_j=loss_load,conversion_loss_j=loss_conv,series_loss_j=loss_r,capacitor_delta_j=delta,

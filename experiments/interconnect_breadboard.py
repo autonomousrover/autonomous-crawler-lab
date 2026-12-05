@@ -117,6 +117,21 @@ def plan():
     return model,parts,groups,edges
 
 
+# Local copper groups for the unpowered, unlinked bench assemblies. Only the fitted
+# AWG20 leads specified in construction.json bridge these lands to the parent island.
+ISOLATED_POWER_LANDS={'F1103.1':'PCB1 reserve fuse input',
+                      'R801.1':'PCB5 compute shunt input',
+                      'U802.8':'PCB5 eFuse / Pi PWR IN return'}
+COAX_CENTER={'J1202.C','W1201.P.C','W1201.J.C','J1203.C'}
+
+
+def local_conductor(group,name,net):
+    """Identify the bare assembly conductor before installing any external wire."""
+    if group=='COAX' and name in COAX_CENTER:
+        return 'W1201 continuous coax center'
+    return ISOLATED_POWER_LANDS.get(name,net)
+
+
 def part_def(group,pins,parts):
     mid='afton045_'+group
     label=LABELS.get(group,parts.get(group,{}).get('value',group))
@@ -172,11 +187,14 @@ def part_def(group,pins,parts):
         x,y=(6 if left else width-6),48+(i%half)*14
         positions[name]=(cid,x,y)
         connector=add(ports,'connector',id=cid,name=name,type='female')
-        text(connector,'description',name+' | '+desc+' | '+net)
+        island=local_conductor(group,name,net)
+        text(connector,'description',name+' | '+desc+' | KiCad '+net+' | local conductor '+island)
         cv=add(connector,'views')
         for v,layer in VIEWS.items():
             add(add(cv,v),'p',layer=layer,svgId=cid+'pin')
-        buses[net].append(cid)
+        # RG174 is passive copper between differently labelled ports at opposite
+        # ends of the one supplied cable. Preserve each connector's own label.
+        buses[island].append(cid)
         add(drawing,'circle',id=cid+'pin',cx=x,cy=y,r=3.2,fill='#b89147',stroke='#55401f')
         label_text(x+(6 if left else -6),y+3,name+' '+desc[:12],8,'#172b38','start' if left else 'end')
     native_buses=add(module,'buses')
@@ -235,7 +253,7 @@ def build():
                 endpoint(n,idx,cid,dx,dy,(x+dx,y+dy),cons,'breadboard')
                 ref,pin=n.split('.',1)
                 p=parts[ref]
-                pin_records.append(dict(assembly=g,endpoint=n,pin_label=p['pins'][pin]['name'],net=groups[g][n][0],mpn=p['mpn'],native_sheet=p['sheet']))
+                pin_records.append(dict(assembly=g,endpoint=n,pin_label=p['pins'][pin]['name'],net=groups[g][n][0],bench_island=local_conductor(g,n,groups[g][n][0]),mpn=p['mpn'],native_sheet=p['sheet']))
             layout.append(dict(group=g,x=x,y=y,width=w,height=h))
             y+=h+65
     bb=ET.parse(OUT/'library/Half_breadboard.fzp').getroot()

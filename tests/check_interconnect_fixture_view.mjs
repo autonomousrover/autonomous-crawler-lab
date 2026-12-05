@@ -73,9 +73,17 @@ try {
   assert.ok(v.initialFunction.length>60&&v.initialCase.length>60,'initial tab details empty');
   assert.ok(v.function.includes('U100')&&v.aged.includes('undervoltage'),'function/case controls did not show expected results');
   assert.deepEqual(v.labels,[['assembly'],['wire'],['function'],['case']]);
+  const expectedNames={layout:['Assembly or breadboard','Individual connection'],functions:['Required function'],trials:['Trial']};
+  for (const [section,names] of Object.entries(expectedNames)) {
+    await send('Runtime.evaluate',{expression:`document.querySelector('[data-tab="${section}"]').click()`});
+    const tree=await send('Accessibility.getFullAXTree');
+    assert.deepEqual(tree.nodes.filter(n=>!n.ignored && n.role?.value==='combobox').map(n=>n.name.value),names);
+    const labelText=await send('Runtime.evaluate',{returnByValue:true,expression:`[...document.querySelectorAll('#${section} label')].map(e=>e.textContent.trim())`});
+    assert.deepEqual(labelText.result.value,names,'exact visible label/for lookup must exclude populated options');
+  }
   assert.equal(events.filter(e=>e.method==='Runtime.exceptionThrown').length,0,'browser runtime exceptions');
   console.log(JSON.stringify({chrome:version.product,viewer,default:v.initial,whole:v.all,pcb11:v.board,lead:v.lead,bb2:v.bb2,
-    default_rows:v.defaultRows,pcb11_rows:v.boardRows,checks:'native views, lead endpoints, default details, required function, aged case, four labels, zero browser exceptions'},null,2));
+    default_rows:v.defaultRows,pcb11_rows:v.boardRows,checks:'native views, lead endpoints, default details, required function, aged case, four exact visible and accessibility-tree names, zero browser exceptions'},null,2));
 } finally {
   clearTimeout(limit);
   const closed=new Promise(r=>chrome.once('exit',r));

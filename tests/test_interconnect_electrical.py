@@ -106,3 +106,42 @@ def test_ngspice_reserve_discharge_matches_energy_and_cutoff(tmp_path):
         released=.5*c*(data[0,1]**2-end[1]**2)
         delivered=6.03*end[0]
         assert delivered<released*.75 and delivered>released*.65
+
+
+def test_held_rearm_requires_fresh_clock_and_all_clear_inputs(tmp_path):
+    d=model().solve('stop-held-rearm',tmp_path/'held')
+    def interval(col,lo,hi):
+        return d[(d[:,0]>lo)&(d[:,0]<hi),col]
+    assert interval(2,.010,.018).min()>3
+    assert interval(2,.021,.053).max()<.1  # reset recovers with held clock; next edge occurs while GPIO9 is low
+    assert interval(2,.055,.057).min()>3  # released and re-pressed while eligible
+    assert interval(2,.059,.069).max()<.1  # POR asynchronously clears; recovery while held is insufficient
+    assert interval(2,.071,.074).min()>3
+    assert interval(1,.010,.074).min()>7  # energy pole remains physically closed independent of logic
+    assert interval(1,.076,.079).max()<.1
+
+
+def test_lifecycle_trace_samples_settled_levels_and_prior_interval_energy():
+    e=model()
+    _,data=e.lifecycle('held-fresh')
+    event=next(r for r in data if r['time_s']==3)
+    assert event['pi_on']==event['shutdown_low']==event['rail_good']==event['pending']==0
+    assert event['event_clean']==1
+    first=next(i for i,r in enumerate(data) if not r['main_present'])
+    assert data[first]['load_j']==data[first-1]['load_j']==0
+    assert data[first]['cap_v']==data[first-1]['cap_v']
+    assert data[first+1]['load_j']==pytest.approx(6.03*.005)
+    assert data[first+1]['cap_v']<data[first]['cap_v']
+    for row in data:
+        assert row['data_oe']==int(row['pi_if_enable'] and row['rail_good'] and not row['pending'])
+        assert row['shutdown_low']==int(row['pi_on'] and row['pending'])
+
+
+def test_live_esp_pi_good_does_not_override_gpio1_low():
+    e=model()
+    assert 'gpio1-low' in e.LIFECYCLE
+    _,data=e.lifecycle('gpio1-low')
+    for t,want in [(.5,True),(1.5,False),(2.5,True)]:
+        row=next(r for r in data if r['time_s']==t)
+        assert row['esp_present']==row['pi_on']==row['rail_good']==1 and row['pending']==0
+        assert row['pi_if_enable']==row['data_oe']==int(want)

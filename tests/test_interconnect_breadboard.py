@@ -10,7 +10,7 @@ PROJECT = ROOT / "breadboard/interconnect"
 RUN = ROOT / "results/interconnect-schematic/run-09/harness"
 
 
-def audited_archive():
+def audited_archive(omitted_wires=()):
     path = PROJECT / "rover.fzz"
     assert path.is_file(), "editable layout missing"
     with ZipFile(path) as archive:
@@ -31,7 +31,8 @@ def audited_archive():
                 c, = pin.findall("connects/connect")
                 ends.append((c.get("modelIndex"), c.get("connectorId")))
             assert len(ends) == 2
-            join(*ends)
+            if title not in omitted_wires:
+                join(*ends)
             wires[title] = ends
             continue
         part = definitions[mid]
@@ -79,6 +80,8 @@ def test_native_equivalence_to_kicad_and_fixture_isolation():
                 expected[net.get('name')].add(points[name])
     native = set().union(*expected.values())
     assert len(native) >= 552
+    # The continuous RG174 center is one physical conductor across two local KiCad cable labels.
+    expected["RF_BOARD"] |= expected.pop("RF_ANT")
     for net, members in expected.items():
         assert component(graph,next(iter(members))) & native == members, net
     for label in ('BB1','BB2'):
@@ -117,3 +120,40 @@ def test_all_external_connector_contacts_present_even_unpopulated():
         if 'harness' in part['variants'] and part['kind'] in {
                 'connector','module','panel','battery','cable','antenna','motor','servo','thermistor','supercapacitor'}:
             assert all(part['reference']+'.'+pin in points for pin in part['pins']),part['reference']
+
+
+def test_antenna_bias_and_rf_center_through_cable_only_with_both_mates():
+    names, pts, graph, wires=audited_archive()
+    center=['MOD2.SMA.C','J1201.C','J1202.C','W1201.P.C','W1201.J.C','J1203.C','AE1.C']
+    shield=['J1201.S','W1201.P.S','W1201.J.S','AE1.S']
+    assert all(pts[p] in component(graph,pts[center[0]]) for p in center)
+    assert all(pts[p] in component(graph,pts[shield[0]]) for p in shield)
+    assert not component(graph,pts[center[0]]) & {pts[p] for p in shield}
+    index={r['endpoint']:r['net'] for r in csv.DictReader((PROJECT/'pin-index.csv').open())}
+    assert [index[x] for x in ('W1201.P.C','W1201.J.C')]==['RF_BOARD','RF_ANT']
+    for mate in [('J1201.C','J1202.C'),('J1203.C','AE1.C')]:
+        dropped,=[key for key,pair in wires.items() if {names[k] for k in pair}==set(mate)]
+        _,_,disconnected,_=audited_archive({dropped})
+        assert pts['AE1.C'] not in component(disconnected,pts['MOD2.SMA.C'])
+        assert pts['AE1.S'] in component(disconnected,pts['MOD2.SMA.S'])
+        shield_contacts={pin[:-1]+'S' for pin in mate}
+        shield_mate,=[key for key,pair in wires.items() if {names[k] for k in pair}==shield_contacts]
+        _,_,unmated,_=audited_archive({dropped,shield_mate})
+        assert pts['AE1.C'] not in component(unmated,pts['MOD2.SMA.C'])
+        assert pts['AE1.S'] not in component(unmated,pts['MOD2.SMA.S'])
+    _,_,no_wires,_=audited_archive(wires)
+    for a,b in [('SW701.11','SW701.12'),('JP201.1','JP201.2'),('U602.7','U602.10')]:
+        assert pts[b] not in component(no_wires,pts[a])
+
+
+def test_each_scheduled_intra_assembly_conductor_bridges_isolated_lands():
+    names,pts,_,wires=audited_archive()
+    _,_,bare,_=audited_archive(wires)
+    internal={key:pair for key,pair in wires.items()
+              if key.startswith(('cut-','mate-')) and pair[0][0]==pair[1][0]}
+    assert set(internal)=={'cut-102','cut-106','cut-107'}
+    for key,(a,b) in internal.items():
+        assert b not in component(bare,a), (key,names[a],names[b])
+        _,_,installed,_=audited_archive(set(wires)-{key})
+        assert b in component(installed,a),key
+    assert pts['U601.12'] in component(bare,pts['U602.10'])

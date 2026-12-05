@@ -7,12 +7,12 @@
 <header><h1>Solar rover interconnect</h1><p>Editable harness fixture and bounded electrical trials · Stage 045</p></header><main>
 <nav aria-label="Review sections"><button data-tab="layout">Fixture and wiring</button><button data-tab="functions">25 rover functions</button><button data-tab="trials">Electrical trials</button></nav>
 <section class="panel" id="layout"><div class="row"><h2>Harness and bench fixture</h2><a href="native/rover.fzz">Editable Fritzing project</a><a href="native/rover_breadboard.svg">Full native SVG</a></div>
-<div class="controls"><label for="assembly">Assembly or breadboard<select id="assembly"></select></label><label for="wire">Individual connection<select id="wire"></select></label></div>
+<div class="controls"><div><label for="assembly">Assembly or breadboard</label><select id="assembly"></select></div><div><label for="wire">Individual connection</label><select id="wire"></select></div></div>
 <div id="canvas">__NATIVE_SVG__</div><p id="info"></p><div class="scroll" id="terminals"></div></section>
-<section class="panel" id="functions" hidden><h2>Rover function and circuit index</h2><label for="function">Required function<select id="function"></select></label><div id="functionInfo"></div></section>
+<section class="panel" id="functions" hidden><h2>Rover function and circuit index</h2><div><label for="function">Required function</label><select id="function"></select></div><div id="functionInfo"></div></section>
 <section class="panel" id="trials" hidden><div class="row"><h2>Electrical trial results</h2><a href="cases.json">Machine-readable cases</a><a href="manifest.json">Run manifest</a></div>
-<img class="plot" src="electrical-results.png" alt="Four recorded simulation panels covering Pi supply, eFuse inrush, reserve cutoff and lifecycle states.">
-<div class="controls"><label for="case">Trial<select id="case"></select></label></div><div id="caseInfo"></div></section>
+<img id="trialPlot" class="plot" src="electrical-results.png" alt="Four recorded simulation panels covering Pi supply, eFuse inrush, reserve cutoff and lifecycle states.">
+<div class="controls"><div><label for="case">Trial</label><select id="case"></select></div></div><div id="caseInfo"></div></section>
 </main><script id="data" type="application/json">__REVIEW_DATA__</script><script>
 const d=JSON.parse(document.getElementById('data').textContent)
 const by=id=>document.getElementById(id)
@@ -70,7 +70,7 @@ function draw(){
  if(g==='BB1'||g==='BB2'||e?.type==='fixture'){
  const rows=d.edges.filter(x=>x.type==='fixture'&&(e?x.id===e.id:[owner(x.a),owner(x.b)].includes(g)))
  table(out,['Fixture lead','Endpoint A','Endpoint B','Signal'],rows.map(x=>[x.id,x.a,x.b,x.net]))
- } else if(g!=='all'&&!e) table(out,['KiCad endpoint','Pin label','Net','Component','Source sheet'],d.pins.filter(p=>p.assembly===g).map(p=>[p.endpoint,p.pin_label,p.net,p.mpn,p.native_sheet]))
+ } else if(g!=='all'&&!e) table(out,['KiCad endpoint','Pin label','KiCad net','Local conductor','Component','Source sheet'],d.pins.filter(p=>p.assembly===g).map(p=>[p.endpoint,p.pin_label,p.net,p.bench_island,p.mpn,p.native_sheet]))
  if(e&&e.type!=='fixture')paragraph(out,'The native drawing records the named endpoints. Dedicated power and return conductors stay off both solderless boards.')
 }
 by('assembly').onchange=changeGroup;by('wire').onchange=draw
@@ -88,6 +88,9 @@ by('function').onchange=functions
 for(const family of ['lifecycle','analog','qualification'])for(const name of Object.keys(d.cases[family]))option(by('case'),family+'/'+name,family+' · '+name)
 function caseInfo(){
  const [f,name]=by('case').value.split('/'),v=d.cases[f][name],out=by('caseInfo');clear(out)
+ const stop=name==='stop-held-rearm'
+ by('trialPlot').src=stop?'stop-rearm.png':'electrical-results.png'
+ by('trialPlot').alt=stop?'Actual ngspice trace of the physical energy pole, independent clear inputs, rearm clock and actuator permission.':'Recorded simulation panels for supply, inrush, reserve and lifecycle.'
  if(f==='analog'){
  link(out,'Ngspice deck','analog/'+name+'/case.cir');link(out,'Raw vectors','analog/'+name+'/trace.dat');link(out,'Native console','analog/'+name+'/stdout.txt')
  table(out,['Vector','Minimum','Maximum','Final'],v.columns.map((k,i)=>[k,...['minimum','maximum','final'].map(m=>Number(v[m][i]).toPrecision(5))]))

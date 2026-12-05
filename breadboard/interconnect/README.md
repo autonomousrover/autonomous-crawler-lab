@@ -18,3 +18,17 @@ Open **rover.fzz** with Fritzing. The editable breadboard view includes the harn
 Alan Smith's **Half breadboard**, version 4, Fritzing parts collection 0.9.6~unreleased-1, supplies the connector locations, separate buses and stock board artwork. The two unmodified reference files are in `library/`. The installed Fritzing library resolves that standard module by its original module ID. All project-specific graphics and part definitions are original Autonomous Crawler Lab engineering illustrations, licensed CC BY-SA 3.0. They reference the public design documents and candidate pinouts credited per component in the canonical model. Fritzing application code uses GPLv3. [Fritzing parts](https://github.com/fritzing/fritzing-parts) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
 [ESP v1.1 header layout](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) · [SparkFun GNSS interfaces](https://docs.sparkfun.com/SparkFun_u-blox_MAX-M10S/hardware_overview/) · [Raspberry Pi GPIO numbering](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio-and-the-40-pin-header) · [all 25 design functions](../../research/sources/interconnect-2026-12-04/required-interface-checklist.md)
+
+## Passive cable and removable on-board links
+
+The factory W1201 RG174 center runs continuously from W1201.P.C to W1201.J.C for RF and active-antenna DC bias. Both supplied end contacts share that conductor. The source schematic labels its two ports RF_BOARD and RF_ANT. Fritzing retains both KiCad labels and identifies their common local conductor as **W1201 continuous coax center**. The shield has its own independent path. Unmating either SMA opens the path to the antenna. RF impedance, attenuation and actual bias delivery remain physical checks.
+
+The Fritzing index identifies the **local conductor before fitting wires** separately from the installed KiCad net. On the unbuilt custom power boards, three same-assembly rows in the accepted [20 AWG construction schedule](../../configs/interconnect/construction.json) require insulated lands with no parallel copper between them. This is the bench construction contract.
+
+| Native wire | Unlinked board lands | Fitted connection |
+|---|---|---|
+| cut-102, PCB1 | U201.25 on the SYS distribution side and F1103.1 on the isolated reserve fuse input | 125 mm, SYS feed to reserve, 3 A study allocation |
+| cut-106, PCB5 | U602.7 converter output and R801.1 isolated compute shunt input | 70 mm, held compute feed, 3 A |
+| cut-107, PCB5 | U802.8 isolated eFuse/Pi PWR IN return and U602.10 converter power return | 70 mm, compute return, 3 A |
+
+The dedicated wire to J1303.5 lands at U802.8 on the compute-return side. U601.12, U602.10 and the exposed reference lands U804.4, U901.4 and U1005.7 are on the source/reference side in the bare PCB5 fixture. Tests start with all wires and mates removed, then fit one bridge at a time. They enumerate every same-assembly cut and mate to detect a newly introduced bypass. Other external ground connections can affect current sharing in the assembled rover. Routed copper, sense traces, plane layout and actual return currents remain to be qualified before building a real board.

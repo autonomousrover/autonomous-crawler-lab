@@ -134,7 +134,7 @@ def run(out):
         if metrics['end']!=finer['end'] or metrics['energy_error_j']>=.02 or finer['energy_error_j']>=.02:
             raise ValueError(f'{name} state or conservation disagreement')
         metrics['events']={key:[r['time_s'] for i,r in enumerate(data) if r[key] and (not i or not data[i-1][key])]
-                           for key in ['pi_on','pending','clean','timeout','shutdown_low']}
+                           for key in ['pi_on','pending','event_clean','event_timeout','event_uvlo','shutdown_low']}
         metrics['cut_time_s']=next((r['time_s'] for i,r in enumerate(data) if i and not r['pi_on'] and data[i-1]['pi_on']),None)
         outcomes[name]=metrics
         timelines[name]=data
@@ -170,6 +170,19 @@ def run(out):
         if ax is not axes[1,1]:ax.legend(fontsize=8)
     fig.suptitle('Solar rover fixture | bounded electrical trials',fontsize=16)
     fig.savefig(out/'electrical-results.png',dpi=155)
+    plt.close(fig)
+    stop=frames['stop-held-rearm']
+    fig,ax=plt.subplots(figsize=(10,5),layout='constrained')
+    signals=[(2,'Actuator Q',3.3),(8,'Rearm clock',3.3),(9,'Async clear',3.3),(3,'ESP enable',3.3),
+             (6,'GPIO9 permission',3.3),(7,'AON POR healthy',3.3),(1,'ESC energy pole',7.4)]
+    for i,(col,label,scale) in enumerate(signals):
+        ax.plot(stop[:,0]*1000,i+.60*stop[:,col]/scale,lw=1.65)
+    ax.set(yticks=range(len(signals)),yticklabels=[label for _,label,_ in signals],xlabel='Time (ms)',
+           title='Manual rearm held through reset and permission recovery')
+    ax.grid(axis='y',alpha=.22)
+    ax.text(.01,-.17,'Each digital trace rises from 0 to 3.3 V; the separate ESC supply rises from 0 to 7.38 V.',
+            transform=ax.transAxes,fontsize=9)
+    fig.savefig(out/'stop-rearm.png',dpi=155)
     plt.close(fig)
     # The native SVG is embedded literally for direct offline browsing. Every control uses the same exported geometries.
     model,parts,groups,edges=bb.plan()
