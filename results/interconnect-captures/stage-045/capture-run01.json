@@ -1,0 +1,52 @@
+{
+  "source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "378b4256209b683c7d5c5be535a663271c296554",
+    "path": "results/rover-breadboard/run-01/review.html",
+    "sha256": "2f41f38b0e5e2263da22ee3d041947bb277604561effb6bd62d721f08391cd08"
+  },
+  "method": "browser-screenshot",
+  "tool": {
+    "name": "CUA in-app browser capture",
+    "version": null,
+    "unknown_reason": "The capture API does not expose browser engine or API version."
+  },
+  "captures": [
+    {
+      "path": "bb1-default.jpg",
+      "captured_at": "2026-12-05T03:28:41.044Z",
+      "context": "Default BB1 selected; broken draw handler leaves whole-system view."
+    },
+    {
+      "path": "electrical-aged-run01.jpg",
+      "captured_at": "2026-12-05T03:29:32.863Z",
+      "context": "Electrical trials with analog/reserve-aged selected; full page."
+    },
+    {
+      "path": "held-function-run01.jpg",
+      "captured_at": "2026-12-05T03:29:40.724Z",
+      "context": "25-function index, held Pi lifecycle control supply selected; full page."
+    }
+  ],
+  "observed_defect": "draw throws TypeError reading style on undefined; assembly selector changes but SVG viewBox remains whole-system. Default function/trial detail initialization is also interrupted. Label association for Assembly or breadboard is absent to Playwright getByLabel.",
+  "console": "browser-errors-run01.json",
+  "artifacts": [
+    {
+      "path": "bb1-default.jpg",
+      "sha256": "535502e2ca090fcdbb39ab84f05ca54335fd6d2c4a77e11a528120868392b0df"
+    },
+    {
+      "path": "browser-errors-run01.json",
+      "sha256": "f532e4f72767d17e1d7cbe9fcded5de8662ac9f282f1b9c155ba30996a8f1661"
+    },
+    {
+      "path": "electrical-aged-run01.jpg",
+      "sha256": "51ae007ca44164779b1f3720546fcb9fa323ca66d71995a933888fa0b977c11a"
+    },
+    {
+      "path": "held-function-run01.jpg",
+      "sha256": "98ddd18d3cfdd31519a2d511d5c5d5ec0d7c6d933cdbc11a7bb0035ae14466a7"
+    }
+  ],
+  "status": "Retained failed-view inspection; not the final accepted layout screenshot."
+}
