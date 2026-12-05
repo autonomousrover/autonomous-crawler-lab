@@ -41,3 +41,26 @@ class StudyView(unittest.TestCase):
             for name in z.namelist():
                 self.assertEqual(z.read(name),blob('1bad75fd1d3c325ec945092d500d7b6dd06c1e3c','pcb/interconnect/'+name))
             self.assertFalse(any(n.endswith('.kicad_pcb') for n in z.namelist()))
+
+    def test_wire_note_agrees_with_frozen_orders_and_vendor_comparison(self):
+        def read(asset):
+            return json.loads(Path(self.data['assets'][asset]['source']).read_bytes())
+        note=read('market/wire-purchase-and-crimp-fit.json')
+        purchase=note['purchase']
+        for variant,count in [('carrier',157),('harness',154)]:
+            items=read(f'board/{variant}/order-5.json')['procurement']['items']
+            self.assertEqual(len(items),count)
+            wire=items[purchase['part']]
+            self.assertEqual(wire['required_quantity'],purchase[variant]['required_mm'])
+            self.assertEqual(wire['order_multiple'],purchase['spool_mm'])
+            self.assertEqual(wire['purchased_quantity'],purchase['spool_mm']*purchase[variant]['spools'])
+            self.assertEqual(wire['extended_material_cost_usd'],purchase[variant]['purchase_usd'])
+        saved=purchase['harness']['purchase_usd']-purchase['carrier']['purchase_usd']
+        offer=read('board/comparison.json')['fabricators']['5']['JLCPCB']
+        delta=offer['carrier_minus_harness_if_offer_applies_usd']
+        self.assertEqual(purchase['jlc_carrier_minus_harness_usd'],delta)
+        self.assertAlmostEqual(purchase['avoided_purchase_usd'],saved)
+        self.assertAlmostEqual(purchase['jlc_stocked_carrier_minus_harness_usd'],saved+delta)
+        wire=note['wire']
+        self.assertEqual(wire['nominal_insulation_od_in'],note['tool']['insulation_od_in'][0])
+        self.assertAlmostEqual(wire['nominal_insulation_od_in']-wire['tolerance_in'],.054)

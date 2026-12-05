@@ -79,8 +79,12 @@ try {
       const image=id=>until(()=>get(id).complete&&get(id).naturalWidth>0,'missing '+id);
       check(has('totals','1,235.12')&&has('delta','61.28'),'initial estimate');
       await pick('fleet','5');await pick('vendor','JLCPCB');check(has('delta','carrier saves $36.13'),'conditional lot');
+      const crossover=id=>['63.175 m','58.775 m','30.48 m','$74.85','$36.13','$38.72','on hand'].every(s=>get(id)?.innerText.includes(s));
+      check(crossover('comparisonWire'),'comparison missing wire-spool dependency');
       await pick('vendor','AISLER');check(has('totals','Unquoted'),'unknown estimate');
       await panel(1);await pick('lot','5');check(has('vendors','96.16'),'supplier fleet');
+      check(crossover('sourcingWire'),'sourcing missing wire-spool dependency');
+      check(has('fit','0.056 ± 0.002 in')&&has('fit','0.056–0.073 in')&&has('fit','crimp retention'),'wire fit qualification');
       await panel(2);await image('circuit');check(get('sheet').length===20,'sheet index');
       await pick('design','carrier');await pick('sheet','schematic/carrier/svg/rover-carrier-Solar charger.svg');await image('circuit');check(get('circuit').alt.includes('Solar charger'),'sheet');
       await panel(3);const child=()=>get('fixture').contentDocument;

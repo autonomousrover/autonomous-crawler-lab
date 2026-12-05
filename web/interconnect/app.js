@@ -45,6 +45,7 @@ function fail(e){set('status','Unable to load the selected record. Reload to ret
 function action(fn){return ()=>Promise.resolve().then(fn).catch(fail)}
 function compare(){
   const n=val('fleet'),vendor=val('vendor'),offer=comparison.fabricators[n][vendor];
+  by('comparisonWire').hidden=n!=='5';
   const pair=comparison.paired_carrier_minus_harness[n],totals=empty('totals');
   const price=offer.whole_carrier_material_if_offer_applies_usd;
   const rangeRows=[],replacement=[];
@@ -72,6 +73,7 @@ function compare(){
   set('large','The D-sub carries '+large.assignments.length+' contacts on '+large.unique_nets+' nets with '+large.spare_contacts.length+' spares. Pairs and hoods cost '+usd(order.large_pair_and_hoods_usd)+' versus '+usd(order.fourteen_microfit_lots_usd)+' for modular pairs in this fleet. Added mass is '+bounds(large.delta_mass_g)+' g per rover. Fanout, 92 solder cups, hood fit, aggregate current and serviceability limit this partial connector screen. Force, CSI and RF connections remain external.');
 }
 function suppliers(){
+  by('sourcingWire').hidden=val('lot')!=='5';
   const box=empty('vendors');
   for(const [name,r] of Object.entries(comparison.fabricators[val('lot')])){
     const card=node(box,'article');
@@ -81,6 +83,17 @@ function suppliers(){
     node(card,'small',r.observation.lead_time);
     node(card,'p','Whole carrier fleet · '+usd(r.whole_carrier_material_if_offer_applies_usd));
   }
+}
+function wireNote(note){
+  const p=note.purchase;
+  const length=x=>fmt(x.required_mm/1000,3)+' m';
+  const text='For five rovers the harness needs '+length(p.harness)+' of '+p.part+' ('+p.harness.spools+' spools of '+fmt(p.spool_mm/1000)+' m). The carrier needs '+length(p.carrier)+' ('+p.carrier.spools+' spools). Avoiding one '+usd(p.avoided_purchase_usd)+' spool drives the '+usd(-p.jlc_carrier_minus_harness_usd)+' saving under the JLCPCB offer. With enough wire on hand for either fleet, the JLCPCB carrier costs '+usd(p.jlc_stocked_carrier_minus_harness_usd)+' more in additional cash, holding other purchases fixed.';
+  set('comparisonWire',text);
+  set('sourcingWire',text);
+  set('fit','Alpha '+note.wire.mpn+' insulation measures '+fmt(note.wire.nominal_insulation_od_in,3)+' ± '+fmt(note.wire.tolerance_in,3)+' in by specification. Molex lists '+note.tool.insulation_od_in.map(x=>fmt(x,3)).join('–')+' in for tool '+note.tool.tool+' and terminals '+note.tool.terminals.join(' and ')+'. '+note.qualification.gate);
+  link(by('fitLinks'),'Alpha Wire construction',note.wire.source);
+  link(by('fitLinks'),'Molex tooling specification',note.tool.source);
+  link(by('fitLinks'),'Wire purchase & fit record',url('market/wire-purchase-and-crimp-fit.json'));
 }
 function sheets(){
   const v=val('design'),prefix='schematic/'+v+'/svg/rover-'+v;
@@ -237,7 +250,8 @@ function navigate(){
 }
 async function start(){
   data=await (await get('display.json')).json();
-  const [cost,requirements,board]=await Promise.all(['board/comparison.json','config/requirements.json','board/review/native-board.json'].map(json));
+  const [cost,requirements,board,wire]=await Promise.all(['board/comparison.json','config/requirements.json','board/review/native-board.json','market/wire-purchase-and-crimp-fit.json'].map(json));
+  wireNote(wire);
   comparison=cost;
   for(const key of Object.keys(cost.fabricators['1']))by('vendor').add(new Option(key,key,false,key==='OSH Park'));
   for(const img of document.querySelectorAll('[data-art]'))img.src=url(img.dataset.art);

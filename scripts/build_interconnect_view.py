@@ -73,6 +73,10 @@ def derive():
             files[key]=raw
             assets[key]=dict(commit=commit,source=folder+'/'+name,url='../../'+folder+'/'+name,sha256=digest(raw))
     cases=json.loads(files['fixture/cases.json'])
+    note='wire-purchase-and-crimp-fit.json'
+    path=GROUPS['market'][1]+'/'+note
+    commit='f045c7cf46878b6ff913170f7524585a27d9e947'
+    assets['market/'+note]=dict(commit=commit,source=path,url='../../'+path,sha256=digest(blob(commit,path)))
     def seconds(case):
         trial=cases['lifecycle'][case]
         return trial['cut_time_s']-trial['events']['pending'][0]
