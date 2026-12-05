@@ -335,8 +335,6 @@ def inspect(u):
             if v>EPS:failures.append(dict(id=k,volume_mm3=v))
         checks.append(dict(name=sweep['name'],obstacles=failures))
     net={k:dict(volume_mm3=float(p.volume),com_mm=list(p.center()),bounds_mm=bb[k]) for k,p in shapes.items()}
-    assembly=b.Compound(children=list(shapes.values()))
-    assembly.label=u['id']
     bearings=test_bearings(u,shapes)
     probes={k:native(p) for k,p in u.get('service_tools',{}).items()}
     motions=check_motions(u,dict(shapes,**probes),dict(bb,**{k:bounds(v) for k,v in u.get('service_tools',{}).items()}))
@@ -348,6 +346,9 @@ def inspect(u):
                 fasteners_pass=all(m['pass_engagement'] for m in u['mounts']),
                 bounds_mm=envelope(u),service_bounds_mm=envelope(u,True),
                 physical_acceptance=False,limitations=u['limitations'])
+    # Delay hierarchy attachment until all solid translations finish.
+    assembly=b.Compound(children=list(shapes.values()))
+    assembly.label=u['id']
     return dict(shapes=shapes,assembly=assembly,report=report)
 
 
@@ -965,7 +966,7 @@ def crosswalk(baseline,units):
         ref=item['reference']
         if ref in out:raise ValueError("duplicate "+ref)
         parent=item.get('included_in')
-        instances=placed[ref]
+        instances=sorted(placed[ref])
         status='unresolved'
         if instances:status='native'
         elif parent:status='included-child'
@@ -1164,10 +1165,10 @@ def special_layout(u,fp):
                 capacity_pass=not faults,thermal_qualified=False,routed=False)
 
 
-def bearing(u, name, moving, anchor, direction, probe=.05):
+def bearing(u, name, moving, anchor, direction, probe=.05, max_gap=1e-6):
     """Require a named stop to oppose a small outward translation."""
     u.setdefault('bearings',[]).append(dict(name=name, moving=moving, anchor=anchor,
-                                           direction=list(direction),probe_mm=probe))
+                                           direction=list(direction),probe_mm=probe,max_gap_mm=max_gap))
 
 
 def test_bearings(u, shapes):
@@ -1183,7 +1184,7 @@ def test_bearings(u, shapes):
             gap=float(shapes[a].distance_to(shapes[b]))
             penetration=intersection(shapes[a].translate(tuple(v)),shapes[b])
             record.update(gap_mm=gap,obstruction_volume_mm3=penetration)
-            record['pass']=gap<=1e-6 and penetration>EPS
+            record['pass']=gap<=spec.get('max_gap_mm',1e-6) and penetration>EPS
         results.append(record)
     return results
 
@@ -1228,6 +1229,7 @@ def check_motions(u, shapes, bb):
         candidates=0
         for key in moving:
             if key not in shapes: continue
+            shifted_cache={0:shapes[key]}
             border=bb[key]
             sweep=[[x+min(d,0) for x,d in zip(border[0],travel)],[x+max(d,0) for x,d in zip(border[1],travel)]]
             for obstacle,static in shapes.items():
@@ -1238,7 +1240,9 @@ def check_motions(u, shapes, bb):
                     start=shapes[key] & static
                 for index,delta in enumerate(offsets):
                     if not intersects(shifted(border,delta),bb[obstacle]):continue
-                    common=shapes[key].translate(tuple(delta)) & static
+                    if index not in shifted_cache:
+                        shifted_cache[index]=shapes[key].translate(tuple(delta))
+                    common=shifted_cache[index] & static
                     if common is None or common.volume<=EPS:continue
                     outside=float(common.volume)
                     if start is not None and index<n:
@@ -1282,7 +1286,7 @@ def projected_plan(u, mesh):
     return ''.join(out)+'</svg>'
 
 
-def thermistor_pod(u,ref,x,face,z,target,ends):
+def thermistor_pod(u,ref,x,face,z,target,ends,measured=None):
     """103AT-2 tip toward +Y. A keyed sleeve is captured behind a throat.
 
     Insert the thermistor through the face, feed leads through the paired
@@ -1291,26 +1295,32 @@ def thermistor_pod(u,ref,x,face,z,target,ends):
     """
     base=u['instances'][u['id']+'-tray']
     bx,by,_=base['xyz']
-    body=add(u,ref,[x-1.85,face-4,z],[3.7,4,2.4],reference=ref,
+    width,length,thickness=dims=measured or [3.7,4,2.4]
+    if not (3.44<width<=3.7 and 0<length<=4 and .9<thickness<=2.4):
+        raise ValueError("Sensor geometry outside this pocket/lead-channel design, redesign required")
+    drop=(2.4-thickness)/2
+    body=add(u,ref,[x-width/2,face-length,z+drop],dims,reference=ref,
              source="Semitec 103AT-2 Fig. 2, head maximum, total 17 ±1.5, pitch 2.54 ±.25",
-             supplier_nominal_mm=None,supplier_max_mm=[3.7,4,2.4],
+             supplier_nominal_mm=None,supplier_min_mm=None,supplier_max_mm=[3.7,4,2.4],
+             head_basis='custom fit input' if measured else 'supplier maxima',
+             solder_from_head_min_mm=14-length,lead_trim_mm=0,lead_bend=False,
              lead_pitch_mm=2.54,lead_pitch_tolerance_mm=.25,axial_overall_mm=[15.5,17,18.5])
     before=set(u['instances'])-{ref}
     name=ref+'-pod'
     pod=add(u,name,[x-4,face-24,z-2],[8,23.75,6.4],role='printed',
-            cuts=[primitive([2.15,19,2],[3.7,5.1,2.4])],
+            cuts=[primitive([4-width/2,19,2+drop],[width,5.1,thickness])],
             union=[primitive([8,1,3.4],[8.5,8,3])])
     # Recessed nose: only thermistor body touches pack wrap or cell.
-    back=add(u,ref+'-backing',[x-1.85,face-5,z],[3.7,1,2.4],role='padding',cuts=[],
-             source="fitted resilient dielectric backing, 1 mm installed, face sized to actual head")
+    back=add(u,ref+'-backing',[x-width/2,face-5,z+drop],[width,5-length,thickness],role='padding',cuts=[],
+             source="fitted resilient dielectric backing, 5 mm minus head length, face sized to actual head")
     lid=add(u,ref+'-cap',[x-4,face-24,z+4.4],[16.5,11,2],role='printed',union=[],holes=[[12.5,5,3.6]])
     for i,dx in enumerate([-1.27,1.27]):
         a=4+dx
         # First 9.5 mm includes resin. Preserve the full 18.5 mm lead tip envelope.
         pod['cuts'].append(primitive([a-.525,9,2.675],[1.05,10.1,1.05]))
-        back['cuts'].append(primitive([1.85+dx-.45,-.1,.75],[.9,1.2,.9]))
+        back['cuts'].append(primitive([width/2+dx-.50,-.1,thickness/2-.5],[1.0,5.2-length,1.0]))
         stem=ref+'-stem'+str(i)
-        add(u,stem,[x+dx-.35,face-9.5,z+.85],[.7,5.5,.7],parent=ref)
+        add(u,stem,[x+dx-.35,face-9.5,z+.85],[.7,9.5-length,.7],parent=ref)
         wire=ref+'-lead'+str(i)
         add(u,wire,[x+dx-.25,face-18.5,z+.95],[.5,9,.5],parent=ref)
         # The soldered and insulated sleeve is wider than the cable throat.
@@ -1326,7 +1336,7 @@ def thermistor_pod(u,ref,x,face,z,target,ends):
         bearing(u,splice+' throat',splice,name,[0,-1,0])
         bearing(u,splice+' cap',splice,lid['id'],[0,0,1])
     xx,yy=x+8.5,face-19
-    pod['cuts'].append(round_at(12.5,5,3.3,3.6,3.2))
+    pod['cuts'].append(round_at(12.5,5,3.3,2.6,3.2))
     base.setdefault('union',[]).append(primitive([xx-4-bx,yy-4-by,0],[8,by-(yy-4)+1,3]))
     s,n=tower(u,ref+'-pod-lock',xx,yy,z+1.4,z+6.4)
     bearing(u,ref+' sensing face',ref,target,[0,1,0])
@@ -1334,25 +1344,26 @@ def thermistor_pod(u,ref,x,face,z,target,ends):
     bearing(u,ref+' closed back',back['id'],name,[0,-1,0])
     for axis,d in [('left',[-1,0,0]),('right',[1,0,0]),('roof',[0,0,1]),('floor',[0,0,-1])]:
         bearing(u,ref+' '+axis,ref,name,d)
+    bearing(u,ref+' keeper travel stop',name,s,[0,-1,0],probe=.15,max_gap=.10)
     bearing(u,ref+' pod seat',name,base['id'],[0,0,-1])
     bearing(u,ref+' pod clamp',name,lid['id'],[0,0,1])
     bearing(u,ref+' cap lock',lid['id'],s,[0,0,1])
     attach_ends(u,ends,lambda pin,i:([x+(-1 if i==0 else 1)*1.27,face-24,z+1.2],[0,-1,0]))
     for e in u['endpoints']:
         if e['pin'].startswith(ref+'.'):
-            e.update(internal_cut_allowance_mm=8.5,
-                     allowance_basis="cable exit to shortest lead tip, allow extra overlap in integrated cut")
+            e.update(internal_cut_allowance_mm=10,
+                     allowance_basis="cable exit to start of insulated splice, 1.5 mm overlap with shortest lead")
     moving=[k for k in u['instances'] if k not in before and k not in (s,n)]
     motion(u,ref+' pod withdrawal',moving,[0,-28,0],[s])
-    u['limitations'].append(ref+" uses a fitted head socket and compliant backing. Gauge actual body, pitch, lead coating, splice OD and throat. Verify strain transfer, contact pressure, sensing response and electrical insulation. Pod withdrawal assumes cable slack and released screw.")
+    u['limitations'].append(ref+" uses a fitted head socket and compliant backing. Gauge actual head/lead profile, minimum body unresolved. Finish pod retaining hole to 2.6 mm, nominal radial play 0.05. Preload must survive that play. Refit head pocket and backing to delivered dimensions. Verify actual pitch, coating, splice OD and throat. Verify strain transfer, contact pressure, sensing response and electrical insulation. Pod withdrawal assumes cable slack and released screw.")
 
 
-def pad_sensor(u,ref,x,ends):
+def pad_sensor(u,ref,x,ends,measured=None):
     z=13.5
     pad=u['instances']['left-pad']
     pad.setdefault('cuts',[]).append(primitive([x-9.25,-.1,z-7.25],[8.5,2.2,6.9]))
     u['instances']['battery-tray']['cuts'].append(primitive([x-4.25,-.1,z-2.25],[8.5,3.2,6.9]))
-    thermistor_pod(u,ref,x,5,z,'BT1',ends)
+    thermistor_pod(u,ref,x,5,z,'BT1',ends,measured)
 
 
 def regulator(u):
@@ -1398,7 +1409,7 @@ def regulator(u):
         header['holes'].append([dx-4.445,dy,1.0])
         u['instances']['PCB6']['holes'].append([cx,cy,1.1])
         pin=add(u,'U706-terminal'+str(i),[cx-.32,cy-.32,z-3],[.64,.64,11.54],parent='U706')
-        terminals.append(dict(name=name,pin=pin['id'],xy_mm=[cx,cy],bore_mm=1.1,land_diameter_mm=1.9,
+        terminals.append(dict(name=name,net=['NC','SYS_LOGIC','GND','GND','5V_AON'][i],pin=pin['id'],xy_mm=[cx,cy],bore_mm=1.1,land_diameter_mm=1.9,
                               circuit='unconnected enable' if i==0 else 'route '+name+' to PCB6 copper'))
     u['regulator_landing']=dict(terminals=terminals,header='Pololu 965 supplied with 2850',
                                   pitch_mm=2.54,first_offset_mm=[5.715,1.27],
@@ -1467,7 +1478,9 @@ def microfit(name,second,group,ends):
     """43025-0400 × 43020-0400, drawing axial datums and fitted cable-end saddles."""
     L=24.77
     W=22
-    depth=7.2  # fitted thickness pending supplied section verification
+    depth=6.86  # 2003 front-face nominal used at rear band, gauge required
+    plug_depth=6.85
+    dz=(depth-plug_depth)/2
     width=6.85
     u=carrier(name,group,L,W)
     base=u['instances'][name+'-tray']
@@ -1477,13 +1490,13 @@ def microfit(name,second,group,ends):
     cut=L-16.89
     rec=add(u,name,[0,y,z],[cut,width,depth],reference=name,role='connector',union=[],
             source="Molex 430250000-SD, 14 mm axial, 6.85 datum A, section and posts approximate",
-            supplier_nominal_mm=[14,6.85,None],supplier_width_bounds_mm=[6.60,7.20])
-    plug=add(u,second,[cut,y,z],[16.89,width,depth],reference=second,role='connector',cuts=[],
+            supplier_nominal_mm=[14,6.85,6.86],supplier_width_bounds_mm=[6.60,7.20])
+    plug=add(u,second,[cut,y,z+dz],[16.89,width,plug_depth],reference=second,role='connector',cuts=[],
              source="SDA-43020 family G4, 16.89 mm reference length, datum A 6.85, section approximate",
-             supplier_axial_ref_mm=16.89,supplier_nominal_mm=[None,6.85,None])
-    for dy,dz in itertools.product([-1.5,1.5],repeat=2):
-        rec['union'].append(primitive([cut,width/2+dy-1.05,depth/2+dz-1.05],[14-cut,2.1,2.1]))
-        plug['cuts'].append(primitive([-.1,width/2+dy-1.1,depth/2+dz-1.1],[14-cut+.2,2.2,2.2]))
+             supplier_axial_ref_mm=16.89,supplier_nominal_mm=[None,6.85,6.85])
+    for dy,oz in itertools.product([-1.5,1.5],repeat=2):
+        rec['union'].append(primitive([cut,width/2+dy-1.05,depth/2+oz-1.05],[14-cut,2.1,2.1]))
+        plug['cuts'].append(primitive([-.1,width/2+dy-1.1,plug_depth/2+oz-1.1],[14-cut+.2,2.2,2.2]))
     for rev,key in enumerate((name,second)):
         def pin(p,i):
             col=int(p.split('.')[1])-1
@@ -1492,9 +1505,10 @@ def microfit(name,second,group,ends):
     # One removable yoke with two bearing lands. Leave the middle open
     # around ears and latch, which are explicitly separate clearance proxies.
     cap,s=bridge(u,name+'-clip',L/2,8,W,z+depth+6)
-    cap['union']=[primitive([-(L/2-4),cy+7,0],[L,4,3])]
+    cap['union']=[primitive([-(L/2-4),cy+5,0],[L,8,3])]
     removable=[cap['id'],*s]
-    for i,(ref,x) in enumerate([(name,0),(second,L-2.0)]):
+    for i,(ref,x) in enumerate([(name,1),(second,L-3.0)]):
+        offset=i*dz
         # 2-mm axial band at the housing cable face. Interchangeable pads
         # are cut to the measured local section rather than the free envelope.
         tag=ref+'-seat'
@@ -1503,16 +1517,18 @@ def microfit(name,second,group,ends):
                               primitive([stopx+9,2+y,3],[2,width,6.7])])
         for side,low in enumerate([y-2,y+width+1]):
             base['union'].append(primitive([x+9,2+low,8],[2,1,4]))
-        cap['union'].append(primitive([x-cap['xyz'][0],cy+7,-5],[2,4,5]))
+        for yy in (cy-3.3,cy+2.2):
+            cap['union'].append(primitive([x-cap['xyz'][0],yy+9,-5],[2,1.1,5]))
         for key,p,d,v in [
-            ("top",[x,cy-2,z+depth],[2,4,1],[0,0,1]),
-            ("base",[x,y,z-1],[2,width,1],[0,0,-1]),
+            ("top",[x,cy-3.3,z+depth-offset],[2,1.1,1+offset],[0,0,1]),
+            ("top-r",[x,cy+2.2,z+depth-offset],[2,1.1,1+offset],[0,0,1]),
+            ("base",[x,y,z-1],[2,width,1+offset],[0,0,-1]),
             ("side0",[x,y-1,z],[2,1,3],[0,-1,0]),
             ("side1",[x,y+width,z],[2,1,3],[0,1,0])]:
             pad=add(u,tag+key,p,d,role='padding',source='fitted liner, 1 mm installed thickness at housing cable-end band')
             bearing(u,ref+' '+key,ref,pad['id'],v)
-            bearing(u,ref+' '+key+' backing',pad['id'],cap['id'] if key=='top' else base['id'],v)
-            if key=='top':removable.append(pad['id'])
+            bearing(u,ref+' '+key+' backing',pad['id'],cap['id'] if key.startswith('top') else base['id'],v)
+            if key.startswith('top'):removable.append(pad['id'])
         bearing(u,ref+' end',ref,base['id'],[-1 if i==0 else 1,0,0])
     bearing(u,'housing shoulders',name,second,[1,0,0])
     # Outside the saddle bands, reserve an 18 mm span and a further
@@ -1524,7 +1540,7 @@ def microfit(name,second,group,ends):
             source='panel ear clearance reservation, uncompressed span unresolved')
         moving.append(key)
     key=name+'-latch'
-    add(u,key,[2.1,cy-1.8,z+depth],[11,3.6,4],parent=name,role='connector',
+    add(u,key,[0,cy-1.8,z+depth],[14,3.6,4],parent=name,role='connector',
         source="latch clearance reservation")
     moving.append(key)
     motion(u,'remove yoke',[k for k in removable if k not in s],[0,0,25],s)
@@ -1533,7 +1549,9 @@ def microfit(name,second,group,ends):
            'unlatch and separate pair in air after 26 mm lift')
     u['connector_datums']=dict(mated_length_mm=L,receptacle_length_mm=14,plug_reference_length_mm=16.89,
         derived_insertion_mm=14-cut,exits_x_mm=[0,L],section_assumption_mm=[width,depth],
-        ear_reservation_span_mm=18,ear_maximum_mm=None,backing_band_axial_mm=2,liner_mm=1)
+        ear_reservation_span_mm=18,ear_maximum_mm=None,backing_band_axial_mm=2,lip_setback_mm=1,liner_mm=1,
+        old_leaflet_face_heights_mm=[6.86,6.85],old_leaflet_plug_axial_mm=16.9,
+        rear_section_basis="Fit saddle 1–3 mm in from cable ends. 2003 nominal face heights assumed at these bands. Forked upper pads leave the central latch clear. Verify actual profiles and fit liners.")
     u['limitations'].append("Manufacturer mated/end planes determine wire exits. Datum A is local. Latch, exposed rear bearing faces, uncompressed ears and contact section require measurement. Fit 2 mm saddle bands to actual cable-end surfaces. Verify clamp and wire exit clearance, latch release and bend radius.")
     return u
 

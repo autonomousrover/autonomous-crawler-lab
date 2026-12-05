@@ -338,3 +338,55 @@ class NativeCaptureAndMotion(unittest.TestCase):
             stage=next(m for m in r['motions'] if m['name']==key)
             self.assertTrue(any(x['obstacle']=='blocker' for x in stage['failures']),stage)
 
+
+class FittedPod(unittest.TestCase):
+    def test_smaller_head_adjusts_pocket_and_backing(self):
+        u=cad.cradle([60,25,22],[1,1,1])
+        cad.pad_sensor(u,'TH101',28,[],measured=[3.5,3.4,2])
+        head=u['instances']['TH101']
+        self.assertEqual(head['size'],[3.5,3.4,2])
+        self.assertEqual(head['supplier_max_mm'],[3.7,4,2.4])
+        self.assertIsNone(head['supplier_min_mm'])
+        self.assertAlmostEqual(head['xyz'][1]+head['size'][1],5)
+        self.assertAlmostEqual(u['instances']['TH101-backing']['size'][1],1.6)
+        self.assertGreaterEqual(head['solder_from_head_min_mm'],5)
+        self.assertTrue(any(b['name']=='TH101 keeper travel stop' for b in u['bearings']))
+
+    @unittest.skipUnless(NATIVE,"local runtime lacks build123d")
+    def test_undersize_body_requires_refit(self):
+        u=cad.cradle([60,25,22],[1,1,1])
+        cad.pad_sensor(u,'TH101',28,[])
+        head=u['instances']['TH101']
+        head['xyz'][1]+=.6
+        head['size'][1]-=.6
+        self.assertFalse(cad.inspect(u)['report']['bearing_pass'])
+        fixed=cad.cradle([60,25,22],[1,1,1])
+        cad.pad_sensor(fixed,'TH101',28,[],measured=[3.5,3.4,2])
+        r=cad.inspect(fixed)['report']
+        self.assertTrue(r['local_intersection_pass'],r['collisions'])
+        self.assertTrue(r['bearing_pass'],[b for b in r['bearings'] if not b['pass']])
+
+    @unittest.skipUnless(NATIVE,"local runtime lacks build123d")
+    def test_native_projection_has_frame_axes_and_ear(self):
+        from xml.etree.ElementTree import fromstring
+        u=cad.cradle([60,25,22],[1,1,1])
+        shapes=cad.inspect(u)['shapes']
+        svg=cad.projected_plan(u,cad.station_mesh(u,shapes))
+        root=fromstring(svg)
+        self.assertIn('Frame axis (-5.00',svg)
+        self.assertIn('Frame axis (76.00',svg)
+        paths=[el for el in root.iter() if el.tag.endswith('}path')]
+        self.assertTrue(any('-10.00,' in el.get('d','') for el in paths))
+
+
+class HousingSections(unittest.TestCase):
+    def test_molex_front_heights_are_separate_from_fitted_stock(self):
+        u=mock_microfit()
+        self.assertEqual(u['instances']['J1']['supplier_nominal_mm'][2],6.86)
+        self.assertEqual(u['instances']['J2']['supplier_nominal_mm'][2],6.85)
+        self.assertIsNone(u['connector_datums']['ear_maximum_mm'])
+        self.assertEqual(u['instances']['J1-latch']['xyz'][0],0)
+        for v in u['instances'].values():
+            if v['id'].startswith('J1-seattop'):
+                self.assertFalse(cad.intersects(cad.bounds(v),cad.bounds(u['instances']['J1-latch'])))
+

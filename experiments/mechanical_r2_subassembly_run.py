@@ -161,6 +161,6 @@ def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
 
 
 if __name__=='__main__':
-    if len(sys.argv)!=2:
-        raise SystemExit('Usage: python -m experiments.mechanical_r2_subassembly_run NEW_OUTPUT_DIRECTORY')
-    run(Path(sys.argv[1]))
+    if len(sys.argv) not in (2,3):
+        raise SystemExit('Usage: python -m experiments.mechanical_r2_subassembly_run NEW_OUTPUT_DIRECTORY [PROTOCOL_PATH]')
+    run(Path(sys.argv[1]), *map(Path,sys.argv[2:]))

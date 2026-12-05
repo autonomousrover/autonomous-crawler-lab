@@ -208,7 +208,7 @@
   "finishing": {
     "status": "Mandatory proposed finishing dimensions and gauges. No fabrication or finishing capability established.",
     "nuts": "Prepare undersized pilot pockets, broach hex or mill accessible side slot to 5.20 \u00b10.05 mm AF. Reject excessive width or depth. Trial fit actual nut, verify full-face bearing, no spin and visible thread through nut. Keep underside supported during tightening.",
-    "bores": "Drill finish 3.6 \u00b10.1 mm M2.5 clearances and 4.2 \u00b10.1 mm frame clearances in a jig. Target centre error \u22640.1 mm. Gauge pitch against mating board.",
+    "bores": "Drill finish 3.6 \u00b10.1 mm M2.5 clearances and 4.2 \u00b10.1 mm frame clearances in a jig. Target centre error \u22640.1 mm. Gauge pitch against mating board. Sensor pod ear is an exception, ream to 2.60 \u00b10.025 mm and gauge actual shank clearance.",
     "seats": "Finish mating shoulders and nut ceilings to \u00b10.05 mm height. Trial-match the connector stack with a measured shim before securing PCB9. Do not use screws to force headers together.",
     "receivers": "Mill or file body pockets and bearing lands to actual parts with soft insulating liners. Inspect 8.8 mm vent apertures against scoring and finish with positive clearance. Trim foam to delivered battery.",
     "tolerances": "\u00b10.5 mm per unfinished face including corner and external bounds in 049. Local report checks nominal finished dimensions and adverse raw nut pocket separately. Unfinished parts fail the nut gauge by design.",
@@ -327,7 +327,9 @@
       "TH201-joint0 throat",
       "TH201-joint0 cap",
       "TH201-joint1 throat",
-      "TH201-joint1 cap"
+      "TH201-joint1 cap",
+      "TH101 keeper travel stop",
+      "TH201 keeper travel stop"
     ],
     "PCB8": [
       "TH301 sensing face",
@@ -343,7 +345,8 @@
       "TH301-joint0 throat",
       "TH301-joint0 cap",
       "TH301-joint1 throat",
-      "TH301-joint1 cap"
+      "TH301-joint1 cap",
+      "TH301 keeper travel stop"
     ],
     "PCB6": [
       "U706 foot 0",
@@ -385,7 +388,11 @@
       "J1501 side1",
       "J1501 side1 backing",
       "J1500 end",
-      "J1501 end"
+      "J1501 end",
+      "J1500 top-r",
+      "J1500 top-r backing",
+      "J1501 top-r",
+      "J1501 top-r backing"
     ],
     "J1503": [
       "housing shoulders",
@@ -406,7 +413,11 @@
       "J1504 side1",
       "J1504 side1 backing",
       "J1503 end",
-      "J1504 end"
+      "J1504 end",
+      "J1503 top-r",
+      "J1503 top-r backing",
+      "J1504 top-r",
+      "J1504 top-r backing"
     ],
     "J1506": [
       "housing shoulders",
@@ -427,7 +438,11 @@
       "J1507 side1",
       "J1507 side1 backing",
       "J1506 end",
-      "J1507 end"
+      "J1507 end",
+      "J1506 top-r",
+      "J1506 top-r backing",
+      "J1507 top-r",
+      "J1507 top-r backing"
     ],
     "J1509": [
       "housing shoulders",
@@ -448,7 +463,11 @@
       "J1510 side1",
       "J1510 side1 backing",
       "J1509 end",
-      "J1510 end"
+      "J1510 end",
+      "J1509 top-r",
+      "J1509 top-r backing",
+      "J1510 top-r",
+      "J1510 top-r backing"
     ],
     "J1512": [
       "housing shoulders",
@@ -469,7 +488,11 @@
       "J1513 side1",
       "J1513 side1 backing",
       "J1512 end",
-      "J1513 end"
+      "J1513 end",
+      "J1512 top-r",
+      "J1512 top-r backing",
+      "J1513 top-r",
+      "J1513 top-r backing"
     ],
     "J1515": [
       "housing shoulders",
@@ -490,7 +513,11 @@
       "J1516 side1",
       "J1516 side1 backing",
       "J1515 end",
-      "J1516 end"
+      "J1516 end",
+      "J1515 top-r",
+      "J1515 top-r backing",
+      "J1516 top-r",
+      "J1516 top-r backing"
     ],
     "J1518": [
       "housing shoulders",
@@ -511,7 +538,11 @@
       "J1519 side1",
       "J1519 side1 backing",
       "J1518 end",
-      "J1519 end"
+      "J1519 end",
+      "J1518 top-r",
+      "J1518 top-r backing",
+      "J1519 top-r",
+      "J1519 top-r backing"
     ],
     "J1521": [
       "housing shoulders",
@@ -532,7 +563,11 @@
       "J1522 side1",
       "J1522 side1 backing",
       "J1521 end",
-      "J1522 end"
+      "J1522 end",
+      "J1521 top-r",
+      "J1521 top-r backing",
+      "J1522 top-r",
+      "J1522 top-r backing"
     ],
     "J1524": [
       "housing shoulders",
@@ -553,7 +588,11 @@
       "J1525 side1",
       "J1525 side1 backing",
       "J1524 end",
-      "J1525 end"
+      "J1525 end",
+      "J1524 top-r",
+      "J1524 top-r backing",
+      "J1525 top-r",
+      "J1525 top-r backing"
     ],
     "J1527": [
       "housing shoulders",
@@ -574,7 +613,11 @@
       "J1528 side1",
       "J1528 side1 backing",
       "J1527 end",
-      "J1528 end"
+      "J1528 end",
+      "J1527 top-r",
+      "J1527 top-r backing",
+      "J1528 top-r",
+      "J1528 top-r backing"
     ],
     "J1530": [
       "housing shoulders",
@@ -595,7 +638,11 @@
       "J1531 side1",
       "J1531 side1 backing",
       "J1530 end",
-      "J1531 end"
+      "J1531 end",
+      "J1530 top-r",
+      "J1530 top-r backing",
+      "J1531 top-r",
+      "J1531 top-r backing"
     ],
     "J1533": [
       "housing shoulders",
@@ -616,7 +663,11 @@
       "J1534 side1",
       "J1534 side1 backing",
       "J1533 end",
-      "J1534 end"
+      "J1534 end",
+      "J1533 top-r",
+      "J1533 top-r backing",
+      "J1534 top-r",
+      "J1534 top-r backing"
     ],
     "J1536": [
       "housing shoulders",
@@ -637,7 +688,11 @@
       "J1537 side1",
       "J1537 side1 backing",
       "J1536 end",
-      "J1537 end"
+      "J1537 end",
+      "J1536 top-r",
+      "J1536 top-r backing",
+      "J1537 top-r",
+      "J1537 top-r backing"
     ],
     "J1539": [
       "housing shoulders",
@@ -658,9 +713,14 @@
       "J1540 side1",
       "J1540 side1 backing",
       "J1539 end",
-      "J1540 end"
+      "J1540 end",
+      "J1539 top-r",
+      "J1539 top-r backing",
+      "J1540 top-r",
+      "J1540 top-r backing"
     ]
   },
   "motion_scope": "Native translations sampled at no more than 0.5 mm spacing. Prior operations and target/obstacle pairs are named. Between-sample collisions and external wiring are outside this test. AABB broad phase covers continuous travel.",
-  "bearing_scope": "Gap \u22641e\u22126 mm at each named interface and a 0.05 mm directed perturbation into its stop must create >1e\u22126 mm\u00b3 common volume. Geometric obstruction only. Fitted liners, preload and delivered profiles require verification."
+  "bearing_scope": "Gap \u22641e\u22126 mm at each named interface and a 0.05 mm directed perturbation into its stop must create >1e\u22126 mm\u00b3 common volume. Geometric obstruction only. Fitted liners, preload and delivered profiles require verification. Sensor pod arrest is a distinct stop with \u22640.1 mm play and 0.15 mm probe, controlled by a 2.6 mm finished alignment bore around the 2.5 mm screw.",
+  "sensor_handling": "Semitec 103AT-2 Fig 2. No lead trim or bending selected. Solder region begins 14 mm from nose, \u226510 mm from head versus supplier minimum 5 mm. Supplier handling, \u22642 N lead load, \u22640.3 mm lateral variation, \u22653 mm bend distance. Validate thermal response and physical compliance. Outputs use max body with fitted pockets. No minimum. Shape changes require delivered-part measurement and gauge-fit."
 }
