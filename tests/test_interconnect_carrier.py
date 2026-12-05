@@ -126,3 +126,19 @@ def test_fabrication_check_rejects_missing_mask_and_extra_drill(tmp_path):
     (tmp_path/'b.gbs').unlink()
     with pytest.raises(ValueError,match='layer'):
         validate_fabrication(tmp_path,107)
+
+
+def test_paired_order_delta_reconciles_displayed_row_rounding():
+    from experiments.interconnect_study import cash_delta
+    def order(q,extended):
+        return {'procurement':{'items':{'x':dict(purchased_quantity=q,unit_material_cost_range_usd=dict.fromkeys(('low','nominal','high'),.335),provenance='same',material_cost_range_usd=dict.fromkeys(('low','nominal','high'),extended))},'material_cost_usd':extended}}
+    assert cash_delta(order(1,.34),order(2,.67))=={'low':.33,'nominal':.33,'high':.33}
+
+
+def test_resistance_screen_exposes_combined_return_and_foil_cross_section():
+    from experiments.interconnect_study import trace_screen
+    board=dict(widths_mm=[.35],length_mm_by_net={'GND':100},via_drills_mm=[])
+    rows=[dict(net='GND',current_limit_a=.15),dict(net='GND',current_limit_a=.015)]
+    r=trace_screen(board,rows)['GND']
+    assert r['summed_contact_allocations_a']==pytest.approx(.165)
+    assert r['all_trace_length_resistance_ohm']==pytest.approx(.01724*.1/(.35*.035))

@@ -14,7 +14,7 @@ from pathlib import Path
 from .interconnect_carrier import CAD,ROOT,NAME,HEADERS,SCHEDULE,expected_contacts,junction_parts,verify
 from .interconnect_carrier_route import sha,stamp
 from .interconnect_schematic_run import compare_xml
-from .interconnect_study import read,save,produce,tabulate,CONFIG,SOURCES
+from .interconnect_study import read,save,produce,tabulate,decision_note,CONFIG,SOURCES
 
 
 def validate_fabrication(folder,pth):
@@ -150,6 +150,7 @@ def run(out):
         if not (review/'drilled-board.step').read_text().rstrip().endswith('END-ISO-10303-21;'): raise ValueError('incomplete STEP')
         summary=produce(board,out)
         material_figure(out,summary)
+        decision_note(summary,out)
         # Keep the review ZIP editable with the exact used footprint data, without a global library dependency.
         for f in project_files: shutil.copy2(f,native/f.name)
         shutil.copy2(CAD.parent/'Rover.kicad_sym',native/'Rover.kicad_sym')
