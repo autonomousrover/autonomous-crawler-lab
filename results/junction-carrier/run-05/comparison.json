@@ -1,0 +1,1585 @@
+{
+  "coverage": {
+    "required_assembly_count": 25,
+    "required_interface_count": 89,
+    "variants": {
+      "harness": {
+        "assemblies": [
+          "actuator-gate",
+          "always-on-supply",
+          "camera",
+          "esp32-controller",
+          "gnss-antenna",
+          "gnss-receiver",
+          "held-lifecycle",
+          "monitoring-bus",
+          "motor-esc",
+          "pack-protection",
+          "physical-interconnect",
+          "pi-compute",
+          "pi-isolation",
+          "pi-power-switch",
+          "reserve-bank",
+          "reserve-charger",
+          "reserve-management",
+          "reserve-power-path",
+          "service-debug",
+          "shared-pack",
+          "solar-charger",
+          "solar-panel",
+          "steering-servo",
+          "stop-watchdog-rearm",
+          "temperature-sensing"
+        ],
+        "interfaces": [
+          "actuator-permission",
+          "actuator-raw-pwm",
+          "actuator-safe-pwm",
+          "aon-3v3-distribution",
+          "aon-5v-distribution",
+          "aon-enable-supervision",
+          "aon-input",
+          "compute-current-sense",
+          "csi-cable-retention",
+          "csi-camera-link",
+          "drive-branch-protection",
+          "esc-motor-output",
+          "esc-power-return",
+          "esp-control-gpio",
+          "esp-reset",
+          "esp-uart-service",
+          "esp-usb-service",
+          "gnss-antenna-bias",
+          "gnss-bulkhead-support",
+          "gnss-sma-mate",
+          "gnss-supply",
+          "gnss-uart-pps",
+          "harness-strain-relief",
+          "held-compute-power",
+          "held-control-power",
+          "held-latch-reset",
+          "held-shutdown-path",
+          "local-rearm",
+          "monitoring-bus",
+          "monitoring-off-domain",
+          "monitoring-pullups",
+          "pack-bms-communications",
+          "pack-bms-temperature",
+          "pack-cell-groups",
+          "pack-fet-shunt",
+          "pack-main-mate",
+          "pack-main-protection",
+          "pack-retention",
+          "panel-m3511-mate",
+          "pi-efuse-control",
+          "pi-esp-isolation",
+          "pi-heartbeat",
+          "pi-interface-enable",
+          "pi-isolation-supplies",
+          "pi-lifecycle-header",
+          "pi-media",
+          "pi-poweroff-complete",
+          "pi-pwr-in",
+          "pi-rail-discharge",
+          "pi-rail-supervision",
+          "pi-service",
+          "pi-shutdown-request",
+          "pi-uart",
+          "protected-pack-path",
+          "pv-cable-retention",
+          "pv-input-protection",
+          "reserve-bank-output",
+          "reserve-bank-retention",
+          "reserve-cell-midpoint",
+          "reserve-charge-bank-output",
+          "reserve-charge-enable",
+          "reserve-charge-sense",
+          "reserve-charge-switching",
+          "reserve-charge-sys-input",
+          "reserve-charge-temperature",
+          "reserve-converter-feedback",
+          "reserve-manager-balance",
+          "reserve-manager-communications",
+          "reserve-manager-sense",
+          "reserve-manager-temperature",
+          "reserve-mux-bank",
+          "reserve-mux-main",
+          "reserve-mux-priority",
+          "reserve-startup-bias",
+          "safety-watchdog",
+          "service-source-exclusion",
+          "servo-bec-supply",
+          "servo-steer-signal",
+          "solar-charger-control",
+          "solar-charger-pack",
+          "solar-charger-switching",
+          "solar-charger-sys",
+          "solar-charger-temperature",
+          "stop-energy-pole",
+          "stop-sense-pole",
+          "temperature-placement",
+          "vehicle-harness-interfaces",
+          "vehicle-mounting",
+          "weather-sealing"
+        ],
+        "component_count": 519,
+        "installed_component_count": 499,
+        "included_component_count": 20,
+        "net_count": 291
+      },
+      "carrier": {
+        "assemblies": [
+          "actuator-gate",
+          "always-on-supply",
+          "camera",
+          "esp32-controller",
+          "gnss-antenna",
+          "gnss-receiver",
+          "held-lifecycle",
+          "monitoring-bus",
+          "motor-esc",
+          "pack-protection",
+          "physical-interconnect",
+          "pi-compute",
+          "pi-isolation",
+          "pi-power-switch",
+          "reserve-bank",
+          "reserve-charger",
+          "reserve-management",
+          "reserve-power-path",
+          "service-debug",
+          "shared-pack",
+          "solar-charger",
+          "solar-panel",
+          "steering-servo",
+          "stop-watchdog-rearm",
+          "temperature-sensing"
+        ],
+        "interfaces": [
+          "actuator-permission",
+          "actuator-raw-pwm",
+          "actuator-safe-pwm",
+          "aon-3v3-distribution",
+          "aon-5v-distribution",
+          "aon-enable-supervision",
+          "aon-input",
+          "compute-current-sense",
+          "csi-cable-retention",
+          "csi-camera-link",
+          "drive-branch-protection",
+          "esc-motor-output",
+          "esc-power-return",
+          "esp-control-gpio",
+          "esp-reset",
+          "esp-uart-service",
+          "esp-usb-service",
+          "gnss-antenna-bias",
+          "gnss-bulkhead-support",
+          "gnss-sma-mate",
+          "gnss-supply",
+          "gnss-uart-pps",
+          "harness-strain-relief",
+          "held-compute-power",
+          "held-control-power",
+          "held-latch-reset",
+          "held-shutdown-path",
+          "local-rearm",
+          "monitoring-bus",
+          "monitoring-off-domain",
+          "monitoring-pullups",
+          "pack-bms-communications",
+          "pack-bms-temperature",
+          "pack-cell-groups",
+          "pack-fet-shunt",
+          "pack-main-mate",
+          "pack-main-protection",
+          "pack-retention",
+          "panel-m3511-mate",
+          "pi-efuse-control",
+          "pi-esp-isolation",
+          "pi-heartbeat",
+          "pi-interface-enable",
+          "pi-isolation-supplies",
+          "pi-lifecycle-header",
+          "pi-media",
+          "pi-poweroff-complete",
+          "pi-pwr-in",
+          "pi-rail-discharge",
+          "pi-rail-supervision",
+          "pi-service",
+          "pi-shutdown-request",
+          "pi-uart",
+          "protected-pack-path",
+          "pv-cable-retention",
+          "pv-input-protection",
+          "reserve-bank-output",
+          "reserve-bank-retention",
+          "reserve-cell-midpoint",
+          "reserve-charge-bank-output",
+          "reserve-charge-enable",
+          "reserve-charge-sense",
+          "reserve-charge-switching",
+          "reserve-charge-sys-input",
+          "reserve-charge-temperature",
+          "reserve-converter-feedback",
+          "reserve-manager-balance",
+          "reserve-manager-communications",
+          "reserve-manager-sense",
+          "reserve-manager-temperature",
+          "reserve-mux-bank",
+          "reserve-mux-main",
+          "reserve-mux-priority",
+          "reserve-startup-bias",
+          "safety-watchdog",
+          "service-source-exclusion",
+          "servo-bec-supply",
+          "servo-steer-signal",
+          "solar-charger-control",
+          "solar-charger-pack",
+          "solar-charger-switching",
+          "solar-charger-sys",
+          "solar-charger-temperature",
+          "stop-energy-pole",
+          "stop-sense-pole",
+          "temperature-placement",
+          "vehicle-harness-interfaces",
+          "vehicle-mounting",
+          "weather-sealing"
+        ],
+        "component_count": 506,
+        "installed_component_count": 486,
+        "included_component_count": 20,
+        "net_count": 291
+      }
+    }
+  },
+  "lot_vendor": "OSH Park published area rate, 3-board lot. Alternative advertised offers below.",
+  "fabricators": {
+    "1": {
+      "JLCPCB": {
+        "observation": {
+          "vendor": "JLCPCB",
+          "source": "https://jlcpcb.com/help/article/how-do-i-place-an-order",
+          "corroboration": "https://jlcpcb.com/resources/pcb-prototyping",
+          "cache_evidence": {
+            "file": "vendor-terms.txt",
+            "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55"
+          },
+          "starting_material_usd": 2,
+          "advertised_lot_pieces": 5,
+          "promotional_max_dimensions_mm": [
+            100,
+            100
+          ],
+          "lead_time": "Selected standard boards from 24 hours; eligibility and capacity apply.",
+          "source_kind": "fabricator_observation",
+          "observed_date": "2026-12-04",
+          "shipping_usd": null,
+          "tax_usd": null,
+          "tariff_usd": null,
+          "assembly_usd": null
+        },
+        "dimensions_mm": [
+          94.0,
+          66.0
+        ],
+        "dimensions_eligible": true,
+        "purchased": 5,
+        "outlay_usd": 2,
+        "requirements": "Gerber and Excellon ZIP. Verify standard 2-layer stackup, finish, options and offer eligibility.",
+        "whole_carrier_material_if_offer_applies_usd": 1250.32,
+        "carrier_minus_harness_if_offer_applies_usd": 15.2
+      },
+      "PCBWay": {
+        "observation": {
+          "vendor": "PCBWay",
+          "source": "https://m.pcbway.com/activitypcb.aspx",
+          "cache_evidence": {
+            "file": "vendor-terms.txt",
+            "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55",
+            "index_age_at_retrieval": "yesterday"
+          },
+          "starting_material_usd": 5,
+          "advertised_lot_pieces": 10,
+          "promotional_max_dimensions_mm": [
+            100,
+            100
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "lead_time": "Promotion advertises two to three days.",
+          "assembly_source": "https://www.pcbway.com/assembly-file-requirements.html",
+          "source_kind": "fabricator_observation",
+          "observed_date": "2026-12-04",
+          "shipping_usd": null,
+          "tax_usd": null,
+          "tariff_usd": null,
+          "assembly_usd": null
+        },
+        "dimensions_mm": [
+          94.0,
+          66.0
+        ],
+        "dimensions_eligible": true,
+        "purchased": 10,
+        "outlay_usd": 5,
+        "requirements": "Gerber and drills, BOM and centroids for assembly. Verify offer eligibility after engineering review.",
+        "whole_carrier_material_if_offer_applies_usd": 1253.32,
+        "carrier_minus_harness_if_offer_applies_usd": 18.2
+      },
+      "OSH Park": {
+        "observation": {
+          "vendor": "OSH Park",
+          "source": "https://docs.oshpark.com/services/two-layer/",
+          "cache_evidence": {
+            "file": "vendor-terms.txt",
+            "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55",
+            "index_age_at_retrieval": "today"
+          },
+          "material_usd_per_square_inch_per_lot": 5,
+          "advertised_lot_pieces": 3,
+          "order_multiple": 3,
+          "layers": [
+            2
+          ],
+          "lead_time": "Standard two-layer boards ship in 9 to 12 calendar days.",
+          "source_kind": "fabricator_observation",
+          "observed_date": "2026-12-04",
+          "shipping_usd": null,
+          "tax_usd": null,
+          "tariff_usd": null,
+          "assembly_usd": null
+        },
+        "dimensions_mm": [
+          94.0,
+          66.0
+        ],
+        "dimensions_eligible": null,
+        "purchased": 3,
+        "outlay_usd": 48.08,
+        "requirements": "Standard two-layer 1.6 mm FR4, nominal 1 oz copper; KiCad board or plotted files. Confirm drill/annulus/finish via manufacturer review.",
+        "whole_carrier_material_if_offer_applies_usd": 1296.4,
+        "carrier_minus_harness_if_offer_applies_usd": 61.28
+      },
+      "AISLER": {
+        "observation": {
+          "vendor": "AISLER",
+          "source": "https://aisler.net/en-US",
+          "cache_evidence": {
+            "file": "vendors-and-software.txt",
+            "sha256": "39584a9e992a22c0402c560de04c24ed410cd782e916a3a9ec64b7cecf810ebf",
+            "index_age_at_retrieval": "today"
+          },
+          "starting_material_usd": 15.34,
+          "advertised_lot_pieces": null,
+          "lead_time": "Homepage advertises PCB manufacture in one business day and general project manufacture in two business days.",
+          "source_note": "Preliminary findings retain a separate $16.49 starting-price observation without a captured matching product page. The project calculator governs eligibility and order pricing.",
+          "earlier_reported_prices": [
+            {
+              "starting_material_usd": 16.49,
+              "source": "research/sources/interconnect-2026-12-04/preliminary-findings.md",
+              "primary_page_recovered": false
+            }
+          ],
+          "source_kind": "fabricator_observation",
+          "observed_date": "2026-12-04",
+          "shipping_usd": null,
+          "tax_usd": null,
+          "tariff_usd": null,
+          "assembly_usd": null
+        },
+        "dimensions_mm": [
+          94.0,
+          66.0
+        ],
+        "dimensions_eligible": null,
+        "purchased": null,
+        "outlay_usd": null,
+        "requirements": "Native KiCad or manufacturing data. Checkout calculates price, quantity, timing and assembly.",
+        "whole_carrier_material_if_offer_applies_usd": null,
+        "carrier_minus_harness_if_offer_applies_usd": null
+      }
+    },
+    "5": {
+      "JLCPCB": {
+        "observation": {
+          "vendor": "JLCPCB",
+          "source": "https://jlcpcb.com/help/article/how-do-i-place-an-order",
+          "corroboration": "https://jlcpcb.com/resources/pcb-prototyping",
+          "cache_evidence": {
+            "file": "vendor-terms.txt",
+            "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55"
+          },
+          "starting_material_usd": 2,
+          "advertised_lot_pieces": 5,
+          "promotional_max_dimensions_mm": [
+            100,
+            100
+          ],
+          "lead_time": "Selected standard boards from 24 hours; eligibility and capacity apply.",
+          "source_kind": "fabricator_observation",
+          "observed_date": "2026-12-04",
+          "shipping_usd": null,
+          "tax_usd": null,
+          "tariff_usd": null,
+          "assembly_usd": null
+        },
+        "dimensions_mm": [
+          94.0,
+          66.0
+        ],
+        "dimensions_eligible": true,
+        "purchased": 5,
+        "outlay_usd": 2,
+        "requirements": "Gerber and Excellon ZIP. Verify standard 2-layer stackup, finish, options and offer eligibility.",
+        "whole_carrier_material_if_offer_applies_usd": 4503.45,
+        "carrier_minus_harness_if_offer_applies_usd": -36.13
+      },
+      "PCBWay": {
+        "observation": {
+          "vendor": "PCBWay",
+          "source": "https://m.pcbway.com/activitypcb.aspx",
+          "cache_evidence": {
+            "file": "vendor-terms.txt",
+            "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55",
+            "index_age_at_retrieval": "yesterday"
+          },
+          "starting_material_usd": 5,
+          "advertised_lot_pieces": 10,
+          "promotional_max_dimensions_mm": [
+            100,
+            100
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "lead_time": "Promotion advertises two to three days.",
+          "assembly_source": "https://www.pcbway.com/assembly-file-requirements.html",
+          "source_kind": "fabricator_observation",
+          "observed_date": "2026-12-04",
+          "shipping_usd": null,
+          "tax_usd": null,
+          "tariff_usd": null,
+          "assembly_usd": null
+        },
+        "dimensions_mm": [
+          94.0,
+          66.0
+        ],
+        "dimensions_eligible": true,
+        "purchased": 10,
+        "outlay_usd": 5,
+        "requirements": "Gerber and drills, BOM and centroids for assembly. Verify offer eligibility after engineering review.",
+        "whole_carrier_material_if_offer_applies_usd": 4506.45,
+        "carrier_minus_harness_if_offer_applies_usd": -33.13
+      },
+      "OSH Park": {
+        "observation": {
+          "vendor": "OSH Park",
+          "source": "https://docs.oshpark.com/services/two-layer/",
+          "cache_evidence": {
+            "file": "vendor-terms.txt",
+            "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55",
+            "index_age_at_retrieval": "today"
+          },
+          "material_usd_per_square_inch_per_lot": 5,
+          "advertised_lot_pieces": 3,
+          "order_multiple": 3,
+          "layers": [
+            2
+          ],
+          "lead_time": "Standard two-layer boards ship in 9 to 12 calendar days.",
+          "source_kind": "fabricator_observation",
+          "observed_date": "2026-12-04",
+          "shipping_usd": null,
+          "tax_usd": null,
+          "tariff_usd": null,
+          "assembly_usd": null
+        },
+        "dimensions_mm": [
+          94.0,
+          66.0
+        ],
+        "dimensions_eligible": null,
+        "purchased": 6,
+        "outlay_usd": 96.16,
+        "requirements": "Standard two-layer 1.6 mm FR4, nominal 1 oz copper; KiCad board or plotted files. Confirm drill/annulus/finish via manufacturer review.",
+        "whole_carrier_material_if_offer_applies_usd": 4597.61,
+        "carrier_minus_harness_if_offer_applies_usd": 58.03
+      },
+      "AISLER": {
+        "observation": {
+          "vendor": "AISLER",
+          "source": "https://aisler.net/en-US",
+          "cache_evidence": {
+            "file": "vendors-and-software.txt",
+            "sha256": "39584a9e992a22c0402c560de04c24ed410cd782e916a3a9ec64b7cecf810ebf",
+            "index_age_at_retrieval": "today"
+          },
+          "starting_material_usd": 15.34,
+          "advertised_lot_pieces": null,
+          "lead_time": "Homepage advertises PCB manufacture in one business day and general project manufacture in two business days.",
+          "source_note": "Preliminary findings retain a separate $16.49 starting-price observation without a captured matching product page. The project calculator governs eligibility and order pricing.",
+          "earlier_reported_prices": [
+            {
+              "starting_material_usd": 16.49,
+              "source": "research/sources/interconnect-2026-12-04/preliminary-findings.md",
+              "primary_page_recovered": false
+            }
+          ],
+          "source_kind": "fabricator_observation",
+          "observed_date": "2026-12-04",
+          "shipping_usd": null,
+          "tax_usd": null,
+          "tariff_usd": null,
+          "assembly_usd": null
+        },
+        "dimensions_mm": [
+          94.0,
+          66.0
+        ],
+        "dimensions_eligible": null,
+        "purchased": null,
+        "outlay_usd": null,
+        "requirements": "Native KiCad or manufacturing data. Checkout calculates price, quantity, timing and assembly.",
+        "whole_carrier_material_if_offer_applies_usd": null,
+        "carrier_minus_harness_if_offer_applies_usd": null
+      }
+    }
+  },
+  "variants": {
+    "harness": {
+      "1": {
+        "material_usd": {
+          "low": 1000.2,
+          "nominal": 1235.12,
+          "high": 1935.74
+        },
+        "consumed_usd": {
+          "low": 757.44,
+          "nominal": 888.54,
+          "high": 1281.02
+        },
+        "installed_mass_g": {
+          "low": 1113.8719120741719,
+          "nominal": 1593.6729701552147,
+          "high": 2094.5630741517793
+        },
+        "tools_usd": 184.72,
+        "mass_by_source_g": {
+          "calculation": {
+            "low": 407.4185983241718,
+            "nominal": 475.62989515521474,
+            "high": 549.9170379017792
+          },
+          "design_assumption": {
+            "low": 460.624,
+            "nominal": 834.922,
+            "high": 1224.2332
+          },
+          "distributor_observation": {
+            "low": 17.24061375,
+            "nominal": 20.283075,
+            "high": 23.32553625
+          },
+          "manufacturer_specification": {
+            "low": 228.5887,
+            "nominal": 262.838,
+            "high": 297.0873
+          }
+        },
+        "wire_lengths_mm": {
+          "24": 12635,
+          "20": 3305
+        },
+        "battery_750_replacement": {
+          "installed_pack": "One donor-bundled Redcat RER31100 instead of one Gens 2200. No second pack.",
+          "installed_pack_g": {
+            "low": 35,
+            "nominal": 60,
+            "high": 80
+          },
+          "source": "configs/solar/revision-inventory.csv; provisional Redcat mass bounds",
+          "mass_replacement_g": {
+            "low": 1061.872,
+            "nominal": 1546.673,
+            "high": 2047.563
+          },
+          "paired_mass_change_g": {
+            "low": -92.0,
+            "nominal": -47.0,
+            "high": -7.0
+          },
+          "new_order_material_usd": {
+            "low": 977.81,
+            "nominal": 1212.73,
+            "high": 1913.35
+          },
+          "avoided_purchase_usd": 22.39,
+          "units": 1,
+          "scope": "Pack-only sensitivity on fixed remaining materials. Connector adapters, cell-tap/keying and charging permission unresolved. Physical raw pair remains external; 750 mAh substitution is not a qualified pin-compatible build."
+        }
+      },
+      "5": {
+        "material_usd": {
+          "low": 3883.12,
+          "nominal": 4539.58,
+          "high": 6504.82
+        },
+        "consumed_usd": {
+          "low": 3763.08,
+          "nominal": 4418.56,
+          "high": 6380.98
+        },
+        "installed_mass_g": {
+          "low": 1113.8719120741719,
+          "nominal": 1593.6729701552147,
+          "high": 2094.5630741517793
+        },
+        "tools_usd": 184.72,
+        "mass_by_source_g": {
+          "calculation": {
+            "low": 407.4185983241718,
+            "nominal": 475.62989515521474,
+            "high": 549.9170379017792
+          },
+          "design_assumption": {
+            "low": 460.624,
+            "nominal": 834.922,
+            "high": 1224.2332
+          },
+          "distributor_observation": {
+            "low": 17.24061375,
+            "nominal": 20.283075,
+            "high": 23.32553625
+          },
+          "manufacturer_specification": {
+            "low": 228.5887,
+            "nominal": 262.838,
+            "high": 297.0873
+          }
+        },
+        "wire_lengths_mm": {
+          "24": 12635,
+          "20": 3305
+        },
+        "battery_750_replacement": {
+          "installed_pack": "One donor-bundled Redcat RER31100 instead of one Gens 2200. No second pack.",
+          "installed_pack_g": {
+            "low": 35,
+            "nominal": 60,
+            "high": 80
+          },
+          "source": "configs/solar/revision-inventory.csv; provisional Redcat mass bounds",
+          "mass_replacement_g": {
+            "low": 1061.872,
+            "nominal": 1546.673,
+            "high": 2047.563
+          },
+          "paired_mass_change_g": {
+            "low": -92.0,
+            "nominal": -47.0,
+            "high": -7.0
+          },
+          "new_order_material_usd": {
+            "low": 3771.17,
+            "nominal": 4427.63,
+            "high": 6392.87
+          },
+          "avoided_purchase_usd": 111.95,
+          "units": 5,
+          "scope": "Pack-only sensitivity on fixed remaining materials. Connector adapters, cell-tap/keying and charging permission unresolved. Physical raw pair remains external; 750 mAh substitution is not a qualified pin-compatible build."
+        }
+      }
+    },
+    "carrier": {
+      "1": {
+        "material_usd": {
+          "low": 1062.98,
+          "nominal": 1296.4,
+          "high": 1992.52
+        },
+        "consumed_usd": {
+          "low": 775.06,
+          "nominal": 905.23,
+          "high": 1294.46
+        },
+        "installed_mass_g": {
+          "low": 1129.8657812945748,
+          "nominal": 1612.1449358434438,
+          "high": 2117.730468198073
+        },
+        "tools_usd": 184.72,
+        "mass_by_source_g": {
+          "calculation": {
+            "low": 422.9014675445748,
+            "nominal": 493.55086084344384,
+            "high": 570.6934319480732
+          },
+          "design_assumption": {
+            "low": 462.584,
+            "nominal": 836.922,
+            "high": 1228.0732
+          },
+          "distributor_observation": {
+            "low": 17.24061375,
+            "nominal": 20.283075,
+            "high": 23.32553625
+          },
+          "manufacturer_specification": {
+            "low": 227.1397,
+            "nominal": 261.389,
+            "high": 295.6383
+          }
+        },
+        "wire_lengths_mm": {
+          "24": 11755,
+          "20": 3305
+        },
+        "battery_750_replacement": {
+          "installed_pack": "One donor-bundled Redcat RER31100 instead of one Gens 2200. No second pack.",
+          "installed_pack_g": {
+            "low": 35,
+            "nominal": 60,
+            "high": 80
+          },
+          "source": "configs/solar/revision-inventory.csv; provisional Redcat mass bounds",
+          "mass_replacement_g": {
+            "low": 1077.866,
+            "nominal": 1565.145,
+            "high": 2070.73
+          },
+          "paired_mass_change_g": {
+            "low": -92.0,
+            "nominal": -47.0,
+            "high": -7.0
+          },
+          "new_order_material_usd": {
+            "low": 1040.59,
+            "nominal": 1274.01,
+            "high": 1970.13
+          },
+          "avoided_purchase_usd": 22.39,
+          "units": 1,
+          "scope": "Pack-only sensitivity on fixed remaining materials. Connector adapters, cell-tap/keying and charging permission unresolved. Physical raw pair remains external; 750 mAh substitution is not a qualified pin-compatible build."
+        }
+      },
+      "5": {
+        "material_usd": {
+          "low": 3942.65,
+          "nominal": 4597.61,
+          "high": 6553.35
+        },
+        "consumed_usd": {
+          "low": 3857.91,
+          "nominal": 4508.77,
+          "high": 6454.93
+        },
+        "installed_mass_g": {
+          "low": 1129.8657812945748,
+          "nominal": 1612.1449358434438,
+          "high": 2117.730468198073
+        },
+        "tools_usd": 184.72,
+        "mass_by_source_g": {
+          "calculation": {
+            "low": 422.9014675445748,
+            "nominal": 493.55086084344384,
+            "high": 570.6934319480732
+          },
+          "design_assumption": {
+            "low": 462.584,
+            "nominal": 836.922,
+            "high": 1228.0732
+          },
+          "distributor_observation": {
+            "low": 17.24061375,
+            "nominal": 20.283075,
+            "high": 23.32553625
+          },
+          "manufacturer_specification": {
+            "low": 227.1397,
+            "nominal": 261.389,
+            "high": 295.6383
+          }
+        },
+        "wire_lengths_mm": {
+          "24": 11755,
+          "20": 3305
+        },
+        "battery_750_replacement": {
+          "installed_pack": "One donor-bundled Redcat RER31100 instead of one Gens 2200. No second pack.",
+          "installed_pack_g": {
+            "low": 35,
+            "nominal": 60,
+            "high": 80
+          },
+          "source": "configs/solar/revision-inventory.csv; provisional Redcat mass bounds",
+          "mass_replacement_g": {
+            "low": 1077.866,
+            "nominal": 1565.145,
+            "high": 2070.73
+          },
+          "paired_mass_change_g": {
+            "low": -92.0,
+            "nominal": -47.0,
+            "high": -7.0
+          },
+          "new_order_material_usd": {
+            "low": 3830.7,
+            "nominal": 4485.66,
+            "high": 6441.4
+          },
+          "avoided_purchase_usd": 111.95,
+          "units": 5,
+          "scope": "Pack-only sensitivity on fixed remaining materials. Connector adapters, cell-tap/keying and charging permission unresolved. Physical raw pair remains external; 750 mAh substitution is not a qualified pin-compatible build."
+        }
+      }
+    }
+  },
+  "paired_carrier_minus_harness": {
+    "1": {
+      "installed_mass_g": {
+        "low": 8.560004,
+        "nominal": 18.471966,
+        "high": 30.601259
+      },
+      "outlay_usd": {
+        "low": 56.78,
+        "nominal": 61.28,
+        "high": 62.78
+      },
+      "consumed_usd": {
+        "low": 11.61,
+        "nominal": 16.69,
+        "high": 19.44
+      },
+      "shared_matched_procurement_usd": 1215.71,
+      "unmatched_procurement_usd": {
+        "harness": 19.41,
+        "carrier": 80.69
+      },
+      "labor_scenarios": {
+        "owned bench": {
+          "rate_usd_per_hour": 0,
+          "common_hours_each": 8,
+          "crimp_minutes": 1,
+          "solder_joint_minutes": 0.6,
+          "carrier_mount_minutes": 4,
+          "carrier_setup_minutes_per_fleet": 0,
+          "hours": {
+            "harness": 9.533333333333333,
+            "carrier": 9.826666666666666
+          },
+          "additional_carrier_fab_shipping_usd": 0,
+          "delta_with_labor_and_fab_shipping_usd": 61.28,
+          "full_scenario_before_tax_tariff_usd": {
+            "harness": 1419.84,
+            "carrier": 1481.12
+          }
+        },
+        "repeat build": {
+          "rate_usd_per_hour": 30,
+          "common_hours_each": 16,
+          "crimp_minutes": 2,
+          "solder_joint_minutes": 1,
+          "carrier_mount_minutes": 8,
+          "carrier_setup_minutes_per_fleet": 0,
+          "hours": {
+            "harness": 19.066666666666666,
+            "carrier": 19.333333333333332
+          },
+          "additional_carrier_fab_shipping_usd": 15,
+          "delta_with_labor_and_fab_shipping_usd": 84.28,
+          "full_scenario_before_tax_tariff_usd": {
+            "harness": 1991.84,
+            "carrier": 2076.12
+          }
+        },
+        "first spin": {
+          "rate_usd_per_hour": 70,
+          "common_hours_each": 32,
+          "crimp_minutes": 3,
+          "solder_joint_minutes": 2,
+          "carrier_mount_minutes": 12,
+          "carrier_setup_minutes_per_fleet": 120,
+          "hours": {
+            "harness": 36.6,
+            "carrier": 39.8
+          },
+          "additional_carrier_fab_shipping_usd": 40,
+          "delta_with_labor_and_fab_shipping_usd": 325.28,
+          "full_scenario_before_tax_tariff_usd": {
+            "harness": 3981.84,
+            "carrier": 4307.12
+          }
+        }
+      },
+      "break_even_hours_saved_at_30_usd_per_hour_before_delivery": 2.0427
+    },
+    "5": {
+      "installed_mass_g": {
+        "low": 8.560004,
+        "nominal": 18.471966,
+        "high": 30.601259
+      },
+      "outlay_usd": {
+        "low": 29.53,
+        "nominal": 58.03,
+        "high": 78.53
+      },
+      "consumed_usd": {
+        "low": 64.83,
+        "nominal": 90.21,
+        "high": 103.95
+      },
+      "shared_matched_procurement_usd": 4375.9,
+      "unmatched_procurement_usd": {
+        "harness": 163.68,
+        "carrier": 221.71
+      },
+      "labor_scenarios": {
+        "owned bench": {
+          "rate_usd_per_hour": 0,
+          "common_hours_each": 8,
+          "crimp_minutes": 1,
+          "solder_joint_minutes": 0.6,
+          "carrier_mount_minutes": 4,
+          "carrier_setup_minutes_per_fleet": 0,
+          "hours": {
+            "harness": 47.666666666666664,
+            "carrier": 49.13333333333333
+          },
+          "additional_carrier_fab_shipping_usd": 0,
+          "delta_with_labor_and_fab_shipping_usd": 58.03,
+          "full_scenario_before_tax_tariff_usd": {
+            "harness": 4724.3,
+            "carrier": 4782.33
+          }
+        },
+        "repeat build": {
+          "rate_usd_per_hour": 30,
+          "common_hours_each": 16,
+          "crimp_minutes": 2,
+          "solder_joint_minutes": 1,
+          "carrier_mount_minutes": 8,
+          "carrier_setup_minutes_per_fleet": 0,
+          "hours": {
+            "harness": 95.33333333333333,
+            "carrier": 96.66666666666666
+          },
+          "additional_carrier_fab_shipping_usd": 15,
+          "delta_with_labor_and_fab_shipping_usd": 113.03,
+          "full_scenario_before_tax_tariff_usd": {
+            "harness": 7584.3,
+            "carrier": 7697.33
+          }
+        },
+        "first spin": {
+          "rate_usd_per_hour": 70,
+          "common_hours_each": 32,
+          "crimp_minutes": 3,
+          "solder_joint_minutes": 2,
+          "carrier_mount_minutes": 12,
+          "carrier_setup_minutes_per_fleet": 120,
+          "hours": {
+            "harness": 183.0,
+            "carrier": 191.0
+          },
+          "additional_carrier_fab_shipping_usd": 40,
+          "delta_with_labor_and_fab_shipping_usd": 658.03,
+          "full_scenario_before_tax_tariff_usd": {
+            "harness": 17534.3,
+            "carrier": 18192.33
+          }
+        }
+      },
+      "break_even_hours_saved_at_30_usd_per_hour_before_delivery": 1.9343
+    }
+  },
+  "large_junction": {
+    "assignments": [
+      {
+        "contact": 1,
+        "from_housing": "J1500",
+        "cavity": "1",
+        "net": "3V3_AON"
+      },
+      {
+        "contact": 2,
+        "from_housing": "J1500",
+        "cavity": "2",
+        "net": "GND"
+      },
+      {
+        "contact": 3,
+        "from_housing": "J1500",
+        "cavity": "3",
+        "net": "GNSS_TX_TO_ESP"
+      },
+      {
+        "contact": 4,
+        "from_housing": "J1500",
+        "cavity": "4",
+        "net": "ESP_TX_TO_GNSS"
+      },
+      {
+        "contact": 5,
+        "from_housing": "J1503",
+        "cavity": "1",
+        "net": "GNSS_PPS"
+      },
+      {
+        "contact": 6,
+        "from_housing": "J1503",
+        "cavity": "2",
+        "net": "GND"
+      },
+      {
+        "contact": 7,
+        "from_housing": "J1506",
+        "cavity": "1",
+        "net": "ESC_PWM_SAFE"
+      },
+      {
+        "contact": 8,
+        "from_housing": "J1506",
+        "cavity": "3",
+        "net": "STEER_PWM_SAFE"
+      },
+      {
+        "contact": 9,
+        "from_housing": "J1509",
+        "cavity": "1",
+        "net": "STOP_OK"
+      },
+      {
+        "contact": 10,
+        "from_housing": "J1509",
+        "cavity": "2",
+        "net": "GND"
+      },
+      {
+        "contact": 11,
+        "from_housing": "J1509",
+        "cavity": "3",
+        "net": "ACT_LATCH_Q"
+      },
+      {
+        "contact": 12,
+        "from_housing": "J1509",
+        "cavity": "4",
+        "net": "ESP_WATCHDOG_TICK"
+      },
+      {
+        "contact": 13,
+        "from_housing": "J1512",
+        "cavity": "1",
+        "net": "ESP_TX_TO_PI"
+      },
+      {
+        "contact": 14,
+        "from_housing": "J1512",
+        "cavity": "2",
+        "net": "PI_TX_TO_ESP"
+      },
+      {
+        "contact": 15,
+        "from_housing": "J1512",
+        "cavity": "3",
+        "net": "PI_APP_HEARTBEAT"
+      },
+      {
+        "contact": 16,
+        "from_housing": "J1512",
+        "cavity": "4",
+        "net": "GND"
+      },
+      {
+        "contact": 17,
+        "from_housing": "J1515",
+        "cavity": "1",
+        "net": "PI_PWR_ON_REQ"
+      },
+      {
+        "contact": 18,
+        "from_housing": "J1515",
+        "cavity": "2",
+        "net": "MANUAL_SHUTDOWN"
+      },
+      {
+        "contact": 19,
+        "from_housing": "J1515",
+        "cavity": "3",
+        "net": "PI_PWR_OFF_REQ"
+      },
+      {
+        "contact": 20,
+        "from_housing": "J1515",
+        "cavity": "4",
+        "net": "GND"
+      },
+      {
+        "contact": 21,
+        "from_housing": "J1518",
+        "cavity": "1",
+        "net": "PI_5V_GOOD"
+      },
+      {
+        "contact": 22,
+        "from_housing": "J1518",
+        "cavity": "2",
+        "net": "POWER_FAULT_N"
+      },
+      {
+        "contact": 23,
+        "from_housing": "J1518",
+        "cavity": "3",
+        "net": "PI_OFF_COMPLETE"
+      },
+      {
+        "contact": 24,
+        "from_housing": "J1518",
+        "cavity": "4",
+        "net": "GND"
+      },
+      {
+        "contact": 25,
+        "from_housing": "J1521",
+        "cavity": "1",
+        "net": "POWER_I2C_SCL"
+      },
+      {
+        "contact": 26,
+        "from_housing": "J1521",
+        "cavity": "2",
+        "net": "POWER_I2C_SDA"
+      },
+      {
+        "contact": 27,
+        "from_housing": "J1521",
+        "cavity": "3",
+        "net": "3V3_AON"
+      },
+      {
+        "contact": 28,
+        "from_housing": "J1521",
+        "cavity": "4",
+        "net": "GND"
+      },
+      {
+        "contact": 29,
+        "from_housing": "J1524",
+        "cavity": "1",
+        "net": "ESP_BANK_CFG_CLK"
+      },
+      {
+        "contact": 30,
+        "from_housing": "J1524",
+        "cavity": "2",
+        "net": "ESP_HEALTH_READY"
+      },
+      {
+        "contact": 31,
+        "from_housing": "J1524",
+        "cavity": "3",
+        "net": "ESP_SOL_PERMIT"
+      },
+      {
+        "contact": 32,
+        "from_housing": "J1524",
+        "cavity": "4",
+        "net": "GND"
+      },
+      {
+        "contact": 33,
+        "from_housing": "J1527",
+        "cavity": "1",
+        "net": "PI_IF_ENABLE"
+      },
+      {
+        "contact": 34,
+        "from_housing": "J1527",
+        "cavity": "2",
+        "net": "ACTUATOR_PERMIT_REQ"
+      },
+      {
+        "contact": 35,
+        "from_housing": "J1527",
+        "cavity": "3",
+        "net": "ESC_PWM_RAW"
+      },
+      {
+        "contact": 36,
+        "from_housing": "J1527",
+        "cavity": "4",
+        "net": "STEER_PWM_RAW"
+      },
+      {
+        "contact": 37,
+        "from_housing": "J1530",
+        "cavity": "1",
+        "net": "BANK_HOT_OK"
+      },
+      {
+        "contact": 38,
+        "from_housing": "J1530",
+        "cavity": "2",
+        "net": "BANK_COLD_OK"
+      },
+      {
+        "contact": 39,
+        "from_housing": "J1530",
+        "cavity": "3",
+        "net": "3V3_GUARD"
+      },
+      {
+        "contact": 40,
+        "from_housing": "J1530",
+        "cavity": "4",
+        "net": "GND"
+      },
+      {
+        "contact": 41,
+        "from_housing": "J1533",
+        "cavity": "1",
+        "net": "BANK_NTC"
+      },
+      {
+        "contact": 42,
+        "from_housing": "J1533",
+        "cavity": "2",
+        "net": "GND"
+      },
+      {
+        "contact": 43,
+        "from_housing": "J1536",
+        "cavity": "1",
+        "net": "SOL_TS"
+      },
+      {
+        "contact": 44,
+        "from_housing": "J1536",
+        "cavity": "2",
+        "net": "GND"
+      },
+      {
+        "contact": 45,
+        "from_housing": "J1539",
+        "cavity": "1",
+        "net": "PACK_THERM"
+      },
+      {
+        "contact": 46,
+        "from_housing": "J1539",
+        "cavity": "2",
+        "net": "CELL_N"
+      }
+    ],
+    "spare_contacts": [
+      47,
+      48,
+      49,
+      50
+    ],
+    "unique_nets": 35,
+    "manufacturer": {
+      "L77SDD50S_and_L717SDD50P": "Standard-density 50-position, three-row, stamped 3 A signal D-sub; 20 AWG solder cups, shell D, 3.05 mm clear mounting holes, 100 mating cycles. Actual aggregate current, thermal behavior and fit require qualification.",
+      "977_series": "50-position standard / 78-position high-density shell D versions, metallized plastic, 180-degree cable exit, supplied 4-40 mating hardware and internal strain relief. Optional SR kit and optional thumbscrews are separate. The named optional 160-000-050R031 / -070R031 are not compatible with 50 positions.",
+      "cross_vendor_fit": "Shared shell-size designation is a screening basis, not physical mating or retention verification."
+    },
+    "mass_basis": "Engineering bounds per rover, bodies/hoods unweighed; fanout increments relative to retained equivalent source cuts.",
+    "removed_microfit_g": {
+      "low": 21.852000000000004,
+      "nominal": 21.852000000000004,
+      "high": 21.852000000000004
+    },
+    "added_parts_g": {
+      "two connector bodies": {
+        "low": 16,
+        "nominal": 32,
+        "high": 60
+      },
+      "two hoods plus supplied mounting hardware": {
+        "low": 14,
+        "nominal": 30,
+        "high": 60
+      },
+      "92 solder deposits": {
+        "low": 2.3,
+        "nominal": 4.6,
+        "high": 9.2
+      },
+      "sleeves and fanout restraint": {
+        "low": 2,
+        "nominal": 6,
+        "high": 16
+      },
+      "46 additional fanout runs, 20/50/120 mm each": {
+        "low": 3.290764633117523,
+        "nominal": 9.09867947849226,
+        "high": 24.975195172895845
+      }
+    },
+    "delta_mass_g": {
+      "low": 15.739,
+      "nominal": 59.847,
+      "high": 148.323
+    },
+    "orders": {
+      "1": {
+        "fourteen_microfit_lots_usd": 28.8,
+        "large_pair_and_hoods_usd": 17.04,
+        "connector_order_delta_usd": -11.76,
+        "added_consumables_and_fanout_usd_per_rover": {
+          "low": 2,
+          "nominal": 7,
+          "high": 20
+        },
+        "extra_fleet_tooling_usd": null
+      },
+      "5": {
+        "fourteen_microfit_lots_usd": 129.64,
+        "large_pair_and_hoods_usd": 78.53,
+        "connector_order_delta_usd": -51.11,
+        "added_consumables_and_fanout_usd_per_rover": {
+          "low": 2,
+          "nominal": 7,
+          "high": 20
+        },
+        "extra_fleet_tooling_usd": null
+      }
+    },
+    "service": "One operation disconnects 14 functions; 92 solder cups plus separate fanouts and restraint. 3 A single contact catalogue rating cannot be multiplied by 50. CELL_N raw sensing and protected GND remain electrically isolated; shared-shell fault, EMI, aggregate heating and cross-vendor hood fit unqualified. Native 500 mm CSI and 200 mm SMA coax, pack, drive, reserve and solar power remain separate.",
+    "tooling": "The 14 Micro-Fit pairs account for this family crimper in this design. Its $184.72 cash could be avoided if all remaining connections can use available tools; soldering, other crimp tools and test equipment must still be available. Full landed third-variant outlay remains unresolved."
+  },
+  "trace_screen": {
+    "PI_PWR_ON_REQ": {
+      "routed_length_mm": 56.20150131338235,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.07909501082797646,
+      "pessimistic_trace_drop_v": 0.0011864251624196468
+    },
+    "MANUAL_SHUTDOWN": {
+      "routed_length_mm": 56.938288138187836,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.08013192551039659,
+      "pessimistic_trace_drop_v": 0.0012019788826559488
+    },
+    "PI_PWR_OFF_REQ": {
+      "routed_length_mm": 49.08060944770888,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.06907344545946946,
+      "pessimistic_trace_drop_v": 0.001036101681892042
+    },
+    "GND": {
+      "routed_length_mm": 239.9860209269315,
+      "summed_contact_allocations_a": 1.3516599999999999,
+      "all_trace_length_resistance_ohm": 0.3377435919004325,
+      "pessimistic_trace_drop_v": 0.45651450342813854
+    },
+    "POWER_I2C_SCL": {
+      "routed_length_mm": 64.45080965585639,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.09070464967077257,
+      "pessimistic_trace_drop_v": 0.0013605697450615887
+    },
+    "POWER_I2C_SDA": {
+      "routed_length_mm": 67.85540609894892,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.09549609805272484,
+      "pessimistic_trace_drop_v": 0.0014324414707908724
+    },
+    "3V3_AON": {
+      "routed_length_mm": 99.55710181527591,
+      "summed_contact_allocations_a": 0.3,
+      "all_trace_length_resistance_ohm": 0.14011138247309032,
+      "pessimistic_trace_drop_v": 0.042033414741927094
+    },
+    "BANK_NTC": {
+      "routed_length_mm": 39.862436235418976,
+      "summed_contact_allocations_a": 0.00056,
+      "all_trace_length_resistance_ohm": 0.05610027760805087,
+      "pessimistic_trace_drop_v": 3.1416155460508486e-05
+    },
+    "ESP_BANK_CFG_CLK": {
+      "routed_length_mm": 49.8010539049849,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.07008736076097465,
+      "pessimistic_trace_drop_v": 0.0010513104114146196
+    },
+    "ESP_HEALTH_READY": {
+      "routed_length_mm": 69.10212412727107,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.09725066285340024,
+      "pessimistic_trace_drop_v": 0.0014587599428010035
+    },
+    "ESP_SOL_PERMIT": {
+      "routed_length_mm": 60.63550971576475,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.0853351989795742,
+      "pessimistic_trace_drop_v": 0.0012800279846936129
+    },
+    "GNSS_PPS": {
+      "routed_length_mm": 22.175530354127066,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.031208664759604127,
+      "pessimistic_trace_drop_v": 0.0004681299713940619
+    },
+    "ESC_PWM_SAFE": {
+      "routed_length_mm": 19.565426617131912,
+      "summed_contact_allocations_a": 0.025,
+      "all_trace_length_resistance_ohm": 0.027535343255457475,
+      "pessimistic_trace_drop_v": 0.0006883835813864369
+    },
+    "STEER_PWM_SAFE": {
+      "routed_length_mm": 19.038836527670757,
+      "summed_contact_allocations_a": 0.025,
+      "all_trace_length_resistance_ohm": 0.0267942483050648,
+      "pessimistic_trace_drop_v": 0.00066985620762662
+    },
+    "SOL_TS": {
+      "routed_length_mm": 37.979090885901,
+      "summed_contact_allocations_a": 0.0011,
+      "all_trace_length_resistance_ohm": 0.053449757295749654,
+      "pessimistic_trace_drop_v": 5.879473302532462e-05
+    },
+    "GNSS_TX_TO_ESP": {
+      "routed_length_mm": 33.151067811865474,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.04665505380216822,
+      "pessimistic_trace_drop_v": 0.0006998258070325233
+    },
+    "ESP_TX_TO_GNSS": {
+      "routed_length_mm": 38.54569508379417,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.054247165979151954,
+      "pessimistic_trace_drop_v": 0.0008137074896872793
+    },
+    "STOP_OK": {
+      "routed_length_mm": 30.120312416942944,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.04238972947494663,
+      "pessimistic_trace_drop_v": 0.0006358459421241994
+    },
+    "ACT_LATCH_Q": {
+      "routed_length_mm": 22.89925107043527,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.032227190894228895,
+      "pessimistic_trace_drop_v": 0.0004834078634134334
+    },
+    "ESP_WATCHDOG_TICK": {
+      "routed_length_mm": 23.10349671176736,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.03251463537231586,
+      "pessimistic_trace_drop_v": 0.0004877195305847379
+    },
+    "ESP_TX_TO_PI": {
+      "routed_length_mm": 52.010818792038066,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.07319726661018254,
+      "pessimistic_trace_drop_v": 0.001097958999152738
+    },
+    "PI_TX_TO_ESP": {
+      "routed_length_mm": 61.64589479154239,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.08675716132295434,
+      "pessimistic_trace_drop_v": 0.001301357419844315
+    },
+    "PI_APP_HEARTBEAT": {
+      "routed_length_mm": 38.54783811931254,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.05425018197362841,
+      "pessimistic_trace_drop_v": 0.0008137527296044261
+    },
+    "PI_5V_GOOD": {
+      "routed_length_mm": 95.28287808134182,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.13409606678549654,
+      "pessimistic_trace_drop_v": 0.002011441001782448
+    },
+    "POWER_FAULT_N": {
+      "routed_length_mm": 77.83237217603528,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.10953715071957945,
+      "pessimistic_trace_drop_v": 0.0016430572607936916
+    },
+    "PI_OFF_COMPLETE": {
+      "routed_length_mm": 69.7510628111177,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.09816394472356482,
+      "pessimistic_trace_drop_v": 0.0014724591708534722
+    },
+    "PI_IF_ENABLE": {
+      "routed_length_mm": 42.62529555657132,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.05998857921594199,
+      "pessimistic_trace_drop_v": 0.0008998286882391297
+    },
+    "ACTUATOR_PERMIT_REQ": {
+      "routed_length_mm": 39.12434175627911,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.05506152260230627,
+      "pessimistic_trace_drop_v": 0.000825922839034594
+    },
+    "ESC_PWM_RAW": {
+      "routed_length_mm": 33.65536484561998,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.04736477468885619,
+      "pessimistic_trace_drop_v": 0.0007104716203328429
+    },
+    "STEER_PWM_RAW": {
+      "routed_length_mm": 40.16714287153625,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.056529105559615093,
+      "pessimistic_trace_drop_v": 0.0008479365833942264
+    },
+    "BANK_HOT_OK": {
+      "routed_length_mm": 31.105444908151757,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.04377615267073765,
+      "pessimistic_trace_drop_v": 0.0006566422900610647
+    },
+    "BANK_COLD_OK": {
+      "routed_length_mm": 24.20287152317044,
+      "summed_contact_allocations_a": 0.015,
+      "all_trace_length_resistance_ohm": 0.03406183714771089,
+      "pessimistic_trace_drop_v": 0.0005109275572156634
+    },
+    "3V3_GUARD": {
+      "routed_length_mm": 19.99229096577883,
+      "summed_contact_allocations_a": 0.15,
+      "all_trace_length_resistance_ohm": 0.028136089489798122,
+      "pessimistic_trace_drop_v": 0.004220413423469718
+    }
+  },
+  "junction_mount": {
+    "board_engagement_mm": 4.4,
+    "tray_engagement_mm": 4,
+    "board_end_clearance_mm": 1.6,
+    "tray_end_clearance_mm": 2,
+    "opposing_tip_gap_mm": 3.6,
+    "board_grip_mm": 1.6,
+    "tray_grip_mm": 2,
+    "screw_length_mm": 6,
+    "standoff_length_mm": 12,
+    "threaded_depth_each_end_mm": 6,
+    "count": 4,
+    "basis": "One screw head seats directly against the 1.6 mm PCB, the opposing head against the modeled 2 mm tray. No washers. Each 12 mm brass body accepts M2.5 screws to a drawing depth of 6 mm at each end. Nominal tray needs four aligned clearance holes. Torque, vibration, tray strength, vertical space and enclosure fit require hardware verification.",
+    "sources": [
+      "https://www.tme.com/us/en-us/details/b2.5x6_bn610/bolts/bossard/1422103/",
+      "https://www.we-online.com/components/products/datasheet/970xx0xx4_Customer.pdf#page=2",
+      "configs/solar/revision-cad-protocol.json"
+    ]
+  },
+  "limits": [
+    "Scenario hours are unmeasured. Common 8/16/32 hours per rover includes module/harness assembly and test. Nominal fleet material + one crimper + labor + incremental board freight; shared shipping, tax, tariff and outside assembly unquoted.",
+    "Nominal incremental decision weights: 1 USD per dollar cash, labor at the stated hourly rate. Mass is a separate minimize-grams objective, with no invented price per gram. Service objectives are reported qualitatively.",
+    "13 routed headers, 44 populated cavities, 8 NCs, 44 solder lands; 14th raw pack thermistor uses the same external J1539/J1540 wire pair on both finalists.",
+    "Support PCBs remain individually itemized unbuilt assemblies. The 373.7307 g CAD enclosure and donor glider appear once. No hardware has been fabricated, weighed, qualified or energized.",
+    "One 2200 mAh Gens pack with inhibited charge link. Reserve depletion aged 4.795 s and fresh 8.005 s precede 9.9405 s timeout. Low Pi 4.656 V fails 4.75 V. No mission rerun."
+  ]
+}
