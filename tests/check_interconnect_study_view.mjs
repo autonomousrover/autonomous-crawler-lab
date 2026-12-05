@@ -13,6 +13,8 @@ const chrome = spawn(process.env.CHROME_PATH || '/Applications/Google Chrome.app
   '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
   '--remote-debugging-pipe', '--user-data-dir=' + profile, 'about:blank',
 ], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+const closed = new Promise(resolve => chrome.once('close', resolve));
+let checksPassed = false;
 let sequence = 0, buffer = '';
 const requests = new Map(), events = [];
 chrome.stdio[4].on('data', part => {
@@ -135,10 +137,17 @@ try {
   assert.equal(events.filter(e=>e.method==='Runtime.exceptionThrown').length,0);
   const bad=events.filter(e=>e.method==='Network.responseReceived'&&e.params.response.status>=400&&!e.params.response.url.endsWith('favicon.ico'));
   assert.deepEqual(bad.map(e=>e.params.response.url),[]);
+  checksPassed = true;
   console.log(version.product,widths,'comparison, suppliers, sheets, trial failure, layer, BOM filters, mass basis, citations, order minima and OSH Park baseline, keyboard focus, accessible names, runtime/network OK');
 } finally {
   clearTimeout(limit);
-  const closed=new Promise(r=>chrome.once('exit',r));
-  chrome.kill(); await closed;
-  await rm(profile,{recursive:true,force:true});
+  try {
+    chrome.kill();
+    await closed;
+    // Chrome helpers can finish writing the profile just after the browser closes.
+    await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  } catch (error) {
+    if (checksPassed) throw error;
+    console.error('Chrome profile cleanup also failed.', error);
+  }
 }
