@@ -12,7 +12,7 @@ permissions:
 jobs:
   native-checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -71,6 +71,20 @@ jobs:
           else:
               print('No project execution requested by this exact commit; synthetic checks only.')
           PYRUN
+      - name: Execute an explicitly requested registered system study
+        run: |
+          python - <<'PYSYSTEM'
+          import json, subprocess
+          from pathlib import Path
+          protocol = json.loads(Path('configs/mechanical-r2/protocol.json').read_text())
+          request = protocol.get('system_execution', {})
+          subject = subprocess.check_output(['git', 'log', '-1', '--format=%s'], text=True).strip()
+          if request.get('status') == 'frozen' and subject == request.get('execution_commit_subject'):
+              target = Path('results/mechanical-r2') / request['run_id']
+              subprocess.run(['python', '-m', 'experiments.mechanical_r2_system_run', str(target)], check=True)
+          else:
+              print('No system execution requested by this exact commit; synthetic checks only.')
+          PYSYSTEM
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
