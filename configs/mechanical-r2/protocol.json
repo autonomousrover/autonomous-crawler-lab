@@ -880,5 +880,26 @@
       "AABB_overlap_mm": 1e-09
     },
     "boundary": "Revision051 exact frozen local descriptors, source-sized nominal bodies, fitted measured-part liner assumptions, named bearings and staged sampled removal checks. Independent released-BOM/config coverage recomputed before and after build. Includes negative synthetic missing-part/keeper/bore/blocker/gap checks. No global cable reach, neighboring cassette, adverse print or physical qualification claim. Preserve048 first case unchanged."
+  },
+  "system_execution": {
+    "status": "draft",
+    "stage_id": "mechanical-system-cad-052",
+    "run_id": "052-run-01",
+    "placement_freeze_path": "configs/mechanical-r2/system-placement-freeze.json",
+    "execution_commit_subject": "Execute registered integrated mechanical study 052 run 01",
+    "cases": [
+      "nominal-selected",
+      "worst-supplier-print-tolerance",
+      "service-extraction",
+      "old-box-negative-control",
+      "commercial-comparator",
+      "larger-pack-adverse"
+    ],
+    "expected_tools": {
+      "python": "3.11.15",
+      "build123d": "0.13.0",
+      "cadquery-ocp-novtk": "8.0.1.1.0"
+    },
+    "scope": "Draft only. Final source closure and exact descriptors must be committed before native project execution."
   }
 }

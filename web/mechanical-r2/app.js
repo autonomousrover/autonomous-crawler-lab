@@ -8,10 +8,10 @@ const cases={
  'worst-supplier-print-tolerance':['Manufacturing allowance','The displayed model uses finished dimensions. The adverse calculation adds 0.5 mm per printed face and checks the resulting openings.'],
  'service-extraction':['Service access','Recorded removal sequences have individual prerequisites. The display shows their starting geometry. Read the report for disconnections and obstructed operations.'],
  'old-box-negative-control':['Original housing','The original shell and tray are centered under the same equipment positions. A failed screen applies to this arrangement.'],
- 'commercial-comparator':['Hammond 1554VB2GY','The purchased enclosure is tested with its obstructions and the same equipment positions. This is a comparison only.'],
+ 'commercial-comparator':['Hammond 1554VB2GY','The drawing-based enclosure reconstruction reserves conservative obstructions around the same equipment positions. The factory STEP was unavailable.'],
  'larger-pack-adverse':['4,000 mAh comparison','The alternative pack replaces the 3,500 mAh body in its existing cradle. Its Deans mate and lead lengths require separate checks.']
 };
-const downloads={'Assembly STEP · gzip':'assembly.step.gz','Assembly GLB':'assembly.glb','Projected plan · gzip':'all-plan.svg.gz','Side elevation · gzip':'all-elevation.svg.gz','Inventory':'inventory.json','Custom part drawings':'cut-schedule.json','Wire cuts':'wire-schedule.json','Hardware':'fastener-schedule.json','Net properties':'native-properties.json','Case summary':'report.json','Run manifest':'manifest.json'};
+const downloads={'Service unit index':'unit-schedule.json','Assembly STEP · gzip':'assembly.step.gz','Assembly GLB':'assembly.glb','Projected plan · gzip':'all-plan.svg.gz','Side elevation · gzip':'all-elevation.svg.gz','Inventory':'inventory.json','Custom part drawings':'cut-schedule.json','Wire cuts':'wire-schedule.json','Hardware':'fastener-schedule.json','Net properties':'native-properties.json','Case summary':'report.json','Run manifest':'manifest.json'};
 const colors={printed:0x338191,board:0x267a56,fastener:0xadb9be,connector:0xd7a155,component:0x3b5363,wire:0xb46b35,cable:0xe0a54f,padding:0x758490,carbon:0x304357,comparison:0xc36136};
 const make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
 function link(text,href){
@@ -31,7 +31,7 @@ async function get(name){
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
  return new Response(stream).json();
 }
-let summary,ledger,parts,baseObjects,model=[],selected,view='complete',version=0;
+let summary,ledger,parts,units,baseObjects,model=[],selected,view='complete',version=0;
 let renderer,camera,orbit,scene,clip,serial=0,groups={},extents;
 const host=$('viewport');
 function paint(){if(renderer&&!serial)serial=requestAnimationFrame(()=>{serial=0;renderer.render(scene,camera);});}
@@ -125,11 +125,14 @@ function inspect(id){
  if(!selected){$('properties').replaceChildren();paint();return;}
  const p=selected.userData;
  $('item').value=id;selected.material.emissive.set(0x57330c);
- const item=p.group==='comparison'?null:Object.values(ledger).find(r=>r.instances.includes(id));
+ const matches=Object.values(ledger).filter(r=>r.instances.includes(id));
+ const item=matches.find(r=>p.mpn&&r.mpn===p.mpn)||matches.find(r=>r.reference===p.reference)||matches[0];
+ const unit=Object.entries(units).find(([,r])=>r.members.includes(id));
+ if(unit)$('partfiles').append(link(unit[0]+' STEP · gzip',url(unit[1].step)));
  const [lo,hi]=p.bounds_mm;
- list($('properties'),[['Group',p.group],['Role',p.role],['Reference',p.reference||item?.reference],['MPN',item?.mpn],['Size',hi.map((x,i)=>(x-lo[i]).toFixed(2)).join(' × ')+' mm'],['Evidence',p.source],['Display',selected.visible?'In view':'Hidden by display controls']]);
- if(item?.vendor_url)$('partfiles').append(link('Vendor',item.vendor_url));
- if(item?.manual_url)$('partfiles').append(link('Technical source',item.manual_url));
+ list($('properties'),[['Group',p.group],['Role',p.role],['Reference',p.reference||item?.reference],['MPN',p.mpn||item?.mpn],['Stock',item?.stock_mpn||item?.stock_vendor_sku],['Material',item?.material],['Geometry basis',p.evidence],['Size',hi.map((x,i)=>(x-lo[i]).toFixed(2)).join(' × ')+' mm'],['Evidence',p.source],['Display',selected.visible?'In view':'Hidden by display controls']]);
+ if(item?.vendor_url)$('partfiles').append(link(item.vendor_url_via_parent?'Parent vendor':'Vendor',item.vendor_url));
+ if(item?.manual_url)$('partfiles').append(link(item.manual_url_via_parent?'Parent manual':'Technical source',item.manual_url));
  for(const k of ['step','stl','plan','elevation'])if(parts[id]?.[k])$('partfiles').append(link(k.toUpperCase(),url(parts[id][k])));
  paint();
 }
@@ -143,7 +146,7 @@ function showLedger(){
   if(target){
    const btn=make('button',ref);btn.onclick=async()=>{if($('case').value!=='nominal-selected'){$('case').value='nominal-selected';await switchCase();}for(const [g,el] of Object.entries(groups))el.checked=g===model.find(o=>o.userData.id===target)?.userData.group;preset('complete');inspect(target);$('item').focus();host.scrollIntoView({block:'center'});};c.append(btn);
   } else c.textContent=ref;
-  part.append(make('small',r.description));if(r.vendor_url)sources.append(link('Vendor',r.vendor_url));if(r.manual_url)sources.append(link('Technical',r.manual_url));if(!sources.children.length)sources.textContent='Unresolved';
+  part.append(make('small',r.description));if(r.vendor_url)sources.append(link(r.vendor_url_via_parent?'Parent vendor':'Vendor',r.vendor_url));if(r.manual_url)sources.append(link(r.manual_url_via_parent?'Parent manual':'Technical',r.manual_url));if(parts[target]?.plan)sources.append(link('Drawing',url(parts[target].plan)));if(!sources.children.length)sources.textContent=r.quantity===0?'Superseded':'Unresolved';
   tr.append(c,part,make('td',r.quantity+' '+(r.quantity_unit||'')),make('td',r.included_in?'Included in '+r.included_in:r.disposition),sources);frag.append(tr);
  }
  body.replaceChildren(frag);$('results').textContent=n+' matching inventory rows';
@@ -160,14 +163,14 @@ async function switchCase(){
  build(records);$('casename').textContent=cases[key][0];$('scope').textContent=cases[key][1];
  $('outcome').dataset.pass=c.pass;$('outcome').textContent=c.pass?'Modeled check passed':'Modeled check failed';
  $('casefile').href=url(c.report);
- list($('counts'),[['Native solids',c.solid_count],['Pairs checked',c.native_pairs],['Unintended overlaps',c.collisions],['Outside cavity',c.outside],['Invalid solids',c.invalid],['Operations',c.operation_count],['Obstructed',c.obstructions],['Raw pocket minimum',c.raw_min_pocket_af_mm==null?null:c.raw_min_pocket_af_mm+' mm'],...Object.entries(c.checks).filter(([,ok])=>!ok).map(([k])=>[k,'Failed'])]);
+ list($('counts'),[['PV connector',key==='nominal-selected'&&summary.pv_mate?.validated===false?'5 mm assumed · unverified':null],['Native solids',c.solid_count],['Pairs checked',c.native_pairs],['Unintended overlaps',c.collisions],['Outside cavity',c.outside],['Invalid solids',c.invalid],['Operations',c.operation_count],['Obstructed',c.obstructions],['Raw pocket minimum',c.raw_min_pocket_af_mm==null?null:c.raw_min_pocket_af_mm+' mm'],...Object.entries(c.checks).filter(([,ok])=>!ok).map(([k])=>[k,'Failed'])]);
  preset(key==='service-extraction'||key==='larger-pack-adverse'?'pack':'complete');
  inspect(key==='service-extraction'||key==='larger-pack-adverse'?'battery/BT1':'');
  $('status').textContent='Recorded case · '+key+' · '+summary.reference_count+' released references · '+summary.station_count+' cassettes. Exploding hides cross-deck wires.';
 }
 function fail(e){$('status').textContent='Unable to display recorded data. '+e.message;$('outcome').textContent='Case unavailable';delete $('outcome').dataset.pass;console.error(e);}
 try{
- [summary,ledger,parts]=await Promise.all(['report.json','inventory.json','cut-schedule.json'].map(get));
+ [summary,ledger,parts,units]=await Promise.all(['report.json','inventory.json','cut-schedule.json','unit-schedule.json'].map(get));
  for(const [title,file] of Object.entries(downloads))$('downloads').append(link(title,url(file)));
  for(const s of summary.limits)$('limits').append(make('li',s));
  for(const k of Object.keys(cases))$('case').add(new Option(cases[k][0],k));

@@ -1,6 +1,7 @@
 """052 static harness. Frozen tangent arcs in world millimetres, no native work at import."""
 from collections import Counter, defaultdict
 import csv
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -8,6 +9,8 @@ from pathlib import Path
 RAW='results/junction-carrier/run-05/harness/wire-cut-list.csv'
 SRC='research/sources/mechanical-r2-2026-12-05/signal-wire-candidate.json'
 PATHS='configs/mechanical-r2/routing-paths.json'
+PROVENANCE='configs/mechanical-r2/routing-planning-provenance.json'
+POWER_MANUAL='research/sources/mechanical-r2-integration-2026-12-05/raw/alpha-3053.pdf'
 TOL=1e-5
 
 def add(a,b):return [x+y for x,y in zip(a,b)]
@@ -359,7 +362,7 @@ def purchasing(d,cuts,signal):
             pending_donor_cuts=[x['segment_id'] for x in rows if x.get('donor_pending')]))
     for ref in ('MECH3','MECH4'):
         changes[ref]=dict(quantity=0,procurement_quantity=0,disposition='replaced',
-            replacement='Integrated split cable combs on 14 cassettes plus floor bushing and external guides',
+            replacement='Integrated split cable combs on 14 cassettes and contact strips for donor and branch leads',
             cost=None,mass=None)
     return changes,purchase
 
@@ -383,14 +386,33 @@ def identity_check(d,shapes):
         rec=d['instances'].get(row['native_id'],{})
         if rec.get('segment_id')!=row['segment_id'] or rec.get('reference')!=row['piece']:
             result['missing_objects'].append(row['native_id'])
-    result['pass'] &= not result['missing_objects']
+    # Reconstruct required local branch identities from the released pin schedule.
+    devices={'TH101','TH201','TH301','MOD2','J1303','J1111','J1113'}
+    expected=Counter(row['segment_id']+'/local' for row in m['required_cuts']
+                     for side in ('from_pin','to_pin') if row[side].split('.')[0] in devices)
+    expected.update('servo/'+str(i) for i in range(3))
+    actual=Counter(row['segment_id'] for row in m['supplementary_cuts'])
+    attached=Counter(d['instances'][k]['supplementary_id'] for k in shapes
+                     if d['instances'][k].get('supplementary_id'))
+    for row in m['supplementary_cuts']:
+        if d['instances'].get(row['native_id'],{}).get('supplementary_id')!=row['segment_id']:
+            result['missing_objects'].append(row['native_id'])
+    result['supplementary']=dict(required=sum(expected.values()),scheduled=sum(actual.values()),
+                                 attached=sum(attached.values()),missing_rows=dict(expected-actual),
+                                 missing_shapes=dict(expected-attached),extra_rows=dict(actual-expected),
+                                 extra_shapes=dict(attached-expected))
+    result['pass'] &= not result['missing_objects'] and actual==expected==attached
     return result
 
 def prepare(root,d):
     root=Path(root)
     with (root/RAW).open() as fh:required=list(csv.DictReader(fh))
     if len(required)!=159:raise ValueError('independent cut schedule changed')
-    paths=json.loads((root/PATHS).read_text())
+    coords=(root/PATHS).read_bytes()
+    provenance=json.loads((root/PROVENANCE).read_text())
+    if hashlib.sha256(coords).hexdigest()!=provenance['routes_sha256']:
+        raise ValueError('coordinate hash differs from route planning provenance')
+    paths=json.loads(coords)
     candidate=json.loads((root/SRC).read_text())
     items=specs(d)
     for k,s in items.items():
@@ -402,7 +424,7 @@ def prepare(root,d):
         paths[key]=servo_tail(a,b)
     if set(paths)!=set(items):raise ValueError('path coverage differs: '+repr(set(paths)^set(items)))
     m=d['routing']=fixtures(d,items)
-    m.update(source_paths=[RAW,SRC,PATHS,candidate['manual_file'],candidate['manufacturer_page_file']],
+    m.update(planning_provenance=provenance,source_paths=[RAW,SRC,PATHS,PROVENANCE,POWER_MANUAL,'configs/mechanical-r2/routing-molex-application.json',candidate['manual_file'],candidate['manufacturer_page_file']],
              required_cuts=[{t:x[t] for t in ('segment_id','from_pin','to_pin')} for x in required],
              cut_schedule=[],sleeves=[],routes={},required_native=[],pack_service=dict(floor_disconnect=[]))
     raw={r['segment_id']:r for r in required}
@@ -449,6 +471,8 @@ def prepare(root,d):
                 retained_stub_mm=stub+3,overlap_mm=3,material_scope='OEM wire through splice. Inspect supplied wire OD, slack and splice coverage.'))
             m['required_native'].append(shrink)
     m['supplementary_cuts']=extra_cuts(d,m)
+    for row in m['supplementary_cuts']:
+        d['instances'][row['native_id']]['supplementary_id']=row['segment_id']
     m['pack_removed']=pack_removed_ids()
     m['receiver_removed']=receiver_ids()
     m['paired_stations']=[]

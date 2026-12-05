@@ -1,34 +1,60 @@
 # Full rover enclosure, routing and original-form integration
 
 ## Question
-Can the reviewed local cassettes, exact sourced cables and original solar roof, mast and chassis fit in a serviceable complete native assembly?
+Can the reviewed 051 local cassettes, explicit cables and original solar roof, folding camera mast and provisional donor chassis form a complete, removable native assembly with the selected larger battery?
 
 ## Hypothesis
-Planned: state the predicted outcome and numerical acceptance criteria before running.
+Preregistered before project execution: the selected nominal 310 × 210 × 210 mm enclosure will retain all 520 released references, with exactly one Gens ace GEA352S60X6GT 3500 mAh 2S pack and JP201 open. Every frozen native object must be valid, required instances must be present, and no unapproved assembled intersection may exceed 1e−6 mm³. Native STEP export/reimport must preserve every solid within the stated centroid, bounds and volume tolerances and repeat the interference check. These criteria predict a nominal geometric pass, not physical qualification.
+
+The service case predicts collision-free sampled release of the populated PCB/GNSS/ESC trays and the pack using declared disconnects, retained cable lengths and explicit clearance volumes. Passive Micro-Fit carriers, XT60 carrier, switch and stop belong to one wired rack service unit; individual passive carrier repair follows lead disconnection on the bench. A rigid-only removal does not establish wired service. No ghost wiring, desoldering or shortened factory battery leads may be substituted for the declared sequence.
+
+The same frozen study includes four expected adverse outcomes: the untreated print/tolerance case, unchanged population in the original box, unchanged population in the sourced Hammond comparator, and the larger 4000 mAh adverse pack with a different connector. Failure of a fixed layout in a comparator rejects that layout only. It does not establish that no alternative packing can fit.
 
 ## Inputs and assumptions
-Planned: record units, measured inputs, manufacturer specifications and modeled assumptions separately.
-Record input paths/hashes, random seeds, dataset revisions, hardware revision and environmental conditions.
+Units are mm, mm³ and central volume inertia mm⁵. Exact descriptors, routes, contact regions, connector pairing and input SHA-256 hashes will be committed in the system placement freeze and protocol before execution. Preparation of descriptors and synthetic fixture checks do not execute the project CAD study. No random optimization is rerun by the production wrapper.
+
+The 051 frozen design supplies reviewed nominal local parts and fitted retainers. The released BOM and 051 original instance labels are independently reread for descriptor and native coverage; saved candidate summaries are not accepted as proof. Quantity, included-parent, identity, replacement, wire-cut and required physical-object checks remain distinct. A source compound's factory-internal intersections are listed separately and cannot exempt overlaps with another installed object.
+
+The selected battery supplier body upper dimensions are 111 × 37 × 24 mm before leads and padding. Factory main and balance leads retain their stated 120 and 65 mm lengths. Unknown lead OD, exit location and manufacturing minima remain engineering reservations. The 4000 mAh control uses its separately sourced 143 × 50 × 24 mm upper body and incompatible Deans plug; it is not a silent selected-pack substitution.
+
+P126 uses retained manufacturer STEP geometry with its factory junction box and plug. Tensility 10-02875 is the separate panel-mount jack pigtail; its 305 +50/−0 mm drawing datum is not the P126 factory tail length. Exact jack center-pin projection and functional engagement remain unverified. A nominal conditional mating depth and full-depth interference diagnostic must be reported separately from a verified electrical mate.
+
+Selected Adafruit 5820 camera cable remains reserved at 16 mm swept width. Raspberry Pi PCN36 is family comparison evidence only, with no verified equivalence to this SKU. Cable thickness, bend radius, connector length datum and delivered revision require inspection. Siretta ASMA020X174S11 is a sourced 200 mm RG174 assembly, but exact length datum and bend qualification are not inferred from another manufacturer's cable.
+
+Mill-Max 3111-2 pins use a controlled swage process and catalog drawing dimensions. Their 7.62 mm A dimension and 0.508 mm collar are separate. 6116 and 3305 socket properties do not qualify the paired assembly, aggregate insertion force, contact heating, PCB attachment or service life. Those need bench evidence. Source-typical force curves are not maximum strength allowables.
+
+The Hammond 1554VB2GY comparator is a dimensioned-drawing reconstruction with explicit conservative obstruction reservations. Direct factory STEP retrieval failed; no exact factory solid is claimed. The actual section is not an empty rectangular box. Unknown boss diameters, taper and gasket details remain declared assumptions, and rejection of the unchanged 310 mm candidate does not depend on these assumptions because it exceeds the 240 mm exterior length.
+
+Carbon pultrusion and adhesive data are representative typical source properties. The carbon TDS bands are not guaranteed minimum/maximum values. Uncured DP420 density is a mass proxy, not a cured density measurement; no advertised bond strength for other substrates becomes a PETG/carbon allowable. Original donor geometry, mount locations, suspension and payload capacity remain provisional and are assessed separately in the loaded-platform successor.
 
 ## Procedure
-Planned: record the exact reproduction command, working directory, operating system,
-runtime/package versions, simulator, layout/CAD/3-D software and export versions.
-Attach version-command output or the committed execution manifest as evidence.
+The guarded command, from the repository root, is:
+
+```sh
+python -m experiments.mechanical_r2_system_run results/mechanical-r2/052-run-01
+```
+
+Execution is permitted only after the protocol is frozen, all inputs match committed bytes and hashes, the stage is registered as planned, and the frozen cases/source closure agree. The wrapper consumes frozen JSON rather than regenerating routes or layout arithmetic. The exporter refuses an existing output directory. The workflow requests project execution only from the exact registered execution commit subject; ordinary commits run synthetic tests only.
+
+The intended hosted runtime is Ubuntu 24.04, Python 3.11.15, build123d 0.13.0 and cadquery-ocp-novtk 8.0.1.1.0 with the complete dependency lock. Actual OS, package versions, source commit, start/end times and input/output digests must accompany the native output. A start record is retained under `.tools/mechanical-r2-runner` even if execution is interrupted before export.
+
+Run nominal per-solid interference, containment, specified pair clearances, retention/support and connector engagement checks. Sample straight removal motion with no more than 0.5 mm step and preserve explicit pre-release and boundary wiring checks. The frozen exterior and routing descriptors define the fold, wheel-travel, cable and plug release states and their counts. Report each subcheck and actual sample count; do not infer continuous safety between finite samples. Test all six cases within this single frozen execution, export native properties, per-part STEP/manufacturing files and installed assembly STEP/GLB, then independently reimport and compare solids.
+
+The current viewer will present installed, exploded, section, layer, part and comparison views using actual exported geometry. Actual isolated headless Chromium screenshots are captured only after the producing native result exists and viewer bytes are committed. Screenshot source/time/tool metadata remains separate from native execution provenance. Figures and screenshots are separate artifacts.
 
 ## Observations and raw results
-Not executed. Link raw data and figures with units, hashes, run IDs and timestamps when available.
-Visual recorder: add a figure and a separate actual experiment/replay screenshot through
-the visual-evidence skill. Record capture source commit/path, time and capture tool
-separately from the original execution versions. Planned work shows diagrams only.
+Not executed. The synthetic fixture checkpoint is dbc3295; its local covering suite passed 174 tests with 25 native-only skips. Hosted synthetic results and the final input freeze are still pending. This is software preparation, not a rover fit result.
 
 ## Failures and exclusions
-Not executed. Retain failed runs and explain every exclusion.
+No project trial has executed. Preserve all adverse case results, exceptions, partial outputs and later rejected hypotheses. A design revision after execution requires a new research stage and output ID; do not overwrite 052.
+
+Automatic approval review rejected archiving standalone routing optimizer files outside the delegated file scope. No optimizer source is copied through another path. The project native study consumes frozen coordinates; planning provenance records tool/version/flags and existing temporary planner hashes. Native reproduction from the frozen route inputs is distinct from reproducing the upstream planning search.
 
 ## Interpretation
-No result claimed. Distinguish numerical/model findings from bench or field validation.
+No integrated fit, wired service, loaded stability, structural strength or physical result is claimed before execution. Numerical geometry may pass while delivery tolerance, connector compatibility, donor payload or bench qualification remains open.
 
 ## Limitations
-Planned: state uncertain parameters, unmodeled effects and what this stage cannot establish.
+This study checks the listed native geometry and finite declared motions. It does not validate electrical layout, powered mating, charging, thermal behavior, EMC/RF, optical performance, printed strength, adhesive durability, ingress or field safety. Fitted pockets and shoulders require finishing and measurement. The unconfirmed small donor must not be silently replaced by a larger platform or assigned an invented payload rating.
 
 ## Next steps
-Specify the next experiment or decision and register its relationship to this stage.
+Complete and review the native integrated study, including any failed trial. Register a successor for loaded mass, CG, inertia, retention/connector loads and platform requirements after this stage. Publish only reviewed committed research, update the documentation import and hierarchy, then refresh the installed Research MCP catalog through the maintainer handoff.

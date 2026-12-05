@@ -276,6 +276,12 @@ def frame_design(root):
         for key,p in d['instances'].items():
             if p['group']==station or key.startswith('frame/'+station+'-'):
                 p['lid_stationary']=True
+    d['sheet_stock']=read(Path(root)/SHEET_STOCK)
+    for part in d['instances'].values():
+        row=d['sheet_stock']['items'].get(part.get('reference'))
+        if row:
+            if part['size']!=row['cut_mm']:raise ValueError('Source blank would change the finished envelope')
+            part.update(cut_id=row['cut_id'],source=row['source'])
     d['required_native']=sorted(d['instances'])
     return d
 
@@ -335,6 +341,16 @@ def inventory(d):
     for section in ('exterior','routing','docking'):
         for k,v in d.get(section,{}).get('inventory_overrides',{}).items():
             rows[k].update(v)
+    if rows['MECH13']['instances']:
+        rows['MECH13'].update(vendor_url=material['vendor_url'],manual_url=material['manual_url'],material_or_hardware=material['mpn'],density_g_cm3=material['density_g_cm3'])
+    for ref,v in d.get('sheet_stock',{}).get('items',{}).items():rows[ref].update(v)
+    for row in rows.values():
+        parent=rows.get(row.get('included_in'))
+        if parent:
+            for key in ('vendor_url','manual_url'):
+                if not row.get(key) and parent.get(key):
+                    row[key]=parent[key]
+                    row[key+'_via_parent']=row['included_in']
     return rows
 
 def coverage(d,rows,shapes):
@@ -354,6 +370,7 @@ def coverage(d,rows,shapes):
     return report
 
 
+SHEET_STOCK='research/sources/mechanical-r2-system-2026-12-05/sheet-stock.json'
 COMP_LINKS='research/sources/mechanical-r2-system-2026-12-05/component-links.json'
 COMPARATOR='configs/mechanical-r2/comparator-source.json'
 OLD=['results/solar-routed-clearance/revision-P126-camera100-upright/'+key+'.step' for key in ('base','lid','tray')]
@@ -375,6 +392,7 @@ def design(root):
     d['source_paths']=[LOCAL,BASE,SEL,COMPARATOR,COMP_LINKS,PLACEMENT,OBSERVATIONS,*OLD,
        'experiments/mechanical_r2_study.py','experiments/mechanical_r2_cad.py',
        'experiments/mechanical_r2_system_cad.py']
+    d['source_paths']+=[SHEET_STOCK,*[(Path(SHEET_STOCK).parent/n).as_posix() for n in d['sheet_stock']['raw_paths']]]
     d['source_paths']+=d['docking']['source_paths']+d['comparator'].get('source_paths',[])
     if (root/ROUTING_POSES).exists():d['source_paths'].append(ROUTING_POSES)
     if d['comparator'].get('path'):d['source_paths'].append(d['comparator']['path'])

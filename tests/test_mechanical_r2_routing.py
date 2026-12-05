@@ -204,3 +204,20 @@ class Branches(unittest.TestCase):
         self.assertIn('PCB10/parked-aux',r.receiver_ids())
         self.assertIn('battery/BT1',r.pack_removed_ids())
         self.assertIn('harness/pack/main/0',r.pack_removed_ids())
+
+    def test_supplementary_pair_deletion_fails_independent_coverage(self):
+        from experiments import mechanical_r2_study as st
+        d=st.design(Path(__file__).resolve().parents[1])
+        self.assertTrue(r.identity_check(d,d['instances'])['pass'])
+        local=d['routing']['supplementary_cuts'].pop(0)
+        d['instances'].pop(local['native_id'])
+        self.assertFalse(r.identity_check(d,d['instances'])['pass'])
+
+    def test_provenance_matches_frozen_route_coordinates(self):
+        import hashlib, json
+        root=Path(__file__).resolve().parents[1]
+        self.assertTrue(hasattr(r,'PROVENANCE'))
+        info=json.loads((root/r.PROVENANCE).read_text())
+        self.assertEqual(info['routes_sha256'],hashlib.sha256((root/r.PATHS).read_bytes()).hexdigest())
+        self.assertIn('plan.cpp',info['temporary_artifact_sha256'])
+        self.assertTrue((root/r.POWER_MANUAL).is_file())

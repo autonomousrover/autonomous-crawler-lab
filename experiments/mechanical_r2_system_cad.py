@@ -451,8 +451,44 @@ def mesh(shapes,records):
     data['frame']='enclosure, +X forward, +Y left, +Z up'
     for p in data['objects']:
         rec=records[p['id']]
-        p.update(group=rec['group'],layer=rec['layer'])
+        p.update(group=rec['group'],layer=rec['layer'],mpn=rec.get('mpn'),
+                 evidence=('Supplier STEP with integrated modifications' if rec.get('source_intrinsic') else
+                           'Proposed fabrication geometry' if rec['role'] in ('board','printed','carbon','adhesive') else
+                           'Reconstructed envelope or path. See item source.'))
     return data
+
+def file_groups(d):
+    """Partition installed native objects by service unit for standalone STEP files."""
+    r=d['routing']
+    unit={m['screw']:m['station'] for m in d['mounts'] if m['station'] in FIELD_TRAYS}
+    unit.update({k:'battery' for k in r.get('pack_removed',[]) if not k.startswith('J1103/J1103-clip')})
+    unit.update({k:'receiver' for k in r.get('receiver_removed',[])})
+    groups=defaultdict(list)
+    for k,p in sorted(d['instances'].items()):
+        item=p.get('travels_with') or p['group']
+        name=unit.get(k)
+        if not name:
+            if item in FIELD_TRAYS:name=item
+            elif p['layer']==-1:name='chassis'
+            elif p['layer'] in (3,4) and not p.get('lid_stationary'):name='roof'
+            else:name='interconnect'
+        groups[name].append(k)
+    return dict(groups)
+
+def dimensions(svg,box,title):
+    from re import sub
+    (x,y,_),(right,top,_)=box
+    w,h=right-x,top-y
+    y,top=-y,-top
+    width=max(115,w+35,2.65*(len(title)+36))
+    svg=sub(r'viewBox="[^"]+"',f'viewBox="{x-6} {top-18} {width} {h+37}"',svg)
+    line=(f'M{x} {y+3}v6 M{right} {y+3}v6 M{x} {y+6}h{w} '
+          f'M{right+3} {y}h6 M{right+3} {top}h6 M{right+6} {y}v{-h}')
+    note=(f'<g id="dimensions" font-family="sans-serif" font-size="2.6" fill="#174c77">'
+          f'<path fill="none" stroke="#174c77" stroke-width=".22" d="{line}"/>'
+          f'<text x="{x+max(5,w/2)}" y="{y+13}" text-anchor="middle">{w:.2f} mm</text>'
+          f'<text x="{right+10}" y="{(y+top)/2+1}">{h:.2f} mm</text></g>')
+    return svg.removesuffix('</svg>')+note+'</svg>'
 
 def drawings(parts,name):
     """Native triangle projections for plan and side elevation."""
@@ -469,7 +505,7 @@ def drawings(parts,name):
         if not objs:continue
         text=cad.projected_plan(u,dict(objects=objs)).replace(' · crosses mark frame axes','')
         if kind=='elevation':text=text.replace('view from +Z · X right · Y up','view from −Y · X right · Z up')
-        yield kind,text
+        yield kind,dimensions(text,cad.envelope(u),name)
 
 def summary(cases):
     rows={}
@@ -522,7 +558,7 @@ def export_system(result,path):
     by_key={p['id']:p for p in data['objects']}
     schedule={}
     for k,p in records.items():
-        if p['role'] not in ('printed','board','carbon'):continue
+        if p['role'] not in ('printed','board','carbon') and not p.get('cut_id'):continue
         # Encode slashes to avoid user-controlled paths.
         name=k.replace('/','--')
         if '..' in name or '\\' in name:raise ValueError(k)
@@ -549,6 +585,16 @@ def export_system(result,path):
     for key,more in result['extra'].items():
         rs={k:dict(role='comparison',group='comparison',layer=6,reference=None,source=key) for k in more}
         dump(f'cases/{key}.mesh.json.gz',cad.encode_mesh(mesh(more,rs)))
+    units={}
+    (path/'units').mkdir()
+    for name,keys in file_groups(d).items():
+        filename='units/'+name+'.step'
+        unit_model=assembly({k:shapes[k] for k in keys})
+        unit_model.label=name
+        step(unit_model,path/filename)
+        zip_file(filename)
+        units[name]={'members':keys,'step':filename+'.gz'}
+    dump('unit-schedule.json',units)
     model=assembly(shapes)
     step(model,path/'assembly.step')
     print('Matching STEP reimported solids and rechecking all candidate pairs',flush=True)
@@ -558,13 +604,15 @@ def export_system(result,path):
     dump('cases/nominal-selected.json',cases['nominal-selected'])
     zip_file('assembly.step')
     if not b.export_gltf(model,path/'assembly.glb',binary=True,linear_deflection=.12,angular_deflection=.35):raise ValueError('GLB export')
-    report=dict(stage=d['stage'],schema_version=1,units='mm',shell_mm=d['shell_mm'],cases=summary(cases),
+    report=dict(pv_mate=cases['nominal-selected'].get('exterior',{}).get('pv_mate_diagnostic'),stage=d['stage'],schema_version=1,units='mm',shell_mm=d['shell_mm'],cases=summary(cases),
                 selected_static_pass=cases['nominal-selected']['pass'],
                 wired_service_pass=cases['service-extraction']['pass'],
                 fitted_screen_pass=cases['nominal-selected']['pass'] and cases['service-extraction']['pass'],
                 physical_acceptance=False,charging_enabled=False,pack_count=1,reference_count=len(d['required_refs']),
                 station_count=len(d['placements']),parts=len(schedule),inventory_rows=len(d['inventory']),
                 limits=['Fitted parts require finished shoulders, pockets and bores.',
+                        'The Pi tray stanchion has a 1.5 mm relief for the provisional 16 mm ribbon width. Verify width and remaining section strength.',
+                        'PV barrel engagement uses a conditional 5 mm insertion depth. Verify recess, contact retention and continuity against delivered hardware.',
                         'Pack connector gender, pin order, pack care and charging limits require confirmation. JP201 stays open.',
                         'The donor geometry and mass remain provisional. Check payload stability and structural strength separately.',
                         'Only recorded geometric operations are tested. Service wiring and connector fatigue require bench work.',

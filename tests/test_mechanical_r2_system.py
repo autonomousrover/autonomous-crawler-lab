@@ -166,3 +166,73 @@ class IndependentPopulation(unittest.TestCase):
         self.assertIn('PCB2/U101',check['missing_native'])
         self.assertIn('U201',check['quantity_errors'])
         self.assertIn('J1103',check['parent_errors'])
+class ServiceExports(unittest.TestCase):
+    def test_field_files_partition_every_native_key(self):
+        from experiments import mechanical_r2_system_cad as nc
+        rec={'t':dict(group='PCB8',layer=2),'s':dict(group='hardware',layer=2),
+             'c':dict(group='exterior',layer=4,lid_stationary=True,travels_with='GNSS'),
+             'p':dict(group='loom',layer=5),'h':dict(group='hardware',layer=3),
+             'm':dict(group='vehicle',layer=-1),'a':dict(group='loom',layer=5),'r':dict(group='ESC',layer=0)}
+        d=dict(instances=rec,mounts=[dict(station='PCB8',screw='s')],
+               routing=dict(pack_removed=['p'],receiver_removed=['r']))
+        groups=nc.file_groups(d)
+        self.assertEqual(groups['PCB8'],['s','t'])
+        self.assertEqual(groups['GNSS'],['c'])
+        self.assertEqual(groups['battery'],['p'])
+        self.assertEqual(groups['roof'],['h'])
+        self.assertEqual(groups['receiver'],['r'])
+        self.assertEqual(groups['chassis'],['m'])
+        self.assertEqual(groups['interconnect'],['a'])
+
+    def test_drawings_dimension_projected_axes(self):
+        from experiments import mechanical_r2_system_cad as nc
+        part=dict(id='k',role='board',vertices=[[0,0,0],[10,0,0],[0,3,1]],triangles=[[0,1,2]])
+        out=dict(nc.drawings([part],'A'))
+        for key,val in [('plan','3.00 mm'),('elevation','1.00 mm')]:
+            self.assertIn('id="dimensions"',out[key])
+            self.assertIn('10.00 mm',out[key])
+            self.assertIn(val,out[key])
+
+    @unittest.skipUnless(importlib.util.find_spec('build123d'),'Pinned CAD required')
+    def test_export_fresh_root_and_reimport_on_artificial_parts(self):
+        import json,tempfile
+        from experiments import mechanical_r2_system_cad as nc
+        d=dict(stage='synthetic',instances={},inventory={},mounts=[],routing={},exterior={},contacts=[],
+               local={'stations':{}},shell_mm=[8,8,8],chassis_origin_mm=[0,0,0],required_refs=[],placements={})
+        for i,(group,role) in enumerate([('PCB1','printed'),('loom','board')]):
+            study.place(d,'artificial/'+role,study.cad.primitive([i*4,0,0],[2,2,2]),group,2,role,source='fixture')
+        shapes={k:study.cad.native(p)for k,p in d['instances'].items()}
+        cases={'nominal-selected':{'pass':True,'pairs':nc.pairs(shapes,[])},'service-extraction':{'pass':False,'checks':[]}}
+        r=dict(design=d,shapes=shapes,cases=cases,extra={})
+        with tempfile.TemporaryDirectory() as td:
+            target=Path(td)/'out'
+            report=nc.export_system(r,target)
+            self.assertTrue(report['selected_static_pass'])
+            self.assertFalse(report['fitted_screen_pass'])
+            for name in ['assembly.step.gz','assembly.glb','all-plan.svg.gz','units/PCB1.step.gz','parts/artificial--printed.stl']:
+                self.assertGreater((target/name).stat().st_size,0)
+            volumes=json.loads((target/'native-properties.json').read_text())['instances']
+            self.assertAlmostEqual(volumes['artificial/board']['volume_mm3'],8)
+            with self.assertRaises(FileExistsError):nc.export_system(r,target)
+
+class NewSheetStock(unittest.TestCase):
+    def test_cut_quantity_is_separate_from_sheet_purchase(self):
+        d=study.frame_design(ROOT)
+        rows=study.inventory(d)
+        for ref,n,size,baseline in [('MECH9',1,[80,29,.5],'201-2-300'),('MECH10',3,[80,5,.5],'C110-0.5x5x80')]:
+            r=rows[ref]
+            self.assertEqual(r['baseline_mpn'],baseline)
+            self.assertEqual(r['quantity'],n)
+            self.assertEqual(r['procurement_quantity'],1)
+            self.assertEqual(r['procurement_unit'],'sheet')
+            self.assertEqual(r['cut_mm'],size)
+            self.assertEqual(r['blank_mm'][2],size[2])
+            self.assertGreater(r['blank_mm'][1],n*size[1])
+            for key in r['instances']:
+                part=d['instances'][key]
+                self.assertEqual(part['size'],size)
+                self.assertEqual(part['cut_id'],r['cut_id'])
+            self.assertTrue(r['vendor_url'])
+            self.assertTrue(r['manual_url'])
+            self.assertFalse(r['physical_qualification'])
+
