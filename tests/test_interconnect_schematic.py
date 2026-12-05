@@ -188,3 +188,33 @@ def test_converter_input_undervoltage_and_held_deadline_derive_from_physical_par
     available = .5*12.6*(4.86**2-4.025**2)*.75
     assert 9.93 < seconds < 9.95
     assert available < seconds * 6
+
+
+def test_erc_disposition_rejects_wrong_pin_net_and_additional_conflict():
+    from copy import deepcopy
+    from experiments.interconnect_schematic import uid
+    from experiments.interconnect_schematic_run import review_erc
+    d=model()
+    v="harness"
+    proj="rover-harness"
+    path="/"+uid(proj,"root")+"/"+uid(proj,"solar-charger.kicad_sch")
+    flags={"10":("GND","#FLG0002","error"),"22":("PACK_P","#FLG0016","warning"),"23":("PACK_P","#FLG0016","warning")}
+    wrong_net=deepcopy(d)
+    next(c for c in wrong_net["components"] if c["reference"]=="U201")["pins"]["22"]["net"]="SYS"
+    cases=[]
+    for pin,(net,flag,severity) in flags.items():
+        anchor=next((ref,p) for n,ref,p,why in d["source_annotations"] if n==net)
+        target=next(c for c in d["components"] if c["reference"]==anchor[0])
+        fn=target["sheet"].lower().replace(" ","-")+".kicad_sch"
+        other="/"+uid(proj,"root")+"/"+uid(proj,fn)
+        cases.append({"severity":severity,"type":"pin_to_pin","items":[
+            {"uuid":uid(proj,path,"U201",pin)},{"uuid":uid(uid(proj,other,flag),"1")} ]})
+    rows={"sheets":[{"path":"/Solar charger/","uuid_path":path,"violations":cases}]}
+    assert len(review_erc(rows,d,v)["reviewed"])==3
+    assert review_erc(rows,wrong_net,v)["unexplained"]
+    altered=deepcopy(rows)
+    altered["sheets"][0]["violations"][0]["items"][0]["uuid"]=uid(proj,path,"U201","11")
+    assert review_erc(altered,d,v)["unexplained"]
+    duplicated=deepcopy(rows)
+    duplicated["sheets"][0]["violations"].append(cases[0])
+    assert review_erc(duplicated,d,v)["unexplained"]

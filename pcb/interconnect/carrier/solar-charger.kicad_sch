@@ -156,15 +156,15 @@
 (symbol "GRM188R71H473KA61D_51af1c98_1_1"
 (pin passive line (at -7.62 0 0) (length 3.81) (name "1" (effects (font (size 1.016 1.016)) )) (number "1" (effects (font (size 1.016 1.016)) )))
 (pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) )))))
-(symbol "Rover:GRM188R71H102KA01D_51af1c98"
+(symbol "Rover:GRM155R71H102KA01D_51af1c98"
 (pin_names (offset 0.6) (hide yes))
 (exclude_from_sim no) (in_bom yes) (on_board yes)
 (property "Reference" "C" (at 0 5.08 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "GRM188R71H102KA01D" (at 0 2.54 0) (effects (font (size 1.27 1.27)) ))
-(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GRM155R71H102KA01D" (at 0 2.54 0) (effects (font (size 1.27 1.27)) ))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(symbol "GRM188R71H102KA01D_51af1c98_0_1" (polyline (pts (xy -3.81 0) (xy -0.635 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.635 0) (xy 3.81 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -0.635 -2.54) (xy -0.635 2.54)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.635 -2.54) (xy 0.635 2.54)) (stroke (width 0.254) (type default)) (fill (type none))))
-(symbol "GRM188R71H102KA01D_51af1c98_1_1"
+(symbol "GRM155R71H102KA01D_51af1c98_0_1" (polyline (pts (xy -3.81 0) (xy -0.635 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.635 0) (xy 3.81 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -0.635 -2.54) (xy -0.635 2.54)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.635 -2.54) (xy 0.635 2.54)) (stroke (width 0.254) (type default)) (fill (type none))))
+(symbol "GRM155R71H102KA01D_51af1c98_1_1"
 (pin passive line (at -7.62 0 0) (length 3.81) (name "1" (effects (font (size 1.016 1.016)) )) (number "1" (effects (font (size 1.016 1.016)) )))
 (pin passive line (at 7.62 0 180) (length 3.81) (name "2" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) )))))
 (symbol "Rover:RC0603FR-076K04L_51af1c98"
@@ -708,12 +708,12 @@
 (symbol (lib_id "power:PWR_FLAG") (at 280.67 100.33 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid c4373818-7e4c-524e-8a7e-ce1b9d35102b) (property "Reference" "#FLG0005" (at 280.67 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 280.67 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Source basis" "TI BQ25798 bootstrap circuit: internal REGN charging path with external 47 nF to SW1." (at 280.67 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid 5a0bc3aa-01a5-59e1-9a11-5a6fdfd4a8fe)) (instances (project "rover-carrier" (path "/7790eac8-e938-5615-baa4-1a4757da9a9a/0b56b614-7647-5a4c-b7de-2ef1430a738d" (reference "#FLG0005") (unit 1)))))
 (wire (pts (xy 298.45 100.33) (xy 300.99 100.33)) (stroke (width 0) (type default)) (uuid 9aa6213d-14a2-5952-b236-3e0592a6c976))
 (global_label "SW1" (shape bidirectional) (at 300.99 100.33 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 0bf01697-19f6-52b2-8aa6-8d0a44ea0353))
-(symbol (lib_id "Rover:GRM188R71H102KA01D_51af1c98") (at 290.83 115.57 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2090a782-1073-5a28-9d1e-f733a99eeccb)
+(symbol (lib_id "Rover:GRM155R71H102KA01D_51af1c98") (at 290.83 115.57 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2090a782-1073-5a28-9d1e-f733a99eeccb)
 (property "Reference" "C206" (at 290.83 109.22 0) (effects (font (size 1.27 1.27)) ))
-(property "Value" "1nF" (at 290.83 111.76 0) (effects (font (size 1.27 1.27)) ))
-(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 290.83 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "1nF / 50V" (at 290.83 111.76 0) (effects (font (size 1.27 1.27)) ))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 290.83 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 290.83 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "MPN" "GRM188R71H102KA01D" (at 290.83 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "GRM155R71H102KA01D" (at 290.83 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Assembly" "solar-charger" (at 290.83 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid a8d8d6b1-a669-5847-957e-a1095dbb7a11))
 (pin "2" (uuid d1599e04-3b0f-52a5-a9fb-53b61188c8ed))

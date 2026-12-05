@@ -14,6 +14,7 @@ from .interconnect_candidate import BASE,ROOT
 from .interconnect_data import validate_model, variant_components
 from .interconnect_economics import variant_report
 from .interconnect_wiring import physical_rows, native_mates
+from .interconnect_schematic import uid
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -70,19 +71,55 @@ def schedule(model,parts):
     return rows
 
 
+def review_erc(report,model,variant):
+    protocol=json.loads((BASE/"protocol.json").read_text())
+    parts={p["reference"]:p for p in variant_components(model,variant)}
+    project="rover-"+variant
+    def path(title):
+        filename=re.sub("[^a-z0-9]+","-",title.lower()).strip("-")+".kicad_sch"
+        return "/"+uid(project,"root")+"/"+uid(project,filename)
+    expected={}
+    for row in protocol["reviewed_erc_pairs"]:
+        ref,pin,net=row["reference"],row["pin"],row["net"]
+        anchor,anchor_pin=row["source_anchor"]
+        if variant not in row["variant_scope"] or parts[ref]["pins"][pin]["net"]!=net:
+            continue
+        for i,(rail,source,pad,_) in enumerate(model["source_annotations"],1):
+            if (rail,source,pad)!=(net,anchor,anchor_pin) or parts[anchor]["pins"][pad]["net"]!=net:
+                continue
+            where=path(parts[ref]["sheet"])
+            pin_uuid=uid(project,where,ref,pin)
+            flag_uuid=uid(uid(project,path(parts[anchor]["sheet"]),f"#FLG{i:04}"),"1")
+            expected[(where,row["rule"],row["severity"],frozenset([pin_uuid,flag_uuid]))]=row
+    reviewed=[];unexplained=[]
+    for sheet in report["sheets"]:
+        for failure in sheet["violations"]:
+            ids=[i["uuid"] for i in failure["items"]]
+            token=(sheet["uuid_path"],failure["type"],failure["severity"],frozenset(ids))
+            accepted=expected.pop(token,None) if len(ids)==2 else None
+            if accepted:
+                reviewed.append({**accepted,"native_pin_uuids":ids})
+            else:
+                unexplained.append({"sheet":sheet["path"],"finding":failure})
+    return {"reviewed":reviewed,"unexplained":unexplained,"expected_but_absent":list(expected.values())}
+
+
 def run(out):
     out.mkdir(parents=True,exist_ok=True)
     model=json.loads((BASE/"model.json").read_text());market=json.loads((BASE/"market.json").read_text())
     req=json.loads((BASE/"requirements.json").read_text()); summary=validate_model(model,req)
     runtime=json.loads((ROOT/".tools/interconnect-runtime.json").read_text())
     cli=runtime["kicad"]["cli"];commands=[]
-    def execute(args):
-        result=subprocess.run(cli+args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-        commands.append({"argv":cli+args,"exit":result.returncode,"text":result.stdout})
-        if result.returncode:raise RuntimeError(result.stdout)
+    def execute(args,accepted=(0,),prefix=cli):
+        result=subprocess.run(prefix+args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        commands.append({"argv":prefix+args,"exit":result.returncode,"text":result.stdout})
+        if result.returncode not in accepted:raise RuntimeError(result.stdout)
         return result.stdout.strip()
     started=datetime.now(timezone.utc).isoformat()
     version=execute(["version"])
+    execute([container(ROOT/"experiments/interconnect_kicad_pads.py"),container(BASE/"model.json"),
+             container(ROOT/"pcb/interconnect"),container(out/"footprint-pad-reconciliation.json")],
+            prefix=runtime["kicad"]["python"])
     results={}
     for variant in model["variants"]:
         destination=out/variant;destination.mkdir(exist_ok=True)
@@ -91,7 +128,7 @@ def run(out):
             args=["sch","export",action]
             if fmt:args.extend(["--format",fmt])
             execute(args+["-o",container(destination/filename),container(schematic)])
-        execute(["sch","erc","--format","json","-o",container(destination/"erc.json"),container(schematic)])
+        execute(["sch","erc","--exit-code-violations","--format","json","-o",container(destination/"erc.json"),container(schematic)],accepted=(0,5))
         parts=variant_components(model,variant)
         checks=compare_xml(destination/"netlist.xml",parts)
         save(destination/"pin-net-equivalence.json",checks)
@@ -111,7 +148,10 @@ def run(out):
         for count in (1,5):save(destination/f"economics-{count}.json",variant_report(model,market,variant,count))
         erc=json.loads((destination/"erc.json").read_text())
         errors=[v for s in erc["sheets"] for v in s["violations"]]
-        results[variant]={"sheets":len(erc["sheets"]),"rule_findings":dict(Counter(v["type"] for v in errors)),
+        disposition=review_erc(erc,model,variant)
+        save(destination/"erc-disposition.json",disposition)
+        results[variant]={"reviewed_findings":len(disposition["reviewed"]),"unexplained_findings":len(disposition["unexplained"]),
+                          "missing_expected_findings":len(disposition["expected_but_absent"]),"sheets":len(erc["sheets"]),"rule_findings":dict(Counter(v["type"] for v in errors)),
                           "severity":dict(Counter(v["severity"] for v in errors)),"equivalence":checks}
     sources=sorted(list(BASE.glob("*"))+[p for p in (ROOT/"pcb/interconnect").rglob("*") if p.is_file() and (".kicad_" in p.name or p.name.endswith("-lib-table"))]
                    +list((ROOT/"experiments").glob("interconnect*.py"))+[ROOT/"tests/test_interconnect_schematic.py"])
@@ -122,7 +162,7 @@ def run(out):
               "outputs_sha256":{str(p.relative_to(out)):digest(p) for p in sorted(out.rglob("*")) if p.is_file() and p.name!="manifest.json"}}
     save(out/"manifest.json",manifest)
     for v,r in results.items():print(v, r["sheets"],r["rule_findings"],"pin mismatches:",len(r["equivalence"]["differences"]))
-    if any(r["rule_findings"] or any(r["equivalence"][k] for k in ("differences","missing","unexpected")) for r in results.values()):
+    if any(r["unexplained_findings"] or r["missing_expected_findings"] or any(r["equivalence"][k] for k in ("differences","missing","unexpected")) for r in results.values()):
         return 1
     return 0
 

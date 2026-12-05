@@ -79,7 +79,8 @@ def populate_solar(c):
     cap("C203","47nF","BST1","SW1")
     cap("C204","47nF","BST2","SW2")
     cap("C205","4.7uF","REGN","GND")
-    cap("C206","1nF","SDRV","GND")
+    c.two("C206","GRM155R71H102KA01D","1nF / 50V",
+          "Capacitor_SMD:C_0402_1005Metric","SDRV","GND","capacitor")
     c.lf("L201","XAL5030-102MEC","1uH","Inductor_SMD:L_Coilcraft_XAL5030-XXX","SW1","SW2")
     for idx,(net,n) in enumerate((("PV_VBUS",2),("PMID",3),("SYS",5),("PACK_P",2))):
         for i in range(n):cap("C"+str(210+10*idx+i),"10uF",net,"GND")
