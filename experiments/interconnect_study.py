@@ -245,6 +245,13 @@ def produce(b,out):
         for key in ('outlay','consumed'):
             delta=paired(order_items(a,key),order_items(c,key))
             pair[key+'_usd']={k:round(v,2) for k,v in delta.items()}
+        common=0.
+        for mpn,ar in a['procurement']['items'].items():
+            cr=c['procurement']['items'].get(mpn)
+            if cr and cr['unit_material_cost_range_usd']==ar['unit_material_cost_range_usd'] and cr['provenance']==ar['provenance']:
+                common+=min(ar['purchased_quantity'],cr['purchased_quantity'])*ar['unit_material_cost_usd']
+        pair['shared_matched_procurement_usd']=round(common,2)
+        pair['unmatched_procurement_usd']={v:round(reports[v,units]['procurement']['material_cost_usd']-common,2) for v in ('harness','carrier')}
         summary['fabricators'][units]=fabricators(market,b['dimensions_mm'],units)
         labor={}
         for name,rate,common,crimp,joint,mount,setup,ship in [

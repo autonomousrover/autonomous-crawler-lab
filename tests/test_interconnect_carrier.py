@@ -110,3 +110,19 @@ def test_full_fleet_buys_two_three_board_lots_but_installs_one_junction_per_rove
     swap=battery_swap(report,5)
     assert swap['avoided_purchase_usd']==111.95
     assert swap['mass_replacement_g']['nominal']==round(report['installed_mass']['total_g']['nominal']-107+60,3)
+
+
+def test_fabrication_check_rejects_missing_mask_and_extra_drill(tmp_path):
+    from experiments.interconnect_carrier_run import validate_fabrication
+    for ext,fun in [('gtl','Copper,L1,Top'),('gbl','Copper,L2,Bot'),('gts','Soldermask,Top'),
+                    ('gbs','Soldermask,Bot'),('gto','Legend,Top'),('gbo','Legend,Bot'),('gm1','Profile,NP')]:
+        (tmp_path/f'b.{ext}').write_text('G04 #@! TF.FileFunction,'+fun+'*\nM02*\n')
+    for kind,n in [('PTH',107),('NPTH',17)]:
+        (tmp_path/f'b-{kind}.drl').write_text('M48\n'+n*'X1Y1\n'+'M30\n')
+    validate_fabrication(tmp_path,107)
+    (tmp_path/'b-NPTH.drl').write_text('M48\n'+18*'X1Y1\n'+'M30\n')
+    with pytest.raises(ValueError,match='drill'):
+        validate_fabrication(tmp_path,107)
+    (tmp_path/'b.gbs').unlink()
+    with pytest.raises(ValueError,match='layer'):
+        validate_fabrication(tmp_path,107)
