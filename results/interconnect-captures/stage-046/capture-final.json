@@ -1,9 +1,9 @@
 {
   "source": {
     "repository": "https://github.com/pwdel/autonomous-crawler-lab",
-    "commit": "d1b939eb44f21e5c9a5ba3c2a79c071bfdec74ea",
+    "commit": "6f250d6779cd08f92782101198e1636ef44b98a1",
     "path": "web/interconnect/index.html",
-    "sha256": "e2d8f2689fd846a8dbfeb82db07ba481533a53daa8d1e69668a1a851ffe8c1ee"
+    "sha256": "10863efe6d60546f25715a34b0a0431d9dddd7d70dc75604631d3f7f275acdb5"
   },
   "method": "browser-screenshot",
   "tool": {
@@ -13,34 +13,20 @@
   },
   "captures": [
     {
-      "path": "front-copper-final.jpg",
-      "captured_at": "2026-12-05T04:40:14.561Z",
-      "context": "Actual carrier front copper displayed from native run-05, 94x66mm board and external high-current boundaries.",
-      "sha256": "755662f69214e4f3caf6ec69a7d052a4e2ea3e4658eadda6670f764454880ba5"
+      "path": "eaton-basis.jpg",
+      "captured_at": "2026-12-05T04:52:14.565Z",
+      "context": "Corrected Eaton cell mass basis: manufacturer 3.2g typical, endpoints explicitly study sensitivities, source link and unknown minimum.",
+      "sha256": "b99408355ca1dfdbf9596c653a4ecf156e6682e1faaebd834da0677e724912e5"
     },
     {
-      "path": "overview-final.jpg",
-      "captured_at": "2026-12-05T04:39:46.467Z",
-      "context": "Actual reference full-build overview, one rover and OSH Park reference lots.",
-      "sha256": "5c83b4f3c59bea74e26174f4bc181a04311ac1862a6ca5e199ee112cd5b44353"
-    },
-    {
-      "path": "five-rover-order-final.jpg",
-      "captured_at": "2026-12-05T04:40:27.093Z",
-      "context": "Actual carrier five-rover order inventory, U101 reference search and source downloads.",
-      "sha256": "59abb5aa3ab1c8329e82aacd061f4d777f1d521cbc78445dd9b52e12ae906f2f"
-    },
-    {
-      "path": "mobile-five-jlc-final.jpg",
-      "captured_at": "2026-12-05T04:40:45.838Z",
-      "context": "Actual 390px mobile five-rover JLCPCB conditional comparison; document width equals viewport width.",
-      "sha256": "9adc31198efb42ea274da9e81eb2b31475ed9bd590c53f395a2fc989cde36c7b"
+      "path": "unverified-minimum.jpg",
+      "captured_at": "2026-12-05T04:52:23.676Z",
+      "context": "Corrected carrier five-rover OSH Park reference order, $4597.61 baseline, six boards purchased, minimum3 explicitly unverified and basis-source links.",
+      "sha256": "0d7e9872bff2e5feff84e23d23f8affe83818fa0a736508bebe601dfa2eeb8d5"
     }
   ],
   "checks": {
-    "mobile_document_width": 390,
-    "mobile_viewport": 390,
-    "viewport_reset": true,
-    "console_errors": []
+    "console_errors": [],
+    "viewport_override": false
   }
 }
