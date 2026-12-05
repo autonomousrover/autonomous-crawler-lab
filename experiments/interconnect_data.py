@@ -347,10 +347,12 @@ def _check_path_connections(label, pin_nets, active_paths, transfers, references
         if spec.get("native") else set()
     )
     _coverage(set(active_paths), set(required), f"{label} missing required electrical paths")
+    nets_by_path = {}
     for name, pins in active_paths.items():
         for pin in pins:
             if pin not in pin_nets or pin[0] not in references:
                 raise ValueError(f"{label} {name} disconnected or unlisted path pin: {pin[0]}.{pin[1]}")
+        nets_by_path[name] = {pin_nets[pin] for pin in pins}
         if name in required:
             for (reference, pin), endpoint in zip((pins[0], pins[-1]), required[name]):
                 component = components[reference]
@@ -374,6 +376,15 @@ def _check_path_connections(label, pin_nets, active_paths, transfers, references
             raise ValueError(f"{label} {name} requires a {required_transfer} transfer between nets")
         if name in required and native_nets and not traversed & native_nets:
             raise ValueError(f"{label} {name} does not traverse the required native cable media")
+
+
+    for group in spec.get("separate", []):
+        path_on_net = {}
+        for name in group:
+            for net in sorted(nets_by_path[name]):
+                other = path_on_net.setdefault(net, name)
+                if other != name:
+                    raise ValueError(f"{label} separate conductors {other} and {name} share net {net}")
 
 
 def _connected_from(graph, first):
@@ -530,6 +541,18 @@ def validate_model(model: dict, requirements: dict) -> dict:
                     if assembly not in link_requirements[interface]["assemblies"]:
                         raise ValueError(f"{interface} {name} transfer needs a required assembly")
             link_requirements[interface][key] = spec
+    separation = _mapping(requirements.get("separate_conductors", {}), "separate_conductors")
+    _coverage(required_interface_ids, set(separation), "unknown separate_conductors interface IDs")
+    for interface, groups in separation.items():
+        if not isinstance(groups, list) or not groups:
+            raise ValueError(f"{interface} separate_conductors must name at least one group")
+        required_paths = set(link_requirements[interface].get("paths", {}))
+        for group in groups:
+            paths = _names(group, f"{interface} separate conductors")
+            if len(paths) < 2:
+                raise ValueError(f"{interface} separation group needs at least two conductor paths")
+            _coverage(required_paths, paths, f"{interface} separate conductors names unknown path")
+        link_requirements[interface]["separate"] = groups
     mechanical_ids = _names(
         requirements.get("mechanical_interfaces", []), "required mechanical interfaces", allow_empty=True
     )

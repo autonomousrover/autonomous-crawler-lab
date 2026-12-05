@@ -352,7 +352,7 @@ def _real_requirement_fixture(connection, interface_id, first_assembly, second_a
     for row in full["assemblies"]:
         if interface_id in row["interfaces"]:
             requirements["assemblies"].append({**row, "interfaces": [interface_id]})
-    for field in ("electrical_paths", "native_links", "required_path_transfers"):
+    for field in ("electrical_paths", "native_links", "required_path_transfers", "separate_conductors"):
         if interface_id in full.get(field, {}):
             requirements[field] = {interface_id: full[field][interface_id]}
     model["assemblies"] = [{"id": assembly} for assembly in (first_assembly, second_assembly)]
@@ -391,9 +391,8 @@ def test_real_csi_requirement_rejects_wrong_media_pin_count_or_length(connection
         validate_model(model, requirements)
 
 
-def test_real_csi_data_lane_open_fails_even_with_ground_and_other_lanes_intact(connection):
-    from experiments.interconnect_data import validate_model
-
+@pytest.fixture
+def csi_link(connection):
     model, requirements = _real_requirement_fixture(connection, "csi-camera-link", "camera", "pi-compute")
     camera, cable, pi = model["components"]
     camera["kind"] = "camera"
@@ -416,10 +415,31 @@ def test_real_csi_data_lane_open_fails_even_with_ground_and_other_lanes_intact(c
         interface["nets"].append(lane)
         interface["paths"].append({"id": lane, "pins": [relevant_pins[0], relevant_pins[-1]]})
 
+    return model, requirements
+
+
+def test_real_csi_data_lane_open_fails_even_with_ground_and_other_lanes_intact(csi_link):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = csi_link
     assert validate_model(model, requirements)["required_interface_count"] == 1
     data = next(net for net in model["nets"] if net["id"] == "data0_p")
     data["endpoints"].pop(0)
     with pytest.raises(ValueError, match="csi-camera-link.*data0_p.*disconnected"):
+        validate_model(model, requirements)
+
+
+@pytest.mark.parametrize(("keep", "remove"), [("data0_p", "data0_n"), ("clock_p", "data0_p")])
+def test_real_csi_rejects_shorted_conductors_with_every_pin_retained(csi_link, keep, remove):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = csi_link
+    assert validate_model(model, requirements)["required_interface_count"] == 1
+    nets = {net["id"]: net for net in model["nets"]}
+    nets[keep]["endpoints"].extend(nets[remove]["endpoints"])
+    model["nets"].remove(nets[remove])
+    model["interfaces"][0]["nets"].remove(remove)
+    with pytest.raises(ValueError, match=f"csi-camera-link.*share.*{keep}"):
         validate_model(model, requirements)
 
 
@@ -496,3 +516,124 @@ def test_factory_battery_inclusion_requires_content_evidence_without_changing_ba
     coverage = validate_model(model, requirements)["variants"]["harness"]
     assert coverage["included_component_count"] == 1
     assert battery["kind"] == "battery"
+
+
+@pytest.mark.parametrize(("interface_id", "first", "second", "positive"), [
+    ("aon-3v3-distribution", "always-on-supply", "esp32-controller", "power"),
+    ("pack-main-protection", "shared-pack", "pack-protection", "positive"),
+])
+def test_real_supply_requirement_fails_with_only_ground(connection, interface_id, first, second, positive):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _real_requirement_fixture(connection, interface_id, first, second)
+    interface = model["interfaces"][0]
+    required = requirements.get("electrical_paths", {}).get(interface_id, {})
+    if "return" in required:
+        left, _, right = model["components"]
+        for part, end in zip((left, right), required["return"]):
+            part["pins"]["1"]["ports"] = [end["port"]]
+        interface["paths"] = [{
+            "id": "return",
+            "pins": [{"reference": left["reference"], "pin": "1"}, {"reference": right["reference"], "pin": "1"}],
+        }]
+    with pytest.raises(ValueError, match=f"{interface_id}.*missing required electrical paths.*{positive}"):
+        validate_model(model, requirements)
+
+
+def test_gnss_rf_and_bias_can_share_the_documented_coax_center(connection):
+    from experiments.interconnect_data import load_json, validate_model
+
+    model, requirements = _real_requirement_fixture(
+        connection, "gnss-sma-mate", "gnss-antenna", "gnss-receiver"
+    )
+    full = load_json("configs/interconnect/requirements.json")
+    for row in requirements["assemblies"]:
+        row["interfaces"].append("gnss-antenna-bias")
+    for field in ("electrical_paths", "native_links"):
+        requirements[field]["gnss-antenna-bias"] = full[field]["gnss-antenna-bias"]
+
+    antenna, coax, receiver = model["components"]
+    coax["native_link"] = {"standard": "sma-coax", "length_mm": 200}
+    for part in (antenna, receiver):
+        part["pins"]["1"]["ports"] = ["sma_center"]
+        part["pins"]["2"] = {"domain": "protected", "ports": ["sma_shield"]}
+    coax["pins"]["2"] = {"domain": "protected"}
+    center = model["nets"][0]
+    center["media"] = ["native_cable"]
+    model["nets"].append({
+        **center, "id": "SHIELD", "endpoints": [
+            {"reference": part["reference"], "pin": "2"} for part in (antenna, coax, receiver)
+        ],
+    })
+
+    def path(name, pin):
+        return {"id": name, "pins": [
+            {"reference": receiver["reference"], "pin": pin},
+            {"reference": antenna["reference"], "pin": pin},
+        ]}
+
+    rf = model["interfaces"][0]
+    rf["nets"].append("SHIELD")
+    rf["paths"] = [path("center", "1"), path("shield", "2")]
+    model["interfaces"].append({
+        **rf, "id": "gnss-antenna-bias", "nets": [center["id"]], "paths": [path("bias", "1")],
+    })
+    assert validate_model(model, requirements)["required_interface_count"] == 2
+
+
+def test_independent_checklist_electrical_links_have_conductors_or_specific_closure():
+    from experiments.interconnect_data import load_json
+
+    requirements = load_json("configs/interconnect/requirements.json")
+    all_ids = {name for row in requirements["assemblies"] for name in row["interfaces"]}
+    mechanical = set(requirements["mechanical_interfaces"])
+    conductors = set(requirements["electrical_paths"])
+    closure = set(requirements["conductor_closure"])
+    assert mechanical.isdisjoint(conductors | closure)
+    assert conductors.isdisjoint(closure)
+    assert mechanical | conductors | closure == all_ids
+    assert closure == {"service-source-exclusion", "vehicle-harness-interfaces"}
+
+
+def test_reserve_charger_feedback_can_tap_the_post_shunt_kelvin_net(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = _real_requirement_fixture(
+        connection, "reserve-charge-sense", "reserve-charger", "reserve-charger"
+    )
+    model["assemblies"].pop()
+    shunt, divider, charger = model["components"]
+    shunt["pins"] = {
+        "1": {"domain": "protected", "ports": ["reserve_charge_shunt_source_kelvin"]},
+        "2": {"domain": "protected", "ports": [
+            "reserve_charge_shunt_bank_kelvin", "reserve_charge_voltage_pickoff",
+        ]},
+    }
+    divider["pins"] = {"1": {"domain": "protected"}, "2": {"domain": "protected"}}
+    charger["pins"] = {
+        "1": {"domain": "protected", "ports": ["reserve_charge_meter_source"]},
+        "2": {"domain": "protected", "ports": ["reserve_charge_meter_bank"]},
+        "3": {"domain": "protected", "ports": ["reserve_charge_vfb"]},
+    }
+
+    def pin(part, name):
+        return {"reference": part["reference"], "pin": name}
+
+    prototype = model["nets"][0]
+    model["nets"] = [
+        {**prototype, "id": "CHARGE_SOURCE", "endpoints": [pin(shunt, "1"), pin(charger, "1")]},
+        {**prototype, "id": "CHARGE_BANK", "endpoints": [pin(shunt, "2"), pin(charger, "2"), pin(divider, "1")]},
+        {**prototype, "id": "DIVIDED_VOLTAGE", "endpoints": [pin(divider, "2"), pin(charger, "3")]},
+    ]
+    interface = model["interfaces"][0]
+    interface["nets"] = [net["id"] for net in model["nets"]]
+    interface["paths"] = [
+        {"id": "kelvin-source", "pins": [pin(shunt, "1"), pin(charger, "1")]},
+        {"id": "kelvin-bank", "pins": [pin(shunt, "2"), pin(charger, "2")]},
+        {"id": "voltage", "pins": [pin(shunt, "2"), pin(divider, "1"), pin(divider, "2"), pin(charger, "3")]},
+    ]
+    interface["transfers"] = [{
+        "reference": divider["reference"], "pins": ["1", "2"],
+        "source_kind": "manufacturer_specification", "source": "Fixture manufacturer's feedback network",
+    }]
+    assert validate_model(model, requirements)["required_interface_count"] == 1
