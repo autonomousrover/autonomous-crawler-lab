@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-05T03:49:31.289403+00:00",
+  "observed_date_local": "2026-12-04",
+  "status": "Supplemental screen only; not a selected installed alternative or checkout quote.",
+  "source_model": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "1bad75fd1d3c325ec945092d500d7b6dd06c1e3c",
+    "path": "configs/interconnect/model.json",
+    "sha256": "a9acc605d2efb88696ac7d017ede786c8063fc16db719d9a51ca42e005db235c"
+  },
+  "selected_signal_junctions": [
+    {
+      "connector": "J1500",
+      "pins": {
+        "1": "3V3_AON",
+        "2": "GND",
+        "3": "GNSS_TX_TO_ESP",
+        "4": "ESP_TX_TO_GNSS"
+      }
+    },
+    {
+      "connector": "J1503",
+      "pins": {
+        "1": "GNSS_PPS",
+        "2": "GND",
+        "3": null,
+        "4": null
+      }
+    },
+    {
+      "connector": "J1506",
+      "pins": {
+        "1": "ESC_PWM_SAFE",
+        "2": null,
+        "3": "STEER_PWM_SAFE",
+        "4": null
+      }
+    },
+    {
+      "connector": "J1509",
+      "pins": {
+        "1": "STOP_OK",
+        "2": "GND",
+        "3": "ACT_LATCH_Q",
+        "4": "ESP_WATCHDOG_TICK"
+      }
+    },
+    {
+      "connector": "J1512",
+      "pins": {
+        "1": "ESP_TX_TO_PI",
+        "2": "PI_TX_TO_ESP",
+        "3": "PI_APP_HEARTBEAT",
+        "4": "GND"
+      }
+    },
+    {
+      "connector": "J1515",
+      "pins": {
+        "1": "PI_PWR_ON_REQ",
+        "2": "MANUAL_SHUTDOWN",
+        "3": "PI_PWR_OFF_REQ",
+        "4": "GND"
+      }
+    },
+    {
+      "connector": "J1518",
+      "pins": {
+        "1": "PI_5V_GOOD",
+        "2": "POWER_FAULT_N",
+        "3": "PI_OFF_COMPLETE",
+        "4": "GND"
+      }
+    },
+    {
+      "connector": "J1521",
+      "pins": {
+        "1": "POWER_I2C_SCL",
+        "2": "POWER_I2C_SDA",
+        "3": "3V3_AON",
+        "4": "GND"
+      }
+    },
+    {
+      "connector": "J1524",
+      "pins": {
+        "1": "ESP_BANK_CFG_CLK",
+        "2": "ESP_HEALTH_READY",
+        "3": "ESP_SOL_PERMIT",
+        "4": "GND"
+      }
+    },
+    {
+      "connector": "J1527",
+      "pins": {
+        "1": "PI_IF_ENABLE",
+        "2": "ACTUATOR_PERMIT_REQ",
+        "3": "ESC_PWM_RAW",
+        "4": "STEER_PWM_RAW"
+      }
+    },
+    {
+      "connector": "J1530",
+      "pins": {
+        "1": "BANK_HOT_OK",
+        "2": "BANK_COLD_OK",
+        "3": "3V3_GUARD",
+        "4": "GND"
+      }
+    },
+    {
+      "connector": "J1533",
+      "pins": {
+        "1": "BANK_NTC",
+        "2": "GND",
+        "3": null,
+        "4": null
+      }
+    },
+    {
+      "connector": "J1536",
+      "pins": {
+        "1": "SOL_TS",
+        "2": "GND",
+        "3": null,
+        "4": null
+      }
+    },
+    {
+      "connector": "J1539",
+      "pins": {
+        "1": "PACK_THERM",
+        "2": "CELL_N",
+        "3": null,
+        "4": null
+      }
+    }
+  ],
+  "pin_budget": {
+    "junction_pairs": 14,
+    "physical_positions": 56,
+    "populated_positions": 46,
+    "unique_named_nets": 35,
+    "interpretation": "35 unique nets is an ideal consolidation lower bound, not permission to collapse return contacts. A literal 46-populated-contact allocation fits 50 positions with four spares; a 24-position connector does not."
+  },
+  "items": [
+    {
+      "mpn": "L77SDD50S",
+      "role": "50-position female solder-cup mate",
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/amphenol-cs-commercial-products/L77SDD50S/4888744",
+      "manufacturer_source": "https://www.amphenol-cs.com/product/l77sdd50s.html",
+      "observed_prices_usd": {
+        "1": 3.92,
+        "10": 3.331,
+        "25": 3.1224,
+        "50": 2.973
+      },
+      "stock_observed_direct_page": 59,
+      "stock_note": "Search indexed excerpt showed192; direct returned page showed59. No reservation.",
+      "cache_age": "direct returned page:3 months; manufacturer page:yesterday",
+      "package": "tray",
+      "minimum_displayed_price_quantity": 1,
+      "minimum_order_verified": false
+    },
+    {
+      "mpn": "L717SDD50P",
+      "role": "50-position male solder-cup mate",
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/amphenol-icc-commercial-products/L717SDD50P/3464976",
+      "manufacturer_source": "https://www.amphenol-cs.com/product/l717sdd50p.html",
+      "observed_prices_usd": {
+        "1": 4.26,
+        "10": 3.619,
+        "25": 3.392,
+        "50": 3.23
+      },
+      "stock_observed_direct_page": 236,
+      "cache_age": "last month",
+      "package": "tray",
+      "minimum_displayed_price_quantity": 1,
+      "minimum_order_verified": false
+    },
+    {
+      "mpn": "977-050-020R121",
+      "role": "50-position shell-D backshell; two per cable-to-cable pair",
+      "source_kind": "distributor_observation",
+      "source": "https://sc-b.digikeyassets.com/en/products/detail/norcomp-inc/977-050-020R121/858506",
+      "canonical_product_url": "https://www.digikey.com/en/products/detail/norcomp-inc/977-050-020R121/858506",
+      "manufacturer_source": "https://www.norcomp.net/series/977series",
+      "observed_prices_usd": {
+        "1": 4.43,
+        "10": 3.763,
+        "25": 3.5272,
+        "50": 3.3586
+      },
+      "stock_observed_direct_page": 2300,
+      "stock_note": "DigiKey normal endpoint could not be opened; official asset-domain indexed page returned these values. Older search excerpt4.24/1122 is not the selected observation.",
+      "cache_age": "last week",
+      "package": "bulk",
+      "minimum_displayed_price_quantity": 1,
+      "minimum_order_verified": false
+    }
+  ],
+  "manufacturer_characteristics": {
+    "L77SDD50S_and_L717SDD50P": "Standard-density 50-position, three-row, stamped 3 A signal D-sub; 20 AWG solder cups, shell D, 3.05 mm clear mounting holes, 100 mating cycles. Actual aggregate current, thermal behavior and fit require qualification.",
+    "977_series": "50-position standard / 78-position high-density shell D versions, metallized plastic, 180-degree cable exit, supplied 4-40 mating hardware and internal strain relief. Optional SR kit and optional thumbscrews are separate. The named optional 160-000-050R031 / -070R031 are not compatible with 50 positions.",
+    "cross_vendor_fit": "Shared shell-size designation is a screening basis, not physical mating or retention verification."
+  },
+  "partial_material_arithmetic": {
+    "one_pair_usd": 17.04,
+    "five_pairs_usd": 78.53,
+    "includes": "One female, one male and two backshells per pair. The assembled solder-cup connectors include their contacts.",
+    "excludes": [
+      "wire",
+      "solder",
+      "insulation",
+      "fanout/mounting",
+      "tooling",
+      "assembly/labor",
+      "shipping/tax/tariff",
+      "nativeRF/CSI/high-currentpowerconnections"
+    ],
+    "not_complete_rover_cost": true
+  },
+  "mass": {
+    "manufacturer_published_mass_established": false,
+    "value_g": null,
+    "note": "Do not use zero mass. Use explicit positive engineering intervals if screening complete mass. A retailer 0.00 lb placeholder and a non-primary 27 g listing are not manufacturer weight evidence."
+  },
+  "drawing": {
+    "source": "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/l77sdxxxs.pdf",
+    "web_open": "Official one-page PDF found; dimensions were not verified from its drawing.",
+    "binary_download": "curl returned403; no original file/digest retained.",
+    "sha256": null,
+    "dimensions_verified": false
+  },
+  "remaining_limits": [
+    "No replacement of native RF coax or CSI cable",
+    "No merging of raw CELL_N with protected GND",
+    "Aggregate contact current and ground-reference/EMI behavior unqualified",
+    "46 soldered positions per half; common service boundary and fanout remain",
+    "Mating orientation, backshell fit, routing and physical mass require verification",
+    "This supplement does not select a complete large-junction BOM"
+  ]
+}
