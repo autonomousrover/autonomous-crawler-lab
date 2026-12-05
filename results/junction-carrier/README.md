@@ -2,6 +2,10 @@
 
 The current release is [run 05](run-05/decision.md), produced by `a019ecfc63d7610c69892f09fd2868c2f7ef4444` and committed in `7b2b2dc330a766b7015ed6d812951b0448888e19`. The routed subset has 13 keyed headers, 44 soldered wire lands and 33 routed nets. Both complete alternatives retain the fourteenth raw-pack thermistor junction off board. Native RF, CSI and higher-current power paths stay external.
 
+For five rovers, the harness needs 63.175 m of Alpha 3050 BK005 and buys three 30.48 m spools for $224.55. The carrier needs 58.775 m and buys two for $149.70. The avoided $74.85 spool drives the $36.13 saving under the conditional JLCPCB offer. With enough wire already on hand for either fleet, the carrier costs $38.72 more in additional cash, holding every other purchase fixed.
+
+The 24 AWG wire has a nominal insulation diameter of 0.056 ± 0.002 in. Molex specifies 0.056–0.073 in for the 64016-0201 tool with the selected 43030-0007 and 43031-0007 terminals. The nominal diameter meets the lower limit and the 0.054 in tolerance endpoint falls below it. Verify lot diameter and crimp retention for both designs before assembly. A substitute requires a fresh procurement and mass comparison. [Alpha Wire 3050 construction](https://www.alphawire.com/products/wire/hook-up-wire/premium/3050?popup=pdf) · [Molex tooling specification, page 2](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationtoolingspecificationpdf/640/64016/ATS-640160201-001.pdf#page=2) · [Wire order and fit evidence](../../research/sources/interconnect-2026-12-04/wire-purchase-and-crimp-fit.json)
+
 | Evidence | Location |
 |---|---|
 | Finished drawings, manufacturing data, native project and vendored footprint dependencies | [Manufacturing review ZIP](run-05/junction-manufacturing-review.zip) |
