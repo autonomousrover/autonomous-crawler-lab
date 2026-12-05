@@ -265,6 +265,12 @@ def fixtures(d,specs):
         for t,n in [('from_pin','start'),('to_pin','end')]:
             if w[t].startswith('J1104.'):d['endpoints'][w[t]]['xyz']=specs[w['segment_id']][n]
     receiver_mate(d)
+    d['instances']['ESC/ESC-rx-mate'].update(reference='W1115',source=RECEIVER)
+    motions=d['local']['stations']['PCB9']['motions']
+    release=next(m for m in motions if 'J1303' in m['moving'])
+    release.update(moving=['J1303','wing/J1303-power-wing','wing/J1303-power-tail-0','wing/J1303-power-tail-1'],
+                   removed=['wing/J1303-board-lock-0-screw','wing/J1303-board-lock-1-screw'],
+                   scope='Isolated cassette on bench after docking pins disengage and both retaining screws are removed. Slide the soldered wing, pins, leads and plug together. No independent plug withdrawal.')
     return dict(combs=combs,glands=glands,endpoint_changes={'BT1':'Oriented exits toward +X in symmetric pocket. Confirm delivered geometry.',
             'J1104':'Exit centres raised 1.5 mm to local Z8. Confirm with connector drawing.',
             'donor':'Conditional boundary at proxy body top, true motor and servo terminals remain deferred.'})
@@ -594,10 +600,10 @@ def pack_service(d,shapes):
     remain={k:s for k,s in shapes.items() if k not in removed}
     bb={k:nc.bounds(s) for k,s in remain.items()}
     checks=[]
-    for u in d['local']['stations']['J1103']['sweeps']:
-        if 'screw-driver' in u['name']:
-            checks.append(nc.region_check(u['name'],st.transform_region(d,'J1103',u['region']),remain,bb,sorted(set(remain)-set(fasteners))))
-    cap=[clip,*fasteners]
+    for k in fasteners:
+        checks.append(nc.release_screw(remain,set(remain),k,-1,bb))
+        remain.pop(k)
+    cap=[clip]
     checks.append(dict(nc.travel(remain,cap,sorted(set(remain)-set(cap)),-75,bb),name='remove XT60 keeper'))
     for k in cap:remain.pop(k)
     moving=[plug,balance,*[v['shape'] for v in wires.values()]]
@@ -807,13 +813,20 @@ class BranchDock:
         pod=self.item(self.tag+'-pod')
         cap=self.item(self.tag+'-cap')
         self.board=self.place('pin-insert',self.box([cx-3.1,y,z],[6.2,2.9,1.6]),'board')
-        self.cb(pod,[cx-3.15,y-.1,z],[6.3,3.02,4.8])
+        self.cb(pod,[cx-3.15,y-.1,z],[6.3,3.15,c+3.3-z])
         # Two shaped openings below the insert. A removable front lip and three
         # ribs transfer retention into the existing sensor cap and screw.
         cap_z=c+3.2
         self.ub(cap,[cx-4,y-1.2,z],[8,1.2,cap_z+2-z])
-        for dx in (-2.7,0,2.7):
-            self.ub(cap,[cx+dx-.31,y,z+1.6],[.62,2.8,cap_z-z-1.6])
+        # Three wider cap fingers reach the encapsulated splice ends.
+        # Open the pocket to the top so no pod material crosses a finger.
+        for lo,hi in ((-3.,-1.92),(-.62,.62),(1.92,3.)):
+            self.ub(cap,[cx+lo,y,z+1.6],[hi-lo,3.,cap_z-z-1.6])
+        for check in self.d['local']['stations'][self.station]['bearings']:
+            if check['name'] in (self.tag+'-joint0 throat',self.tag+'-joint1 throat'):
+                check['anchor']=self.tag+'-cap'
+                check['reason']='053 end stop formed by the two seated cap fingers beside the wire.'
+
         pts=[(e['xyz'][0],y+1.45) for e in ends]
         start_y=y-2.05 if self.station=='PCB8' else y+1.45
         self.fixed_strip(z,pts,[(cx-8.5,start_y),(cx-8.5,start_y+10)])

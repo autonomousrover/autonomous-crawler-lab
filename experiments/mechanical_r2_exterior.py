@@ -665,9 +665,8 @@ def lid_release(d,shapes):
         cover,*screws=removed
         for k in [*screws,cover]:
             if k!=cover:
-                m=next(v for v in d['mounts'] if v['screw']==k)
-                inspect('hatch screw tool '+k,0,{tool:cad.native(cyl(*m['axis_mm'],216,4,100))})
-            r=nc.travel(live,[k],sorted(live.keys()-{k}),120,bb)
+                r=nc.release_screw(live,live.keys(),k,1,bb)
+            else:r=nc.travel(live,[k],sorted(live.keys()-{k}),120,bb)
             records.append(dict(r,stage='hatch removal '+k))
             del live[k]
     release_plate()
@@ -710,7 +709,7 @@ def lid_release(d,shapes):
     def slide(t,rise,ribbon):
         ps={k:live[k].translate((t,0,rise if k==LOCK else 0)) for k in spec['slide_keys']}
         ps[FPC]=ribbon
-        ps[tool]=cad.native(cyl(211.5+t,146.5,204+rise,4,110))
+        ps[tool]=cad.native(cyl(211.5+t,146.5,204+rise,4,max(b[1][2] for b in bb.values())+5-(204+rise)))
         return ps
     rise=spec['lock_rise_mm']
     for r in (0,rise/2,rise):inspect('loosen captive lock',r,slide(0,r,live[FPC]))

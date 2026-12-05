@@ -221,3 +221,24 @@ class Branches(unittest.TestCase):
         self.assertEqual(info['routes_sha256'],hashlib.sha256((root/r.PATHS).read_bytes()).hexdigest())
         self.assertIn('plan.cpp',info['temporary_artifact_sha256'])
         self.assertTrue((root/r.POWER_MANUAL).is_file())
+
+class RetainedAssembly(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from experiments import mechanical_r2_study as st
+        cls.d=st.design(Path(__file__).resolve().parents[1])
+
+    def test_receiver_is_one_included_assembly(self):
+        item=self.d['inventory']['W1115']
+        self.assertEqual(item['included_in'],'ESC1')
+        self.assertEqual(item['procurement_quantity'],0)
+        self.assertTrue(set(r.receiver_ids())<=set(item['instances']))
+        self.assertNotIn('custom/ESC/ESC-rx-mate',self.d['inventory'])
+
+    def test_release_soldered_pi_assembly_as_a_unit(self):
+        motions=self.d['local']['stations']['PCB9']['motions']
+        step=next(m for m in motions if 'J1303' in m['moving'])
+        self.assertIn('wing/J1303-power-wing',step['moving'])
+        for i in range(2):
+            self.assertIn(f'wing/J1303-power-tail-{i}',step['moving'])
+            self.assertIn(f'wing/J1303-board-lock-{i}-screw',step['removed'])

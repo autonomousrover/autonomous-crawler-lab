@@ -53,6 +53,20 @@ def annulus(x,y,z,od,inner,h):
     st.cut(r,cyl(x,y,z-.01,inner,h+.02))
     return r
 
+def barrier_bridge(tray,slot):
+    # Place a 4mm deep longitudinal bridge on the equipment side of
+    # the 3mm tray. Both 3mm-long feet land on intact tray beyond the
+    # ends of the released opening. The fin and its PCB slot stay put.
+    fin,=[p for p in tray['union'] if p['size']==[2,8,16]]
+    x,_,z=st.plus(tray['xyz'],fin['xyz'])
+    y=slot['xyz'][1]-3.
+    span=slot['size'][1]+6.
+    if not (tray['xyz'][1]<=y and y+span<=tray['xyz'][1]+tray['size'][1]):
+        raise ValueError('Barrier foot extends beyond supporting tray')
+    st.union(tray,box([x,y,z],[2,span,4]))
+    tray['barrier_bridge']=dict(span_mm=span,root_mm=3.,width_mm=2.,height_mm=4.,
+        source='053 bridge parallel to insulating fin, feet on intact floor. Confirm print strength and electrical spacing after finishing.')
+
 def carrier(d,station,ends,frame,pin):
     layer=d['layers'][station]
     xyz=d['placements'][station]
@@ -76,7 +90,9 @@ def carrier(d,station,ends,frame,pin):
                    source='Custom 1.6 mm FR4, copper free, precision non-plated holes')
     tray=d['instances'][station+'/'+station+'-tray']
     if plate_z>xyz[2]-2:
-        st.cut(tray,box([x0-.4,y0-.4,xyz[2]-.1],[x1-x0+.8,y1-y0+.8,3.2]))
+        slot=box([x0-.4,y0-.4,xyz[2]-.1],[x1-x0+.8,y1-y0+.8,3.2])
+        st.cut(tray,slot)
+        if station=='PCB2':barrier_bridge(tray,slot)
     target=next(m['axis_mm'][1] for m in d['mounts'] if m['station']==station)
     if station in ('PCB8','PCB9'):target=st.W-2
     for j,x in enumerate([xa,xb]):

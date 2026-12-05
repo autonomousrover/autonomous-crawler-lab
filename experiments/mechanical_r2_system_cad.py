@@ -7,6 +7,8 @@ from pathlib import Path
 from experiments import mechanical_r2_cad as cad
 from experiments import mechanical_r2_study as st
 
+from experiments.mechanical_r2_features import features,feature_html,raw_fastener,raw_stacks
+
 EPS=1e-6
 
 def bounds(s):
@@ -152,6 +154,49 @@ def region_check(name,region,shapes,bb,fixed):
         if v>EPS:obs.append(dict(id=j,volume_mm3=v))
     return {'pass':not obs,'name':name,'region':region,'obstacles':obs}
 
+def release_screw(shapes,remaining,screw,sign,bb=None,tool_od=4):
+    """Check a full coaxial approach, followed by axial release of the actual fastener."""
+    bb=bb or {k:bounds(s)for k,s in shapes.items()}
+    live=set(remaining)
+    if sign not in (-1,1) or screw not in live:raise ValueError('Invalid screw release')
+    a,b=bb[screw]
+    x,y=[(a[j]+b[j])/2 for j in (0,1)]
+    if sign==1:
+        outside=max(bb[k][1][2] for k in live)+5.
+        start,end=b[2],outside
+        travel_mm=outside-a[2]
+    else:
+        outside=min(bb[k][0][2] for k in live)-5.
+        start,end=outside,a[2]
+        travel_mm=outside-b[2]
+    tool=cad.round_at(x,y,start,tool_od,end-start)
+    fixed=sorted(live-{screw})
+    driver=region_check('complete driver approach',tool,shapes,bb,fixed)
+    removal=travel(shapes,[screw],fixed,travel_mm,bb)
+    return dict(name=screw+' release',screw=screw,axis_sign=sign,axis_mm=[x,y],
+                exterior_plane_z_mm=outside,driver=driver,withdrawal=removal,
+                scope='Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.',
+                **{'pass':driver['pass'] and removal['pass']})
+
+
+def bench_fasteners(u,results,parts,bb,sign):
+    byname={}
+    temporary=set(u.get('service_tools',{}))
+    for op in results:
+        spec=next(v for v in u['motions'] if v['name']==op['name'])
+        live=set(parts)-temporary-(set(op['removed'])-set(spec['removed']))
+        checks=[]
+        for k in spec['removed']:
+            if k.endswith('-screw') and k in live:
+                checks.append(release_screw(parts,live,k,sign,bb))
+            live.discard(k)
+        op['fastener_releases']=checks
+        missing=[k for k in spec['prerequisites'] if not byname.get(k)]
+        if missing:op['prerequisites_failed']=missing
+        op['pass']=op['pass'] and not missing and all(r['pass'] for r in checks)
+        byname[op['name']]=op['pass']
+
+
 FIELD_TRAYS=['battery','ESC','GNSS',*('PCB'+str(n) for n in range(1,12))]
 
 def carried(rec,available,stations):
@@ -183,7 +228,7 @@ def equipment_lift(d,shapes,remaining,stations,bb):
     tools=[];fixed=set(remaining);removed=[]
     for m in d['mounts']:
         if m['station'] not in stations:continue
-        tools.append(region_check(m['screw'],m['tool'],shapes,bb,sorted(fixed)))
+        tools.append(release_screw(shapes,fixed,m['screw'],m.get('axis_sign',1),bb))
         fixed.remove(m['screw']);removed.append(m['screw'])
     moving=carried(rec,fixed,stations)
     issues=wire_boundaries(d,fixed,set(moving),stations)
@@ -212,9 +257,12 @@ def local_checks(d,shapes):
                 for field in ('moving','removed'):
                     if target in rule[field] and part['pin'] in local:rule[field].append(part['pin'])
         bearing=cad.test_bearings(u,local)
-        moves=cad.check_motions(u,local,{k:bounds(s)for k,s in local.items()})
+        bb={k:bounds(s)for k,s in local.items()}
+        moves=cad.check_motions(u,local,bb)
+        bench_fasteners(u,moves,local,bb,-1 if d['layers'][station]==0 else 1)
         out[station]=dict(bearings=bearing,motions=moves)
-    return {'pass':all(r['pass']for q in out.values()for r in q['bearings']),
+    return {'pass':all(r['pass']for q in out.values()for r in q['bearings']+q['motions']),
+            'bearing_pass':all(r['pass']for q in out.values()for r in q['bearings']),
             'bench_motion_pass':all(r['pass']for q in out.values()for r in q['motions']),
             'scope':'Directional bearings and isolated local maintenance replayed on the revised cassette. Wired operations evaluated separately.',
             'stations':out}
@@ -245,7 +293,7 @@ def service(d,shapes):
     remaining=set(shapes)-set(spec.get('floor_disconnect',[]))
     for m in d['mounts']:
         if m['station']=='band-base':
-            checks.append(region_check(m['screw']+' tool',m['tool'],shapes,bb,sorted(remaining)))
+            checks.append(release_screw(shapes,remaining,m['screw'],m.get('axis_sign',1),bb))
             remaining.remove(m['screw'])
     floor=sorted(k for k in remaining if rec[k]['layer']==-1)
     remaining-=set(floor)
@@ -256,7 +304,10 @@ def service(d,shapes):
             checks.append(region_check(u['name']+' tool',st.transform_region(d,'battery',u['region']),shapes,bb,sorted(remaining)))
     for i in (0,1):
         k='battery/battery-bridge'+str(i)
-        moving=[k,k+'-pad',k+'0-screw',k+'1-screw']
+        for screw in (k+'0-screw',k+'1-screw'):
+            checks.append(release_screw(shapes,remaining,screw,-1,bb))
+            remaining.remove(screw)
+        moving=[k,k+'-pad']
         remaining-=set(moving)
         checks.append(dict(travel(shapes,moving,sorted(remaining),-70,bb),name=k+' removal'))
     from experiments import mechanical_r2_routing as routing
@@ -276,7 +327,7 @@ def service(d,shapes):
     box2={k:bounds(v)for k,v in state.items()}
     for m in d['mounts']:
         if m['station']=='band-3':
-            checks.append(region_check(m['screw']+' tool',m['tool'],state,box2,sorted(remaining)))
+            checks.append(release_screw(state,remaining,m['screw'],m.get('axis_sign',1),box2))
             remaining.remove(m['screw'])
     lid=sorted(k for k in remaining if rec[k]['layer'] in (3,4) and not rec[k].get('lid_stationary'))
     remaining-=set(lid)
@@ -305,13 +356,16 @@ def service(d,shapes):
             'scope':'Floor-to-rack separation releases all five donor contacts while retaining every internal conductor. Then exchange pack, detach roof, and release each populated cassette at its fixed wire-side contacts. The passive interconnect rack, including connector holders and controls, is one service unit. Separate holder replacement requires bench depinning, direct lead access and inspection.'}
 
 def tolerance(d):
-    nominal=st.installation_gaps(d,3)
-    return {'pass':not nominal and 5.7-1>=5.5,'assembly_spacing_failures':nominal,
-            'raw_min_pocket_af_mm':5.7-1,'minimum_required_af_mm':5.5,
-            'raw_min_bore_mm':3.5-1,'shank_mm':3,
-            'station_pockets':d['local']['cut_schedule']['nut_fit'],
+    gap=st.installation_gaps(d,3)
+    checks=raw_stacks(d,.5)
+    bore=[q['screw']for q in checks if not q['bore_pass']]
+    pocket=[q['screw']for q in checks if not q['pocket_pass']]
+    def minimum(field):return min((q[field] for q in checks if q[field] is not None),default=None)
+    return {'pass':bool(checks) and not(gap or bore or pocket),'assembly_spacing_failures':gap,
+            'fasteners':checks,'pocket_failures':pocket,'bore_failures':bore,
+            'raw_min_pocket_af_mm':minimum('raw_pocket_af_mm'),'raw_min_bore_mm':minimum('raw_bore_mm'),
             'face_allowance_mm':.5,'unit_gap_mm':2,
-            'scope':'3 mm station separation for opposing 0.5 mm allowances. Raw holes and pockets fail. Remaining supplier tolerances and material distortion unknown.'}
+            'scope':'Limited raw-print analysis of opposed 0.5mm faces, actual printed bores and nut traps at vertical mounting axes, and 3mm separation between station envelopes. Missing feature identification fails the corresponding check. Horizontal hinge, electrical docking precision, material shrinkage and supplier dimensions require separate qualification.'}
 
 def outside(b,limit):
     return [max(0,c-x,y-e) for x,y,c,e in zip(b[0],b[1],limit[0],limit[1])]
@@ -352,13 +406,41 @@ def comparator(d,kind):
     cavity=spec.get('cavity_mm',[[4.88,6.88,3],[235.12,153.12,116.3]])
     return parts,[st.plus(shift,p) for p in cavity],spec
 
+def comparison_record(d,case):
+    if case!='larger-pack-adverse':
+        return dict(role='comparison',group='comparison',layer=6,reference=None,source=case)
+    item=d['selection']['adverse_battery_comparison']
+    key='comparison/'+item['mpn']
+    return dict(id=key,role='comparison',group='comparison',layer=6,reference='adverse pack',
+                source=item['manufacturer_product_url'],mpn=item['mpn'],manual_url=item['manual_url'],
+                vendor_url=item['vendor_url'],comparison_step='cases/'+case+'.step.gz',
+                evidence='Adverse body proxy only. Supplier upper envelope at selected battery centre. Connector-family check separate. Other installed geometry unchanged.')
+
+def outside_sizes(d,props):
+    def frame(keys):
+        keys=sorted(keys)
+        if not keys:return None
+        bb=[[fn(props[k]['bounds_mm'][side][i] for k in keys)for i in range(3)]for side,fn in enumerate([min,max])]
+        return dict(count=len(keys),bounds_mm=bb,size_mm=[y-x for x,y in zip(*bb)])
+    shell={k for k in props if d['instances'][k].get('reference')=='MECH2'}
+    attached={m[side]for m in d['mounts'] if shell.intersection((m['support'],m['seat'])) for side in ('screw','nut') if m[side] in props}
+    return dict(body_nominal_mm=d['shell_mm'],case_solid=frame(shell),
+                case_with_fasteners=frame(shell|attached),complete=frame(props),
+                scope='Native case walls, floor and lid with integral features. Second envelope adds their directly attached fasteners. Complete installed envelope includes donor, wheels, deployed mast and panel.')
+
+def has_drawing(p):
+    return p['role'] in ('printed','board','carbon','padding','insulator','insulation','adhesive') or bool(p.get('cut_id') or p.get('stock_ref'))
+
 def enclosure_control(d,shapes,kind):
     blockers,limit,src=comparator(d,kind)
     population={k:v for k,v in shapes.items() if not k.startswith('frame/')
                 and d['instances'][k]['layer'] in (0,1,2,5)}
     bounds_report=containment(d,shapes,limit)
     contact=pairs(dict(population,**blockers),[],filter_pair=lambda x,y:(x in blockers)!=(y in blockers))
-    checks={'pass':bounds_report['pass'] and contact['pass'],'containment':bounds_report,
+    l,w,h={'old':(190,130,100),'commercial':(240,160,120)}[kind]
+    a,b=(st.L-l)/2,(st.W-w)/2
+    gross=containment(d,shapes,[[a,b,0],[a+l,b+w,h]])
+    checks={'gross_exterior_envelope':gross,'pass':bounds_report['pass'] and contact['pass'],'containment':bounds_report,
             'obstructions':contact,'source':src,'obstruction_ids':sorted(blockers),
             'scope':'Same station positions and wiring, centered on comparator floor. No new internal frame in comparator. Failure rejects this configuration without testing all possible packings.'}
     return checks,blockers
@@ -371,10 +453,14 @@ def larger(d,shapes):
     rec=d['instances'][key]
     offset=[(a-b)/2 for a,b in zip(rec['size'],size)]
     rep=cad.native(cad.primitive(st.plus(rec['xyz'],offset),size))
-    others=dict(shapes);others[key]=rep
+    others=dict(shapes);del others[key]
+    product=comparison_record(d,'larger-pack-adverse')
+    key=product['id']
+    rep.label=key
+    others[key]=rep
     result=pairs(others,[],filter_pair=lambda i,j:key in (i,j))
     mismatch=spec['main_connector']!=d['selection']['battery']['manufacturer_specification']['main_connector']
-    result.update(candidate=item['mpn'],candidate_body_mm=size,shape_center_rule='same pack centre',
+    result.update(comparison_product=product,candidate=item['mpn'],candidate_body_mm=size,shape_center_rule='same pack centre',
                   main_connector=spec['main_connector'],mating_mismatch=mismatch,
                   lead_mm=spec['main_factory_lead_length_mm'],balance_mm=spec['balance_factory_lead_length_mm'],
                   connector_geometry='unknown, mating check at connector family level',
@@ -424,7 +510,9 @@ def build_system(d):
     helpers={name:module.audit(d,shapes) for name,module in st.helpers()}
     print('Checking selected per-solid interference and supports',flush=True)
     from experiments import mechanical_r2_docking as docking
-    nominal=dict(docking=docking.audit(d,shapes),local_retention=local_checks(d,shapes),coverage=st.runtime_coverage(Path.cwd(),d,d['inventory'],shapes),
+    from experiments import mechanical_r2_material_plan as mfg
+    sizes={k:[y-x for x,y in zip(*bounds(shapes[k]))]for k in d['materials']['parts']}
+    nominal=dict(materials=mfg.audit(d['materials'],sizes),docking=docking.audit(d,shapes),local_retention=local_checks(d,shapes),coverage=st.runtime_coverage(Path.cwd(),d,d['inventory'],shapes),
         pairs=pairs(shapes,d['contacts'],intrinsic(d)),
         containment=containment(d,shapes,[[2,2,2],[st.L-2,st.W-2,st.H-2]]),
         clearance=clearance(d,shapes),seating=seats(d,shapes),**helpers)
@@ -443,11 +531,11 @@ def build_system(d):
 def assembly(shapes):
     import build123d as b
     c=b.Compound(children=list(shapes.values()))
-    c.label='052 assembled rover'
+    c.label='053 assembled rover'
     return c
 
 def mesh(shapes,records):
-    data=cad.station_mesh(dict(id='052',instances=records),shapes)
+    data=cad.station_mesh(dict(id='053',instances=records),shapes)
     data['frame']='enclosure, +X forward, +Y left, +Z up'
     for p in data['objects']:
         rec=records[p['id']]
@@ -455,6 +543,8 @@ def mesh(shapes,records):
                  evidence=('Supplier STEP with integrated modifications' if rec.get('source_intrinsic') else
                            'Proposed fabrication geometry' if rec['role'] in ('board','printed','carbon','adhesive') else
                            'Reconstructed envelope or path. See item source.'))
+        for key in ('vendor_url','manual_url','comparison_step','evidence'):
+            if key in rec:p[key]=rec[key]
     return data
 
 def file_groups(d):
@@ -549,8 +639,9 @@ def export_system(result,path):
          purchased=[r for r in d['inventory'].values() if r.get('description')=='fastener']))
     for k,v in cases.items():dump('cases/'+k+'.json',v)
     props={k:dict(properties(s),group=records[k]['group'],role=records[k]['role'],
-                  references=sorted(st.refs(records[k])),parent=records[k].get('parent')) for k,s in shapes.items()}
-    dump('native-properties.json',dict(frame='052 enclosure',chassis_origin_mm=d['chassis_origin_mm'],
+                  references=sorted(st.refs(records[k])),parent=records[k].get('parent'),stock_ref=records[k].get('stock_ref')) for k,s in shapes.items()}
+    outer=outside_sizes(d,props)
+    dump('native-properties.json',dict(outside_envelopes=outer,frame='053 enclosure',chassis_origin_mm=d['chassis_origin_mm'],
         tensor='central volume inertia in mm⁵, axes of enclosure. Multiply by mass in g / volume in mm³ for g mm². Proxy shapes need independent mass assignment.',instances=props))
     print('Exporting installed native geometry',flush=True)
     data=mesh(shapes,records)
@@ -558,7 +649,7 @@ def export_system(result,path):
     by_key={p['id']:p for p in data['objects']}
     schedule={}
     for k,p in records.items():
-        if p['role'] not in ('printed','board','carbon') and not p.get('cut_id'):continue
+        if not has_drawing(p):continue
         # Encode slashes to avoid user-controlled paths.
         name=k.replace('/','--')
         if '..' in name or '\\' in name:raise ValueError(k)
@@ -567,7 +658,7 @@ def export_system(result,path):
         target.parent.mkdir(exist_ok=True)
         s=shapes[k]
         step(s,target)
-        schedule[k]=dict(source=p['source'],role=p['role'],geometry=props[k],step=file+'.step',descriptor=p)
+        schedule[k]=dict(source=p['source'],role=p['role'],geometry=props[k],step=file+'.step',descriptor=p,feature_table=features(p),features='features.html#'+name)
         if p['role']=='printed':
             if not b.export_stl(s,path/(file+'.stl'),tolerance=.12,angular_tolerance=.35):raise ValueError(k)
             schedule[k]['stl']=file+'.stl'
@@ -576,14 +667,21 @@ def export_system(result,path):
             (path/drawing).write_text(text)
             schedule[k][view]=drawing
     dump('cut-schedule.json',schedule)
+    (path/'features.html').write_text(feature_html(schedule))
+    dump('stock-schedule.json',d.get('materials',{}))
     for group in ('all','0','1','2','3'):
         objs=[p for p in data['objects'] if group=='all' or str(p['layer'])==group]
-        for view,text in drawings(objs,'052 / '+group):
+        for view,text in drawings(objs,'053 / '+group):
             name=f'{group}-{view}.svg'
             (path/name).write_text(text)
             zip_file(name)
     for key,more in result['extra'].items():
-        rs={k:dict(role='comparison',group='comparison',layer=6,reference=None,source=key) for k in more}
+        product=comparison_record(d,key)
+        rs={k:product for k in more}
+        if 'comparison_step' in product:
+            file=product['comparison_step'].removesuffix('.gz')
+            step(more[product['id']],path/file)
+            zip_file(file)
         dump(f'cases/{key}.mesh.json.gz',cad.encode_mesh(mesh(more,rs)))
     units={}
     (path/'units').mkdir()
@@ -604,13 +702,14 @@ def export_system(result,path):
     dump('cases/nominal-selected.json',cases['nominal-selected'])
     zip_file('assembly.step')
     if not b.export_gltf(model,path/'assembly.glb',binary=True,linear_deflection=.12,angular_deflection=.35):raise ValueError('GLB export')
-    report=dict(pv_mate=cases['nominal-selected'].get('exterior',{}).get('pv_mate_diagnostic'),stage=d['stage'],schema_version=1,units='mm',shell_mm=d['shell_mm'],cases=summary(cases),
+    report=dict(outside_envelopes=outer,pv_mate=cases['nominal-selected'].get('exterior',{}).get('pv_mate_diagnostic'),stage=d['stage'],schema_version=1,units='mm',shell_mm=d['shell_mm'],cases=summary(cases),
                 selected_static_pass=cases['nominal-selected']['pass'],
                 wired_service_pass=cases['service-extraction']['pass'],
                 fitted_screen_pass=cases['nominal-selected']['pass'] and cases['service-extraction']['pass'],
                 physical_acceptance=False,charging_enabled=False,pack_count=1,reference_count=len(d['required_refs']),
                 station_count=len(d['placements']),parts=len(schedule),inventory_rows=len(d['inventory']),
-                limits=['Fitted parts require finished shoulders, pockets and bores.',
+                limits=['Liner profiles, 0.5 mm annular walls, encapsulated splices and the three 2.9 mm inserts require trial workholding and fit verification. Fabrication readiness is open.',
+                        'Fitted parts require finished shoulders, pockets and bores.',
                         'The Pi tray stanchion has a 1.5 mm relief for the provisional 16 mm ribbon width. Verify width and remaining section strength.',
                         'PV barrel engagement uses a conditional 5 mm insertion depth. Verify recess, contact retention and continuity against delivered hardware.',
                         'Pack connector gender, pin order, pack care and charging limits require confirmation. JP201 stays open.',

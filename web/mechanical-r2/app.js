@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../solar/vendor/OrbitControls.js';
 
-const base=new URL('../../results/mechanical-r2/052-run-01/',import.meta.url);
+const base=new URL('../../results/mechanical-r2/053-run-01/',import.meta.url);
 const url=name=>new URL(name,base).href, $=id=>document.getElementById(id);
 const cases={
  'nominal-selected':['Selected assembly','Finished surfaces and the supplier’s upper pack envelope. The installation check includes native interference, containment, wiring, hardware and STEP reimport.'],
@@ -9,9 +9,9 @@ const cases={
  'service-extraction':['Service access','Recorded removal sequences have individual prerequisites. The display shows their starting geometry. Read the report for disconnections and obstructed operations.'],
  'old-box-negative-control':['Original housing','The original shell and tray are centered under the same equipment positions. A failed screen applies to this arrangement.'],
  'commercial-comparator':['Hammond 1554VB2GY','The drawing-based enclosure reconstruction reserves conservative obstructions around the same equipment positions. The factory STEP was unavailable.'],
- 'larger-pack-adverse':['4,000 mAh comparison','The alternative pack replaces the 3,500 mAh body in its existing cradle. Its Deans mate and lead lengths require separate checks.']
+ 'larger-pack-adverse':['4,000 mAh comparison','The GEA402S60DGT body proxy replaces the selected pack at the same centre. Other geometry retains the installed 3,500 mAh configuration. The connector family is checked separately.']
 };
-const downloads={'Service unit index':'unit-schedule.json','Assembly STEP · gzip':'assembly.step.gz','Assembly GLB':'assembly.glb','Projected plan · gzip':'all-plan.svg.gz','Side elevation · gzip':'all-elevation.svg.gz','Inventory':'inventory.json','Custom part drawings':'cut-schedule.json','Wire cuts':'wire-schedule.json','Hardware':'fastener-schedule.json','Net properties':'native-properties.json','Case summary':'report.json','Run manifest':'manifest.json'};
+const downloads={'Datum and feature tables':'features.html','Fabrication stock':'stock-schedule.json','Service unit index':'unit-schedule.json','Assembly STEP · gzip':'assembly.step.gz','Assembly GLB':'assembly.glb','Projected plan · gzip':'all-plan.svg.gz','Side elevation · gzip':'all-elevation.svg.gz','Inventory':'inventory.json','Custom part drawings':'cut-schedule.json','Wire cuts':'wire-schedule.json','Hardware':'fastener-schedule.json','Net properties':'native-properties.json','Case summary':'report.json','Run manifest':'manifest.json'};
 const colors={printed:0x338191,board:0x267a56,fastener:0xadb9be,connector:0xd7a155,component:0x3b5363,wire:0xb46b35,cable:0xe0a54f,padding:0x758490,carbon:0x304357,comparison:0xc36136};
 const make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
 function link(text,href){
@@ -116,7 +116,7 @@ function preset(name){
  view=name;
  document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
  $('section').value='100';$('explode').value=name==='exploded'?'100':'0';update();reset();
- if(name==='pack')inspect('battery/BT1');
+ if(name==='pack')inspect($('case').value==='larger-pack-adverse'?'comparison/GEA402S60DGT':'battery/BT1');
 }
 function inspect(id){
  if(selected)selected.material.emissive.set(0);
@@ -126,14 +126,16 @@ function inspect(id){
  const p=selected.userData;
  $('item').value=id;selected.material.emissive.set(0x57330c);
  const matches=Object.values(ledger).filter(r=>r.instances.includes(id));
- const item=matches.find(r=>p.mpn&&r.mpn===p.mpn)||matches.find(r=>r.reference===p.reference)||matches[0];
- const unit=Object.entries(units).find(([,r])=>r.members.includes(id));
+ const comparison=p.group==='comparison';
+ const item=comparison?p:matches.find(r=>p.mpn&&r.mpn===p.mpn)||matches.find(r=>r.reference===p.reference)||matches[0];
+ if(comparison&&p.comparison_step)$('partfiles').append(link('Comparison body STEP · gzip',url(p.comparison_step)));
+ const unit=!comparison&&Object.entries(units).find(([,r])=>r.members.includes(id));
  if(unit)$('partfiles').append(link(unit[0]+' STEP · gzip',url(unit[1].step)));
  const [lo,hi]=p.bounds_mm;
  list($('properties'),[['Group',p.group],['Role',p.role],['Reference',p.reference||item?.reference],['MPN',p.mpn||item?.mpn],['Stock',item?.stock_mpn||item?.stock_vendor_sku],['Material',item?.material],['Geometry basis',p.evidence],['Size',hi.map((x,i)=>(x-lo[i]).toFixed(2)).join(' × ')+' mm'],['Evidence',p.source],['Display',selected.visible?'In view':'Hidden by display controls']]);
  if(item?.vendor_url)$('partfiles').append(link(item.vendor_url_via_parent?'Parent vendor':'Vendor',item.vendor_url));
  if(item?.manual_url)$('partfiles').append(link(item.manual_url_via_parent?'Parent manual':'Technical source',item.manual_url));
- for(const k of ['step','stl','plan','elevation'])if(parts[id]?.[k])$('partfiles').append(link(k.toUpperCase(),url(parts[id][k])));
+ for(const k of ['step','stl','plan','elevation','features'])if(parts[id]?.[k])$('partfiles').append(link(k.toUpperCase(),url(parts[id][k])));
  paint();
 }
 function showLedger(){
@@ -146,8 +148,8 @@ function showLedger(){
   if(target){
    const btn=make('button',ref);btn.onclick=async()=>{if($('case').value!=='nominal-selected'){$('case').value='nominal-selected';await switchCase();}for(const [g,el] of Object.entries(groups))el.checked=g===model.find(o=>o.userData.id===target)?.userData.group;preset('complete');inspect(target);$('item').focus();host.scrollIntoView({block:'center'});};c.append(btn);
   } else c.textContent=ref;
-  part.append(make('small',r.description));if(r.vendor_url)sources.append(link(r.vendor_url_via_parent?'Parent vendor':'Vendor',r.vendor_url));if(r.manual_url)sources.append(link(r.manual_url_via_parent?'Parent manual':'Technical',r.manual_url));if(parts[target]?.plan)sources.append(link('Drawing',url(parts[target].plan)));if(!sources.children.length)sources.textContent=r.quantity===0?'Superseded':'Unresolved';
-  tr.append(c,part,make('td',r.quantity+' '+(r.quantity_unit||'')),make('td',r.included_in?'Included in '+r.included_in:r.disposition),sources);frag.append(tr);
+  part.append(make('small',r.description));if(r.vendor_url)sources.append(link(r.vendor_url_via_parent?'Parent vendor':'Vendor',r.vendor_url));if(r.manual_url)sources.append(link(r.manual_url_via_parent?'Parent manual':'Technical',r.manual_url));if(parts[target]?.features)sources.append(link('Features',url(parts[target].features)));if(parts[target]?.plan)sources.append(link('Drawing',url(parts[target].plan)));if(!sources.children.length)sources.textContent=r.quantity===0?'Superseded':'Unresolved';
+  tr.append(c,part,make('td',r.quantity+' '+(r.quantity_unit||'')+' · buy '+r.procurement_quantity+' '+(r.procurement_unit||r.quantity_unit||'')),make('td',r.included_in?'Included in '+r.included_in:r.disposition),sources);frag.append(tr);
  }
  body.replaceChildren(frag);$('results').textContent=n+' matching inventory rows';
 }
@@ -163,9 +165,10 @@ async function switchCase(){
  build(records);$('casename').textContent=cases[key][0];$('scope').textContent=cases[key][1];
  $('outcome').dataset.pass=c.pass;$('outcome').textContent=c.pass?'Modeled check passed':'Modeled check failed';
  $('casefile').href=url(c.report);
- list($('counts'),[['PV connector',key==='nominal-selected'&&summary.pv_mate?.validated===false?'5 mm assumed · unverified':null],['Native solids',c.solid_count],['Pairs checked',c.native_pairs],['Unintended overlaps',c.collisions],['Outside cavity',c.outside],['Invalid solids',c.invalid],['Operations',c.operation_count],['Obstructed',c.obstructions],['Raw pocket minimum',c.raw_min_pocket_af_mm==null?null:c.raw_min_pocket_af_mm+' mm'],...Object.entries(c.checks).filter(([,ok])=>!ok).map(([k])=>[k,'Failed'])]);
+ const ext=summary.outside_envelopes;const dim=v=>v?.size_mm.map(x=>+x.toFixed(2)).join(' × ')+' mm';
+ list($('counts'),[['Shell with ears',key==='nominal-selected'?dim(ext.case_solid):null],['Shell with fasteners',key==='nominal-selected'?dim(ext.case_with_fasteners):null],['Whole rover',key==='nominal-selected'?dim(ext.complete):null],['PV connector',key==='nominal-selected'&&summary.pv_mate?.validated===false?'5 mm assumed · unverified':null],['Native solids',c.solid_count],['Pairs checked',c.native_pairs],['Unintended overlaps',c.collisions],['Outside cavity',c.outside],['Invalid solids',c.invalid],['Operations',c.operation_count],['Obstructed',c.obstructions],['Raw pocket minimum',c.raw_min_pocket_af_mm==null?null:c.raw_min_pocket_af_mm+' mm'],...Object.entries(c.checks).filter(([,ok])=>!ok).map(([k])=>[k,'Failed'])]);
  preset(key==='service-extraction'||key==='larger-pack-adverse'?'pack':'complete');
- inspect(key==='service-extraction'||key==='larger-pack-adverse'?'battery/BT1':'');
+ inspect(key==='larger-pack-adverse'?'comparison/GEA402S60DGT':key==='service-extraction'?'battery/BT1':'');
  $('status').textContent='Recorded case · '+key+' · '+summary.reference_count+' released references · '+summary.station_count+' cassettes. Exploding hides cross-deck wires.';
 }
 function fail(e){$('status').textContent='Unable to display recorded data. '+e.message;$('outcome').textContent='Case unavailable';delete $('outcome').dataset.pass;console.error(e);}

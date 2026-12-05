@@ -1,11 +1,11 @@
-"""Integrated revision 052. Descriptor preparation is pure; root guard owns execution."""
+"""Integrated revision 053. Descriptor preparation is pure; root guard owns execution."""
 from collections import defaultdict
 from copy import deepcopy
 import itertools
 import json
 import math
 from pathlib import Path
-from experiments import mechanical_r2_cad as cad
+from experiments import mechanical_r2_cad as cad, mechanical_r2_population as pop
 
 LOCAL='results/mechanical-r2/051-run-01/design.json'
 SRC='research/sources/mechanical-r2-2026-12-05/'
@@ -36,14 +36,14 @@ def place(d,key,p,group,layer,role=None,reference=None,source=None):
     if key in d['instances']:raise ValueError(key)
     rec=dict(p,id=key,group=group,layer=layer)
     rec.update(role=role or p.get('role','printed'),reference=reference or p.get('reference'),
-               source=source or p.get('source','052 design dimension. Finish and inspect PETG.'))
+               source=source or p.get('source','053 design dimension. Finish and inspect PETG.'))
     d['instances'][key]=rec
     return rec
 
 def _flat_poses(root):
     root=Path(root)
     local=read(root/LOCAL)
-    d=dict(stage='mechanical-system-cad-052',units='mm',shell_mm=[L,W,H],chassis_origin_mm=[L/2,W/2,-28],
+    d=dict(stage='mechanical-system-retention-053',units='mm',shell_mm=[L,W,H],chassis_origin_mm=[L/2,W/2,-28],
            local=local,placements={},layers={},instances={},contacts=[],mounts=[],endpoints={},baseline=read(root/BASE),
            selection=read(root/SEL),required_native=[],required_refs=[x['reference'] for x in read(root/BASE)])
     layers=deepcopy(LAYERS)
@@ -226,6 +226,12 @@ def frame_design(root):
                 union(tray,box(plus([-9,19,0],shift),[9,9,3]))
                 tray['cuts'][0]=cad.round_at(4,25.5,-.1,4.2,3.2)
                 local_axis=[-5,23.5]
+            if station=='PCB11' and number==1:
+                local_axis=[local_axis[0],local_axis[1]+13.]
+                tray=d['instances']['PCB11/PCB11-tray']
+                cut_axis,=[v for v in tray['cuts'] if v['size'][0]==4.2 and v['xyz'][0]>50]
+                cut_axis['xyz'][1]+=13.
+                union(rec,box([298.5,39.5,130],[3,13,8]))
             if station=='GNSS' and number==1:
                 # Offset the driver clear of the receiver's right-facing SMA.
                 local_axis=[43.1,4.5]
@@ -235,7 +241,7 @@ def frame_design(root):
             x,y=plus(local_axis,shift[:2])
             z=shift[2]
             if layer in (0,1,2):
-                if station!='GNSS' or number!=1:rails[layer].add(y)
+                if station not in ('GNSS','PCB11') or number!=1:rails[layer].add(y)
             member=station+'/'+station+('-panel' if layer==3 else '-tray')
             fasten(d,f'frame/{station}-{number}',station,layer,[x,y],z,axis['seat_mm'],d['instances'][member],rec)
     for layer,ys in rails.items():
@@ -297,7 +303,7 @@ def inventory(d):
         ref=item['reference']
         link=d['local']['crosswalk'][ref]
         instances=by_ref[ref]
-        row=dict(item,baseline_mpn=item['mpn'],instances=instances,
+        row=dict(item,baseline_source=item.get('source'),baseline_mpn=item['mpn'],instances=instances,
                  disposition='installed' if instances else link['status'],
                  procurement_quantity=0 if item['included_in'] else item['quantity'])
         info=d.get('links',{}).get(ref,{})
@@ -351,6 +357,14 @@ def inventory(d):
                 if not row.get(key) and parent.get(key):
                     row[key]=parent[key]
                     row[key+'_via_parent']=row['included_in']
+    for k,row in rows.items():
+        if 'baseline_source' not in row or row.get('source')!=row['baseline_source']:continue
+        links=[row.get('manual_url'),row.get('vendor_url')]
+        if k.startswith('PCB') or k=='MECH2':
+            row['source']='053 custom geometry and manufacturing features. See cut schedule for this installed item.'
+        elif row['quantity']==0:row['source']='Superseded by the 053 design. Earlier evidence retained in baseline_source.'
+        else:row['source']=next((s for s in links if s),'Released component declaration. Source document unresolved.')
+    if 'materials' in d:pop.apply_inventory(d['materials'],rows)
     return rows
 
 def coverage(d,rows,shapes):
@@ -403,6 +417,8 @@ def design(root):
     for name,module in helpers():
         module.prepare(root,d)
         d['source_paths']+=['experiments/mechanical_r2_'+name+'.py',*d[name].get('source_paths',[])]
+    d['source_paths']+=[pop.POPULATION,'experiments/mechanical_r2_population.py','experiments/mechanical_r2_features.py']
+    pop.apply_materials(root,d)
     d['source_paths']=sorted(set(d['source_paths']))
     d['cases']=CASES
     d['required_native']=sorted(set(d['required_native'])|set(d['instances']))
@@ -477,7 +493,8 @@ def runtime_coverage(root,d,rows,shapes):
     evidence.update(quantity_errors=quantity,parent_errors=parent,identity_errors=identity,placement_errors=placement,
                     bad_labels=bad_labels,cut_errors=wire_links,missing_cuts=sorted((published-current).elements()),
                     extra_cuts=sorted((current-published).elements()),hardware_count_errors=counts,
-                    unexpected_rows=sorted(k for k in set(rows)-set(baseline) if not k.startswith('custom/')))
+                    unexpected_rows=sorted(k for k in set(rows)-set(baseline) if not k.startswith(('custom/','stock/'))))
+    evidence['functional_errors']=pop.functional_errors(root,d,rows,shapes)
     evidence['pass']=len(baseline)==520 and not any(evidence.values())
     evidence.update(baseline_population=len(baseline),original_native_count=sum(len(u['instances'])for u in original['stations'].values()),
                     required_count=len(required),actual_shapes=len(shapes),cut_count=len(cuts))

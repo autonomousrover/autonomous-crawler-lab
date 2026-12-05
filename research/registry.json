@@ -51753,44 +51753,252 @@
       "id": "mechanical-system-cad-052",
       "title": "Full rover enclosure, routing and original-form integration",
       "stage": "layout",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "failed",
+      "evidence_kind": "simulation",
       "created_at": "2026-12-05T19:20:16.824951Z",
-      "updated_at": "2026-12-05T20:51:27.155326Z",
+      "updated_at": "2026-12-05T21:20:19.149474Z",
       "question": "Can the reviewed local cassettes, exact sourced cables and original solar roof, mast and chassis fit in a serviceable complete native assembly?",
-      "outcome": "Preregistered frozen integrated model; no project execution or physical qualification claimed.",
+      "outcome": "Native construction stopped at a disconnected PCB2 tray insulation barrier. All 200 fixtures passed first, but zero integrated cases or assembly exports were produced. Independent review requires a registered successor.",
       "notebook": "research/notebooks/mechanical-system-cad-052.md",
       "software": [
         {
           "name": "Python",
           "version": "3.11.15",
-          "role": "Preregistered intended producer version",
-          "evidence": "configs/mechanical-r2/cad-requirements-lock.txt"
+          "role": "Actual native construction producer",
+          "evidence": "results/mechanical-r2/052-run-01/manifest.json"
         },
         {
           "name": "build123d",
           "version": "0.13.0",
-          "role": "Preregistered intended producer version",
-          "evidence": "configs/mechanical-r2/cad-requirements-lock.txt"
+          "role": "Actual native construction producer",
+          "evidence": "results/mechanical-r2/052-run-01/manifest.json"
         },
         {
           "name": "cadquery-ocp-novtk",
           "version": "8.0.1.1.0",
-          "role": "Preregistered intended producer version",
-          "evidence": "configs/mechanical-r2/cad-requirements-lock.txt"
+          "role": "Actual native construction producer",
+          "evidence": "results/mechanical-r2/052-run-01/manifest.json"
+        },
+        {
+          "name": "Ubuntu",
+          "version": "24.04.5 LTS",
+          "role": "Actual native construction operating system",
+          "evidence": "research/evidence/mechanical-system-cad-052/producer-environment/os-release.txt"
+        },
+        {
+          "name": "Node.js",
+          "version": "26.13.1",
+          "role": "Later failure-record replay capture; not native producer",
+          "evidence": "research/evidence/mechanical-system-cad-052/capture-01/capture-audit.json"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "Later failure-record replay capture; not native producer",
+          "evidence": "research/evidence/mechanical-system-cad-052/capture-01/capture-audit.json"
+        },
+        {
+          "name": "Chromium headless shell",
+          "version": "149.0.7827.55",
+          "role": "Later failure-record replay capture; not native producer",
+          "evidence": "research/evidence/mechanical-system-cad-052/capture-01/capture-audit.json"
         }
       ],
       "parts": [],
-      "sources": [],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ed665dc16c6b91c9a9619502ea1856c31746be51",
+          "path": "configs/mechanical-r2/protocol.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ed665dc16c6b91c9a9619502ea1856c31746be51",
+          "path": "configs/mechanical-r2/system-placement-freeze.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ed665dc16c6b91c9a9619502ea1856c31746be51",
+          "path": "configs/mechanical-r2/cad-requirements-lock.txt"
+        }
+      ],
       "artifacts": [
         {
           "path": "configs/mechanical-r2/system-placement-freeze.json",
           "sha256": "0d1695a608bf0d55083897f70a118b8cab0f725e176b0b691b3c791735d5e5d6",
-          "description": "Preregistered exact system placements, contacts, routes, materials and case definitions; input preparation only."
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: system-placement-freeze.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/artifact-acquisition.json",
+          "sha256": "ef380f5486fb5a73a87155f3dabe51ba6e7418df077d4ec7ad2d989541e0fa0e",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: artifact-acquisition.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/capture-01/capture-audit.json",
+          "sha256": "cce3978a079f3eefbffa87359e486e5cf245d16577f3b36cf85a507cc763a93c",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: capture-audit.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/capture-01/construction-failure-desktop.png",
+          "sha256": "c303e179aa97b72cff0dd192ee0881ed327b644612007904372c1ef32b2f8d4e",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: construction-failure-desktop.png"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/capture-01/construction-failure-mobile.png",
+          "sha256": "01cb9995d04ecd875b1f15d64171ca696303f244fd73f2f0fa5e52a7d483dab2",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: construction-failure-mobile.png"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/construction-failure.svg",
+          "sha256": "d03c14a3690765e074d60b7fc80707f4263b4435bfa3a1ebff8a852be89f2aa5",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: construction-failure.svg"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/independent-review.md",
+          "sha256": "07b4e8e796cac7d55cd75ab6f819fe1aab67088d2111e3e8faaf77e18ca24e65",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: independent-review.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/pre-execution-guard-review.md",
+          "sha256": "1776146d6ad2cfe8484bff6acfe00efd381992f96d93cbb345a2f1871ec3992b",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: pre-execution-guard-review.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/052-run-01-start.json",
+          "sha256": "b5acfa43f203a08a22d52b2e075f5401bee6d499c08e9392874e55ca5347d99d",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: 052-run-01-start.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/execution-command-result.txt",
+          "sha256": "bdc58e54484299546c2347921c5586afc452a165e665699117d57e4b9c8b8adf",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: execution-command-result.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/os-release.txt",
+          "sha256": "87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: os-release.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/python-version.txt",
+          "sha256": "b1d173e941dbfa8bbabe0c832c75d9449f31942f882d76510e027fa02de2cae0",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: python-version.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/requirements-lock.txt",
+          "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: requirements-lock.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/source-commit.txt",
+          "sha256": "53b963971ddc7a46a4e2b319e4998f32759853f9ac70f7640cdf3aa9a2df8bb6",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: source-commit.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/synthetic-toolchain-probe.step",
+          "sha256": "2f1c63ba6096e3d4f49830fe98ec1f384fcb95f587eaff68649abcb239e3a74d",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: synthetic-toolchain-probe.step"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/toolchain-check.json",
+          "sha256": "c40cd1f70adf7f6d0144ee4ffded2d9f12b81fecdb2c5dadab3a9de7dd8f0653",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: toolchain-check.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-cad-052/producer-environment/uname.txt",
+          "sha256": "ce12b5324c5c90c7758a282a1d26f9c2da6c3c298a6828ceee845584344eac62",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: uname.txt"
+        },
+        {
+          "path": "results/mechanical-r2/052-run-01/execution-failure.json",
+          "sha256": "f050959a6a923ba0a4ddb5471b79179fea099fda00affbb2756c1f3df2498d29",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: execution-failure.json"
+        },
+        {
+          "path": "results/mechanical-r2/052-run-01/manifest.json",
+          "sha256": "0b964414d5fa77c871f4ab5a4ac69271bac9975f42960a6e6fd6b7797701d8e8",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: manifest.json"
+        },
+        {
+          "path": "results/mechanical-r2/052-run-01/runtime-coverage.json",
+          "sha256": "24ad9b05a43735b51f31a0a9fd3694b3b46a35ac939eb6aebbc86803e07ee12f",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: runtime-coverage.json"
+        },
+        {
+          "path": "results/mechanical-r2/052-run-01/runtime.json",
+          "sha256": "67f4481f7737bddd4515f9069a52cc76f5f2d708c802ea1be912bf495f59a5ae",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: runtime.json"
+        },
+        {
+          "path": "tools/capture_mechanical_r2_failure.cjs",
+          "sha256": "22529f38b4402f70ad99ce2f8c4e1484f1bac992f81b3f11ddcd936794116ef1",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: capture_mechanical_r2_failure.cjs"
+        },
+        {
+          "path": "web/mechanical-r2/trials/052.html",
+          "sha256": "94b1944a5f33914891e7f252065e05dc0a75d5c98379ded25b9d9b9600ff4e27",
+          "description": "Retained052 frozen input, raw failure or separately recorded review/replay provenance: 052.html"
         }
       ],
-      "metadata_notes": "Exact system descriptors, six cases, source digests and locked tools frozen after 200 hosted synthetic/native fixtures passed. One 3500 mAh 2S pack; JP201 open. See the notebook for conditional PV engagement, the provisional donor, fitted-print requirements and connector qualification.",
-      "next_steps": "Execute frozen 052-run-01 once from the explicit execution commit, preserve all outcomes and raw exports, inspect figures and isolated headless captures, then obtain independent full Task 4 review before the loaded-platform successor."
+      "metadata_notes": "Actual producer ed665dc: 227 frozen-input hashes verified against producing Git objects and three raw-output hashes/sizes verified. The descriptor audit returned a pass, but independent review found custom-population gaps. Later replay77b2a0b was captured separately in isolated headless Chromium; it displays the retained error, not native CAD. Physical qualification and charging remain open.",
+      "next_steps": "Preserve052 unchanged. Correct the complete independent review in the registered053 successor, run limiting native fixtures, freeze new inputs and obtain reviewed actual assembly/service results before load analysis or publication.",
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "research/evidence/mechanical-system-cad-052/construction-failure.svg",
+          "alt": "Actual052 execution record: native construction stopped before any case verdict",
+          "caption": "Verified frozen inputs and the returned descriptor audit are distinct from the failed native construction. Six cases and assembly export were not evaluated or produced. No rendered CAD geometry is shown.",
+          "raw_artifacts": [
+            "results/mechanical-r2/052-run-01/manifest.json",
+            "results/mechanical-r2/052-run-01/runtime-coverage.json",
+            "results/mechanical-r2/052-run-01/execution-failure.json"
+          ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "research/evidence/mechanical-system-cad-052/capture-01/construction-failure-desktop.png",
+          "alt": "Actual later replay of the052 failed construction record with its retained exception",
+          "caption": "Actual isolated headless replay of the failed execution record. No completed assembly, native fit or service result exists for052.",
+          "raw_artifacts": [
+            "results/mechanical-r2/052-run-01/manifest.json",
+            "results/mechanical-r2/052-run-01/runtime-coverage.json",
+            "results/mechanical-r2/052-run-01/execution-failure.json",
+            "research/evidence/mechanical-system-cad-052/capture-01/capture-audit.json",
+            "research/evidence/mechanical-system-cad-052/independent-review.md"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "77b2a0b587eba10b4b531bd7e5e6fad93dabf08b",
+              "path": "web/mechanical-r2/trials/052.html"
+            },
+            "captured_at": "2026-12-05T21:12:45.658Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "Isolated Chromium headless shell / Playwright 1.65.2",
+              "version": "149.0.7827.55"
+            },
+            "context": "Actual failed-execution JSON replay, not a CAD render. Fresh temporary profile, sandbox and localhost-only network; served bytes verified against capture commit. Desktop/mobile inspected; no user Chrome access."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical-system-retention-053",
+      "title": "Connected rover structure, retained harness and complete service revision",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-05T21:15:43.931797Z",
+      "updated_at": "2026-12-05T21:15:43.931797Z",
+      "question": "Can the corrected connected tray, complete screw service paths, retained wiring and fully accounted custom material set pass the integrated native assembly screens?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/mechanical-system-retention-053.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -52603,6 +52811,12 @@
       "to": "mechanical-system-cad-052",
       "relation": "superseded_by",
       "rationale": "Unexecuted049 planning is superseded by the integration study registered after reviewed051; original dates and no-result status are preserved."
+    },
+    {
+      "from": "mechanical-system-cad-052",
+      "to": "mechanical-system-retention-053",
+      "relation": "informs",
+      "rationale": "Explicitly selected predecessor for this planned stage."
     }
   ]
 }

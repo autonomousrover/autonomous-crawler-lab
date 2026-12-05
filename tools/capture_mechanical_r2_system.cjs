@@ -9,6 +9,9 @@ async function main() {
   if (!urlText || !destination || !executable) throw Error('Usage: node tools/capture_mechanical_r2_system.cjs LOCAL_URL NEW_OUTPUT_DIRECTORY HEADLESS_EXECUTABLE');
   const url = new URL(urlText);
   if (url.hostname !== '127.0.0.1' || url.protocol !== 'http:') throw Error('Only a local test server is allowed');
+  const runId = url.searchParams.get('run') || '053-run-01';
+  if (!/^\d{3}-run-\d{2}$/.test(runId)) throw Error('Invalid recorded run ID');
+  const recordsBase = new URL('../../results/mechanical-r2/'+runId+'/',url).href;
   const out = path.resolve(destination), root = process.cwd();
   if (!out.startsWith(root + path.sep)) throw Error('Evidence destination must be inside this checkout');
   // Refuse old output before opening any browser. A failed attempt also remains immutable.
@@ -46,14 +49,23 @@ async function main() {
       captures.push({path:name,sha256:sha(await fs.readFile(file)),captured_at:new Date().toISOString(),url:page.url(),viewport:page.viewportSize(),description});
     }
     async function selectCase(id){await page.locator('#case').selectOption(id);await page.waitForFunction(id=>document.querySelector('#status').textContent.includes('Recorded case · '+id+' ·'),id);await settle();}
-    const summary=await page.evaluate(async()=>{const r=await fetch('../../results/mechanical-r2/052-run-01/report.json');if(!r.ok)throw Error('No recorded summary');return r.json();});
-    const producer=await page.evaluate(async()=>{const r=await fetch('../../results/mechanical-r2/052-run-01/manifest.json');if(!r.ok)throw Error('No producing manifest');return r.json();});
+    const summary=await page.evaluate(async href=>{const r=await fetch(href);if(!r.ok)throw Error('No recorded summary');return r.json();},new URL('report.json',recordsBase).href);
+    const producer=await page.evaluate(async href=>{const r=await fetch(href);if(!r.ok)throw Error('No producing manifest');return r.json();},new URL('manifest.json',recordsBase).href);
     const caseIds=await page.locator('#case option').evaluateAll(xs=>xs.map(x=>x.value));
     if(caseIds.length!==6||caseIds.some(k=>!Object.hasOwn(summary.cases,k)))throw Error('Case options disagree with recorded summary');
     for(const id of caseIds){
       await selectCase(id);
       const displayed=await page.locator('#outcome').getAttribute('data-pass');
       if(displayed!==String(summary.cases[id].pass))throw Error('Displayed outcome differs from record: '+id);
+      if(id==='larger-pack-adverse'){
+        if((await page.locator('#item').inputValue())!=='comparison/GEA402S60DGT')throw Error('Adverse case selected the nominal battery object');
+        const text=await page.locator('#properties').innerText();
+        if(!text.includes('GEA402S60DGT')||text.includes('GEA352S60X6GT'))throw Error('Adverse inspector borrows nominal pack identity');
+        const links=await page.locator('#partfiles a').evaluateAll(xs=>xs.map(a=>({text:a.textContent,href:a.href})));
+        if(links.some(a=>a.href.includes('/units/')||a.href.includes('3500')||a.href.includes('GEA352S60X6GT')))throw Error('Adverse inspector borrows nominal downloads or vendor');
+        if(!links.some(a=>a.href.endsWith('/cases/larger-pack-adverse.step.gz')))throw Error('Adverse body STEP download missing');
+        if(!links.some(a=>a.text==='Vendor'))throw Error('Adverse pack vendor link missing');
+      }
       checks.push({case:id,displayed_pass:displayed,status:await page.locator('#status').innerText()});
     }
     await selectCase('nominal-selected');
@@ -82,7 +94,7 @@ async function main() {
     await capture('assembled-mobile.png','Actual complete recorded rover at390x844');
     const served=await Promise.all(validations);
     if(errors.length||badResponses.length)throw Error(JSON.stringify({errors,badResponses}));
-    result={...result,status:'passed',finished_at:new Date().toISOString(),capture_script:{path:'tools/capture_mechanical_r2_system.cjs',sha256:sha(await fs.readFile(path.join(root,'tools/capture_mechanical_r2_system.cjs')))},tools:{platform:process.platform,arch:process.arch,os_release:require('node:os').release(),node:process.versions.node,playwright:require('playwright-core/package.json').version,browser:browser.version()},native_execution:{stage_id:producer.stage_id,source_commit:producer.source_commit,started_at:producer.started_at,finished_at:producer.finished_at,status:producer.status},checks,captures,served_committed_bytes:[...new Map(served.map(x=>[x.path,x])).values()],controls:{case_outcomes:true,inside_rendered_change:true,explode_rendered_change:true,section_rendered_change:true,group_visibility_rendered_change:true,item_inspector:true,inventory_search:true,inventory_select:true,reset:true},mobile,page_errors:errors,bad_responses:badResponses};
+    result={...result,status:'passed',finished_at:new Date().toISOString(),capture_script:{path:'tools/capture_mechanical_r2_system.cjs',sha256:sha(await fs.readFile(path.join(root,'tools/capture_mechanical_r2_system.cjs')))},tools:{platform:process.platform,arch:process.arch,os_release:require('node:os').release(),node:process.versions.node,playwright:require('playwright-core/package.json').version,browser:browser.version()},native_execution:{stage_id:producer.stage_id,source_commit:producer.source_commit,started_at:producer.started_at,finished_at:producer.finished_at,status:producer.status},checks,captures,served_committed_bytes:[...new Map(served.map(x=>[x.path,x])).values()],controls:{case_outcomes:true,adverse_identity_and_downloads:true,inside_rendered_change:true,explode_rendered_change:true,section_rendered_change:true,group_visibility_rendered_change:true,item_inspector:true,inventory_search:true,inventory_select:true,reset:true},mobile,page_errors:errors,bad_responses:badResponses};
     console.log(JSON.stringify({status:result.status,source,cases:checks.length,captures:captures.length,mobile}));
   } catch(error) {result={...result,status:'failed',finished_at:new Date().toISOString(),error:error.stack};throw error;}
   finally {await fs.writeFile(path.join(out,'capture-audit.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});if(browser)await browser.close();}
