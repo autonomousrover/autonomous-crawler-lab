@@ -82,6 +82,9 @@ def add_spans(c,construction):
     }
     rows=[{"net":"DRIVE_FUSED","from_station":"PCB2","from_pin":"F1102.2","to_station":"STOP",
            "to_pin":"SW704.21","awg":24,"length_mm":160,"termination":"Dedicated microload NC supply, direct stranded lead clamped under M3.5 square washer"}]
+    rows.append({"net":"GND","from_station":"PCB6","from_pin":"U706.GND","to_station":"ESP",
+                 "to_pin":"MOD1.J1.22","awg":20,"length_mm":115,
+                 "termination":"AON regulator to ESP dedicated return; paired with 5V_AON supply"})
     for net,ends in sorted(endpoints.items()):
         if len(ends)<2:continue
         groups={s:{s} for s in ends}
@@ -135,22 +138,40 @@ def limit(net,awg):
 def numeric_limits(net,kind=""):
     # Candidate conductor operating envelopes; fuse ratings do not establish
     # real interrupt/stall capability. Power-bearing and monitoring leads differ.
-    if net=="GND":
-        if kind in {"pi-pwr-in","main compute return to protected hub","compute return","Pi power return","reserve-mux-main","solar-charger-sys","charger return","logic return","reserve return"}:v,i=5.25,3
-        elif "bank" in kind or "reserve" in kind:v,i=5.4,5
-        elif kind in {"esc-power-return","drive-branch-protection","stop-energy-pole"}:v,i=8.4,2
-        elif kind in {"pack-main-protection","pack-main-mate","main return","protected-pack-path","solar-charger-pack"}:v,i=8.4,10
-        elif "BEC" in kind or "servo-bec" in kind or kind in {"esc-jr-mate","esc-rx-mate","servo-mate"}:v,i=6.0,1.5
-        elif kind in {"esc-input-mate","ESC negative"}:v,i=8.4,2
+    # Branch envelopes apply equally to outgoing and returning conductors.
+    # The protected charger wiring has a 3 A study allocation. The 2 A
+    # drive and 5 A bank-discharge branches are separately fused.
+    branch={
+        "panel-m3511-mate":(12,.5),"pv-input-protection":(12,.5),
+        "aon-input":(8.4,2),"aon-5v-distribution":(5.25,2),
+        "held-compute-power":(5.25,3),"pi-pwr-in":(5.25,3),
+        "protected-pack-path":(8.4,3),"solar-charger-pack":(8.4,3),
+        "drive-branch-protection":(8.4,2),"reserve-startup-bias":(8.4,.2),
+        "reserve-charge-sys-input":(8.4,3),"reserve-mux-main":(8.4,3),"solar-charger-sys":(8.4,3),
+        "reserve-charge-bank-output":(5.4,.3),"reserve-mux-bank":(5.4,5),"reserve-bank-output":(5.4,5),
+        "pi-rail-discharge":(5.25,.006),  # 1k nominal bleeder, <5.4mA including resistor tolerance.
+    }
+    if kind in branch:v,i=branch[kind]
+    elif net=="GND":
+        if kind in {"esp-header-J1","esp-header-J3","AON regulator to ESP dedicated return"}:v,i=5.25,2
+        elif kind in {"pi-service","esp-usb-service"}:v,i=5.25,.5
+        elif kind in {"Pi power return","compute return","pi-lifecycle-header"}:v,i=5.25,3
+        elif kind in {"main compute return to protected hub","charger return","reserve return"}:v,i=8.4,3
+        elif kind=="logic return":v,i=8.4,2
+        elif kind in {"bank return","bank bottom to protected hub"}:v,i=5.4,5
+        elif kind in {"esc-power-return","stop-energy-pole","esc-input-mate","ESC negative"}:v,i=8.4,2
+        elif kind in {"pack-main-protection","pack-main-mate","main return"}:v,i=8.4,10
+        elif "BEC" in kind or "servo-bec" in kind or kind in {"esc-jr-mate","esc-rx-mate","servo-mate"}:v,i=6,1.5
         elif kind=="gnss-sma-mate":v,i=3.3,.05
-        elif "CSI" in kind or "csi-" in kind:v,i=3.3,.3
-        else:v,i=8.4,2 if "return" in kind else .15
+        elif kind.startswith("csi-"):v,i=3.3,.3
+        else:v,i=8.4,.15  # Unallocated signal return conductor.
     elif net in {"CELL_N","CELL_P","PACK_P","PACK_FUSED","FET_PAIR_D"}:v,i=8.4,10
     elif kind=="pack-main-mate":v,i=8.4,10
     elif net=="CELL_MID":v,i=4.2,.042
     elif net in {"DRIVE_FUSED","ESC_BAT_PLUS","MOTOR_A","MOTOR_B"}:v,i=8.4,2
     elif net in {"SYS","SYS_LOGIC","SYS_COMPUTE","CBUCK_PRE","CBUCK_IN"}:v,i=8.4,3 if net in {"SYS","SYS_COMPUTE"} else 2 if net=="SYS_LOGIC" else .2
     elif net in {"BANK_BUS","BANK_TOP","BANK_MID","BANK_FUSED"}:v,i=5.4,5
+    elif net in {"PI_K_IN","PI_K_OUT","PI_IN_PLUS","PI_IN_MINUS"}:v,i=numeric_limits("5V_HELD")["voltage_limit_v"],.015
     elif net in {"5V_HELD","5V_PI","5V_SHUNTED"}:v,i=5.25,3
     elif net.startswith("PV_"):v,i=12,.5
     elif net=="5V_AON":v,i=5.25,2
@@ -205,7 +226,9 @@ def physical_rows(parts,construction,variant):
             net=row["net"];awg=row["awg"]
             cuts.append(dict(piece=wire["reference"],net=net,from_pin=row["from_pin"],to_pin=row["to_pin"],
                              awg=awg,length_mm=row["length_mm"],limits=limit(net,awg),termination=row["termination"]))
+    sleeve_ends=set(by_ref["MECH19"]["splice_endpoints"])
     for row in cuts:
+        row["sleeve_endpoints"]=" ".join(x for x in (row["from_pin"],row["to_pin"]) if x in sleeve_ends)
         row.update(numeric_limits(row["net"],row["termination"].split(";")[0]))
         row["segment_id"]="wire:"+row["piece"]+":"+row["from_pin"]+">"+row["to_pin"]
     for row in mates:
@@ -256,5 +279,10 @@ def native_mates(parts):
             "Espressif front-view numbering; square silkscreen matches pin 1 of marked J1/J3. Mating by two socket rows.",
             "0–3.3V IO; 5V on J1.21, no simultaneous USB/vehicle supply.")
     for row in rows:
-        row.update(numeric_limits(row["net"],row["reference_a"]))
+        net=row["net"]
+        if row["reference_a"]=="pi-lifecycle-header":
+            row["limits"]={"5V_PI":"Pi live 5V rail, J8 contact mated with no external 5V lead",
+                           "3V3_PI":"Pi live 3.3V regulator output",
+                           "GND":"Pi ground return, including all eight J8 ground contacts"}.get(net,"3.3V Pi GPIO")
+        row.update(numeric_limits(net,row["reference_a"]))
     return rows

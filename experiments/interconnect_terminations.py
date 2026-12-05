@@ -34,9 +34,12 @@ def drive_terms(c):
     supplied("J1118","RER21791 servo lead plug","Supplied servo female 3x2.54mm, center supply",
              "1:SIGNAL:p 2:BEC+:p 3:RETURN:p","STEER_PWM_SAFE SERVO_BEC GND","MECH1",REDCAT)
     c.section("physical-interconnect","Drive connectors","TE Raychem RNF-100 sleeving; individually sleeved in-line soldered pigtail splices.")
-    mechanical(c,"MECH19","RNF-100-1/8-0-SP","Four 20mm sleeves on individual battery/motor splices","retention",quantity=4)
+    splice_ends=["J1111.+","J1111.-","J1113.A","J1113.B","J1114.A","J1114.B"]
+    mechanical(c,"MECH19","RNF-100-1/8-0-SP","20mm sleeve for one soldered OEM cable joint","retention",
+               quantity=len(splice_ends),length_each_mm=20,splice_endpoints=splice_ends)
     c.part("PCB10","044-PCB-10","ESC/servo JR splitter; two 1x3 male headers and signal lands",
            "Rover:Drive_Splitter_Lands_044","1:THROTTLE:p 2:STEER:p","ESC_PWM_SAFE STEER_PWM_SAFE",kind="board_material",
+               source="Study fabrication estimate, 13 × 18 × 1 mm FR4 splitter with two soldered headers and separate signal lands.",
                board_dimensions_mm=[13,18,1],assembly_estimate_minutes=[2,5,12],fabrication_batch=5)
     c.parts["ESC1"]["pins"]["AUX"]={"name":"AUX","type":"input","net":"ESC_AUX_PARKED"}
 

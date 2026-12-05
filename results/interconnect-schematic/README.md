@@ -1,6 +1,8 @@
 # Candidate electrical closure, stage 044
 
-## Current candidate, run 06
+## Superseded candidate, run 06
+
+Independent re-review rejected its stop-terminal graph, branch limits, four-sleeve BOM and released-stop loss. The original measurements and estimates below are retained to show the correction.
 
 Open the harness or carrier project in `pcb/interconnect`. Both have a sheet index and 19 functional sheets. Read the raw KiCad XML, PDFs, SVGs, ERC, physical schedules, installed BOM, orders and execution log in `run-06`. The `visual-review-04` images show the native sheets shared by runs 04–06.
 

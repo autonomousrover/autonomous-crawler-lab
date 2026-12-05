@@ -83,10 +83,15 @@ def compare_xml(path,parts):
 
 
 def bom_rows(parts):
+    def evidence(p):
+        sources=[p.get("source_detail"),p.get("bought_assembly",{}).get("source"),p["source"],
+                 p.get("cost",{}).get("source"),p.get("mass_g",{}).get("source")]
+        return " | ".join(dict.fromkeys(value for value in sources if value))
+
     return [{"reference":p["reference"],"quantity":p["quantity"],"assembly":p["assembly"],"mpn":p["mpn"],
              "value":p["value"],"footprint":p["footprint"],"included_in":p.get("included_in",""),
              "mass_nominal_g_each":p.get("mass_g",{}).get("nominal","included"),
-             "mass_basis":p.get("mass_g",{}).get("source_kind","included"),"source":p["source"]} for p in parts]
+             "mass_basis":p.get("mass_g",{}).get("source_kind","included"),"source":evidence(p)} for p in parts]
 
 
 def schedule(model,parts,cuts,mates):

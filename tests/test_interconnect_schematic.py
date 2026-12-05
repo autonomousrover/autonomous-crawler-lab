@@ -377,3 +377,88 @@ def test_frozen_source_inventory_excludes_local_editor_state_and_tracks_closure_
     assert {"tests/test_interconnect_data.py","tests/test_interconnect_economics.py",
             "pcb/interconnect/harness/rover-harness.kicad_pro"} <= paths
     assert not any(path.endswith(".kicad_prl") for path in paths)
+
+
+def test_open_individual_stop_feeds_isolates_only_its_own_screw():
+    import pytest
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_wiring import physical_rows,native_mates
+    from experiments.interconnect_routes import PhysicalRoutes
+    d=model(); build=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    for variant in d["variants"]:
+        parts=variant_components(d,variant);cuts,mates=physical_rows(parts,build,variant)
+        for opened,closed in (("SW701.11","SW704.21"),("SW704.21","SW701.11")):
+            keep=[w for w in cuts if {w["from_pin"],w["to_pin"]}!={"F1102.2",opened}]
+            assert len(keep)==len(cuts)-1
+            graph=PhysicalRoutes(parts,keep,mates+native_mates(parts))
+            with pytest.raises(ValueError,match="No physical route"):
+                graph.walk("F1102.2",opened)
+            assert graph.walk("F1102.2",closed)
+
+
+def test_supply_return_kelvin_and_live_header_limits_match_source_in_both_variants():
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_wiring import physical_rows,native_mates
+    from experiments.interconnect_schematic_run import schedule
+    from experiments.interconnect_routes import PhysicalRoutes
+    d=model();build=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    for v in d["variants"]:
+        p=variant_components(d,v);c,m=physical_rows(p,build,v);m+=native_mates(p)
+        paths=schedule(d,p,c,m)
+        for r in paths:
+            if r["interface"]=="compute-current-sense" and r["conductor"].startswith("kelvin"):
+                assert r["voltage_limit_v"]>=5.25
+            if r["interface"] in ("pv-input-protection","panel-m3511-mate"):
+                assert r["current_limit_a"]==.5 and r["voltage_limit_v"]==12
+            if r["interface"] in ("aon-5v-distribution","aon-input","held-compute-power"):
+                assert r["current_limit_a"]==(3 if r["interface"]=="held-compute-power" else 2)
+        for interface,volts,amps in (("aon-input",8.4,2),("protected-pack-path",8.4,3),
+                ("reserve-charge-bank-output",5.4,.3),("reserve-charge-sys-input",8.4,3),
+                ("reserve-mux-main",8.4,3),("reserve-startup-bias",8.4,.2),
+                ("pi-rail-discharge",5.25,.006)):
+            pair=[r for r in paths if r["interface"]==interface]
+            assert len(pair)==2 and all(r["voltage_limit_v"]==volts and r["current_limit_a"]==amps for r in pair)
+        for n in ("2","4"):
+            mate=next(r for r in m if r["end_a"]=="J1301."+n)
+            assert mate["voltage_limit_v"]==5.25 and "live 5V" in mate["limits"]
+        graph=PhysicalRoutes(p,[w for w in c if w["awg"]!=24],m)
+        assert graph.walk("U706.GND","MOD1.J1.22",heavy=True)
+
+
+def test_each_oem_cable_splice_has_one_individual_billed_sleeve():
+    d=model();c={p["reference"]:p for p in d["components"]}
+    s=c["MECH19"]
+    ends={"J1111.+","J1111.-","J1113.A","J1113.B","J1114.A","J1114.B"}
+    assert s["quantity"]==6 and s["length_each_mm"]==20
+    assert set(s["splice_endpoints"])==ends
+    build=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_wiring import physical_rows
+    for variant in d["variants"]:
+        cuts,_=physical_rows(variant_components(d,variant),build,variant)
+        sleeves=[end for cut in cuts for end in cut.get("sleeve_endpoints","").split() if end]
+        assert sorted(sleeves)==sorted(ends)
+    assert sorted(end for _,a,b,_ in build["high_current_cut_schedule_mm"]
+                  for end in (a,b) if end in ends)==sorted(ends)
+
+
+def test_released_stop_absolute_loss_includes_both_live_aon_loads():
+    import pytest
+    d=model();c={p["reference"]:p for p in d["components"]};t=terminal_map(d)
+    p=json.loads((ROOT/"configs/interconnect/protocol.json").read_text())["candidate_limits"]
+    for rail in (6,8.4):
+        ohms=lambda ref:float(c[ref]["value"][:-1])*1000
+        baseline=24*3.3**2/ohms("R703")
+        total=24*(rail**2/ohms("R719")+rail**2/(ohms("R720")+ohms("R721"))+3.3**2/ohms("R722"))+baseline
+        assert t["R703","1"]=="STOP_OK" and t["R722","1"]=="3V3_AON"
+        idx=int(rail>6)
+        assert p["stop_sense_absolute_wh_day"][idx]==pytest.approx(total,abs=.0005)
+        assert p["stop_sense_increment_above_r703_wh_day"][idx]==pytest.approx(total-baseline,abs=.0005)
+
+
+def test_exported_bom_attributes_switch_wire_and_splitter_to_the_specific_evidence():
+    from experiments.interconnect_schematic_run import bom_rows
+    d=model();rows={r["reference"]:r for r in bom_rows(d["components"])}
+    assert "omron" in rows["SW704"]["source"].lower()
+    assert all("alphawire" in rows[n]["source"].lower() for n in ("MECH11","W1820","W1824"))
+    assert "13" in rows["PCB10"]["source"] and "18" in rows["PCB10"]["source"] and "fabricat" in rows["PCB10"]["source"].lower()

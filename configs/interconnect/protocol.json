@@ -46,11 +46,16 @@
     "stop_microload_minimum_v": 5,
     "stop_microload_minimum_a": 0.001,
     "stop_microload_r_ohm": 4700,
-    "stop_sensing_total_extra_wh_day": [
+    "pack_autonomous_charging_allowed": false,
+    "stop_sense_absolute_wh_day": [
+      0.244,
+      0.428
+    ],
+    "stop_sense_increment_above_r703_wh_day": [
       0.218,
       0.402
     ],
-    "pack_autonomous_charging_allowed": false
+    "stop_sense_existing_r703_wh_day": 0.026136
   },
   "migration": "The LTC3350 GPI uses a bank thermistor. TMP390, independently bonded at the cells, now provides separate overtemperature and undertemperature inputs to the hardware enable chain. The reserve-charge-temperature interface retains its identity; explicit output, bias and return paths replace the old BQ24640 TS roles.",
   "failed_controls": [
@@ -75,7 +80,8 @@
     "Measure capacity, ESR, dropout, reserve-bank discharge and time available to Pi shutdown",
     "Verify connector polarity, pin numbering and service source exclusion on actual assemblies",
     "Validate loop stability, PCB switching-current loops, thermal limits, pack sense and leakage at power removal",
-    "GEA222S60X76GT requires supervised charging; the source study marked it inadmissible for installed autonomous solar charging. A compatible authorized pack or explicit change in manufacturer-supported use is required. Leave JP201 open."
+    "GEA222S60X76GT requires supervised charging; the source study marked it inadmissible for installed autonomous solar charging. A compatible authorized pack or explicit change in manufacturer-supported use is required. Leave JP201 open.",
+    "Route the two individual Omron screw blocks independently. Opening either F1102.2 feed must isolate only its destination terminal. Confirm the panel return carries the same current as its supply and the 5V compute shunt sense conductors have full rail common-mode voltage. Verify the 20AWG AON supply and dedicated return and all six individually sleeved OEM joints."
   ],
   "erc_source_annotations": [
     [
@@ -193,7 +199,7 @@
     "Test Pi data OE withdrawal, active-low shutdown, fresh low-to-high BCM26 complete after pending, stale levels, lost held supply and actuator independence. Preserve missing/stale completion and unclean cutoff outcomes.",
     "Open XT60 with midpoint lead connected; only cell midpoint at J1105.2 remains and neither full-current rail has a balance bypass. Test Q103 body-diode orientation, both main MOSFET reverse blocking and commanded enhancement.",
     "Unplug every signal branch and remove their grounds; verify dedicated main and bank return current paths and voltage drops independently. Model regulator/ESC/Pi/backfeed exposure for prohibited USB mixes and isolated service configurations.",
-    "Propagate new maintained stop wetting branch and translation loss (0.218\u20130.402Wh/day before converter inefficiency), with failed old low-load contact case and unsupported Gens unattended charging retained."
+    "Charge the released stop loop 24 \u00d7 [Vpack\u00b2/4700 + Vpack\u00b2/(10000+100000) + 3.3\u00b2/10000 (R722) + 3.3\u00b2/10000 (R703)] Wh/day, or 0.244\u20130.428 before rail losses. Only use increment 0.218\u20130.402 with a baseline that already includes R703. Preserve the failed former contact case and unsupported autonomous Gens charging."
   ],
   "reviewed_erc_pairs": [
     {

@@ -20,9 +20,9 @@ def logic_invert(c, ref, rail, pairs):
 def drive(c):
     c.section("stop-watchdog-rearm","Independent motor stop","Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.")
     c.part("SW701","A22E-M-02","A22E-M head/latch with retained A22-01 power NC","","11:NC1:p 12:NC1:p",
-           "DRIVE_FUSED ESC_BAT_PLUS",kind="switch")
+           "DRIVE_FUSED ESC_BAT_PLUS",kind="switch",source="Omron A22E-M-02 operator and NC power block. https://www.ia.omron.com/products/family/1111/specification.html")
     c.part("SW704","A22-01S","Microload NC on same SW701 operator","","21:NC2:p 22:NC2:p",
-           "DRIVE_FUSED STOP_WET",kind="switch")
+           "DRIVE_FUSED STOP_WET",kind="switch",source="Omron A22E A263-E1-20 pp43–44, compatible A22-01S NC microload block. https://www.ia.omron.com/products/family/1111/lineup.html")
     c.two("SW702","PTS645SK43SMTR92LFS","Manual rearm","Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92","REARM_SW",G,"switch")
     c.two("SW703","PTS645SK43SMTR92LFS","ESP hardware reset","Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92","ESP_EN",G,"switch")
     c.r("R701","100k",A,"REARM_RC"); c.r("R702","1k","REARM_RC","REARM_SW")

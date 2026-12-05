@@ -11,6 +11,16 @@ CUSTOM={"J1410":"ESP_FAN","J1411":"ESP_FAN","PCB11":"ESP_FAN","J1301":"PI_FAN",
         "J1118":"SERVO","AE1":"ANTENNA","J1201":"GNSS","MOD4":"CAMERA","J1105":"PCB2"}
 
 
+# Shared factory traces, fitted bus bars, and the remote guard bias board have
+# known internal joins. A routing coordinate alone never creates a conductor.
+COPPER_GROUPS={
+    "BANK":set("C301 C302 C303 C304 C305 C306 C307 C308 R310 R311 R312 R501 R503 R506".split()),
+    "BANK_SENSOR":set("U507 R515 R516 R517 R518 C507".split()),
+    "SPLIT":{"J1116","J1117","PCB10"},
+    "ESP":{"MOD1"}, "PI":{"MOD3"}, "GNSS":{"MOD2"}, "ESC":{"ESC1"}, "SERVO":{"M2"},
+}
+
+
 class PhysicalRoutes:
     def __init__(self,parts,cuts,mates):
         self.parts={p["reference"]:p for p in parts}
@@ -18,7 +28,9 @@ class PhysicalRoutes:
         self.details={}
         for p in parts:
             ref=p["reference"]
-            location=CUSTOM.get(ref,p.get("physical_station"))
+            station=p.get("physical_station","")
+            local=station if station.startswith("PCB") or ref in COPPER_GROUPS.get(station,()) else None
+            location=CUSTOM.get(ref,local)
             if location:
                 for pin,data in p["pins"].items():
                     if data["net"]:
@@ -99,7 +111,7 @@ class PhysicalRoutes:
         net_at=lambda pair: self.parts[pair[0]]["pins"][pair[1]]["net"]
         heavy=i in {"reserve-mux-main","solar-charger-sys","reserve-bank-output","reserve-mux-bank",
                     "reserve-charge-sys-input","protected-pack-path","pi-pwr-in","drive-branch-protection",
-                    "pack-main-protection","solar-charger-pack","reserve-charge-bank-output"}
+                    "pack-main-protection","solar-charger-pack","reserve-charge-bank-output","aon-5v-distribution"}
         ids=[]
         for a,b in zip(refs,refs[1:]):
             src,dst=".".join(a),".".join(b)
@@ -112,10 +124,13 @@ class PhysicalRoutes:
                 ids.extend(self.walk(src,dst,heavy and net_at(a) in ("GND","PACK_P","BANK_BUS","SYS","SYS_COMPUTE","5V_PI")))
         mats=[self.details[k] for k in ids]
         limits=[numeric_limits(net_at(e),i) for e in refs]
+        # A shared return can carry a higher-voltage branch elsewhere. Its wiring
+        # allocation does not raise the operating voltage of the traced circuit.
+        operating_voltage=max(x["voltage_limit_v"] for x in limits)
         limits.extend(x["limits"] for x in mats if "limits" in x)
         return {"physical_segment_ids":" > ".join(ids),
                 "mating_cavities":" > ".join(x["mate"] for x in mats if "mate" in x),
                 "wire_cut_pieces":" > ".join(x["wire"] for x in mats if "wire" in x),
-                "voltage_limit_v":max(x["voltage_limit_v"] for x in limits),
+                "voltage_limit_v":operating_voltage,
                 "current_limit_a":min(x["current_limit_a"] for x in limits)}
 

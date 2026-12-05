@@ -101,7 +101,7 @@ def estimates(part):
         mass={"low":metal+.8*plastic,"nominal":metal+plastic,"high":metal+1.3*plastic,
               "source_kind":"calculation","rationale":"Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
               "source":"https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"}
-    if part["reference"]=="MECH19":mass={**bounds(.07,.65,1.5),**assumed("20mm, 3.2mm-ID installed crosslinked polyolefin sleeve allowance; each of four soldered cable joints.")}
+    if part["reference"]=="MECH19":mass={**bounds(.07,.65,1.5),**assumed("20mm, 3.2mm-ID installed crosslinked polyolefin sleeve allowance; one per soldered cable joint.")}
     if part["reference"]=="SW701":mass={**bounds(62,.55,1.5),**assumed("70g estimated A22E-M-02 less one assumed 8g standard NC block removed; one head, latch and retained A22-01.")}
     if part["reference"]=="SW704":mass={**bounds(8,.5,1.65),**assumed("Estimated 8g microload NC block; independently unweighed, replacement on same head/latch.")}
     if part["reference"]=="J1301":
@@ -140,6 +140,8 @@ def assemble(market):
     for ref,part in c.parts.items():
         part.setdefault("quantity",1);part.setdefault("variants",VARIANTS.copy())
         mass,price=estimates(part)
+        if part["mpn"] in ("3050 BK005","3053 BK005"):
+            part["source"]=mass["source"]
         if "included_in" not in part:
             offer=market["items"].setdefault(part["mpn"],cost_estimate(part["mpn"],price,part["value"]))
             if part.get("fabrication_batch"):
