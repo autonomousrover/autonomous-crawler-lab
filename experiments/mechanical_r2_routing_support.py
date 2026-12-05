@@ -693,11 +693,144 @@ def section_retained(post,wire,at,offset=ZERO):
     inner=wire['od_mm']+2*EYE
     return nested_coverage(post,wire,at,inner,inner+2*WALL,offset,direct=True)
 
+def band_analytic(wire,at):
+    """Area and first moment of the annular tube, using the source interval."""
+    od=wire['od_mm']+2*EYE
+    inner=wire['od_mm']
+    cross=math.pi*(od*od-inner*inner)/4
+    centre=[0.,0.,0.];length=0.
+    for v,start,stop in band_parts(wire,at):
+        if v['radius_mm'] and v['radius_mm']<=od/2:raise ValueError('Self-overlapping annular section')
+        mid=r.arc_point(v,(start+stop)*.5)
+        segment=dict(v,mid=mid,length_mm=stop-start)
+        q=r.properties(segment,od,inner)
+        centre=r.add(centre,r.scale(q['centre_mm'],(stop-start)/LENGTH))
+        length+=stop-start
+    if abs(length-LENGTH)>1e-9:raise ValueError('Incomplete canonical band')
+    return dict(volume_mm3=LENGTH*cross,area_mm2=math.pi*(od+inner)*LENGTH+2*cross,centre_mm=centre)
+
+def band_flags(wrapped,root=True):
+    from OCP.TopoDS import TopoDS_Iterator
+    names=('Modified','Checked','Orientable','Closed','Infinite','Convex','Locked')
+    from OCP.TopAbs import TopAbs_VERTEX,TopAbs_EDGE,TopAbs_FACE
+    values=tuple(getattr(wrapped,k)()for k in (names if root else names+('Free',)))
+    # The native writer serializes effective vertex tolerance, floored at
+    # Precision::Confusion by BRep_Tool. Check the underlying value separately.
+    if wrapped.ShapeType() in (TopAbs_VERTEX,TopAbs_EDGE,TopAbs_FACE):
+        raw=float(wrapped.TShape().Tolerance())
+        if not math.isfinite(raw) or raw<0:raise ValueError('Invalid raw boundary tolerance')
+        values+=(raw.hex(),)
+    yield values
+    it=TopoDS_Iterator(wrapped)
+    while it.More():
+        yield from band_flags(it.Value(),False)
+        it.Next()
+
+def band_membership(wrapped,wire,at):
+    from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+    from OCP.TopAbs import TopAbs_IN,TopAbs_OUT
+    from OCP.gp import gp_Pnt
+    classifier=BRepClass3d_SolidClassifier(wrapped)
+    classifier.PerformInfinitePoint(1e-7)
+    if classifier.State()!=TopAbs_OUT:return False
+    for v,a,b in band_parts(wire,at):
+        s=(a+b)*.5
+        center=r.arc_point(v,s)
+        t=v['t']
+        if v['radius_mm']:
+            angle=s/v['radius_mm']
+            t=r.add(r.scale(t,math.cos(angle)),r.scale(v['n'],math.sin(angle)))
+        n=r.unit(r.cross(t,[1,0,0]if abs(t[0])<.8 else [0,1,0]))
+        for direction in (n,r.cross(t,n)):
+            for side in (-1,1):
+                for frac,expect in ((-.5,TopAbs_OUT),(.5,TopAbs_IN),(1.5,TopAbs_OUT)):
+                    radius=wire['od_mm']*.5+frac*EYE
+                    xyz=r.add(center,r.scale(direction,side*radius))
+                    classifier.Perform(gp_Pnt(*xyz),1e-7)
+                    if classifier.State()!=expect:return False
+    return True
+
+def band_properties(shape):
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+    from OCP.TopAbs import TopAbs_SOLID
+    if shape.ShapeType()!=TopAbs_SOLID:raise ValueError('Resin must be exactly one solid')
+    V=checked_volume(shape)
+    positive(V)
+    v=GProp_GProps();a=GProp_GProps()
+    BRepGProp.VolumeProperties_s(shape,v,1e-11,True,False)
+    BRepGProp.SurfaceProperties_s(shape,a,1e-11,False)
+    positive(a.Mass())
+    c=v.CentreOfMass()
+    xyz=[c.X(),c.Y(),c.Z()]
+    if not all(map(math.isfinite,xyz)):raise ValueError('Invalid resin centroid')
+    return dict(volume_mm3=V,area_mm2=a.Mass(),centre_mm=xyz)
+
+def band_identity(band,wire,at):
+    """Exact equality to the canonical resin BRep plus independent analytic properties.
+
+    OCCT TShape Free records whether the object is frozen against editing.
+    https://occt3d.com/dev/doc/refman/html/class_topo_d_s___t_shape.html
+    https://github.com/Open-Cascade-SAS/OCCT/blob/V8_0_1/src/ModelingData/TKBRep/BinTools/BinTools_ShapeSet.cxx
+    Compare pristine serializations too, guarding against round-trip drift.
+    Only a fresh reference or an independent copied root is ever modified.
+    """
+    import hashlib
+    from build123d.persistence import serialize_shape,deserialize_shape
+    report={'pass':False,'byte_equal':False,'method':'Exact canonical resin solid',
+            'normalized_flag':'Free on root only','tolerance_comparison':'Exact raw vertex, edge and face values','limits':dict(volume_mm3=VOLUME_TOL,area_mm2=1e-6,centre_mm=1e-6)}
+    def encode(t):
+        saved=serialize_shape(t)
+        if not saved:raise ValueError('Empty resin serialization')
+        return saved
+    try:
+        actual=band.wrapped
+        saved=encode(actual)
+        ref=tack_solid(wire,at).wrapped
+        # Each source reference is newly reconstructed. Matching this one flag
+        # BEFORE reads proves equality on the original bytes as well as copies.
+        ref.Free(actual.Free())
+        pristine=encode(ref)
+        same_flags=list(band_flags(ref))==list(band_flags(actual))
+        x=deserialize_shape(saved);y=deserialize_shape(pristine)
+        x.Free(False);y.Free(False)
+        a,b=encode(x),encode(y)
+        report.update(byte_equal=(a==b),original_equal=(saved==pristine),flags_equal=same_flags,
+                      installed_sha256=hashlib.sha256(a).hexdigest(),reference_sha256=hashlib.sha256(b).hexdigest())
+        if saved!=pristine or a!=b or not same_flags:
+            report['reason']='Canonical BRep differs'
+            return report
+        source=band_analytic(wire,at)
+        ox=band_properties(actual);oy=band_properties(ref)
+        residual={}
+        for key,v in source.items():
+            residual[key]=max(math.dist(q[key],v) if key=='centre_mm' else abs(q[key]-v) for q in (ox,oy))
+        report.update(analytic=source,installed=ox,reference=oy,residual=residual,
+                      radial_classification=band_membership(x,wire,at),
+                      source_unchanged=(saved==encode(actual)))
+        report['pass']=report['source_unchanged'] and report['radial_classification'] and all(
+            v<=report['limits'][k] for k,v in residual.items())
+        return report
+    except Exception as exc:
+        report['error']=repr(exc)
+        return report
+
+def band_nested_diagnostic(band,wire,at):
+    """Historical coincident Boolean measurement on an independent copy."""
+    import build123d as b
+    from build123d.persistence import serialize_shape,deserialize_shape
+    try:
+        copy=b.Compound.cast(deserialize_shape(serialize_shape(band.wrapped)))
+        return nested_coverage(copy,wire,at,wire['od_mm'],wire['od_mm']+2*EYE,direct=True)
+    except Exception as exc:
+        return {'pass':False,'error':repr(exc)}
+
 def band_engaged(band,wire,at,detail=False):
-    v=nested_coverage(band,wire,at,wire['od_mm'],wire['od_mm']+2*EYE,direct=True)
-    v['installed_volume_mm3']=checked_volume(band.wrapped)
-    v['pass'] &= abs(v['installed_volume_mm3']-v['expected_mm3'])<=VOLUME_TOL
-    return v if detail else v['pass']
+    check=band_identity(band,wire,at)
+    if detail:
+        check['nested_diagnostic']=band_nested_diagnostic(band,wire,at)
+        return check
+    return check['pass']
 
 def jacket_engaged(installed,wire,at,detail=False):
     v=nested_coverage(installed,wire,at,wire['od_mm']-.10,wire['od_mm'],direct=True)
@@ -952,6 +1085,7 @@ def audit(d,shapes):
     h=d['routing']['retention']
     cov=coverage(d,shapes)
     if not cov['pass']:return {'pass':False,'coverage':cov}
+    certificates={}
     eyes=shapes['frame/deck-1'].native_construction['eyes']
     failures=[(t,k) for t,v in eyes.items()for k,p in v.items()if not p['pass']]
     for t,tree in h['trees'].items():
@@ -961,6 +1095,7 @@ def audit(d,shapes):
             wire=d['instances'][seat['wire']]
             jacket=jacket_engaged(shapes[seat['wire']],wire,seat['at'],detail=True)
             band=band_engaged(shapes[seat['bond']],wire,seat['at'],detail=True)
+            certificates[seat['bond']]=band
             if not jacket['pass']:failures.append((t,seat['bond'],'incomplete jacket engagement',jacket))
             if not band['pass']:failures.append((t,seat['bond'],'incomplete bond engagement',band))
     import build123d as b
@@ -976,7 +1111,7 @@ def audit(d,shapes):
     clearance=envelopes(d,shapes,response)
     return {'pass':not failures and clearance['pass'] and response['numerics_pass'],
             'qualification':'Conditional static 1g model. No physical retention or clearance established.',
-            'coverage':cov,'unretained_sections':failures,'manufactured':shapes['frame/deck-1'].native_construction,
+            'coverage':cov,'band_certificates':certificates,'unretained_sections':failures,'manufactured':shapes['frame/deck-1'].native_construction,
             'gravity':response,'clearance':clearance}
 
 

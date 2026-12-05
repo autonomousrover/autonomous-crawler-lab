@@ -485,7 +485,7 @@ class CurvedShellFixtures(unittest.TestCase):
                 for name,p,op in [('outer',O,'common'),('inner',I,'common'),('direct',ann,'cut')]:
                     q=trace_step(f'{idx} {name} {op}',lambda:bo.raw(op,p,T))
                     trace_step(f'{idx} {name} volume',lambda:rs.checked_volume(q))
-            proof['copied_nested']=trial(lambda:rs.band_engaged(copy(canonical),wire,at,detail=True))
+            proof['copied_nested']=trial(lambda:rs.band_nested_diagnostic(canonical,wire,at))
             proof['reference_after_copy_equal']=data(canonical)==initial
             if R:
                 v,a,z=parts[0]
@@ -516,13 +516,99 @@ class CurvedShellFixtures(unittest.TestCase):
                         return op.solids()[0]
                     x=ring()
                     result=dict(membership=trial(lambda:membership(x)),
-                                nested=trial(lambda:rs.band_engaged(copy(x),wire,at,detail=True)))
+                                nested=trial(lambda:rs.band_nested_diagnostic(x,wire,at)))
                     plane=b.Plane(origin=tuple(r.add(center,r.scale(tan,-.02))),x_dir=tuple(tan),z_dir=tuple(n))
                     slit=b.Solid.make_box(.04,.12,2,plane=plane)
                     wrong=dict(shift=lambda:ring(a+.01,z+.01),short=lambda:ring(a+.02,z-.02),
                                move=lambda:x.translate((0,.01,0)),thin=lambda:ring(i=inner+.01),slit=lambda:bo.cut(x,slit))
-                    result['negatives']={k:trial(lambda:rs.band_engaged(f(),wire,at))for k,f in wrong.items()}
+                    result['negatives']={k:trial(lambda:rs.band_nested_diagnostic(f(),wire,at)['pass'])for k,f in wrong.items()}
                     return result
                 proof['filled_minus_hole']=trial(lambda:reconstruction(0))
                 proof['filled_minus_extended_hole']=trial(lambda:reconstruction(.5))
             print('Band phase trace '+json.dumps(proof),flush=True)
+
+    def test_band_identity_excludes_geometric_and_topological_changes(self):
+        from experiments import mechanical_r2_routing_support as rs, mechanical_r2_boolean as bo
+        from build123d.persistence import serialize_shape
+        import build123d as b
+        from OCP.BRep import BRep_Builder
+        paths=[curve(x)for x in (17.416,175.525,5155.256)]
+        paths.append([[[0,0,0],[1,0,0],[20,20,0]],[[20,20,0],[0,1,0],[20,40,20]]])
+        paths.append([[[0,0,0],[1,0,0],[60,0,0]]])
+        for path in paths:
+            at=18.765 if len(path)==1 else math.pi*10+.1
+            w=dict(od_mm=1.6256,path=path)
+            good=rs.tack_solid(w,at)
+            for free in (False,True):
+                good.wrapped.Free(free)
+                before=serialize_shape(good.wrapped)
+                cert=rs.band_identity(good,w,at)
+                self.assertTrue(cert['pass'],cert)
+                self.assertTrue(cert['byte_equal'])
+                self.assertEqual(before,serialize_shape(good.wrapped))
+            p,tan,_=r.subpath(path,at,at+.01)[0]
+            n=r.unit(r.cross(tan,[1,0,0]if abs(tan[0])<.8 else [0,1,0]))
+            slit=b.Solid.make_box(.05,.02,2.,plane=b.Plane(origin=tuple(p),z_dir=tuple(n),x_dir=tuple(tan)))
+            edited=rs.tack_solid(w,at)
+            BRep_Builder().UpdateVertex(edited.vertices()[0].wrapped,1e-5)
+            reversed_shape=rs.tack_solid(w,at)
+            reversed_shape.wrapped.Reverse()
+            changed_flag=rs.tack_solid(w,at)
+            changed_flag.wrapped.Checked(not changed_flag.wrapped.Checked())
+            bad={
+                'tolerance':edited,'orientation':reversed_shape,'flag':changed_flag,
+                'axial shift':rs.tack_solid(w,at+.01),
+                'moved':good.translate((0,.01,0)),
+                'equal volume rotated':good.rotate(b.Axis(tuple(p),tuple(n)),.5),
+                'slit':bo.cut(good,slit),
+                'wrong wire':rs.tack_solid(dict(w,od_mm=w['od_mm']-.01),at),
+                'short':rs.interval_solid(*rs.interval_parts(path,at-.5,at+.5)[0],w['od_mm']+.16,w['od_mm']),
+                'thin':rs.interval_solid(*rs.band_parts(w,at)[0],w['od_mm']+.15,w['od_mm']),
+                'filled':rs.interval_solid(*rs.band_parts(w,at)[0],w['od_mm']+.16),
+                'extra':b.Compound(children=[good,good.translate((0,6.,0))])
+            }
+            for key,part in bad.items():
+                with self.subTest(change=key):
+                    self.assertFalse(rs.band_identity(part,w,at)['pass'])
+
+    def test_canonical_identity_on_all_isolated_source_bands(self):
+        from experiments import mechanical_r2_study as st, mechanical_r2_routing_support as rs
+        import json
+        d=st.design(Path(__file__).resolve().parents[1])
+        errors=[];counts={};max_error={}
+        for tree in d['routing']['retention']['trees'].values():
+            for seat in tree['wire_seats']:
+                p=d['instances'][seat['wire']]
+                # Each fixture has a separate artificial origin and no assembly.
+                origin=p['path'][0][0]
+                wire=dict(od_mm=p['od_mm'],path=[[r.sub(a,origin),t,r.sub(z,origin)]for a,t,z in p['path']])
+                at=seat['at']
+                sectors=len(rs.band_parts(wire,at))
+                counts[sectors]=counts.get(sectors,0)+1
+                try:
+                    t=rs.tack_solid(wire,at)
+                    t.wrapped.Free(False)
+                    cert=rs.band_identity(t,wire,at)
+                    for k,v in cert.get('residual',{}).items():max_error[k]=max(v,max_error.get(k,0))
+                    if not cert['pass']:errors.append([seat['bond'],cert])
+                except Exception as exc:errors.append([seat['bond'],repr(exc)])
+        print('Isolated band certificate '+json.dumps(dict(counts=counts,max_error=max_error,failures=errors)),flush=True)
+        self.assertEqual(counts,{1:575,2:28})
+        self.assertEqual(sum(counts.values()),len(d['routing']['retention']['bonds']))
+        self.assertEqual(len(errors),0)
+
+    def test_raw_tolerance_below_native_serialization_floor(self):
+        from experiments import mechanical_r2_routing_support as rs
+        from build123d.persistence import serialize_shape
+        wire=dict(path=curve(175.525),od_mm=1.6256)
+        band=rs.tack_solid(wire,18.765)
+        vertex=band.vertices()[0].wrapped.TShape()
+        # Verify two distinct raw values serialize identically at the floor.
+        vertex.Tolerance(1e-7)
+        baseline=serialize_shape(band.wrapped)
+        flags=list(rs.band_flags(band.wrapped))
+        vertex.Tolerance(5e-8)
+        self.assertEqual(vertex.Tolerance(),5e-8)
+        self.assertEqual(serialize_shape(band.wrapped),baseline)
+        self.assertNotEqual(flags,list(rs.band_flags(band.wrapped)))
+        self.assertFalse(rs.band_identity(band,wire,18.765)['pass'])
