@@ -369,3 +369,11 @@ def test_real_service_injection_reaches_vehicle_only_in_forbidden_cable_state():
             assert pins["MOD1",pin]==pins[socket,pad]=="GND"
         for r in report:
             assert r["assembled_backfeeds"] and not r["isolated_backfeeds"]
+
+
+def test_frozen_source_inventory_excludes_local_editor_state_and_tracks_closure_tests():
+    from experiments.interconnect_schematic_run import source_inventory
+    paths={p.relative_to(ROOT).as_posix() for p in source_inventory()}
+    assert {"tests/test_interconnect_data.py","tests/test_interconnect_economics.py",
+            "pcb/interconnect/harness/rover-harness.kicad_pro"} <= paths
+    assert not any(path.endswith(".kicad_prl") for path in paths)

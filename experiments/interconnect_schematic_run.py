@@ -136,6 +136,14 @@ def review_erc(report,model,variant):
     return {"reviewed":reviewed,"unexplained":unexplained,"expected_but_absent":list(expected.values())}
 
 
+def source_inventory():
+    """Inventory tracked canonical, native and execution sources, excluding editor state."""
+    scope=["configs/interconnect","pcb/interconnect","experiments/interconnect*.py",
+           "tests/test_interconnect*.py"]
+    tracked=subprocess.check_output(["git","ls-files","-z","--",*scope],cwd=ROOT)
+    return sorted(ROOT/item.decode() for item in tracked.split(b"\0") if item)
+
+
 def run(out):
     out.mkdir(parents=True,exist_ok=True)
     model=json.loads((BASE/"model.json").read_text());market=json.loads((BASE/"market.json").read_text())
@@ -187,8 +195,7 @@ def run(out):
         results[variant]={"reviewed_findings":len(disposition["reviewed"]),"unexplained_findings":len(disposition["unexplained"]),
                           "missing_expected_findings":len(disposition["expected_but_absent"]),"sheets":len(erc["sheets"]),"rule_findings":dict(Counter(v["type"] for v in errors)),
                           "severity":dict(Counter(v["severity"] for v in errors)),"equivalence":checks}
-    sources=sorted(list(BASE.glob("*"))+[p for p in (ROOT/"pcb/interconnect").rglob("*") if p.is_file() and (".kicad_" in p.name or p.name.endswith("-lib-table"))]
-                   +list((ROOT/"experiments").glob("interconnect*.py"))+[ROOT/"tests/test_interconnect_schematic.py"])
+    sources=source_inventory()
     manifest={"start_utc":started,"finish_utc":datetime.now(timezone.utc).isoformat(),
               "commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
               "kicad_version":version,"runtime":runtime["kicad"],"python":sys.version,"summary":summary,"native":results,"commands":commands,
