@@ -43,7 +43,9 @@ Run nominal per-solid interference, containment, specified pair clearances, rete
 The current viewer will present installed, exploded, section, layer, part and comparison views using actual exported geometry. Actual isolated headless Chromium screenshots are captured only after the producing native result exists and viewer bytes are committed. Screenshot source/time/tool metadata remains separate from native execution provenance. Figures and screenshots are separate artifacts.
 
 ## Observations and raw results
-Not executed. The synthetic fixture checkpoint is dbc3295; its local covering suite passed 174 tests with 25 native-only skips. Hosted synthetic results and the final input freeze are still pending. This is software preparation, not a rover fit result.
+Not executed. Final synthetic checkpoint `050402a926b72e9340aa999baceaaae7ae8d8a45` passed 200 hosted tests with zero skips in [run 47567024905](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47567024905), including the native exporter smoke. Final descriptor coverage independently reconciles 520 released rows and 1,524 original 051 objects against 2,799 integrated objects. There are 226 docking pairs and 176 routed conductors. These are source/fixture checks, not a rover fit result.
+
+Frozen system descriptors: `configs/mechanical-r2/system-placement-freeze.json`, SHA-256 `0d1695a608bf0d55083897f70a118b8cab0f725e176b0b691b3c791735d5e5d6`. All six cases and their inputs are frozen before the explicit execution marker. The producing manifest will identify the actual source commit and input hashes. No integrated native project case has run at this preregistration checkpoint.
 
 ## Failures and exclusions
 No project trial has executed. Preserve all adverse case results, exceptions, partial outputs and later rejected hypotheses. A design revision after execution requires a new research stage and output ID; do not overwrite 052.

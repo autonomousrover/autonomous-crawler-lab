@@ -34,4 +34,3 @@ The full case files retain failed checks. The unit schedule partitions the insta
 ## Limits before fabrication
 
 The donor vehicle, its installed mounting points, reachable terminals and suspension travel require measurement. Boards represent component capacity and proposed mounting features. Electrical layout, isolation and thermal limits remain open. Use measured finished bores, shoulders, nut pockets and docking positions. Gauge the assembled contact arrays and verify their force against the carrier and board supports. Check pack retention, cable flex and connector disengagement on a bench. Loaded stability, impact, vibration, weather resistance and safe charging require separate evidence. The modeled study grants no physical qualification.
-

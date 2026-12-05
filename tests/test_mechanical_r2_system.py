@@ -235,4 +235,3 @@ class NewSheetStock(unittest.TestCase):
             self.assertTrue(r['vendor_url'])
             self.assertTrue(r['manual_url'])
             self.assertFalse(r['physical_qualification'])
-

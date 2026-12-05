@@ -51756,16 +51756,41 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-05T19:20:16.824951Z",
-      "updated_at": "2026-12-05T19:20:16.824951Z",
+      "updated_at": "2026-12-05T20:51:27.155326Z",
       "question": "Can the reviewed local cassettes, exact sourced cables and original solar roof, mast and chassis fit in a serviceable complete native assembly?",
-      "outcome": "Planned; no execution or physical validation claimed.",
+      "outcome": "Preregistered frozen integrated model; no project execution or physical qualification claimed.",
       "notebook": "research/notebooks/mechanical-system-cad-052.md",
-      "software": [],
+      "software": [
+        {
+          "name": "Python",
+          "version": "3.11.15",
+          "role": "Preregistered intended producer version",
+          "evidence": "configs/mechanical-r2/cad-requirements-lock.txt"
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "Preregistered intended producer version",
+          "evidence": "configs/mechanical-r2/cad-requirements-lock.txt"
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "Preregistered intended producer version",
+          "evidence": "configs/mechanical-r2/cad-requirements-lock.txt"
+        }
+      ],
       "parts": [],
       "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "artifacts": [
+        {
+          "path": "configs/mechanical-r2/system-placement-freeze.json",
+          "sha256": "0d1695a608bf0d55083897f70a118b8cab0f725e176b0b691b3c791735d5e5d6",
+          "description": "Preregistered exact system placements, contacts, routes, materials and case definitions; input preparation only."
+        }
+      ],
+      "metadata_notes": "Exact system descriptors, six cases, source digests and locked tools frozen after 200 hosted synthetic/native fixtures passed. One 3500 mAh 2S pack; JP201 open. See the notebook for conditional PV engagement, the provisional donor, fitted-print requirements and connector qualification.",
+      "next_steps": "Execute frozen 052-run-01 once from the explicit execution commit, preserve all outcomes and raw exports, inspect figures and isolated headless captures, then obtain independent full Task 4 review before the loaded-platform successor."
     }
   ],
   "edges": [

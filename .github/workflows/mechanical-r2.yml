@@ -26,6 +26,8 @@ jobs:
         run: |
           mkdir -p .tools/mechanical-r2-runner
           git rev-parse HEAD > .tools/mechanical-r2-runner/source-commit.txt
+          cat /etc/os-release > .tools/mechanical-r2-runner/os-release.txt
+          uname -a > .tools/mechanical-r2-runner/uname.txt
           python --version > .tools/mechanical-r2-runner/python-version.txt
           python -m pip freeze > .tools/mechanical-r2-runner/requirements-lock.txt
       - name: Verify native STEP round trip using synthetic geometry
