@@ -266,5 +266,12 @@
       "url": "https://cdn.shopify.com/s/files/1/0279/0034/6416/files/MB100-G2_Instruction_Manual.pdf?v=1777273600",
       "sha256": "bfa4ea09aa969fbc7e7019af94ee51b050b80b394450871c0782485c9e06e105"
     }
-  ]
+  ],
+  "operating_limit_register": {
+    "input": "configs/interconnect/operating-envelopes.json",
+    "scope": "The physical cut/mating schedule and every functional interface/conductor have explicit candidate voltage and current allocations. Known rails are qualified by branch or sense/force role. Unknown/changed functional net groups and unknown return roles fail generation.",
+    "bank_temperature": "At 0 C, 5 V \u00d7 27.28/(10+27.28) = 3.659 V nominal unloaded. With TH301 open, GPI approaches INTVCC before finite ADC input loading. 5.5 V is explicit +10% engineering conductor headroom around the LTC3350 5 V nominal LDO, not a guaranteed regulator maximum. ADC allowable measurement range is a separate constraint: unbuffered 0\u20135 V, buffered 0\u20133.5 V (ADI Rev D p6). Cold and open cases can exceed buffered range. Qualify ADC configuration, sensor calibration and open detection before reporting a valid temperature.",
+    "solar_enable": "R208 10k from REGN to active-low CE holds U201.13 high with JP201 open. TI quotes a REGN maximum of 5.2 V at VBUS=15 V. Charge stays inhibited; check actual bias at candidate PV operating points.",
+    "shunt": "J1104.- to R109.1/R109.4 is in the 10 A force loop. R109.2 and .3 lead to separate R110/R111 100 ohm filters and SRP/SRN. 2 milliohm \u00d7 10 A = 20 mV shunt differential nominal. Engineering Kelvin wiring bounds are 50 mV magnitude relative to the local shunt return and 1 mA signal allocation. Faults/transients remain unmeasured."
+  }
 }

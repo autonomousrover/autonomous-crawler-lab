@@ -1,6 +1,8 @@
 # Candidate electrical closure, stage 044
 
-## Run 07, corrected physical wiring candidate
+## Superseded run 07, physical wiring corrections
+
+Independent review identified inaccurate operating limits for the bank NTC, charger enable, main shunt force return and single-rail signal returns. Run 07 retains the original outputs.
 
 Both 20-page KiCad projects under `pcb/interconnect` have printable PDF/SVG, numbered pad and net comparisons, raw ERC, physical cut and mating schedules, service-source injection, BOMs and one/five-rover orders in `run-07`. Each covers 25 assemblies and 89 closures, with 170 functional conductor paths, 182 mating rows and 159 wire cuts. KiCad 10.0.8 reported three reviewed BQ25798 pin/flag conflicts per variant, one error and two warnings, and exited 5. No unexplained findings remained. The native field, net and NC checks matched 434 harness and 435 carrier references, 1,656 and 1,700 connected pins, and 123 intentional opens each. All 380 footprint assignments reconciled. The 110 covering tests passed.
 

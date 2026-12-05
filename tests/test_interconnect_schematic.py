@@ -462,3 +462,45 @@ def test_exported_bom_attributes_switch_wire_and_splitter_to_the_specific_eviden
     assert "omron" in rows["SW704"]["source"].lower()
     assert all("alphawire" in rows[n]["source"].lower() for n in ("MECH11","W1820","W1824"))
     assert "13" in rows["PCB10"]["source"] and "18" in rows["PCB10"]["source"] and "fabricat" in rows["PCB10"]["source"].lower()
+
+
+def test_operating_envelope_follows_actual_bank_ntc_regn_and_force_or_kelvin_pins():
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_schematic_run import schedule
+    from experiments.interconnect_wiring import native_mates,physical_rows
+    d=model(); pins=terminal_map(d);cfg=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    assert pins["R313","1"]=="INTVCC" and pins["R313","2"]==pins["TH301","1"]=="BANK_NTC"
+    assert pins["R208","1"]=="REGN" and pins["R208","2"]==pins["U201","13"]=="SOLAR_CE_N"
+    cold=5*27280/(10000+27280)
+    assert 3.65<cold<3.67
+    for v in d["variants"]:
+        parts=variant_components(d,v); cuts,mates=physical_rows(parts,cfg,v);mates+=native_mates(parts)
+        paths=schedule(d,parts,cuts,mates)
+        rows={(r["interface"],r["conductor"]):r for r in paths}
+        for r in [r for r in cuts+mates if r["net"]=="BANK_NTC"]+[rows["reserve-manager-temperature","sense"]]:
+            assert r["voltage_limit_v"]>=5>cold
+            assert "INTVCC" in r["limit_basis"]
+        assert next(n["domain"] for n in d["nets"] if n["id"]=="BANK_NTC")=="analog"
+        ce=next(r for r in paths if r["native_segments"]=="SOLAR_CE_N")
+        assert ce["voltage_limit_v"]>=5.2 and "REGN" in ce["limit_basis"]
+        assert rows["pack-fet-shunt","shunt"]["current_limit_a"]==rows["pack-main-protection","return"]["current_limit_a"]==10
+        for name in ("kelvin-cell","kelvin-protected"):
+            assert rows["pack-fet-shunt",name]["current_limit_a"]<.01
+        for i,volts in (("aon-3v3-distribution",3.465),("gnss-supply",3.465),("held-control-power",3.465),
+                        ("reserve-charge-temperature",3.465),("reserve-manager-temperature",5.5),
+                        ("solar-charger-temperature",5.2)):
+            assert rows[i,"return"]["voltage_limit_v"]==volts
+        for r in cuts+mates+paths:
+            assert r["limit_basis"]
+
+
+def test_unreviewed_nets_and_return_roles_fail_closed():
+    import pytest
+    from experiments.interconnect_wiring import numeric_limits
+    from experiments.interconnect_limits import path_limits
+    for conductor,nets in (("renamed",["CELL_N","GND"]),("shunt",["PACK_K_CELL","SHUNT_PF"])):
+        with pytest.raises(ValueError,match="Unreviewed operating path"):
+            path_limits("pack-fet-shunt",conductor,nets)
+    for net,role in (("UNREVIEWED_NEW_SIGNAL",""),("PV_UNREVIEWED","panel-m3511-mate"),("GND","new-harness-return")):
+        with pytest.raises(ValueError,match="(?i)(unreviewed|unassigned|unknown)"):
+            numeric_limits(net,role)

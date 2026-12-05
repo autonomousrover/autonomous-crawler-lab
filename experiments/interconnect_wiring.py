@@ -7,6 +7,7 @@ from collections import defaultdict
 from math import dist, ceil
 
 from .interconnect_vehicle import mechanical
+from .interconnect_limits import numeric_limits
 
 SHEETS={
     "Pack protection":"PCB2", "Solar charger":"PCB1","Bank and metering":"PCB3",
@@ -119,80 +120,6 @@ def add_spans(c,construction):
     return rows
 
 
-def limit(net,awg):
-    if net in ("MOTOR_A","MOTOR_B","ESC_BAT_PLUS","DRIVE_FUSED"):return "0–8.4V, 2A branch fuse, 1.5A operating assumption; stall and interruption unqualified"
-    if net in ("CELL_P","PACK_P"):return "0–8.4V; main 10A fuse. Branches separately protected"
-    if net in ("BANK_BUS","BANK_TOP","BANK_MID"):return "0–5.4V stack; bank 5A fuse; sense taps high impedance"
-    if net=="SERVO_BEC":return "6V BEC selected; servo stall unmeasured"
-    if net=="5V_AON":return "5V AON module output power feed; 2A allocation"
-    if net=="CBUCK_PRE":return "Protected reserve input/guard power bias, 0–8.4V, 0.2A input limit"
-    if net in ("5V_PI","5V_HELD","5V_SHUNTED"):return "5V nominal; up to 3A branch fuse; Pi control envelope 6W"
-    if net in ("SYS","SYS_COMPUTE","SYS_LOGIC","PACK_P"):return "2S system bus, 0–8.4V study envelope; compute 3A, logic 2A branch fuses"
-    if net in ("GND","CELL_N"):return "Return to corresponding source on same branch; CELL_N local shunt boundary"
-    if net in ("ESC_PWM_SAFE","STEER_PWM_SAFE"):return "0–5V actuator logic; signal only"
-    if net in ("3V3_AON","3V3_GUARD","3V3_PI","3V3_HELD"):return "3.3V bias; 0.15A provisional per small-gauge feeder"
-    if net in ("PV_FUSED","PV_RAW","PV_ISOLATED"):return "P126 input; 12V wiring assumption, 0.5A fuse"
-    return "Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)"
-
-
-def numeric_limits(net,kind=""):
-    # Candidate conductor operating envelopes; fuse ratings do not establish
-    # real interrupt/stall capability. Power-bearing and monitoring leads differ.
-    # Branch envelopes apply equally to outgoing and returning conductors.
-    # The protected charger wiring has a 3 A study allocation. The 2 A
-    # drive and 5 A bank-discharge branches are separately fused.
-    branch={
-        "panel-m3511-mate":(12,.5),"pv-input-protection":(12,.5),
-        "aon-input":(8.4,2),"aon-5v-distribution":(5.25,2),
-        "held-compute-power":(5.25,3),"pi-pwr-in":(5.25,3),
-        "protected-pack-path":(8.4,3),"solar-charger-pack":(8.4,3),
-        "drive-branch-protection":(8.4,2),"reserve-startup-bias":(8.4,.2),
-        "reserve-charge-sys-input":(8.4,3),"reserve-mux-main":(8.4,3),"solar-charger-sys":(8.4,3),
-        "reserve-charge-bank-output":(5.4,.3),"reserve-mux-bank":(5.4,5),"reserve-bank-output":(5.4,5),
-        "pi-rail-discharge":(5.25,.006),  # 1k nominal bleeder, <5.4mA including resistor tolerance.
-    }
-    if kind in branch:v,i=branch[kind]
-    elif net=="GND":
-        if kind in {"esp-header-J1","esp-header-J3","AON regulator to ESP dedicated return"}:v,i=5.25,2
-        elif kind in {"pi-service","esp-usb-service"}:v,i=5.25,.5
-        elif kind in {"Pi power return","compute return","pi-lifecycle-header"}:v,i=5.25,3
-        elif kind in {"main compute return to protected hub","charger return","reserve return"}:v,i=8.4,3
-        elif kind=="logic return":v,i=8.4,2
-        elif kind in {"bank return","bank bottom to protected hub"}:v,i=5.4,5
-        elif kind in {"esc-power-return","stop-energy-pole","esc-input-mate","ESC negative"}:v,i=8.4,2
-        elif kind in {"pack-main-protection","pack-main-mate","main return"}:v,i=8.4,10
-        elif "BEC" in kind or "servo-bec" in kind or kind in {"esc-jr-mate","esc-rx-mate","servo-mate"}:v,i=6,1.5
-        elif kind=="gnss-sma-mate":v,i=3.3,.05
-        elif kind.startswith("csi-"):v,i=3.3,.3
-        else:v,i=8.4,.15  # Unallocated signal return conductor.
-    elif net in {"CELL_N","CELL_P","PACK_P","PACK_FUSED","FET_PAIR_D"}:v,i=8.4,10
-    elif kind=="pack-main-mate":v,i=8.4,10
-    elif net=="CELL_MID":v,i=4.2,.042
-    elif net in {"DRIVE_FUSED","ESC_BAT_PLUS","MOTOR_A","MOTOR_B"}:v,i=8.4,2
-    elif net in {"SYS","SYS_LOGIC","SYS_COMPUTE","CBUCK_PRE","CBUCK_IN"}:v,i=8.4,3 if net in {"SYS","SYS_COMPUTE"} else 2 if net=="SYS_LOGIC" else .2
-    elif net in {"BANK_BUS","BANK_TOP","BANK_MID","BANK_FUSED"}:v,i=5.4,5
-    elif net in {"PI_K_IN","PI_K_OUT","PI_IN_PLUS","PI_IN_MINUS"}:v,i=numeric_limits("5V_HELD")["voltage_limit_v"],.015
-    elif net in {"5V_HELD","5V_PI","5V_SHUNTED"}:v,i=5.25,3
-    elif net.startswith("PV_"):v,i=12,.5
-    elif net=="5V_AON":v,i=5.25,2
-    elif net in {"SERVO_BEC"}:v,i=6,1.5
-    elif net in {"STOP_WET","STOP_FET_GATE"}:v,i=8.4,.020
-    elif net in {"BATP","PACK_SENSE","VC1","VC2","FET_CAP_MID","PACK_ESD_MID"}:v,i=8.4,.1
-    elif net in {"CC_SER_1","CC_SER_2","CC_SER_3","ICAP","VCAPP5","CFP","CFN"}:v,i=10,.25
-    elif net in {"BMS_CHG","BMS_DSG","BMS_AUX_G","PV_GATE_FET","PFI_GATE","SDRV"}:v,i=18,.025
-    elif net in {"3V3_AON","3V3_PI","3V3_HELD","3V3_GUARD"}:v,i=3.465,.15
-    elif net.startswith("RF_"):v,i=3.3,.05
-    elif net.startswith("CSI_"):v,i=3.3,.3 if net=="CSI_VCC" else .02
-    elif net in {"ESC_PWM_SAFE","STEER_PWM_SAFE"}:v,i=5.25,.025
-    elif net in {"BST","BST1","BST2","PV_GATE","TGATE","BGATE","INFET","GATE_DSG","GATE_CHG"}:v,i=18,.25
-    elif net in {"SW1","SW2","RES_SW","BB_L1","BB_L2","MUX_OUT"}:v,i=12,3
-    elif net.startswith(("VC","CAP","BANK_K","PACK_K","SHUNT","HIGH_","LOW_")):v,i=8.4,.5
-    elif net in {"ESP_NATIVE_VBUS","ESP_BRIDGE_VBUS"}:v,i=5.25,.5
-    elif net in {"SOL_TS","REGN","PFI","INTVCC","ICAP","CBUCK_PRE","CBUCK_IN"}:v,i=8.4,.25
-    else:v,i=3.465,.015
-    return {"voltage_limit_v":v,"current_limit_a":i}
-
-
 def physical_rows(parts,construction,variant):
     by_ref={p["reference"]:p for p in parts}
     cuts=[];mates=[]
@@ -206,33 +133,35 @@ def physical_rows(parts,construction,variant):
             net=front["pins"][n]["net"]
             front_pin=front["reference"]+"."+n
             rear_pin=rear["reference"]+"."+n
-            limits=limit(net,24)
+            role=front["reference"]
+            limits=numeric_limits(net,role)["limit_basis"]
             land=f"MECH15.{idx*4+nr}" if is_header else rear_pin
             mates.append(dict(net=net,end_a=front_pin,mpn_a=front["mpn"],contact_a="0430300007",
                      end_b=rear_pin,mpn_b=rear["mpn"],contact_b="integral header pin" if is_header else "0430310007",
                      orientation="Key/latch aligned; mate same manufacturer cavity numbers, pin 1 to pin 1. Rear view is mirrored.",
-                     limits=limits,physical_medium="AWG24",length_mm=str(front["wire_length_mm"])+" + "+str(rear_wire["per_wire_mm"]),
+                     limits=limits,limit_context=role,physical_medium="AWG24",length_mm=str(front["wire_length_mm"])+" + "+str(rear_wire["per_wire_mm"]),
                      reference_a=ends["front"],reference_b=ends["rear"],board_land=land if is_header else ""))
             for piece,a,b,l in ((f"W{1500+idx}",ends["front"],front_pin,front["wire_length_mm"]),
                                 (rear_wire["reference"],land,ends["rear"],rear_wire["per_wire_mm"])):
-                cuts.append(dict(piece=piece,net=net,from_pin=a,to_pin=b,awg=24,length_mm=l,limits=limits,
+                cuts.append(dict(piece=piece,net=net,from_pin=a,to_pin=b,awg=24,length_mm=l,limits=limits,limit_context=role,
                                  termination="Individual female crimp" if b==front_pin else "Through-hole solder rear" if is_header else "Male crimp rear"))
     for name,a,b,length in construction["high_current_cut_schedule_mm"]:
         ref,pin=point(a);net=by_ref[ref]["pins"][pin]["net"]
-        cuts.append(dict(piece="MECH11",net=net,from_pin=a,to_pin=b,awg=20,length_mm=length,limits=limit(net,20),
+        cuts.append(dict(piece="MECH11",net=net,from_pin=a,to_pin=b,awg=20,length_mm=length,limits=numeric_limits(net,name)["limit_basis"],limit_context=name,
                          termination=name+"; fused/soldered terminal, strain-relieved"))
     for wire in parts:
         for row in wire.get("wire_cuts",[]):
             net=row["net"];awg=row["awg"]
+            role=row["termination"].split(";")[0]
             cuts.append(dict(piece=wire["reference"],net=net,from_pin=row["from_pin"],to_pin=row["to_pin"],
-                             awg=awg,length_mm=row["length_mm"],limits=limit(net,awg),termination=row["termination"]))
+                             awg=awg,length_mm=row["length_mm"],limits=numeric_limits(net,role)["limit_basis"],limit_context=role,termination=row["termination"]))
     sleeve_ends=set(by_ref["MECH19"]["splice_endpoints"])
     for row in cuts:
         row["sleeve_endpoints"]=" ".join(x for x in (row["from_pin"],row["to_pin"]) if x in sleeve_ends)
-        row.update(numeric_limits(row["net"],row["termination"].split(";")[0]))
+        row.update(numeric_limits(row["net"],row["limit_context"]))
         row["segment_id"]="wire:"+row["piece"]+":"+row["from_pin"]+">"+row["to_pin"]
     for row in mates:
-        row.update(numeric_limits(row["net"]))
+        row.update(numeric_limits(row["net"],row["limit_context"]))
     return cuts,mates
 
 
@@ -246,7 +175,7 @@ def native_mates(parts):
             rows.append(dict(net=net,end_a=a+"."+x,mpn_a=lookup[a]["mpn"],contact_a="integral supplied contact",
                              end_b=b+"."+y,mpn_b=lookup[b]["mpn"],contact_b="integral supplied contact",
                              orientation=orientation,limits=limits,physical_medium=medium,length_mm=length,
-                             reference_a=interface,reference_b=interface,board_land=""))
+                             reference_a=interface,reference_b=interface,limit_context=interface,board_land=""))
     for a,b in (("J1201","J1202"),("J1203","AE1")):
         add(a,["C","S"],b,["C","S"],"gnss-sma-mate","50 ohm RG174, normal SMA","200 overall",
             "Normal SMA male center pin to female socket, concentric shield. Thread bulkhead at enclosure.","GNSS RF with active antenna bias; do not short centre to shield")

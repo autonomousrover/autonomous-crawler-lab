@@ -1,0 +1,1818 @@
+{
+  "semantics": "Magnitude and current budget of a routed branch. Named design headroom and per-lead allocations are not component absolute maximum ratings, measured voltages, fault survival or a connector ampacity certificate. Open/short analog cases appear where stated. Unknown nets and unknown common return roles stop the exporter.",
+  "net_groups": [
+    {
+      "name": "pack_force",
+      "domain": "power",
+      "voltage_v": 8.4,
+      "current_a": 10,
+      "nets": [
+        "CELL_P",
+        "PACK_P",
+        "PACK_FUSED",
+        "FET_PAIR_D"
+      ],
+      "basis": "2S pack main fuse F101, 10 A conductor allocation through Q101/Q102 and R109 force pads.",
+      "references": [
+        "wiring",
+        "BQ28Z610-R1"
+      ]
+    },
+    {
+      "name": "raw_return",
+      "domain": "ground",
+      "voltage_v": 8.4,
+      "current_a": 10,
+      "nets": [
+        "CELL_N"
+      ],
+      "basis": "R109 raw main return referenced to the 2S source. Remote thermistor and low-side Kelvin branches have their own allocations.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "cell_mid",
+      "domain": "analog",
+      "voltage_v": 4.2,
+      "current_a": 0.042,
+      "nets": [
+        "CELL_MID"
+      ],
+      "basis": "Single LiPo cell maximum 4.2 V; R107 100 ohm tap.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "drive",
+      "domain": "power",
+      "voltage_v": 8.4,
+      "current_a": 2,
+      "nets": [
+        "DRIVE_FUSED",
+        "ESC_BAT_PLUS"
+      ],
+      "basis": "2S drive branch F1102 2 A. Sustained study operating case 1.5 A.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "motor",
+      "domain": "switching",
+      "voltage_v": 8.4,
+      "current_a": 2,
+      "nets": [
+        "MOTOR_A",
+        "MOTOR_B"
+      ],
+      "basis": "F1102 2 A motor branch, polarity-reversing 2S PWM. Switching transients and interruption unqualified.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "sys",
+      "domain": "power",
+      "voltage_v": 8.4,
+      "current_a": 3,
+      "nets": [
+        "SYS",
+        "SYS_COMPUTE"
+      ],
+      "basis": "2S system rail, 3 A compute branch allocation through F1103.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "logic_input",
+      "domain": "power",
+      "voltage_v": 8.4,
+      "current_a": 2,
+      "nets": [
+        "SYS_LOGIC"
+      ],
+      "basis": "AON regulator U706 input from 2S via 2 A F701.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "cbuck",
+      "domain": "power",
+      "voltage_v": 8.4,
+      "current_a": 0.2,
+      "nets": [
+        "CBUCK_PRE",
+        "CBUCK_IN"
+      ],
+      "basis": "Reserve startup/guard feed from the 2S bus, 0.2 A engineering allocation.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "bank",
+      "domain": "power",
+      "voltage_v": 5.4,
+      "current_a": 5,
+      "nets": [
+        "BANK_BUS",
+        "BANK_TOP",
+        "BANK_FUSED"
+      ],
+      "basis": "Two series 2.7 V groups, 5 A bank discharge fuse.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "bank_mid",
+      "domain": "power",
+      "voltage_v": 2.7,
+      "current_a": 5,
+      "nets": [
+        "BANK_MID"
+      ],
+      "basis": "Midpoint of two 2.7 V groups; same series-stack current.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "5vheld",
+      "domain": "power",
+      "voltage_v": 5.25,
+      "current_a": 3,
+      "nets": [
+        "5V_HELD",
+        "5V_PI",
+        "5V_SHUNTED"
+      ],
+      "basis": "5 V held/Pi rail with +5% design allowance and 3 A compute allocation.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "5vaon",
+      "domain": "power",
+      "voltage_v": 5.25,
+      "current_a": 2,
+      "nets": [
+        "5V_AON"
+      ],
+      "basis": "5 V AON rail with +5% study allowance, 2 A branch allocation.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "pv",
+      "domain": "power",
+      "voltage_v": 12,
+      "current_a": 0.5,
+      "nets": [
+        "PV_RAW",
+        "PV_ISOLATED",
+        "PV_FUSED",
+        "PV_VBUS"
+      ],
+      "basis": "P126 PV wiring allowance, open-circuit voltage below 12 V per study and 0.5 A F1101.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "bec",
+      "domain": "power",
+      "voltage_v": 6,
+      "current_a": 1.5,
+      "nets": [
+        "SERVO_BEC"
+      ],
+      "basis": "6 V ESC BEC selection, 1.5 A provisional branch allocation. Servo stall unmeasured.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "stop_pack",
+      "domain": "analog",
+      "voltage_v": 8.4,
+      "current_a": 0.02,
+      "nets": [
+        "STOP_WET",
+        "STOP_FET_GATE"
+      ],
+      "basis": "R719 and R720/R721 input divider supplied from the fused protected pack.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "pi_kelvin",
+      "domain": "analog",
+      "voltage_v": 5.25,
+      "current_a": 0.015,
+      "nets": [
+        "PI_K_IN",
+        "PI_K_OUT",
+        "PI_IN_PLUS",
+        "PI_IN_MINUS"
+      ],
+      "basis": "R801 four-terminal shunt on 5 V held supply. 5.25 V common-mode study maximum; 15 mA lead allocation, actual ADC current smaller.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "pack_kelvin",
+      "domain": "analog",
+      "voltage_v": 0.05,
+      "current_a": 0.001,
+      "nets": [
+        "PACK_K_CELL",
+        "PACK_K_OUT",
+        "SHUNT_PF",
+        "SHUNT_NF"
+      ],
+      "basis": "R109 is 2 milliohm low-side at 10 A (20 mV nominal differential). 50 mV magnitude-to-local-return study allowance; R110/R111 100 ohm filters and 1 mA instrumentation allocation, excluding transients.",
+      "references": [
+        "wiring",
+        "BQ28Z610-R1"
+      ]
+    },
+    {
+      "name": "bank_kelvin",
+      "domain": "analog",
+      "voltage_v": 5.4,
+      "current_a": 0.015,
+      "nets": [
+        "BANK_K_BUS",
+        "BANK_K_RAW",
+        "BANK_IN_PLUS",
+        "BANK_IN_MINUS"
+      ],
+      "basis": "R301 high-side bank shunt, 5.4 V stack common-mode maximum. Instrumentation lead allocation, separate from force current.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "thermal_bank",
+      "domain": "analog",
+      "voltage_v": 5.5,
+      "current_a": 0.00056,
+      "nets": [
+        "BANK_NTC"
+      ],
+      "basis": "LTC3350 INTVCC nominal 5 V, R313 10k +/-1% and TH301 103AT-2. Open approaches INTVCC. 5.5 V is engineering headroom, not a specified LDO maximum. Shorted lead at 5.5 V/9.9k stays below 0.56 mA.",
+      "references": [
+        "wiring",
+        "LTC3350",
+        "103AT-2"
+      ]
+    },
+    {
+      "name": "thermal_solar",
+      "domain": "analog",
+      "voltage_v": 5.2,
+      "current_a": 0.0011,
+      "nets": [
+        "SOL_TS"
+      ],
+      "basis": "BQ25798 REGN specified up to 5.2 V at 15 V input (TI Rev C p15), R206 5.23k series and R207 30.1k to ground. 1.1 mA allocation covers shorted lead.",
+      "references": [
+        "wiring",
+        "BQ25798"
+      ]
+    },
+    {
+      "name": "solar_ce",
+      "domain": "logic",
+      "voltage_v": 5.2,
+      "current_a": 0.00053,
+      "nets": [
+        "SOLAR_CE_N"
+      ],
+      "basis": "BQ25798 REGN up to 5.2 V (TI Rev C p15); R208 10k pulls CE high with JP201 open. 0.53 mA covers closed/sunk state at minimum resistance.",
+      "references": [
+        "wiring",
+        "BQ25798"
+      ]
+    },
+    {
+      "name": "thermal_pack",
+      "domain": "analog",
+      "voltage_v": 3.3,
+      "current_a": 0.001,
+      "nets": [
+        "PACK_THERM"
+      ],
+      "basis": "BQ28Z610-R1 TS1 switched internal thermistor bias. Conservative 3.3 V design allowance at the gauge side, 1 mA signal allocation. Raw CELL_N is the dedicated sensor reference.",
+      "references": [
+        "wiring",
+        "BQ28Z610-R1"
+      ]
+    },
+    {
+      "name": "intvcc",
+      "domain": "power",
+      "voltage_v": 5.5,
+      "current_a": 0.1,
+      "nets": [
+        "INTVCC"
+      ],
+      "basis": "LTC3350 INTVCC nominal 5 V; 5.5 V design headroom used for external conductors.",
+      "references": [
+        "wiring",
+        "LTC3350"
+      ]
+    },
+    {
+      "name": "regn",
+      "domain": "power",
+      "voltage_v": 5.2,
+      "current_a": 0.03,
+      "nets": [
+        "REGN"
+      ],
+      "basis": "BQ25798 REGN electrical characteristics at VBUS 5 V and 15 V, up to 5.2 V in the latter test.",
+      "references": [
+        "wiring",
+        "BQ25798"
+      ]
+    },
+    {
+      "name": "bank_ic",
+      "domain": "power",
+      "voltage_v": 2.75,
+      "current_a": 0.015,
+      "nets": [
+        "VCC2P5"
+      ],
+      "basis": "LTC3350 internal 2.5 V bias/select: +10% engineering voltage allowance, high-impedance selector and local bypass.",
+      "references": [
+        "wiring",
+        "LTC3350"
+      ]
+    },
+    {
+      "name": "bank_sense_rails",
+      "domain": "analog",
+      "voltage_v": 5.4,
+      "current_a": 0.5,
+      "nets": [
+        "CAP2",
+        "ICAP"
+      ],
+      "basis": "LTC3350 stack input/sense or charge-shunt terminal at maximum two-group stack voltage, 0.5 A allocation.",
+      "references": [
+        "wiring",
+        "LTC3350"
+      ]
+    },
+    {
+      "name": "bank_mid_tap",
+      "domain": "analog",
+      "voltage_v": 2.7,
+      "current_a": 0.5,
+      "nets": [
+        "CAP1"
+      ],
+      "basis": "LTC3350 first-cell tap from stack midpoint through R311. 2.7 V group; 0.5 A balance lead allocation.",
+      "references": [
+        "wiring",
+        "LTC3350"
+      ]
+    },
+    {
+      "name": "bank_bottom",
+      "domain": "analog",
+      "voltage_v": 5.4,
+      "current_a": 0.5,
+      "nets": [
+        "CAPRTN"
+      ],
+      "basis": "Return of LTC3350 balancing path through R310. Allocation references the 5.4 V stack and includes internal balance current.",
+      "references": [
+        "wiring",
+        "LTC3350"
+      ]
+    },
+    {
+      "name": "bank_upper_div",
+      "domain": "analog",
+      "voltage_v": 5.4,
+      "current_a": 0.002,
+      "nets": [
+        "HIGH_SAMPLE_R"
+      ],
+      "basis": "R506/R507/R508 upper group comparator divider: wire after 3.2k R506 can approach stack top when remote leg opens; 5.4 V source limit.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "bank_lower_div",
+      "domain": "analog",
+      "voltage_v": 2.7,
+      "current_a": 0.001,
+      "nets": [
+        "HIGH_REF_R",
+        "LOW_SAMPLE"
+      ],
+      "basis": "R501/R503 3.2k taps from the bank midpoint. Include open remote leg up to 2.7 V group potential.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "capfb",
+      "domain": "analog",
+      "voltage_v": 5.4,
+      "current_a": 0.015,
+      "nets": [
+        "CAPFB"
+      ],
+      "basis": "LTC3350 stack regulation divider midpoint; conservative full 5.4 V source coverage for open divider.",
+      "references": [
+        "wiring",
+        "LTC3350"
+      ]
+    },
+    {
+      "name": "muxpr",
+      "domain": "analog",
+      "voltage_v": 8.4,
+      "current_a": 0.001,
+      "nets": [
+        "MUX_PR1"
+      ],
+      "basis": "TPS2121 PR1 divided from SYS_COMPUTE by 33k/10k; include loss of the divider bottom up to 8.4 V.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "muxcp",
+      "domain": "analog",
+      "voltage_v": 5.4,
+      "current_a": 0.001,
+      "nets": [
+        "MUX_CP2"
+      ],
+      "basis": "TPS2121 CP2 divided from bank by 23.2k/10k; include loss of divider bottom up to 5.4 V.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "heldfb",
+      "domain": "analog",
+      "voltage_v": 5.25,
+      "current_a": 0.001,
+      "nets": [
+        "HELD_FB",
+        "PI_SENSE"
+      ],
+      "basis": "TPS63070 feedback / supervisor signal from the 5 V output; allow full source voltage at an open lower divider.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "pfi",
+      "domain": "analog",
+      "voltage_v": 8.4,
+      "current_a": 0.001,
+      "nets": [
+        "PFI"
+      ],
+      "basis": "LTC3350 comparator fed by enabled R523/R524 from CBUCK_PRE. Include loss of lower divider at the 8.4 V source limit.",
+      "references": [
+        "wiring",
+        "LTC3350"
+      ]
+    },
+    {
+      "name": "mosdrive",
+      "domain": "switching",
+      "voltage_v": 18,
+      "current_a": 0.25,
+      "nets": [
+        "TGATE",
+        "BGATE"
+      ],
+      "basis": "LTC3350 complementary switching gate-drive conductor; 18 V/0.25 A provisional pulsed allocation including bootstrap swing. Verify layout, ringing and peaks.",
+      "references": [
+        "wiring",
+        "LTC3350"
+      ]
+    },
+    {
+      "name": "switch",
+      "domain": "switching",
+      "voltage_v": 12,
+      "current_a": 3,
+      "nets": [
+        "SW1",
+        "SW2",
+        "RES_SW"
+      ],
+      "basis": "PV/2S converter switch nodes. 12 V / 3 A provisional switching allowance; ringing and pulse current remain unqualified.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "aux",
+      "domain": "logic",
+      "voltage_v": 6,
+      "current_a": 0.015,
+      "nets": [
+        "ESC_AUX_PARKED"
+      ],
+      "basis": "MB100-G2 auxiliary cable is parked and insulated. 6 V BEC-side segregation allowance, 15 mA signal allocation. Actual OEM input drive level unverified; no load or power source fitted.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "aon33",
+      "domain": "power",
+      "voltage_v": 3.465,
+      "current_a": 0.15,
+      "nets": [
+        "3V3_AON",
+        "3V3_PI",
+        "3V3_HELD",
+        "3V3_GUARD"
+      ],
+      "basis": "Named 3.3 V module/guard/held rail with +5% design allowance; 0.15 A small feeder allocation.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "digital",
+      "domain": "logic",
+      "voltage_v": 3.465,
+      "current_a": 0.015,
+      "nets": [
+        "ACTUATOR_PERMIT_REQ",
+        "ACT_LATCH_Q",
+        "BANK_COLD_OK",
+        "BANK_HOT_OK",
+        "BANK_PERMIT",
+        "BMS_SCL",
+        "BMS_SDA",
+        "BQ_SCL",
+        "BQ_SDA",
+        "CAPGD",
+        "CONFIG_VALID",
+        "CYCLE_LIVE",
+        "DONE_HELD",
+        "EFUSE_EN",
+        "ESC_PWM_RAW",
+        "ESD_SCL",
+        "ESD_SDA",
+        "ESP_BANK_CFG_CLK",
+        "ESP_DEBUG_RX",
+        "ESP_DEBUG_TX",
+        "ESP_EN",
+        "ESP_HEALTH_READY",
+        "ESP_SOL_PERMIT",
+        "ESP_TX_TO_GNSS",
+        "ESP_TX_TO_PI",
+        "ESP_WATCHDOG_TICK",
+        "GAUGE_SCL",
+        "GAUGE_SDA",
+        "GNSS_PPS",
+        "GNSS_TX_TO_ESP",
+        "HELD_POR_N",
+        "LTC_SCL",
+        "LTC_SDA",
+        "MANUAL_SHUTDOWN",
+        "PENDING",
+        "PI_5V_GOOD",
+        "PI_APP_HEARTBEAT",
+        "PI_DONE_3V3",
+        "PI_HB_3V3",
+        "PI_IF_ENABLE",
+        "PI_OFF_COMPLETE",
+        "PI_ON",
+        "PI_PWR_OFF_REQ",
+        "PI_PWR_ON_REQ",
+        "PI_RAIL_GOOD",
+        "PI_RX_3V3",
+        "PI_SHUTDOWN_N",
+        "PI_TX_3V3",
+        "PI_TX_TO_ESP",
+        "POWER_CLEAR_N",
+        "POWER_FAULT_N",
+        "POWER_I2C_SCL",
+        "POWER_I2C_SDA",
+        "REARM_CLK",
+        "REARM_RC",
+        "REARM_SW",
+        "RES_SCL",
+        "RES_SDA",
+        "SOL_SCL",
+        "SOL_SDA",
+        "STEER_PWM_RAW",
+        "STOP_OK",
+        "STOP_SENSE_N"
+      ],
+      "basis": "Explicitly assigned 3.3 V logic, open-drain pull-ups or logic RC pins in the source, guard, held, ESP, Pi or GNSS domains; +5% rail bound and 15 mA engineering signal allocation. Not a device drive guarantee.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "spare_gpio",
+      "domain": "logic",
+      "voltage_v": 3.465,
+      "current_a": 0.015,
+      "nets": [
+        "PI_SPARE_GPIO0",
+        "PI_SPARE_GPIO1",
+        "PI_SPARE_GPIO2",
+        "PI_SPARE_GPIO3",
+        "PI_SPARE_GPIO4",
+        "PI_SPARE_GPIO5",
+        "PI_SPARE_GPIO6",
+        "PI_SPARE_GPIO7",
+        "PI_SPARE_GPIO8",
+        "PI_SPARE_GPIO9",
+        "PI_SPARE_GPIO10",
+        "PI_SPARE_GPIO11",
+        "PI_SPARE_GPIO12",
+        "PI_SPARE_GPIO13",
+        "PI_SPARE_GPIO16",
+        "PI_SPARE_GPIO18",
+        "PI_SPARE_GPIO19",
+        "PI_SPARE_GPIO20",
+        "PI_SPARE_GPIO21",
+        "PI_SPARE_GPIO22",
+        "PI_SPARE_GPIO23",
+        "PI_SPARE_GPIO24",
+        "PI_SPARE_GPIO25"
+      ],
+      "basis": "Individually identified 3.3 V Pi header GPIO contacts. No external active circuit on spare pads, +5% rail allowance.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "usb_data",
+      "domain": "logic",
+      "voltage_v": 3.6,
+      "current_a": 0.015,
+      "nets": [
+        "ESP_BRIDGE_DM",
+        "ESP_BRIDGE_DP",
+        "ESP_NATIVE_DM",
+        "ESP_NATIVE_DP",
+        "PI_USB_DM",
+        "PI_USB_DP"
+      ],
+      "basis": "Native USB D+/D−; single-ended 3.6 V engineering envelope and 15 mA signal allocation, distinct from USB VBUS.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "rf",
+      "domain": "rf",
+      "voltage_v": 3.3,
+      "current_a": 0.05,
+      "nets": [
+        "RF_BOARD",
+        "RF_ANT"
+      ],
+      "basis": "SparkFun GNSS antenna bias and 50 ohm coax on antenna center. 3.3 V / 50 mA allocation.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "csi_signals",
+      "domain": "csi",
+      "voltage_v": 3.3,
+      "current_a": 0.02,
+      "nets": [
+        "CSI_CKN",
+        "CSI_CKP",
+        "CSI_D0N",
+        "CSI_D0P",
+        "CSI_D1N",
+        "CSI_D1P",
+        "CSI_IO0",
+        "CSI_IO1",
+        "CSI_SCL",
+        "CSI_SDA"
+      ],
+      "basis": "Native camera cable signal and control contacts, 3.3 V covering bound across pin types, 20 mA per signal allocation. This is not a D-PHY swing specification.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "csi_power",
+      "domain": "csi",
+      "voltage_v": 3.3,
+      "current_a": 0.3,
+      "nets": [
+        "CSI_VCC"
+      ],
+      "basis": "Native CSI 3.3 V supply, 0.3 A camera feeder allocation.",
+      "references": [
+        "wiring"
+      ]
+    },
+    {
+      "name": "pwm",
+      "domain": "logic",
+      "voltage_v": 5.25,
+      "current_a": 0.025,
+      "nets": [
+        "ESC_PWM_SAFE",
+        "STEER_PWM_SAFE"
+      ],
+      "basis": "Actuator safety buffer output powered from 5V_AON; +5% and 25 mA engineering signal lead allocation.",
+      "references": [
+        "wiring"
+      ]
+    }
+  ],
+  "reviewed_functional_paths": {
+    "actuator-permission": {
+      "latched-permission": [
+        "ACT_LATCH_Q"
+      ]
+    },
+    "actuator-raw-pwm": {
+      "throttle": [
+        "ESC_PWM_RAW"
+      ],
+      "steer": [
+        "STEER_PWM_RAW"
+      ]
+    },
+    "actuator-safe-pwm": {
+      "throttle": [
+        "ESC_PWM_SAFE"
+      ],
+      "steer": [
+        "STEER_PWM_SAFE"
+      ]
+    },
+    "aon-3v3-distribution": {
+      "power": [
+        "3V3_AON"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "aon-5v-distribution": {
+      "power": [
+        "5V_AON"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "aon-enable-supervision": {
+      "sense": [
+        "3V3_AON"
+      ]
+    },
+    "aon-input": {
+      "power": [
+        "SYS_LOGIC"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "compute-current-sense": {
+      "kelvin-source": [
+        "PI_K_IN",
+        "PI_IN_PLUS"
+      ],
+      "kelvin-load": [
+        "PI_K_OUT",
+        "PI_IN_MINUS"
+      ]
+    },
+    "csi-camera-link": {
+      "clock_p": [
+        "CSI_CKP"
+      ],
+      "clock_n": [
+        "CSI_CKN"
+      ],
+      "data0_p": [
+        "CSI_D0P"
+      ],
+      "data0_n": [
+        "CSI_D0N"
+      ],
+      "data1_p": [
+        "CSI_D1P"
+      ],
+      "data1_n": [
+        "CSI_D1N"
+      ],
+      "scl": [
+        "CSI_SCL"
+      ],
+      "sda": [
+        "CSI_SDA"
+      ],
+      "power": [
+        "CSI_VCC"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "drive-branch-protection": {
+      "source": [
+        "PACK_P"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "esc-motor-output": {
+      "motor_a": [
+        "MOTOR_A"
+      ],
+      "motor_b": [
+        "MOTOR_B"
+      ]
+    },
+    "esc-power-return": {
+      "return": [
+        "GND"
+      ]
+    },
+    "esp-control-gpio": {
+      "raw-throttle": [
+        "ESC_PWM_RAW"
+      ],
+      "raw-steering": [
+        "STEER_PWM_RAW"
+      ],
+      "compute-fault": [
+        "POWER_FAULT_N"
+      ]
+    },
+    "esp-reset": {
+      "reset": [
+        "ESP_EN"
+      ]
+    },
+    "esp-uart-service": {
+      "esp-tx": [
+        "ESP_DEBUG_TX"
+      ],
+      "esp-rx": [
+        "ESP_DEBUG_RX"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "esp-usb-service": {
+      "native-plus": [
+        "ESP_NATIVE_DP"
+      ],
+      "native-minus": [
+        "ESP_NATIVE_DM"
+      ],
+      "uart-bridge-plus": [
+        "ESP_BRIDGE_DP"
+      ],
+      "uart-bridge-minus": [
+        "ESP_BRIDGE_DM"
+      ],
+      "native-return": [
+        "GND"
+      ],
+      "uart-bridge-return": [
+        "GND"
+      ]
+    },
+    "gnss-antenna-bias": {
+      "bias": [
+        "RF_BOARD",
+        "RF_ANT"
+      ]
+    },
+    "gnss-sma-mate": {
+      "center": [
+        "RF_BOARD",
+        "RF_ANT"
+      ],
+      "shield": [
+        "GND"
+      ]
+    },
+    "gnss-supply": {
+      "power": [
+        "3V3_AON"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "gnss-uart-pps": {
+      "esp-to-gnss": [
+        "ESP_TX_TO_GNSS"
+      ],
+      "gnss-to-esp": [
+        "GNSS_TX_TO_ESP"
+      ],
+      "pps": [
+        "GNSS_PPS"
+      ]
+    },
+    "held-compute-power": {
+      "power": [
+        "5V_HELD"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "held-control-power": {
+      "power": [
+        "3V3_HELD"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "held-latch-reset": {
+      "held-por": [
+        "HELD_POR_N",
+        "POWER_CLEAR_N"
+      ],
+      "shutdown-pending-reset": [
+        "HELD_POR_N",
+        "CYCLE_LIVE"
+      ]
+    },
+    "held-shutdown-path": {
+      "held-request": [
+        "PENDING",
+        "PI_SHUTDOWN_N"
+      ],
+      "held-completion": [
+        "PI_DONE_3V3",
+        "DONE_HELD"
+      ]
+    },
+    "local-rearm": {
+      "rearm": [
+        "REARM_SW",
+        "REARM_RC",
+        "REARM_CLK"
+      ]
+    },
+    "monitoring-bus": {
+      "scl": [
+        "POWER_I2C_SCL"
+      ],
+      "sda": [
+        "POWER_I2C_SDA"
+      ]
+    },
+    "monitoring-off-domain": {
+      "scl": [
+        "POWER_I2C_SCL",
+        "BMS_SCL"
+      ],
+      "sda": [
+        "POWER_I2C_SDA",
+        "BMS_SDA"
+      ]
+    },
+    "monitoring-pullups": {
+      "scl": [
+        "POWER_I2C_SCL"
+      ],
+      "sda": [
+        "POWER_I2C_SDA"
+      ]
+    },
+    "pack-bms-communications": {
+      "scl": [
+        "POWER_I2C_SCL",
+        "BMS_SCL",
+        "ESD_SCL",
+        "GAUGE_SCL"
+      ],
+      "sda": [
+        "POWER_I2C_SDA",
+        "BMS_SDA",
+        "ESD_SDA",
+        "GAUGE_SDA"
+      ]
+    },
+    "pack-bms-temperature": {
+      "sense": [
+        "PACK_THERM"
+      ],
+      "return": [
+        "CELL_N"
+      ]
+    },
+    "pack-cell-groups": {
+      "upper": [
+        "CELL_P"
+      ],
+      "midpoint": [
+        "CELL_MID"
+      ],
+      "return": [
+        "CELL_N"
+      ]
+    },
+    "pack-fet-shunt": {
+      "charge-discharge-fets": [
+        "CELL_P",
+        "PACK_FUSED",
+        "FET_PAIR_D",
+        "PACK_P"
+      ],
+      "shunt": [
+        "CELL_N",
+        "GND"
+      ],
+      "kelvin-cell": [
+        "PACK_K_CELL",
+        "SHUNT_PF"
+      ],
+      "kelvin-protected": [
+        "PACK_K_OUT",
+        "SHUNT_NF"
+      ]
+    },
+    "pack-main-mate": {
+      "positive": [
+        "CELL_P"
+      ],
+      "return": [
+        "CELL_N"
+      ]
+    },
+    "pack-main-protection": {
+      "positive": [
+        "CELL_P",
+        "PACK_FUSED",
+        "FET_PAIR_D",
+        "PACK_P"
+      ],
+      "return": [
+        "CELL_N",
+        "GND"
+      ]
+    },
+    "panel-m3511-mate": {
+      "positive": [
+        "PV_RAW"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "pi-efuse-control": {
+      "enable": [
+        "PI_ON",
+        "EFUSE_EN"
+      ],
+      "fault": [
+        "POWER_FAULT_N"
+      ]
+    },
+    "pi-esp-isolation": {
+      "esp-to-pi": [
+        "ESP_TX_TO_PI",
+        "PI_RX_3V3"
+      ],
+      "pi-to-esp": [
+        "PI_TX_3V3",
+        "PI_TX_TO_ESP"
+      ],
+      "request": [
+        "MANUAL_SHUTDOWN",
+        "PI_SHUTDOWN_N"
+      ],
+      "heartbeat": [
+        "PI_HB_3V3",
+        "PI_APP_HEARTBEAT"
+      ],
+      "completion": [
+        "PI_DONE_3V3",
+        "DONE_HELD",
+        "PI_OFF_COMPLETE"
+      ]
+    },
+    "pi-heartbeat": {
+      "heartbeat": [
+        "PI_HB_3V3",
+        "PI_APP_HEARTBEAT"
+      ]
+    },
+    "pi-interface-enable": {
+      "enable": [
+        "PI_IF_ENABLE"
+      ]
+    },
+    "pi-isolation-supplies": {
+      "pi_ref": [
+        "3V3_PI"
+      ],
+      "esp_ref": [
+        "3V3_AON"
+      ]
+    },
+    "pi-lifecycle-header": {
+      "uart-tx": [
+        "PI_TX_3V3"
+      ],
+      "uart-rx": [
+        "PI_RX_3V3"
+      ],
+      "shutdown": [
+        "PI_SHUTDOWN_N"
+      ],
+      "heartbeat": [
+        "PI_HB_3V3"
+      ],
+      "completion": [
+        "PI_DONE_3V3"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "pi-poweroff-complete": {
+      "completion": [
+        "PI_DONE_3V3",
+        "DONE_HELD",
+        "PI_OFF_COMPLETE"
+      ]
+    },
+    "pi-pwr-in": {
+      "power": [
+        "5V_PI"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "pi-rail-discharge": {
+      "rail": [
+        "5V_PI"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "pi-rail-supervision": {
+      "voltage-sense": [
+        "5V_PI",
+        "PI_SENSE"
+      ],
+      "power-good": [
+        "PI_RAIL_GOOD"
+      ]
+    },
+    "pi-service": {
+      "usb-plus": [
+        "PI_USB_DP"
+      ],
+      "usb-minus": [
+        "PI_USB_DM"
+      ],
+      "usb-return": [
+        "GND"
+      ]
+    },
+    "pi-shutdown-request": {
+      "request": [
+        "MANUAL_SHUTDOWN",
+        "PI_SHUTDOWN_N"
+      ]
+    },
+    "pi-uart": {
+      "esp-to-pi": [
+        "ESP_TX_TO_PI",
+        "PI_RX_3V3"
+      ],
+      "pi-to-esp": [
+        "PI_TX_3V3",
+        "PI_TX_TO_ESP"
+      ]
+    },
+    "protected-pack-path": {
+      "positive": [
+        "PACK_P"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "pv-input-protection": {
+      "source": [
+        "PV_RAW",
+        "PV_ISOLATED",
+        "PV_FUSED"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "reserve-bank-output": {
+      "positive": [
+        "BANK_TOP",
+        "BANK_FUSED",
+        "BANK_BUS"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "reserve-cell-midpoint": {
+      "midpoint": [
+        "BANK_MID",
+        "CAP1"
+      ]
+    },
+    "reserve-charge-bank-output": {
+      "positive": [
+        "BANK_BUS",
+        "BANK_FUSED",
+        "BANK_TOP"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "reserve-charge-enable": {
+      "charge-permission": [
+        "BANK_PERMIT"
+      ]
+    },
+    "reserve-charge-sense": {
+      "voltage": [
+        "BANK_BUS",
+        "CAPFB"
+      ],
+      "kelvin-source": [
+        "ICAP"
+      ],
+      "kelvin-bank": [
+        "BANK_BUS"
+      ]
+    },
+    "reserve-charge-switching": {
+      "high-drive": [
+        "TGATE"
+      ],
+      "low-drive": [
+        "BGATE"
+      ],
+      "phase": [
+        "RES_SW"
+      ]
+    },
+    "reserve-charge-sys-input": {
+      "sys": [
+        "SYS",
+        "SYS_COMPUTE"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "reserve-charge-temperature": {
+      "hot": [
+        "BANK_HOT_OK"
+      ],
+      "cold": [
+        "BANK_COLD_OK"
+      ],
+      "bias": [
+        "3V3_GUARD"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "reserve-converter-feedback": {
+      "feedback": [
+        "HELD_FB"
+      ]
+    },
+    "reserve-manager-balance": {
+      "upper": [
+        "BANK_TOP",
+        "CAP2"
+      ],
+      "midpoint": [
+        "BANK_MID",
+        "CAP1"
+      ],
+      "bottom": [
+        "GND",
+        "CAPRTN"
+      ]
+    },
+    "reserve-manager-communications": {
+      "scl": [
+        "POWER_I2C_SCL",
+        "RES_SCL",
+        "LTC_SCL"
+      ],
+      "sda": [
+        "POWER_I2C_SDA",
+        "RES_SDA",
+        "LTC_SDA"
+      ]
+    },
+    "reserve-manager-sense": {
+      "kelvin-bank": [
+        "BANK_K_RAW",
+        "BANK_IN_PLUS"
+      ],
+      "kelvin-system": [
+        "BANK_K_BUS",
+        "BANK_IN_MINUS"
+      ]
+    },
+    "reserve-manager-temperature": {
+      "sense": [
+        "BANK_NTC"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "reserve-mux-bank": {
+      "positive": [
+        "BANK_TOP",
+        "BANK_FUSED",
+        "BANK_BUS"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "reserve-mux-main": {
+      "sys": [
+        "SYS",
+        "SYS_COMPUTE"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "reserve-mux-priority": {
+      "main-priority": [
+        "MUX_PR1"
+      ],
+      "bank-priority": [
+        "MUX_CP2"
+      ]
+    },
+    "reserve-startup-bias": {
+      "bias": [
+        "CBUCK_PRE"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "safety-watchdog": {
+      "watchdog-tick": [
+        "ESP_WATCHDOG_TICK"
+      ]
+    },
+    "servo-bec-supply": {
+      "power": [
+        "SERVO_BEC"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "servo-steer-signal": {
+      "steer": [
+        "STEER_PWM_SAFE"
+      ]
+    },
+    "solar-charger-control": {
+      "charge-enable": [
+        "SOLAR_CE_N"
+      ],
+      "scl": [
+        "SOL_SCL",
+        "BQ_SCL"
+      ],
+      "sda": [
+        "SOL_SDA",
+        "BQ_SDA"
+      ]
+    },
+    "solar-charger-pack": {
+      "pack": [
+        "PACK_P"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "solar-charger-switching": {
+      "switch-a": [
+        "SW1"
+      ],
+      "switch-b": [
+        "SW2"
+      ]
+    },
+    "solar-charger-sys": {
+      "sys": [
+        "SYS",
+        "SYS_COMPUTE"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "solar-charger-temperature": {
+      "sense": [
+        "SOL_TS"
+      ],
+      "return": [
+        "GND"
+      ]
+    },
+    "stop-energy-pole": {
+      "upstream": [
+        "DRIVE_FUSED"
+      ],
+      "downstream": [
+        "ESC_BAT_PLUS"
+      ]
+    },
+    "stop-sense-pole": {
+      "sense": [
+        "STOP_WET",
+        "STOP_FET_GATE",
+        "STOP_SENSE_N",
+        "STOP_OK"
+      ]
+    }
+  },
+  "role_overrides": [
+    {
+      "voltage_v": 12,
+      "current_a": 0.5,
+      "nets": [
+        "GND",
+        "PV_RAW",
+        "PV_ISOLATED",
+        "PV_FUSED"
+      ],
+      "contexts": [
+        "panel-m3511-mate",
+        "pv-input-protection"
+      ],
+      "basis": "P126 PV branch, F1101 0.5 A for both outgoing and return."
+    },
+    {
+      "voltage_v": 8.4,
+      "current_a": 2,
+      "nets": [
+        "GND",
+        "SYS_LOGIC"
+      ],
+      "contexts": [
+        "aon-input",
+        "logic return"
+      ],
+      "basis": "2S input of U706, F701 2 A."
+    },
+    {
+      "voltage_v": 5.25,
+      "current_a": 2,
+      "nets": [
+        "GND",
+        "5V_AON"
+      ],
+      "contexts": [
+        "aon-5v-distribution",
+        "AON regulator to ESP dedicated return"
+      ],
+      "basis": "U706 5 V regulated branch and its paired 20 AWG return."
+    },
+    {
+      "voltage_v": 5.25,
+      "current_a": 3,
+      "nets": [
+        "GND",
+        "5V_PI",
+        "5V_HELD"
+      ],
+      "contexts": [
+        "held-compute-power",
+        "pi-pwr-in",
+        "Pi power return",
+        "compute return"
+      ],
+      "basis": "5 V held/Pi branch, 3 A allocation."
+    },
+    {
+      "voltage_v": 8.4,
+      "current_a": 3,
+      "nets": [
+        "GND",
+        "PACK_P"
+      ],
+      "contexts": [
+        "protected-pack-path",
+        "solar-charger-pack",
+        "charger return"
+      ],
+      "basis": "Protected battery–charger trunk, 3 A branch allocation downstream of 10 A pack fuse."
+    },
+    {
+      "voltage_v": 8.4,
+      "current_a": 2,
+      "nets": [
+        "GND",
+        "PACK_P",
+        "DRIVE_FUSED",
+        "ESC_BAT_PLUS"
+      ],
+      "contexts": [
+        "drive-branch-protection",
+        "stop-energy-pole",
+        "esc-input-mate",
+        "esc-power-return",
+        "ESC negative"
+      ],
+      "basis": "F1102 limited ESC branch; power return paired with switched feed."
+    },
+    {
+      "voltage_v": 8.4,
+      "current_a": 0.2,
+      "nets": [
+        "GND",
+        "CBUCK_PRE"
+      ],
+      "contexts": [
+        "reserve-startup-bias"
+      ],
+      "basis": "2S reserve startup bias branch."
+    },
+    {
+      "voltage_v": 8.4,
+      "current_a": 3,
+      "nets": [
+        "GND",
+        "SYS",
+        "SYS_COMPUTE"
+      ],
+      "contexts": [
+        "reserve-charge-sys-input",
+        "reserve-mux-main",
+        "solar-charger-sys",
+        "main compute return to protected hub",
+        "reserve return"
+      ],
+      "basis": "2S compute/reserve trunk F1103, 3 A allocation."
+    },
+    {
+      "voltage_v": 5.4,
+      "current_a": 0.3,
+      "nets": [
+        "GND",
+        "BANK_BUS",
+        "BANK_FUSED",
+        "BANK_TOP"
+      ],
+      "contexts": [
+        "reserve-charge-bank-output"
+      ],
+      "basis": "Bank charging from LTC3350 around 0.25 A nominal; 0.30 A charge branch study allocation."
+    },
+    {
+      "voltage_v": 5.4,
+      "current_a": 5,
+      "nets": [
+        "GND",
+        "BANK_TOP",
+        "BANK_FUSED",
+        "BANK_BUS"
+      ],
+      "contexts": [
+        "reserve-bank-output",
+        "reserve-mux-bank",
+        "bank return",
+        "bank bottom to protected hub"
+      ],
+      "basis": "Bank discharge through 5 A stack fuse."
+    },
+    {
+      "voltage_v": 5.25,
+      "current_a": 0.006,
+      "nets": [
+        "GND",
+        "5V_PI"
+      ],
+      "contexts": [
+        "pi-rail-discharge"
+      ],
+      "basis": "R810 1k local bleeder, 5.25 V source and 6 mA branch allocation."
+    },
+    {
+      "voltage_v": 8.4,
+      "current_a": 10,
+      "nets": [
+        "GND",
+        "CELL_N",
+        "CELL_P",
+        "PACK_P",
+        "PACK_FUSED",
+        "FET_PAIR_D"
+      ],
+      "contexts": [
+        "pack-fet-shunt/shunt",
+        "pack-main-protection",
+        "pack-main-mate",
+        "main return"
+      ],
+      "basis": "R109 force return through pads 1 and 4 referenced to two-cell pack; 10 A main fuse allocation."
+    },
+    {
+      "voltage_v": 3.465,
+      "current_a": 0.15,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "aon-3v3-distribution",
+        "gnss-supply",
+        "held-control-power",
+        "reserve-charge-temperature",
+        "esp-uart-service",
+        "J1500",
+        "J1503",
+        "J1509",
+        "J1512",
+        "J1515",
+        "J1518",
+        "J1521",
+        "J1524",
+        "J1530"
+      ],
+      "basis": "Dedicated 3.3 V supply or signal return. 3.3 V +5%, 0.15 A small feeder allocation."
+    },
+    {
+      "voltage_v": 5.25,
+      "current_a": 2,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "esp-header-J1",
+        "esp-header-J3"
+      ],
+      "basis": "Common service and vehicle ESP header ground. Covers live 5 V supply and 3.3 V rail."
+    },
+    {
+      "voltage_v": 5.25,
+      "current_a": 3,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "pi-lifecycle-header"
+      ],
+      "basis": "Common Pi header ground with both 5 V and 3.3 V accessible. Covers live 5 V rail."
+    },
+    {
+      "voltage_v": 5.25,
+      "current_a": 0.5,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "pi-service",
+        "esp-usb-service"
+      ],
+      "basis": "USB accessory common return with 5 V VBUS and data, 0.5 A study allocation."
+    },
+    {
+      "voltage_v": 3.3,
+      "current_a": 0.05,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "gnss-sma-mate"
+      ],
+      "basis": "Coax shield return paired with the biased GNSS antenna center conductor."
+    },
+    {
+      "voltage_v": 3.3,
+      "current_a": 0.3,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "csi-camera-link"
+      ],
+      "basis": "Native camera cable shared signal/supply return, bound by the 3.3 V camera supply."
+    },
+    {
+      "voltage_v": 6,
+      "current_a": 1.5,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "esc-rx-mate",
+        "esc-jr-mate",
+        "servo-mate",
+        "servo-bec-supply"
+      ],
+      "basis": "ESC receiver/servo common return includes the 6 V BEC supply."
+    },
+    {
+      "voltage_v": 5.5,
+      "current_a": 0.00056,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "reserve-manager-temperature",
+        "J1533"
+      ],
+      "basis": "TH301 analog return paired with the R313 INTVCC-biased thermistor. Includes cold and sensor-open envelope."
+    },
+    {
+      "voltage_v": 5.2,
+      "current_a": 0.0011,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "solar-charger-temperature",
+        "J1536"
+      ],
+      "basis": "TH201 analog return paired with the R206/R207 REGN-biased temperature divider."
+    },
+    {
+      "voltage_v": 3.3,
+      "current_a": 0.001,
+      "nets": [
+        "CELL_N"
+      ],
+      "contexts": [
+        "pack-bms-temperature",
+        "J1539"
+      ],
+      "basis": "Dedicated TS1 sensor return to raw CELL_N, same switched bias allocation as TH101 sense; no main load current in this lead."
+    },
+    {
+      "voltage_v": 5.4,
+      "current_a": 0.5,
+      "nets": [
+        "GND"
+      ],
+      "contexts": [
+        "reserve-manager-balance/bottom"
+      ],
+      "basis": "LTC3350 CAPRTN return via R310, balance-lead current allocation distinct from bank high-current return."
+    }
+  ],
+  "references": {
+    "LTC3350": "ADI LTC3350 Rev D pp5–6 and pin descriptions pp10–11. https://www.analog.com/media/en/technical-documentation/data-sheets/ltc3350.pdf",
+    "103AT-2": "Semitec AT thermistor, 103AT-2 nominal resistance at 0 C, p2. https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf",
+    "BQ25798": "TI BQ25798 SLUSDV2C p15, REGN at 5 V and 15 V input. https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+    "BQ28Z610-R1": "TI BQ28Z610-R1 Figure 9-1. https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf",
+    "wiring": "configs/interconnect/model.json component values/pads; configs/interconnect/construction.json supply, fuse, branch and contact allocations; configs/interconnect/protocol.json operating/qualification limits."
+  }
+}

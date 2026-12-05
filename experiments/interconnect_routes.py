@@ -2,7 +2,7 @@
 from collections import defaultdict
 from heapq import heappop, heappush
 from itertools import count
-from .interconnect_wiring import numeric_limits
+from .interconnect_limits import path_limits
 
 CUSTOM={"J1410":"ESP_FAN","J1411":"ESP_FAN","PCB11":"ESP_FAN","J1301":"PI_FAN",
         "D1407":"ESP","D1401":"ESP","J1401":"ESP","J1402":"ESP","J1403":"PI",
@@ -107,7 +107,7 @@ class PhysicalRoutes:
                 heappush(todo,(cost+weight,next(serial),target,path+(key,)))
         raise ValueError(f"No physical route from {start} to {end} (power-rated={heavy})")
 
-    def route(self,i,p,refs):
+    def route(self,i,conductor,refs):
         net_at=lambda pair: self.parts[pair[0]]["pins"][pair[1]]["net"]
         heavy=i in {"reserve-mux-main","solar-charger-sys","reserve-bank-output","reserve-mux-bank",
                     "reserve-charge-sys-input","protected-pack-path","pi-pwr-in","drive-branch-protection",
@@ -123,14 +123,18 @@ class PhysicalRoutes:
             else:
                 ids.extend(self.walk(src,dst,heavy and net_at(a) in ("GND","PACK_P","BANK_BUS","SYS","SYS_COMPUTE","5V_PI")))
         mats=[self.details[k] for k in ids]
-        limits=[numeric_limits(net_at(e),i) for e in refs]
+        limits=path_limits(i,conductor,[net_at(e) for e in refs])
         # A shared return can carry a higher-voltage branch elsewhere. Its wiring
         # allocation does not raise the operating voltage of the traced circuit.
         operating_voltage=max(x["voltage_limit_v"] for x in limits)
-        limits.extend(x["limits"] for x in mats if "limits" in x)
+        aperture=min(x["current_limit_a"] for x in limits)
+        physical=[x["limits"] for x in mats if "limits" in x]
+        limiting=[x for x in physical if x["current_limit_a"]<aperture]
+        basis=" | ".join(dict.fromkeys(x["limit_basis"] for x in limits+limiting))
+        limits.extend(physical)
         return {"physical_segment_ids":" > ".join(ids),
                 "mating_cavities":" > ".join(x["mate"] for x in mats if "mate" in x),
                 "wire_cut_pieces":" > ".join(x["wire"] for x in mats if "wire" in x),
-                "voltage_limit_v":operating_voltage,
+                "voltage_limit_v":operating_voltage,"limit_basis":basis,
                 "current_limit_a":min(x["current_limit_a"] for x in limits)}
 

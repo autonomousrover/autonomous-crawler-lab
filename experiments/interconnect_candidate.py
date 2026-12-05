@@ -3,6 +3,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 from .interconnect_circuit import Circuit
+from .interconnect_limits import limit_register
 from .interconnect_power import populate_pack,populate_solar,populate_reserve,guard,conversion,solar_bus_series
 from .interconnect_control import drive,pi_power,isolation,lifecycle
 from .interconnect_vehicle import vehicle,processor,camera,bus_and_service,harness,mechanical
@@ -182,6 +183,8 @@ def assemble(market):
 G="GND"
 def domain(n):
     if n is None:return "unused"
+    nets,_,_=limit_register()
+    if n in nets:return nets[n]["domain"]
     if n in (G,"CELL_N"):return "ground"
     if n.startswith("RF_"):return "rf"
     if n.startswith("CSI_"):return "csi"
