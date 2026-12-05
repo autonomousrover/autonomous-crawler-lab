@@ -246,7 +246,8 @@ def root_check(result,post,base,offset=(0,0,0),options=None):
         a=rt.sub(rt.sub(point,offset),rt.scale(direction,depth))
         plane=b.Plane(origin=tuple(a),z_dir=tuple(direction))
         cylinder=b.Solid.make_cylinder(result['diameter_mm']*.5,depth+EMBED,plane=plane)
-        missing=cylinder.cut(post,base)
+        from experiments import mechanical_r2_boolean as bo
+        missing=bo.cut(cylinder,post,base)
         volume=float(missing.volume)if missing else 0.
         valid=not missing or missing.is_valid
         return dict(xyz_mm=point,missing_mm3=volume,**{'pass':valid and volume<=1e-6})

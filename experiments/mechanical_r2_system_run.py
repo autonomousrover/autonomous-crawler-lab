@@ -25,7 +25,7 @@ MANDATORY={
     'research/sources/mechanical-r2-materials-2026-12-05/materials.json',
     'research/sources/mechanical-r2-system-2026-12-05/sheet-stock.json',
     *('experiments/mechanical_r2_'+n+'.py' for n in
-      ('system_run','study','system_cad','cad','docking','exterior','routing','geometry','inventory','population','features','material_plan','routing_support','loads','ligaments')),
+      ('system_run','study','system_cad','cad','docking','exterior','routing','geometry','inventory','population','features','material_plan','routing_support','loads','ligaments','boolean')),
     *('results/solar-routed-clearance/revision-P126-camera100-upright/'+n+'.step' for n in ('base','lid','tray'))}
 
 

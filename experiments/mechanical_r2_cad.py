@@ -1184,7 +1184,7 @@ def bearing(u, name, moving, anchor, direction, probe=.05, max_gap=1e-6):
                                            direction=list(direction),probe_mm=probe,max_gap_mm=max_gap))
 
 
-def test_bearings(u, shapes):
+def test_bearings(u, shapes, *, measure=intersection):
     results=[]
     for spec in u.get('bearings',[]):
         a,b=spec['moving'],spec['anchor']
@@ -1195,7 +1195,7 @@ def test_bearings(u, shapes):
         else:
             v=[x*spec['probe_mm'] for x in spec['direction']]
             gap=float(shapes[a].distance_to(shapes[b]))
-            penetration=intersection(shapes[a].translate(tuple(v)),shapes[b])
+            penetration=measure(shapes[a].translate(tuple(v)),shapes[b])
             record.update(gap_mm=gap,obstruction_volume_mm3=penetration)
             record['pass']=gap<=spec.get('max_gap_mm',1e-6) and penetration>EPS
         results.append(record)
@@ -1212,13 +1212,15 @@ def shifted(bb, v):
     return [[a+b for a,b in zip(pt,v)] for pt in bb]
 
 
-def check_motions(u, shapes, bb):
+def check_motions(u, shapes, bb, *, intersect=None, measure=intersection):
     """Staged, sampled translations with a continuous AABB broad phase.
 
     Only named initial mating intersections are subtracted, bounded to
     their actual initial common volume. A failed prerequisite fails its
     successors even if their individual paths are clear.
     """
+    if intersect is None:
+        from operator import and_ as intersect
     results={}
     for step in u.get('motions',[]):
         removed=set(step['removed'])
@@ -1250,16 +1252,16 @@ def check_motions(u, shapes, bb):
                 candidates+=1
                 start=None
                 if (key,obstacle) in allowed:
-                    start=shapes[key] & static
+                    start=intersect(shapes[key],static)
                 for index,delta in enumerate(offsets):
                     if not intersects(shifted(border,delta),bb[obstacle]):continue
                     if index not in shifted_cache:
                         shifted_cache[index]=shapes[key].translate(tuple(delta))
-                    common=shifted_cache[index] & static
+                    common=intersect(shifted_cache[index],static)
                     if common is None or common.volume<=EPS:continue
                     outside=float(common.volume)
                     if start is not None and index<n:
-                        outside-=intersection(common,start)
+                        outside-=measure(common,start)
                     if outside>EPS:
                         failures.append(dict(moving=key,obstacle=obstacle,offset_mm=delta,outside_mm3=outside))
                         break

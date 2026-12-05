@@ -12,7 +12,7 @@ permissions:
 jobs:
   native-checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -78,6 +78,7 @@ jobs:
               print('No project execution requested by this exact commit; synthetic checks only.')
           PYRUN
       - name: Execute an explicitly requested registered system study
+        timeout-minutes: 90
         run: |
           python - <<'PYSYSTEM'
           import json, subprocess

@@ -453,7 +453,8 @@ def build(d):
             a,c,z=spec['exit_raw_mm']
             sh=sh.translate((q[0]-z,q[1]+a,q[2]+c))
             a,c,z=p['xyz']
-            sh=sh & cad.native(box([a-.1,c-2,z-2],[10.75,8,8]))
+            from experiments import mechanical_r2_boolean as bo
+            sh=bo.common(sh,cad.native(box([a-.1,c-2,z-2],[10.75,8,8])))
         elif p['op']=='plug':
             sh=raw.solids()[p['source_index']].rotate(b.Axis.X,180)
             border=sh.bounding_box()
@@ -478,7 +479,7 @@ def build(d):
 
 def _collisions(moving,fixed,bb):
     from experiments import mechanical_r2_system_cad as nc
-    from experiments.solar_revision import intersection_volume
+    from experiments.mechanical_r2_boolean import volume as intersection_volume
     rows=[]
     for i,shape in moving.items():
         border=nc.bounds(shape)
@@ -571,7 +572,7 @@ def audit(d,shapes):
     wheel=wheel_check(d,shapes)
     panel=shapes[K+'panel'];box0=nc.bounds(panel)
     pc=len(panel.solids())==28 and abs(shapes[K+'pv-internal'].bounding_box().size.X-10.65)<1e-4 and max(abs(x-y) for x,y in zip(box0[1],[170,116,224]))<1e-4
-    from experiments.solar_revision import intersection_volume
+    from experiments.mechanical_r2_boolean import volume as intersection_volume
     full_insert=shapes[K+'pv-plug'].translate((0,0,-4))
     mv=intersection_volume(full_insert,shapes[K+'pv-contact'])
     mate_control=dict(m['pv_mate'],full_insert_pin_intersection_mm3=mv,full_insert_proxy_clear=mv<=1e-6)

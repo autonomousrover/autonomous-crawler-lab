@@ -541,8 +541,9 @@ def cast(blocks,cutters):
     """One continuous printed feature after every scheduled bore."""
     import build123d as b
     boxes=[b.Solid.make_box(*r.sub(p['high'],p['low'])).translate(tuple(p['low'])) for p in blocks]
-    base=boxes[0].fuse(*boxes[1:]) if len(boxes)>1 else boxes[0]
-    cut=base.cut(*cutters) if cutters else base
+    from experiments import mechanical_r2_boolean as bo
+    base=bo.fuse(boxes[0],*boxes[1:]) if len(boxes)>1 else boxes[0]
+    cut=bo.cut(base,*cutters) if cutters else base
     solids=list(cut.solids()) if cut is not None else []
     if len(solids)!=1 or not solids[0].is_valid or solids[0].volume<=1e-6:
         ids=[b.get('id',str(i))for i,b in enumerate(blocks)]
@@ -552,7 +553,8 @@ def cast(blocks,cutters):
     return solids[0]
 
 def integrated(base,posts):
-    shapes=base.fuse(*posts)
+    from experiments import mechanical_r2_boolean as bo
+    shapes=bo.fuse(base,*posts)
     if len(shapes.solids())!=1:raise ValueError('Disconnected integral guides: '+base.label)
     core=shapes.solids()[0]
     if not core.is_valid:raise ValueError('Invalid integrated parent: '+base.label)
@@ -605,7 +607,8 @@ def tack_solid(wire,at,offset=ZERO):
     import build123d as b
     od=wire['od_mm']
     parts=[interval_solid(*v,od+2*EYE,od,offset)for v in band_parts(wire,at)]
-    solid=parts[0].fuse(*parts[1:])if len(parts)>1 else parts[0]
+    from experiments import mechanical_r2_boolean as bo
+    solid=bo.fuse(parts[0],*parts[1:])if len(parts)>1 else parts[0]
     if len(solid.solids())!=1 or not solid.solids()[0].is_valid:raise ValueError('Invalid tack')
     part=solid.solids()[0]
     part.color=b.Color(.13,.18,.25)
@@ -643,11 +646,8 @@ def checked_volume(wrapped):
     return result
 
 def boolean_volume(a,b,operation):
-    from OCP.BRepAlgoAPI import BRepAlgoAPI_Common,BRepAlgoAPI_Cut
-    algo=BRepAlgoAPI_Common if operation=='common' else BRepAlgoAPI_Cut
-    op=algo(a.wrapped,b.wrapped)
-    if not op.IsDone():raise ValueError('Native '+operation+' did not complete')
-    return checked_volume(op.Shape())
+    from experiments import mechanical_r2_boolean as bo
+    return checked_volume(bo.raw(operation,a,b))
 
 def nested_coverage(material,wire,at,inner,outer,offset=ZERO,direct=False):
     """Filled sweeps avoid coincident inner faces in the decisive outer common."""
@@ -693,12 +693,15 @@ def section_retained(post,wire,at,offset=ZERO):
     inner=wire['od_mm']+2*EYE
     return nested_coverage(post,wire,at,inner,inner+2*WALL,offset,direct=True)
 
-def band_engaged(band,wire,at):
-    v=nested_coverage(band,wire,at,wire['od_mm'],wire['od_mm']+2*EYE)
-    return v['pass'] and abs(checked_volume(band.wrapped)-v['expected_mm3'])<=VOLUME_TOL
+def band_engaged(band,wire,at,detail=False):
+    v=nested_coverage(band,wire,at,wire['od_mm'],wire['od_mm']+2*EYE,direct=True)
+    v['installed_volume_mm3']=checked_volume(band.wrapped)
+    v['pass'] &= abs(v['installed_volume_mm3']-v['expected_mm3'])<=VOLUME_TOL
+    return v if detail else v['pass']
 
-def jacket_engaged(installed,wire,at):
-    return nested_coverage(installed,wire,at,wire['od_mm']-.10,wire['od_mm'])['pass']
+def jacket_engaged(installed,wire,at,detail=False):
+    v=nested_coverage(installed,wire,at,wire['od_mm']-.10,wire['od_mm'],direct=True)
+    return v if detail else v['pass']
 
 def bond_test(post,base,block):
     p=[(a+b)/2 for a,b in zip(block['low'],block['high'])]
@@ -955,10 +958,11 @@ def audit(d,shapes):
         for seat in tree['wire_seats']:
             if not eyes.get(t,{}).get(seat['bond'],{}).get('pass',False):
                 failures.append((t,seat['bond'],'missing full-length PETG engagement'))
-            if not jacket_engaged(shapes[seat['wire']],d['instances'][seat['wire']],seat['at']):
-                failures.append((t,seat['bond'],'incomplete jacket engagement'))
-            if not band_engaged(shapes[seat['bond']],d['instances'][seat['wire']],seat['at']):
-                failures.append((t,seat['bond'],'incomplete bond engagement'))
+            wire=d['instances'][seat['wire']]
+            jacket=jacket_engaged(shapes[seat['wire']],wire,seat['at'],detail=True)
+            band=band_engaged(shapes[seat['bond']],wire,seat['at'],detail=True)
+            if not jacket['pass']:failures.append((t,seat['bond'],'incomplete jacket engagement',jacket))
+            if not band['pass']:failures.append((t,seat['bond'],'incomplete bond engagement',band))
     import build123d as b
     for label in h['bonds']:
         tack=d['instances'][label]

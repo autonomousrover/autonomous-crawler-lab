@@ -88,16 +88,20 @@ def benchmark_static(rec,shape):
             if i in (0,2):
                 scope=q if i==0 else dict(q,size=[.4,.8,.8])
                 permitted.append(dict(pair=['parent',label],region=scope))
+    before=fingerprint(shape)
     records=[]
     for clip in (False,True):
         start=perf_counter()
         report=nc.pairs(parts,permitted,filter_pair=lambda i,j:'parent' in (i,j),clip_heavy=clip)
-        records.append(dict(seconds=perf_counter()-start,result=report))
+        records.append(dict(seconds=perf_counter()-start,result=report,after=fingerprint(shape)))
     direct,clipped=records
     a,b=[v['result']for v in records]
     diff=static_diff(a,b)
+    if not before["valid"]:diff.append("invalid initial parent")
+    for phase,item in zip(["direct","clipped"],records):
+        diff.extend(phase+" changed "+field for field,v in before.items() if v!=item["after"][field])
     ok=not diff and not a['errors'] and a['collisions'] and any(p['gross_mm3']<=nc.EPS for p in a['native_pairs'])
-    return dict(direct=direct,clipped=clipped,differences=diff,**{'pass':bool(ok)})
+    return dict(before=before,direct=direct,clipped=clipped,differences=diff,**{'pass':bool(ok)})
 
 class IsolatedGuides(unittest.TestCase):
     def test_signed_gauge_relative_to_parent_datum(self):
@@ -198,6 +202,23 @@ class ClippedTravel(unittest.TestCase):
                     self.assertGreaterEqual(b[i]-(p[1][i]+delta[i]*n/20),.01-1e-9)
 
 class StaticWindows(unittest.TestCase):
+    def test_impossible_measurements_fail_closed(self):
+        for gross,cap in [(float('nan'),1),(float('inf'),1),(-1e-7,1),(1.1,1),(0,float('nan'))]:
+            with self.assertRaises(ValueError):nc.limited(gross,cap)
+        self.assertEqual(nc.limited(1+1e-8,1),1+1e-8)
+
+    @unittest.skipUnless(importlib.util.find_spec('build123d'),'Pinned CAD toolchain required')
+    def test_invalid_result_rejected_and_auxiliary_window_falls_back(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from experiments import mechanical_r2_boolean as bo
+        from build123d import Compound
+        q=st.cad.native(st.cad.primitive([0,0,0],[1,1,1]))
+        with patch.object(bo,'raw',return_value=q.wrapped),patch.object(Compound,'cast',return_value=SimpleNamespace(is_valid=False)):
+            with self.assertRaises(bo.InvalidResult):bo.common(q,q)
+        with patch.object(bo,'common',side_effect=bo.InvalidResult('test failure')):
+            self.assertIs(nc.clip_to_sweep(q,[[0,0,0],[1,1,1]]),q)
+
     def test_default_profiled_native_query_enabled(self):
         import inspect
         for q in (nc.pairs,nc.reimport):
@@ -240,3 +261,66 @@ class StaticWindows(unittest.TestCase):
             self.assertEqual(base['matched'],local['matched'])
             self.assertEqual(static_diff(base['pair_report'],local['pair_report']),[])
             self.assertGreater(local['pair_report']['windows']['built'],0)
+
+    def test_boolean_module_in_source_closure(self):
+        from experiments import mechanical_r2_boolean as bo
+        self.assertTrue(callable(bo.raw))
+
+    @unittest.skipUnless(importlib.util.find_spec('build123d'),'Pinned CAD toolchain required')
+    def test_mutation_guard_detects_vertex_tolerance_change(self):
+        from OCP.BRep import BRep_Builder
+        q=st.cad.native(st.cad.primitive([0,0,0],[3,5,7]))
+        before=fingerprint(q)
+        BRep_Builder().UpdateVertex(q.vertices()[0].wrapped,.01)
+        after=fingerprint(q)
+        self.assertEqual(before['volume_mm3'],after['volume_mm3'])
+        self.assertNotEqual(before['tolerance_sha256'],after['tolerance_sha256'])
+        self.assertNotEqual(before['binary_sha256'],after['binary_sha256'])
+
+def fingerprint(shape):
+    import struct
+    from OCP.BRep import BRep_Tool
+    from build123d.persistence import serialize_shape
+    out=nc.properties(shape)
+    tol=hashlib.sha256()
+    for name in ('vertices','edges','faces'):
+        seq=getattr(shape,name)()
+        out[name]=len(seq)
+        for v in seq:
+            tol.update(struct.pack('>d',BRep_Tool.Tolerance_s(v.wrapped)))
+    binary=serialize_shape(shape.wrapped)
+    if not binary:raise ValueError('Empty native serialization')
+    return dict(out,tolerance_sha256=tol.hexdigest(),binary_sha256=hashlib.sha256(binary).hexdigest())
+
+@unittest.skipUnless(importlib.util.find_spec('build123d'),'Pinned CAD toolchain required')
+class QuickNativeProbes(unittest.TestCase):
+    def test_critical_parts_at_synthetic_origin(self):
+        d=st.design(ROOT)
+        results=[]
+        for k,feature in [('frame/deck-1',None),('frame/deck-2','retainer/1401')]:
+            p=d['instances'][k]
+            row=dict(source=k,feature=feature,origin_mm=[0,0,0])
+            results.append(row)
+            start=perf_counter()
+            try:
+                if feature:
+                    tree=next(x for x in p['integral_guides'] if x['id']==feature)
+                    p=dict(p,integral_guides=[tree])
+                shape=rs.isolated_parent_fixture(p)
+                row.update(solid_count=len(shape.solids()),valid=shape.is_valid)
+                if feature:
+                    rib=shape.retention_ribs[feature]
+                    row['core']=lg.one(tree,d['instances'],shape,offset=p['xyz'])
+                    row['eyes']={s['bond']:rs.section_retained(rib,d['instances'][s['wire']],s['at'],p['xyz']) for s in tree['wire_seats']}
+                    ok=row['core']['pass'] and bool(row['eyes']) and all(s['pass']for s in row['eyes'].values())
+                else:
+                    row['static']=benchmark_static(p,shape)
+                    ok=row['static']['pass']
+                row['pass']=bool(row['solid_count']==1 and row['valid'] and ok)
+            except Exception as e:row.update(error=repr(e),**{'pass':False})
+            row['seconds']=perf_counter()-start
+        if os.environ.get('MECHANICAL_R2_REQUIRE_NATIVE')=='1':
+            folder=ROOT/'.tools/mechanical-r2-runner'
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/'quick-native.json').write_text(json.dumps(dict(scope=SCOPE,results=results),separators=(',',':'))+'\n')
+        self.assertEqual([(v['source'],v.get('error'),v.get('static',{}).get('differences'))for v in results if not v['pass']],[])

@@ -376,7 +376,39 @@ class CurvedShellFixtures(unittest.TestCase):
                 cut=good.cut(slit)
                 self.assertFalse(rs.section_retained(cut,wire,at)['pass'])
                 tack=rs.interval_solid(v,at-.625,at+.625,inn,wire['od_mm'])
-                self.assertTrue(rs.band_engaged(tack,wire,at))
-                self.assertFalse(rs.band_engaged(tack,wire,at-.01))
-                self.assertTrue(rs.jacket_engaged(r.tube(wire),wire,at))
+                import json
+                from build123d.persistence import serialize_shape
+                installed=r.tube(wire)
+                def state(t):
+                    data=serialize_shape(t.wrapped)
+                    if not data:raise ValueError('Empty binary shape')
+                    return data
+                bef=state(tack);wj=state(installed)
+                band=rs.band_engaged(tack,wire,at,detail=True)
+                jacket=rs.jacket_engaged(installed,wire,at,detail=True)
+                # Experimental identity and direct differences are diagnostics only.
+                canonical=rs.tack_solid(wire,at)
+                canonical_bytes=state(canonical)
+                proof=dict(radius=R,band=band,jacket=jacket,
+                           band_unchanged=bef==state(tack),wire_unchanged=wj==state(installed),
+                           canonical_byte_equal=canonical_bytes==state(tack),
+                           wire_byte_equal=state(r.tube(wire))==state(installed),
+                           band_bytes=len(bef))
+                def difference(a,b):
+                    try:return rs.boolean_volume(a,b,'cut')
+                    except Exception as exc:return str(exc)
+                proof['symmetric_missing']=difference(canonical,tack)
+                proof['symmetric_excess']=difference(tack,canonical)
+                print('Curved retention diagnostic '+json.dumps(proof),flush=True)
+                with self.subTest(witness='band'):self.assertTrue(band['pass'],band)
+                with self.subTest(witness='jacket'):self.assertTrue(jacket['pass'],jacket)
+                # Deliberately altered bands exercise axial, radial, local and
+                # volume-preserving placements independent of the fixture's method.
+                changed=[rs.tack_solid(wire,at-.01),tack.translate((0,.01,0)),
+                         rs.interval_solid(v,at-.6,at+.6,inn,wire['od_mm']),
+                         rs.interval_solid(v,at-.625,at+.625,inn,wire['od_mm']+.01),
+                         tack.cut(slit)]
+                for bad in changed:
+                    self.assertNotEqual(canonical_bytes,state(bad))
+                    self.assertFalse(rs.band_engaged(bad,wire,at))
                 self.assertFalse(rs.jacket_engaged(r.tube(dict(wire,od_mm=1.6156)),wire,at))

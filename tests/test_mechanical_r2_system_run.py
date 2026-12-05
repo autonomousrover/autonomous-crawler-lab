@@ -103,7 +103,7 @@ class NewSourceClosure(unittest.TestCase):
     commit=Freeze.commit
     amend=Freeze.amend
     def test_new_execution_modules_cannot_be_omitted(self):
-        for module in ('population','routing_support','loads','ligaments'):
+        for module in ('population','routing_support','loads','ligaments','boolean'):
             with self.subTest(module=module),TemporaryDirectory() as td:
                 root,c=self.fixture(td)
                 name='experiments/mechanical_r2_'+module+'.py'

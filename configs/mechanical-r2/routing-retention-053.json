@@ -598,7 +598,7 @@
     {"id":"retainer/1300","low":[119.2392349316492,59.99710475459512,82.0],"high":[123.7392349316492,64.49710475459511,112.78482041176353],"base":"J1512/J1512-tray","axis":2,"sign":-1,"tree":"retainer/1300"},
     {"id":"retainer/1400","low":[88.68543923868344,56.443486308577846,117.44054922158293],"high":[92.33543923868345,60.09348630857785,130.0],"base":"frame/deck-2","axis":2,"sign":1,"tree":"retainer/1400"},
     {"id":"retainer/1401","low":[85.859311987496,67.13156049952302,111.07982357390739],"high":[90.359311987496,71.63156049952302,130.0],"base":"frame/deck-2","axis":2,"sign":1,"tree":"retainer/1401"},
-    {"id":"retainer/1403","low":[87.71496727234617,71.63156049952302,115.14237753340099],"high":[92.21496727234617,92.51123352149588,119.64237753340099],"base":"retainer/1401","axis":1,"sign":-1,"tree":"retainer/1401"}
+    {"id":"retainer/1403","low":[87.71496727234617,71.63156049952302,115.60237753340098],"high":[91.29496727234617,92.51123352149588,119.182377533401],"base":"retainer/1401","axis":1,"sign":-1,"tree":"retainer/1401"}
   ],
   "sites": {
     "harness/cut-001": [[49.09758745655896,"retainer/0"],[113.14106836584553,"retainer/1"],[138.29861867490675,"retainer/2"],[192.2076550514665,"retainer/3"],[255.85100883921322,"retainer/4"],[302.2221079703732,"retainer/5"]],
@@ -1267,6 +1267,12 @@
       "reason": "Tree 123 contained a detached fragment of 0.00743946 mm\u00b3. Replace four limbs with four reanchored candidates. Wire paths and bond count unchanged.",
       "authoring_file_sha256": "b79fdcf1687f747aa411fad590edd6f3311432dc4e18a8342f361a53b1bb215c",
       "method": "Apply the same layout search to the four sites, constraining finish thickness and ligament diameter. The 18 invalid Boolean shell diagnostics are addressed by direct reuse of parent curve parameters and filled sweep volume identities."
+    },
+    "repair_after_61f089f": {
+      "job": 47580711158,
+      "old_plan_sha256": "ea32f5bdfdd4edd60e524cf034c1636cbde9b755d80accbf5e72eaae0fe02ea7",
+      "reason": "Tree 1401 contained a detached 0.07495089 mm\u00b3 corner of branch 1403. Its lowest X is 91.4966081 mm. Specify a 3.58 mm square stock for the complete straight branch rather than the prior 4.50 mm. Keep the left edge and vertical center, making the entire new upper X limit 91.2949673 mm. The prior detached locus is at least 0.2016408 mm outside the design. No trimming by outcome. Sites and wire paths unchanged.",
+      "authoring_sha256": "feea62adc1ced1756531f4142f37094a8e2e9c891b853e229fe80202c95e8f8b"
     }
   }
 }

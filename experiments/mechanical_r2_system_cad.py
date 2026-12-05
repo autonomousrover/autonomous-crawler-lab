@@ -4,7 +4,7 @@ from copy import deepcopy
 import itertools
 import math
 from pathlib import Path
-from experiments import mechanical_r2_cad as cad
+from experiments import mechanical_r2_boolean as bo, mechanical_r2_cad as cad
 from experiments import mechanical_r2_study as st
 from experiments import mechanical_r2_loads as loads, mechanical_r2_ligaments as lg
 
@@ -50,10 +50,16 @@ def pair_window(bb):
 def heavy_ids(shapes,clip):
     return {k for k,v in shapes.items()if hasattr(v,'retention_ribs')} if clip else set()
 
+def limited(volume,cap):
+    if not math.isfinite(cap) or cap<0 or not 0<=volume<=cap+EPS:
+        raise ValueError(f"Volume {volume} outside physical bounds [0,{cap}] mm3")
+    return volume
+
 def solid_pairs(solids,contacts,intrinsic=(),filter_pair=None,*,clip_ids=()):
     regs=defaultdict(list)
     for c in contacts:regs[frozenset(c['pair'])].append(c['region'])
     boxes={k:bounds(s) for k,s in solids.items()}
+    sizes={k:float(s.volume)for k,s in solids.items()}
     windows={k:{} for k in solids if k[0] in clip_ids}
     stats=dict(enabled=bool(windows),built=0,reused=0,fallback=0,pad_mm=.01,max_per_parent=64)
     def operand(key,other):
@@ -77,21 +83,21 @@ def solid_pairs(solids,contacts,intrinsic=(),filter_pair=None,*,clip_ids=()):
         if filter_pair and not filter_pair(i[0],j[0]):continue
         row=dict(pair=[i,j])
         try:
-            intersection=operand(i,boxes[j])&operand(j,boxes[i]) if windows else solids[i]&solids[j]
-            volume=0 if intersection is None else intersection.volume
+            intersection=bo.common(operand(i,boxes[j]),operand(j,boxes[i]))
+            volume=limited(intersection.volume,min(sizes[i],sizes[j]))
             row['gross_mm3']=float(volume)
             if volume>EPS:
                 if i[0]==j[0] and i[0] in intrinsic:
                     supplier.append(row.copy())
                 else:
                     allowed=regs[frozenset((i[0],j[0]))]
-                    if allowed:intersection=intersection.cut(*(cad.native(v) for v in allowed))
-                    volume=0 if intersection is None else intersection.volume
+                    if allowed:intersection=bo.cut(intersection,*(cad.native(v) for v in allowed))
+                    volume=limited(intersection.volume,volume)
                     if volume>EPS:hits.append(dict(row,outside_mm3=float(volume)))
             results.append(row)
         except Exception as e:
             errors.append(dict(row,error=str(e)))
-    bad=[k for k,s in solids.items() if not s.is_valid or s.volume<EPS]
+    bad=[k for k,s in solids.items() if not s.is_valid or not math.isfinite(sizes[k]) or sizes[k]<EPS]
     return {'pass':bool(solids) and not(hits or bad or errors),'solid_count':len(solids),
             'invalid':bad,'collisions':hits,'errors':errors,'intrinsic_supplier_overlaps':supplier,
             'candidate_count':len(results)+len(errors),'native_pairs':results,'windows':stats}
@@ -140,8 +146,8 @@ def seats(d,shapes):
         for moving,anchor,delta in [('screw','seat',-.02),('nut','support',.02),('seat','support',-.02)]:
             # Bound bearing test to this individual screw's annular seat.
             probe=cad.round_at(*m['axis_mm'],m['seat_z_mm']-(8 if m.get('axis_sign',1)>0 else 1),6.4,9)
-            primary=shapes[m[moving]] & cad.native(probe)
-            v=0 if primary is None else cad.intersection(primary.translate((0,0,delta*m.get('axis_sign',1))),shapes[m[anchor]])
+            primary=bo.common(shapes[m[moving]],cad.native(probe))
+            v=0 if primary is None else bo.volume(primary.translate((0,0,delta*m.get('axis_sign',1))),shapes[m[anchor]])
             checks0.append(dict(width_mm=.02,volume_mm3=v,moving=m[moving],anchor=m[anchor]))
         checks.append(dict(m,probes=checks0,passed=m['engagement_mm']>=2.4-1e-6 and m['projection_mm']>.01 and all(c['volume_mm3']>EPS for c in checks0)))
     return {'pass':bool(checks) and all(c['passed'] for c in checks),'joints':checks}
@@ -152,9 +158,10 @@ def sweep_window(bb):
     return cad.primitive([x-.01 for x in a],[y-x+.02 for x,y in zip(a,b)])
 
 def clip_to_sweep(shape,bb):
-    part=shape & cad.native(sweep_window(bb))
+    try:part=bo.common(shape,cad.native(sweep_window(bb)))
+    except bo.InvalidResult:return shape
     # Empty or invalid auxiliary clips do not exclude a candidate.
-    if part is None or not part.is_valid:return shape
+    if part is None or not part.solids():return shape
     return part
 
 def travel(shapes,moving,fixed,distance,bb=None,axis=2,*,clip_heavy=True,trace=None):
@@ -178,7 +185,7 @@ def travel(shapes,moving,fixed,distance,bb=None,axis=2,*,clip_heavy=True,trace=N
         if clip_heavy and hasattr(s,'retention_ribs'):
             heavy.add(k)
             s=clip_to_sweep(s,group_swept)
-        if s is not None and cad.intersection(gauge,s)>EPS:selected[k]=s
+        if s is not None and bo.volume(gauge,s)>EPS:selected[k]=s
     obstacles=[];n=0
     for i in moving:
         a=bb[i]
@@ -188,14 +195,14 @@ def travel(shapes,moving,fixed,distance,bb=None,axis=2,*,clip_heavy=True,trace=N
             if not cad.intersects(swept,b):continue
             target=selected[j]
             if j in heavy and len(moving)>1:target=clip_to_sweep(target,swept)
-            if target is None or cad.intersection(block(swept),target)<=EPS:continue
+            if target is None or bo.volume(block(swept),target)<=EPS:continue
             t0=max(min(0,distance),b[0][axis]-a[1][axis])
             t1=min(max(0,distance),b[1][axis]-a[0][axis])
             count=max(2,math.ceil((t1-t0)/.5))
             if distance<0:t1,t0=t0,t1
             for f in range(count+1):
                 t=t0+(t1-t0)*f/count
-                v=cad.intersection(shapes[i].translate(tuple(vec(t))),target);n+=1
+                v=bo.volume(shapes[i].translate(tuple(vec(t))),target);n+=1
                 if trace is not None:trace.append((i,j,t,v))
                 if v>EPS:
                     obstacles.append(dict(pair=[i,j],travel_mm=t,outside_mm3=v))
@@ -240,7 +247,7 @@ def region_check(name,region,shapes,bb,fixed):
     obs=[];s=cad.native(region);a=cad.bounds(region)
     for j in fixed:
         if not cad.intersects(a,bb[j]):continue
-        v=cad.intersection(s,shapes[j])
+        v=bo.volume(s,shapes[j])
         if v>EPS:obs.append(dict(id=j,volume_mm3=v))
     return {'pass':not obs,'name':name,'region':region,'obstacles':obs}
 
@@ -348,9 +355,9 @@ def local_checks(d,shapes):
                 target=part['board'].removeprefix(prefix)
                 for field in ('moving','removed'):
                     if target in rule[field] and part['pin'] in local:rule[field].append(part['pin'])
-        bearing=cad.test_bearings(u,local)
+        bearing=cad.test_bearings(u,local,measure=bo.volume)
         bb={k:bounds(s)for k,s in local.items()}
-        moves=cad.check_motions(u,local,bb)
+        moves=cad.check_motions(u,local,bb,intersect=bo.common,measure=bo.volume)
         bench_fasteners(u,moves,local,bb,-1 if d['layers'][station]==0 else 1)
         out[station]=dict(bearings=bearing,motions=moves)
     return {'pass':all(r['pass']for q in out.values()for r in q['bearings']+q['motions']),
