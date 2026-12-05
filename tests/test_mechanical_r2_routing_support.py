@@ -113,13 +113,13 @@ class RetentionNative053(unittest.TestCase):
             dims[axis]=1.
             base=b.Solid.make_box(*dims).translate(tuple(a))
             try:
-                cutters=[r.segment_solid(r.arc(sec),v['diameter_mm'])for v in rec['bores']for sec in pa(v['path'])]
+                cutters=[rs.bore_solid(v,datum)for v in rec['bores']]
                 rib=rs.cast(bars,cutters)
                 one=rs.integrated(base,[rib])
                 if not one.is_valid or len(one.solids())!=1:errors.append((k,'invalid'))
                 for v in rec['wire_seats']:
                     p=d['instances'][v['wire']]
-                    eye=rs.section_retained(rib,dict(od_mm=p['od_mm'],path=pa(p['path'])),v['at'])
+                    eye=rs.section_retained(rib,p,v['at'],datum)
                     if not eye['pass']:errors.append((k,v['bond'],eye))
             except Exception as e:errors.append((k,dict(coupon_origin_mm=datum),str(e)))
         if errors:
@@ -319,3 +319,64 @@ class EngagementFixtures(unittest.TestCase):
             x=rs.rib_clearance(d,dict(tree=post),a)
             self.assertFalse(x['pass'])
             self.assertLess(x['minimum_reserve_mm'],0)
+
+class NestedMeasureFixtures(unittest.TestCase):
+    def test_common_volumes_must_be_consistent(self):
+        from experiments import mechanical_r2_routing_support as rs
+        self.assertAlmostEqual(rs.annular_deficit(5,2,3,0),0)
+        self.assertAlmostEqual(rs.annular_deficit(5,2,5,2),0)
+        self.assertAlmostEqual(rs.annular_deficit(5,2,1,.5),2.5)
+        for args in [(5,2,6,2),(5,2,2,3),(5,2,.3,.5),(5,2,4,0),
+                     (2,5,1,0),(float('nan'),2,3,0),(5,2,-1,0)]:
+            with self.assertRaises(ValueError):rs.annular_deficit(*args)
+
+    def test_interval_retains_parent_radius_and_axis(self):
+        from experiments import mechanical_r2_routing_support as rs
+        path=curve(5155.256)
+        [(v,start,stop)]=rs.interval_parts(path,32.001,33.251)
+        self.assertEqual(v,r.arc(path[0]))
+        self.assertEqual(stop-start,1.25)
+        for a,b in ((-1,1),(1,61),(4,4)):
+            with self.assertRaises(ValueError):rs.interval_parts(path,a,b)
+
+def curve(R):
+    a=[251.,97.,125.]
+    t=r.unit([-3,2,1])
+    n=r.unit(r.cross(t,[1,0,0]))
+    length=min(60.,R*2.)
+    end=r.add(a,r.add(r.scale(t,R*math.sin(length/R)),r.scale(n,2*R*math.sin(.5*length/R)**2)))
+    return [[a,t,end]]
+
+@unittest.skipUnless(importlib.util.find_spec('build123d'),'Requires pinned native stack')
+class CurvedShellFixtures(unittest.TestCase):
+    def test_nested_filled_sweeps_cover_curved_annulus(self):
+        import build123d as b
+        from experiments import mechanical_r2_routing_support as rs
+        for R in [17.416,175.525,5155.256]:
+            with self.subTest(radius=R):
+                path=curve(R);wire=dict(path=path,od_mm=1.6256)
+                v=r.arc(path[0]);at=18.765
+                inn=wire['od_mm']+.16
+                def sleeve(thick,length=3.,gap=0):
+                    return rs.interval_solid(v,at-length/2,at+length/2,inn+2*thick,inn+2*gap)
+                good=sleeve(.7)
+                result=rs.section_retained(good,wire,at)
+                self.assertTrue(result['pass'],result)
+                vol=math.pi*1.25*((inn/2+.50)**2-(inn/2)**2)
+                self.assertAlmostEqual(result['expected_mm3'],vol,delta=1e-7)
+                self.assertAlmostEqual(result['outer_common_mm3']-result['inner_common_mm3'],vol,delta=1e-7)
+                for bad in [sleeve(.49),sleeve(.7,.9),sleeve(.70,gap=.03),good.translate((0,.05,0))]:
+                    self.assertFalse(rs.section_retained(bad,wire,at)['pass'])
+                ctr,tan,_=r.subpath(path,at,at+.01)[0]
+                normal=r.unit(r.cross(tan,[1,0,0]))
+                # Remove one thin radial strip across the positive side of the ring.
+                cp=r.add(ctr,r.scale(tan,-.02))
+                plane=b.Plane(origin=tuple(cp),z_dir=tuple(normal),x_dir=tuple(tan))
+                slit=b.Solid.make_box(.04,.12,2.,plane=plane)
+                cut=good.cut(slit)
+                self.assertFalse(rs.section_retained(cut,wire,at)['pass'])
+                tack=rs.interval_solid(v,at-.625,at+.625,inn,wire['od_mm'])
+                self.assertTrue(rs.band_engaged(tack,wire,at))
+                self.assertFalse(rs.band_engaged(tack,wire,at-.01))
+                self.assertTrue(rs.jacket_engaged(r.tube(wire),wire,at))
+                self.assertFalse(rs.jacket_engaged(r.tube(dict(wire,od_mm=1.6156)),wire,at))

@@ -69,7 +69,7 @@ def check(tree,parts,diameter=DIAMETER,pitch=PITCH,options=None):
     origin=center.copy()
     origin[axis]-=sign*depth
     boxes=inside_boxes(tree['blocks'])
-    cutters=[(rt.arc(seg),b['diameter_mm']*.5) for b in tree['bores'] for seg in b['path']]
+    cutters=[(source_arc(b) if 'source_segment' in b else rt.arc(seg),b['diameter_mm']*.5) for b in tree['bores'] for seg in b['path']]
     low=np.min([b[0]for b in boxes],axis=0)
     high=np.max([b[1]for b in boxes],axis=0)
     grid=[o+pitch*np.arange(math.floor((l-o)/pitch),1+math.ceil((h-o)/pitch)) for l,h,o in zip(low,high,origin)]
@@ -130,6 +130,112 @@ def check(tree,parts,diameter=DIAMETER,pitch=PITCH,options=None):
                 root_axis=axis,root_sign=sign,depth_mm=depth,sites=sites,components=n,
                 **{'pass':bool(sites)and all(x['pass']for x in sites.values())})
 
+def frame_at(seg,s):
+    """Position, tangent and in-plane normal on a canonical parent arc."""
+    import numpy as np
+    x=np.asarray(s)[:,None]
+    a=np.asarray(seg['a']);t=np.asarray(seg['t']);R=seg['radius_mm']
+    if R is None:
+        n=np.asarray(rt.unit(rt.cross(t,[1,0,0]if abs(t[0])<.5 else [0,1,0])))
+        return a+x*t,np.broadcast_to(t,(len(x),3)),np.broadcast_to(n,(len(x),3))
+    n=np.asarray(seg['n']);u=x/R
+    c,v=np.cos(u),np.sin(u)
+    return a+R*v*t+2*R*(np.sin(u/2)**2)*n,c*t+v*n,c*n-v*t
+
+def source_arc(bore):
+    seg=rt.arc(bore['source_segment'])
+    extent=bore.get('extent',[])
+    if not extent:return seg
+    a,t,n=frame_at(seg,extent)
+    return dict(a=a[0],t=t[0],n=n[0],b=a[1],exit=t[1],radius_mm=seg['radius_mm'],length_mm=extent[1]-extent[0])
+
+def clear_sector(seg,a,b,inner,outer,cutter,r):
+    """Prove foreign bore exclusion with bounded polar cells in a sleeve."""
+    import numpy as np
+    # |dx/ds| <= 1+Rout/R, |dx/dr|=1, |dx/dtheta| <= Rout.
+    bound=np.array([1.+outer/(seg['radius_mm']or math.inf),1.,outer])
+    low=np.array([[a,inner,0.]])
+    high=np.array([[b,outer,2*math.pi]])
+    achieved=math.inf
+    for iteration in range(48):
+        mid=(low+high)/2
+        s,radius,angle=mid.T
+        pts,t,n=frame_at(seg,s)
+        v=np.cross(t,n)
+        pts+=radius[:,None]*(np.cos(angle)[:,None]*n+np.sin(angle)[:,None]*v)
+        gap=distances(pts,cutter)-r
+        R=cutter['radius_mm']
+        if not R or (R>r and cutter['length_mm']/R<=math.pi):
+            # A finite swept tube <=180° also lies between its two end planes.
+            gap=np.maximum(gap,np.maximum(-(pts-cutter['a'])@cutter['t'],(pts-cutter['b'])@cutter['exit']))
+        if min(gap)<=0:return False,float(min(gap))
+        half=(high-low)*bound*.5
+        margin=gap-half.sum(axis=1)-1e-7
+        keep=margin<=0
+        if (~keep).any():achieved=min(achieved,float(min(margin[~keep])))
+        if not keep.any():return True,achieved
+        low=low[keep];high=high[keep]
+        if len(low)>32768:break
+        ix=np.arange(len(low));j=half[keep].argmax(axis=1)
+        next_low=low.copy();next_high=high.copy()
+        next_low[ix,j]=next_high[ix,j]=mid[keep][ix,j]
+        low=np.vstack([low,next_low]);high=np.vstack([next_high,high])
+    return False,None
+
+def shell_certificate(tree,seat,parts):
+    """Sufficient source test for a complete wall along the adhesive band."""
+    import numpy as np
+    path=parts[seat['wire']]['path']
+    segments=list(map(rt.arc,path))
+    starts=np.cumsum([0.]+[q['length_mm']for q in segments])
+    at=seat['at'];rad=parts[seat['bond']]['od_mm']*.5;outer=rad+.50
+    boxes=inside_boxes(tree['blocks'])
+    stock=math.inf;foreign=math.inf;refined=0
+    def result(passed,reason=None):
+        return {'pass':passed,'failure':reason,'stock_reserve_mm':stock if math.isfinite(stock)else None,
+                'foreign_reserve_mm':foreign if math.isfinite(foreign)else None,
+                'refined_queries':refined,'wall_mm':.5,'band_length_mm':1.25}
+    if at-.625<0 or at+.625>starts[-1]:return result(False,'incomplete bore path')
+    for j,s in enumerate(segments):
+        a=max(0.,at-.625-starts[j]);b=min(s['length_mm'],at+.625-starts[j])
+        if b<=a:continue
+        R=s['radius_mm'] or math.inf
+        if outer>=R:return result(False,'radius exceeds curvature')
+        n=max(1,math.ceil((b-a)/.01));ds=(b-a)/n
+        pts,tangent,_=frame_at(s,a+(np.arange(n)+.5)*ds)
+        eps=ds*.5*(1+outer/R)+1e-7
+        width=outer*np.sqrt(np.maximum(0,1-tangent*tangent))+eps
+        margin=np.full(n,-np.inf)
+        for lo,hi in boxes:margin=np.maximum(margin,np.minimum(pts-lo-width,hi-pts-width).min(axis=1))
+        stock=min(stock,float(min(margin)))
+        if stock<0:return result(False,'outer disk exceeds stock bound')
+        source=False
+        for bore in tree['bores']:
+            i=bore['section'];r=bore['diameter_mm']*.5
+            if bore['wire']==seat['wire']:
+                if bore['source_segment']!=path[i]:return result(False,'wrong source arc')
+                u,z=bore.get('extent') or (0,segments[i]['length_mm'])
+                if i==j and r==rad:
+                    if u<=a+1e-9 and z>=b-1e-9:source=True
+                    continue
+                if abs(i-j)==1:
+                    # Opposite half spaces of the common tangent plane.
+                    s0,s1=segments[min(i,j)],segments[max(i,j)]
+                    R0=segments[i]['radius_mm'] or math.inf
+                    theta=((segments[i]['length_mm']-u)if i<j else z)/R0
+                    psi=(b if i<j else s['length_mm']-a)/R
+                    if (r<R0 and max(theta,psi)<math.pi and math.dist(s0['exit'],s1['t'])<1e-10
+                        and math.dist(s0['b'],s1['a'])<1e-10):continue
+            arc=source_arc(bore)
+            gap=float(min(distances(pts,arc)-r-outer-eps))
+            if gap<=0:
+                refined+=1
+                ok,gap=clear_sector(s,a,b,rad,outer,arc,r)
+                if not ok:return result(False,'foreign bore '+str(bore['wire']))
+            foreign=min(foreign,gap)
+        if not source:return result(False,'missing matching bore')
+    return result(True)
+
 def root_check(result,post,base,offset=(0,0,0),options=None):
     import build123d as b
     out=[]
@@ -169,7 +275,9 @@ def one(tree,parts,shape,offset=(0,0,0)):
             if point is None:v['pass']=False
             else:v['root_mm']=point
     q['root_witness']=root
-    q['pass']=q['pass'] and root['pass']
+    sleeves={v['bond']:shell_certificate(tree,v,parts)for v in tree['wire_seats']}
+    q['source_sleeves']=sleeves
+    q['pass']=q['pass'] and root['pass'] and all(v['pass']for v in sleeves.values())
     return q
 
 def audit(d,shapes):
@@ -178,4 +286,5 @@ def audit(d,shapes):
     return {'pass':bool(rows)and not missing,'diameter_mm':DIAMETER,'pitch_mm':PITCH,
         'root_embed_mm':EMBED,'results':rows,'failures':missing,
         'scope':'Geometric lower bound on a connected material path from substrate to each wall at the nominal CAD dimensions. The separate native shell check tests continuity of the bonded wall. Section stiffness, print orientation, actual minimum wall after finishing, defects and pull strength require tests.',
+        'source_sleeve':'Independently bound each complete outer disk in stock using axial intervals ≤0.01 mm and inflation by half the interval times (1 + outer radius / curvature radius) plus 1e−7 mm. Check exact same-section concentric bore coverage. Adjacent arcs that span less than half a turn and share their tangent plane within 1e−10 occupy opposite half spaces. Bound distance to other bores using spherical caps and, when necessary, polar cells. Spatial inflation for these cells sums the half intervals in the axial, radial and angular coordinates multiplied by 1 + outer radius / curvature radius, 1 and outer radius. End planes provide further exclusion for finite sweeps under half a turn. This source check accompanies the native volume and physical contact tests.',
         'method':'Centers on a grid remain inside the stock boxes and outside tubes around the finite bore centerlines. Each accepted center carries a ball of radius sqrt((diameter/2)² + (pitch/2)²). The union of adjacent accepted balls contains a swept core with the required diameter. Virtual transition boxes lie wholly in the union across block seams. Search face-neighbor routes to the mid-wall radius of each eye, with an endpoint ball of diameter 0.50 mm no further than half a grid pitch from the last grid center. Candidate ring points lie within ±0.20 mm along the centerline from the bonded midpoint. Neighboring bores are excluded along their exact straight or circular paths, with spherical end caps as a conservative reserve. An explicit native cylinder at the root spans the last grid plane to 0.50 mm inside the parent base. A failed search can also reflect finite grid resolution. This is a design criterion for prototype coupons. It gives no printer accuracy or material modulus.'}

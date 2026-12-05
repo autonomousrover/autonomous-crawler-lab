@@ -111,7 +111,7 @@ def guide_errors(plan,parts,shapes):
             except (IndexError,KeyError,TypeError,ValueError):
                 errors.append(dict(error='missing_bore_reference',id=key,wire=wire,section=section))
                 continue
-            bores[key].append(dict(wire=wire,section=section,extent=extent,diameter_mm=diameter,path=path))
+            bores[key].append(dict(wire=wire,section=section,extent=extent,diameter_mm=diameter,path=path,source_segment=parts[wire]['path'][section]))
     seen=set()
     def ordered(seq):return sorted(seq,key=lambda e:e['bond'])
     for parent,p in parts.items():

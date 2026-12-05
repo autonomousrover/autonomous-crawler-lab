@@ -101,7 +101,7 @@ class IntegratedGuidePopulation(unittest.TestCase):
         plan=pop.read(ROOT/pop.GUIDES)
         tree=next(v for parent in parts.values() for v in parent.get('integral_guides',[]) if any(b['extent'] for b in v['bores']))
         bore=next(b for b in tree['bores'] if b['extent'])
-        for key in ('extent','path','wire','diameter_mm','section'):
+        for key in ('extent','path','wire','diameter_mm','section','source_segment'):
             with self.subTest(key=key):
                 old=bore.pop(key)
                 self.assertTrue(pop.guide_errors(plan,parts,parts))

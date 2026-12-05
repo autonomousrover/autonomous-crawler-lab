@@ -13,7 +13,7 @@ def fixture():
     parts={'wire':dict(path=path,od_mm=1.6),'tack':dict(od_mm=1.76)}
     root=dict(low=[-2,-2,0],high=[2,2,20],axis=2,sign=-1,id='R',base='base')
     seat=dict(wire='wire',at=3.,bond='tack')
-    tree=dict(id='R',anchor='base',blocks=[root],bores=[dict(path=path,diameter_mm=1.76)],wire_seats=[seat])
+    tree=dict(id='R',anchor='base',blocks=[root],bores=[dict(path=path,diameter_mm=1.76,wire='wire',section=0,source_segment=path[0],extent=[])],wire_seats=[seat])
     return tree,parts
 
 @unittest.skipUnless(SCI,'Pinned numerical tools required')
@@ -87,3 +87,45 @@ class Ligament(unittest.TestCase):
         self.assertTrue(outcome['pass'])
         self.assertGreaterEqual(outcome['sites']['tack']['root_mm'][0],.35)
         self.assertGreater(outcome['root_witness']['roots'][0]['tested'],1)
+
+@unittest.skipUnless(SCI,'Pinned numerical tools required')
+class SleeveCertificate(unittest.TestCase):
+    def test_large_radius_feature_and_thin_slot(self):
+        import math
+        tree,p=fixture()
+        R=5155.
+        path=[[[ -3.,0.,15.],[1.,0.,0.],[-3+R*math.sin(6/R),2*R*math.sin(3/R)**2,15.]]]
+        p['wire']['path']=path
+        tree['bores'][0].update(wire='wire',section=0,path=path,extent=[],source_segment=path[0])
+        seat=tree['wire_seats'][0]
+        result=lg.shell_certificate(tree,seat,p)
+        self.assertTrue(result['pass'],result)
+        # Poke a narrow bore through the sleeve, away from the central section.
+        section=[[-.47,1.21,14.5],[0,0,1],[-.47,1.21,16.5]]
+        tree['bores'].append(dict(wire='other',section=0,path=[section],source_segment=section,diameter_mm=.10))
+        self.assertFalse(lg.shell_certificate(tree,seat,p)['pass'])
+
+    def test_missing_or_oversized_local_bore_fails(self):
+        tree,p=fixture();seat=tree['wire_seats'][0]
+        self.assertTrue(lg.shell_certificate(tree,seat,p)['pass'])
+        tree['bores'][0]['diameter_mm']+=.01
+        self.assertFalse(lg.shell_certificate(tree,seat,p)['pass'])
+        tree['bores']=[]
+        self.assertFalse(lg.shell_certificate(tree,seat,p)['pass'])
+
+    def test_undersized_stock_fails(self):
+        tree,p=fixture()
+        tree['blocks'][0]['high'][1]=1.35
+        self.assertFalse(lg.shell_certificate(tree,tree['wire_seats'][0],p)['pass'])
+
+    def test_all_individual_source_sleeves(self):
+        from experiments import mechanical_r2_study as st
+        from pathlib import Path
+        d=st.design(Path(__file__).resolve().parents[1])
+        bad={}
+        for tree in d['routing']['retention']['trees'].values():
+            for seat in tree['wire_seats']:
+                result=lg.shell_certificate(tree,seat,d['instances'])
+                if not result['pass']:bad[seat['bond']]=result
+        self.maxDiff=None
+        self.assertFalse(bad,bad)

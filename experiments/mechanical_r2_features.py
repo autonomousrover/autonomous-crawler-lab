@@ -30,11 +30,16 @@ def features(rec):
         rows.append(dict(id='P.Y'+str(i),operation='bore',kind='cylinder',
                          axis_mm=[x,z],axis_direction='Y',diameter_mm=d,xyz_mm=[x-d/2,y-l/2,z-d/2],size_mm=[d,l,d]))
     def relative(p):return [q-o for q,o in zip(p,rec['xyz'])]
-    def centerline(op,key,path,diam,inner=None,**trace):
+    def centerline(op,key,path,diam,inner=None,canonical=None,**trace):
         from experiments.mechanical_r2_routing import arc
         for i,seg in enumerate(path,1):
             a,t,b=seg
             c=arc(seg)
+            if canonical and 'source_segment' in canonical:
+                parent=arc(canonical['source_segment'])
+                c['radius_mm']=parent['radius_mm']
+                span=canonical.get('extent')
+                c['length_mm']=span[1]-span[0]if span else parent['length_mm']
             rows.append(dict(id=key+'.'+str(i),operation=op,kind='tube sweep',
                              diameter_mm=diam,inner_diameter_mm=inner,
                              xyz_mm=relative(a),end_mm=relative(b),tangent=t,
@@ -45,7 +50,7 @@ def features(rec):
                              xyz_mm=relative(block['low']),size_mm=[b-a for a,b in zip(block['low'],block['high'])]))
         for i,bore in enumerate(tree.get('bores',[]),1):
             centerline('bore of '+tree['id'],tree['id']+'.B'+str(i),bore['path'],bore['diameter_mm'],
-                       wire=bore.get('wire'),section=bore.get('section'),extent_mm=bore.get('extent'))
+                       canonical=bore,wire=bore.get('wire'),section=bore.get('section'),extent_mm=bore.get('extent'))
     if rec['kind']=='tack':
         centerline('deposit','P.T',rec['path'],rec['od_mm'],rec['inner_mm'],wire=rec.get('wire'))
     return dict(datum_xyz_mm=rec['xyz'],base=rows[0],features=rows[1:],

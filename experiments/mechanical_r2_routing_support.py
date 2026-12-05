@@ -105,7 +105,7 @@ def prepare(root,d):
         for k,i,delta,*extent in cfg.get('bores',{}).get(t,[]):
             path=[ins[k]['path'][i]]
             rec['bores'].append(dict(wire=k,section=i,diameter_mm=ins[k]['od_mm']+2*delta,
-                                     path=r.subpath(path,*extent) if extent else path,extent=extent))
+                                     path=r.subpath(path,*extent) if extent else path,extent=extent,source_segment=path[0]))
         trees[t]=rec
         ins[base].setdefault('integral_guides',[]).append(rec)
     kit=8*28.349523125
@@ -560,32 +560,145 @@ def integrated(base,posts):
     if base.color:core.color=base.color
     return core
 
-def missing_volume(parts,material):
-    volume=0.
-    for part in parts:
-        cut=part.cut(material)
-        volume+=sum(abs(float(v.volume))for v in cut.solids()) if cut is not None else 0.
-    return volume
+VOLUME_TOL=1e-7
+ZERO=(0.,0.,0.)
 
-def section_retained(post,wire,at):
-    """Continuous material immediately outside the full length and circumference."""
-    path=r.subpath(wire['path'],at-LENGTH/2,at+LENGTH/2)
+def interval_parts(path,start,stop):
+    """Split at parent segment boundaries without reconstructing a short arc."""
+    if not math.isfinite(start) or not math.isfinite(stop) or start<0 or stop<=start:
+        raise ValueError('Invalid interval')
+    origin=0.
+    intervals=[]
+    for v in map(arc,path):
+        length=v['length_mm']
+        a,b=max(start-origin,0.),min(stop-origin,length)
+        if b-a>1e-10:intervals.append((v,a,b))
+        origin+=length
+    if stop>origin+1e-10 or not intervals:raise ValueError('Interval exceeds parent')
+    return intervals
+
+def interval_solid(v,start,stop,od,inner=0.,offset=ZERO):
+    """Keep radius, axis and initial profile of the physical source segment."""
+    import build123d as b
+    positive(stop-start,od)
+    if not (0<=start<stop<=v['length_mm']+1e-8 and 0<=inner<od):
+        raise ValueError('Invalid solid interval')
+    a=r.sub(v['a'],offset)
+    radius=v['radius_mm']
+    if radius is None:
+        return r.segment_solid(dict(v,a=r.add(a,r.scale(v['t'],start)),
+                                     b=r.add(a,r.scale(v['t'],stop))),od,inner)
+    partial=r.segment_solid(dict(v,a=a,length_mm=stop-start),od,inner)
+    if start==0:return partial
+    center=r.add(a,r.scale(v['n'],radius))
+    axis=b.Axis(tuple(center),tuple(r.cross(v['t'],v['n'])))
+    return partial.rotate(axis,math.degrees(start/radius))
+
+def bore_solid(row,offset=ZERO):
+    source=arc(row['source_segment'])
+    start,stop=row['extent'] or (0.,source['length_mm'])
+    return interval_solid(source,start,stop,row['diameter_mm'],offset=offset)
+
+def band_parts(wire,at):return interval_parts(wire['path'],at-LENGTH/2,at+LENGTH/2)
+
+def tack_solid(wire,at,offset=ZERO):
+    import build123d as b
+    od=wire['od_mm']
+    parts=[interval_solid(*v,od+2*EYE,od,offset)for v in band_parts(wire,at)]
+    solid=parts[0].fuse(*parts[1:])if len(parts)>1 else parts[0]
+    if len(solid.solids())!=1 or not solid.solids()[0].is_valid:raise ValueError('Invalid tack')
+    part=solid.solids()[0]
+    part.color=b.Color(.13,.18,.25)
+    return part
+
+def annular_deficit(outer,inner,outer_common,inner_common):
+    # For nested I ⊂ O, (O ∖ I) ∩ P has measure |O ∩ P| − |I ∩ P|.
+    positive(outer,inner,outer-inner)
+    if not (math.isfinite(outer_common) and math.isfinite(inner_common)
+            and 0<=outer_common<=outer+VOLUME_TOL and 0<=inner_common<=inner+VOLUME_TOL
+            and inner_common<=outer_common+VOLUME_TOL):
+        raise ValueError('Invalid or nonmonotone common volumes')
+    deficit=(outer-inner)-(outer_common-inner_common)
+    if deficit < -VOLUME_TOL or deficit>outer-inner+VOLUME_TOL:
+        raise ValueError('Common annulus exceeds analytical volume')
+    return max(0.,deficit)
+
+def checked_volume(wrapped):
+    from OCP.BRepCheck import BRepCheck_Analyzer
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+    from OCP.TopAbs import TopAbs_SOLID
+    from OCP.TopExp import TopExp_Explorer
+    if wrapped.IsNull()or not BRepCheck_Analyzer(wrapped).IsValid():
+        raise ValueError('Invalid native volume operand or result')
+    explorer=TopExp_Explorer(wrapped,TopAbs_SOLID)
+    result=0.
+    while explorer.More():
+        p=GProp_GProps()
+        BRepGProp.VolumeProperties_s(explorer.Current(),p,1e-11,True,False)
+        v=p.Mass()
+        positive(v)
+        result+=v
+        explorer.Next()
+    return result
+
+def boolean_volume(a,b,operation):
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Common,BRepAlgoAPI_Cut
+    algo=BRepAlgoAPI_Common if operation=='common' else BRepAlgoAPI_Cut
+    op=algo(a.wrapped,b.wrapped)
+    if not op.IsDone():raise ValueError('Native '+operation+' did not complete')
+    return checked_volume(op.Shape())
+
+def nested_coverage(material,wire,at,inner,outer,offset=ZERO,direct=False):
+    """Filled sweeps avoid coincident inner faces in the decisive outer common."""
+    if not material.is_valid:raise ValueError('Invalid coverage material')
+    expected=math.pi*LENGTH*(outer**2-inner**2)/4
+    retained=hole=missing=prior=total=0.
+    errors=[];diagnostics=[]
+    for v,a,b in band_parts(wire,at):
+        O=interval_solid(v,a,b,outer,offset=offset)
+        I=interval_solid(v,a,b,inner,offset=offset)
+        vo,vi=(math.pi*(b-a)*x*x/4 for x in (outer,inner))
+        total+=vo-vi
+        co=ci=None
+        try:
+            if v['radius_mm'] is not None and v['radius_mm']<=outer/2:
+                raise ValueError('Invalid tube curvature')
+            # The identical centerline, profile frame, and angle imply I ⊂ O.
+            if abs(checked_volume(O.wrapped)-vo)>VOLUME_TOL or abs(checked_volume(I.wrapped)-vi)>VOLUME_TOL:
+                raise ValueError('Native filled sweep differs from analytic volume')
+            co=boolean_volume(O,material,'common')
+            ci=boolean_volume(I,material,'common')
+            missing+=annular_deficit(vo,vi,co,ci)
+            retained+=co;hole+=ci
+        except Exception as exc:
+            errors.append(dict(reason=str(exc),start_mm=a,stop_mm=b,outer=vo,inner=vi,outer_common=co,inner_common=ci))
+        if direct:
+            try:
+                shell=interval_solid(v,a,b,outer,inner,offset)
+                prior+=boolean_volume(shell,material,'cut')
+            except Exception as exc:diagnostics.append(str(exc))
+    if abs(total-expected)>VOLUME_TOL:errors.append(dict(reason='Incomplete length'))
+    result={'pass':not errors and missing<=VOLUME_TOL, 'errors':errors,
+            'missing_mm3':None if errors else missing, 'expected_mm3':expected,
+            'outer_common_mm3':retained,'inner_common_mm3':hole,'length_mm':LENGTH,
+            'thickness_mm':(outer-inner)/2,'volume_tolerance_mm3':VOLUME_TOL,
+            'method':'Filled nested sweeps with shared source radius, axis and interval. Gate validity, analytic volumes, bounds and monotonicity. Sum positive deficits across each segment.'}
+    if direct:
+        result.update(direct_cut_mm3=None if diagnostics else prior,direct_diagnostic_errors=diagnostics,
+                      direct_agrees=not (diagnostics or errors) and abs(prior-missing)<=VOLUME_TOL)
+    return result
+
+def section_retained(post,wire,at,offset=ZERO):
     inner=wire['od_mm']+2*EYE
-    thickness=WALL
-    shell=[r.segment_solid(v,inner+2*thickness,inner) for v in map(arc,path)]
-    missing=missing_volume(shell,post)
-    return {'pass':missing<=1e-7,'missing_mm3':missing,'length_mm':LENGTH,'thickness_mm':thickness,
-            'volume_tolerance_mm3':1e-7}
+    return nested_coverage(post,wire,at,inner,inner+2*WALL,offset,direct=True)
 
 def band_engaged(band,wire,at):
-    path=r.subpath(wire['path'],at-LENGTH/2,at+LENGTH/2)
-    required=[r.segment_solid(v,wire['od_mm']+2*EYE,wire['od_mm'])for v in map(arc,path)]
-    return missing_volume(required,band)<=1e-7 and abs(band.volume-sum(v.volume for v in required))<=1e-7
+    v=nested_coverage(band,wire,at,wire['od_mm'],wire['od_mm']+2*EYE)
+    return v['pass'] and abs(checked_volume(band.wrapped)-v['expected_mm3'])<=VOLUME_TOL
 
 def jacket_engaged(installed,wire,at):
-    path=r.subpath(wire['path'],at-LENGTH/2,at+LENGTH/2)
-    required=[r.segment_solid(v,wire['od_mm'],wire['od_mm']-.10)for v in map(arc,path)]
-    return missing_volume(required,installed)<=1e-7
+    return nested_coverage(installed,wire,at,wire['od_mm']-.10,wire['od_mm'])['pass']
 
 def bond_test(post,base,block):
     p=[(a+b)/2 for a,b in zip(block['low'],block['high'])]
@@ -611,7 +724,7 @@ def build(d):
         for row in rec['bores']:
             key=row['wire'],row['section'],row['diameter_mm'],*row['extent']
             if key not in compiled:
-                compiled[key]=r.segment_solid(arc(row['path'][0]),row['diameter_mm'])
+                compiled[key]=bore_solid(row)
             cutters.append(compiled[key])
         post=cast(rec['blocks'],cutters)
         volume=sum(math.prod(r.sub(q['high'],q['low'])) for q in rec['blocks'])
@@ -627,11 +740,9 @@ def build(d):
         p.retention_base=base;p.retention_ribs=ribs
         pieces[name]=p
         volume+=p.volume-base.volume
-    for k in h['bonds']:
-        shape=r.tube(ins[k]);solid=shape.solids()
-        if len(solid)>1:solid=solid[0].fuse(*solid[1:]).solids()
-        if len(solid)!=1:raise ValueError('Disconnected tack '+k)
-        pieces[k]=solid[0];pieces[k].color=shape.color
+    for rec in h['trees'].values():
+        for seat in rec['wire_seats']:
+            pieces[seat['bond']]=tack_solid(ins[seat['wire']],seat['at'])
     pieces['frame/deck-1'].native_construction=dict(eyes=witnesses,retained_volume_fraction=fractions,bore_sections=cuts,added_petg_volume_mm3=volume,
         added_petg_mass_g=volume*1.27/1000,tack_volume_mm3=sum(pieces[k].volume for k in h['bonds']))
     return pieces
@@ -878,8 +989,7 @@ def isolated_parent_fixture(parent):
         for b in x['bores']:
             key=b['wire'],b['section'],b['diameter_mm'],tuple(b['path'][0][0]),tuple(b['path'][0][2])
             if key not in cache:
-                a,t,z=b['path'][0]
-                cache[key]=r.segment_solid(arc([shift(a),t,shift(z)]),b['diameter_mm'])
+                cache[key]=bore_solid(b,delta)
             cuts.append(cache[key])
         posts[x['id']]=cast(blocks,cuts)
     shape=integrated(base,list(posts.values()))
