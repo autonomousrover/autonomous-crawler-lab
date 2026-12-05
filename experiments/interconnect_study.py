@@ -6,17 +6,16 @@ from collections import Counter,defaultdict
 from decimal import Decimal
 from pathlib import Path
 
-from .interconnect_carrier import HEADERS,ROOT,SCHEDULE
+from .interconnect_carrier import CAD,HEADERS,ROOT,SCHEDULE,MATERIAL_ID
 from .interconnect_data import validate_model,variant_components
 from .interconnect_economics import variant_report,procurement_order
 
 KEYS=('low','nominal','high')
 CONFIG=ROOT/'configs/interconnect'
 SOURCES=ROOT/'research/sources/interconnect-2026-12-04'
-FAB='JUNCTION-046-94X66'
+FAB=MATERIAL_ID
 SOLDER='SAC305-JOINT-EQUIVALENT'
-SCREWS='ISO4762-M2.5x8-A2'
-STANDOFFS='M2.5-6MM-NYLON-FF'
+MOUNT=CAD/'junction-mount.json'
 
 
 def read(path):
@@ -103,13 +102,41 @@ def offer(mpn,prices,lot,note):
                 minimum_displayed_price_quantity=lot)
 
 
+def mount_stack(board_mm,tray_mm,screw_mm,body_mm,thread_depth_mm):
+    board=screw_mm-board_mm
+    tray=screw_mm-tray_mm
+    if min(board,tray)<2.5:
+        raise ValueError('insufficient nominal engagement, minimum study target one M2.5 diameter')
+    if thread_depth_mm-max(board,tray)<.5:
+        raise ValueError('insufficient clearance to the threaded end')
+    if body_mm-board-tray<.5:
+        raise ValueError('opposing screw tips cannot clear')
+    return dict(board_engagement_mm=round(board,3),tray_engagement_mm=round(tray,3),
+                board_end_clearance_mm=round(thread_depth_mm-board,3),tray_end_clearance_mm=round(thread_depth_mm-tray,3),
+                opposing_tip_gap_mm=round(body_mm-board-tray,3))
+
+
+def mounting_inputs(b):
+    mount=read(MOUNT)
+    tray_spec=read(ROOT/mount['mounting']['tray_protocol'])
+    tray=next(c['tray_mm'] for c in tray_spec['cases'] if c['id']==tray_spec['physics_payload_case'])
+    screw=mount['screw']
+    stud=mount['standoff']
+    stack=mount_stack(b['thickness_mm'],tray,screw['length_mm'],stud['length_mm'],stud['thread_depth_each_end_mm'])
+    return mount,dict(**stack,board_grip_mm=b['thickness_mm'],tray_grip_mm=tray,
+                      screw_length_mm=screw['length_mm'],standoff_length_mm=stud['length_mm'],
+                      threaded_depth_each_end_mm=stud['thread_depth_each_end_mm'],count=mount['mounting']['count'],
+                      basis=mount['mounting']['stack'],sources=[screw['source'],stud['drawing'],mount['mounting']['tray_protocol']])
+
+
 def final_inputs(b):
     model=source_model()
     coverage=validate_model(model,read(CONFIG/'requirements.json'))
     market=read(CONFIG/'market.json')
     for p in model['components']:
         if p['reference']=='MECH15':
-            p.update(mpn=FAB,value='046 routed 94 x 66 mm passive junction',fabrication_batch=3)
+            p.update(mpn=FAB,value='046 routed 94 x 66 mm passive junction',fabrication_batch=3,
+                     source='pcb/interconnect/carrier/rover-junction.kicad_pcb; junction-stackup.sexp; native drilled and copper polygon areas; https://docs.oshpark.com/services/two-layer/')
             p['mass_g']=dict(**board_mass(b),source_kind='calculation',rationale='Native drilled area, 1.51 mm FR4 core, routed copper polygons and barrel perimeter; density/foil/plating and mask tolerance scenarios.')
             p['cost']=dict(source_kind='calculation',rationale='OSH Park standard two-layer $5/in² for three; finished outline area. No delivery or assembly quote.')
     observed=next(x for x in market['fabricator_observations'] if x['vendor']=='OSH Park')
@@ -125,10 +152,22 @@ def final_inputs(b):
                 assembly='physical-interconnect',kind='consumable',value='Cable and junction solder deposit equivalents',pins={},
                 cost=dict(source_kind='design_assumption',rationale=note),mass_g=dict(source_kind='design_assumption',
                 rationale='160 equivalent common field-wire deposits (budget), plus actual 96 junction joints on carrier; 0.025/0.05/0.10 g retained metal per deposit.',**span(.025,.05,.10))))
-    for base,ref,qty in [('MECH6','FIX046A',8),('MECH7','FIX046B',4)]:
-        source=next(x for x in model['components'] if x['reference']==base)
-        model['components'].append(dict(source,reference=ref,variants=['carrier'],quantity=qty,
-              value='Four junction standoffs with a screw at each end' if qty==8 else 'Four junction mounting standoffs'))
+    mount,stack=mounting_inputs(b)
+    for role,ref,qty in [('screw','FIX046A',stack['count']*mount['mounting']['screws_each']),('standoff','FIX046B',stack['count'])]:
+        item=mount[role]
+        multiple=item['multiple']
+        mpn=item['mpn']
+        source=item.get('drawing',item['source'])
+        market['items'][mpn]=dict(mpn=mpn,prices=item['prices'],order_multiple=multiple,
+            minimum_order=multiple if item['minimum_verified'] else None,minimum_order_verified=item['minimum_verified'],
+            minimum_displayed_price_quantity=multiple,package='200-piece selling multiple' if multiple>1 else 'bulk, individual pieces',
+            order_multiple_basis=dict(source_kind='distributor_observation',source=item['source']),
+            source_kind='distributor_observation',observed_date=mount['observed_date'],source=item['source'],
+            seller_sku=item['seller_sku'],stock_observed=item['stock'],source_note=item['order_note'])
+        model['components'].append(dict(reference=ref,mpn=mpn,quantity=qty,variants=['carrier'],pins={},
+            value=item['description'],assembly='physical-interconnect',kind='fastener',
+            source=source+' | pcb/interconnect/carrier/junction-mount.json',mass_g=dict(item['mass_g'],basis_sources=[source]),
+            cost=dict(source_kind='distributor_observation',source=item['source'])))
     return model,market,coverage
 
 
@@ -238,6 +277,7 @@ def produce(b,out):
     with (SCHEDULE/'mating-schedule.csv').open() as f:
         junction_rows=[r for r in csv.DictReader(f) if r['board_land'].startswith('MECH15.')]
     summary['trace_screen']=trace_screen(b,junction_rows)
+    _,summary['junction_mount']=mounting_inputs(b)
     reports={}
     for variant in ('harness','carrier'):
         folder=out/variant
@@ -338,6 +378,7 @@ def decision_note(s,out):
     for n,x in s['paired_carrier_minus_harness'].items():
         lines.append(f"| {n} | {x['shared_matched_procurement_usd']:,.2f} | {amounts(x['outlay_usd'])} | {amounts(x['consumed_usd'])} | {amounts(x['installed_mass_g'])} |")
     lines+=['','Shared chassis, enclosure, electronics, installed raw-pack connector and identical unit assumptions cancel before propagating the differential ranges. The board adds laminate, copper, mask, solder and four standoffs with eight screws. It saves 880 mm of AWG24 wire. The wire-to-wire harness has lower installed mass throughout the paired interval.','',
+            'The mounting stack uses one 6 mm M2.5 screw through the 1.6 mm board and another through the 2.0 mm tray, seating into a 12 mm female/female brass standoff tapped 6 mm at each end. Nominal engagements are 4.4 mm and 4.0 mm, end-depth margins 1.6 mm and 2.0 mm, and the opposing tips clear by 3.6 mm. Four mounting points use eight screws and four standoffs. The selected screw listing sells in multiples of 200; that purchase quantity is separate from installed mass. Confirm tray holes, vertical fit and retention in hardware.','',
             '## Bare-board vendor sensitivity','',
             '| Vendor | Fleet | Boards purchased | Board outlay USD | Whole carrier material USD | Carrier minus harness USD |',
             '|---|---:|---:|---:|---:|---:|']

@@ -1,0 +1,28 @@
+{
+  "observed_date": "2026-12-04",
+  "screw": {
+    "mpn": "1422103", "seller_sku": "B2.5X6/BN610",
+    "description": "Bossard BN 610 ISO 4762 A2 stainless M2.5 x 6 mm socket head",
+    "source": "https://www.tme.com/us/en-us/details/b2.5x6_bn610/bolts/bossard/1422103/",
+    "length_mm": 6, "head_diameter_mm": 4.5, "pitch_mm": 0.45,
+    "prices": {"200": 0.06, "600": 0.05, "1000": 0.04}, "multiple": 200,
+    "stock": 15600, "minimum_verified": true,
+    "order_note": "Seller shows USD price breaks and a mandatory 200-piece multiplicity. Displayed gross weight is 0.4 g per piece, not a measured installed mass. Cached listing age 10 months; no stock reservation.",
+    "mass_g": {"low": 0.32, "nominal": 0.4, "high": 0.48, "source_kind": "design_assumption", "rationale": "Use the distributor's 0.4 g gross-weight field as a proxy for installed A2 screw mass, with 20 percent sensitivity; no physical weight obtained."}
+  },
+  "standoff": {
+    "mpn": "970120144", "seller_sku": "732-970120144-ND",
+    "description": "Würth WA-SBRII nickel-plated brass M2.5 female/female, 12 mm long, 4 mm across flats",
+    "source": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970120144/9488554",
+    "drawing": "https://www.we-online.com/components/products/datasheet/970xx0xx4_Customer.pdf#page=2",
+    "length_mm": 12, "thread_depth_each_end_mm": 6, "across_flats_mm": 4,
+    "prices": {"1": 0.86, "10": 0.806, "50": 0.705, "100": 0.6185, "500": 0.5757, "3000": 0.5472},
+    "multiple": 1, "stock": 546, "minimum_verified": false,
+    "order_note": "DigiKey bulk USD listing, quantity-one displayed. Checked cached listing, age two months. No checkout, thermal rating or stock reservation.",
+    "mass_g": {"low": 0.88, "nominal": 1.02, "high": 1.18, "source_kind": "calculation", "rationale": "4 mm across-flats brass hex by 12 mm: hex outer area 13.856 mm². Approximate threaded bore by 2.25 mm effective diameter over 12 mm and brass at 8.6 g/cm³ gives 1.02 g. 0.88–1.18 g engineering range covers groove geometry, chamfer, plating and tolerance. Manufacturer drawing does not report mass."}
+  },
+  "mounting": {
+    "count": 4, "screws_each": 2, "tray_protocol": "configs/solar/revision-cad-protocol.json",
+    "stack": "One screw head seats directly against the 1.6 mm PCB, the opposing head against the modeled 2 mm tray. No washers. Each 12 mm brass body accepts M2.5 screws to a drawing depth of 6 mm at each end. Nominal tray needs four aligned clearance holes. Torque, vibration, tray strength, vertical space and enclosure fit require hardware verification."
+  }
+}

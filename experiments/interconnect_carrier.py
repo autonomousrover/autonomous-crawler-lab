@@ -9,6 +9,7 @@ from . import interconnect_schematic as sch
 ROOT = Path(__file__).resolve().parents[1]
 CAD = ROOT / 'pcb/interconnect/carrier'
 NAME = 'rover-junction'
+MATERIAL_ID = 'JUNCTION-046-94X66'
 HEADERS = [f'J{i}' for i in range(1502, 1539, 3)]
 HOLES = [[3, 20], [91, 20], [3, 46], [91, 46]]
 FACES = {ref: 'north' if i < 7 else 'south' for i, ref in enumerate(HEADERS)}
@@ -21,6 +22,8 @@ def junction_parts():
                 (p['mpn']=='0430450400' or p['footprint']=='Rover:Carrier_Wire_Lands_044')}
     if set(selected) != {*HEADERS,'MECH15'}:
         raise ValueError('Reviewed junction population changed')
+    selected['MECH15']['library_mpn']=selected['MECH15']['mpn']
+    selected['MECH15']['mpn']=MATERIAL_ID
     selected['MECH15']['value']='046 junction PCB / 94 x 66 mm / rear wire lands'
     return [selected[r] for r in [*HEADERS,'MECH15']]
 
@@ -60,15 +63,31 @@ def verify(board,pins):
             raise ValueError(check)
 
 
+def check_assembly(bom,placement,board_material,schematic_material,ordered_material):
+    if {board_material,schematic_material,ordered_material}!={MATERIAL_ID}:
+        raise ValueError('bare board material identity differs across native CAD and procurement')
+    if sorted(r['Ref'] for r in placement)!=sorted(HEADERS):
+        raise ValueError('placement must contain exactly the 13 physical headers')
+    if sorted((r['Reference'],r['MPN'],r['Quantity']) for r in bom)!=sorted((ref,'0430450400','1') for ref in HEADERS):
+        raise ValueError('assembly BOM must contain exactly one of each of the 13 physical headers')
+
+
 def write_schematic():
     parts=junction_parts()
     expected_contacts(parts)
     root_id=sch.uid(NAME,'root')
-    libs={sch.symbol_id(p):sch.symbol(p) for p in parts}
+    # The 044 wire-land library symbol defines the pin geometry. Its instance has
+    # the current bare-board MPN and is excluded from the components-to-place BOM.
+    geometry=[dict(p,mpn=p.get('library_mpn',p['mpn'])) for p in parts]
+    libs={sch.symbol_id(p):sch.symbol(p) for p in geometry}
     lines=sch.header('046 / Passive low-current junction',root_id,libs.values())
     for i,p in enumerate(parts):
         col,row=divmod(i,5)
-        lines.extend(sch.draw_part(p,86+col*181,30+row*60,NAME,'/'+root_id,{}))
+        drawing=sch.draw_part(geometry[i],86+col*181,30+row*60,NAME,'/'+root_id,{})
+        if p['reference']=='MECH15':
+            drawing=[line.replace('(in_bom yes)','(in_bom no)').replace(
+                 '(property "MPN" "'+p['library_mpn']+'"','(property "MPN" "'+p['mpn']+'"') for line in drawing]
+        lines.extend(drawing)
     lines.extend(['(sheet_instances (path "/" (page "1"))) ',')'])
     (CAD/(NAME+'.kicad_sch')).write_text('\n'.join(lines).replace('(rev "044")','(rev "046")')+'\n')
     project={'meta':{'filename':NAME+'.kicad_pro','version':1},

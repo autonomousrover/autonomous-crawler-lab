@@ -9,9 +9,10 @@ import shutil
 import subprocess
 import sys
 import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .interconnect_carrier import CAD,ROOT,NAME,HEADERS,SCHEDULE,expected_contacts,junction_parts,verify
+from .interconnect_carrier import CAD,ROOT,NAME,HEADERS,SCHEDULE,expected_contacts,junction_parts,verify,check_assembly
 from .interconnect_carrier_route import sha,stamp
 from .interconnect_schematic_run import compare_xml
 from .interconnect_study import read,save,produce,tabulate,decision_note,CONFIG,SOURCES
@@ -92,7 +93,7 @@ def run(out):
     args=[]
     project_files=[CAD/(NAME+'.'+ext) for ext in ['kicad_pcb','kicad_sch','kicad_pro']]
     sourcefiles=[*CONFIG.glob('*.json'),*ROOT.glob('experiments/interconnect_*.py'),
-                 ROOT/'tests/test_interconnect_carrier.py',*project_files,CAD/'junction-stackup.sexp',
+                 ROOT/'tests/test_interconnect_carrier.py',*project_files,CAD/'junction-stackup.sexp',CAD/'junction-mount.json',ROOT/'configs/solar/revision-cad-protocol.json',
                  CAD/'fp-lib-table',CAD/'sym-lib-table',CAD.parent/'Rover.kicad_sym',
                  *CAD.parent.glob('Rover.pretty/*.kicad_mod'),SOURCES/'large-junction-observations.json',
                  ROOT/'configs/solar/revision-inventory.csv',ROOT/'results/junction-carrier/routing-03/manifest.json',
@@ -143,12 +144,19 @@ def run(out):
         save(review/'fabrication-validation.json',artifacts)
         with (review/'placement.csv').open() as f:
             placement=list(csv.DictReader(f))
-        if not set(HEADERS)<=set(r['Ref'] for r in placement): raise ValueError('missing header placement')
-        native_refs=set(p['reference'] for p in parts)
         with (review/'junction-bom.csv').open() as f:
-            if set(r['Reference'] for r in csv.DictReader(f))!=native_refs: raise ValueError('assembly BOM population')
+            assembly_bom=list(csv.DictReader(f))
         if not (review/'drilled-board.step').read_text().rstrip().endswith('END-ISO-10303-21;'): raise ValueError('incomplete STEP')
         summary=produce(board,out)
+        board_id=board['board_material_mpn']
+        sch_id=ET.parse(review/'netlist.xml').findtext("./components/comp[@ref='MECH15']/fields/field[@name='MPN']")
+        procurement=read(out/'carrier/order-1.json')
+        installed=procurement['installed_mass']['items']['MECH15']['mpn']
+        ordered=procurement['procurement']['items'][installed]['mpn']
+        check_assembly(assembly_bom,placement,board_id,sch_id,ordered)
+        save(review/'assembly-reconciliation.json',dict(board_id=board_id,schematic_id=sch_id,ordered_id=ordered,
+             bom_refs=[r['Reference'] for r in assembly_bom],placement_refs=[r['Ref'] for r in placement],
+             integral_land_count=sum(key.startswith('MECH15.') for key in board['pads']),mount=summary['junction_mount']))
         material_figure(out,summary)
         decision_note(summary,out)
         # Keep the review ZIP editable with the exact used footprint data, without a global library dependency.
@@ -170,7 +178,7 @@ def run(out):
 
 Source commit `{producer}`, KiCad 10.0.8. The fabrication folder contains seven X2 plots and separate plated/nonplated drill data. The board uses two 35 µm nominal copper layers, 1.6 mm stack, 94 × 66 mm finished outline, 2.7 mm mounting drills. The bottom legend has no drawn features. No paste stencil applies to these manually inserted through-hole parts. Confirm the offered finish and stack tolerances with the selected fabricator. No upload or order occurred.
 
-The 13 Molex 43045-0400 headers face outward at the north and south edges. Identify each noninterchangeable electrical function by its printed J reference; mechanically identical plugs can be cross-mated. Pin one uses the stock keyed drawing, rear views mirror the mating face. Numbered wire lands follow groups of four, with 44 populated positions in total. The eight unused header cavities still require soldering their factory tails. The included assembly-top drawing shows actual body outlines and locating pegs. MECH15 is integral bare-board geometry, H1–H4 are drilled features, only the 13 headers are components to place. Confirm mating clearance, strain relief, standoffs and cable reach on hardware.
+The 13 Molex 43045-0400 headers face outward at the north and south edges. Identify each noninterchangeable electrical function by its printed J reference; mechanically identical plugs can be cross-mated. Pin one uses the stock keyed drawing, rear views mirror the mating face. Numbered wire lands follow groups of four, with 44 populated positions in total. The eight unused header cavities still require soldering their factory tails. The included assembly-top drawing shows actual body outlines and locating pegs. MECH15 is integral bare-board geometry, H1–H4 are drilled features, only the 13 headers are components to place. Four Würth 970120144 12 mm brass standoffs take eight Bossard 1422103 M2.5 × 6 mm screws. Each side provides 6 mm of thread depth. The 1.6 mm PCB side engages 4.4 mm, the 2 mm tray side 4.0 mm, and opposing tips clear by 3.6 mm. Confirm hole alignment, retention, enclosure height, mating clearance, strain relief and cable reach on hardware.
 
 The native source and vendored footprint subset reopen independently. The official KiCad model set pinned at 706ebf838bc436fbfd8ff19ad9da44e89574bc11 lacks the selected right-angle header body. No supplier STEP was available. The 3D render and board-only STEP omit these thirteen bodies deliberately. Use actual 2D fabrication outlines for their plan view. The manufacturer's 10.29 mm mated height is an external constraint, with no validated enclosure fit. No other 3D files are needed to reproduce this board-only STEP.
 

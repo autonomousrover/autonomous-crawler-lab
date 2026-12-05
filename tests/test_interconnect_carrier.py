@@ -99,7 +99,7 @@ def test_board_mass_responds_to_copper_and_holes():
 def test_full_fleet_buys_two_three_board_lots_but_installs_one_junction_per_rover():
     from experiments.interconnect_study import final_inputs,battery_swap,FAB
     from experiments.interconnect_economics import variant_report
-    board=dict(dimensions_mm=[94,66],drill_area_mm2=193,plated_perimeter_mm=319,copper_area_mm2=[381,489])
+    board=dict(dimensions_mm=[94,66],thickness_mm=1.6,drill_area_mm2=193,plated_perimeter_mm=319,copper_area_mm2=[381,489])
     m,market,coverage=final_inputs(board)
     report=variant_report(m,market,'carrier',5)
     assert coverage['required_assembly_count']==25 and coverage['required_interface_count']==89
@@ -142,3 +142,41 @@ def test_resistance_screen_exposes_combined_return_and_foil_cross_section():
     r=trace_screen(board,rows)['GND']
     assert r['summed_contact_allocations_a']==pytest.approx(.165)
     assert r['all_trace_length_resistance_ohm']==pytest.approx(.01724*.1/(.35*.035))
+
+
+@pytest.mark.parametrize('screw,body,depth,reason',[(8,6,6,'thread'),(8,10,8,'opposing'),(3,12,6,'engagement')])
+def test_mount_stack_rejects_bottoming_or_inadequate_engagement(screw,body,depth,reason):
+    from experiments.interconnect_study import mount_stack
+    with pytest.raises(ValueError,match=reason):
+        mount_stack(1.6,2.0,screw,body,depth)
+    assert mount_stack(1.6,2.0,6,12,6)=={
+        'board_engagement_mm':4.4,'tray_engagement_mm':4.0,
+        'board_end_clearance_mm':1.6,'tray_end_clearance_mm':2.0,'opposing_tip_gap_mm':3.6}
+
+
+@pytest.mark.parametrize('corrupt',['bom','placement','board_mpn','schematic_mpn','ordered_mpn','duplicate'])
+def test_assembly_feeds_and_procurement_identity_are_exact(corrupt):
+    from experiments.interconnect_carrier import HEADERS,check_assembly
+    expected='JUNCTION-046-94X66'
+    bom=[{'Reference':ref,'MPN':'0430450400','Quantity':'1'} for ref in HEADERS]
+    placement=[{'Ref':ref} for ref in HEADERS]
+    mpns=[expected]*3
+    check_assembly(bom,placement,*mpns)
+    if corrupt=='bom': bom.append({'Reference':'MECH15','MPN':expected,'Quantity':'1'})
+    elif corrupt=='placement': placement.append({'Ref':'MECH15'})
+    elif corrupt=='duplicate': placement.append(placement[0])
+    else: mpns[['board_mpn','schematic_mpn','ordered_mpn'].index(corrupt)]='CARRIER-044-DRAFT'
+    with pytest.raises(ValueError):
+        check_assembly(bom,placement,*mpns)
+
+
+def test_corrected_mount_parts_have_current_identity_source_and_order():
+    from experiments.interconnect_study import final_inputs
+    from experiments.interconnect_economics import variant_report
+    b={'dimensions_mm':[94,66],'thickness_mm':1.6,'drill_area_mm2':193,'plated_perimeter_mm':319,'copper_area_mm2':[381,489]}
+    m,market,_=final_inputs(b)
+    selected={p['reference']:p for p in m['components'] if p['reference'] in ('MECH15','FIX046A','FIX046B')}
+    assert [selected[r]['mpn'] for r in ('MECH15','FIX046A','FIX046B')]==['JUNCTION-046-94X66','1422103','970120144']
+    assert all('Molex' not in p['source'] for p in selected.values())
+    one=variant_report(m,market,'carrier',1)
+    assert (one['procurement']['items']['1422103']['purchased_quantity'],one['installed_mass']['items']['FIX046A']['installed_quantity'])==(200,8)

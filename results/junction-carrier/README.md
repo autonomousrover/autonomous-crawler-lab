@@ -13,7 +13,7 @@ The current release is [run 04](run-04/decision.md), produced by `a17ae183801a93
 
 All 96 electrical pad numbers and net names directly match the accepted 20-sheet system carrier XML, the standalone junction XML and the routed PCB, including eight intentional opens. KiCad 10.0.8 reported zero DRC violations, zero unconnected items and zero parity findings on both the original and independently packaged project. The seven X2 plots have positive copper/legend and negative mask polarity. The profile centerline is 94 × 66 mm. KiCad's job bounding box of 94.05 × 66.05 mm includes the 0.05 mm outline stroke. Stock connector tabs use 13 nonplated locating holes, four separate 2.7 mm drills accept M2.5 mounts, and the plated set has 52 header pins, 44 solder lands and 11 vias. The board-only STEP and native render omit the unavailable right-angle connector bodies. The footprint's 2D body and mating orientation remain available.
 
-The 3D render, assembly drawing and both copper-side plots were inspected visually. The result figure and separate actual capture have distinct provenance. The integration owner records the capture and publication in the stage notebook. The carrier does not establish electrical or whole-vehicle acceptance.
+The 3D render, assembly drawing and both copper-side plots were inspected visually. The scientific result figure and the KiCad ray render are available. The separate actual viewer screenshot, its hash and capture provenance are pending in Task 5. The carrier does not establish electrical or whole-vehicle acceptance.
 
 ## Retained attempt history
 

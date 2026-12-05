@@ -63,7 +63,10 @@ def make(out):
         else:
             x,y,a=12+(i-7)*14,56,180
         fp=footprint(p['footprint'],ref,sch.printed_value(p),x,y,a)
-        fp.SetAttributes(fp.GetAttributes() & ~k.FP_EXCLUDE_FROM_BOM)
+        if ref=='MECH15':
+            fp.SetAttributes(fp.GetAttributes() | k.FP_EXCLUDE_FROM_BOM | k.FP_EXCLUDE_FROM_POS_FILES)
+        else:
+            fp.SetAttributes(fp.GetAttributes() & ~k.FP_EXCLUDE_FROM_BOM)
         for name,value in [('MPN',p['mpn']),('Assembly',p['assembly'])]:
             field=k.PCB_FIELD(fp,k.FIELD_T_USER,name)
             field.SetText(value)
@@ -125,8 +128,11 @@ def inspect(board):
     faces={}
     pads={}
     pad_geo={}
+    material=None
     for fp in board.GetFootprints():
         ref=fp.GetReference()
+        if ref=='MECH15':
+            material=fp.GetFieldText('MPN')
         if ref in HEADERS:
             face='north' if fp.GetOrientationDegrees()==0 else 'south' if abs(fp.GetOrientationDegrees())==180 else 'side'
             faces[ref]=face
@@ -171,7 +177,7 @@ def inspect(board):
                 thickness_mm=k.ToMM(board.GetDesignSettings().GetBoardThickness()),layers=board.GetCopperLayerCount(),
                 copper_area_mm2=areas,drill_area_mm2=drill_area,plated_perimeter_mm=plated_mm,
                 widths_mm=sorted(widths),length_mm_by_layer=lengths,length_mm_by_net=bynet,via_drills_mm=vias,
-                pads=pads,pad_geometry=pad_geo,holes=holes,faces=faces,
+                board_material_mpn=material,pads=pads,pad_geometry=pad_geo,holes=holes,faces=faces,
                 clearance_mm=k.ToMM(board.GetAllNetClasses()['Default'].GetClearance()),
                 unconnected=board.GetConnectivity().GetUnconnectedCount(False))
 
