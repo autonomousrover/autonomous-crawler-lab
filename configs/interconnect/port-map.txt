@@ -3,16 +3,16 @@ J1101 C panel_positive
 J1101 S panel_return
 BT1 P pack_raw_positive
 BT1 N pack_raw_return
-BT1 B0 pack_tap_return
+BT1 N pack_tap_return
 BT1 B1 pack_tap_midpoint
-BT1 B2 pack_tap_upper
+BT1 P pack_tap_upper
 J1103 + pack_main_positive
 J1103 - pack_main_return
 J1104 + pack_main_input_positive
 J1104 - pack_main_input_return
-J1105 1 bms_tap_return
+U101 1 bms_tap_return
 J1105 2 bms_tap_midpoint
-J1105 3 bms_tap_upper
+R108 1 bms_tap_upper
 Q102 1 protected_pack_positive pack_charge_positive drive_protected_out
 R109 4 protected_pack_return pack_charge_return drive_power_return
 R109 2 pack_shunt_cell_kelvin
@@ -110,7 +110,7 @@ SW702 1 local_rearm_switch_out
 SW703 1 esp_reset_control
 SW701 11 stop_energy_in
 SW701 12 stop_energy_out
-SW701 22 stop_sense_out
+SW704 22 stop_sense_out
 U701 6 watchdog_tick_in
 R801 1 held_compute_in
 U802 8 held_compute_return switched_pi_return

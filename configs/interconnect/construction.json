@@ -1,10 +1,10 @@
 {
   "revision": "044 candidate",
   "installed_pack": "GEA222S60X76GT",
-  "pack_pins": "XT60 main and G-Tech balance port. B0/B1/B2 are functional endpoints conditional on supplier-confirmed pin order and access. The proposed B3B-XH-A mate and B0-to-B2 order are design assumptions. Do not infer continuity from 2S or mate the pack before confirming the exact G-Tech drawing. The extra smart ID is unused. No pack opening or modification is proposed.",
+  "pack_pins": "XT60 carries the sole raw-rail positive and return paths. Only B1 is populated on the vehicle adapter; outer B0/B2 and smart ID on the supplier lead have no vehicle terminals. BMS top/bottom voltages come from the heavy main conductors. Actual G-Tech cavity order and mate remain provisional. Charge stays inhibited until supplier confirmation and separate pack qualification.",
   "factory_contents": {
     "MECH1": "One donor purchased; OEM brushed motor, servo, frame, wheels, suspension retained. Original 750 mAh pack, RX/ESC, charger and transmitter remain off the installed vehicle.",
-    "ESC1": "MB100-G2 replaces stock ESC. Manufacturer includes JR receiver cable, TRX4M-to-JST-PH motor adapter and JST-PH-to-TRX4M battery adapter. Use the JR cable for the signal/BEC split and verify the exact donor motor/servo mates and adapter polarity. Reference total is 10 g per supplier; inclusion of detachable leads remains uncertain.",
+    "ESC1": "MB100-G2, 10g supplier listing with detachable-cable boundary unspecified. Battery and motor adapters are installed as shortened tails with original ESC mating ends. Supplied JR control lead fitted in full. Both shortened adapter offcuts and original donor extension PH end are uninstalled spares. Dedicated 20AWG cut extensions and four splice sleeves are additional.",
     "MOD1": "ESP32-S3-DevKitC-1 v1.1 required. Do not use GPIO48 for health on v1.0 (onboard RGB). GPIO2 clocks config-valid only after LTC3350 is configured and read back; GPIO47 requests solar permit through the OPEN commissioning link; GPIO48 asserts reserve health only after both groups, ESR, voltage, temperature and charge readiness pass.",
     "MOD3": "Adafruit 5291 = Raspberry Pi Zero 2 W unheadered; populated mating GPIO headers counted separately. Camera 5657 = standard Camera Module 3. Included 15-15 cable is an off-vehicle spare. The installed 5820 is 500 mm.",
     "W1201": "Siretta ASMA020X174S11 normal SMA male to normal SMA female bulkhead, 200 mm. Manufacturer antenna mass 10.6 g, cable distributor mass 20 g with mounting hardware boundary unknown."
@@ -46,12 +46,12 @@
     [
       "stop / ESC positive",
       "SW701.12",
-      "ESC1.B+",
+      "J1111.+",
       170
     ],
     [
       "ESC negative",
-      "ESC1.B-",
+      "J1111.-",
       "R109.4",
       190
     ],
@@ -141,32 +141,32 @@
     ],
     [
       "motor A",
-      "ESC1.M+",
-      "M1.A",
-      140
+      "J1113.A",
+      "J1114.A",
+      65
     ],
     [
       "motor B",
-      "ESC1.M-",
-      "M1.B",
-      140
+      "J1113.B",
+      "J1114.B",
+      65
     ],
     [
-      "servo BEC positive",
-      "ESC1.V",
-      "M2.V",
-      145
+      "main compute return to protected hub",
+      "U602.10",
+      "R109.4",
+      135
     ],
     [
-      "servo BEC return",
-      "ESC1.R",
-      "M2.R",
-      145
+      "bank bottom to protected hub",
+      "C305.2",
+      "R109.4",
+      130
     ]
   ],
   "physical_design_envelope": {
     "logic_signal": "3.3V logic (except 5V actuator output and 6V BEC). 24AWG stranded. Micro-Fit male/female and keyed shell use the same cavity numbering as viewed from the specified mating face. Mark each shell and check pin-1 continuity before mating.",
-    "pack_drive": "2S 8.4V maximum candidate. 10A main, 5A drive and bank, 3A compute, 2A logic, 0.5A PV fuse candidates. Actual interruption capacity, continuous current and time-current coordination not qualified. OEM motor stall, shunt junction temperature, contact and wire data remain acceptance gates.",
+    "pack_drive": "2S 8.4V maximum candidate. 10A main, 2A drive, 5A bank, 3A compute, 2A logic, 0.5A PV fuse candidates. Actual interruption capacity, continuous current and time-current coordination not qualified. OEM motor stall, shunt junction temperature, contact and wire data remain acceptance gates.",
     "power_harness": "20AWG stranded cut lengths are preliminary per conductor. Main fuse at battery positive, separate raw Kelvin leads and low-side shunt; do not tie battery return directly to the electronic ground. Secure and identify single-color wiring on both ends.",
     "returns": "Motor/Pi/solar references connect at protected PACK- hub. Short dedicated Kelvin sense traces and raw BMS thermistor stay on the cell side. No chassis bond or solderless contacts carry drive/bank/Pi/switching current.",
     "temperature": "TMP390 local 4.7k pull-ups attach at sensor VDD. Each receiving input has its own 47k pulldown. Disconnecting the module or sensor VDD inhibits charge. A broken ground with intact supply or an output short-to-supply requires separate detection or isolation; no single-fault qualification.",
@@ -180,6 +180,12 @@
     "deadline_bound": "LTC6994-1 Rev C Table 1 DIVCODE7: 2^21 * 237k/50k microseconds = 9.9405s nominal. At 6W that is 59.64J. At 4.86V ready, 4.025V cutoff, 12.6F aged and 75% efficiency the ideal usable energy is 35.05J before ESR/standby. A full-timeout 6W case fails; unloaded capacitor voltage is an optimistic starting condition. Actual task shutdown latency, register retention, tolerance endpoints, slow input fall, and low temperature remain gates.",
     "interconnect": "Three cavity groups distinguish chassis wiring: J1500 through J1538 are central signal branch positions off the 20AWG power harness; J1539/J1540 only join the raw-pack thermistor locally in both populations. Each populated central cavity gets a front and rear AWG24 lead. Harness male crimps reach solder terminations by 80mm tails; carrier male PCB headers connect to numbered integral MECH15 wire lands via traces, then 60mm tails to the same terminations. Local pack thermistor tails remain 55mm both ways on receiving side. These are engineering lengths, not measured. Land number=4*(group index starting from 0)+cavity. Solder and mechanically relieve wire at a board land on the named component net; never tack cable onto an IC pin. Dedicated 20AWG returns carry actuator current. Separate signals share an existing reference connection; no independent small-wire ESC battery return is installed.",
     "boundary_wires": "PCB1 solar; PCB2 pack protection; PCB3 reserve LTC3350, metering and bank fuse/shunt; PCB4 independent inhibit; PCB5 mux/converter, Pi switch/isolation and held logic; PCB6 AON, actuator logic and monitoring bus. U507 and its four set/bias resistors and bypass move together on the remote thermal-sensor mount. Bank ballast and initial OV-divider resistors mount at the eight-cell bus to current-limit the external sense conductors. W1820 and W1824 enumerate the remaining point-to-point soldered board connections. Lengths use the study station coordinates, 30% dress slack and 25mm service allowance, rounded up to 5mm. Component pin IDs identify the copper net at an equipped board land. Six fabrication allowances include connectorless wire lands and their solder. Ground branch endpoints share the protected hub; board returns require validated copper, Kelvin routing and current sharing.",
-    "tolerance_energy": "Optimistic 35.05J at nominal thresholds. With 0.405V adjustable supervisor at -1.5% and 1% 110k/10k divider extrema, low ready can be ~4.70V; 4.22V high cutoff then gives ~20.2J at 12.6F and 75%, below 30J for even a 5s/6W shutdown. Charge target low bound (316k/100k 0.1% and ADI reference 1.176V) ~4.88V, while a +1.5% supervisor and 1% divider can require ~5.02V, so boot readiness can be unreachable. The pack stays charge-inhibited. Demonstrate timing/readiness across correlated tolerances, load, ESR and temperature before use."
+    "tolerance_energy": "Optimistic 35.05J at nominal thresholds. With 0.405V adjustable supervisor at -1.5% and 1% 110k/10k divider extrema, low ready can be ~4.70V; 4.22V high cutoff then gives ~20.2J at 12.6F and 75%, below 30J for even a 5s/6W shutdown. Charge target low bound (316k/100k 0.1% and ADI reference 1.176V) ~4.88V, while a +1.5% supervisor and 1% divider can require ~5.02V, so boot readiness can be unreachable. The pack stays charge-inhibited. Demonstrate timing/readiness across correlated tolerances, load, ESR and temperature before use.",
+    "sense_load": "Omron A22E-M-02 purchase supplies A22E-M head, A22-3200 latch and two A22-01 standard NC blocks. Remove one standard block to spares and install separately purchased SW704 A22-01S microload NC; retained A22-01 interrupts drive. A263-E1-20 pp43\u201344 confirms compatibility and 1mA at 5V minimum for the microload block. Released SW704 switches the protected fused pack 6\u20138.4V into 4.7k/1% R719: 1.28\u20131.79mA and 0.184\u20130.360Wh/day in R719, before translator bias. R720+R721 add 0.055\u20130.076mA and R722 AON pullup adds 0.33mA at 3.3V while released. Include about 0.218\u20130.402Wh/day total sensing power (ignoring conversion loss). Open SW704 has approximately full pack voltage across the contact; gate divider/R719 reference return, no AON high-side clamp. Across 5V/maximum pull resistance branch still draws 1.05mA. Return-open/blocked contact requires bench review. Earlier bare-standard 3.3V/0.33mA fails; standard-contact 470\u03a9 candidate would cost 1.84\u20133.60Wh/day. Omron mechanical block DC12 10A/24V resistive vs DC13 1.5A/24V inductive; actual sealed ESC inrush/interruption remains unqualified. https://www.ia.omron.com/products/family/1111/lineup.html",
+    "drive_interfaces": "Redcat RER30068 brushed motor takes two factory blade sockets. Keep donor blade receptacles and short tails, remove their PH plug. Retain the two MB100-G2 supplied adapters at the factory motor and battery ports; remove only their unused far-end plugs. Splice each isolated conductor to the listed 20AWG extension and cover it individually in RNF-100. No battery pack or sealed ESC modification. Red B- is above B+ in the INJORA top view. Motor A/B and four-position receiver function labels must be checked against actual supplied keyed cables before fitting. The JR lead goes to PCB10 J1116, from which BEC +/- copper continues to servo header J1117; throttle and steering reach separate signal lands. JR 2=positive, 3=return, 1=signal per marked board orientation. Servo supplied wire lengths unpublished and counted within purchased assembly. Set AUX no function, park insulated. Select 2A fuse and 1.5A provisional continuous drive envelope, reflecting small PH-class contacts; a fuse does not control peak or validate stall, blade current or thermal behavior.",
+    "service_sources": "Factory ESP J4 native and J2 bridge VBUS can each energize board 5V through D7/D1 (1N5819HW); a bench USB plug can back-power connected vehicle 5V via header pin21. Disconnect the socketed ESP from PCB11 in single-source USB bench mode. Pi OTG VBUS, J8.2 and J8.4 share the 5V input bus with its PWR IN socket. Leave J8.2/.4 insulated at PCB9 with no external supply lead. For Pi USB service unplug PWR IN, remove J1301 fanout and CSI; power only the isolated board. No normal powered external service plugs.",
+    "charging_compatibility": "The Gens guide requires supervised charging; this 2200mAh pack is inadmissible for autonomous installed solar charging. JP201 must remain open for this candidate, including after IV/reset tests. Autonomous operation would require a compatible authorized pack or a manufacturer-authorized change of use.",
+    "junction_mounting": "PCB9 mounts Harwin M20-6102045 stackthrough socket and individual solder tails; insulate full 12.19mm PC terminals with keepout/retention, fit candidate only. J1301/J1302 mate 1:1 and share factory live 5V on J8.2/.4; these copper contacts have no external power lead. PCB11 carries two 22-position Samtec female sockets and one drilled land per distinct lead to the ESP. The donor motor/RX coupling and service configurations remain dependent on delivered connector fit. Four A22 M3.5 square-washer screw terminals use directly clamped stranded wire, within manufacturer 2 mm\u00b2 maximum. The microload contact gets its own 160mm AWG24 supply; drive power conductors are separate. Confirm torque, stripped length, retention and polarity.",
+    "shared_wiring": "A physical wire ID contains the stock reference and exact from/to pins. A mate ID names both cavities. Carrier route records insert the trace from each header cavity to its own solder land. GPIO fanout traces connect each independent lead to the specified receiver socket; ground terminals use individual physical pads. Native drawing and schedule give separate cable/slotted ground paths for CSI/RF/USB. Power-return candidates use dedicated AWG20 conductors independent of signal harnesses. Simultaneous parallel return currents and voltage drop need measured validation."
   }
 }

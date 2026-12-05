@@ -35,8 +35,20 @@ def lands():
     return d
 
 
-def write_library(folder:Path):
+def write_library(folder:Path,esp_land_numbers=()):
     folder.mkdir(parents=True,exist_ok=True)
+    (folder/"Drive_Splitter_Lands_044.kicad_mod").write_text(
+        '(footprint "Drive_Splitter_Lands_044" (version 20240108) (generator "rover_interconnect") (layer "F.Cu")\n'
+        ' (attr exclude_from_bom) (descr "Separate marked AWG24 throttle and steering solder lands")\n'
+        ' (pad "1" thru_hole rect (at 0 0) (size 1.9 1.9) (drill 1) (layers "*.Cu" "*.Mask"))\n'
+        ' (pad "2" thru_hole circle (at 2.54 0) (size 1.9 1.9) (drill 1) (layers "*.Cu" "*.Mask")))\n')
+    fanout=['(footprint "ESP_Fanout_Lands_044" (version 20240108) (generator "rover_interconnect") (layer "F.Cu")',
+            '(descr "Individually numbered AWG24/20 lead holes on socket fanout; module mates via two 22-position headers") (attr exclude_from_bom)']
+    for pin in esp_land_numbers:
+        column,row=divmod(int(pin)-1,14)
+        fanout.append(f'(pad "{pin}" thru_hole circle (at {column*3.4:.2f} {row*3.4:.2f}) '
+                      '(size 2.2 2.2) (drill 1.15) (layers "*.Cu" "*.Mask"))')
+    (folder/"ESP_Fanout_Lands_044.kicad_mod").write_text("\n".join(fanout+[')'])+"\n")
     # Integral rear wire holes, keyed to the 13 central carrier headers.
     # The isolated raw pack NTC remains on its local cable pair.
     carrier=['(footprint "Carrier_Wire_Lands_044" (version 20240108) (generator "rover_interconnect") (layer "F.Cu")',

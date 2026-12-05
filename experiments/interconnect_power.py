@@ -36,7 +36,7 @@ def populate_pack(c):
     r("R102","10M","GATE_DSG","PACK_P")
     r("R103","5.1k","GATE_CHG","BMS_CHG")
     r("R104","5.1k","GATE_DSG","BMS_DSG")
-    c.part("Q103","2N7002K-7","Discharge gate assist",SOT23,"G:i S:p D:p","BMS_AUX_G GATE_DSG PACK_P",kind="mosfet")
+    c.part("Q103","2N7002K-7","Discharge gate assist",SOT23,"G:i S:p D:p","BMS_AUX_G PACK_P GATE_DSG",kind="mosfet")
     r("R105","10k","BMS_AUX_G","GND")
     r("R106","10","PACK_SENSE","PACK_P")
     r("R107","100","CELL_MID","VC1")

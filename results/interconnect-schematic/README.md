@@ -1,5 +1,7 @@
 # Candidate electrical closure, stage 044
 
+**Runs 01–03 are historical candidates. Independent physical review rejected run 03 despite its native pin agreement.** Its balance plug could bypass the main disconnect, an auxiliary MOSFET could clamp the discharge gate, and its main compute return depended on signal wiring. Additional defects affected service-source exposure, physical termination, contact loading, mass and acceptance checks. Retain the numbers below as the original comparison.
+
 Open either rover KiCad project under `pcb/interconnect`. Each has a sheet index and 17 functional sheets. The labels are electrical connections. Select a net or use the exported netlist to trace continuity. The installed BOM includes harness stock, donor contents, board, enclosure and attachment material as well as native schematic symbols.
 
 ## Native results

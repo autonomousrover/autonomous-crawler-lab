@@ -404,6 +404,7 @@
           "type": "power_in",
           "net": "CELL_N",
           "ports": [
+            "bms_tap_return",
             "bms_temperature_return"
           ],
           "domain": "ground"
@@ -921,14 +922,14 @@
         "2": {
           "name": "S",
           "type": "passive",
-          "net": "GATE_DSG",
-          "domain": "logic"
+          "net": "PACK_P",
+          "domain": "power"
         },
         "3": {
           "name": "D",
           "type": "passive",
-          "net": "PACK_P",
-          "domain": "power"
+          "net": "GATE_DSG",
+          "domain": "logic"
         }
       },
       "source": "TI SLUSE07B Fig 9-1, DRZ0012A",
@@ -1093,6 +1094,9 @@
           "name": "1",
           "type": "passive",
           "net": "CELL_P",
+          "ports": [
+            "bms_tap_upper"
+          ],
           "domain": "power"
         },
         "2": {
@@ -10482,7 +10486,7 @@
     {
       "reference": "SW701",
       "mpn": "A22E-M-02",
-      "value": "Maintained mechanical stop, two NC poles",
+      "value": "A22E-M head/latch with retained A22-01 power NC",
       "kind": "switch",
       "sheet": "Independent motor stop",
       "assembly": "stop-watchdog-rearm",
@@ -10505,21 +10509,6 @@
             "stop_energy_out"
           ],
           "domain": "power"
-        },
-        "21": {
-          "name": "NC2",
-          "type": "passive",
-          "net": "3V3_AON",
-          "domain": "logic"
-        },
-        "22": {
-          "name": "NC2",
-          "type": "passive",
-          "net": "STOP_OK",
-          "ports": [
-            "stop_sense_out"
-          ],
-          "domain": "logic"
         }
       },
       "source": "Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.",
@@ -10535,11 +10524,56 @@
         "rationale": "Unquoted US small-lot allowance for Maintained mechanical stop, two NC poles (A22E-M-02); estimate covers one installed unit or indicated raw-material increment."
       },
       "mass_g": {
-        "low": 35.0,
-        "nominal": 70,
-        "high": 112.0,
+        "low": 34.1,
+        "nominal": 62,
+        "high": 93.0,
         "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for switch in installed assembly; broad sensitivity."
+        "rationale": "70g estimated A22E-M-02 less one assumed 8g standard NC block removed; one head, latch and retained A22-01."
+      }
+    },
+    {
+      "reference": "SW704",
+      "mpn": "A22-01S",
+      "value": "Microload NC on same SW701 operator",
+      "kind": "switch",
+      "sheet": "Independent motor stop",
+      "assembly": "stop-watchdog-rearm",
+      "footprint": "",
+      "pins": {
+        "21": {
+          "name": "NC2",
+          "type": "passive",
+          "net": "DRIVE_FUSED",
+          "domain": "power"
+        },
+        "22": {
+          "name": "NC2",
+          "type": "passive",
+          "net": "STOP_WET",
+          "ports": [
+            "stop_sense_out"
+          ],
+          "domain": "logic"
+        }
+      },
+      "source": "Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.",
+      "role": "",
+      "physical_station": "STOP",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "distributor_observation",
+        "source": "https://www.digikey.com/en/products/detail/omron-automation-and-safety/A22-01S/455979"
+      },
+      "mass_g": {
+        "low": 4.0,
+        "nominal": 8,
+        "high": 13.2,
+        "source_kind": "design_assumption",
+        "rationale": "Estimated 8g microload NC block; independently unweighed, replacement on same head/latch."
       }
     },
     {
@@ -11031,7 +11065,7 @@
         },
         "8": {
           "name": "ENOUT",
-          "type": "output",
+          "type": "open_collector",
           "net": null,
           "domain": "unused"
         },
@@ -11128,14 +11162,14 @@
         "3": {
           "name": "A2",
           "type": "input",
-          "net": "GND",
-          "domain": "ground"
+          "net": "STOP_SENSE_N",
+          "domain": "logic"
         },
         "4": {
           "name": "Y2",
           "type": "output",
-          "net": null,
-          "domain": "unused"
+          "net": "STOP_OK",
+          "domain": "logic"
         },
         "5": {
           "name": "A3",
@@ -11258,6 +11292,226 @@
         "high": 0.008,
         "source_kind": "design_assumption",
         "rationale": "Unweighed per-piece package/geometry allowance for capacitor in Capacitor_SMD:C_0603_1608Metric; broad sensitivity."
+      }
+    },
+    {
+      "reference": "R719",
+      "mpn": "RC0603FR-074K7L",
+      "value": "4.7k",
+      "kind": "resistor",
+      "sheet": "Independent motor stop",
+      "assembly": "stop-watchdog-rearm",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": {
+          "name": "1",
+          "type": "passive",
+          "net": "STOP_WET",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "2",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.",
+      "role": "",
+      "tolerance": "1%",
+      "physical_station": "PCB6",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for 4.7k (RC0603FR-074K7L); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.0015,
+        "nominal": 0.003,
+        "high": 0.0048,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for resistor in Resistor_SMD:R_0603_1608Metric; broad sensitivity."
+      }
+    },
+    {
+      "reference": "R720",
+      "mpn": "RC0603FR-0710KL",
+      "value": "10k",
+      "kind": "resistor",
+      "sheet": "Independent motor stop",
+      "assembly": "stop-watchdog-rearm",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": {
+          "name": "1",
+          "type": "passive",
+          "net": "STOP_WET",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "2",
+          "type": "passive",
+          "net": "STOP_FET_GATE",
+          "domain": "logic"
+        }
+      },
+      "source": "Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.",
+      "role": "",
+      "tolerance": "1%",
+      "physical_station": "PCB6",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for 10k (RC0603FR-0710KL); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.0015,
+        "nominal": 0.003,
+        "high": 0.0048,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for resistor in Resistor_SMD:R_0603_1608Metric; broad sensitivity."
+      }
+    },
+    {
+      "reference": "R721",
+      "mpn": "RC0603FR-07100KL",
+      "value": "100k",
+      "kind": "resistor",
+      "sheet": "Independent motor stop",
+      "assembly": "stop-watchdog-rearm",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": {
+          "name": "1",
+          "type": "passive",
+          "net": "STOP_FET_GATE",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "2",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.",
+      "role": "",
+      "tolerance": "1%",
+      "physical_station": "PCB6",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for 100k (RC0603FR-07100KL); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.0015,
+        "nominal": 0.003,
+        "high": 0.0048,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for resistor in Resistor_SMD:R_0603_1608Metric; broad sensitivity."
+      }
+    },
+    {
+      "reference": "Q702",
+      "mpn": "2N7002K-7",
+      "value": "Stop sense level shift",
+      "kind": "mosfet",
+      "sheet": "Independent motor stop",
+      "assembly": "stop-watchdog-rearm",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "pins": {
+        "1": {
+          "name": "G",
+          "type": "input",
+          "net": "STOP_FET_GATE",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "S",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "3": {
+          "name": "D",
+          "type": "passive",
+          "net": "STOP_SENSE_N",
+          "domain": "logic"
+        }
+      },
+      "source": "Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.",
+      "role": "",
+      "physical_station": "PCB6",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for Discharge gate assist (2N7002K-7); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.04,
+        "nominal": 0.08,
+        "high": 0.128,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for mosfet in Package_TO_SOT_SMD:SOT-23; broad sensitivity."
+      }
+    },
+    {
+      "reference": "R722",
+      "mpn": "RC0603FR-0710KL",
+      "value": "10k",
+      "kind": "resistor",
+      "sheet": "Independent motor stop",
+      "assembly": "stop-watchdog-rearm",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": {
+          "name": "1",
+          "type": "passive",
+          "net": "3V3_AON",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "2",
+          "type": "passive",
+          "net": "STOP_SENSE_N",
+          "domain": "logic"
+        }
+      },
+      "source": "Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.",
+      "role": "",
+      "tolerance": "1%",
+      "physical_station": "PCB6",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for 10k (RC0603FR-0710KL); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.0015,
+        "nominal": 0.003,
+        "high": 0.0048,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for resistor in Resistor_SMD:R_0603_1608Metric; broad sensitivity."
       }
     },
     {
@@ -12900,7 +13154,7 @@
         },
         "3": {
           "name": "AUXOFF",
-          "type": "output",
+          "type": "open_collector",
           "net": null,
           "domain": "unused"
         },
@@ -17835,7 +18089,8 @@
           "type": "power_out",
           "net": "CELL_P",
           "ports": [
-            "pack_raw_positive"
+            "pack_raw_positive",
+            "pack_tap_upper"
           ],
           "domain": "power"
         },
@@ -17844,7 +18099,8 @@
           "type": "passive",
           "net": "CELL_N",
           "ports": [
-            "pack_raw_return"
+            "pack_raw_return",
+            "pack_tap_return"
           ],
           "domain": "ground"
         },
@@ -17852,9 +18108,6 @@
           "name": "B0",
           "type": "passive",
           "net": "CELL_N",
-          "ports": [
-            "pack_tap_return"
-          ],
           "domain": "ground"
         },
         "B1": {
@@ -17870,9 +18123,6 @@
           "name": "B2",
           "type": "passive",
           "net": "CELL_P",
-          "ports": [
-            "pack_tap_upper"
-          ],
           "domain": "power"
         },
         "ID": {
@@ -17998,7 +18248,7 @@
     {
       "reference": "J1105",
       "mpn": "B3B-XH-A(LF)(SN)",
-      "value": "Provisional G-Tech 3-contact receiver; ID unused",
+      "value": "Midpoint-only adapter; outer crimp positions empty",
       "kind": "connector",
       "sheet": "Sources and drive",
       "assembly": "pack-protection",
@@ -18007,11 +18257,8 @@
         "1": {
           "name": "B0",
           "type": "passive",
-          "net": "CELL_N",
-          "ports": [
-            "bms_tap_return"
-          ],
-          "domain": "ground"
+          "net": null,
+          "domain": "unused"
         },
         "2": {
           "name": "MID",
@@ -18025,11 +18272,8 @@
         "3": {
           "name": "TOP",
           "type": "passive",
-          "net": "CELL_P",
-          "ports": [
-            "bms_tap_upper"
-          ],
-          "domain": "power"
+          "net": null,
+          "domain": "unused"
         }
       },
       "source": "Gens ace G-Tech lead; AMASS XT60 mating pair. Balance-adapter fit and contact order unknown.",
@@ -18068,7 +18312,7 @@
         "included_assemblies": {
           "steering-servo": {
             "source_kind": "manufacturer_specification",
-            "source": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler"
+            "source": "https://images.amainhobbies.com/images/resources/RER31320/Manuals/1-Redcat_Ascent-18_4WD_RTR_Rock_Crawler%20-%20Manual.pdf#page=6"
           }
         }
       },
@@ -18091,8 +18335,8 @@
     },
     {
       "reference": "M1",
-      "mpn": "Ascent-18 OEM brushed motor",
-      "value": "Installed donor motor",
+      "mpn": "RER30068",
+      "value": "Installed donor 180 motor",
       "kind": "motor",
       "sheet": "Sources and drive",
       "assembly": "motor-esc",
@@ -18204,10 +18448,20 @@
             "bec_return"
           ],
           "domain": "ground"
+        },
+        "AUX": {
+          "name": "AUX",
+          "type": "input",
+          "net": "ESC_AUX_PARKED",
+          "domain": "logic"
         }
       },
       "source": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
       "role": "",
+      "bought_assembly": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m"
+      },
       "physical_station": "ESC",
       "quantity": 1,
       "variants": [
@@ -18229,8 +18483,8 @@
     },
     {
       "reference": "F1102",
-      "mpn": "0451005.MRL",
-      "value": "5 A provisional drive branch",
+      "mpn": "0451002.MRL",
+      "value": "2 A provisional drive branch",
       "kind": "fuse",
       "sheet": "Sources and drive",
       "assembly": "motor-esc",
@@ -18265,7 +18519,7 @@
       ],
       "cost": {
         "source_kind": "design_assumption",
-        "rationale": "Unquoted US small-lot allowance for 5A candidate bank fuse (0451005.MRL); estimate covers one installed unit or indicated raw-material increment."
+        "rationale": "Unquoted US small-lot allowance for 2 A logic branch (0451002.MRL); estimate covers one installed unit or indicated raw-material increment."
       },
       "mass_g": {
         "low": 0.165,
@@ -18277,8 +18531,8 @@
     },
     {
       "reference": "M2",
-      "mpn": "Ascent-18 OEM steering servo",
-      "value": "Installed donor servo",
+      "mpn": "RER21791",
+      "value": "Installed Hexfly HX-M4K steering servo",
       "kind": "servo",
       "sheet": "Sources and drive",
       "assembly": "steering-servo",
@@ -18712,8 +18966,8 @@
         "USB.1": {
           "name": "VBUS",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "ESP_NATIVE_VBUS",
+          "domain": "logic"
         },
         "USB.2": {
           "name": "DM",
@@ -18751,8 +19005,8 @@
         "UARTUSB.1": {
           "name": "VBUS",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "ESP_BRIDGE_VBUS",
+          "domain": "logic"
         },
         "UARTUSB.2": {
           "name": "DM",
@@ -19182,28 +19436,28 @@
           "domain": "logic"
         },
         "J8.2": {
-          "name": "UNUSED",
+          "name": "5V",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "5V_PI",
+          "domain": "power"
         },
         "J8.3": {
-          "name": "UNUSED",
+          "name": "BCM2",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO2",
+          "domain": "logic"
         },
         "J8.4": {
-          "name": "UNUSED",
+          "name": "5V",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "5V_PI",
+          "domain": "power"
         },
         "J8.5": {
-          "name": "UNUSED",
+          "name": "BCM3",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO3",
+          "domain": "logic"
         },
         "J8.6": {
           "name": "GND",
@@ -19215,10 +19469,10 @@
           "domain": "ground"
         },
         "J8.7": {
-          "name": "UNUSED",
+          "name": "BCM4",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO4",
+          "domain": "logic"
         },
         "J8.8": {
           "name": "BCM14",
@@ -19254,10 +19508,10 @@
           "domain": "logic"
         },
         "J8.12": {
-          "name": "UNUSED",
+          "name": "BCM18",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO18",
+          "domain": "logic"
         },
         "J8.13": {
           "name": "BCM27",
@@ -19275,34 +19529,34 @@
           "domain": "ground"
         },
         "J8.15": {
-          "name": "UNUSED",
+          "name": "BCM22",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO22",
+          "domain": "logic"
         },
         "J8.16": {
-          "name": "UNUSED",
+          "name": "BCM23",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO23",
+          "domain": "logic"
         },
         "J8.17": {
-          "name": "UNUSED",
+          "name": "3V3",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "3V3_PI",
+          "domain": "logic"
         },
         "J8.18": {
-          "name": "UNUSED",
+          "name": "BCM24",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO24",
+          "domain": "logic"
         },
         "J8.19": {
-          "name": "UNUSED",
+          "name": "BCM10",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO10",
+          "domain": "logic"
         },
         "J8.20": {
           "name": "GND",
@@ -19311,28 +19565,28 @@
           "domain": "ground"
         },
         "J8.21": {
-          "name": "UNUSED",
+          "name": "BCM9",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO9",
+          "domain": "logic"
         },
         "J8.22": {
-          "name": "UNUSED",
+          "name": "BCM25",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO25",
+          "domain": "logic"
         },
         "J8.23": {
-          "name": "UNUSED",
+          "name": "BCM11",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO11",
+          "domain": "logic"
         },
         "J8.24": {
-          "name": "UNUSED",
+          "name": "BCM8",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO8",
+          "domain": "logic"
         },
         "J8.25": {
           "name": "GND",
@@ -19341,28 +19595,28 @@
           "domain": "ground"
         },
         "J8.26": {
-          "name": "UNUSED",
+          "name": "BCM7",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO7",
+          "domain": "logic"
         },
         "J8.27": {
-          "name": "UNUSED",
+          "name": "BCM0",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO0",
+          "domain": "logic"
         },
         "J8.28": {
-          "name": "UNUSED",
+          "name": "BCM1",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO1",
+          "domain": "logic"
         },
         "J8.29": {
-          "name": "UNUSED",
+          "name": "BCM5",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO5",
+          "domain": "logic"
         },
         "J8.30": {
           "name": "GND",
@@ -19371,22 +19625,22 @@
           "domain": "ground"
         },
         "J8.31": {
-          "name": "UNUSED",
+          "name": "BCM6",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO6",
+          "domain": "logic"
         },
         "J8.32": {
-          "name": "UNUSED",
+          "name": "BCM12",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO12",
+          "domain": "logic"
         },
         "J8.33": {
-          "name": "UNUSED",
+          "name": "BCM13",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO13",
+          "domain": "logic"
         },
         "J8.34": {
           "name": "GND",
@@ -19395,16 +19649,16 @@
           "domain": "ground"
         },
         "J8.35": {
-          "name": "UNUSED",
+          "name": "BCM19",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO19",
+          "domain": "logic"
         },
         "J8.36": {
-          "name": "UNUSED",
+          "name": "BCM16",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO16",
+          "domain": "logic"
         },
         "J8.37": {
           "name": "BCM26",
@@ -19416,10 +19670,10 @@
           "domain": "logic"
         },
         "J8.38": {
-          "name": "UNUSED",
+          "name": "BCM20",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO20",
+          "domain": "logic"
         },
         "J8.39": {
           "name": "GND",
@@ -19428,10 +19682,10 @@
           "domain": "ground"
         },
         "J8.40": {
-          "name": "UNUSED",
+          "name": "BCM21",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO21",
+          "domain": "logic"
         },
         "CSI.1": {
           "name": "GND",
@@ -19634,8 +19888,8 @@
         "USB.1": {
           "name": "VBUS",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "5V_PI",
+          "domain": "power"
         },
         "USB.2": {
           "name": "DM",
@@ -20140,11 +20394,11 @@
     {
       "reference": "J1301",
       "mpn": "M20-6102045",
-      "value": "2x20 female Pi connector",
+      "value": "2x20 female on soldered PI fanout PCB9",
       "kind": "connector",
       "sheet": "Pi and camera",
       "assembly": "pi-isolation",
-      "footprint": "",
+      "footprint": "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical",
       "pins": {
         "1": {
           "name": "3V3",
@@ -20153,28 +20407,28 @@
           "domain": "logic"
         },
         "2": {
-          "name": "UNUSED",
+          "name": "5V",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "5V_PI",
+          "domain": "power"
         },
         "3": {
-          "name": "UNUSED",
+          "name": "BCM2",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO2",
+          "domain": "logic"
         },
         "4": {
-          "name": "UNUSED",
+          "name": "5V",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "5V_PI",
+          "domain": "power"
         },
         "5": {
-          "name": "UNUSED",
+          "name": "BCM3",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO3",
+          "domain": "logic"
         },
         "6": {
           "name": "GND",
@@ -20186,10 +20440,10 @@
           "domain": "ground"
         },
         "7": {
-          "name": "UNUSED",
+          "name": "BCM4",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO4",
+          "domain": "logic"
         },
         "8": {
           "name": "BCM14",
@@ -20225,10 +20479,10 @@
           "domain": "logic"
         },
         "12": {
-          "name": "UNUSED",
+          "name": "BCM18",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO18",
+          "domain": "logic"
         },
         "13": {
           "name": "BCM27",
@@ -20246,34 +20500,34 @@
           "domain": "ground"
         },
         "15": {
-          "name": "UNUSED",
+          "name": "BCM22",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO22",
+          "domain": "logic"
         },
         "16": {
-          "name": "UNUSED",
+          "name": "BCM23",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO23",
+          "domain": "logic"
         },
         "17": {
-          "name": "UNUSED",
+          "name": "3V3",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "3V3_PI",
+          "domain": "logic"
         },
         "18": {
-          "name": "UNUSED",
+          "name": "BCM24",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO24",
+          "domain": "logic"
         },
         "19": {
-          "name": "UNUSED",
+          "name": "BCM10",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO10",
+          "domain": "logic"
         },
         "20": {
           "name": "GND",
@@ -20282,28 +20536,28 @@
           "domain": "ground"
         },
         "21": {
-          "name": "UNUSED",
+          "name": "BCM9",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO9",
+          "domain": "logic"
         },
         "22": {
-          "name": "UNUSED",
+          "name": "BCM25",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO25",
+          "domain": "logic"
         },
         "23": {
-          "name": "UNUSED",
+          "name": "BCM11",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO11",
+          "domain": "logic"
         },
         "24": {
-          "name": "UNUSED",
+          "name": "BCM8",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO8",
+          "domain": "logic"
         },
         "25": {
           "name": "GND",
@@ -20312,28 +20566,28 @@
           "domain": "ground"
         },
         "26": {
-          "name": "UNUSED",
+          "name": "BCM7",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO7",
+          "domain": "logic"
         },
         "27": {
-          "name": "UNUSED",
+          "name": "BCM0",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO0",
+          "domain": "logic"
         },
         "28": {
-          "name": "UNUSED",
+          "name": "BCM1",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO1",
+          "domain": "logic"
         },
         "29": {
-          "name": "UNUSED",
+          "name": "BCM5",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO5",
+          "domain": "logic"
         },
         "30": {
           "name": "GND",
@@ -20342,22 +20596,22 @@
           "domain": "ground"
         },
         "31": {
-          "name": "UNUSED",
+          "name": "BCM6",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO6",
+          "domain": "logic"
         },
         "32": {
-          "name": "UNUSED",
+          "name": "BCM12",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO12",
+          "domain": "logic"
         },
         "33": {
-          "name": "UNUSED",
+          "name": "BCM13",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO13",
+          "domain": "logic"
         },
         "34": {
           "name": "GND",
@@ -20366,16 +20620,16 @@
           "domain": "ground"
         },
         "35": {
-          "name": "UNUSED",
+          "name": "BCM19",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO19",
+          "domain": "logic"
         },
         "36": {
-          "name": "UNUSED",
+          "name": "BCM16",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO16",
+          "domain": "logic"
         },
         "37": {
           "name": "BCM26",
@@ -20387,10 +20641,10 @@
           "domain": "logic"
         },
         "38": {
-          "name": "UNUSED",
+          "name": "BCM20",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO20",
+          "domain": "logic"
         },
         "39": {
           "name": "GND",
@@ -20399,10 +20653,10 @@
           "domain": "ground"
         },
         "40": {
-          "name": "UNUSED",
+          "name": "BCM21",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO21",
+          "domain": "logic"
         }
       },
       "source": "Mating 2x20 header and harness, GPIO allocation per Zero 2W reduced schematic",
@@ -20417,11 +20671,12 @@
         "rationale": "Unquoted US small-lot allowance for 2x20 female Pi connector (M20-6102045); estimate covers one installed unit or indicated raw-material increment."
       },
       "mass_g": {
-        "low": 1.1,
-        "nominal": 2.2,
-        "high": 3.52,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for connector in installed assembly; broad sensitivity."
+        "low": 5.8767,
+        "nominal": 6.186,
+        "high": 6.4953,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.harwin.com/products/M20-6102045",
+        "basis": "Harwin component weight 6.186g; full untrimmed stock connector."
       }
     },
     {
@@ -20440,28 +20695,28 @@
           "domain": "logic"
         },
         "2": {
-          "name": "UNUSED",
+          "name": "5V",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "5V_PI",
+          "domain": "power"
         },
         "3": {
-          "name": "UNUSED",
+          "name": "BCM2",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO2",
+          "domain": "logic"
         },
         "4": {
-          "name": "UNUSED",
+          "name": "5V",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "5V_PI",
+          "domain": "power"
         },
         "5": {
-          "name": "UNUSED",
+          "name": "BCM3",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO3",
+          "domain": "logic"
         },
         "6": {
           "name": "GND",
@@ -20470,10 +20725,10 @@
           "domain": "ground"
         },
         "7": {
-          "name": "UNUSED",
+          "name": "BCM4",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO4",
+          "domain": "logic"
         },
         "8": {
           "name": "BCM14",
@@ -20500,10 +20755,10 @@
           "domain": "logic"
         },
         "12": {
-          "name": "UNUSED",
+          "name": "BCM18",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO18",
+          "domain": "logic"
         },
         "13": {
           "name": "BCM27",
@@ -20518,34 +20773,34 @@
           "domain": "ground"
         },
         "15": {
-          "name": "UNUSED",
+          "name": "BCM22",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO22",
+          "domain": "logic"
         },
         "16": {
-          "name": "UNUSED",
+          "name": "BCM23",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO23",
+          "domain": "logic"
         },
         "17": {
-          "name": "UNUSED",
+          "name": "3V3",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "3V3_PI",
+          "domain": "logic"
         },
         "18": {
-          "name": "UNUSED",
+          "name": "BCM24",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO24",
+          "domain": "logic"
         },
         "19": {
-          "name": "UNUSED",
+          "name": "BCM10",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO10",
+          "domain": "logic"
         },
         "20": {
           "name": "GND",
@@ -20554,28 +20809,28 @@
           "domain": "ground"
         },
         "21": {
-          "name": "UNUSED",
+          "name": "BCM9",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO9",
+          "domain": "logic"
         },
         "22": {
-          "name": "UNUSED",
+          "name": "BCM25",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO25",
+          "domain": "logic"
         },
         "23": {
-          "name": "UNUSED",
+          "name": "BCM11",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO11",
+          "domain": "logic"
         },
         "24": {
-          "name": "UNUSED",
+          "name": "BCM8",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO8",
+          "domain": "logic"
         },
         "25": {
           "name": "GND",
@@ -20584,28 +20839,28 @@
           "domain": "ground"
         },
         "26": {
-          "name": "UNUSED",
+          "name": "BCM7",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO7",
+          "domain": "logic"
         },
         "27": {
-          "name": "UNUSED",
+          "name": "BCM0",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO0",
+          "domain": "logic"
         },
         "28": {
-          "name": "UNUSED",
+          "name": "BCM1",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO1",
+          "domain": "logic"
         },
         "29": {
-          "name": "UNUSED",
+          "name": "BCM5",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO5",
+          "domain": "logic"
         },
         "30": {
           "name": "GND",
@@ -20614,22 +20869,22 @@
           "domain": "ground"
         },
         "31": {
-          "name": "UNUSED",
+          "name": "BCM6",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO6",
+          "domain": "logic"
         },
         "32": {
-          "name": "UNUSED",
+          "name": "BCM12",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO12",
+          "domain": "logic"
         },
         "33": {
-          "name": "UNUSED",
+          "name": "BCM13",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO13",
+          "domain": "logic"
         },
         "34": {
           "name": "GND",
@@ -20638,16 +20893,16 @@
           "domain": "ground"
         },
         "35": {
-          "name": "UNUSED",
+          "name": "BCM19",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO19",
+          "domain": "logic"
         },
         "36": {
-          "name": "UNUSED",
+          "name": "BCM16",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO16",
+          "domain": "logic"
         },
         "37": {
           "name": "BCM26",
@@ -20656,10 +20911,10 @@
           "domain": "logic"
         },
         "38": {
-          "name": "UNUSED",
+          "name": "BCM20",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO20",
+          "domain": "logic"
         },
         "39": {
           "name": "GND",
@@ -20668,10 +20923,10 @@
           "domain": "ground"
         },
         "40": {
-          "name": "UNUSED",
+          "name": "BCM21",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "PI_SPARE_GPIO21",
+          "domain": "logic"
         }
       },
       "source": "Mating 2x20 header and harness, GPIO allocation per Zero 2W reduced schematic",
@@ -21902,8 +22157,8 @@
         "1": {
           "name": "VBUS",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "ESP_NATIVE_VBUS",
+          "domain": "logic"
         },
         "2": {
           "name": "DM",
@@ -21945,7 +22200,7 @@
       "inclusion": {
         "source_kind": "manufacturer_specification",
         "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
-        "detail": "Factory service jack; no programming cable installed. VBUS intentionally has no harness contact."
+        "detail": "Factory service jack; no programming cable installed. Factory VBUS remains an accessible live power entry. Service plug normally absent."
       },
       "quantity": 1,
       "variants": [
@@ -21965,8 +22220,8 @@
         "1": {
           "name": "VBUS",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "ESP_BRIDGE_VBUS",
+          "domain": "logic"
         },
         "2": {
           "name": "DM",
@@ -22008,7 +22263,7 @@
       "inclusion": {
         "source_kind": "manufacturer_specification",
         "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
-        "detail": "Factory service jack; no programming cable installed. VBUS intentionally has no harness contact."
+        "detail": "Factory service jack; no programming cable installed. Factory VBUS remains an accessible live power entry. Service plug normally absent."
       },
       "quantity": 1,
       "variants": [
@@ -22028,8 +22283,8 @@
         "1": {
           "name": "VBUS",
           "type": "passive",
-          "net": null,
-          "domain": "unused"
+          "net": "5V_PI",
+          "domain": "power"
         },
         "2": {
           "name": "DM",
@@ -22071,7 +22326,79 @@
       "inclusion": {
         "source_kind": "manufacturer_specification",
         "source": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
-        "detail": "Factory service jack; no programming cable installed. VBUS intentionally has no harness contact."
+        "detail": "Factory service jack; no programming cable installed. Factory VBUS remains an accessible live power entry. Service plug normally absent."
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "D1401",
+      "mpn": "1N5819HW-7-F",
+      "value": "Factory USB to board-5V Schottky",
+      "kind": "diode",
+      "sheet": "ESP and service",
+      "assembly": "esp32-controller",
+      "footprint": "",
+      "pins": {
+        "1": {
+          "name": "K",
+          "type": "passive",
+          "net": "5V_AON",
+          "domain": "power"
+        },
+        "2": {
+          "name": "A",
+          "type": "passive",
+          "net": "ESP_BRIDGE_VBUS",
+          "domain": "logic"
+        }
+      },
+      "source": "Espressif v1.1 power options, Pi Zero 2 W reduced drawing, USB micro B pinout. Protected service ends parked during operation.",
+      "role": "",
+      "included_in": "MOD1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+        "detail": "Factory D1 from accessory VBUS anode to module header 5V cathode."
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "D1407",
+      "mpn": "1N5819HW-7-F",
+      "value": "Factory USB to board-5V Schottky",
+      "kind": "diode",
+      "sheet": "ESP and service",
+      "assembly": "esp32-controller",
+      "footprint": "",
+      "pins": {
+        "1": {
+          "name": "K",
+          "type": "passive",
+          "net": "5V_AON",
+          "domain": "power"
+        },
+        "2": {
+          "name": "A",
+          "type": "passive",
+          "net": "ESP_NATIVE_VBUS",
+          "domain": "logic"
+        }
+      },
+      "source": "Espressif v1.1 power options, Pi Zero 2 W reduced drawing, USB micro B pinout. Protected service ends parked during operation.",
+      "role": "",
+      "included_in": "MOD1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+        "detail": "Factory D7 from accessory VBUS anode to module header 5V cathode."
       },
       "quantity": 1,
       "variants": [
@@ -22176,19 +22503,19 @@
       "wire_ends": {
         "1": {
           "front": "MOD2.3V3",
-          "rear": "MOD1.J1.1"
+          "rear": "PCB11.1"
         },
         "2": {
           "front": "MOD2.G",
-          "rear": "MOD1.J1.22"
+          "rear": "PCB11.2"
         },
         "3": {
           "front": "MOD2.TX",
-          "rear": "MOD1.J1.4"
+          "rear": "PCB11.3"
         },
         "4": {
           "front": "MOD2.RX",
-          "rear": "MOD1.J1.5"
+          "rear": "PCB11.4"
         }
       },
       "quantity": 1,
@@ -22421,11 +22748,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -22452,11 +22780,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -22483,11 +22812,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -22530,11 +22860,11 @@
       "wire_ends": {
         "1": {
           "front": "MOD2.PPS",
-          "rear": "MOD1.J1.6"
+          "rear": "PCB11.5"
         },
         "2": {
           "front": "MOD2.G",
-          "rear": "MOD1.J1.22"
+          "rear": "PCB11.6"
         }
       },
       "quantity": 1,
@@ -22767,11 +23097,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -22798,11 +23129,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -22829,11 +23161,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -22875,11 +23208,11 @@
       "wire_length_mm": 130,
       "wire_ends": {
         "1": {
-          "front": "ESC1.S",
+          "front": "PCB10.1",
           "rear": "R715.2"
         },
         "3": {
-          "front": "M2.S",
+          "front": "PCB10.2",
           "rear": "R716.2"
         }
       },
@@ -23113,11 +23446,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23144,11 +23478,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23175,11 +23510,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23221,19 +23557,19 @@
       "wire_length_mm": 110,
       "wire_ends": {
         "1": {
-          "front": "MOD1.J1.11",
+          "front": "PCB11.7",
           "rear": "U703.1"
         },
         "2": {
-          "front": "MOD1.J1.22",
+          "front": "PCB11.8",
           "rear": "U703.7"
         },
         "3": {
-          "front": "MOD1.J3.6",
+          "front": "PCB11.9",
           "rear": "U704.5"
         },
         "4": {
-          "front": "MOD1.J1.10",
+          "front": "PCB11.10",
           "rear": "U701.6"
         }
       },
@@ -23467,11 +23803,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23498,11 +23835,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23529,11 +23867,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23575,19 +23914,19 @@
       "wire_length_mm": 120,
       "wire_ends": {
         "1": {
-          "front": "MOD1.J1.8",
+          "front": "PCB11.11",
           "rear": "U901.2"
         },
         "2": {
-          "front": "MOD1.J1.9",
+          "front": "PCB11.12",
           "rear": "U902.6"
         },
         "3": {
-          "front": "MOD1.J1.19",
+          "front": "PCB11.13",
           "rear": "U902.3"
         },
         "4": {
-          "front": "MOD1.J1.22",
+          "front": "PCB11.14",
           "rear": "U901.4"
         }
       },
@@ -23821,11 +24160,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23852,11 +24192,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23883,11 +24224,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -23929,19 +24271,19 @@
       "wire_length_mm": 120,
       "wire_ends": {
         "1": {
-          "front": "MOD1.J1.16",
+          "front": "PCB11.15",
           "rear": "U1008.3"
         },
         "2": {
-          "front": "MOD1.J1.17",
+          "front": "PCB11.16",
           "rear": "U1005.5"
         },
         "3": {
-          "front": "MOD1.J3.8",
+          "front": "PCB11.17",
           "rear": "U1005.10"
         },
         "4": {
-          "front": "MOD1.J1.22",
+          "front": "PCB11.18",
           "rear": "U1005.7"
         }
       },
@@ -24175,11 +24517,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24206,11 +24549,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24237,11 +24581,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24283,19 +24628,19 @@
       "wire_length_mm": 120,
       "wire_ends": {
         "1": {
-          "front": "MOD1.J1.20",
+          "front": "PCB11.19",
           "rear": "U804.6"
         },
         "2": {
-          "front": "MOD1.J3.9",
+          "front": "PCB11.20",
           "rear": "U802.4"
         },
         "3": {
-          "front": "MOD1.J1.18",
+          "front": "PCB11.21",
           "rear": "U804.3"
         },
         "4": {
-          "front": "MOD1.J1.22",
+          "front": "PCB11.22",
           "rear": "U804.4"
         }
       },
@@ -24529,11 +24874,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24560,11 +24906,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24591,11 +24938,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24637,19 +24985,19 @@
       "wire_length_mm": 115,
       "wire_ends": {
         "1": {
-          "front": "MOD1.J3.7",
+          "front": "PCB11.23",
           "rear": "U1403.2"
         },
         "2": {
-          "front": "MOD1.J3.18",
+          "front": "PCB11.24",
           "rear": "U1403.3"
         },
         "3": {
-          "front": "MOD1.J1.1",
+          "front": "PCB11.25",
           "rear": "U1403.1"
         },
         "4": {
-          "front": "MOD1.J1.22",
+          "front": "PCB11.26",
           "rear": "U1403.4"
         }
       },
@@ -24883,11 +25231,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24914,11 +25263,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24945,11 +25295,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -24991,19 +25342,19 @@
       "wire_length_mm": 105,
       "wire_ends": {
         "1": {
-          "front": "MOD1.J3.5",
+          "front": "PCB11.27",
           "rear": "U506.3"
         },
         "2": {
-          "front": "MOD1.J3.16",
+          "front": "PCB11.28",
           "rear": "U1004.5"
         },
         "3": {
-          "front": "MOD1.J3.17",
+          "front": "PCB11.29",
           "rear": "R210.1"
         },
         "4": {
-          "front": "MOD1.J1.22",
+          "front": "PCB11.30",
           "rear": "U506.7"
         }
       },
@@ -25237,11 +25588,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -25268,11 +25620,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -25299,11 +25652,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -25345,19 +25699,19 @@
       "wire_length_mm": 110,
       "wire_ends": {
         "1": {
-          "front": "MOD1.J3.4",
+          "front": "PCB11.31",
           "rear": "U904.1"
         },
         "2": {
-          "front": "MOD1.J1.15",
+          "front": "PCB11.32",
           "rear": "U703.2"
         },
         "3": {
-          "front": "MOD1.J1.7",
+          "front": "PCB11.33",
           "rear": "U707.2"
         },
         "4": {
-          "front": "MOD1.J1.12",
+          "front": "PCB11.34",
           "rear": "U707.5"
         }
       },
@@ -25591,11 +25945,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -25622,11 +25977,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -25653,11 +26009,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -25945,11 +26302,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -25976,11 +26334,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26007,11 +26366,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26291,11 +26651,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26322,11 +26683,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26353,11 +26715,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26637,11 +27000,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26668,11 +27032,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26699,11 +27064,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26927,11 +27293,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26958,11 +27325,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -26989,11 +27357,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -27251,7 +27620,7 @@
     {
       "reference": "MECH11",
       "mpn": "3053 BK005",
-      "value": "Power leads, total 2.4m at 20 AWG; refer to power cut schedule",
+      "value": "Power leads, sum of individually scheduled AWG20 cuts",
       "kind": "wire",
       "sheet": "Vehicle harness",
       "assembly": "physical-interconnect",
@@ -27259,7 +27628,7 @@
       "pins": {},
       "source": "Molex Micro-Fit 3.0 family drawings; engineering cut lengths and grouping",
       "role": "",
-      "quantity": 2400,
+      "quantity": 2225,
       "variants": [
         "harness",
         "carrier"
@@ -27269,11 +27638,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3053-BK005/204390"
       },
       "mass_g": {
-        "low": 0.00285,
-        "nominal": 0.0057,
-        "high": 0.00912,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.006692315700453247,
+        "nominal": 0.0072229946255665586,
+        "high": 0.008019013013236527,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -27620,6 +27990,46 @@
         "low": 0.81664,
         "nominal": 1.0208,
         "high": 1.32704,
+        "source_kind": "calculation",
+        "rationale": "1.0 mm laminate at effective 1.9 g/cm³ including copper, +0.2g solder. Dimensions provisional."
+      }
+    },
+    {
+      "reference": "PCB9",
+      "mpn": "044-PCB-09",
+      "value": "Pi stackthrough solder fanout bare 4-layer PCB and fitted solder",
+      "kind": "board_material",
+      "sheet": "Vehicle harness",
+      "assembly": "physical-interconnect",
+      "footprint": "",
+      "pins": {},
+      "source": "Molex Micro-Fit 3.0 family drawings; engineering cut lengths and grouping",
+      "role": "",
+      "board_dimensions_mm": [
+        24,
+        54,
+        1.0
+      ],
+      "mass_basis": "FR4/Cu area and solder. Fitted components billed individually.",
+      "assembly_estimate_minutes": [
+        15,
+        35,
+        75
+      ],
+      "fabrication_batch": 5,
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for Pi stackthrough solder fanout bare 4-layer PCB and fitted solder (044-PCB-09); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 2.12992,
+        "nominal": 2.6624,
+        "high": 3.46112,
         "source_kind": "calculation",
         "rationale": "1.0 mm laminate at effective 1.9 g/cm³ including copper, +0.2g solder. Dimensions provisional."
       }
@@ -28029,15 +28439,534 @@
       }
     },
     {
+      "reference": "J1110",
+      "mpn": "MB100-G2 battery port",
+      "value": "Red keyed ESC power port, top-view negative above positive",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "motor-esc",
+      "footprint": "",
+      "pins": {
+        "+": {
+          "name": "BAT+",
+          "type": "passive",
+          "net": "ESC_BAT_PLUS",
+          "domain": "power"
+        },
+        "-": {
+          "name": "BAT-",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "role": "",
+      "included_in": "ESC1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+        "detail": "Red keyed ESC power port, top-view negative above positive"
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "J1111",
+      "mpn": "MB100-G2 supplied battery-adapter plug",
+      "value": "Matching battery adapter; far end shortened and spliced",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "motor-esc",
+      "footprint": "",
+      "pins": {
+        "+": {
+          "name": "BAT+",
+          "type": "passive",
+          "net": "ESC_BAT_PLUS",
+          "domain": "power"
+        },
+        "-": {
+          "name": "BAT-",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "role": "",
+      "included_in": "ESC1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+        "detail": "Matching battery adapter; far end shortened and spliced"
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "J1112",
+      "mpn": "MB100-G2 motor port",
+      "value": "Keyed ESC motor port",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "motor-esc",
+      "footprint": "",
+      "pins": {
+        "A": {
+          "name": "MotorA",
+          "type": "passive",
+          "net": "MOTOR_A",
+          "domain": "switching"
+        },
+        "B": {
+          "name": "MotorB",
+          "type": "passive",
+          "net": "MOTOR_B",
+          "domain": "switching"
+        }
+      },
+      "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "role": "",
+      "included_in": "ESC1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+        "detail": "Keyed ESC motor port"
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "J1113",
+      "mpn": "MB100-G2 supplied motor-adapter plug",
+      "value": "Matching motor adapter; far end shortened and spliced",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "motor-esc",
+      "footprint": "",
+      "pins": {
+        "A": {
+          "name": "MotorA",
+          "type": "passive",
+          "net": "MOTOR_A",
+          "domain": "switching"
+        },
+        "B": {
+          "name": "MotorB",
+          "type": "passive",
+          "net": "MOTOR_B",
+          "domain": "switching"
+        }
+      },
+      "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "role": "",
+      "included_in": "ESC1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+        "detail": "Matching motor adapter; far end shortened and spliced"
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "J1114",
+      "mpn": "Ascent-18 PH2-to-blade extension",
+      "value": "Original two insulated motor blade receptacles; PH end removed",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "motor-esc",
+      "footprint": "",
+      "pins": {
+        "A": {
+          "name": "MotorA",
+          "type": "passive",
+          "net": "MOTOR_A",
+          "domain": "switching"
+        },
+        "B": {
+          "name": "MotorB",
+          "type": "passive",
+          "net": "MOTOR_B",
+          "domain": "switching"
+        }
+      },
+      "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "role": "",
+      "included_in": "MECH1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://images.amainhobbies.com/images/resources/RER31320/Manuals/1-Redcat_Ascent-18_4WD_RTR_Rock_Crawler%20-%20Manual.pdf#page=6",
+        "detail": "Original two insulated motor blade receptacles; PH end removed"
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "J1115",
+      "mpn": "MB100-G2 receiver port",
+      "value": "Factory RX keyed interface; AUX unused",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "motor-esc",
+      "footprint": "",
+      "pins": {
+        "S": {
+          "name": "PWM",
+          "type": "passive",
+          "net": "ESC_PWM_SAFE",
+          "domain": "logic"
+        },
+        "V": {
+          "name": "BEC+",
+          "type": "passive",
+          "net": "SERVO_BEC",
+          "domain": "power"
+        },
+        "R": {
+          "name": "BEC-",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "AUX": {
+          "name": "AUX",
+          "type": "passive",
+          "net": "ESC_AUX_PARKED",
+          "domain": "logic"
+        }
+      },
+      "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "role": "",
+      "included_in": "ESC1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+        "detail": "Factory RX keyed interface; AUX unused"
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "W1115",
+      "mpn": "MB100-G2 supplied receiver cable",
+      "value": "Factory receiver lead to JR female and parked AUX",
+      "kind": "cable",
+      "sheet": "Drive connectors",
+      "assembly": "motor-esc",
+      "footprint": "",
+      "pins": {
+        "S": {
+          "name": "PWM",
+          "type": "passive",
+          "net": "ESC_PWM_SAFE",
+          "domain": "logic"
+        },
+        "V": {
+          "name": "BEC+",
+          "type": "passive",
+          "net": "SERVO_BEC",
+          "domain": "power"
+        },
+        "R": {
+          "name": "BEC-",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "AUX": {
+          "name": "AUX",
+          "type": "passive",
+          "net": "ESC_AUX_PARKED",
+          "domain": "logic"
+        },
+        "J1": {
+          "name": "JR_SIGNAL",
+          "type": "passive",
+          "net": "ESC_PWM_SAFE",
+          "domain": "logic"
+        },
+        "J2": {
+          "name": "JR_POS",
+          "type": "passive",
+          "net": "SERVO_BEC",
+          "domain": "power"
+        },
+        "J3": {
+          "name": "JR_NEG",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "END": {
+          "name": "AUX_END",
+          "type": "passive",
+          "net": "ESC_AUX_PARKED",
+          "domain": "logic"
+        }
+      },
+      "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "role": "",
+      "included_in": "ESC1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+        "detail": "Use supplied receiver lead. Shrouded ESC connector to JR contacts. AUX not used; insulate optional breakout."
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "J1116",
+      "mpn": "M20-9990346",
+      "value": "JR receiver lead mate",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "physical-interconnect",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+      "pins": {
+        "1": {
+          "name": "SIGNAL",
+          "type": "passive",
+          "net": "ESC_PWM_SAFE",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "BEC+",
+          "type": "passive",
+          "net": "SERVO_BEC",
+          "domain": "power"
+        },
+        "3": {
+          "name": "RETURN",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "Harwin 2.54mm M20 headers on common soldered servo splitter. Verify connector shell and individual JR orientation.",
+      "role": "",
+      "physical_station": "SPLIT",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for Unpowered UART service header, no VCC pin (M20-9990346); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.65,
+        "nominal": 1.3,
+        "high": 2.08,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for connector in Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical; broad sensitivity."
+      }
+    },
+    {
+      "reference": "J1117",
+      "mpn": "M20-9990346",
+      "value": "Steering servo mate",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "physical-interconnect",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+      "pins": {
+        "1": {
+          "name": "SIGNAL",
+          "type": "passive",
+          "net": "STEER_PWM_SAFE",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "BEC+",
+          "type": "passive",
+          "net": "SERVO_BEC",
+          "domain": "power"
+        },
+        "3": {
+          "name": "RETURN",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "Harwin 2.54mm M20 headers on common soldered servo splitter. Verify connector shell and individual JR orientation.",
+      "role": "",
+      "physical_station": "SPLIT",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for Unpowered UART service header, no VCC pin (M20-9990346); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.65,
+        "nominal": 1.3,
+        "high": 2.08,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for connector in Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical; broad sensitivity."
+      }
+    },
+    {
+      "reference": "J1118",
+      "mpn": "RER21791 servo lead plug",
+      "value": "Supplied servo female 3x2.54mm, center supply",
+      "kind": "connector",
+      "sheet": "Drive connectors",
+      "assembly": "steering-servo",
+      "footprint": "",
+      "pins": {
+        "1": {
+          "name": "SIGNAL",
+          "type": "passive",
+          "net": "STEER_PWM_SAFE",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "BEC+",
+          "type": "passive",
+          "net": "SERVO_BEC",
+          "domain": "power"
+        },
+        "3": {
+          "name": "RETURN",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "https://images.amainhobbies.com/images/resources/RER31320/Manuals/1-Redcat_Ascent-18_4WD_RTR_Rock_Crawler%20-%20Manual.pdf#page=6",
+      "role": "",
+      "included_in": "MECH1",
+      "inclusion": {
+        "source_kind": "manufacturer_specification",
+        "source": "https://images.amainhobbies.com/images/resources/RER31320/Manuals/1-Redcat_Ascent-18_4WD_RTR_Rock_Crawler%20-%20Manual.pdf#page=6",
+        "detail": "Supplied servo female 3x2.54mm, center supply"
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ]
+    },
+    {
+      "reference": "MECH19",
+      "mpn": "RNF-100-1/8-0-SP",
+      "value": "Four 20mm sleeves on individual battery/motor splices",
+      "kind": "retention",
+      "sheet": "Drive connectors",
+      "assembly": "physical-interconnect",
+      "footprint": "",
+      "pins": {},
+      "source": "TE Raychem RNF-100 sleeving; individually sleeved in-line soldered pigtail splices.",
+      "role": "",
+      "quantity": 4,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for Four 20mm sleeves on individual battery/motor splices (RNF-100-1/8-0-SP); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.0455,
+        "nominal": 0.07,
+        "high": 0.105,
+        "source_kind": "design_assumption",
+        "rationale": "20mm, 3.2mm-ID installed crosslinked polyolefin sleeve allowance; each of four soldered cable joints."
+      }
+    },
+    {
+      "reference": "PCB10",
+      "mpn": "044-PCB-10",
+      "value": "ESC/servo JR splitter; two 1x3 male headers and signal lands",
+      "kind": "board_material",
+      "sheet": "Drive connectors",
+      "assembly": "physical-interconnect",
+      "footprint": "Rover:Drive_Splitter_Lands_044",
+      "pins": {
+        "1": {
+          "name": "THROTTLE",
+          "type": "passive",
+          "net": "ESC_PWM_SAFE",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "STEER",
+          "type": "passive",
+          "net": "STEER_PWM_SAFE",
+          "domain": "logic"
+        }
+      },
+      "source": "TE Raychem RNF-100 sleeving; individually sleeved in-line soldered pigtail splices.",
+      "role": "",
+      "board_dimensions_mm": [
+        13,
+        18,
+        1
+      ],
+      "assembly_estimate_minutes": [
+        2,
+        5,
+        12
+      ],
+      "fabrication_batch": 5,
+      "physical_station": "SPLIT",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for ESC/servo JR splitter; two 1x3 male headers and dedicated signal lands (044-PCB-10); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.51568,
+        "nominal": 0.6446,
+        "high": 0.83798,
+        "source_kind": "calculation",
+        "rationale": "1.0 mm laminate at effective 1.9 g/cm³ including copper, +0.2g solder. Dimensions provisional."
+      }
+    },
+    {
       "reference": "W1820",
       "mpn": "3053 BK005",
       "value": "AWG20 cross-board soldered links",
       "kind": "wire",
-      "sheet": "Vehicle harness",
+      "sheet": "Drive connectors",
       "assembly": "physical-interconnect",
       "footprint": "",
       "pins": {},
-      "source": "Molex Micro-Fit 3.0 family drawings; engineering cut lengths and grouping",
+      "source": "TE Raychem RNF-100 sleeving; individually sleeved in-line soldered pigtail splices.",
       "role": "",
       "quantity": 965,
       "conductor_count": 7,
@@ -28046,7 +28975,7 @@
         {
           "net": "5V_AON",
           "from_station": "ESP",
-          "from_pin": "MOD1.J1.21",
+          "from_pin": "PCB11.35",
           "to_station": "PCB6",
           "to_pin": "U706.VOUT",
           "awg": 20,
@@ -28123,11 +29052,12 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3053-BK005/204390"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
-        "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "low": 0.006692315700453247,
+        "nominal": 0.0072229946255665586,
+        "high": 0.008019013013236527,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
       }
     },
     {
@@ -28135,20 +29065,30 @@
       "mpn": "3050 BK005",
       "value": "AWG24 cross-board soldered links",
       "kind": "wire",
-      "sheet": "Vehicle harness",
+      "sheet": "Drive connectors",
       "assembly": "physical-interconnect",
       "footprint": "",
       "pins": {},
-      "source": "Molex Micro-Fit 3.0 family drawings; engineering cut lengths and grouping",
+      "source": "TE Raychem RNF-100 sleeving; individually sleeved in-line soldered pigtail splices.",
       "role": "",
-      "quantity": 3925,
+      "quantity": 3875,
       "conductor_count": 38,
-      "cut_length_mm": 3925,
+      "cut_length_mm": 3875,
       "wire_cuts": [
+        {
+          "net": "DRIVE_FUSED",
+          "from_station": "PCB2",
+          "from_pin": "F1102.2",
+          "to_station": "STOP",
+          "to_pin": "SW704.21",
+          "awg": 24,
+          "length_mm": 160,
+          "termination": "Dedicated microload NC supply, direct stranded lead clamped under M3.5 square washer"
+        },
         {
           "net": "3V3_AON",
           "from_station": "ESP",
-          "from_pin": "MOD1.J1.1",
+          "from_pin": "PCB11.36",
           "to_station": "PCB5",
           "to_pin": "U801.6",
           "awg": 24,
@@ -28158,21 +29098,11 @@
         {
           "net": "3V3_AON",
           "from_station": "ESP",
-          "from_pin": "MOD1.J1.1",
+          "from_pin": "PCB11.37",
           "to_station": "PCB3",
           "to_pin": "U301.2",
           "awg": 24,
           "length_mm": 140,
-          "termination": "Strain-relieved solder land at each local trace"
-        },
-        {
-          "net": "3V3_AON",
-          "from_station": "ESP",
-          "from_pin": "MOD1.J1.1",
-          "to_station": "STOP",
-          "to_pin": "SW701.21",
-          "awg": 24,
-          "length_mm": 210,
           "termination": "Strain-relieved solder land at each local trace"
         },
         {
@@ -28190,7 +29120,7 @@
           "from_station": "PCB5",
           "from_pin": "U901.7",
           "to_station": "PI",
-          "to_pin": "MOD3.J8.1",
+          "to_pin": "J1301.1",
           "awg": 24,
           "length_mm": 65,
           "termination": "Strain-relieved solder land at each local trace"
@@ -28288,7 +29218,7 @@
         {
           "net": "ESP_BANK_CFG_CLK",
           "from_station": "ESP",
-          "from_pin": "MOD1.J3.5",
+          "from_pin": "PCB11.38",
           "to_station": "PCB5",
           "to_pin": "R1008.1",
           "awg": 24,
@@ -28298,7 +29228,7 @@
         {
           "net": "ESP_DEBUG_RX",
           "from_station": "ESP",
-          "from_pin": "MOD1.J3.3",
+          "from_pin": "PCB11.39",
           "to_station": "PCB6",
           "to_pin": "J1404.2",
           "awg": 24,
@@ -28308,7 +29238,7 @@
         {
           "net": "ESP_DEBUG_TX",
           "from_station": "ESP",
-          "from_pin": "MOD1.J3.2",
+          "from_pin": "PCB11.40",
           "to_station": "PCB6",
           "to_pin": "J1404.1",
           "awg": 24,
@@ -28318,7 +29248,7 @@
         {
           "net": "ESP_EN",
           "from_station": "ESP",
-          "from_pin": "MOD1.J1.3",
+          "from_pin": "PCB11.41",
           "to_station": "PCB6",
           "to_pin": "SW703.1",
           "awg": 24,
@@ -28370,7 +29300,7 @@
           "from_station": "PCB5",
           "from_pin": "U903.2",
           "to_station": "PI",
-          "to_pin": "MOD3.J8.37",
+          "to_pin": "J1301.37",
           "awg": 24,
           "length_mm": 65,
           "termination": "Strain-relieved solder land at each local trace"
@@ -28380,7 +29310,7 @@
           "from_station": "PCB5",
           "from_pin": "U902.5",
           "to_station": "PI",
-          "to_pin": "MOD3.J8.13",
+          "to_pin": "J1301.13",
           "awg": 24,
           "length_mm": 65,
           "termination": "Strain-relieved solder land at each local trace"
@@ -28390,7 +29320,7 @@
           "from_station": "PCB5",
           "from_pin": "U901.6",
           "to_station": "PI",
-          "to_pin": "MOD3.J8.10",
+          "to_pin": "J1301.10",
           "awg": 24,
           "length_mm": 65,
           "termination": "Strain-relieved solder land at each local trace"
@@ -28400,7 +29330,7 @@
           "from_station": "PCB5",
           "from_pin": "R912.2",
           "to_station": "PI",
-          "to_pin": "MOD3.J8.11",
+          "to_pin": "J1301.11",
           "awg": 24,
           "length_mm": 65,
           "termination": "Strain-relieved solder land at each local trace"
@@ -28410,7 +29340,7 @@
           "from_station": "PCB5",
           "from_pin": "U902.2",
           "to_station": "PI",
-          "to_pin": "MOD3.J8.8",
+          "to_pin": "J1301.8",
           "awg": 24,
           "length_mm": 65,
           "termination": "Strain-relieved solder land at each local trace"
@@ -28506,11 +29436,11 @@
           "termination": "Strain-relieved solder land at each local trace"
         },
         {
-          "net": "STOP_OK",
+          "net": "STOP_WET",
           "from_station": "PCB6",
-          "from_pin": "R703.1",
+          "from_pin": "R719.1",
           "to_station": "STOP",
-          "to_pin": "SW701.22",
+          "to_pin": "SW704.22",
           "awg": 24,
           "length_mm": 125,
           "termination": "Strain-relieved solder land at each local trace"
@@ -28535,11 +29465,665 @@
         "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639"
       },
       "mass_g": {
-        "low": 0.00135,
-        "nominal": 0.0027,
-        "high": 0.00432,
+        "low": 0.0035769180794755686,
+        "nominal": 0.003955947599344461,
+        "high": 0.004524491879147798,
+        "source_kind": "calculation",
+        "rationale": "Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+        "source": "https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"
+      }
+    },
+    {
+      "reference": "J1410",
+      "mpn": "SSW-122-01-G-S",
+      "value": "J1 fanout socket",
+      "kind": "connector",
+      "sheet": "ESP fanout",
+      "assembly": "physical-interconnect",
+      "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical",
+      "pins": {
+        "1": {
+          "name": "3V3",
+          "type": "passive",
+          "net": "3V3_AON",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "3V3",
+          "type": "passive",
+          "net": "3V3_AON",
+          "domain": "logic"
+        },
+        "3": {
+          "name": "EN",
+          "type": "passive",
+          "net": "ESP_EN",
+          "domain": "logic"
+        },
+        "4": {
+          "name": "IO4",
+          "type": "passive",
+          "net": "GNSS_TX_TO_ESP",
+          "domain": "logic"
+        },
+        "5": {
+          "name": "IO5",
+          "type": "passive",
+          "net": "ESP_TX_TO_GNSS",
+          "domain": "logic"
+        },
+        "6": {
+          "name": "IO6",
+          "type": "passive",
+          "net": "GNSS_PPS",
+          "domain": "logic"
+        },
+        "7": {
+          "name": "IO7",
+          "type": "passive",
+          "net": "ESC_PWM_RAW",
+          "domain": "logic"
+        },
+        "8": {
+          "name": "IO15",
+          "type": "passive",
+          "net": "ESP_TX_TO_PI",
+          "domain": "logic"
+        },
+        "9": {
+          "name": "IO16",
+          "type": "passive",
+          "net": "PI_TX_TO_ESP",
+          "domain": "logic"
+        },
+        "10": {
+          "name": "IO17",
+          "type": "passive",
+          "net": "ESP_WATCHDOG_TICK",
+          "domain": "logic"
+        },
+        "11": {
+          "name": "IO18",
+          "type": "passive",
+          "net": "STOP_OK",
+          "domain": "logic"
+        },
+        "12": {
+          "name": "IO8",
+          "type": "passive",
+          "net": "STEER_PWM_RAW",
+          "domain": "logic"
+        },
+        "13": {
+          "name": "IO3",
+          "type": "passive",
+          "net": null,
+          "domain": "unused"
+        },
+        "14": {
+          "name": "IO46",
+          "type": "passive",
+          "net": null,
+          "domain": "unused"
+        },
+        "15": {
+          "name": "IO9",
+          "type": "passive",
+          "net": "ACTUATOR_PERMIT_REQ",
+          "domain": "logic"
+        },
+        "16": {
+          "name": "IO10",
+          "type": "passive",
+          "net": "PI_PWR_ON_REQ",
+          "domain": "logic"
+        },
+        "17": {
+          "name": "IO11",
+          "type": "passive",
+          "net": "MANUAL_SHUTDOWN",
+          "domain": "logic"
+        },
+        "18": {
+          "name": "IO12",
+          "type": "passive",
+          "net": "PI_OFF_COMPLETE",
+          "domain": "logic"
+        },
+        "19": {
+          "name": "IO13",
+          "type": "passive",
+          "net": "PI_APP_HEARTBEAT",
+          "domain": "logic"
+        },
+        "20": {
+          "name": "IO14",
+          "type": "passive",
+          "net": "PI_5V_GOOD",
+          "domain": "logic"
+        },
+        "21": {
+          "name": "5V",
+          "type": "passive",
+          "net": "5V_AON",
+          "domain": "power"
+        },
+        "22": {
+          "name": "GND",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "ESP DevKitC-1 v1.1 includes the male header rails. Two Samtec SSW 22-position sockets mate with them.",
+      "role": "",
+      "source_detail": "https://www.samtec.com/products/ssw-122-01-g-s",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
         "source_kind": "design_assumption",
-        "rationale": "Unweighed per-piece package/geometry allowance for wire in installed assembly; broad sensitivity."
+        "rationale": "Unquoted US small-lot allowance for J1 fanout socket (SSW-122-01-G-S); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.65,
+        "nominal": 1.3,
+        "high": 2.08,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for connector in Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical; broad sensitivity."
+      }
+    },
+    {
+      "reference": "J1411",
+      "mpn": "SSW-122-01-G-S",
+      "value": "J3 fanout socket",
+      "kind": "connector",
+      "sheet": "ESP fanout",
+      "assembly": "physical-interconnect",
+      "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical",
+      "pins": {
+        "1": {
+          "name": "GND",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "2": {
+          "name": "IO43",
+          "type": "passive",
+          "net": "ESP_DEBUG_TX",
+          "domain": "logic"
+        },
+        "3": {
+          "name": "IO44",
+          "type": "passive",
+          "net": "ESP_DEBUG_RX",
+          "domain": "logic"
+        },
+        "4": {
+          "name": "IO1",
+          "type": "passive",
+          "net": "PI_IF_ENABLE",
+          "domain": "logic"
+        },
+        "5": {
+          "name": "IO2",
+          "type": "passive",
+          "net": "ESP_BANK_CFG_CLK",
+          "domain": "logic"
+        },
+        "6": {
+          "name": "IO42",
+          "type": "passive",
+          "net": "ACT_LATCH_Q",
+          "domain": "logic"
+        },
+        "7": {
+          "name": "IO41",
+          "type": "passive",
+          "net": "POWER_I2C_SCL",
+          "domain": "logic"
+        },
+        "8": {
+          "name": "IO40",
+          "type": "passive",
+          "net": "PI_PWR_OFF_REQ",
+          "domain": "logic"
+        },
+        "9": {
+          "name": "IO39",
+          "type": "passive",
+          "net": "POWER_FAULT_N",
+          "domain": "logic"
+        },
+        "10": {
+          "name": "IO38",
+          "type": "passive",
+          "net": null,
+          "domain": "unused"
+        },
+        "11": {
+          "name": "IO37",
+          "type": "passive",
+          "net": null,
+          "domain": "unused"
+        },
+        "12": {
+          "name": "IO36",
+          "type": "passive",
+          "net": null,
+          "domain": "unused"
+        },
+        "13": {
+          "name": "IO35",
+          "type": "passive",
+          "net": null,
+          "domain": "unused"
+        },
+        "14": {
+          "name": "IO0",
+          "type": "passive",
+          "net": null,
+          "domain": "unused"
+        },
+        "15": {
+          "name": "IO45",
+          "type": "passive",
+          "net": null,
+          "domain": "unused"
+        },
+        "16": {
+          "name": "IO48",
+          "type": "passive",
+          "net": "ESP_HEALTH_READY",
+          "domain": "logic"
+        },
+        "17": {
+          "name": "IO47",
+          "type": "passive",
+          "net": "ESP_SOL_PERMIT",
+          "domain": "logic"
+        },
+        "18": {
+          "name": "IO21",
+          "type": "passive",
+          "net": "POWER_I2C_SDA",
+          "domain": "logic"
+        },
+        "19": {
+          "name": "IO20",
+          "type": "passive",
+          "net": "ESP_NATIVE_DP",
+          "domain": "logic"
+        },
+        "20": {
+          "name": "IO19",
+          "type": "passive",
+          "net": "ESP_NATIVE_DM",
+          "domain": "logic"
+        },
+        "21": {
+          "name": "GND",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "22": {
+          "name": "GND",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        }
+      },
+      "source": "ESP DevKitC-1 v1.1 includes the male header rails. Two Samtec SSW 22-position sockets mate with them.",
+      "role": "",
+      "source_detail": "https://www.samtec.com/products/ssw-122-01-g-s",
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for J1 fanout socket (SSW-122-01-G-S); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 0.65,
+        "nominal": 1.3,
+        "high": 2.08,
+        "source_kind": "design_assumption",
+        "rationale": "Unweighed per-piece package/geometry allowance for connector in Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical; broad sensitivity."
+      }
+    },
+    {
+      "reference": "PCB11",
+      "mpn": "044-PCB-11",
+      "value": "Socketed ESP fanout, individually drilled lead lands",
+      "kind": "board_material",
+      "sheet": "ESP fanout",
+      "assembly": "physical-interconnect",
+      "footprint": "Rover:ESP_Fanout_Lands_044",
+      "pins": {
+        "1": {
+          "name": "L1",
+          "type": "passive",
+          "net": "3V3_AON",
+          "domain": "logic"
+        },
+        "2": {
+          "name": "L2",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "3": {
+          "name": "L3",
+          "type": "passive",
+          "net": "GNSS_TX_TO_ESP",
+          "domain": "logic"
+        },
+        "4": {
+          "name": "L4",
+          "type": "passive",
+          "net": "ESP_TX_TO_GNSS",
+          "domain": "logic"
+        },
+        "5": {
+          "name": "L5",
+          "type": "passive",
+          "net": "GNSS_PPS",
+          "domain": "logic"
+        },
+        "6": {
+          "name": "L6",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "7": {
+          "name": "L7",
+          "type": "passive",
+          "net": "STOP_OK",
+          "domain": "logic"
+        },
+        "8": {
+          "name": "L8",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "9": {
+          "name": "L9",
+          "type": "passive",
+          "net": "ACT_LATCH_Q",
+          "domain": "logic"
+        },
+        "10": {
+          "name": "L10",
+          "type": "passive",
+          "net": "ESP_WATCHDOG_TICK",
+          "domain": "logic"
+        },
+        "11": {
+          "name": "L11",
+          "type": "passive",
+          "net": "ESP_TX_TO_PI",
+          "domain": "logic"
+        },
+        "12": {
+          "name": "L12",
+          "type": "passive",
+          "net": "PI_TX_TO_ESP",
+          "domain": "logic"
+        },
+        "13": {
+          "name": "L13",
+          "type": "passive",
+          "net": "PI_APP_HEARTBEAT",
+          "domain": "logic"
+        },
+        "14": {
+          "name": "L14",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "15": {
+          "name": "L15",
+          "type": "passive",
+          "net": "PI_PWR_ON_REQ",
+          "domain": "logic"
+        },
+        "16": {
+          "name": "L16",
+          "type": "passive",
+          "net": "MANUAL_SHUTDOWN",
+          "domain": "logic"
+        },
+        "17": {
+          "name": "L17",
+          "type": "passive",
+          "net": "PI_PWR_OFF_REQ",
+          "domain": "logic"
+        },
+        "18": {
+          "name": "L18",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "19": {
+          "name": "L19",
+          "type": "passive",
+          "net": "PI_5V_GOOD",
+          "domain": "logic"
+        },
+        "20": {
+          "name": "L20",
+          "type": "passive",
+          "net": "POWER_FAULT_N",
+          "domain": "logic"
+        },
+        "21": {
+          "name": "L21",
+          "type": "passive",
+          "net": "PI_OFF_COMPLETE",
+          "domain": "logic"
+        },
+        "22": {
+          "name": "L22",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "23": {
+          "name": "L23",
+          "type": "passive",
+          "net": "POWER_I2C_SCL",
+          "domain": "logic"
+        },
+        "24": {
+          "name": "L24",
+          "type": "passive",
+          "net": "POWER_I2C_SDA",
+          "domain": "logic"
+        },
+        "25": {
+          "name": "L25",
+          "type": "passive",
+          "net": "3V3_AON",
+          "domain": "logic"
+        },
+        "26": {
+          "name": "L26",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "27": {
+          "name": "L27",
+          "type": "passive",
+          "net": "ESP_BANK_CFG_CLK",
+          "domain": "logic"
+        },
+        "28": {
+          "name": "L28",
+          "type": "passive",
+          "net": "ESP_HEALTH_READY",
+          "domain": "logic"
+        },
+        "29": {
+          "name": "L29",
+          "type": "passive",
+          "net": "ESP_SOL_PERMIT",
+          "domain": "logic"
+        },
+        "30": {
+          "name": "L30",
+          "type": "passive",
+          "net": "GND",
+          "domain": "ground"
+        },
+        "31": {
+          "name": "L31",
+          "type": "passive",
+          "net": "PI_IF_ENABLE",
+          "domain": "logic"
+        },
+        "32": {
+          "name": "L32",
+          "type": "passive",
+          "net": "ACTUATOR_PERMIT_REQ",
+          "domain": "logic"
+        },
+        "33": {
+          "name": "L33",
+          "type": "passive",
+          "net": "ESC_PWM_RAW",
+          "domain": "logic"
+        },
+        "34": {
+          "name": "L34",
+          "type": "passive",
+          "net": "STEER_PWM_RAW",
+          "domain": "logic"
+        },
+        "35": {
+          "name": "L35",
+          "type": "passive",
+          "net": "5V_AON",
+          "domain": "power"
+        },
+        "36": {
+          "name": "L36",
+          "type": "passive",
+          "net": "3V3_AON",
+          "domain": "logic"
+        },
+        "37": {
+          "name": "L37",
+          "type": "passive",
+          "net": "3V3_AON",
+          "domain": "logic"
+        },
+        "38": {
+          "name": "L38",
+          "type": "passive",
+          "net": "ESP_BANK_CFG_CLK",
+          "domain": "logic"
+        },
+        "39": {
+          "name": "L39",
+          "type": "passive",
+          "net": "ESP_DEBUG_RX",
+          "domain": "logic"
+        },
+        "40": {
+          "name": "L40",
+          "type": "passive",
+          "net": "ESP_DEBUG_TX",
+          "domain": "logic"
+        },
+        "41": {
+          "name": "L41",
+          "type": "passive",
+          "net": "ESP_EN",
+          "domain": "logic"
+        }
+      },
+      "source": "ESP DevKitC-1 v1.1 includes the male header rails. Two Samtec SSW 22-position sockets mate with them.",
+      "role": "",
+      "board_dimensions_mm": [
+        38,
+        64,
+        1
+      ],
+      "assembly_estimate_minutes": [
+        6,
+        15,
+        35
+      ],
+      "fabrication_batch": 5,
+      "fanout_to": {
+        "1": "MOD1.J1.1",
+        "2": "MOD1.J1.22",
+        "3": "MOD1.J1.4",
+        "4": "MOD1.J1.5",
+        "5": "MOD1.J1.6",
+        "6": "MOD1.J1.22",
+        "7": "MOD1.J1.11",
+        "8": "MOD1.J1.22",
+        "9": "MOD1.J3.6",
+        "10": "MOD1.J1.10",
+        "11": "MOD1.J1.8",
+        "12": "MOD1.J1.9",
+        "13": "MOD1.J1.19",
+        "14": "MOD1.J1.22",
+        "15": "MOD1.J1.16",
+        "16": "MOD1.J1.17",
+        "17": "MOD1.J3.8",
+        "18": "MOD1.J1.22",
+        "19": "MOD1.J1.20",
+        "20": "MOD1.J3.9",
+        "21": "MOD1.J1.18",
+        "22": "MOD1.J1.22",
+        "23": "MOD1.J3.7",
+        "24": "MOD1.J3.18",
+        "25": "MOD1.J1.1",
+        "26": "MOD1.J1.22",
+        "27": "MOD1.J3.5",
+        "28": "MOD1.J3.16",
+        "29": "MOD1.J3.17",
+        "30": "MOD1.J1.22",
+        "31": "MOD1.J3.4",
+        "32": "MOD1.J1.15",
+        "33": "MOD1.J1.7",
+        "34": "MOD1.J1.12",
+        "35": "MOD1.J1.21",
+        "36": "MOD1.J1.1",
+        "37": "MOD1.J1.1",
+        "38": "MOD1.J3.5",
+        "39": "MOD1.J3.3",
+        "40": "MOD1.J3.2",
+        "41": "MOD1.J1.3"
+      },
+      "quantity": 1,
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "cost": {
+        "source_kind": "design_assumption",
+        "rationale": "Unquoted US small-lot allowance for Socketed ESP fanout, individually drilled lead lands (044-PCB-11); estimate covers one installed unit or indicated raw-material increment."
+      },
+      "mass_g": {
+        "low": 3.85664,
+        "nominal": 4.8208,
+        "high": 6.26704,
+        "source_kind": "calculation",
+        "rationale": "1.0 mm laminate at effective 1.9 g/cm³ including copper, +0.2g solder. Dimensions provisional."
       }
     }
   ],
@@ -30462,7 +32046,9 @@
       ],
       "components": [
         "BT1",
-        "J1105"
+        "J1105",
+        "R108",
+        "U101"
       ],
       "nets": [
         "CELL_MID",
@@ -30475,11 +32061,11 @@
           "pins": [
             {
               "reference": "BT1",
-              "pin": "B2"
+              "pin": "P"
             },
             {
-              "reference": "J1105",
-              "pin": "3"
+              "reference": "R108",
+              "pin": "1"
             }
           ]
         },
@@ -30501,10 +32087,10 @@
           "pins": [
             {
               "reference": "BT1",
-              "pin": "B0"
+              "pin": "N"
             },
             {
-              "reference": "J1105",
+              "reference": "U101",
               "pin": "1"
             }
           ]
@@ -33165,12 +34751,15 @@
         "J1404"
       ],
       "nets": [
+        "5V_PI",
         "ESP_BRIDGE_DM",
         "ESP_BRIDGE_DP",
+        "ESP_BRIDGE_VBUS",
         "ESP_DEBUG_RX",
         "ESP_DEBUG_TX",
         "ESP_NATIVE_DM",
         "ESP_NATIVE_DP",
+        "ESP_NATIVE_VBUS",
         "GND",
         "PI_USB_DM",
         "PI_USB_DP"
@@ -33591,18 +35180,48 @@
       ],
       "components": [
         "MOD1",
-        "SW701"
+        "Q702",
+        "R720",
+        "SW704",
+        "U702"
       ],
       "nets": [
-        "STOP_OK"
+        "STOP_FET_GATE",
+        "STOP_OK",
+        "STOP_SENSE_N",
+        "STOP_WET"
       ],
       "paths": [
         {
           "id": "sense",
           "pins": [
             {
-              "reference": "SW701",
+              "reference": "SW704",
               "pin": "22"
+            },
+            {
+              "reference": "R720",
+              "pin": "1"
+            },
+            {
+              "reference": "R720",
+              "pin": "2"
+            },
+            {
+              "reference": "Q702",
+              "pin": "1"
+            },
+            {
+              "reference": "Q702",
+              "pin": "3"
+            },
+            {
+              "reference": "U702",
+              "pin": "3"
+            },
+            {
+              "reference": "U702",
+              "pin": "4"
             },
             {
               "reference": "MOD1",
@@ -33611,7 +35230,35 @@
           ]
         }
       ],
-      "transfers": []
+      "transfers": [
+        {
+          "reference": "R720",
+          "pins": [
+            "1",
+            "2"
+          ],
+          "source_kind": "design_assumption",
+          "rationale": "R720, 10k: signal/current transfer in the stated enabled or normal polarity state. See Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.."
+        },
+        {
+          "reference": "Q702",
+          "pins": [
+            "1",
+            "3"
+          ],
+          "source_kind": "design_assumption",
+          "rationale": "Q702, Stop sense level shift: signal/current transfer in the stated enabled or normal polarity state. See Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.."
+        },
+        {
+          "reference": "U702",
+          "pins": [
+            "3",
+            "4"
+          ],
+          "source_kind": "design_assumption",
+          "rationale": "U702, Schmitt inverters: signal/current transfer in the stated enabled or normal polarity state. See Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.."
+        }
+      ]
     },
     {
       "id": "temperature-placement",
@@ -33706,10 +35353,6 @@
           "pin": "1"
         },
         {
-          "reference": "SW701",
-          "pin": "21"
-        },
-        {
           "reference": "R701",
           "pin": "1"
         },
@@ -33743,6 +35386,10 @@
         },
         {
           "reference": "C3702",
+          "pin": "1"
+        },
+        {
+          "reference": "R722",
           "pin": "1"
         },
         {
@@ -33908,6 +35555,30 @@
         {
           "reference": "MECH15",
           "pin": "31"
+        },
+        {
+          "reference": "J1410",
+          "pin": "1"
+        },
+        {
+          "reference": "J1410",
+          "pin": "2"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "1"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "25"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "36"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "37"
         }
       ]
     },
@@ -34348,12 +36019,24 @@
           "pin": "J8.1"
         },
         {
+          "reference": "MOD3",
+          "pin": "J8.17"
+        },
+        {
           "reference": "J1301",
           "pin": "1"
         },
         {
+          "reference": "J1301",
+          "pin": "17"
+        },
+        {
           "reference": "J1302",
           "pin": "1"
+        },
+        {
+          "reference": "J1302",
+          "pin": "17"
         }
       ]
     },
@@ -34437,6 +36120,22 @@
         {
           "reference": "MOD1",
           "pin": "J1.21"
+        },
+        {
+          "reference": "D1401",
+          "pin": "1"
+        },
+        {
+          "reference": "D1407",
+          "pin": "1"
+        },
+        {
+          "reference": "J1410",
+          "pin": "21"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "35"
         }
       ]
     },
@@ -34523,10 +36222,42 @@
         },
         {
           "reference": "MOD3",
+          "pin": "J8.2"
+        },
+        {
+          "reference": "MOD3",
+          "pin": "J8.4"
+        },
+        {
+          "reference": "MOD3",
           "pin": "PWR.1"
         },
         {
+          "reference": "MOD3",
+          "pin": "USB.1"
+        },
+        {
+          "reference": "J1301",
+          "pin": "2"
+        },
+        {
+          "reference": "J1301",
+          "pin": "4"
+        },
+        {
+          "reference": "J1302",
+          "pin": "2"
+        },
+        {
+          "reference": "J1302",
+          "pin": "4"
+        },
+        {
           "reference": "J1303",
+          "pin": "1"
+        },
+        {
+          "reference": "J1403",
           "pin": "1"
         }
       ]
@@ -34607,6 +36338,14 @@
         {
           "reference": "MECH15",
           "pin": "38"
+        },
+        {
+          "reference": "J1410",
+          "pin": "15"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "32"
         }
       ]
     },
@@ -34733,6 +36472,14 @@
         {
           "reference": "MECH15",
           "pin": "15"
+        },
+        {
+          "reference": "J1411",
+          "pin": "6"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "9"
         }
       ]
     },
@@ -36007,10 +37754,6 @@
           "pin": "-"
         },
         {
-          "reference": "J1105",
-          "pin": "1"
-        },
-        {
           "reference": "J1539",
           "pin": "2"
         },
@@ -36055,10 +37798,6 @@
         {
           "reference": "J1104",
           "pin": "+"
-        },
-        {
-          "reference": "J1105",
-          "pin": "3"
         }
       ]
     },
@@ -36732,6 +38471,10 @@
           "pin": "11"
         },
         {
+          "reference": "SW704",
+          "pin": "21"
+        },
+        {
           "reference": "F1102",
           "pin": "2"
         }
@@ -36830,6 +38573,36 @@
       ]
     },
     {
+      "id": "ESC_AUX_PARKED",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "ESC1",
+          "pin": "AUX"
+        },
+        {
+          "reference": "J1115",
+          "pin": "AUX"
+        },
+        {
+          "reference": "W1115",
+          "pin": "AUX"
+        },
+        {
+          "reference": "W1115",
+          "pin": "END"
+        }
+      ]
+    },
+    {
       "id": "ESC_BAT_PLUS",
       "domain": "power",
       "variants": [
@@ -36848,6 +38621,14 @@
         {
           "reference": "ESC1",
           "pin": "B+"
+        },
+        {
+          "reference": "J1110",
+          "pin": "+"
+        },
+        {
+          "reference": "J1111",
+          "pin": "+"
         }
       ]
     },
@@ -36911,6 +38692,14 @@
         {
           "reference": "MECH15",
           "pin": "39"
+        },
+        {
+          "reference": "J1410",
+          "pin": "7"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "33"
         }
       ]
     },
@@ -36953,6 +38742,26 @@
         {
           "reference": "MECH15",
           "pin": "9"
+        },
+        {
+          "reference": "J1115",
+          "pin": "S"
+        },
+        {
+          "reference": "W1115",
+          "pin": "S"
+        },
+        {
+          "reference": "W1115",
+          "pin": "J1"
+        },
+        {
+          "reference": "J1116",
+          "pin": "1"
+        },
+        {
+          "reference": "PCB10",
+          "pin": "1"
         }
       ]
     },
@@ -37049,6 +38858,18 @@
         {
           "reference": "MECH15",
           "pin": "33"
+        },
+        {
+          "reference": "J1411",
+          "pin": "5"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "27"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "38"
         }
       ]
     },
@@ -37097,6 +38918,32 @@
       ]
     },
     {
+      "id": "ESP_BRIDGE_VBUS",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD1",
+          "pin": "UARTUSB.1"
+        },
+        {
+          "reference": "J1402",
+          "pin": "1"
+        },
+        {
+          "reference": "D1401",
+          "pin": "2"
+        }
+      ]
+    },
+    {
       "id": "ESP_DEBUG_RX",
       "domain": "logic",
       "variants": [
@@ -37115,6 +38962,14 @@
         {
           "reference": "J1404",
           "pin": "2"
+        },
+        {
+          "reference": "J1411",
+          "pin": "3"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "39"
         }
       ]
     },
@@ -37137,6 +38992,14 @@
         {
           "reference": "J1404",
           "pin": "1"
+        },
+        {
+          "reference": "J1411",
+          "pin": "2"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "40"
         }
       ]
     },
@@ -37163,6 +39026,14 @@
         {
           "reference": "MOD1",
           "pin": "J1.3"
+        },
+        {
+          "reference": "J1410",
+          "pin": "3"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "41"
         }
       ]
     },
@@ -37205,6 +39076,14 @@
         {
           "reference": "MECH15",
           "pin": "34"
+        },
+        {
+          "reference": "J1411",
+          "pin": "16"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "28"
         }
       ]
     },
@@ -37231,6 +39110,10 @@
         {
           "reference": "J1401",
           "pin": "2"
+        },
+        {
+          "reference": "J1411",
+          "pin": "20"
         }
       ]
     },
@@ -37257,6 +39140,36 @@
         {
           "reference": "J1401",
           "pin": "3"
+        },
+        {
+          "reference": "J1411",
+          "pin": "19"
+        }
+      ]
+    },
+    {
+      "id": "ESP_NATIVE_VBUS",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD1",
+          "pin": "USB.1"
+        },
+        {
+          "reference": "J1401",
+          "pin": "1"
+        },
+        {
+          "reference": "D1407",
+          "pin": "2"
         }
       ]
     },
@@ -37295,6 +39208,14 @@
         {
           "reference": "MECH15",
           "pin": "35"
+        },
+        {
+          "reference": "J1411",
+          "pin": "17"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "29"
         }
       ]
     },
@@ -37332,6 +39253,14 @@
         },
         {
           "reference": "MECH15",
+          "pin": "4"
+        },
+        {
+          "reference": "J1410",
+          "pin": "5"
+        },
+        {
+          "reference": "PCB11",
           "pin": "4"
         }
       ]
@@ -37371,6 +39300,14 @@
         {
           "reference": "MECH15",
           "pin": "17"
+        },
+        {
+          "reference": "J1410",
+          "pin": "8"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "11"
         }
       ]
     },
@@ -37413,6 +39350,14 @@
         {
           "reference": "MECH15",
           "pin": "16"
+        },
+        {
+          "reference": "J1410",
+          "pin": "10"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "10"
         }
       ]
     },
@@ -37540,7 +39485,7 @@
         },
         {
           "reference": "Q103",
-          "pin": "2"
+          "pin": "3"
         }
       ]
     },
@@ -38137,10 +40082,6 @@
         },
         {
           "reference": "U702",
-          "pin": "3"
-        },
-        {
-          "reference": "U702",
           "pin": "5"
         },
         {
@@ -38161,6 +40102,18 @@
         },
         {
           "reference": "C3702",
+          "pin": "2"
+        },
+        {
+          "reference": "R719",
+          "pin": "2"
+        },
+        {
+          "reference": "R721",
+          "pin": "2"
+        },
+        {
+          "reference": "Q702",
           "pin": "2"
         },
         {
@@ -39162,6 +41115,86 @@
         {
           "reference": "MECH15",
           "pin": "50"
+        },
+        {
+          "reference": "J1110",
+          "pin": "-"
+        },
+        {
+          "reference": "J1111",
+          "pin": "-"
+        },
+        {
+          "reference": "J1115",
+          "pin": "R"
+        },
+        {
+          "reference": "W1115",
+          "pin": "R"
+        },
+        {
+          "reference": "W1115",
+          "pin": "J3"
+        },
+        {
+          "reference": "J1116",
+          "pin": "3"
+        },
+        {
+          "reference": "J1117",
+          "pin": "3"
+        },
+        {
+          "reference": "J1118",
+          "pin": "3"
+        },
+        {
+          "reference": "J1410",
+          "pin": "22"
+        },
+        {
+          "reference": "J1411",
+          "pin": "1"
+        },
+        {
+          "reference": "J1411",
+          "pin": "21"
+        },
+        {
+          "reference": "J1411",
+          "pin": "22"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "2"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "6"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "8"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "14"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "18"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "22"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "26"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "30"
         }
       ]
     },
@@ -39200,6 +41233,14 @@
         {
           "reference": "MECH15",
           "pin": "5"
+        },
+        {
+          "reference": "J1410",
+          "pin": "6"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "5"
         }
       ]
     },
@@ -39237,6 +41278,14 @@
         },
         {
           "reference": "MECH15",
+          "pin": "3"
+        },
+        {
+          "reference": "J1410",
+          "pin": "4"
+        },
+        {
+          "reference": "PCB11",
           "pin": "3"
         }
       ]
@@ -40002,6 +42051,14 @@
         {
           "reference": "MECH15",
           "pin": "22"
+        },
+        {
+          "reference": "J1410",
+          "pin": "17"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "16"
         }
       ]
     },
@@ -40024,6 +42081,18 @@
         {
           "reference": "ESC1",
           "pin": "M+"
+        },
+        {
+          "reference": "J1112",
+          "pin": "A"
+        },
+        {
+          "reference": "J1113",
+          "pin": "A"
+        },
+        {
+          "reference": "J1114",
+          "pin": "A"
         }
       ]
     },
@@ -40046,6 +42115,18 @@
         {
           "reference": "ESC1",
           "pin": "M-"
+        },
+        {
+          "reference": "J1112",
+          "pin": "B"
+        },
+        {
+          "reference": "J1113",
+          "pin": "B"
+        },
+        {
+          "reference": "J1114",
+          "pin": "B"
         }
       ]
     },
@@ -40336,7 +42417,7 @@
         },
         {
           "reference": "Q103",
-          "pin": "3"
+          "pin": "2"
         },
         {
           "reference": "R106",
@@ -40620,6 +42701,14 @@
         {
           "reference": "MECH15",
           "pin": "25"
+        },
+        {
+          "reference": "J1410",
+          "pin": "20"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "19"
         }
       ]
     },
@@ -40662,6 +42751,14 @@
         {
           "reference": "MECH15",
           "pin": "19"
+        },
+        {
+          "reference": "J1410",
+          "pin": "19"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "13"
         }
       ]
     },
@@ -40772,6 +42869,14 @@
         {
           "reference": "MECH15",
           "pin": "37"
+        },
+        {
+          "reference": "J1411",
+          "pin": "4"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "31"
         }
       ]
     },
@@ -40931,6 +43036,14 @@
         {
           "reference": "MECH15",
           "pin": "27"
+        },
+        {
+          "reference": "J1410",
+          "pin": "18"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "21"
         }
       ]
     },
@@ -41002,6 +43115,14 @@
         {
           "reference": "MECH15",
           "pin": "23"
+        },
+        {
+          "reference": "J1411",
+          "pin": "8"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "17"
         }
       ]
     },
@@ -41044,6 +43165,14 @@
         {
           "reference": "MECH15",
           "pin": "21"
+        },
+        {
+          "reference": "J1410",
+          "pin": "16"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "15"
         }
       ]
     },
@@ -41182,6 +43311,604 @@
       ]
     },
     {
+      "id": "PI_SPARE_GPIO0",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.27"
+        },
+        {
+          "reference": "J1301",
+          "pin": "27"
+        },
+        {
+          "reference": "J1302",
+          "pin": "27"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO1",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.28"
+        },
+        {
+          "reference": "J1301",
+          "pin": "28"
+        },
+        {
+          "reference": "J1302",
+          "pin": "28"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO10",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.19"
+        },
+        {
+          "reference": "J1301",
+          "pin": "19"
+        },
+        {
+          "reference": "J1302",
+          "pin": "19"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO11",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.23"
+        },
+        {
+          "reference": "J1301",
+          "pin": "23"
+        },
+        {
+          "reference": "J1302",
+          "pin": "23"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO12",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.32"
+        },
+        {
+          "reference": "J1301",
+          "pin": "32"
+        },
+        {
+          "reference": "J1302",
+          "pin": "32"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO13",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.33"
+        },
+        {
+          "reference": "J1301",
+          "pin": "33"
+        },
+        {
+          "reference": "J1302",
+          "pin": "33"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO16",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.36"
+        },
+        {
+          "reference": "J1301",
+          "pin": "36"
+        },
+        {
+          "reference": "J1302",
+          "pin": "36"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO18",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.12"
+        },
+        {
+          "reference": "J1301",
+          "pin": "12"
+        },
+        {
+          "reference": "J1302",
+          "pin": "12"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO19",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.35"
+        },
+        {
+          "reference": "J1301",
+          "pin": "35"
+        },
+        {
+          "reference": "J1302",
+          "pin": "35"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO2",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.3"
+        },
+        {
+          "reference": "J1301",
+          "pin": "3"
+        },
+        {
+          "reference": "J1302",
+          "pin": "3"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO20",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.38"
+        },
+        {
+          "reference": "J1301",
+          "pin": "38"
+        },
+        {
+          "reference": "J1302",
+          "pin": "38"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO21",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.40"
+        },
+        {
+          "reference": "J1301",
+          "pin": "40"
+        },
+        {
+          "reference": "J1302",
+          "pin": "40"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO22",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.15"
+        },
+        {
+          "reference": "J1301",
+          "pin": "15"
+        },
+        {
+          "reference": "J1302",
+          "pin": "15"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO23",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.16"
+        },
+        {
+          "reference": "J1301",
+          "pin": "16"
+        },
+        {
+          "reference": "J1302",
+          "pin": "16"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO24",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.18"
+        },
+        {
+          "reference": "J1301",
+          "pin": "18"
+        },
+        {
+          "reference": "J1302",
+          "pin": "18"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO25",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.22"
+        },
+        {
+          "reference": "J1301",
+          "pin": "22"
+        },
+        {
+          "reference": "J1302",
+          "pin": "22"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO3",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.5"
+        },
+        {
+          "reference": "J1301",
+          "pin": "5"
+        },
+        {
+          "reference": "J1302",
+          "pin": "5"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO4",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.7"
+        },
+        {
+          "reference": "J1301",
+          "pin": "7"
+        },
+        {
+          "reference": "J1302",
+          "pin": "7"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO5",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.29"
+        },
+        {
+          "reference": "J1301",
+          "pin": "29"
+        },
+        {
+          "reference": "J1302",
+          "pin": "29"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO6",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.31"
+        },
+        {
+          "reference": "J1301",
+          "pin": "31"
+        },
+        {
+          "reference": "J1302",
+          "pin": "31"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO7",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.26"
+        },
+        {
+          "reference": "J1301",
+          "pin": "26"
+        },
+        {
+          "reference": "J1302",
+          "pin": "26"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO8",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.24"
+        },
+        {
+          "reference": "J1301",
+          "pin": "24"
+        },
+        {
+          "reference": "J1302",
+          "pin": "24"
+        }
+      ]
+    },
+    {
+      "id": "PI_SPARE_GPIO9",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb",
+        "wire_harness"
+      ],
+      "endpoints": [
+        {
+          "reference": "MOD3",
+          "pin": "J8.21"
+        },
+        {
+          "reference": "J1301",
+          "pin": "21"
+        },
+        {
+          "reference": "J1302",
+          "pin": "21"
+        }
+      ]
+    },
+    {
       "id": "PI_TX_3V3",
       "domain": "logic",
       "variants": [
@@ -41254,6 +43981,14 @@
         {
           "reference": "MECH15",
           "pin": "18"
+        },
+        {
+          "reference": "J1410",
+          "pin": "9"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "12"
         }
       ]
     },
@@ -41415,6 +44150,14 @@
         {
           "reference": "MECH15",
           "pin": "26"
+        },
+        {
+          "reference": "J1411",
+          "pin": "9"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "20"
         }
       ]
     },
@@ -41473,6 +44216,14 @@
         {
           "reference": "MECH15",
           "pin": "29"
+        },
+        {
+          "reference": "J1411",
+          "pin": "7"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "23"
         }
       ]
     },
@@ -41531,6 +44282,14 @@
         {
           "reference": "MECH15",
           "pin": "30"
+        },
+        {
+          "reference": "J1411",
+          "pin": "18"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "24"
         }
       ]
     },
@@ -42250,6 +45009,30 @@
         {
           "reference": "M2",
           "pin": "V"
+        },
+        {
+          "reference": "J1115",
+          "pin": "V"
+        },
+        {
+          "reference": "W1115",
+          "pin": "V"
+        },
+        {
+          "reference": "W1115",
+          "pin": "J2"
+        },
+        {
+          "reference": "J1116",
+          "pin": "2"
+        },
+        {
+          "reference": "J1117",
+          "pin": "2"
+        },
+        {
+          "reference": "J1118",
+          "pin": "2"
         }
       ]
     },
@@ -42582,6 +45365,14 @@
         {
           "reference": "MECH15",
           "pin": "40"
+        },
+        {
+          "reference": "J1410",
+          "pin": "12"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "34"
         }
       ]
     },
@@ -42624,6 +45415,43 @@
         {
           "reference": "MECH15",
           "pin": "11"
+        },
+        {
+          "reference": "J1117",
+          "pin": "1"
+        },
+        {
+          "reference": "J1118",
+          "pin": "1"
+        },
+        {
+          "reference": "PCB10",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "id": "STOP_FET_GATE",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb"
+      ],
+      "endpoints": [
+        {
+          "reference": "R720",
+          "pin": "2"
+        },
+        {
+          "reference": "R721",
+          "pin": "1"
+        },
+        {
+          "reference": "Q702",
+          "pin": "1"
         }
       ]
     },
@@ -42640,12 +45468,12 @@
       ],
       "endpoints": [
         {
-          "reference": "SW701",
-          "pin": "22"
-        },
-        {
           "reference": "R703",
           "pin": "1"
+        },
+        {
+          "reference": "U702",
+          "pin": "4"
         },
         {
           "reference": "U703",
@@ -42670,6 +45498,14 @@
         {
           "reference": "MECH15",
           "pin": "13"
+        },
+        {
+          "reference": "J1410",
+          "pin": "11"
+        },
+        {
+          "reference": "PCB11",
+          "pin": "7"
         }
       ]
     },
@@ -42712,6 +45548,56 @@
         {
           "reference": "U1005",
           "pin": "9"
+        }
+      ]
+    },
+    {
+      "id": "STOP_SENSE_N",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb"
+      ],
+      "endpoints": [
+        {
+          "reference": "U702",
+          "pin": "3"
+        },
+        {
+          "reference": "Q702",
+          "pin": "3"
+        },
+        {
+          "reference": "R722",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "id": "STOP_WET",
+      "domain": "logic",
+      "variants": [
+        "harness",
+        "carrier"
+      ],
+      "media": [
+        "pcb"
+      ],
+      "endpoints": [
+        {
+          "reference": "SW704",
+          "pin": "22"
+        },
+        {
+          "reference": "R719",
+          "pin": "1"
+        },
+        {
+          "reference": "R720",
+          "pin": "1"
         }
       ]
     },

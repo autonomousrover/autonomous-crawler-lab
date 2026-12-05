@@ -2702,5 +2702,765 @@
   },
   "source_migrations": {
     "reserve-charge-temperature": "LTC3350 change: independent TMP390A2DRLR OUTA and OUTB hardware inhibits (TI SBOS904A Table 5-1), local bias and return; separate LTC3350 GPI thermistor remains the reserve-manager-temperature path. See power-reference-audit.md."
-  }
+  },
+  "required_circuit_support": [
+    {
+      "basis": "BQ28Z610-R1 SLUSE07B Fig 9-1; 2S pack FET gate bias, input and Kelvin filters",
+      "source": "https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf",
+      "parts": {
+        "R101": {
+          "value": "10M",
+          "pins": {
+            "1": "GATE_CHG",
+            "2": "PACK_FUSED"
+          }
+        },
+        "R102": {
+          "value": "10M",
+          "pins": {
+            "1": "GATE_DSG",
+            "2": "PACK_P"
+          }
+        },
+        "R103": {
+          "value": "5.1k",
+          "pins": {
+            "1": "GATE_CHG",
+            "2": "BMS_CHG"
+          }
+        },
+        "R104": {
+          "value": "5.1k",
+          "pins": {
+            "1": "GATE_DSG",
+            "2": "BMS_DSG"
+          }
+        },
+        "R105": {
+          "value": "10k",
+          "pins": {
+            "1": "BMS_AUX_G",
+            "2": "GND"
+          }
+        },
+        "R106": {
+          "value": "10",
+          "pins": {
+            "1": "PACK_SENSE",
+            "2": "PACK_P"
+          }
+        },
+        "R107": {
+          "value": "100",
+          "pins": {
+            "1": "CELL_MID",
+            "2": "VC1"
+          }
+        },
+        "R108": {
+          "value": "5.1",
+          "pins": {
+            "1": "CELL_P",
+            "2": "VC2"
+          }
+        },
+        "C101": {
+          "value": "1uF",
+          "pins": {
+            "1": "VC1",
+            "2": "VC2"
+          }
+        },
+        "C102": {
+          "value": "100nF",
+          "pins": {
+            "1": "VC1",
+            "2": "CELL_N"
+          }
+        },
+        "C103": {
+          "value": "2.2uF",
+          "pins": {
+            "1": "PBI",
+            "2": "CELL_N"
+          }
+        },
+        "R110": {
+          "value": "100",
+          "pins": {
+            "1": "PACK_K_CELL",
+            "2": "SHUNT_PF"
+          }
+        },
+        "R111": {
+          "value": "100",
+          "pins": {
+            "1": "PACK_K_OUT",
+            "2": "SHUNT_NF"
+          }
+        },
+        "C108": {
+          "value": "100nF",
+          "pins": {
+            "1": "SHUNT_PF",
+            "2": "SHUNT_NF"
+          }
+        },
+        "C109": {
+          "value": "100nF",
+          "pins": {
+            "1": "SHUNT_PF",
+            "2": "CELL_N"
+          }
+        },
+        "C110": {
+          "value": "100nF",
+          "pins": {
+            "1": "SHUNT_NF",
+            "2": "CELL_N"
+          }
+        },
+        "Q103": {
+          "mpn": "2N7002K-7",
+          "pins": {
+            "1": "BMS_AUX_G",
+            "2": "PACK_P",
+            "3": "GATE_DSG"
+          }
+        },
+        "U101": {
+          "mpn": "BQ28Z610DRZR-R1",
+          "pins": {
+            "1": "CELL_N",
+            "2": "SHUNT_NF",
+            "3": "SHUNT_PF",
+            "4": "PACK_THERM",
+            "7": "BMS_DSG",
+            "8": "PACK_SENSE",
+            "9": "BMS_CHG",
+            "10": "PBI",
+            "11": "VC2",
+            "12": "VC1",
+            "13": "CELL_N"
+          }
+        },
+        "Q101": {
+          "mpn": "CSD17581Q3A",
+          "pins": {
+            "1": "PACK_FUSED",
+            "4": "GATE_CHG",
+            "5": "FET_PAIR_D",
+            "9": "FET_PAIR_D"
+          }
+        },
+        "Q102": {
+          "mpn": "CSD17581Q3A",
+          "pins": {
+            "1": "PACK_P",
+            "4": "GATE_DSG",
+            "5": "FET_PAIR_D",
+            "9": "FET_PAIR_D"
+          }
+        }
+      }
+    },
+    {
+      "basis": "BQ25798 Rev C Table 5-1 / analog application, separate qualified hardware permit",
+      "source": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+      "parts": {
+        "C203": {
+          "value": "47nF",
+          "pins": {
+            "1": "BST1",
+            "2": "SW1"
+          }
+        },
+        "C204": {
+          "value": "47nF",
+          "pins": {
+            "1": "BST2",
+            "2": "SW2"
+          }
+        },
+        "C205": {
+          "value": "4.7uF",
+          "pins": {
+            "1": "REGN",
+            "2": "GND"
+          }
+        },
+        "R203": {
+          "value": "6.04k",
+          "pins": {
+            "1": "PROG",
+            "2": "GND"
+          }
+        },
+        "R204": {
+          "value": "30.1k",
+          "pins": {
+            "1": "REGN",
+            "2": "ILIM"
+          }
+        },
+        "R205": {
+          "value": "10k",
+          "pins": {
+            "1": "ILIM",
+            "2": "GND"
+          }
+        },
+        "R206": {
+          "value": "5.23k",
+          "pins": {
+            "1": "REGN",
+            "2": "SOL_TS"
+          }
+        },
+        "R207": {
+          "value": "30.1k",
+          "pins": {
+            "1": "SOL_TS",
+            "2": "GND"
+          }
+        },
+        "R208": {
+          "value": "10k",
+          "pins": {
+            "1": "REGN",
+            "2": "SOLAR_CE_N"
+          }
+        },
+        "R209": {
+          "value": "100k",
+          "pins": {
+            "1": "SOL_CHARGE_GATE",
+            "2": "GND"
+          }
+        },
+        "C206": {
+          "value": "1nF / 50V",
+          "footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "pins": {
+            "1": "SDRV",
+            "2": "GND"
+          }
+        }
+      }
+    },
+    {
+      "basis": "LTC3350 Rev D controller pin descriptions and charger-only Figure 3; candidate input/output filters, pump, boot, VCC and compensation",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ltc3350.pdf",
+      "parts": {
+        "C401": {
+          "value": "100nF",
+          "pins": {
+            "1": "SYS_COMPUTE",
+            "2": "GND"
+          }
+        },
+        "C402": {
+          "value": "10uF",
+          "pins": {
+            "1": "SYS_COMPUTE",
+            "2": "GND"
+          }
+        },
+        "C403": {
+          "value": "10uF",
+          "pins": {
+            "1": "CBUCK_IN",
+            "2": "GND"
+          }
+        },
+        "C404": {
+          "value": "10uF",
+          "pins": {
+            "1": "CBUCK_IN",
+            "2": "GND"
+          }
+        },
+        "C405": {
+          "value": "1uF",
+          "pins": {
+            "1": "VOUTM5",
+            "2": "CBUCK_PRE"
+          }
+        },
+        "C406": {
+          "value": "100nF",
+          "pins": {
+            "1": "BST",
+            "2": "RES_SW"
+          }
+        },
+        "C407": {
+          "value": "4.7uF",
+          "pins": {
+            "1": "INTVCC",
+            "2": "GND"
+          }
+        },
+        "C408": {
+          "value": "1uF",
+          "pins": {
+            "1": "VCC2P5",
+            "2": "GND"
+          }
+        },
+        "C409": {
+          "value": "6.8nF",
+          "pins": {
+            "1": "VC",
+            "2": "GND"
+          }
+        },
+        "C410": {
+          "value": "100nF",
+          "pins": {
+            "1": "CFP",
+            "2": "CFN"
+          }
+        },
+        "C411": {
+          "value": "100nF",
+          "pins": {
+            "1": "VCAPP5",
+            "2": "BANK_BUS"
+          }
+        },
+        "C412": {
+          "value": "22uF",
+          "pins": {
+            "1": "BANK_BUS",
+            "2": "GND"
+          }
+        },
+        "R407": {
+          "value": "316k",
+          "pins": {
+            "1": "BANK_BUS",
+            "2": "CAPFB"
+          }
+        },
+        "R408": {
+          "value": "100k",
+          "pins": {
+            "1": "CAPFB",
+            "2": "GND"
+          }
+        },
+        "R409": {
+          "value": "107k",
+          "pins": {
+            "1": "RT",
+            "2": "GND"
+          }
+        },
+        "R410": {
+          "value": "499",
+          "pins": {
+            "1": "ITST",
+            "2": "GND"
+          }
+        },
+        "U401": {
+          "mpn": "LTC3350EUHF#PBF",
+          "pins": {
+            "7": "INTVCC",
+            "20": null,
+            "35": "VCC2P5",
+            "36": "GND",
+            "28": "INTVCC",
+            "29": "INTVCC",
+            "21": "BANK_BUS",
+            "22": "ICAP",
+            "12": "CAPRTN",
+            "13": "CAP1",
+            "14": "CAP2",
+            "15": "CAP2",
+            "16": "CAP2"
+          }
+        },
+        "R310": {
+          "value": "2.7R / 1W",
+          "pins": {
+            "1": "GND",
+            "2": "CAPRTN"
+          }
+        },
+        "R311": {
+          "value": "2.7R / 1W",
+          "pins": {
+            "1": "BANK_MID",
+            "2": "CAP1"
+          }
+        },
+        "R312": {
+          "value": "2.7R / 1W",
+          "pins": {
+            "1": "BANK_TOP",
+            "2": "CAP2"
+          }
+        }
+      }
+    },
+    {
+      "basis": "LTC3350 PFI positive permit; threshold divider switch default-off. TMP390A2 Table 7 and independent remotely biased fault outputs",
+      "source": "https://www.ti.com/lit/ds/symlink/tmp390.pdf",
+      "parts": {
+        "R515": {
+          "value": "9.09k",
+          "pins": {
+            "1": "HOT_SET",
+            "2": "GND"
+          }
+        },
+        "R516": {
+          "value": "21.5k",
+          "pins": {
+            "1": "COLD_SET",
+            "2": "GND"
+          }
+        },
+        "R517": {
+          "value": "4.7k",
+          "pins": {
+            "1": "3V3_GUARD",
+            "2": "BANK_HOT_OK"
+          }
+        },
+        "R518": {
+          "value": "4.7k",
+          "pins": {
+            "1": "3V3_GUARD",
+            "2": "BANK_COLD_OK"
+          }
+        },
+        "R519": {
+          "value": "47k",
+          "pins": {
+            "1": "BANK_HOT_OK",
+            "2": "GND"
+          }
+        },
+        "R520": {
+          "value": "47k",
+          "pins": {
+            "1": "BANK_COLD_OK",
+            "2": "GND"
+          }
+        },
+        "R521": {
+          "value": "100k",
+          "pins": {
+            "1": "SYS_COMPUTE",
+            "2": "PFI_GATE"
+          }
+        },
+        "R522": {
+          "value": "100k",
+          "pins": {
+            "1": "BANK_PERMIT",
+            "2": "GND"
+          }
+        },
+        "R523": {
+          "value": "39.2k",
+          "pins": {
+            "1": "PFI_FEED",
+            "2": "PFI"
+          }
+        },
+        "R524": {
+          "value": "10k",
+          "pins": {
+            "1": "PFI",
+            "2": "GND"
+          }
+        },
+        "C508": {
+          "value": "1nF",
+          "pins": {
+            "1": "PFI",
+            "2": "GND"
+          }
+        },
+        "Q501": {
+          "mpn": "BSS84-7-F",
+          "pins": {
+            "1": "PFI_GATE",
+            "2": "SYS_COMPUTE",
+            "3": "PFI_FEED"
+          }
+        },
+        "Q502": {
+          "mpn": "2N7002K-7",
+          "pins": {
+            "1": "BANK_PERMIT",
+            "2": "GND",
+            "3": "PFI_GATE"
+          }
+        },
+        "R501": {
+          "value": "3.2k",
+          "pins": {
+            "1": "BANK_MID",
+            "2": "LOW_SAMPLE"
+          }
+        },
+        "R502": {
+          "value": "100k",
+          "pins": {
+            "1": "LOW_SAMPLE",
+            "2": "GND"
+          }
+        },
+        "R503": {
+          "value": "3.2k",
+          "pins": {
+            "1": "BANK_MID",
+            "2": "HIGH_REF_R"
+          }
+        },
+        "R504": {
+          "value": "100k",
+          "pins": {
+            "1": "HIGH_REF_R",
+            "2": "HIGH_REF"
+          }
+        },
+        "R505": {
+          "value": "100k",
+          "pins": {
+            "1": "VREF25",
+            "2": "HIGH_REF"
+          }
+        },
+        "R506": {
+          "value": "3.2k",
+          "pins": {
+            "1": "BANK_TOP",
+            "2": "HIGH_SAMPLE_R"
+          }
+        },
+        "R507": {
+          "value": "100k",
+          "pins": {
+            "1": "HIGH_SAMPLE_R",
+            "2": "HIGH_SAMPLE"
+          }
+        },
+        "R508": {
+          "value": "100k",
+          "pins": {
+            "1": "HIGH_SAMPLE",
+            "2": "GND"
+          }
+        },
+        "R509": {
+          "value": "10k",
+          "pins": {
+            "1": "3V3_GUARD",
+            "2": "LOW_OV_OK"
+          }
+        },
+        "R510": {
+          "value": "10k",
+          "pins": {
+            "1": "3V3_GUARD",
+            "2": "HIGH_OV_OK"
+          }
+        },
+        "R512": {
+          "value": "47k",
+          "pins": {
+            "1": "VCC2P5",
+            "2": "MANAGER_VSENSE"
+          }
+        },
+        "R513": {
+          "value": "10k",
+          "pins": {
+            "1": "MANAGER_VSENSE",
+            "2": "GND"
+          }
+        },
+        "R514": {
+          "value": "47k",
+          "pins": {
+            "1": "ESP_BANK_CFG_CLK",
+            "2": "GND"
+          }
+        }
+      }
+    },
+    {
+      "basis": "TI TPS63070 Rev B precision EN and FB; real operating endpoints for loaded converter",
+      "source": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+      "parts": {
+        "R606": {
+          "value": "523k",
+          "pins": {
+            "1": "5V_HELD",
+            "2": "HELD_FB"
+          }
+        },
+        "R607": {
+          "value": "100k",
+          "pins": {
+            "1": "HELD_FB",
+            "2": "GND"
+          }
+        },
+        "R610": {
+          "value": "47.5k",
+          "pins": {
+            "1": "MUX_OUT",
+            "2": "HELD_UV_EN"
+          }
+        },
+        "R611": {
+          "value": "10k",
+          "pins": {
+            "1": "HELD_UV_EN",
+            "2": "GND"
+          }
+        }
+      }
+    },
+    {
+      "basis": "TPS25947 Rev E eFuse enable/ramp/discharge; held-loop request and independent LTC6994 deadline",
+      "source": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+      "parts": {
+        "R804": {
+          "value": "1k",
+          "pins": {
+            "1": "PI_ON",
+            "2": "EFUSE_EN"
+          }
+        },
+        "R805": {
+          "value": "100k",
+          "pins": {
+            "1": "EFUSE_EN",
+            "2": "GND"
+          }
+        },
+        "C803": {
+          "value": "8.2nF",
+          "pins": {
+            "1": "EFUSE_DVDT",
+            "2": "GND"
+          }
+        },
+        "R810": {
+          "value": "1k",
+          "pins": {
+            "1": "5V_PI",
+            "2": "GND"
+          }
+        },
+        "R1005": {
+          "value": "100k",
+          "pins": {
+            "1": "PI_PWR_ON_REQ",
+            "2": "GND"
+          }
+        },
+        "R1006": {
+          "value": "100k",
+          "pins": {
+            "1": "ESP_HEALTH_READY",
+            "2": "GND"
+          }
+        },
+        "R1007": {
+          "value": "100k",
+          "pins": {
+            "1": "PI_PWR_OFF_REQ",
+            "2": "GND"
+          }
+        },
+        "R1011": {
+          "value": "237k",
+          "pins": {
+            "1": "TIMER_SET",
+            "2": "GND"
+          }
+        },
+        "R1012": {
+          "value": "1M",
+          "pins": {
+            "1": "3V3_HELD",
+            "2": "TIMER_DIV"
+          }
+        },
+        "R1013": {
+          "value": "887k",
+          "pins": {
+            "1": "TIMER_DIV",
+            "2": "GND"
+          }
+        }
+      }
+    },
+    {
+      "basis": "Omron A263-E1-20 pp43-44. A22-01S microload NC 1mA/5V, original A22-01 stays on motor power.",
+      "source": "https://www.ia.omron.com/products/family/1111/specification.html",
+      "parts": {
+        "R719": {
+          "value": "4.7k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric",
+          "pins": {
+            "1": "STOP_WET",
+            "2": "GND"
+          }
+        },
+        "SW701": {
+          "mpn": "A22E-M-02",
+          "pins": {
+            "11": "DRIVE_FUSED",
+            "12": "ESC_BAT_PLUS"
+          }
+        },
+        "SW704": {
+          "mpn": "A22-01S",
+          "pins": {
+            "21": "DRIVE_FUSED",
+            "22": "STOP_WET"
+          }
+        }
+      }
+    },
+    {
+      "basis": "PCB10 custom servo splitter routes the two PWM traces independently and shares only BEC and return. Stock three-wire Y leads cannot perform this function.",
+      "source": "configs/interconnect/construction.json, drive_interfaces",
+      "parts": {
+        "PCB10": {
+          "mpn": "044-PCB-10",
+          "pins": {
+            "1": "ESC_PWM_SAFE",
+            "2": "STEER_PWM_SAFE"
+          }
+        },
+        "J1116": {
+          "mpn": "M20-9990346",
+          "pins": {
+            "1": "ESC_PWM_SAFE",
+            "2": "SERVO_BEC",
+            "3": "GND"
+          }
+        },
+        "J1117": {
+          "mpn": "M20-9990346",
+          "pins": {
+            "1": "STEER_PWM_SAFE",
+            "2": "SERVO_BEC",
+            "3": "GND"
+          }
+        }
+      }
+    }
+  ]
 }

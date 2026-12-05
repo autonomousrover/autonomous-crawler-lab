@@ -9,7 +9,8 @@
     "reserve charger": "ADI LTC3350 Rev D and DC1937B Rev 3 sheet 1; charger only, no OUTFET",
     "guard": "TMP390 SBOS904A, TLV1702 SBOS589D, REF33 SBOS392I; independent limits at two cell groups and both temperature extremes",
     "compute": "TI TPS2121, TPS63070 and TPS25947 retained in research/sources/solar-2026-12-02/sources; prior integrated-electronics manual register",
-    "architecture": "research/sources/interconnect-2026-12-04/power-reference-audit.md"
+    "architecture": "research/sources/interconnect-2026-12-04/power-reference-audit.md",
+    "stop": "Omron A263-E1-20 pp43\u201344: A22E-M-02 + A22-01S replacing one stock A22-01. Study adds one no-charge spare removed block. https://www.ia.omron.com/products/family/1111/lineup.html"
   },
   "candidate_limits": {
     "pv_stc_v": 7.21,
@@ -39,7 +40,17 @@
       4.79
     ],
     "shutdown_deadline_nominal_s": 9.9405,
-    "shutdown_timeout_at_6W_J": 59.64
+    "shutdown_timeout_at_6W_J": 59.64,
+    "drive_fuse_A": 2,
+    "drive_continuous_assumption_A": 1.5,
+    "stop_microload_minimum_v": 5,
+    "stop_microload_minimum_a": 0.001,
+    "stop_microload_r_ohm": 4700,
+    "stop_sensing_total_extra_wh_day": [
+      0.218,
+      0.402
+    ],
+    "pack_autonomous_charging_allowed": false
   },
   "migration": "The LTC3350 GPI uses a bank thermistor. TMP390, independently bonded at the cells, now provides separate overtemperature and undertemperature inputs to the hardware enable chain. The reserve-charge-temperature interface retains its identity; explicit output, bias and return paths replace the old BQ24640 TS roles.",
   "failed_controls": [
@@ -63,7 +74,8 @@
     "Verify pack fault current, fuse breaking capacity and stop DC rating, BMS data flash and isolation on actual hardware",
     "Measure capacity, ESR, dropout, reserve-bank discharge and time available to Pi shutdown",
     "Verify connector polarity, pin numbering and service source exclusion on actual assemblies",
-    "Validate loop stability, PCB switching-current loops, thermal limits, pack sense and leakage at power removal"
+    "Validate loop stability, PCB switching-current loops, thermal limits, pack sense and leakage at power removal",
+    "GEA222S60X76GT requires supervised charging; the source study marked it inadmissible for installed autonomous solar charging. A compatible authorized pack or explicit change in manufacturer-supported use is required. Leave JP201 open."
   ],
   "erc_source_annotations": [
     [
@@ -178,7 +190,10 @@
     "Remove remote TMP390 bias or unplug entire sensor: near-sensor pulls disappear, near-controller low defaults must inhibit. A ground-open fault with bias intact is separately unresolved.",
     "Exhaust aged bank under 6 W until independent converter EN cutoff, keeping the real 9.9405 s deadline. Exercise threshold tolerance, ripple, rebound and recovered SYS while GPIO10 is held high.",
     "Model BQ watchdog reset to 1 A while GPIO charge permit stays high and JP201 is physically open. Keep unqualified charging impossible; no jumper fitting assumed.",
-    "Test Pi data OE withdrawal, active-low shutdown, fresh low-to-high BCM26 complete after pending, stale levels, lost held supply and actuator independence. Preserve missing/stale completion and unclean cutoff outcomes."
+    "Test Pi data OE withdrawal, active-low shutdown, fresh low-to-high BCM26 complete after pending, stale levels, lost held supply and actuator independence. Preserve missing/stale completion and unclean cutoff outcomes.",
+    "Open XT60 with midpoint lead connected; only cell midpoint at J1105.2 remains and neither full-current rail has a balance bypass. Test Q103 body-diode orientation, both main MOSFET reverse blocking and commanded enhancement.",
+    "Unplug every signal branch and remove their grounds; verify dedicated main and bank return current paths and voltage drops independently. Model regulator/ESC/Pi/backfeed exposure for prohibited USB mixes and isolated service configurations.",
+    "Propagate new maintained stop wetting branch and translation loss (0.218\u20130.402Wh/day before converter inefficiency), with failed old low-load contact case and unsupported Gens unattended charging retained."
   ],
   "reviewed_erc_pairs": [
     {
@@ -231,6 +246,19 @@
       "severity": "warning",
       "source": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
       "basis": "TI BQ25798 SLUSDV2C Table 5-1, BAT 22 and 23, common battery charging power connection to pack positive. Battery charge and discharge can traverse this port; KiCad bidirectional pin vs one power-source flag represents the two directions. Both pins must remain at the protected positive terminal. JP201 open keeps physical charging inhibited."
+    }
+  ],
+  "review_parent": "Run 03 passed its native self-consistency checks but was rejected by an independent physical-circuit and interface review. Revised candidate retains all 170 functional conductor obligations.",
+  "review_source_downloads": [
+    {
+      "local_cache": "esp-dev-rev11.pdf",
+      "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+      "sha256": "f116b5d9f1fdce126e9a63d8450388eb11295d8322d831502fbc9729442b72e4"
+    },
+    {
+      "local_cache": "mb-g2.pdf",
+      "url": "https://cdn.shopify.com/s/files/1/0279/0034/6416/files/MB100-G2_Instruction_Manual.pdf?v=1777273600",
+      "sha256": "bfa4ea09aa969fbc7e7019af94ee51b050b80b394450871c0782485c9e06e105"
     }
   ]
 }

@@ -218,3 +218,146 @@ def test_erc_disposition_rejects_wrong_pin_net_and_additional_conflict():
     duplicated=deepcopy(rows)
     duplicated["sheets"][0]["violations"].append(cases[0])
     assert review_erc(duplicated,d,v)["unexplained"]
+
+
+def test_main_mate_open_with_balance_mated_has_no_pack_load_loop():
+    d = model()
+    p = {c["reference"]:c for c in d["components"]}
+    # G-Tech B0 and B2 really exist at the pack. Only midpoint gets a vehicle contact.
+    assert [p["BT1"]["pins"][n]["net"] for n in ("B0","B1","B2")] == ["CELL_N","CELL_MID","CELL_P"]
+    after_main_removed = {v["net"] for v in p["J1105"]["pins"].values() if v["net"]}
+    assert after_main_removed == {"CELL_MID"}
+    assert p["R107"]["pins"]["1"]["net"]=="CELL_MID"
+    assert p["R107"]["value"]=="100"
+
+
+def test_enhancement_gate_and_both_off_state_body_diode_directions():
+    d = model()
+    t = terminal_map(d)
+    assert (t["Q103","1"],t["Q103","2"],t["Q103","3"]) == ("BMS_AUX_G","PACK_P","GATE_DSG")
+    for ref,source,gate in (("Q101","PACK_FUSED","GATE_CHG"),("Q102","PACK_P","GATE_DSG")):
+        assert (t[ref,"1"],t[ref,"4"],t[ref,"5"]) == (source,gate,"FET_PAIR_D")
+    # N-channel body diodes conduct from source to drain, idealized DC.
+    diodes=[(t[q,"1"],t[q,"5"]) for q in ("Q101","Q102")]+[(t["Q103","2"],t["Q103","3"])]
+    def reachable(a,b):
+        live={a}
+        for _ in diodes:
+            live.update(y for x,y in diodes if x in live)
+        return b in live
+    assert not reachable("PACK_FUSED","PACK_P") and not reachable("PACK_P","PACK_FUSED")
+    assert not reachable("GATE_DSG","PACK_P")
+    # With a 7.4V pack and a +5V gate drive Q103 is off and its intrinsic
+    # diode is reverse biased. Switching on Q101 alone blocks discharge,
+    # while switching on Q102 alone blocks charging into the pack.
+    assert 7.4-(7.4+5)<0 and 0-7.4<0 and 5>=4.5
+    diodes.append(("FET_PAIR_D","PACK_FUSED"))
+    assert not reachable("PACK_FUSED","PACK_P") and reachable("PACK_P","PACK_FUSED")
+    diodes.pop()
+    diodes.append(("FET_PAIR_D","PACK_P"))
+    assert reachable("PACK_FUSED","PACK_P") and not reachable("PACK_P","PACK_FUSED")
+    assert t["R104","1"]=="GATE_DSG" and t["R104","2"]=="BMS_DSG"
+
+
+def test_power_returns_survive_removal_of_every_awg24_signal_cable():
+    from experiments.interconnect_wiring import physical_rows
+    from experiments.interconnect_data import variant_components
+    d=model()
+    construction=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    for variant in d["variants"]:
+        pieces=variant_components(d,variant)
+        rows,_=physical_rows(pieces,construction,variant)
+        returns={(r["from_pin"],r["to_pin"]) for r in rows if r["net"]=="GND" and r["awg"]==20}
+        assert ("U602.10","R109.4") in returns
+        assert ("C305.2","R109.4") in returns
+        assert ("U706.GND","R109.4") in returns
+
+
+def test_live_usb_supply_pins_and_service_diodes_remain_visible():
+    d=model();t=terminal_map(d)
+    assert t.get(("MOD3","USB.1"))==t["MOD3","PWR.1"]==t.get(("MOD3","J8.2"))==t.get(("MOD3","J8.4"))
+    assert t.get(("J1403","1"))=="5V_PI"
+    for src,jack,dio in (("USB.1","J1401","D1407"),("UARTUSB.1","J1402","D1401")):
+        assert t.get(("MOD1",src))==t.get((jack,"1"))==t.get((dio,"2")) and t.get((dio,"2"))
+        assert t[dio,"1"]==t["MOD1","J1.21"]=="5V_AON"
+
+
+def test_stop_sense_meets_omron_minimum_and_status_types_match_ti():
+    d=model();p={c["reference"]:c for c in d["components"]};t=terminal_map(d)
+    assert t["SW704","21"]=="DRIVE_FUSED"
+    assert t["SW704","22"]==t["R719","1"] and t["R719","2"]=="GND"
+    assert p["SW704"]["mpn"]=="A22-01S" and p["R719"]["value"]=="4.7k" and 5/(4700*1.01)>.001
+    assert t["Q702","3"]==t["U702","3"] and t["U702","4"]=="STOP_OK"
+    assert p["U701"]["pins"]["8"]["type"]==p["U802"]["pins"]["3"]["type"]=="open_collector"
+
+
+def test_stock_wire_mass_and_pi_stackthrough_use_real_part_boundaries():
+    d=model();w={}
+    for p in d["components"]:
+        if p["mpn"] in ("3050 BK005","3053 BK005"):
+            mass=tuple(p["mass_g"][k] for k in ("low","nominal","high"))
+            assert mass==w.setdefault(p["mpn"],mass)
+            assert mass[0] >= (.0045696 if p["mpn"]=="3053 BK005" else .001792)
+    assert next(p for p in d["components"] if p["reference"]=="J1301")["mass_g"]["nominal"]==6.186
+
+
+def test_native_audit_rejects_field_drift_missing_open_and_wrong_nc_identity(tmp_path):
+    import xml.etree.ElementTree as ET
+    from experiments.interconnect_schematic_run import compare_xml
+    from experiments.interconnect_data import variant_components
+    source=ROOT/"results/interconnect-schematic/run-03/harness/netlist.xml"
+    # Use frozen 03 records because the fixture is the original real native export.
+    import subprocess
+    old=json.loads(subprocess.check_output(["git","show","261baed:configs/interconnect/model.json"],cwd=ROOT))
+    parts=variant_components(old,"harness")
+    assert not compare_xml(source,parts)["differences"]
+    for mutation in ("mpn","footprint","value","absent-nc","wrong-nc","wrong-nc-name"):
+        doc=ET.parse(source)
+        c=doc.find('./components/comp[@ref="U101"]')
+        if mutation=="mpn":c.find('./fields/field[@name="MPN"]').text="unrelated IC"
+        elif mutation in {"footprint","value"}:c.find(mutation).text="wrong package or identity"
+        else:
+            net=next(n for n in doc.findall('./nets/net') if n.get("name").startswith("unconnected-"))
+            n=net.find("node")
+            if mutation=="absent-nc":net.remove(n)
+            elif mutation=="wrong-nc":n.set("pintype","passive")
+            else:net.set("name","unconnected-(U99-WRONG-Pad17)")
+        temp=tmp_path/(mutation+".xml");doc.write(temp)
+        assert compare_xml(temp,parts)["differences"],mutation
+
+
+def test_drive_and_controller_terminations_and_per_path_schedule():
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_wiring import native_mates, physical_rows
+    from experiments.interconnect_schematic_run import schedule
+    d=model()
+    params=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    for variant in d["variants"]:
+        parts=variant_components(d,variant)
+        cuts,mates=physical_rows(parts,params,variant)
+        mates+=native_mates(parts)
+        names={(r["end_a"],r["end_b"]) for r in mates}
+        assert ("J1110.+","J1111.+") in names and ("J1112.A","J1113.A") in names
+        assert ("J1115.S","W1115.S") in names and ("W1115.J1","J1116.1") in names
+        assert ("J1117.2","J1118.2") in names and ("J1114.A","M1.A") in names
+        assert ("MOD1.J1.22","J1410.22") in names
+        assert len({c["from_pin"] for c in cuts if c["from_pin"].startswith("PCB11.")})>3
+        paths=schedule(d,parts,cuts,mates)
+        ret=next(r for r in paths if r["interface"]=="pi-pwr-in" and r["to_pin"]=="MOD3.PWR.5")
+        assert "J1303.5" in ret["mating_cavities"] and "J120" not in ret["mating_cavities"] and "CSI" not in ret["mating_cavities"]
+        assert ret["physical_segment_ids"] and float(ret["current_limit_a"])>0
+        for line in cuts+mates+paths:
+            assert float(line["current_limit_a"])>0 and float(line["voltage_limit_v"])>0
+
+
+def test_real_service_injection_reaches_vehicle_only_in_forbidden_cable_state():
+    from experiments.interconnect_data import variant_components
+    from experiments.interconnect_wiring import native_mates,physical_rows
+    from experiments.interconnect_routes import PhysicalRoutes
+    d=model();config=json.loads((ROOT/"configs/interconnect/construction.json").read_text())
+    for v in d["variants"]:
+        parts=variant_components(d,v)
+        w,m=physical_rows(parts,config,v)
+        report=PhysicalRoutes(parts,w,m+native_mates(parts)).service_injection()
+        assert {r["source"] for r in report}=={"J1401.1","J1402.1","J1403.1","MOD3.J8.2","MOD3.J8.4"}
+        for r in report:
+            assert r["assembled_backfeeds"] and not r["isolated_backfeeds"]

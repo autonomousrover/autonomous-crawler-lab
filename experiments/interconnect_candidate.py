@@ -59,6 +59,7 @@ def source_market(market):
             "order_multiple":30480,"minimum_order":30480,"minimum_order_verified":True,"minimum_displayed_price_quantity":30480,
             "stock_observed":stock,"lifecycle_observed":"active","source_note":"Spool price converted to per-mm basis; unmatched cut lengths remain inventory."}
     for mpn,price,source,desc in [
+        ("A22-01S",58.66,"https://www.digikey.com/en/products/detail/omron-automation-and-safety/A22-01S/455979","Omron microload NC, incremental to purchased A22E-M-02"),
         ("1826",.95,"https://www.adafruit.com/product/1826","Solder-tab Micro B plug with shell"),
         ("762",1.95,"https://www.adafruit.com/product/762","PG7 nylon gland"),
     ]:
@@ -66,6 +67,7 @@ def source_market(market):
             "prices":{"1":price},"observed_date":"2026-12-04","package":"each","order_multiple":1,
             "minimum_order":None,"minimum_order_verified":False,"minimum_displayed_price_quantity":1}
 
+    market["items"]["A22-01S"].update(stock_observed=5,source_note="DigiKey exact A22-01S. Stock snapshot; no guaranteed availability.")
 
 def estimates(part):
     # Mass per fitted piece in g, price allowance in USD. Actual dated offers override allowances.
@@ -89,9 +91,25 @@ def estimates(part):
         "J1301":(2.2,2),"J1302":(1.6,1.2),"J1303":(.75,.95),"SW1101":(6.2,5.5),"J1104":(3.6,.95)}
     m,p=specific.get(part["reference"],(m,p))
     mass={**bounds(m),**assumed(f"Unweighed per-piece package/geometry allowance for {kind} in {fp or 'installed assembly'}; broad sensitivity.")}
+    if mpn in ("3050 BK005","3053 BK005"):
+        # Nominal solid PVC OD less equivalent bare copper area, in mm2.
+        # g/mm = mm2 * (density g/cm3) / 1000. Include only installed cut lengths.
+        from math import pi
+        cu,od=(0.23,1.42) if mpn=="3050 BK005" else (0.51,1.75)
+        metal=cu*8.96/1000
+        plastic=(pi*od**2/4-cu)*1.40/1000
+        mass={"low":metal+.8*plastic,"nominal":metal+plastic,"high":metal+1.3*plastic,
+              "source_kind":"calculation","rationale":"Alpha Wire 300V PVC table p5, conductor areas 0.23/0.51 mm2 and nominal jacket OD 1.42/1.75 mm, PVC density 1.40g/cm3 sensitivity. Installed unit 1 mm; copper density 8.96g/cm3.",
+              "source":"https://www.alphawire.com/-/media/Project/AlphaWire/AlphaWire/Files/Brochures/AL_1998_HUWbro_web-12-2023.pdf"}
+    if part["reference"]=="MECH19":mass={**bounds(.07,.65,1.5),**assumed("20mm, 3.2mm-ID installed crosslinked polyolefin sleeve allowance; each of four soldered cable joints.")}
+    if part["reference"]=="SW701":mass={**bounds(62,.55,1.5),**assumed("70g estimated A22E-M-02 less one assumed 8g standard NC block removed; one head, latch and retained A22-01.")}
+    if part["reference"]=="SW704":mass={**bounds(8,.5,1.65),**assumed("Estimated 8g microload NC block; independently unweighed, replacement on same head/latch.")}
+    if part["reference"]=="J1301":
+        mass={**bounds(6.186,.95,1.05),"source_kind":"manufacturer_specification","source":"https://www.harwin.com/products/M20-6102045","basis":"Harwin component weight 6.186g; full untrimmed stock connector."}
     if part["reference"]=="MECH1":mass={**assumed("Donor 350/600/840g glider includes drivetrain. Subtract assumed old RX/ESC 15/10/5g in low/nominal/high; added ESC booked separately."),"low":335,"nominal":590,"high":835}
     if part["reference"]=="MECH2":mass={**bounds(m,.85,1.15),"source_kind":"calculation","rationale":"Existing CAD part-volume × material density, single enclosure assembly, mass tolerance +/-15% sensitivity."}
     if mpn=="HV1030-2R7106-R":mass={**bounds(3.2,.9,1.1),"source_kind":"manufacturer_specification","source":"https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html","basis":"3.2 g typical per cell; endpoints are study sensitivities."}
+    if kind=="wire" and "cut_length_mm" in part: assert part["quantity"]==part["cut_length_mm"]
     if mpn=="P126":mass={**bounds(79,.9,1.1),"source_kind":"manufacturer_specification","source":"https://voltaicsystems.com/content/P126_ds.pdf","basis":"Panel plus factory lead."}
     if "board_dimensions_mm" in part:
         w,h,t=part["board_dimensions_mm"]
@@ -101,6 +119,7 @@ def estimates(part):
     return mass,p
 
 
+from .interconnect_terminations import drive_terms, esp_fanout
 from .interconnect_wiring import add_spans
 
 
@@ -112,7 +131,9 @@ def assemble(market):
     mechanical(c,"MECH16","MAST-PIN-REV026","Camera mast hinge pin, detent and keeper","hardware")
     mechanical(c,"MECH17","TETHER-REV026","Flexible camera retention lanyard","retention")
     mechanical(c,"MECH18","ISO4762-M2.5x10-A2","Separate solar rail mounting screws","fastener",quantity=4)
+    drive_terms(c)
     add_spans(c,json.loads((BASE/"construction.json").read_text()))
+    esp_fanout(c)
     req=json.loads((BASE/"requirements.json").read_text())
     interfaces=build_interfaces(c,req,ROOT)
     nets=defaultdict(list);parts=[]

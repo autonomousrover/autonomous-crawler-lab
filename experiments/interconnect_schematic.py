@@ -114,14 +114,19 @@ def power_flag(x,y,reference,reason,project,path):
             + f'(instances (project {q(project)} (path {q(path)} (reference {q(reference)}) (unit 1)))))')
 
 
-def draw_part(part,x,y,project,path,flags):
-    ref=part["reference"]; lib="Rover:"+symbol_id(part)
-    positions,_,height,two=geometry(part)
-    key=(project,path,ref); s=[f'(symbol (lib_id {q(lib)}) (at {number(x)} {number(y)} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {uid(*key)})']
+def printed_value(part):
     value=part["value"]
     if part["kind"] in {"ic","mosfet","transistor","connector","module","antenna","diode","switch"}:
         value = part["mpn"] + (" | " + value if part["mpn"] != value else "")
     if len(value)>68:value=value[:66]+"…"
+    return value
+
+
+def draw_part(part,x,y,project,path,flags):
+    ref=part["reference"]; lib="Rover:"+symbol_id(part)
+    positions,_,height,two=geometry(part)
+    key=(project,path,ref); s=[f'(symbol (lib_id {q(lib)}) (at {number(x)} {number(y)} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {uid(*key)})']
+    value=printed_value(part)
     s.extend([prop("Reference",ref,x,y-6.35),prop("Value",value,x,y-3.81),
               prop("Footprint",part["footprint"],x,y,False),prop("Datasheet","",x,y,False),
               prop("MPN",part["mpn"],x,y,False),prop("Assembly",part["assembly"],x,y,False)])
@@ -208,7 +213,7 @@ def generate(model,folder):
     unique={symbol_id(p):p for p in model["components"] if p["pins"]}
     syms=[symbol(p,True) for p in unique.values()]
     (folder/"Rover.kicad_sym").write_text('(kicad_symbol_lib (version 20241209) (generator "rover_interconnect")\n'+"\n".join(syms)+')\n')
-    write_library(folder/"Rover.pretty")
+    write_library(folder/"Rover.pretty",next((p["pins"] for p in model["components"] if p["reference"]=="PCB11"),()))
     return {v:make_project(model,folder,v) for v in model["variants"]}
 
 

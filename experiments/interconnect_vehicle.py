@@ -1,4 +1,7 @@
 """Installed vehicle equipment, purchased module boundaries and physical connections."""
+import json
+from pathlib import Path
+
 from .interconnect_power import regulator
 from .interconnect_control import G, A
 
@@ -43,18 +46,18 @@ def vehicle(c):
     included(c,"J1103","BT1",PACK_URL,"XT60 supplied. Verify gender on delivered pack.")
     c.section("pack-protection","Sources and drive","Gens ace G-Tech lead; AMASS XT60 mating pair. Balance-adapter fit and contact order unknown.")
     c.part("J1104","XT60-M","Main mating service disconnect","","+:positive:p -:negative:p","CELL_P CELL_N",kind="connector")
-    c.part("J1105","B3B-XH-A(LF)(SN)","Provisional G-Tech 3-contact receiver; ID unused","Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-           "B0:p MID:p TOP:p","CELL_N CELL_MID CELL_P",kind="connector")
+    c.part("J1105","B3B-XH-A(LF)(SN)","Midpoint-only adapter; outer crimp positions empty","Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+           "B0:p MID:p TOP:p","- CELL_MID -",kind="connector")
     c.section("motor-esc","Sources and drive",BASE_URL)
     purchased(c,mechanical(c,"MECH1","Redcat Ascent-18 brushed RTR","Installed donor glider with original RX/ESC and battery removed","donor"),BASE_URL)
-    c.part("M1","Ascent-18 OEM brushed motor","Installed donor motor","","A:A:p B:B:p","MOTOR_A MOTOR_B",kind="motor")
+    c.part("M1","RER30068","Installed donor 180 motor","","A:A:p B:B:p","MOTOR_A MOTOR_B",kind="motor")
     included(c,"M1","MECH1",BASE_URL,"Installed motor in the purchased donor, included in donor glider mass.")
     c.part("ESC1","MB100-G2","Brushed motor ESC / 6V BEC setting","",
        "B+:BAT+:s B-:BAT-:s M+:Motor+:o M-:Motor-:o S:PWM:i V:BEC+:v R:BEC-:p",
        "ESC_BAT_PLUS GND MOTOR_A MOTOR_B ESC_PWM_SAFE SERVO_BEC GND",kind="module")
-    c.two("F1102","0451005.MRL","5 A provisional drive branch","Fuse:Fuse_Littelfuse-NANO2-451_453","PACK_P","DRIVE_FUSED","fuse")
+    c.two("F1102","0451002.MRL","2 A provisional drive branch","Fuse:Fuse_Littelfuse-NANO2-451_453","PACK_P","DRIVE_FUSED","fuse")
     c.section("steering-servo","Sources and drive",BASE_URL)
-    c.part("M2","Ascent-18 OEM steering servo","Installed donor servo","","S:PWM:i V:BEC+:s R:BEC-:s","STEER_PWM_SAFE SERVO_BEC GND",kind="servo")
+    c.part("M2","RER21791","Installed Hexfly HX-M4K steering servo","","S:PWM:i V:BEC+:s R:BEC-:s","STEER_PWM_SAFE SERVO_BEC GND",kind="servo")
     included(c,"M2","MECH1",BASE_URL,"OEM steering servo is supplied and retained in the glider.")
     c.section("reserve-power-path","Sources and drive","TI application inputs; 3A candidate compute fuse upstream of charger and mux")
     c.two("F1103","0451003.MRL","3 A compute + reserve charging branch","Fuse:Fuse_Littelfuse-NANO2-451_453","SYS","SYS_COMPUTE","fuse")
@@ -83,7 +86,7 @@ def processor(c):
             pins.append(f"{h}.{i}:{'IO' if item.isdigit() else ''}{item}:{typ}")
             nets.append(io.get(item,"-"))
     for h,net in (("USB","ESP_NATIVE"),("UARTUSB","ESP_BRIDGE")):
-        for i,(name,n) in enumerate((("VBUS","-"),("DM",net+"_DM"),("DP",net+"_DP"),("ID","-"),("GND",G)),1):
+        for i,(name,n) in enumerate((("VBUS",net+"_VBUS"),("DM",net+"_DM"),("DP",net+"_DP"),("ID","-"),("GND",G)),1):
             pins.append(f"{h}.{i}:{name}:p"); nets.append(n)
     c.part("MOD1","ESP32-S3-DevKitC-1-N8R8","ESP32 primary / onboard Wi-Fi",""," ".join(pins)," ".join(nets),kind="module")
     c.section("gnss-receiver","GNSS and antenna",GNSS_URL)
@@ -110,15 +113,19 @@ def camera(c):
     small="GND D0N D0P GND D1N D1P GND CKN CKP GND - - GND - - GND IO0 IO1 GND SCL SDA VCC".split()
     large="GND D0N D0P GND D1N D1P GND CKN CKP GND IO0 IO1 SCL SDA VCC".split()
     csi=lambda s: G if s=="GND" else "-" if s=="-" else "CSI_"+s
-    used={1:("3V3","3V3_PI"),8:("BCM14","PI_TX_3V3"),10:("BCM15","PI_RX_3V3"),
+    used={1:("3V3","3V3_PI"),2:("5V","5V_PI"),4:("5V","5V_PI"),17:("3V3","3V3_PI"),8:("BCM14","PI_TX_3V3"),10:("BCM15","PI_RX_3V3"),
           11:("BCM17","PI_SHUTDOWN_N"),13:("BCM27","PI_HB_3V3"),37:("BCM26","PI_DONE_3V3")}
     for p in (6,9,14,20,25,30,34,39):used[p]=("GND",G)
+    # Pins unconsumed by the rover still exist between the populated mating headers.
+    for i,bcm in {3:2,5:3,7:4,12:18,15:22,16:23,18:24,19:10,21:9,22:25,
+                  23:11,24:8,26:7,27:0,28:1,29:5,31:6,32:12,33:13,35:19,36:16,38:20,40:21}.items():
+        used[i]=(f"BCM{bcm}",f"PI_SPARE_GPIO{bcm}")
     names=[]; nets=[]
     for i in range(1,41):
         label,n=used.get(i,("UNUSED","-"))
         names.append(f"J8.{i}:{label}:"+("v" if i==1 else "p")); nets.append(n)
     for i,s in enumerate(small,1):names.append(f"CSI.{i}:{s}:p"); nets.append(csi(s))
-    for h,ns in (("PWR",["5V_PI","-","-","-",G]),("USB",["-","PI_USB_DM","PI_USB_DP","-",G])):
+    for h,ns in (("PWR",["5V_PI","-","-","-",G]),("USB",["5V_PI","PI_USB_DM","PI_USB_DP","-",G])):
         for i,s in enumerate(ns,1): names.append(f"{h}.{i}:{['VBUS','DM','DP','ID','GND'][i-1]}:p"); nets.append(s)
     c.part("MOD3","5291","Raspberry Pi Zero 2 W / Adafruit 5291",""," ".join(names)," ".join(nets),kind="module")
     mechanical(c,"SD1","SDSQQNR-032G-GN6IA","32 GB High Endurance microSD","media")
@@ -130,7 +137,7 @@ def camera(c):
            " ".join(csi(v) for v in small+large),kind="cable",
            native_link={"standard":"csi-fpc","connector_positions":[22,15],"length_mm":500})
     c.section("pi-isolation","Pi and camera","Mating 2x20 header and harness, GPIO allocation per Zero 2W reduced schematic")
-    c.part("J1301","M20-6102045","2x20 female Pi connector","",
+    c.part("J1301","M20-6102045","2x20 female on soldered PI fanout PCB9","Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical",
            " ".join(f"{i}:{used.get(i,('UNUSED','-'))[0]}:p" for i in range(1,41)),
            " ".join(used.get(i,('UNUSED','-'))[1] for i in range(1,41)),kind="connector")
     c.part("J1302","M20-9762046","2x20 male header installed on Zero 2 W","Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical",
@@ -159,11 +166,15 @@ def bus_and_service(c):
     for i,(prefix,parent) in enumerate((("ESP_NATIVE","MOD1"),("ESP_BRIDGE","MOD1"),("PI_USB","MOD3")),1):
         ref=f"J{1400+i}"
         c.part(ref,"Factory micro-B receptacle","Board-resident service connector","",
-               "VBUS:p DM:p DP:p ID:p GND:p",f"- {prefix}_DM {prefix}_DP - GND",kind="connector")
+               "VBUS:p DM:p DP:p ID:p GND:p",f"{prefix+'_VBUS' if parent=='MOD1' else '5V_PI'} {prefix}_DM {prefix}_DP - GND",kind="connector")
         source=("https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
                 if parent=="MOD1" else "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/")
         purchased(c,parent,source) if "bought_assembly" not in c.parts[parent] else None
-        included(c,ref,parent,source,"Factory service jack; no programming cable installed. VBUS intentionally has no harness contact.")
+        included(c,ref,parent,source,"Factory service jack; no programming cable installed. Factory VBUS remains an accessible live power entry. Service plug normally absent.")
+    for ref,rail,original in (("D1401","ESP_BRIDGE_VBUS","D1"),("D1407","ESP_NATIVE_VBUS","D7")):
+        c.part(ref,"1N5819HW-7-F","Factory USB to board-5V Schottky","","K:p A:p","5V_AON "+rail,kind="diode",assembly="esp32-controller")
+        included(c,ref,"MOD1","https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+                 "Factory "+original+" from accessory VBUS anode to module header 5V cathode.")
     c.part("J1404","M20-9990346","Unpowered UART service header, no VCC pin",
            "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","RX:i TX:t G:p","ESP_DEBUG_TX ESP_DEBUG_RX GND",kind="connector")
 
@@ -193,7 +204,7 @@ def harness(c):
     terminations=[
         ("MOD2.3V3 MOD2.G MOD2.TX MOD2.RX","MOD1.J1.1 MOD1.J1.22 MOD1.J1.4 MOD1.J1.5"),
         ("MOD2.PPS MOD2.G - -","MOD1.J1.6 MOD1.J1.22 - -"),
-        ("ESC1.S - M2.S -","R715.2 - R716.2 -"),
+        ("PCB10.1 - PCB10.2 -","R715.2 - R716.2 -"),
         ("MOD1.J1.11 MOD1.J1.22 MOD1.J3.6 MOD1.J1.10","U703.1 U703.7 U704.5 U701.6"),
         ("MOD1.J1.8 MOD1.J1.9 MOD1.J1.19 MOD1.J1.22","U901.2 U902.6 U902.3 U901.4"),
         ("MOD1.J1.16 MOD1.J1.17 MOD1.J3.8 MOD1.J1.22","U1008.3 U1005.5 U1005.10 U1005.7"),
@@ -244,13 +255,13 @@ def harness(c):
         ("MECH8","SJ3540","Hook-and-loop pack and bank retention","retention",2),
         ("MECH9","201-2-300","Bank terminal insulation sheet","retention",1),
         ("MECH10","C110-0.5x5x80","Copper group bus strip","busbar",3),
-        ("MECH11","3053 BK005","Power leads, total 2.4m at 20 AWG; refer to power cut schedule","wire",2400),
+        ("MECH11","3053 BK005","Power leads, sum of individually scheduled AWG20 cuts","wire",sum(row[3] for row in json.loads((Path(__file__).resolve().parents[1]/"configs/interconnect/construction.json").read_text())["high_current_cut_schedule_mm"])),
         
         ("MECH13","SMA-NATIVE-FPC-RETAINER-044","FPC clamp and antenna panel antirotation washer","retention",1),
     )):
         mechanical(c,ref,part,value,kind,quantity=q)
     for i,(title,w,h) in enumerate((("PV charger",32,38),("Pack protection",24,33),("Reserve charger",38,44),
-           ("Reserve control / guards",35,38),("Held compute",37,46),("AON stop and bus control",44,54),("Remote thermal sensor",10,12),("Cell bus sense/ballast lands",16,27))):
+           ("Reserve control / guards",35,38),("Held compute",37,46),("AON stop and bus control",44,54),("Remote thermal sensor",10,12),("Cell bus sense/ballast lands",16,27),("Pi stackthrough solder fanout",24,54))):
         mechanical(c,"PCB"+str(i+1),f"044-PCB-{i+1:02}",title+" bare 4-layer PCB and fitted solder","board_material",
                    board_dimensions_mm=[w,h,1.0],mass_basis="FR4/Cu area and solder. Fitted components billed individually.",
                    assembly_estimate_minutes=[15,35,75],fabrication_batch=5)

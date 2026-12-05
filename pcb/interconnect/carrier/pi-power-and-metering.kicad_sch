@@ -125,18 +125,18 @@
 (pin input line (at 17.78 -7.62 180) (length 3.81) (name "VBUS" (effects (font (size 1.016 1.016)) )) (number "8" (effects (font (size 1.016 1.016)) )))
 (pin input line (at 17.78 -11.43 180) (length 3.81) (name "IN-" (effects (font (size 1.016 1.016)) )) (number "9" (effects (font (size 1.016 1.016)) )))
 (pin input line (at 17.78 -15.24 180) (length 3.81) (name "IN+" (effects (font (size 1.016 1.016)) )) (number "10" (effects (font (size 1.016 1.016)) )))))
-(symbol "Rover:TPS259470ARPWR_f6139936"
+(symbol "Rover:TPS259470ARPWR_a609b693"
 (pin_names (offset 0.6))
 (exclude_from_sim no) (in_bom yes) (on_board yes)
 (property "Reference" "U" (at 0 5.08 0) (effects (font (size 1.27 1.27)) ))
 (property "Value" "TPS259470ARPWR" (at 0 2.54 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Rover:TI_RPW0010A" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(symbol "TPS259470ARPWR_f6139936_0_1" (rectangle (start -13.97 1.905) (end 13.97 -17.145) (stroke (width 0.254) (type default)) (fill (type background))))
-(symbol "TPS259470ARPWR_f6139936_1_1"
+(symbol "TPS259470ARPWR_a609b693_0_1" (rectangle (start -13.97 1.905) (end 13.97 -17.145) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "TPS259470ARPWR_a609b693_1_1"
 (pin input line (at -17.78 0 0) (length 3.81) (name "EN" (effects (font (size 1.016 1.016)) )) (number "1" (effects (font (size 1.016 1.016)) )))
 (pin input line (at -17.78 -3.81 0) (length 3.81) (name "OVLO" (effects (font (size 1.016 1.016)) )) (number "2" (effects (font (size 1.016 1.016)) )))
-(pin output line (at -17.78 -7.62 0) (length 3.81) (name "AUXOFF" (effects (font (size 1.016 1.016)) )) (number "3" (effects (font (size 1.016 1.016)) )))
+(pin open_collector line (at -17.78 -7.62 0) (length 3.81) (name "AUXOFF" (effects (font (size 1.016 1.016)) )) (number "3" (effects (font (size 1.016 1.016)) )))
 (pin open_collector line (at -17.78 -11.43 0) (length 3.81) (name "FLT" (effects (font (size 1.016 1.016)) )) (number "4" (effects (font (size 1.016 1.016)) )))
 (pin power_in line (at -17.78 -15.24 0) (length 3.81) (name "IN" (effects (font (size 1.016 1.016)) )) (number "5" (effects (font (size 1.016 1.016)) )))
 (pin power_out line (at 17.78 0 180) (length 3.81) (name "OUT" (effects (font (size 1.016 1.016)) )) (number "6" (effects (font (size 1.016 1.016)) )))
@@ -514,7 +514,7 @@
 (global_label "PI_IN_MINUS" (shape bidirectional) (at 311.15 46.99 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid c12de4a4-8b38-53c6-af6a-648d31746a94))
 (wire (pts (xy 308.61 50.8) (xy 311.15 50.8)) (stroke (width 0) (type default)) (uuid 8bf63706-b647-5eb9-a3e6-2166fc964061))
 (global_label "PI_IN_PLUS" (shape bidirectional) (at 311.15 50.8 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid ab18654d-3bd0-5298-968b-a86590580b94))
-(symbol (lib_id "Rover:TPS259470ARPWR_f6139936") (at 290.83 69.85 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 0902a3f7-e914-5481-ace9-7f1a5302794f)
+(symbol (lib_id "Rover:TPS259470ARPWR_a609b693") (at 290.83 69.85 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 0902a3f7-e914-5481-ace9-7f1a5302794f)
 (property "Reference" "U802" (at 290.83 63.5 0) (effects (font (size 1.27 1.27)) ))
 (property "Value" "TPS259470ARPWR | Protected Pi supply / auto retry" (at 290.83 66.04 0) (effects (font (size 1.27 1.27)) ))
 (property "Footprint" "Rover:TI_RPW0010A" (at 290.83 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))

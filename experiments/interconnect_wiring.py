@@ -20,11 +20,11 @@ STATIONS={"PCB1":(20,35),"PCB2":(20,110),"PCB3":(85,85),"PCB4":(85,40),
           "PACK":(5,115),"STOP":(25,165),"ESC":(35,160),"SERVO":(5,200),
           "MOTOR":(10,150),"PI":(170,65),"BANK":(60,65),"BANK_SENSOR":(65,70),
           "BMS_NTC":(5,100),"SOL_NTC":(5,105),"BANK_NTC":(60,75),
-          "PV_SWITCH":(30,25)}
+          "SPLIT":(36,158),"PV_SWITCH":(30,25)}
 OVERRIDE={
     "U507":"BANK_SENSOR","C507":"BANK_SENSOR","R515":"BANK_SENSOR","R516":"BANK_SENSOR",
     "R517":"BANK_SENSOR","R518":"BANK_SENSOR","TH101":"BMS_NTC","TH201":"SOL_NTC","TH301":"BANK_NTC",
-    "SW701":"STOP","SW1101":"PV_SWITCH","F1101":"PCB1","F1102":"PCB2","F1103":"PCB1",
+    "J1116":"SPLIT","J1117":"SPLIT","PCB10":"SPLIT","SW704":"STOP","SW701":"STOP","SW1101":"PV_SWITCH","F1101":"PCB1","F1102":"PCB2","F1103":"PCB1",
     "R310":"BANK","R311":"BANK","R312":"BANK","R501":"BANK","R503":"BANK","R506":"BANK",
     "M1":"MOTOR","M2":"SERVO","ESC1":"ESC","MOD1":"ESP","MOD2":"GNSS","MOD3":"PI","J1404":"PCB6",
 }
@@ -45,7 +45,7 @@ def point(pair):
 def add_spans(c,construction):
     # Native FPC/USB/RF and factory pack connections have their own mating table.
     # J1102 has the factory pigtail to the PV switch; J1303 is the plug mated to Pi.
-    aliases={"J1104":"PCB2","J1303":"PI","J1102":"PV_SWITCH"}
+    aliases={"J1104":"PCB2","J1303":"PI","J1102":"PV_SWITCH","J1111":"ESC","J1113":"ESC","J1114":"MOTOR"}
     for ref,p in c.parts.items():
         loc=station(c,ref)
         if loc:p["physical_station"]=loc
@@ -70,6 +70,8 @@ def add_spans(c,construction):
     # The antenna/camera ground rides with their purchased native cables; the
     # supply/return of the PV comes on the purchased panel mating pigtail.
     links["GND"].append(("PV_SWITCH","PCB1"))
+    for net,a,b in (("ESC_PWM_SAFE","ESC","SPLIT"),("STEER_PWM_SAFE","SPLIT","SERVO"),("SERVO_BEC","ESC","SPLIT"),("SERVO_BEC","SPLIT","SERVO"),("GND","ESC","SPLIT"),("GND","SPLIT","SERVO")):
+        links[net].append((a,b))
     # Feed other boards from the relevant supply copper. The remote TMP390 bias
     # must never become a through-path to the bus buffer or another board.
     source_stars={
@@ -78,7 +80,8 @@ def add_spans(c,construction):
         "CAPGD":"U401.4","ESP_BANK_CFG_CLK":"MOD1.J3.5",
         "POWER_I2C_SCL":"R1401.2","POWER_I2C_SDA":"R1402.2",
     }
-    rows=[]
+    rows=[{"net":"DRIVE_FUSED","from_station":"PCB2","from_pin":"F1102.2","to_station":"STOP",
+           "to_pin":"SW704.21","awg":24,"length_mm":160,"termination":"Dedicated microload NC supply, direct stranded lead clamped under M3.5 square washer"}]
     for net,ends in sorted(endpoints.items()):
         if len(ends)<2:continue
         groups={s:{s} for s in ends}
@@ -114,10 +117,12 @@ def add_spans(c,construction):
 
 
 def limit(net,awg):
-    if net in ("MOTOR_A","MOTOR_B","ESC_BAT_PLUS","DRIVE_FUSED"):return "0–8.4V, 5A branch fuse; stall and interruption unqualified"
+    if net in ("MOTOR_A","MOTOR_B","ESC_BAT_PLUS","DRIVE_FUSED"):return "0–8.4V, 2A branch fuse, 1.5A operating assumption; stall and interruption unqualified"
     if net in ("CELL_P","PACK_P"):return "0–8.4V; main 10A fuse. Branches separately protected"
     if net in ("BANK_BUS","BANK_TOP","BANK_MID"):return "0–5.4V stack; bank 5A fuse; sense taps high impedance"
     if net=="SERVO_BEC":return "6V BEC selected; servo stall unmeasured"
+    if net=="5V_AON":return "5V AON module output power feed; 2A allocation"
+    if net=="CBUCK_PRE":return "Protected reserve input/guard power bias, 0–8.4V, 0.2A input limit"
     if net in ("5V_PI","5V_HELD","5V_SHUNTED"):return "5V nominal; up to 3A branch fuse; Pi control envelope 6W"
     if net in ("SYS","SYS_COMPUTE","SYS_LOGIC","PACK_P"):return "2S system bus, 0–8.4V study envelope; compute 3A, logic 2A branch fuses"
     if net in ("GND","CELL_N"):return "Return to corresponding source on same branch; CELL_N local shunt boundary"
@@ -125,6 +130,46 @@ def limit(net,awg):
     if net in ("3V3_AON","3V3_GUARD","3V3_PI","3V3_HELD"):return "3.3V bias; 0.15A provisional per small-gauge feeder"
     if net in ("PV_FUSED","PV_RAW","PV_ISOLATED"):return "P126 input; 12V wiring assumption, 0.5A fuse"
     return "Signal or Kelvin measurement; limits per endpoint rail (3.3V logic, analog referenced to its sensed rail)"
+
+
+def numeric_limits(net,kind=""):
+    # Candidate conductor operating envelopes; fuse ratings do not establish
+    # real interrupt/stall capability. Power-bearing and monitoring leads differ.
+    if net=="GND":
+        if kind in {"pi-pwr-in","main compute return to protected hub","compute return","Pi power return","reserve-mux-main","solar-charger-sys","charger return","logic return","reserve return"}:v,i=5.25,3
+        elif "bank" in kind or "reserve" in kind:v,i=5.4,5
+        elif kind in {"esc-power-return","drive-branch-protection","stop-energy-pole"}:v,i=8.4,2
+        elif kind in {"pack-main-protection","pack-main-mate","main return","protected-pack-path","solar-charger-pack"}:v,i=8.4,10
+        elif "BEC" in kind or "servo-bec" in kind or kind in {"esc-jr-mate","esc-rx-mate","servo-mate"}:v,i=6.0,1.5
+        elif kind in {"esc-input-mate","ESC negative"}:v,i=8.4,2
+        elif kind=="gnss-sma-mate":v,i=3.3,.05
+        elif "CSI" in kind or "csi-" in kind:v,i=3.3,.3
+        else:v,i=8.4,2 if "return" in kind else .15
+    elif net in {"CELL_N","CELL_P","PACK_P","PACK_FUSED","FET_PAIR_D"}:v,i=8.4,10
+    elif kind=="pack-main-mate":v,i=8.4,10
+    elif net=="CELL_MID":v,i=4.2,.042
+    elif net in {"DRIVE_FUSED","ESC_BAT_PLUS","MOTOR_A","MOTOR_B"}:v,i=8.4,2
+    elif net in {"SYS","SYS_LOGIC","SYS_COMPUTE","CBUCK_PRE","CBUCK_IN"}:v,i=8.4,3 if net in {"SYS","SYS_COMPUTE"} else 2 if net=="SYS_LOGIC" else .2
+    elif net in {"BANK_BUS","BANK_TOP","BANK_MID","BANK_FUSED"}:v,i=5.4,5
+    elif net in {"5V_HELD","5V_PI","5V_SHUNTED"}:v,i=5.25,3
+    elif net.startswith("PV_"):v,i=12,.5
+    elif net=="5V_AON":v,i=5.25,2
+    elif net in {"SERVO_BEC"}:v,i=6,1.5
+    elif net in {"STOP_WET","STOP_FET_GATE"}:v,i=8.4,.020
+    elif net in {"BATP","PACK_SENSE","VC1","VC2","FET_CAP_MID","PACK_ESD_MID"}:v,i=8.4,.1
+    elif net in {"CC_SER_1","CC_SER_2","CC_SER_3","ICAP","VCAPP5","CFP","CFN"}:v,i=10,.25
+    elif net in {"BMS_CHG","BMS_DSG","BMS_AUX_G","PV_GATE_FET","PFI_GATE","SDRV"}:v,i=18,.025
+    elif net in {"3V3_AON","3V3_PI","3V3_HELD","3V3_GUARD"}:v,i=3.465,.15
+    elif net.startswith("RF_"):v,i=3.3,.05
+    elif net.startswith("CSI_"):v,i=3.3,.3 if net=="CSI_VCC" else .02
+    elif net in {"ESC_PWM_SAFE","STEER_PWM_SAFE"}:v,i=5.25,.025
+    elif net in {"BST","BST1","BST2","PV_GATE","TGATE","BGATE","INFET","GATE_DSG","GATE_CHG"}:v,i=18,.25
+    elif net in {"SW1","SW2","RES_SW","BB_L1","BB_L2","MUX_OUT"}:v,i=12,3
+    elif net.startswith(("VC","CAP","BANK_K","PACK_K","SHUNT","HIGH_","LOW_")):v,i=8.4,.5
+    elif net in {"ESP_NATIVE_VBUS","ESP_BRIDGE_VBUS"}:v,i=5.25,.5
+    elif net in {"SOL_TS","REGN","PFI","INTVCC","ICAP","CBUCK_PRE","CBUCK_IN"}:v,i=8.4,.25
+    else:v,i=3.465,.015
+    return {"voltage_limit_v":v,"current_limit_a":i}
 
 
 def physical_rows(parts,construction,variant):
@@ -160,6 +205,11 @@ def physical_rows(parts,construction,variant):
             net=row["net"];awg=row["awg"]
             cuts.append(dict(piece=wire["reference"],net=net,from_pin=row["from_pin"],to_pin=row["to_pin"],
                              awg=awg,length_mm=row["length_mm"],limits=limit(net,awg),termination=row["termination"]))
+    for row in cuts:
+        row.update(numeric_limits(row["net"],row["termination"].split(";")[0]))
+        row["segment_id"]="wire:"+row["piece"]+":"+row["from_pin"]+">"+row["to_pin"]
+    for row in mates:
+        row.update(numeric_limits(row["net"]))
     return cuts,mates
 
 
@@ -181,7 +231,7 @@ def native_mates(parts):
         "3.5/1.1mm barrel, center-positive candidate; verify thread, fit and polarity","P126, PV branch 0.5A fuse")
     add("J1103",["+","-"],"J1104",["+","-"],"pack-main-mate","XT60 main plus 20AWG listed cut","see wire cut list",
         "Polarized main plug; + to + and - to raw return. Verify delivered XT60 gender.","2S, <=8.4V, 10A main candidate")
-    add("BT1",["B0","B1","B2"],"J1105",["1","2","3"],"pack-cell-groups","factory G-Tech sense lead / proposed XH mating header","factory length unpublished",
+    add("BT1",["B1"],"J1105",["2"],"pack-cell-groups","factory G-Tech sense lead / proposed XH mating header","factory length unpublished",
         "Proposed B0/B1/B2 function only. Vendor confirmation of exact plug, key and cavity order mandatory. ID unconnected.","0–8.4V raw sense, charge inhibited")
     for a,b,ap,bp in (("MOD3","W1301",[f"CSI.{i}" for i in range(1,23)],[f"P{i}" for i in range(1,23)]),
                        ("W1301","MOD4",[f"C{i}" for i in range(1,16)],[str(i) for i in range(1,16)])):
@@ -191,4 +241,20 @@ def native_mates(parts):
         "2x20 2.54mm board/cable header","included in cross-board schedule","Align marked physical 1 to 1; no 5V injection via header.","3.3V Pi I/O only; receiving-domain buffers")
     add("J1303",["1","5"],"MOD3",["PWR.1","PWR.5"],"pi-pwr-in","factory micro-B socket and solder-tab plug","115 each conductor",
         "Pi PWR IN micro-B only. VBUS1, GND5; no D+/D-/ID.","5V switched branch up to 3A upstream fuse; plug current qualification open")
+    for a,b,aa,bb,netname,desc,length in (
+        ("J1110","J1111",["+","-"],["+","-"],"esc-input-mate","Factory ESC power key; manual top view '-' upper, '+' lower. Preserve mating adapter end.","adapter plus 20AWG tails per cut list"),
+        ("J1112","J1113",["A","B"],["A","B"],"esc-motor-mate","Factory motor key; identify polarity by continuity to marked motor blade before fitting.","adapter plus 65mm per conductor"),
+        ("J1114","M1",["A","B"],["A","B"],"motor-blades","Two individually insulated donor sockets to motor blades; mark motor positive before removing OEM ESC.","donor tails plus 65mm extensions"),
+        ("J1115","W1115",["S","V","R","AUX"],["S","V","R","AUX"],"esc-rx-mate","Factory keyed four-function RX end. Slot numbering unpublished; use supplier cable continuity to JR contacts. AUX parked.","factory lead, unpublished"),
+        ("W1115","J1116",["J1","J2","J3"],["1","2","3"],"esc-jr-mate","Unkeyed JR; signal to marked 1, red BEC center 2, return 3. Verify delivered colors.","factory lead, unpublished"),
+        ("J1117","J1118",["1","2","3"],["1","2","3"],"servo-mate","Unkeyed donor 2.54mm x3; signal/positive/return orient to marked pins 1/2/3.","factory servo lead, unpublished"),
+    ):
+        add(a,aa,b,bb,netname,"OEM fitted cable / plug",length,desc,"See numerical limits; actual OEM contacts and stall require qualification.")
+    for i,h in enumerate(("J1","J3")):
+        add("MOD1",[f"{h}.{n}" for n in range(1,23)],f"J{1410+i}",[str(n) for n in range(1,23)],
+            "esp-header-"+h,"Two fitted 2.54mm socket rails","0 (direct stack)",
+            "Espressif front-view numbering; square silkscreen matches pin 1 of marked J1/J3. Mating by two socket rows.",
+            "0–3.3V IO; 5V on J1.21, no simultaneous USB/vehicle supply.")
+    for row in rows:
+        row.update(numeric_limits(row["net"],row["reference_a"]))
     return rows

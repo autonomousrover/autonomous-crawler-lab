@@ -19,8 +19,10 @@ def logic_invert(c, ref, rail, pairs):
 
 def drive(c):
     c.section("stop-watchdog-rearm","Independent motor stop","Integrated-electronics pin map; TI HC74, LVC08, TPS3431, TPS3808 pin tables.")
-    c.part("SW701","A22E-M-02","Maintained mechanical stop, two NC poles","","11:NC1:p 12:NC1:p 21:NC2:p 22:NC2:p",
-           "DRIVE_FUSED ESC_BAT_PLUS 3V3_AON STOP_OK",kind="switch")
+    c.part("SW701","A22E-M-02","A22E-M head/latch with retained A22-01 power NC","","11:NC1:p 12:NC1:p",
+           "DRIVE_FUSED ESC_BAT_PLUS",kind="switch")
+    c.part("SW704","A22-01S","Microload NC on same SW701 operator","","21:NC2:p 22:NC2:p",
+           "DRIVE_FUSED STOP_WET",kind="switch")
     c.two("SW702","PTS645SK43SMTR92LFS","Manual rearm","Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92","REARM_SW",G,"switch")
     c.two("SW703","PTS645SK43SMTR92LFS","ESP hardware reset","Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92","ESP_EN",G,"switch")
     c.r("R701","100k",A,"REARM_RC"); c.r("R702","1k","REARM_RC","REARM_SW")
@@ -29,10 +31,17 @@ def drive(c):
     c.r("R705","10k","ESP_WATCHDOG_TICK",G); c.r("R706","10k",A,"WD_CWD")
     c.r("R707","10k",A,"WDO_N")
     c.part("U701","TPS3431SDRBR","Independent watchdog, 200ms","Package_SON:Texas_S-PVSON-N8",
-           "VDD:s CWD:i EN:i GND:s SET1:i WDI:i WDO_N:d ENOUT:o PAD:s",
+           "VDD:s CWD:i EN:i GND:s SET1:i WDI:i WDO_N:d ENOUT:d PAD:s",
            "3V3_AON WD_CWD 3V3_AON GND 3V3_AON ESP_WATCHDOG_TICK WDO_N - GND")
     c.c("C702","100nF",A,G)
-    logic_invert(c,"U702",A,[("REARM_RC","REARM_CLK")])
+    logic_invert(c,"U702",A,[("REARM_RC","REARM_CLK"),("STOP_SENSE_N","STOP_OK")])
+    # Keep protected pack voltage off the ESP GPIO while wetting the NC contact.
+    c.r("R719","4.7k","STOP_WET",G)
+    c.r("R720","10k","STOP_WET","STOP_FET_GATE")
+    c.r("R721","100k","STOP_FET_GATE",G)
+    c.part("Q702","2N7002K-7","Stop sense level shift",SOT23,"G:i S:p D:p","STOP_FET_GATE GND STOP_SENSE_N",kind="mosfet")
+    c.r("R722","10k",A,"STOP_SENSE_N")
+    c.transfer("R720");c.transfer("Q702",1,3);c.transfer("U702",3,4)
     logic4(c,"U703","SN74LVC08ADR",A,[("STOP_OK","ACTUATOR_PERMIT_REQ","ACT_A"),("WDO_N","ESP_EN","ACT_B"),
                                         ("ACT_A","ACT_B","ACT_C"),("ACT_C","AON_POR_N","ACT_CLR_N")])
     c.part("U704","SN74HC74N","Rearm latch, actuator power domain",DIP14,DFF_PINS,
@@ -66,7 +75,7 @@ def pi_power(c):
     c.r("R802","10","PI_K_IN","PI_IN_PLUS"); c.r("R803","10","PI_K_OUT","PI_IN_MINUS")
     c.c("C801","10nF","PI_IN_PLUS","PI_IN_MINUS"); c.c("C802","100nF",A,G)
     c.part("U802","TPS259470ARPWR","Protected Pi supply / auto retry","Rover:TI_RPW0010A",
-           "EN:i OVLO:i AUXOFF:o FLT:d IN:s OUT:v DVDT:p GND:s ILM:p ITIMER:p",
+           "EN:i OVLO:i AUXOFF:d FLT:d IN:s OUT:v DVDT:p GND:s ILM:p ITIMER:p",
            "EFUSE_EN EFUSE_OVLO - POWER_FAULT_N 5V_SHUNTED 5V_PI EFUSE_DVDT GND EFUSE_ILM -")
     for i,(v,a,b) in enumerate((("1k","PI_ON","EFUSE_EN"),("100k","EFUSE_EN",G),("357k","5V_SHUNTED","EFUSE_OVLO"),
                                 ("100k","EFUSE_OVLO",G),("1.1k","EFUSE_ILM",G),("10k",A,"POWER_FAULT_N"),

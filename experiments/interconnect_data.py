@@ -509,6 +509,21 @@ def _validate_interfaces(interfaces, connections, components, interface_variants
     return linked_by_variant
 
 
+def _validate_required_support(requirements, components, nets, variants):
+    pin_nets={(p["reference"],p["pin"]):net for net,row in nets.items() for p in row["endpoints"]}
+    for source in requirements.get("required_circuit_support",[]):
+        for ref,required in source["parts"].items():
+            actual=components.get(ref)
+            if not actual or set(actual["variants"])!=set(variants):
+                raise ValueError(f"Required circuit support {ref} missing from installed population")
+            for field,value in required.items():
+                if field!="pins" and actual.get(field)!=value:
+                    raise ValueError(f"Required circuit support {ref} {field} must equal {value}")
+            for pin,net in required["pins"].items():
+                if pin not in actual["pins"] or actual["pins"][pin]["net"]!=net or pin_nets.get((ref,pin))!=net:
+                    raise ValueError(f"Required circuit support {ref}.{pin} requires {net}")
+
+
 def validate_model(model: dict, requirements: dict) -> dict:
     """Validate graph connectivity, independent requirements and installed accounting."""
     if model.get("schema_version") != 1 or requirements.get("schema_version") != 1:
@@ -613,6 +628,7 @@ def validate_model(model: dict, requirements: dict) -> dict:
     net_variants = _record_variants(nets, variants, "net")
     interface_variants = _record_variants(interfaces, variants, "interface")
 
+    _validate_required_support(requirements,components,nets,variants)
     _validate_components(components, assemblies, domains)
     connections = _validate_nets(nets, domains, components, net_variants, component_variants)
     disguised = {

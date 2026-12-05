@@ -677,3 +677,35 @@ def test_multifunction_part_credits_only_the_specified_native_pin(connection):
     del pin["functional_assemblies"]
     with pytest.raises(ValueError,match="sense_in"):
         validate_model(model,req)
+
+
+@pytest.mark.parametrize("omitted", ["R521","C401","C203","R610","R519","R104"])
+def test_critical_local_component_cannot_be_removed_from_bom_and_net_graph(omitted):
+    from experiments.interconnect_data import validate_model
+    import json
+    from pathlib import Path
+    base=Path(__file__).resolve().parents[1]/"configs/interconnect"
+    def load(name):return json.loads((base/(name+".json")).read_text())
+    m=load("model");req=load("requirements")
+    m["components"]=[c for c in m["components"] if c["reference"]!=omitted]
+    for net in m["nets"]:net["endpoints"]=[e for e in net["endpoints"] if e["reference"]!=omitted]
+    with pytest.raises(ValueError):
+        validate_model(m,req)
+
+
+def test_ordinary_three_wire_y_would_short_separate_throttle_and_steering_inputs():
+    from pathlib import Path
+    from experiments.interconnect_data import validate_model
+    base=Path(__file__).resolve().parents[1]/"configs/interconnect"
+    design=json.loads((base/"model.json").read_text())
+    req=json.loads((base/"requirements.json").read_text())
+    refs={c["reference"]:c for c in design["components"]}
+    nets={n["id"]:n for n in design["nets"]}
+    # Join every pin and wire of the steering net to throttle as a stock Y would.
+    victim=nets["STEER_PWM_SAFE"]
+    for point in victim["endpoints"]:
+        refs[point["reference"]]["pins"][point["pin"]]["net"]="ESC_PWM_SAFE"
+    nets["ESC_PWM_SAFE"]["endpoints"].extend(victim["endpoints"])
+    design["nets"].remove(victim)
+    with pytest.raises(ValueError,match="circuit support.*(PCB10|J1117)"):
+        validate_model(design,req)

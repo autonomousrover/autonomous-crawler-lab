@@ -3,6 +3,7 @@ from collections import defaultdict
 
 # Ordered package contacts that change net within the named physical path.
 VIA={
+ ("stop-sense-pole","sense"):"R720:1>2 Q702:1>3 U702:3>4",
  ("pv-input-protection","source"):"SW1101:1>2 F1101:1>2",
  ("pack-main-protection","positive"):"F101:1>2 Q101:1>5 Q102:5>1",
  ("pack-main-protection","return"):"R109:1>4",

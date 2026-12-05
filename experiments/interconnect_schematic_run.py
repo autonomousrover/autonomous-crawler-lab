@@ -14,7 +14,8 @@ from .interconnect_candidate import BASE,ROOT
 from .interconnect_data import validate_model, variant_components
 from .interconnect_economics import variant_report
 from .interconnect_wiring import physical_rows, native_mates
-from .interconnect_schematic import uid
+from .interconnect_schematic import uid, printed_value
+from .interconnect_routes import PhysicalRoutes
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -34,21 +35,51 @@ def container(path):
 def compare_xml(path,parts):
     doc=ET.parse(path)
     refs={c.get("ref") for c in doc.findall("./components/comp")}
+    by_ref={p["reference"]:p for p in parts}
     physical={p["reference"] for p in parts if p["pins"]}
+    components={c.get("ref"):c for c in doc.findall("./components/comp")}
+    differences=[]
+    for ref,count in Counter(c.get("ref") for c in doc.findall("./components/comp")).items():
+        if count!=1:differences.append({"reference":ref,"duplicate_components":count})
+    for part in parts:
+        ref=part["reference"]
+        if ref not in components:continue
+        c=components[ref]
+        for field,expected,actual in (
+            ("mpn",part["mpn"],c.findtext('./fields/field[@name="MPN"]')),
+            ("mpn_property",part["mpn"],next((prop.get("value") for prop in c.findall("property") if prop.get("name")=="MPN"),None)),
+            ("footprint",part["footprint"],c.findtext("footprint") or ""),
+            ("value",printed_value(part),c.findtext("value") or ""),
+            ("package_pins",sorted(part["pins"]),sorted(p.get("num") for p in c.findall("./units/unit/pins/pin")))):
+            if expected!=actual:differences.append({"reference":ref,"field":field,"canonical":expected,"native":actual})
     nets={}
     for net in doc.findall("./nets/net"):
         name=net.get("name")
         for node in net.findall("node"):
-            nets[node.get("ref"),node.get("pin")]=name
+            pair=(node.get("ref"),node.get("pin"))
+            if pair in nets:differences.append({"duplicate_node":pair})
+            nets[pair]=(name,node.get("pintype",""))
     expected={(p["reference"],pin):v["net"] for p in parts for pin,v in p["pins"].items()}
-    differences=[]
+    native_nc=0
     for pair in sorted(set(expected)|set(nets)):
-        before=expected.get(pair);after=nets.get(pair)
-        if pair not in expected or (before!=after and not(before is None and after and after.startswith("unconnected-"))):
-            differences.append({"reference":pair[0],"pin":pair[1],"canonical":before,"native":after})
+        before=expected.get(pair);after,typ=nets.get(pair,(None,""))
+        nc=after is not None and after.startswith("unconnected-") and "+no_connect" in typ
+        if pair in expected and pair in nets:
+            expected_type=by_ref[pair[0]]["pins"][pair[1]]["type"]
+            if typ.split("+",1)[0]!=expected_type:
+                differences.append({"reference":pair[0],"pin":pair[1],"expected_type":expected_type,"native_type":typ})
+        if nc:
+            native_nc+=1
+            if pair in expected:
+                pin_name=by_ref[pair[0]]["pins"][pair[1]]["name"]
+                name="" if pin_name==pair[1] else pin_name+"-"
+                proper=f"unconnected-({pair[0]}-{name}Pad{pair[1]})"
+                if after!=proper:differences.append({"reference":pair[0],"pin":pair[1],"expected_open_name":proper,"native":after})
+        if pair not in expected or pair not in nets or (before is None and not nc) or (before is not None and (before!=after or nc)):
+            differences.append({"reference":pair[0],"pin":pair[1],"canonical":before,"native":after,"native_type":typ})
     return {"expected_references":len(physical),"native_references":len(refs),"missing":sorted(physical-refs),
             "unexpected":sorted(refs-physical),"connected_pins":sum(v is not None for v in expected.values()),
-            "intentional_nc_pins":sum(v is None for v in expected.values()),"differences":differences}
+            "intentional_nc_pins":native_nc,"differences":differences}
 
 
 def bom_rows(parts):
@@ -58,14 +89,15 @@ def bom_rows(parts):
              "mass_basis":p.get("mass_g",{}).get("source_kind","included"),"source":p["source"]} for p in parts]
 
 
-def schedule(model,parts):
+def schedule(model,parts,cuts,mates):
+    physical=PhysicalRoutes(parts,cuts,mates)
     refs={p["reference"]:p for p in parts};rows=[]
     for i in model["interfaces"]:
         for path in i.get("paths",[]):
             pins=[p for p in path["pins"] if p["reference"] in refs]
             if not pins:continue
             trail=[(p["reference"],p["pin"],refs[p["reference"]]["pins"][p["pin"]]["net"]) for p in pins]
-            rows.append({"interface":i["id"],"conductor":path["id"],"from_pin":".".join(trail[0][:2]),
+            rows.append({**physical.route(i["id"],path["id"],[t[:2] for t in trail]),"interface":i["id"],"conductor":path["id"],"from_pin":".".join(trail[0][:2]),
                          "to_pin":".".join(trail[-1][:2]),"native_segments":" > ".join(dict.fromkeys(t[2] for t in trail)),
                          "populated_route":" > ".join(".".join(t[:2]) for t in trail)})
     return rows
@@ -137,13 +169,15 @@ def run(out):
         mates.extend(native_mates(parts))
         spreadsheet(destination/"wire-cut-list.csv",cuts,list(cuts[0]))
         spreadsheet(destination/"mating-schedule.csv",mates,list(mates[0]))
-        rows=schedule(model,parts)
+        injection=PhysicalRoutes(parts,cuts,mates).service_injection()
+        if any(not r["assembled_backfeeds"] or r["isolated_backfeeds"] for r in injection):
+            raise ValueError("Unexpected service source path in assembled or manually isolated configuration")
+        save(destination/"service-source-injection.json",injection)
+        rows=schedule(model,parts,cuts,mates)
         net_domains={n["id"]:n["domain"] for n in model["nets"]}
         for row in rows:
             names=row["native_segments"].split(" > ")
             row["voltage_domains"]=" > ".join(dict.fromkeys(net_domains[n] for n in names))
-            row["wire_cut_pieces"]=" ".join(sorted({w["piece"] for w in cuts if w["net"] in names}))
-            row["mating_cavities"]=" ".join(m["end_a"]+"/"+m["end_b"] for m in mates if m["net"] in names)
         spreadsheet(destination/"interface-schedule.csv",rows,list(rows[0]))
         for count in (1,5):save(destination/f"economics-{count}.json",variant_report(model,market,variant,count))
         erc=json.loads((destination/"erc.json").read_text())
