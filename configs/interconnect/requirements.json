@@ -1889,24 +1889,44 @@
       ]
     },
     "reserve-charge-temperature": {
-      "sense": [
+      "hot": [
         {
           "assembly": "temperature-sensing",
-          "port": "reserve_charger_ntc_signal"
+          "port": "reserve_switch_hot"
         },
         {
           "assembly": "reserve-charger",
-          "port": "reserve_charger_temperature_in"
+          "port": "reserve_temperature_hot"
+        }
+      ],
+      "cold": [
+        {
+          "assembly": "temperature-sensing",
+          "port": "reserve_switch_cold"
+        },
+        {
+          "assembly": "reserve-charger",
+          "port": "reserve_temperature_cold"
+        }
+      ],
+      "bias": [
+        {
+          "assembly": "temperature-sensing",
+          "port": "reserve_switch_bias"
+        },
+        {
+          "assembly": "reserve-charger",
+          "port": "reserve_temperature_bias"
         }
       ],
       "return": [
         {
           "assembly": "temperature-sensing",
-          "port": "reserve_charger_ntc_return"
+          "port": "reserve_switch_return"
         },
         {
           "assembly": "reserve-charger",
-          "port": "reserve_charger_temperature_return"
+          "port": "reserve_temperature_return"
         }
       ]
     },
@@ -2585,7 +2605,9 @@
     ],
     "reserve-charge-temperature": [
       [
-        "sense",
+        "hot",
+        "cold",
+        "bias",
         "return"
       ]
     ],
@@ -2677,5 +2699,8 @@
         "uart-bridge-return"
       ]
     ]
+  },
+  "source_migrations": {
+    "reserve-charge-temperature": "LTC3350 change: independent TMP390A2DRLR OUTA and OUTB hardware inhibits (TI SBOS904A Table 5-1), local bias and return; separate LTC3350 GPI thermistor remains the reserve-manager-temperature path. See power-reference-audit.md."
   }
 }

@@ -1,0 +1,32 @@
+{
+  "stage": "electrical-interface-closure-044",
+  "question": "Does the proposed native electrical drawing preserve every declared interface across both installed populations?",
+  "population": "One GEA222S60X76GT pack with verified midpoint required prior to assembly, donor chassis with replacement MB100-G2, one solar panel, one 2S4P reserve bank, held Pi and separate AON actuator domain.",
+  "native_tool": "KiCad 10.0.8. Record executable, container digest, actual sheet and endpoint counts, ERC output and canonical versus exported pin map.",
+  "sources": {
+    "PV charger": "TI BQ25798 SLUSDV2C pin table; BQ25798EVM SLUUCB5E circuit sheets",
+    "pack protection": "TI BQ28Z610-R1 SLUSE07B Table 6-1, Fig 9-1 and DRZ package drawing",
+    "reserve charger": "ADI LTC3350 Rev D and DC1937B Rev 3 sheet 1; charger only, no OUTFET",
+    "guard": "TMP390 SBOS904A, TLV1702 SBOS589D, REF33 SBOS392I; independent limits at two cell groups and both temperature extremes",
+    "compute": "TI TPS2121, TPS63070 and TPS25947 retained in research/sources/solar-2026-12-02/sources; prior integrated-electronics manual register",
+    "architecture": "research/sources/interconnect-2026-12-04/power-reference-audit.md"
+  },
+  "candidate_limits": {
+    "pv_stc_v": 7.21, "pv_stc_a": 0.31, "raw_pack_max_v": 8.4,
+    "bench_pack_charge_code_a": 0.37, "installed_pack_charge_authorized": false,
+    "reserve_charge_target_v": 4.992, "reserve_charge_nominal_a": 0.25,
+    "reserve_lower_trip_v_per_group_nominal": 2.58, "bank_temp_window_c_nominal": [0,60],
+    "shutdown_energy_assumption_j": 30, "aged_capacitance_f": 12.6,
+    "bank_endpoint_v": 4, "nominal_converter_efficiency_assumption": 0.75
+  },
+  "migration": "The LTC3350 GPI uses a bank thermistor. TMP390, independently bonded at the cells, now provides separate overtemperature and undertemperature inputs to the hardware enable chain. The reserve-charge-temperature interface retains its identity; explicit output, bias and return paths replace the old BQ24640 TS roles.",
+  "failed_controls": [
+    "BQ33100 VCCPACK startup up to 5.5 V exceeds the selected 5.0 V bank, and cannot guarantee cold start.",
+    "A charge permit retained across an independent BQ25798 reset permits an unsafe register-default charge ceiling. Leave the physical authorizing link open.",
+    "Powering lifecycle control from unbuffered AON loses shutdown ownership after source loss.",
+    "Using CAPGD alone permits a low-energy startup at its lower threshold.",
+    "No old REG2, old 200 mm CSI cable, old 3 m magnetic antenna or second battery in installed quantity."
+  ],
+  "acceptance": ["All 25 functions and 89 interface IDs populated and connected", "Every connected native pin reconciled with a physical model endpoint", "Every required package pin accounted for, with deliberate open pins explicitly annotated", "No unexplained ERC error or blanket waiver", "Separate startup, hot, cold, polarity, stale completion and removed-source cases"],
+  "physical_gates": ["No installed pack charging before pack manufacturer permissions, midpoint continuity and two independent pack thermistor placements are known", "Verify pack fault current, fuse breaking capacity and stop DC rating, BMS data flash and isolation on actual hardware", "Measure capacity, ESR, dropout, reserve-bank discharge and time available to Pi shutdown", "Verify connector polarity, pin numbering and service source exclusion on actual assemblies", "Validate loop stability, PCB switching-current loops, thermal limits, pack sense and leakage at power removal"]
+}

@@ -178,7 +178,12 @@ def _accounted_components(components):
         if component.get("kind") == "battery":
             raise ValueError(f"{reference} battery must be accounted explicitly")
         if component.get("assembly") != parent.get("assembly"):
-            raise ValueError(f"{reference} included part must share its parent assembly")
+            scopes = _mapping(parent["bought_assembly"].get("included_assemblies", {}),
+                              f"{parent_ref} bought assembly scope")
+            assembly = component["assembly"]
+            if assembly not in scopes:
+                raise ValueError(f"{reference} assembly {assembly} is outside its parent assembly scope")
+            _bought_evidence(scopes[assembly], f"{reference} cross-assembly inclusion evidence")
 
 
 def _validate_components(components, assemblies, domains):
@@ -200,6 +205,11 @@ def _validate_components(components, assemblies, domains):
             domain = _text(_mapping(fields, f"{reference}.{pin}").get("domain"), f"{reference}.{pin} domain")
             if domain not in domains:
                 raise ValueError(f"{reference}.{pin} unknown domain: {domain}")
+            for function, evidence in _mapping(fields.get("functional_assemblies", {}),
+                                                f"{reference}.{pin} functional assemblies").items():
+                if function not in assemblies:
+                    raise ValueError(f"{reference}.{pin} unknown functional assembly: {function}")
+                _bought_evidence(evidence, f"{reference}.{pin} multifunction package pin evidence")
             if "ports" in fields:
                 _names(fields["ports"], f"{reference}.{pin} ports")
 
@@ -356,7 +366,7 @@ def _check_path_connections(label, pin_nets, active_paths, transfers, references
         if name in required:
             for (reference, pin), endpoint in zip((pins[0], pins[-1]), required[name]):
                 component = components[reference]
-                if (component["assembly"] != endpoint["assembly"]
+                if (endpoint["assembly"] not in _pin_assemblies(component, pin)
                         or endpoint["port"] not in component["pins"][pin].get("ports", [])):
                     raise ValueError(
                         f"{label} {name} requires {endpoint['assembly']}.{endpoint['port']} "
@@ -397,13 +407,19 @@ def _connected_from(graph, first):
     return seen
 
 
+def _pin_assemblies(component, pin):
+    return {component["assembly"], *component["pins"][pin].get("functional_assemblies", {})}
+
+
 def _check_assembly_connections(label, pin_nets, transfers, references, components, required):
     if len(required) < 2:
         return
     graph = defaultdict(set)
-    for (reference, _), net in pin_nets.items():
-        if reference in references and components[reference]["assembly"] in required:
-            assembly = ("assembly", components[reference]["assembly"])
+    for (reference, pin), net in pin_nets.items():
+        if reference not in references:
+            continue
+        for function in required & _pin_assemblies(components[reference], pin):
+            assembly = ("assembly", function)
             node = ("net", net)
             graph[assembly].add(node)
             graph[node].add(assembly)
@@ -478,9 +494,12 @@ def _validate_interfaces(interfaces, connections, components, interface_variants
                     raise ValueError(
                         f"{variant} {interface} {name}: expected at least {minimum} references, found {kinds[name]}"
                     )
-            linked_by_variant[variant, interface] = {
-                components[reference]["assembly"] for reference in active_references
-            }
+            linked = {components[ref]["assembly"] for ref in active_references}
+            if not mechanical:
+                for ref, pin in pin_nets:
+                    if ref in active_references:
+                        linked.update(_pin_assemblies(components[ref], pin))
+            linked_by_variant[variant, interface] = linked
         for net in nets:
             if not interface_variants[interface].intersection(connections[net]):
                 raise ValueError(f"{interface} net {net} is absent from its variants")

@@ -637,3 +637,43 @@ def test_reserve_charger_feedback_can_tap_the_post_shunt_kelvin_net(connection):
         "source_kind": "manufacturer_specification", "source": "Fixture manufacturer's feedback network",
     }]
     assert validate_model(model, requirements)["required_interface_count"] == 1
+
+
+def test_bought_assembly_needs_explicit_scope_to_supply_other_function(connection):
+    from experiments.interconnect_data import validate_model
+
+    model, requirements = connection
+    parent = model["components"][0]
+    child = model["components"][2]
+    evidence = {"source_kind": "manufacturer_specification", "source": "Donor equipment list"}
+    parent["bought_assembly"] = dict(evidence)
+    child["included_in"] = parent["reference"]
+    child["inclusion"] = {**evidence, "detail": "Supplied load is installed intact."}
+    del child["mass_g"], child["cost"]
+    with pytest.raises(ValueError, match="assembly"):
+        validate_model(model, requirements)
+    parent["bought_assembly"]["included_assemblies"] = {"load": evidence}
+    assert validate_model(model, requirements)["variants"]["harness"]["included_component_count"] == 1
+    parent["bought_assembly"]["included_assemblies"]["load"] = {"source_kind": "design_assumption","rationale": "Guess"}
+    with pytest.raises(ValueError, match="evidence"):
+        validate_model(model, requirements)
+
+
+def test_multifunction_part_credits_only_the_specified_native_pin(connection):
+    from experiments.interconnect_data import validate_model
+    model, req = connection
+    req["assemblies"][1]["interfaces"].append("pack-output")
+    req["electrical_paths"]={"pack-output":{"sense":[
+        {"assembly":"pack","port":"sense_out"},{"assembly":"pack","port":"sense_in"}]}}
+    model["components"][0]["pins"]["1"]["ports"]=["sense_out"]
+    pin=model["components"][2]["pins"]["1"]
+    pin["ports"]=["sense_in"]
+    model["interfaces"][0]["paths"]=[{"id":"sense","pins":[{"reference":"B1","pin":"1"},{"reference":"U1","pin":"1"}]}]
+    with pytest.raises(ValueError,match="sense_in"):
+        validate_model(model,req)
+    pin["functional_assemblies"]={"pack":{"source_kind":"manufacturer_specification","source":"Fixture dual-function package pin table"}}
+    assert validate_model(model,req)["variants"]["harness"]["installed_component_count"]==3
+    model["components"][2]["pins"]["2"] = pin.copy()
+    del pin["functional_assemblies"]
+    with pytest.raises(ValueError,match="sense_in"):
+        validate_model(model,req)

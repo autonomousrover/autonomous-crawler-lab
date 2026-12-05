@@ -1,0 +1,55 @@
+{
+  "revision": "044 candidate",
+  "installed_pack": "GEA222S60X76GT",
+  "pack_pins": "XT60 main and G-Tech balance port. B0/B1/B2 are functional endpoints conditional on supplier-confirmed pin order and access. The proposed B3B-XH-A mate and B0-to-B2 order are design assumptions. Do not infer continuity from 2S or mate the pack before confirming the exact G-Tech drawing. The extra smart ID is unused. No pack opening or modification is proposed.",
+  "factory_contents": {
+    "MECH1": "One donor purchased; OEM brushed motor, servo, frame, wheels, suspension retained. Original 750 mAh pack, RX/ESC, charger and transmitter remain off the installed vehicle.",
+    "ESC1": "MB100-G2 replaces stock ESC. Manufacturer includes JR receiver cable, TRX4M-to-JST-PH motor adapter and JST-PH-to-TRX4M battery adapter. Use the JR cable for the signal/BEC split and verify the exact donor motor/servo mates and adapter polarity. Reference total is 10 g per supplier; inclusion of detachable leads remains uncertain.",
+    "MOD1": "ESP32-S3-DevKitC-1 v1.1 required. Do not use GPIO48 for health on v1.0 (onboard RGB). GPIO2 clocks config-valid only after LTC3350 is configured and read back; GPIO47 requests solar permit through the OPEN commissioning link; GPIO48 asserts reserve health only after both groups, ESR, voltage, temperature and charge readiness pass.",
+    "MOD3": "Adafruit 5291 = Raspberry Pi Zero 2 W unheadered; populated mating GPIO headers counted separately. Camera 5657 = standard Camera Module 3. Included 15-15 cable is an off-vehicle spare. The installed 5820 is 500 mm.",
+    "W1201": "Siretta ASMA020X174S11 normal SMA male to normal SMA female bulkhead, 200 mm. Manufacturer antenna mass 10.6 g, cable distributor mass 20 g with mounting hardware boundary unknown."
+  },
+  "normal_power": "Installed power is P126 plus one protected 2S pack. Both ESP USB jacks, Pi USB data/HDMI, debug adapters and charger/evaluation adapters empty. All engineering charge eligibility conditions evaluated with the physical pack-charge link open.",
+  "service_modes": [
+    {"mode":"ESP bench USB", "connected":"one USB cable to either ESP service jack", "disconnect_first":"unmate ESP 5V header feed, isolate vehicle harness including UART/GPIO, disconnect drive power and PV", "power_source":"single USB host"},
+    {"mode":"ESP UART", "connected":"RX, TX and signal return; use a powered-off-safe 3.3V adapter", "disconnect_first":"remove both USB cables, isolate actuator energy; no adapter VCC connection", "power_source":"vehicle logic only"},
+    {"mode":"Pi USB / HDMI", "connected":"one isolated Pi bench configuration", "disconnect_first":"unmate PWRIN and Pi lifecycle header; remove CSI before independent powering; never power Pi through OTG while vehicle eFuse is attached", "power_source":"single bench source"},
+    {"mode":"Pack gauge setup", "connected":"isolated gauge programming interface", "disconnect_first":"disconnect installed charger, ESP bus and chassis. No grounded probe may bridge CELL_N and GND or bypass FETs", "power_source":"qualified standalone pack fixture"}
+  ],
+  "high_current_cut_schedule_mm": [
+    ["fused pack branch / stop", "F1102.2","SW701.11",160],
+    ["stop / ESC positive","SW701.12","ESC1.B+",170],
+    ["ESC negative","ESC1.B-","R109.4",190],
+    ["main positive","J1104.+","F101.1",55],
+    ["main return","J1104.-","R109.1",55],
+    ["protected battery to charger","Q102.1","U201.22",115],
+    ["charger return","R109.4","U201.27",115],
+    ["SYS feed to logic","U201.25","F701.1",95],
+    ["logic return","U706.GND","R109.4",95],
+    ["SYS feed to reserve","U201.25","F1103.1",125],
+    ["reserve return","U401.39","R109.4",125],
+    ["bank output","R301.4","U601.2",80],
+    ["bank return","C305.2","U601.12",80],
+    ["held supply to compute","U602.7","R801.1",70],
+    ["compute return","U802.8","U602.10",70],
+    ["Pi power pigtail","U802.6","J1303.1",115],
+    ["Pi power return","U802.8","J1303.5",115],
+    ["motor A","ESC1.M+","M1.A",140],
+    ["motor B","ESC1.M-","M1.B",140],
+    ["servo BEC positive","ESC1.V","M2.V",145],
+    ["servo BEC return","ESC1.R","M2.R",145]
+  ],
+  "physical_design_envelope": {
+    "logic_signal": "3.3V logic (except 5V actuator output and 6V BEC). 24AWG stranded. Micro-Fit male/female and keyed shell use the same cavity numbering as viewed from the specified mating face. Mark each shell and check pin-1 continuity before mating.",
+    "pack_drive": "2S 8.4V maximum candidate. 10A main, 5A drive and bank, 3A compute, 2A logic, 0.5A PV fuse candidates. Actual interruption capacity, continuous current and time-current coordination not qualified. OEM motor stall, shunt junction temperature, contact and wire data remain acceptance gates.",
+    "power_harness": "20AWG stranded cut lengths are preliminary per conductor. Main fuse at battery positive, separate raw Kelvin leads and low-side shunt; do not tie battery return directly to the electronic ground. Secure and identify single-color wiring on both ends.",
+    "returns": "Motor/Pi/solar references connect at protected PACK- hub. Short dedicated Kelvin sense traces and raw BMS thermistor stay on the cell side. No chassis bond or solderless contacts carry drive/bank/Pi/switching current.",
+    "temperature": "TMP390 local 4.7k pull-ups attach at sensor VDD. Each receiving input has its own 47k pulldown. Disconnecting the module or sensor VDD inhibits charge. A broken ground with intact supply or an output short-to-supply requires separate detection or isolation; no single-fault qualification.",
+    "reserve_ready": "U1003 threshold 0.405*(1+110k/10k)=4.86V nominal. At 12.6F aged, 4.0V endpoint and 75% efficiency gives about 36J before wiring/ESR. U1011 nominal timeout 2^21 * (237k / 50k) us = 9.94 s. These margins require the real workload and tolerances. Health and config clock require current, group, temperature and C/ESR readback before boot; withhold during learning. U1002 SYS threshold ~6.08V. TPS2121 ST high can mean IN1 or Hi-Z; SYS_GOOD and converter PG qualify boot.",
+    "reserve_actions": "Bank low only inhibits starting. Main loss, GPIO11 or GPIO40 with Pi on sets held pending. Pending drops data OE and sinks BCM17. A low baseline and a new BCM26 rising edge with power-good can complete the same cycle; stale high cannot. 9.94s independent deadline overrides absence of completion. Lower 5V/3V3 held brownout resets power/control. Confirm asynchronous setup/hold, PG delay, failure cause capture, eFuse retries and rail decay on the bench.",
+    "reserve_config": "Write 2S readback num_caps=1, vshunt nominal ~2.56V at 183.5uV/LSB, verify full-scale target, alerts, pack health and GPI settings at each POR. Nominal 250mA set by 160mΩ parallel 640mΩ. 200mA input limit by independent 160mΩ. INA226 0x41 measures common terminal current; LTC3350 0x09 measures the distinct charge branch. Pi meter 0x40. Enable C/ESR only on healthy main with startup eligibility withdrawn. Retain failed zero-bank manager case for the superseded BQ33100.",
+    "charger_config": "BQ25798 host 7-bit 0x6B. Program and verify 2S 1.5MHz, ICHG <=370mA programmed example, 0.875 VOC MPPT, VREG, SYS_MIN, precharge/termination, IINDPM, timer, EN_MPPT and no OTG/backup at each reset. Raw pack limits unresolved; JP201 open blocks charging when defaults return. BQ28Z610-R1 2S image and independent overvoltage/current/temperature settings, chemistry, capacity and calibration require actual pack approval.",
+    "pi_overlay": "Pi service image requires active-low gpio-shutdown on BCM17, active-high gpio-poweroff on BCM26 with distinct fresh low baseline, and application heartbeat on BCM27. Freeze and test exact kernel/overlay behavior before enabling. A timeout is an unclean power cut.",
+    "assembly": "Estimated skilled labor per custom power PCB is listed in the model in minutes. Material price ranges exclude those labor costs, freight, tax, tariff, stencil and tooling unless listed separately."
+  }
+}
