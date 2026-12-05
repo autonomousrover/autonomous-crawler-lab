@@ -143,7 +143,7 @@ def camera(c):
     c.part("J1302","M20-9762046","2x20 male header installed on Zero 2 W","Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical",
            " ".join(f"{i}:{used.get(i,('UNUSED','-'))[0]}:p" for i in range(1,41)),
            " ".join(used.get(i,('UNUSED','-'))[1] for i in range(1,41)),kind="connector")
-    c.section("pi-power-switch","Pi and camera","Micro-B power plug VBUS1/GND5; no alternate 5V path via header/USB/HDMI")
+    c.section("pi-power-switch","Pi and camera","Micro-B power plug VBUS1/GND5. J8 and data USB expose the same 5V bus. Disconnect vehicle for accessory power.")
     c.part("J1303","1826","Adafruit solder-tab Micro-B power plug","",
            "VBUS:p DM:p DP:p ID:p GND:p","5V_PI - - - GND",kind="connector")
 

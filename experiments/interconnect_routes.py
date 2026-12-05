@@ -64,9 +64,12 @@ class PhysicalRoutes:
                     if node==ref+".2":pending.append(ref+".1")
             return False
         rows=[]
-        for port in ("J1401.1","J1402.1","J1403.1","MOD3.J8.2","MOD3.J8.4"):
-            esp=port.startswith(("J1401","J1402"))
-            target="U706.VOUT" if esp else "U802.6"
+        targets={"J1401.1":"U706.VOUT","J1402.1":"U706.VOUT","MOD1.J1.21":"U706.VOUT",
+                 "MOD1.J1.1":"U701.1","MOD1.J1.2":"U701.1",
+                 "J1403.1":"U802.6","MOD3.J8.2":"U802.6","MOD3.J8.4":"U802.6",
+                 "MOD3.PWR.1":"U802.6","MOD3.J8.1":"U901.8","MOD3.J8.17":"U901.8"}
+        for port,target in targets.items():
+            esp=port.startswith(("J1401","J1402","MOD1."))
             removed=("J1410.","J1411.") if esp else ("J1303.","J1301.","W1301.")
             rows.append({"source":port,"exposed_vehicle_port":target,
                          "assembled_backfeeds":reaches(port,target,()),

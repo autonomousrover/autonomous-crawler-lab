@@ -358,6 +358,14 @@ def test_real_service_injection_reaches_vehicle_only_in_forbidden_cable_state():
         parts=variant_components(d,v)
         w,m=physical_rows(parts,config,v)
         report=PhysicalRoutes(parts,w,m+native_mates(parts)).service_injection()
-        assert {r["source"] for r in report}=={"J1401.1","J1402.1","J1403.1","MOD3.J8.2","MOD3.J8.4"}
+        expected={"J1401.1","J1402.1","J1403.1","MOD3.J8.2","MOD3.J8.4","MOD3.J8.1","MOD3.J8.17",
+                  "MOD1.J1.1","MOD1.J1.2","MOD1.J1.21","MOD3.PWR.1"}
+        assert {r["source"] for r in report}==expected
+        pins=terminal_map(d)
+        for n in (6,9,14,20,25,30,34,39):
+            assert pins["MOD3",f"J8.{n}"]==pins["J1301",str(n)]==pins["J1302",str(n)]=="GND"
+        for pin,socket,pad in (("J1.22","J1410","22"),("J3.1","J1411","1"),
+                               ("J3.21","J1411","21"),("J3.22","J1411","22")):
+            assert pins["MOD1",pin]==pins[socket,pad]=="GND"
         for r in report:
             assert r["assembled_backfeeds"] and not r["isolated_backfeeds"]
