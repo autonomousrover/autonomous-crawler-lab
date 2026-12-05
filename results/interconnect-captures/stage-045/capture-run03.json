@@ -1,0 +1,44 @@
+{
+  "source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "e134755b98aa95ed3e54e2e3c9440ea470b1f8cf",
+    "path": "results/rover-breadboard/run-03/review.html",
+    "sha256": "88a03f2af41e9e5ffdd6e861085d4662e615e859a3c7d93776c29f539776a922"
+  },
+  "method": "browser-screenshot",
+  "tool": {
+    "name": "CUA in-app browser capture",
+    "version": null,
+    "unknown_reason": "Capture API does not expose browser engine or API version."
+  },
+  "captures": [
+    {
+      "path": "coax-conductor-run03.jpg",
+      "captured_at": "2026-12-05T03:50:33.762Z",
+      "context": "COAX native part and local-conductor table; four center ports share W1201 continuous coax center, shield stays separate.",
+      "sha256": "9673242f34c0d50073d210f74e654d9407713878a770c4f9c8532da19b438d6e"
+    },
+    {
+      "path": "stop-held-rearm-run03.jpg",
+      "captured_at": "2026-12-05T03:51:02.947Z",
+      "context": "Actual ngspice held-rearm trace figure, independent GPIO9/POR/energy-pole clear inputs and raw vector table.",
+      "sha256": "05486f60e64a3de0ba2f880f61c579e4e29f1723652ce267f6a975524ea47afb"
+    },
+    {
+      "path": "bb1-current-run03.jpg",
+      "captured_at": "2026-12-05T03:51:03.328Z",
+      "context": "Current native BB1 board and exact seven connection rows, concise accessible selector labels.",
+      "sha256": "76c5e6f9d48d420fd4070adc9bd5352e1e17f13fdc1dd30155cd7e14f1816ae4"
+    }
+  ],
+  "checks": {
+    "exact_assembly_label_lookup": true,
+    "exact_trial_label_lookup": true,
+    "coax_center_local_conductor": "W1201 continuous coax center",
+    "coax_center_port_count": 4,
+    "coax_shield_separate": true,
+    "bb1_connection_rows": 7,
+    "runtime_issues": []
+  },
+  "notes": "Desktop default viewport; no viewport override set. Screenshots record displayed native layout/results; graph and numerical acceptance are independently reviewed."
+}

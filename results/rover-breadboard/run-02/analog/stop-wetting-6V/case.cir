@@ -1,0 +1,15 @@
+045 stop-wetting-6V | explicit engineering equivalents; see protocol
+Vpack wet 0 6
+Vlogic aon 0 3.3
+R719 wet 0 4700.0
+R720and721 wet 0 110000.0
+R722 aon 0 10000.0
+R703 aon 0 10000.0
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1m 80m 0 0.1m uic
+wrdata trace.dat v(wet) i(Vpack) i(Vlogic)
+quit
+.endc
+.end

@@ -1,0 +1,83 @@
+{
+  "stage": "junction-carrier-046",
+  "checked_date_utc": "2026-12-05",
+  "scope": "Interpretation of recorded run-05 order lines and a desktop comparison of manufacturer specifications. Lot diameter and crimp retention remain unmeasured.",
+  "purchase": {
+    "source_kind": "calculation",
+    "commit": "7b2b2dc330a766b7015ed6d812951b0448888e19",
+    "root": "results/junction-carrier/run-05/",
+    "orders": [
+      "harness/order-5.json",
+      "carrier/order-5.json"
+    ],
+    "comparison": "comparison.json",
+    "part": "3050 BK005",
+    "quantity_unit": "mm",
+    "fleet": 5,
+    "spool_mm": 30480,
+    "harness": {
+      "required_mm": 63175,
+      "spools": 3,
+      "purchase_usd": 224.55
+    },
+    "carrier": {
+      "required_mm": 58775,
+      "spools": 2,
+      "purchase_usd": 149.7
+    },
+    "avoided_purchase_usd": 74.85,
+    "jlc_carrier_minus_harness_usd": -36.13,
+    "jlc_stocked_carrier_minus_harness_usd": 38.72,
+    "explanation": "If enough 3050 BK005 is on hand for either fleet, remove the respective whole-spool purchases from both orders. With all other purchases fixed, the conditional JLCPCB carrier premium becomes −$36.13 + $74.85 = $38.72. This compares additional cash outlay and excludes the value of existing stock."
+  },
+  "wire": {
+    "source_kind": "manufacturer_specification",
+    "source": "https://www.alphawire.com/products/wire/hook-up-wire/premium/3050?popup=pdf",
+    "mpn": "3050 BK005",
+    "section": "Construction, insulation",
+    "wire_awg": 24,
+    "nominal_insulation_od_in": 0.056,
+    "tolerance_in": 0.002,
+    "cache": {
+      "payload": "Alpha Wire 3050 HTML",
+      "sha256": "a1adf6fe23bff4c119c11cd73a6cdaddce6e0970926366fcc9442509975aa26c"
+    }
+  },
+  "tool": {
+    "source_kind": "manufacturer_specification",
+    "source": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationtoolingspecificationpdf/640/64016/ATS-640160201-001.pdf#page=2",
+    "document": "ATS-640160201, revision C, 2021-11-24",
+    "page": 2,
+    "tool": "64016-0201",
+    "terminals": [
+      "43030-0007",
+      "43031-0007"
+    ],
+    "wire_awg_range": [
+      20,
+      24
+    ],
+    "insulation_od_in": [
+      0.056,
+      0.073
+    ],
+    "cache": {
+      "payload": "Eight UTF-8 lines from the page 2 Micro-Fit terminal table, extracted through the web reader",
+      "sha256": "793a54153aabdbea6901b58f8c585bc6de8984e72233e19f2297575081e74584",
+      "pdf_sha256": null,
+      "reason": "Direct PDF downloads failed over HTTP/2 and timed out over HTTP/1.1. The web reader exposed the manufacturer PDF text."
+    }
+  },
+  "qualification": {
+    "source_kind": "calculation",
+    "wire_od_interval_in": [
+      0.054,
+      0.058
+    ],
+    "overlap_in": [
+      0.056,
+      0.058
+    ],
+    "gate": "Both variants use the same candidate. Its nominal OD meets the lower tooling limit and the 0.054 in tolerance endpoint falls below it. Verify the actual wire lot diameter and crimp retention before assembly. A substitute requires a new procurement and mass comparison."
+  }
+}

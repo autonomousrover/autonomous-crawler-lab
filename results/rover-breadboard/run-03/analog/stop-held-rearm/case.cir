@@ -1,0 +1,27 @@
+045 stop-held-rearm | explicit engineering equivalents; see protocol
+Vpack pack 0 7.4
+Voperator op 0 PWL(0 3.3 75m 3.3 75.01m 0)
+Vesp esp 0 PWL(0 3.3 20m 3.3 20.01m 0 29m 0 29.01m 3.3)
+Vwatch wd 0 3.3
+Vgpio9 req 0 PWL(0 3.3 39m 3.3 39.01m 0 48m 0 48.01m 3.3)
+Vpor por 0 PWL(0 3.3 58m 3.3 58.01m 0 64m 0 64.01m 3.3)
+Vrearm clk 0 PWL(0 0 5m 0 5.01m 3.3 36m 3.3 36.01m 0 42m 0 42.01m 3.3 52m 3.3 52.01m 0 54m 0 54.01m 3.3 68m 3.3 68.01m 0 70m 0 70.01m 3.3)
+Vlogic aon 0 3.3
+Senergy pack esc op 0 contact
+Resc esc 0 8
+Bsense clr 0 V=(min(min(v(req),v(por)),min(v(op),min(v(esp),v(wd))))<1.6) ? 3.3 : 0
+Adigitize [aon clk clr] [d_data d_clk d_clear] adc
+Aflipflop d_data d_clk NULL d_clear d_q NULL hc74
+Aoutput [d_q] [q] dac
+.model adc adc_bridge(in_low=1.65 in_high=1.65)
+.model dac dac_bridge(out_low=0 out_high=3.3 t_rise=10n t_fall=10n)
+.model hc74 d_dff(ic=0 clk_delay=10n reset_delay=10n)
+.model contact sw(Ron=.02 Roff=1e12 Vt=1.65 Vh=.05)
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1m 80m 0 0.1m uic
+wrdata trace.dat v(esc) v(q) v(esp) v(wd) v(op) v(req) v(por) v(clk) v(clr)
+quit
+.endc
+.end

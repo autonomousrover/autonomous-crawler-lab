@@ -1,0 +1,49 @@
+body{margin:0;background:#f8f7f1;color:#232f2a}
+#study{--line:#c8cbbd;--green:#14563c;max-width:1120px;margin:auto;padding:40px clamp(18px,4vw,52px);font:16px/1.52 "DM Sans",system-ui,sans-serif;color:#232f2a}
+#study *{box-sizing:border-box}
+#study [hidden]{display:none!important}
+#study h1,#study h2,#study h3,#study p{margin:0 0 .65em}
+#study h1,#study h2{font:normal clamp(36px,5vw,64px)/1.08 "DM Serif Text",Georgia,serif;letter-spacing:-.04em;margin:.22em 0}
+#study h2{font-size:clamp(32px,4vw,48px)}
+#study h3{font-size:1.35rem;letter-spacing:-.04em;margin-top:1.3em}
+#study .eyebrow,#study figcaption{font:600 .75rem/1.5 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
+#study .eyebrow{color:var(--green)}
+#study a{color:var(--green);text-underline-offset:.2em;overflow-wrap:anywhere}
+#study a:hover{text-decoration-thickness:2px}
+#study :focus-visible{outline:3px solid #a74308;outline-offset:3px}
+#views{display:flex;gap:.2em 1.3em;flex-wrap:wrap;border-block:1px solid var(--line);margin:25px 0 30px}
+#views a{padding:11px 0;border-bottom:3px solid transparent;font-size:.95rem;font-weight:600;text-decoration:none}
+#views [aria-current]{border-color:var(--green)}
+#study .hero{display:grid;grid-template-columns:1.22fr 1fr;background:#183d32;color:#fff;border-radius:4px;overflow:hidden}
+#study .hero>div{padding:clamp(22px,3vw,40px)}
+#study .hero .eyebrow,#study .hero a{color:#caedb2}
+#study figure{position:relative;margin:0;min-height:210px;background:#252d31}
+#study figure img{width:100%;height:100%;position:absolute;object-fit:cover}
+#study figcaption{position:absolute;bottom:12px;left:15px;background:#192622;color:white;font-size:.65rem;padding:4px 8px}
+#study .controls,#study .links{display:flex;flex-wrap:wrap;gap:12px 20px;margin:18px 0}
+#study .links{gap:8px 20px;font-size:.94rem}
+#study label{display:block;font-weight:600;font-size:.83rem;margin-bottom:5px}
+#study select,#study input,#study button{font:inherit;padding:8px 12px;border:1px solid #858f81;border-radius:4px;background:white;color:#202a21;max-width:100%;min-height:42px}
+#study select,#study button,#study summary{cursor:pointer}
+#study .controls>div{min-width:0;max-width:100%}
+#study .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#study article{background:#fffefa;border:1px solid var(--line);border-radius:4px;padding:18px}
+#study article strong{display:block;font:normal clamp(24px,3vw,36px)/1.3 "DM Serif Text",Georgia,serif}
+#study .callout,#study .warning{padding:13px 18px;margin:18px 0;background:#e3eddf;border-left:3px solid #51704e}
+#study .warning{background:#f8eddb;border-color:#a96828}
+#study details{padding:13px 0;border-bottom:1px solid var(--line)}
+#study summary{font-weight:600;overflow-wrap:anywhere}
+#study details[open]>summary{margin-bottom:13px}
+#study img,#study iframe{max-width:100%}
+#study .drawing{border:1px solid var(--line);background:white;text-align:center;border-radius:4px;overflow:hidden}
+#study .drawing img{display:block;object-fit:contain;width:100%;height:clamp(230px,44vw,550px)}
+#study .board img{height:clamp(230px,31vw,370px)}
+#study iframe{width:100%;height:630px;border:1px solid var(--line)}
+#study .scroll{overflow:auto}
+#study table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.88rem}
+#study td,#study th{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+#study th{background:#e5e9df}
+#study #rows details p{overflow-wrap:anywhere}
+#study #more{margin-top:12px}
+#study footer{margin-top:36px;border-top:2px solid var(--green)}
+@media(max-width:640px){#study .hero,#study .pair{grid-template-columns:1fr}#study figure{min-height:155px}#study figure img{object-fit:contain}#views{gap:0 1em}#study{padding-top:24px}}

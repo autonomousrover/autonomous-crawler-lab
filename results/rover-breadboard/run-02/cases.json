@@ -1,0 +1,1810 @@
+{
+  "analog": {
+    "rail-nominal": {
+      "columns": [
+        "time",
+        "v(sys)",
+        "v(rail)",
+        "v(logic)",
+        "v(held)"
+      ],
+      "minimum": [
+        1e-06,
+        7.295,
+        4.84586369,
+        3.3,
+        4.984
+      ],
+      "maximum": [
+        0.08,
+        7.3825,
+        4.84586369,
+        3.3,
+        4.984
+      ],
+      "final": [
+        0.08,
+        7.295,
+        4.84586369,
+        3.3,
+        4.984
+      ]
+    },
+    "rail-low": {
+      "columns": [
+        "time",
+        "v(sys)",
+        "v(rail)",
+        "v(logic)",
+        "v(held)"
+      ],
+      "minimum": [
+        1e-06,
+        5.21,
+        4.65622126,
+        3.3,
+        4.88432
+      ],
+      "maximum": [
+        0.08,
+        5.41,
+        4.65622126,
+        3.3,
+        4.88432
+      ],
+      "final": [
+        0.08,
+        5.21,
+        4.65622126,
+        3.3,
+        4.88432
+      ]
+    },
+    "rail-dropout": {
+      "columns": [
+        "time",
+        "v(sys)",
+        "v(rail)",
+        "v(logic)",
+        "v(held)"
+      ],
+      "minimum": [
+        1e-06,
+        3.56,
+        0.0,
+        2.51,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        3.76,
+        0.0,
+        2.71,
+        0.0
+      ],
+      "final": [
+        0.08,
+        3.56,
+        0.0,
+        2.51,
+        0.0
+      ]
+    },
+    "inrush-nominal": {
+      "columns": [
+        "time",
+        "v(out)",
+        "i(Vmeasure)",
+        "v(target)"
+      ],
+      "minimum": [
+        1e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        4.96418472,
+        0.619452611,
+        4.984
+      ],
+      "final": [
+        0.08,
+        4.96394566,
+        0.501358512,
+        4.984
+      ]
+    },
+    "inrush-large": {
+      "columns": [
+        "time",
+        "v(out)",
+        "i(Vmeasure)",
+        "v(target)"
+      ],
+      "minimum": [
+        1e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        4.96394566,
+        2.15095551,
+        4.984
+      ],
+      "final": [
+        0.08,
+        4.96394566,
+        0.501358512,
+        4.984
+      ]
+    },
+    "inrush-overload": {
+      "columns": [
+        "time",
+        "v(out)",
+        "i(Vmeasure)",
+        "v(target)"
+      ],
+      "minimum": [
+        1e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        4.23734045,
+        3.03090909,
+        4.984
+      ],
+      "final": [
+        0.08,
+        4.23734045,
+        3.03090909,
+        4.984
+      ]
+    },
+    "isolated-data": {
+      "columns": [
+        "time",
+        "v(off)",
+        "i(Vmeasure)"
+      ],
+      "minimum": [
+        1e-06,
+        9.99989636e-07,
+        9.83487209e-06
+      ],
+      "maximum": [
+        0.08,
+        0.0544920151,
+        9.99999636e-06
+      ],
+      "final": [
+        0.08,
+        0.0544920151,
+        9.83487209e-06
+      ]
+    },
+    "isolated-aon": {
+      "columns": [
+        "time",
+        "v(off)",
+        "i(Vmeasure)"
+      ],
+      "minimum": [
+        1e-06,
+        9.99989636e-07,
+        9.83487209e-06
+      ],
+      "maximum": [
+        0.08,
+        0.0544920151,
+        9.99999636e-06
+      ],
+      "final": [
+        0.08,
+        0.0544920151,
+        9.83487209e-06
+      ]
+    },
+    "usb-injection": {
+      "columns": [
+        "time",
+        "v(off)",
+        "i(Vmeasure)"
+      ],
+      "minimum": [
+        1e-06,
+        2.07125104,
+        0.492286455
+      ],
+      "maximum": [
+        0.08,
+        4.9310799,
+        20.9196355
+      ],
+      "final": [
+        0.08,
+        4.93096647,
+        0.493096647
+      ]
+    },
+    "usb-isolated": {
+      "columns": [
+        "time",
+        "v(off)",
+        "i(Vmeasure)"
+      ],
+      "minimum": [
+        1e-06,
+        4.95049505e-13,
+        5e-12
+      ],
+      "maximum": [
+        0.08,
+        5e-11,
+        5e-12
+      ],
+      "final": [
+        0.08,
+        5e-11,
+        5e-12
+      ]
+    },
+    "esp-usb-injection": {
+      "columns": [
+        "time",
+        "v(off)",
+        "i(Vmeasure)"
+      ],
+      "minimum": [
+        1e-06,
+        1.60640831,
+        0.454388477
+      ],
+      "maximum": [
+        0.08,
+        4.54757697,
+        16.224724
+      ],
+      "final": [
+        0.08,
+        4.54749426,
+        0.454749426
+      ]
+    },
+    "esp-usb-isolated": {
+      "columns": [
+        "time",
+        "v(off)",
+        "i(Vmeasure)"
+      ],
+      "minimum": [
+        1e-06,
+        4.95049491e-13,
+        4.99999986e-12
+      ],
+      "maximum": [
+        0.08,
+        4.99999986e-11,
+        4.99999986e-12
+      ],
+      "final": [
+        0.08,
+        4.99999986e-11,
+        4.99999986e-12
+      ]
+    },
+    "stop-reset": {
+      "columns": [
+        "time",
+        "v(esc)",
+        "v(q)",
+        "v(esp)",
+        "v(wd)",
+        "v(op)"
+      ],
+      "minimum": [
+        1e-06,
+        5.92e-11,
+        -0.200214587,
+        0.0,
+        3.3,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        7.38154613,
+        3.34583079,
+        3.3,
+        3.3,
+        3.3
+      ],
+      "final": [
+        0.08,
+        5.92e-11,
+        7.51227766e-14,
+        3.3,
+        3.3,
+        0.0
+      ]
+    },
+    "stop-watchdog": {
+      "columns": [
+        "time",
+        "v(esc)",
+        "v(q)",
+        "v(esp)",
+        "v(wd)",
+        "v(op)"
+      ],
+      "minimum": [
+        1e-06,
+        7.38154613,
+        -0.0550276641,
+        0.0,
+        0.0,
+        3.3
+      ],
+      "maximum": [
+        0.25,
+        7.38154613,
+        3.34583079,
+        3.3,
+        3.3,
+        3.3
+      ],
+      "final": [
+        0.25,
+        7.38154613,
+        8.62500571e-14,
+        3.3,
+        0.0,
+        3.3
+      ]
+    },
+    "returns-intact": {
+      "columns": [
+        "time",
+        "v(esc,eret)",
+        "v(eret)",
+        "v(cret)",
+        "v(mux,cret)",
+        "v(sense)",
+        "i(Vupper)"
+      ],
+      "minimum": [
+        1e-06,
+        7.22656252,
+        0.057812477,
+        0.04764704,
+        4.7647059,
+        3.67105703,
+        -1.4453125
+      ],
+      "maximum": [
+        0.08,
+        7.22656252,
+        0.057812477,
+        0.04764704,
+        4.7647059,
+        3.67105703,
+        -1.4453125
+      ],
+      "final": [
+        0.08,
+        7.22656252,
+        0.057812477,
+        0.04764704,
+        4.7647059,
+        3.67105703,
+        -1.4453125
+      ]
+    },
+    "returns-unplugged": {
+      "columns": [
+        "time",
+        "v(esc,eret)",
+        "v(eret)",
+        "v(cret)",
+        "v(mux,cret)",
+        "v(sense)",
+        "i(Vupper)"
+      ],
+      "minimum": [
+        1e-06,
+        7.22656249,
+        0.0578124999,
+        0.0476470588,
+        4.76470588,
+        3.67105703,
+        -1.4453125
+      ],
+      "maximum": [
+        0.08,
+        7.22656249,
+        0.0578124999,
+        0.0476470588,
+        4.76470588,
+        3.67105703,
+        -1.4453125
+      ],
+      "final": [
+        0.08,
+        7.22656249,
+        0.0578124999,
+        0.0476470588,
+        4.76470588,
+        3.67105703,
+        -1.4453125
+      ]
+    },
+    "main-mate-open": {
+      "columns": [
+        "time",
+        "v(esc,eret)",
+        "v(eret)",
+        "v(cret)",
+        "v(mux,cret)",
+        "v(sense)",
+        "i(Vupper)"
+      ],
+      "minimum": [
+        1e-06,
+        2.77499537e-11,
+        2.2199963e-13,
+        0.0476470588,
+        4.76470588,
+        1.84997225,
+        -5.54999075e-12
+      ],
+      "maximum": [
+        0.08,
+        2.77499537e-11,
+        2.2199963e-13,
+        0.0476470588,
+        4.76470588,
+        1.84997225,
+        -5.54999075e-12
+      ],
+      "final": [
+        0.08,
+        2.77499537e-11,
+        2.2199963e-13,
+        0.0476470588,
+        4.76470588,
+        1.84997225,
+        -5.54999075e-12
+      ]
+    },
+    "pack-forward-off": {
+      "columns": [
+        "time",
+        "v(out)",
+        "i(Vmeas)"
+      ],
+      "minimum": [
+        1e-06,
+        1.08107474e-06,
+        1.0810234e-09
+      ],
+      "maximum": [
+        0.08,
+        1.08110796e-06,
+        1.0811418e-09
+      ],
+      "final": [
+        0.08,
+        1.08110796e-06,
+        1.08108203e-09
+      ]
+    },
+    "pack-reverse-off": {
+      "columns": [
+        "time",
+        "v(out)",
+        "i(Vmeas)"
+      ],
+      "minimum": [
+        1e-06,
+        -1.08110796e-06,
+        -1.08114339e-09
+      ],
+      "maximum": [
+        0.08,
+        -1.08110787e-06,
+        -1.08114331e-09
+      ],
+      "final": [
+        0.08,
+        -1.08110796e-06,
+        -1.08114339e-09
+      ]
+    },
+    "pack-on": {
+      "columns": [
+        "time",
+        "v(out)",
+        "i(Vmeas)"
+      ],
+      "minimum": [
+        1e-06,
+        7.3999112,
+        0.0073999112
+      ],
+      "maximum": [
+        0.08,
+        7.3999112,
+        0.0073999112
+      ],
+      "final": [
+        0.08,
+        7.3999112,
+        0.0073999112
+      ]
+    },
+    "assist-body-diode": {
+      "columns": [
+        "time",
+        "v(out)",
+        "i(Vmeas)"
+      ],
+      "minimum": [
+        1e-06,
+        6.82825741,
+        0.00682825741
+      ],
+      "maximum": [
+        0.08,
+        6.83001858,
+        0.00683001858
+      ],
+      "final": [
+        0.08,
+        6.83001858,
+        0.00683001858
+      ]
+    },
+    "assist-reverse": {
+      "columns": [
+        "time",
+        "v(out)",
+        "i(Vmeas)"
+      ],
+      "minimum": [
+        1e-06,
+        -1.00739995e-06,
+        -1.00744302e-09
+      ],
+      "maximum": [
+        0.08,
+        -1.00739984e-06,
+        -1.00744302e-09
+      ],
+      "final": [
+        0.08,
+        -1.00739984e-06,
+        -1.00744302e-09
+      ]
+    },
+    "thermal-healthy": {
+      "columns": [
+        "time",
+        "v(hot)",
+        "v(cold)",
+        "v(permit)"
+      ],
+      "minimum": [
+        1e-06,
+        2.99999419,
+        2.9999942,
+        3.3
+      ],
+      "maximum": [
+        0.08,
+        2.99999419,
+        2.9999942,
+        3.3
+      ],
+      "final": [
+        0.08,
+        2.99999419,
+        2.9999942,
+        3.3
+      ]
+    },
+    "thermal-hot-open": {
+      "columns": [
+        "time",
+        "v(hot)",
+        "v(cold)",
+        "v(permit)"
+      ],
+      "minimum": [
+        1e-06,
+        3.10199969e-07,
+        2.9999942,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        3.10199969e-07,
+        2.9999942,
+        0.0
+      ],
+      "final": [
+        0.08,
+        3.10199969e-07,
+        2.9999942,
+        0.0
+      ]
+    },
+    "thermal-cold-open": {
+      "columns": [
+        "time",
+        "v(hot)",
+        "v(cold)",
+        "v(permit)"
+      ],
+      "minimum": [
+        1e-06,
+        2.99999419,
+        1.55099992e-07,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        2.99999419,
+        1.55099992e-07,
+        0.0
+      ],
+      "final": [
+        0.08,
+        2.99999419,
+        1.55099992e-07,
+        0.0
+      ]
+    },
+    "thermal-bias-lost": {
+      "columns": [
+        "time",
+        "v(hot)",
+        "v(cold)",
+        "v(permit)"
+      ],
+      "minimum": [
+        1e-06,
+        1.41002726e-08,
+        0.0,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        1.41002726e-08,
+        0.0,
+        0.0
+      ],
+      "final": [
+        0.08,
+        1.41002726e-08,
+        0.0,
+        0.0
+      ]
+    },
+    "thermal-unplugged": {
+      "columns": [
+        "time",
+        "v(hot)",
+        "v(cold)",
+        "v(permit)"
+      ],
+      "minimum": [
+        1e-06,
+        3.10199969e-07,
+        1.55099992e-07,
+        0.0
+      ],
+      "maximum": [
+        0.08,
+        3.10199969e-07,
+        1.55099992e-07,
+        0.0
+      ],
+      "final": [
+        0.08,
+        3.10199969e-07,
+        1.55099992e-07,
+        0.0
+      ]
+    },
+    "thermal-stuck-high": {
+      "columns": [
+        "time",
+        "v(hot)",
+        "v(cold)",
+        "v(permit)"
+      ],
+      "minimum": [
+        1e-06,
+        3.29673528,
+        2.9999942,
+        3.3
+      ],
+      "maximum": [
+        0.08,
+        3.29673528,
+        2.9999942,
+        3.3
+      ],
+      "final": [
+        0.08,
+        3.29673528,
+        2.9999942,
+        3.3
+      ]
+    },
+    "stop-wetting-6V": {
+      "columns": [
+        "time",
+        "v(wet)",
+        "i(Vpack)",
+        "i(Vlogic)"
+      ],
+      "minimum": [
+        1e-06,
+        6.0,
+        -0.0013311412,
+        -0.00066
+      ],
+      "maximum": [
+        0.08,
+        6.0,
+        -0.0013311412,
+        -0.00066
+      ],
+      "final": [
+        0.08,
+        6.0,
+        -0.0013311412,
+        -0.00066
+      ]
+    },
+    "stop-wetting-8.4V": {
+      "columns": [
+        "time",
+        "v(wet)",
+        "i(Vpack)",
+        "i(Vlogic)"
+      ],
+      "minimum": [
+        1e-06,
+        8.4,
+        -0.00186359768,
+        -0.00066
+      ],
+      "maximum": [
+        0.08,
+        8.4,
+        -0.00186359768,
+        -0.00066
+      ],
+      "final": [
+        0.08,
+        8.4,
+        -0.00186359768,
+        -0.00066
+      ]
+    },
+    "reserve-fresh": {
+      "columns": [
+        "time",
+        "v(bank)",
+        "v(input)"
+      ],
+      "minimum": [
+        5e-05,
+        3.92384368,
+        3.81423318
+      ],
+      "maximum": [
+        10.0,
+        4.85999579,
+        4.77241763
+      ],
+      "final": [
+        10.0,
+        3.92384368,
+        3.81423318
+      ],
+      "first_loaded_cutoff_s": 8.0048
+    },
+    "reserve-aged": {
+      "columns": [
+        "time",
+        "v(bank)",
+        "v(input)"
+      ],
+      "minimum": [
+        5e-05,
+        3.22238135,
+        3.03988778
+      ],
+      "maximum": [
+        10.0,
+        4.85999328,
+        4.74309154
+      ],
+      "final": [
+        10.0,
+        3.22238135,
+        3.03988778
+      ],
+      "first_loaded_cutoff_s": 4.7948
+    }
+  },
+  "lifecycle": {
+    "held-fresh": {
+      "end": "clean",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 12.359999999999383,
+      "conversion_loss_j": 4.119999999999801,
+      "series_loss_j": 0.3063370579232813,
+      "capacitor_delta_j": 16.785600670763046,
+      "energy_error_j": 0.0007363871594198712,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "clean",
+        "delta_load_j": 3.4301450568818836e-12,
+        "residual_j": 0.0003682111003825428
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [
+          3.0
+        ],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 3.0
+    },
+    "fresh-esp-absent": {
+      "end": "clean",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 12.359999999999383,
+      "conversion_loss_j": 4.119999999999801,
+      "series_loss_j": 0.3063370579232813,
+      "capacitor_delta_j": 16.785600670763046,
+      "energy_error_j": 0.0007363871594198712,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "clean",
+        "delta_load_j": 3.4301450568818836e-12,
+        "residual_j": 0.0003682111003825428
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [
+          3.0
+        ],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 3.0
+    },
+    "source-recovery": {
+      "end": "clean",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 9.045000000000003,
+      "conversion_loss_j": 3.015000000000023,
+      "series_loss_j": 0.22755299883405133,
+      "capacitor_delta_j": 12.28700599643247,
+      "energy_error_j": 0.0005470024016084318,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "clean",
+        "delta_load_j": 5.5067062021407764e-14,
+        "residual_j": 0.0002735140252964341
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [
+          3.0
+        ],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 3.0
+    },
+    "unheld": {
+      "end": "lost-control",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.3599999999999957,
+      "conversion_loss_j": 0.11999999999999494,
+      "series_loss_j": 4.232043564581913e-05,
+      "capacitor_delta_j": 0.48004221870407093,
+      "energy_error_j": 1.0173156554229364e-07,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "lost-control",
+        "delta_load_j": -1.765254609153999e-14,
+        "residual_j": 5.0866014007610986e-08
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": []
+      },
+      "cut_time_s": 1.0
+    },
+    "main-healthy-esp-absent": {
+      "end": "still-on",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.0,
+      "conversion_loss_j": 0.0,
+      "series_loss_j": 0.0,
+      "capacitor_delta_j": 0.0,
+      "energy_error_j": 0.0,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "still-on",
+        "delta_load_j": 0.0,
+        "residual_j": 0.0
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": []
+      },
+      "cut_time_s": null
+    },
+    "stale-boot": {
+      "end": "never-started",
+      "boot_edges": 0,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.3599999999999957,
+      "conversion_loss_j": 0.11999999999999494,
+      "series_loss_j": 4.232043564581913e-05,
+      "capacitor_delta_j": 0.48004221870407093,
+      "energy_error_j": 1.0173156554229364e-07,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "never-started",
+        "delta_load_j": -1.765254609153999e-14,
+        "residual_j": 5.0866014007610986e-08
+      },
+      "events": {
+        "pi_on": [],
+        "pending": [],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": []
+      },
+      "cut_time_s": null
+    },
+    "stale-done": {
+      "end": "timeout",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.0,
+      "conversion_loss_j": 0.0,
+      "series_loss_j": 0.0,
+      "capacitor_delta_j": 0.0,
+      "energy_error_j": 0.0,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "timeout",
+        "delta_load_j": 0.0,
+        "residual_j": 0.0
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [
+          10.945
+        ],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 10.945
+    },
+    "no-completion": {
+      "end": "timeout",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.0,
+      "conversion_loss_j": 0.0,
+      "series_loss_j": 0.0,
+      "capacitor_delta_j": 0.0,
+      "energy_error_j": 0.0,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "timeout",
+        "delta_load_j": 0.0,
+        "residual_j": 0.0
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [
+          10.945
+        ],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 10.945
+    },
+    "aged-timeout": {
+      "end": "undervoltage",
+      "boot_edges": 1,
+      "capacitance_f": 12.6,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 28.913849999999762,
+      "conversion_loss_j": 9.63794999999985,
+      "series_loss_j": 1.1149486240057176,
+      "capacitor_delta_j": 39.66354253755571,
+      "energy_error_j": 0.0032060864496170627,
+      "esr_plus_path_ohm": 0.069,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "undervoltage",
+        "delta_load_j": -0.015075000000354777,
+        "residual_j": 0.0016022040999270626
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 5.795
+    },
+    "fresh-full-timeout": {
+      "end": "undervoltage",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 48.27014999999913,
+      "conversion_loss_j": 16.09004999999964,
+      "series_loss_j": 1.393718416826424,
+      "capacitor_delta_j": 65.75056813217003,
+      "energy_error_j": 0.003350284655159408,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "undervoltage",
+        "delta_load_j": -0.015074999996521399,
+        "residual_j": 0.0016746169838248726
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 9.005
+    },
+    "aged-five-seconds": {
+      "end": "undervoltage",
+      "boot_edges": 1,
+      "capacitance_f": 12.6,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 28.913849999999762,
+      "conversion_loss_j": 9.63794999999985,
+      "series_loss_j": 1.1149486240057176,
+      "capacitor_delta_j": 39.66354253755571,
+      "energy_error_j": 0.0032060864496170627,
+      "esr_plus_path_ohm": 0.069,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "undervoltage",
+        "delta_load_j": -0.015075000000354777,
+        "residual_j": 0.0016022040999270626
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 5.795
+    },
+    "corner-five-seconds": {
+      "end": "undervoltage",
+      "boot_edges": 1,
+      "capacitance_f": 12.6,
+      "start_v": 4.7002054455445545,
+      "ready_v": 4.7002054455445545,
+      "cutoff_v": 4.22,
+      "load_j": 14.502150000000146,
+      "conversion_loss_j": 4.8340500000000075,
+      "series_loss_j": 0.5543782555268414,
+      "capacitor_delta_j": 19.888984115154987,
+      "energy_error_j": 0.0015941403720082237,
+      "esr_plus_path_ohm": 0.069,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "undervoltage",
+        "delta_load_j": -2.6645352591003757e-13,
+        "residual_j": 0.0007971408448057549
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 3.4050000000000002
+    },
+    "never-ready": {
+      "end": "never-started",
+      "boot_edges": 0,
+      "capacitance_f": 20.0,
+      "start_v": 4.884735104895106,
+      "ready_v": 5.024249999999999,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.3599999999999957,
+      "conversion_loss_j": 0.11999999999999494,
+      "series_loss_j": 4.189241478430946e-05,
+      "capacitor_delta_j": 0.4800417917137523,
+      "energy_error_j": 1.0070102269084711e-07,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "never-started",
+        "delta_load_j": -1.765254609153999e-14,
+        "residual_j": 5.035157083373268e-08
+      },
+      "events": {
+        "pi_on": [],
+        "pending": [],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": []
+      },
+      "cut_time_s": null
+    },
+    "rebound": {
+      "end": "undervoltage",
+      "boot_edges": 1,
+      "capacitance_f": 12.6,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 28.129949999999788,
+      "conversion_loss_j": 9.37664999999986,
+      "series_loss_j": 1.0793416272759844,
+      "capacitor_delta_j": 38.58283793039557,
+      "energy_error_j": 0.003103696880061513,
+      "esr_plus_path_ohm": 0.069,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "undervoltage",
+        "delta_load_j": -3.552713678800501e-13,
+        "residual_j": 0.001551993024951015
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 5.665
+    },
+    "held-request-on-recovery": {
+      "end": "clean",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 6.0599999999999135,
+      "conversion_loss_j": 2.0199999999999885,
+      "series_loss_j": 0.15029450012952833,
+      "capacitor_delta_j": 8.229933215272922,
+      "energy_error_j": 0.00036128485650815945,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "clean",
+        "delta_load_j": 5.773159728050814e-14,
+        "residual_j": 0.00018065077591461476
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [
+          2.0
+        ],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 2.0
+    },
+    "gpio40": {
+      "end": "clean",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.0,
+      "conversion_loss_j": 0.0,
+      "series_loss_j": 0.0,
+      "capacitor_delta_j": 0.0,
+      "energy_error_j": 0.0,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "clean",
+        "delta_load_j": 0.0,
+        "residual_j": 0.0
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [
+          3.0
+        ],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 3.0
+    },
+    "stale-then-fresh": {
+      "end": "clean",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 12.359999999999383,
+      "conversion_loss_j": 4.119999999999801,
+      "series_loss_j": 0.3063370579232813,
+      "capacitor_delta_j": 16.785600670763046,
+      "energy_error_j": 0.0007363871594198712,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "clean",
+        "delta_load_j": 3.4301450568818836e-12,
+        "residual_j": 0.0003682111003825428
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [
+          3.0
+        ],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 3.0
+    },
+    "slow-source-warning": {
+      "end": "undervoltage",
+      "boot_edges": 1,
+      "capacitance_f": 12.6,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 28.913849999999762,
+      "conversion_loss_j": 9.63794999999985,
+      "series_loss_j": 1.1149486240057176,
+      "capacitor_delta_j": 39.66354253755571,
+      "energy_error_j": 0.0032060864496170627,
+      "esr_plus_path_ohm": 0.069,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "undervoltage",
+        "delta_load_j": -0.015075000000354777,
+        "residual_j": 0.0016022040999270626
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.2
+        ],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": [
+          1.2
+        ]
+      },
+      "cut_time_s": 5.795
+    },
+    "capgd-only": {
+      "end": "undervoltage",
+      "boot_edges": 1,
+      "capacitance_f": 12.6,
+      "start_v": 4.59264,
+      "ready_v": 4.59264,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 17.275950000000144,
+      "conversion_loss_j": 5.758649999999977,
+      "series_loss_j": 0.7090999120984882,
+      "capacitor_delta_j": 23.741660862431637,
+      "energy_error_j": 0.0020390496669724367,
+      "esr_plus_path_ohm": 0.069,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "undervoltage",
+        "delta_load_j": -0.015075000000354777,
+        "residual_j": 0.0010186336457644884
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 3.865
+    },
+    "por-config-missing": {
+      "end": "never-started",
+      "boot_edges": 0,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.3599999999999957,
+      "conversion_loss_j": 0.11999999999999494,
+      "series_loss_j": 4.232043564581913e-05,
+      "capacitor_delta_j": 0.48004221870407093,
+      "energy_error_j": 1.0173156554229364e-07,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "never-started",
+        "delta_load_j": -1.765254609153999e-14,
+        "residual_j": 5.0866014007610986e-08
+      },
+      "events": {
+        "pi_on": [],
+        "pending": [],
+        "clean": [],
+        "timeout": [],
+        "shutdown_low": []
+      },
+      "cut_time_s": null
+    },
+    "rail-dips-at-done": {
+      "end": "timeout",
+      "boot_edges": 1,
+      "capacitance_f": 20.0,
+      "start_v": 4.86,
+      "ready_v": 4.86,
+      "cutoff_v": 4.0249999999999995,
+      "load_j": 0.0,
+      "conversion_loss_j": 0.0,
+      "series_loss_j": 0.0,
+      "capacitor_delta_j": 0.0,
+      "energy_error_j": 0.0,
+      "esr_plus_path_ohm": 0.052000000000000005,
+      "deadline_s": 9.940500479999999,
+      "step_sensitivity": {
+        "dt_s": 0.0025,
+        "end": "timeout",
+        "delta_load_j": 0.0,
+        "residual_j": 0.0
+      },
+      "events": {
+        "pi_on": [
+          0.25
+        ],
+        "pending": [
+          1.0
+        ],
+        "clean": [],
+        "timeout": [
+          10.945
+        ],
+        "shutdown_low": [
+          1.0
+        ]
+      },
+      "cut_time_s": 10.945
+    }
+  },
+  "settings": {
+    "deadline": 9.940500479999999,
+    "divcode": 7,
+    "ready": 4.86,
+    "ready_lo": 4.7002054455445545,
+    "ready_hi": 5.024249999999999,
+    "charge": 4.992,
+    "charge_lo": 4.884735104895106,
+    "cut": 4.0249999999999995,
+    "restart": 4.6000000000000005,
+    "main_good": 6.075,
+    "held": 4.984000000000001,
+    "pi_pg": 4.657500000000001,
+    "dvdt": 243.9024390243903,
+    "ilim": 3.0309090909090908,
+    "bleed": 1000.0,
+    "pi_c": 2.2e-05,
+    "fresh_c": 20.0,
+    "bank_shunt": 0.01,
+    "pi_shunt": 0.01,
+    "wet": 4700.0,
+    "translator": 110000.0,
+    "wet_pull": 10000.0,
+    "ok_pull": 10000.0,
+    "hot_up": 4700.0,
+    "hot_down": 47000.0
+  },
+  "qualification": {
+    "ltc-empty-healthy": {
+      "qualified": true,
+      "sys_v": 7.4,
+      "bank_v": 0,
+      "assumed_intvcc_v": 5,
+      "charge_side_only": true
+    },
+    "ltc-low-bias": {
+      "qualified": false,
+      "sys_v": 4.25,
+      "bank_v": 0,
+      "assumed_intvcc_v": 4.0,
+      "charge_side_only": true
+    },
+    "ltc-no-differential": {
+      "qualified": false,
+      "sys_v": 4.95,
+      "bank_v": 4.85,
+      "assumed_intvcc_v": 4.7,
+      "charge_side_only": true
+    },
+    "ltc-manager-por": {
+      "qualified": false,
+      "sys_v": 7.4,
+      "bank_v": 0,
+      "assumed_intvcc_v": 5,
+      "charge_side_only": true
+    },
+    "ltc-bank-alone": {
+      "qualified": false,
+      "sys_v": 0,
+      "bank_v": 4.86,
+      "assumed_intvcc_v": 0,
+      "charge_side_only": true
+    },
+    "bq33100-cold": {
+      "qualified": false,
+      "bank_v": 4.992,
+      "worst_required_v": 5.5
+    },
+    "reset-open-link": {
+      "charge_enabled": false,
+      "permit_high": true,
+      "register_charge_limit_a": 1.0,
+      "bench_target_a": 0.37,
+      "installed_authorized": false
+    },
+    "reset-retained-link": {
+      "charge_enabled": true,
+      "permit_high": true,
+      "register_charge_limit_a": 1.0,
+      "bench_target_a": 0.37,
+      "installed_authorized": false
+    },
+    "hot-wire-open": {
+      "permitted": false,
+      "gpi_telemetry_in_range": true
+    },
+    "cold-wire-open": {
+      "permitted": false,
+      "gpi_telemetry_in_range": true
+    },
+    "sensor-unplugged": {
+      "permitted": false,
+      "gpi_telemetry_in_range": true
+    },
+    "sensor-bias-lost": {
+      "permitted": false,
+      "gpi_telemetry_in_range": true
+    },
+    "return-open": {
+      "detection": "unsupported",
+      "reason": "Biased remote outputs can float or return through protection structures."
+    },
+    "output-short-high": {
+      "detection": "unsupported",
+      "reason": "High can mask a trip; output driver contention is outside the simplified switch model."
+    },
+    "original-stop-contact": {
+      "qualified": false,
+      "voltage_v": 3.3,
+      "current_a": 0.00033,
+      "reason": "Below microload minimum; original standard contact also inappropriate."
+    }
+  },
+  "service_sources": [
+    {
+      "source": "J1401.1",
+      "exposed_vehicle_port": "U706.VOUT",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1410.",
+        "J1411."
+      ]
+    },
+    {
+      "source": "J1402.1",
+      "exposed_vehicle_port": "U706.VOUT",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1410.",
+        "J1411."
+      ]
+    },
+    {
+      "source": "MOD1.J1.21",
+      "exposed_vehicle_port": "U706.VOUT",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1410.",
+        "J1411."
+      ]
+    },
+    {
+      "source": "MOD1.J1.1",
+      "exposed_vehicle_port": "U701.1",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1410.",
+        "J1411."
+      ]
+    },
+    {
+      "source": "MOD1.J1.2",
+      "exposed_vehicle_port": "U701.1",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1410.",
+        "J1411."
+      ]
+    },
+    {
+      "source": "J1403.1",
+      "exposed_vehicle_port": "U802.6",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1303.",
+        "J1301.",
+        "W1301."
+      ]
+    },
+    {
+      "source": "MOD3.J8.2",
+      "exposed_vehicle_port": "U802.6",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1303.",
+        "J1301.",
+        "W1301."
+      ]
+    },
+    {
+      "source": "MOD3.J8.4",
+      "exposed_vehicle_port": "U802.6",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1303.",
+        "J1301.",
+        "W1301."
+      ]
+    },
+    {
+      "source": "MOD3.PWR.1",
+      "exposed_vehicle_port": "U802.6",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1303.",
+        "J1301.",
+        "W1301."
+      ]
+    },
+    {
+      "source": "MOD3.J8.1",
+      "exposed_vehicle_port": "U901.8",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1303.",
+        "J1301.",
+        "W1301."
+      ]
+    },
+    {
+      "source": "MOD3.J8.17",
+      "exposed_vehicle_port": "U901.8",
+      "assembled_backfeeds": true,
+      "isolated_backfeeds": false,
+      "open_mates": [
+        "J1303.",
+        "J1301.",
+        "W1301."
+      ]
+    }
+  ]
+}

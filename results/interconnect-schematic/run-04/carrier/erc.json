@@ -1,0 +1,201 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-05T02:14:43",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a",
+            "violations": []
+        },
+        {
+            "path": "/Pack protection/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/9e851aa4-ceb7-50a9-b597-73c65d33122d",
+            "violations": []
+        },
+        {
+            "path": "/Solar charger/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/0b56b614-7647-5a4c-b7de-2ef1430a738d",
+            "violations": [
+                {
+                    "description": "Pins of type Output and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U201 Pin 10 [ACDRV2, Output, Line]",
+                            "pos": {
+                                "x": 74.93,
+                                "y": 69.85
+                            },
+                            "uuid": "f7609811-30b5-55b2-ba31-17d2560532ca"
+                        },
+                        {
+                            "description": "Symbol #FLG0002 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 120.65,
+                                "y": 165.1
+                            },
+                            "uuid": "80423445-9587-567a-bf60-7315ebedb8b2"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U201 Pin 22 [BAT, Bidirectional, Line]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 58.42
+                            },
+                            "uuid": "75ab21de-859c-5861-a039-0077d5e3fdaf"
+                        },
+                        {
+                            "description": "Symbol #FLG0016 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 270.51,
+                                "y": 50.8
+                            },
+                            "uuid": "98cb7399-670f-5073-b87a-ded6fbad8623"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U201 Pin 23 [BAT, Bidirectional, Line]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 62.23
+                            },
+                            "uuid": "5b5f2a63-a571-56f5-acdc-53dde4dd6497"
+                        },
+                        {
+                            "description": "Symbol #FLG0016 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 270.51,
+                                "y": 50.8
+                            },
+                            "uuid": "98cb7399-670f-5073-b87a-ded6fbad8623"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/Bank and metering/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/0a0269db-758d-5fd6-9930-82b78c623987",
+            "violations": []
+        },
+        {
+            "path": "/Reserve charger/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/214ba560-71a1-5f32-9d95-e7d10e287197",
+            "violations": []
+        },
+        {
+            "path": "/Bank hardware guard/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/bc9c6d87-0f7b-5caa-aa19-02fd576d8576",
+            "violations": []
+        },
+        {
+            "path": "/Source selection and conversion/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/5440b0d2-cbab-5ed2-b682-003858b51a7a",
+            "violations": []
+        },
+        {
+            "path": "/Independent motor stop/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/052268ec-2d7b-533f-b1d1-f7cb4b0d9d98",
+            "violations": []
+        },
+        {
+            "path": "/Actuator signal gate/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/56c001c1-4bb6-50fd-b82d-d87ee9d29583",
+            "violations": []
+        },
+        {
+            "path": "/Pi power and metering/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/67db7a19-0545-5f4d-8cf0-6bf7cd630943",
+            "violations": []
+        },
+        {
+            "path": "/Pi data isolation/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/8f11b115-d3d8-5540-9db2-275df5860f31",
+            "violations": []
+        },
+        {
+            "path": "/Held Pi lifecycle/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/2f38a186-abc2-5504-9b12-3c0cfd03cd34",
+            "violations": []
+        },
+        {
+            "path": "/Sources and drive/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/a463f0d1-ad24-50ac-a876-888b3ab83457",
+            "violations": []
+        },
+        {
+            "path": "/ESP and service/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/463fd4b9-0e8f-5a6c-9fe1-6744d884be14",
+            "violations": []
+        },
+        {
+            "path": "/GNSS and antenna/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/4c8953e3-d380-530f-88f5-39507cc0d524",
+            "violations": []
+        },
+        {
+            "path": "/Pi and camera/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/5f6c37d1-af68-5ded-9a6e-450113420abf",
+            "violations": []
+        },
+        {
+            "path": "/Monitoring bus/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/be9578d0-df12-5cf1-97e4-a2cf08f7eb81",
+            "violations": []
+        },
+        {
+            "path": "/Vehicle harness/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/43479466-4d3f-5fbe-96a2-48097c5b7354",
+            "violations": []
+        },
+        {
+            "path": "/Drive connectors/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/854a7f77-da8f-5345-823d-8a3fab052791",
+            "violations": []
+        },
+        {
+            "path": "/ESP fanout/",
+            "uuid_path": "/7790eac8-e938-5615-baa4-1a4757da9a9a/ff265783-a6f9-59ae-a650-db43e2f8a392",
+            "violations": []
+        }
+    ],
+    "source": "rover-carrier.kicad_sch"
+}

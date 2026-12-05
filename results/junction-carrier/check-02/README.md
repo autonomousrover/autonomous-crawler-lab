@@ -1,0 +1,1 @@
+Producer 87905bb. KiCad 10.0.8 pcb drc --schematic-parity --format json --exit-code-violations and pcbnew inspect completed. Zero violations, unconnected items and parity findings. The preliminary bbox includes 0.05 mm Edge.Cuts plot line width. Measurement was subsequently corrected to the contour centerline; this file is preserved.

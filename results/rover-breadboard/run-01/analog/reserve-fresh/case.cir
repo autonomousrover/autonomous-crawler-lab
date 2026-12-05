@@ -1,0 +1,12 @@
+045 reserve-fresh | explicit engineering equivalents; see protocol
+Cbank bank 0 20.0 ic=4.86
+Rseries bank input 0.052000000000000005
+Bload input 0 I=6.03/(.75*max(v(input),2.5))
+.control
+set wr_singlescale
+set wr_vecnames
+tran 5m 10 0 5m uic
+wrdata trace.dat v(bank) v(input)
+quit
+.endc
+.end

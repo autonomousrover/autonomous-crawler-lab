@@ -1,0 +1,1 @@
+Rejected as a complete release. Native checks, Gerbers, drills, assembly drawings and STEP succeeded. The xvfb-run wrapper was missing from the pinned KiCad container; exit 127 is retained with the full command. A direct KiCad render works headlessly with separate positive Euler angle arguments. No result from this partial directory is substituted for a later execution.

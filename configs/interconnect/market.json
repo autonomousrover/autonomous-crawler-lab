@@ -1,0 +1,4111 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "observed_at": "2026-12-04T23:51:41Z",
+  "evidence_boundary": "Public listings and indexed excerpts, with no checkout quote or stock reservation. A displayed quantity is a pricing floor. Package multiples are procurement model inputs, with verification status recorded separately.",
+  "source_snapshots": [
+    {
+      "path": "research/sources/interconnect-2026-12-04/connector-price-observations.json",
+      "sha256": "75cd9bec688e258fa949400bfaea76e6a7c0b396209134efebca9f2e6511bb08"
+    },
+    {
+      "path": "research/sources/interconnect-2026-12-04/manufacturer-connector-masses.json",
+      "sha256": "bd6455f31008b7069404fe3f7cb92682a215fa0e87fc933d3db30a108d8e771f"
+    },
+    {
+      "path": "research/sources/interconnect-2026-12-04/preliminary-findings.md",
+      "sha256": "58c02dd567a0f0fb8e008bfec7ef87ad8aeb95d664aa741e4864cd9e427d9316"
+    },
+    {
+      "path": "research/sources/interconnect-2026-12-04/quantity-and-mass-comparison.md",
+      "sha256": "88610c21a2a778f34a13a699167fe203a69019cf983c945440f38629c756c737"
+    }
+  ],
+  "items": {
+    "0430250400": {
+      "mpn": "0430250400",
+      "description": "Micro-Fit3.0 four-position receptacle housing; contacts separate",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430250400/252497?s=N4IgTCBcDaIMwgLoF8g",
+      "cache_evidence": {
+        "file": "price-source-validation.txt",
+        "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+        "index_age_at_retrieval": "2 weeks ago"
+      },
+      "stock_observed": 234818,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1784-ND",
+      "prices": {
+        "1": 0.42,
+        "10": 0.357,
+        "25": 0.3348,
+        "50": 0.319,
+        "100": 0.3037,
+        "250": 0.28464,
+        "500": 0.27102,
+        "1000": 0.25807,
+        "2500": 0.2419
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "source_note": "Newer search-index observation differs slightly from older quantity breaks; quantity-one/five examples are unaffected. Raw older listing is retained.",
+      "mass_g": {
+        "low": 0.422,
+        "nominal": 0.422,
+        "high": 0.422,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430250400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "component-mass-source-search.txt",
+          "sha256": "961a6158b9ed2d9edb0acf3234da2bd6b7f79234a5ef0f52f01b3d9d38a8b886"
+        }
+      },
+      "earlier_observations": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/molex/0430250400/252497?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLKAJgAYAWNATioF8Gg",
+          "cache_evidence": {
+            "file": "price-source-validation.txt",
+            "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 174508,
+          "lifecycle_observed": "active",
+          "seller_sku": null,
+          "prices": {
+            "1": 0.42,
+            "10": 0.356,
+            "25": 0.3332,
+            "50": 0.3174,
+            "100": 0.3021,
+            "250": 0.2832,
+            "500": 0.26966,
+            "1000": 0.25677,
+            "2500": 0.24068
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1,
+          "order_multiple_basis": {
+            "source_kind": "design_assumption",
+            "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+          }
+        },
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/molex/0430250400/252497?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJRAVgDYAWaxRAXwaA",
+          "cache_evidence": {
+            "file": "price-source-validation.txt",
+            "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 145427,
+          "lifecycle_observed": "active",
+          "seller_sku": null,
+          "prices": {
+            "1": 0.42,
+            "10": 0.356,
+            "25": 0.3332,
+            "50": 0.3174,
+            "100": 0.3021,
+            "250": 0.2832,
+            "500": 0.26966,
+            "1000": 0.25677,
+            "2500": 0.24068
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1,
+          "order_multiple_basis": {
+            "source_kind": "design_assumption",
+            "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+          }
+        }
+      ],
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "0430200400": {
+      "mpn": "0430200400",
+      "description": "Micro-Fit3.0 four-position plug housing; contacts separate",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430200400/252491?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJABgFYAmRMMATgF9Gg",
+      "cache_evidence": {
+        "file": "digikey-contacts-search.txt",
+        "sha256": "6ed5de904699089c354180066579577996998a49c2250f4bd004c4fa2350a35f",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 33038,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1778-ND",
+      "prices": {
+        "1": 0.68,
+        "10": 0.575,
+        "25": 0.5392,
+        "50": 0.5134,
+        "100": 0.4888,
+        "250": 0.45812,
+        "500": 0.43622,
+        "1000": 0.41538,
+        "2500": 0.38937
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 0.738,
+        "nominal": 0.738,
+        "high": 0.738,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430200400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "component-mass-source-search.txt",
+          "sha256": "961a6158b9ed2d9edb0acf3234da2bd6b7f79234a5ef0f52f01b3d9d38a8b886"
+        }
+      },
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "0430300007": {
+      "mpn": "0430300007",
+      "description": "Micro-Fit3.0 loose female contact20–24AWG",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430300007/252479?s=N4Ig7CBcoIYE5QIwA5ECYA0IYBcoBYsAHASygFZlkA2ATnQF8Gg",
+      "cache_evidence": {
+        "file": "price-source-validation.txt",
+        "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+        "index_age_at_retrieval": "2 weeks ago"
+      },
+      "stock_observed": 560244,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1837-ND",
+      "prices": {
+        "1": 0.2,
+        "10": 0.171,
+        "25": 0.1608,
+        "50": 0.153,
+        "100": 0.1456,
+        "250": 0.13648,
+        "500": 0.12994,
+        "1000": 0.12373,
+        "2500": 0.11597
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 0.061,
+        "nominal": 0.061,
+        "high": 0.061,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430300007",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "contact-and-large-connector-masses.txt",
+          "sha256": "4df5103c23b7e110ad4b14913d93ef9c66bcf4cb9257142a1b1bffc4a18bb034"
+        }
+      },
+      "earlier_observations": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/molex/0430300007/252479?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJRANkQBYKBOAX3qA",
+          "cache_evidence": {
+            "file": "price-source-validation.txt",
+            "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 334153,
+          "lifecycle_observed": "active",
+          "seller_sku": "WM1837-ND",
+          "prices": {
+            "1": 0.2,
+            "10": 0.171,
+            "25": 0.1608,
+            "50": 0.153,
+            "100": 0.1456,
+            "250": 0.13648,
+            "500": 0.12994,
+            "1000": 0.12373,
+            "2500": 0.11597
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1,
+          "order_multiple_basis": {
+            "source_kind": "design_assumption",
+            "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+          }
+        }
+      ],
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "0430310007": {
+      "mpn": "0430310007",
+      "description": "Micro-Fit3.0 loose male contact20–24AWG; DigiKey WM1841-ND",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430310007/252483",
+      "cache_evidence": {
+        "file": "quantity-breaks-and-battery-interface.txt",
+        "sha256": "eb4169c4c864c29e0295a0cc1acf736ed897e551b391e3c1a2d1a6cbb749b10d",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 237606,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1841-ND",
+      "prices": {
+        "1": 0.23,
+        "10": 0.194,
+        "25": 0.1816,
+        "50": 0.173,
+        "100": 0.1647,
+        "250": 0.15432,
+        "500": 0.14694,
+        "1000": 0.13992,
+        "2500": 0.13115
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 0.061,
+        "nominal": 0.061,
+        "high": 0.061,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430310007",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "contact-and-large-connector-masses.txt",
+          "sha256": "4df5103c23b7e110ad4b14913d93ef9c66bcf4cb9257142a1b1bffc4a18bb034"
+        }
+      },
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "0430450400": {
+      "mpn": "0430450400",
+      "description": "Micro-Fit3.0 four-position right-angle PCB header",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430450400/252527",
+      "cache_evidence": {
+        "file": "digikey-more-search.txt",
+        "sha256": "461da7ec36bc39320db0b698103079898ae9063f2d872a29376b94b67997d7ce",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 35642,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1814-ND",
+      "prices": {
+        "1": 1.45,
+        "10": 1.232,
+        "100": 1.0465,
+        "500": 0.9341,
+        "2232": 0.84053,
+        "6696": 0.77788,
+        "11160": 0.75038
+      },
+      "package": "tray (distributor breaks down standard tray)",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 0.833,
+        "nominal": 0.833,
+        "high": 0.833,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430450400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "component-mass-source-search.txt",
+          "sha256": "961a6158b9ed2d9edb0acf3234da2bd6b7f79234a5ef0f52f01b3d9d38a8b886"
+        }
+      },
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "0430252400": {
+      "mpn": "0430252400",
+      "description": "Micro-Fit3.0 twenty-four-position receptacle housing",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/filter/rectangular-connectors/rectangular-connector-housings/319?s=N4Ig7CBcoIYE5QIwA5ECYA0IYBcoGYsAHASygBZkAGVNAXzqA",
+      "cache_evidence": {
+        "file": "offshelf-and-large-connectors.txt",
+        "sha256": "1486e01aec89b9ab7d5f3a5c8f8263c9393bb6964d84c4891116c58c173909fa",
+        "index_age_at_retrieval": "3 weeks ago"
+      },
+      "stock_observed": 10233,
+      "lifecycle_observed": "active",
+      "seller_sku": null,
+      "prices": {
+        "1": 1.56
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 2.483,
+        "nominal": 2.483,
+        "high": 2.483,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430252400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "contact-and-large-connector-masses.txt",
+          "sha256": "4df5103c23b7e110ad4b14913d93ef9c66bcf4cb9257142a1b1bffc4a18bb034"
+        }
+      },
+      "earlier_observations": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/filter/rectangular-connectors/rectangular-connector-housings/24/319?s=N4IgjCBcoBw1oDGUBmBDANgZwKYBoQA3AOygBcAnAV3xAHsoBtcAVjAE4AmdkAXQIAOZKCADKlAJbEA5iAC%2BCoA",
+          "cache_evidence": {
+            "file": "offshelf-and-large-connectors.txt",
+            "sha256": "1486e01aec89b9ab7d5f3a5c8f8263c9393bb6964d84c4891116c58c173909fa",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 21429,
+          "lifecycle_observed": "active",
+          "seller_sku": null,
+          "prices": {
+            "1": 1.56
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1,
+          "source_note": "US tariff flagged; amount unquoted.",
+          "order_multiple_basis": {
+            "source_kind": "design_assumption",
+            "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+          }
+        }
+      ],
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "0430452400": {
+      "mpn": "0430452400",
+      "description": "Micro-Fit3.0 twenty-four-position PCB header",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430452400/531428",
+      "cache_evidence": {
+        "file": "offshelf-and-large-connectors.txt",
+        "sha256": "1486e01aec89b9ab7d5f3a5c8f8263c9393bb6964d84c4891116c58c173909fa",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 1425,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM4728-ND",
+      "prices": {
+        "1": 6.79,
+        "10": 5.772,
+        "100": 4.9059,
+        "576": 4.33592,
+        "1152": 4.12918
+      },
+      "package": "tray (distributor breaks down standard tray)",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 3.643,
+        "nominal": 3.643,
+        "high": 3.643,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430452400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "contact-and-large-connector-masses.txt",
+          "sha256": "4df5103c23b7e110ad4b14913d93ef9c66bcf4cb9257142a1b1bffc4a18bb034"
+        }
+      },
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "XHP-4": {
+      "mpn": "XHP-4",
+      "description": "JST XH four-position housing",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-4/455-2267-ND/683353",
+      "cache_evidence": {
+        "file": "jst-and-tooling.txt",
+        "sha256": "46350ff32fbc6c1c0387ef9292148810ca18ef9f922674a60b345f9ec968e7ba",
+        "index_age_at_retrieval": "last month"
+      },
+      "stock_observed": 106980,
+      "lifecycle_observed": "active",
+      "seller_sku": null,
+      "prices": {
+        "1": 0.1,
+        "10": 0.065,
+        "25": 0.0612,
+        "50": 0.0584,
+        "100": 0.0555,
+        "250": 0.05204,
+        "500": 0.04954,
+        "1000": 0.04716,
+        "3000": 0.04364
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "B4B-XH-A": {
+      "mpn": "B4B-XH-A",
+      "description": "JST XH four-position board header",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/B4B-XH-A/1651047",
+      "cache_evidence": {
+        "file": "digikey-more-search.txt",
+        "sha256": "461da7ec36bc39320db0b698103079898ae9063f2d872a29376b94b67997d7ce",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 112324,
+      "lifecycle_observed": null,
+      "seller_sku": null,
+      "prices": {
+        "1": 0.17,
+        "10": 0.144,
+        "100": 0.1226,
+        "500": 0.10938,
+        "1000": 0.10415,
+        "5000": 0.09295,
+        "10000": 0.08852
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "source_note": "Lifecycle was not captured in the retained listing excerpt.",
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "SXH-001T-P0.6N": {
+      "mpn": "SXH-001T-P0.6N",
+      "description": "JST XH contact, observed cut-tape offer begins at100",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6N/7041446",
+      "cache_evidence": {
+        "file": "low-quantity-precrimp-leads.txt",
+        "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 430280,
+      "lifecycle_observed": "active",
+      "seller_sku": "455-4220CT-ND",
+      "prices": {
+        "100": 0.0579
+      },
+      "package": "cut tape",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 100,
+      "order_multiple": 1,
+      "mass_g": null,
+      "source_note": "100 pieces is the first displayed cut-tape price. The retained listing does not verify the minimum permitted order.",
+      "alternate_offers": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6N/7041446",
+          "cache_evidence": {
+            "file": "low-quantity-precrimp-leads.txt",
+            "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 430280,
+          "lifecycle_observed": "active",
+          "seller_sku": "455-4220TR-ND",
+          "prices": {
+            "5000": 0.03164,
+            "10000": 0.03013,
+            "15000": 0.02928,
+            "25000": 0.02824,
+            "35000": 0.02758,
+            "50000": 0.02689
+          },
+          "package": "tape and reel",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 5000,
+          "order_multiple": 5000,
+          "source_note": "The full-reel cost scenario assumes the displayed packaging uses 5000-piece increments. Ordering controls were not tested.",
+          "order_multiple_basis": {
+            "source_kind": "design_assumption",
+            "rationale": "Modeled full-reel increment of 5000 from the displayed reel break. Ordering controls were not checked."
+          }
+        }
+      ],
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "ASXHSXH22K152": {
+      "mpn": "ASXHSXH22K152",
+      "description": "JST double-ended precrimped lead22AWG152.4mm",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/6684931",
+      "cache_evidence": {
+        "file": "low-quantity-precrimp-leads.txt",
+        "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 11203,
+      "lifecycle_observed": "active",
+      "seller_sku": "455-3240-ND",
+      "prices": {
+        "1": 0.81,
+        "10": 0.692,
+        "25": 0.6484,
+        "50": 0.6176,
+        "100": 0.588,
+        "250": 0.55112,
+        "500": 0.52478,
+        "1000": 0.49971,
+        "3000": 0.46244
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "earlier_observations": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/455-3240-ND/6684931",
+          "cache_evidence": {
+            "file": "low-quantity-precrimp-leads.txt",
+            "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 10963,
+          "lifecycle_observed": "active",
+          "seller_sku": "455-3240-ND",
+          "prices": {},
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": null,
+          "order_multiple": 1,
+          "source_note": "Parallel search index snapshots with the same displayed crawl age; relative ordering unresolved.",
+          "order_multiple_basis": {
+            "source_kind": "design_assumption",
+            "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+          }
+        },
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/6684931?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJANgFZEAGC5AX3qA",
+          "cache_evidence": {
+            "file": "low-quantity-precrimp-leads.txt",
+            "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 17862,
+          "lifecycle_observed": "active",
+          "seller_sku": "455-3240-ND",
+          "prices": {
+            "1": 0.81,
+            "10": 0.692,
+            "25": 0.6484,
+            "50": 0.6176,
+            "100": 0.588,
+            "250": 0.55112,
+            "500": 0.52478,
+            "1000": 0.49971,
+            "3000": 0.46244
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1,
+          "source_note": "Parallel search index snapshots with the same displayed crawl age; relative ordering unresolved.",
+          "order_multiple_basis": {
+            "source_kind": "design_assumption",
+            "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+          }
+        }
+      ],
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "221-412": {
+      "mpn": "221-412",
+      "description": "WAGO two-wire lever splice; one conductor position per circuit, not a two-circuit plug",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/wago-corporation/221-412/13175703?s=N4IgjCBcoLQdIDGUBmBDANgZwKYBoQB7KAbRACYBOAFgDYQBdAXwJnKlGUgBcAnAV3xFSISoyYsKI8uTAwABAHc0Ac2LMgA",
+      "cache_evidence": {
+        "file": "offshelf-and-large-connectors.txt",
+        "sha256": "1486e01aec89b9ab7d5f3a5c8f8263c9393bb6964d84c4891116c58c173909fa",
+        "index_age_at_retrieval": "2 weeks ago"
+      },
+      "stock_observed": 749550,
+      "lifecycle_observed": "active",
+      "seller_sku": "2946-221-412-ND",
+      "prices": {
+        "1": 0.62,
+        "10": 0.526,
+        "25": 0.4928,
+        "50": 0.4694,
+        "100": 0.4469,
+        "250": 0.41892,
+        "500": 0.39888,
+        "1000": 0.37983,
+        "2500": 0.35604
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "0640160201": {
+      "mpn": "0640160201",
+      "description": "Molex hand crimp tool; compatibility must match contact/wire",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0640160201/2074098?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLKAFgDYwBOZABgF8Gg",
+      "cache_evidence": {
+        "file": "jst-and-tooling.txt",
+        "sha256": "46350ff32fbc6c1c0387ef9292148810ca18ef9f922674a60b345f9ec968e7ba",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 306,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM17552-ND",
+      "prices": {
+        "1": 184.72,
+        "5": 171.214,
+        "10": 165.712,
+        "30": 157.36133
+      },
+      "package": "bag",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "category": "tooling",
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "0797580002": {
+      "mpn": "0797580002",
+      "description": "Older Micro-Fit precrimp lead; not an available low-quantity baseline",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/filter/jumper-wires-pre-crimped-leads/453?s=N4IgjCBcoLQCxVAYygMwIYBsDOBTANCAG4B2aWehA9lANogBsATAKxgDsIAuoQA4AuUECAC+YoA",
+      "cache_evidence": {
+        "file": "low-quantity-precrimp-leads.txt",
+        "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+        "index_age_at_retrieval": "3 weeks ago"
+      },
+      "stock_observed": 0,
+      "lifecycle_observed": "obsolete",
+      "seller_sku": null,
+      "prices": null,
+      "package": "bag",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": null,
+      "order_multiple": 1,
+      "mass_g": null,
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "10-02875": {
+      "mpn": "10-02875",
+      "description": "Tensility3.5mmOD/1.1mmID jack to305mm wire leads; solar mating dimensional candidate, retention/seal/polarity unverified",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/tensility-international-corp/10-02875/8635382",
+      "cache_evidence": {
+        "file": "solar-adapter-options.txt",
+        "sha256": "b0069349e8c6a2e27205b0127165332b8ecf5152d7b0f2bbdde69f85f98e1daf",
+        "index_age_at_retrieval": "last month"
+      },
+      "stock_observed": 277,
+      "lifecycle_observed": "active",
+      "seller_sku": "839-10-02875-ND",
+      "prices": {
+        "1": 4.74,
+        "10": 4.025,
+        "25": 3.7724,
+        "50": 3.592,
+        "100": 3.4204,
+        "250": 3.20628,
+        "600": 3.01428,
+        "1200": 2.87053,
+        "3000": 2.69101
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "source_note": "Dimensional mating candidate only. Thread/seal, polarity, retention and installed rating were not verified.",
+      "order_multiple_basis": {
+        "source_kind": "design_assumption",
+        "rationale": "Increment of one is modeled for this distributor package. Ordering controls were not checked."
+      }
+    },
+    "LTC3350EUHF#PBF": {
+      "mpn": "LTC3350EUHF#PBF",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC3350EUHF-PBF/5030337",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "currency": "USD",
+      "prices": {
+        "1": 14.69,
+        "10": 11.6,
+        "52": 10.33692
+      },
+      "note": "Indexed public listing; not a checkout quote.",
+      "cache_evidence": {
+        "local_file": "/private/tmp/rover-interconnect-discovery/core-price-cache/power-and-capacitor-prices.txt",
+        "sha256": "6e8720ad7e1047b5941e992ad00dd55fbcdd5985df19142b84c145b96c9b78e6"
+      },
+      "unquoted": [
+        "shipping",
+        "tax",
+        "tariff",
+        "assembly",
+        "labor"
+      ],
+      "observation_original_kind": "distributor_observation",
+      "description": "Indexed public listing; not a checkout quote.",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "package": "individual module / cut tape",
+      "source_note": "Indexed public listing; not a checkout quote."
+    },
+    "HV1030-2R7106-R": {
+      "mpn": "HV1030-2R7106-R",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/wec/HV1030-2R7106-R/18805732",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "currency": "USD",
+      "prices": {
+        "1": 3.48,
+        "10": 2.431,
+        "50": 2.0136,
+        "100": 1.8846
+      },
+      "note": "Retain older $3.28 indexed observation as conflicting/older, not a second component.",
+      "cache_evidence": {
+        "local_file": "/private/tmp/rover-interconnect-discovery/core-price-cache/power-and-capacitor-prices.txt",
+        "sha256": "6e8720ad7e1047b5941e992ad00dd55fbcdd5985df19142b84c145b96c9b78e6"
+      },
+      "unquoted": [
+        "shipping",
+        "tax",
+        "tariff",
+        "assembly",
+        "labor"
+      ],
+      "observation_original_kind": "distributor_observation",
+      "description": "Retain older $3.28 indexed observation as conflicting/older, not a second component.",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "package": "individual module / cut tape",
+      "source_note": "Retain older $3.28 indexed observation as conflicting/older, not a second component."
+    },
+    "TPS63070RNMR": {
+      "mpn": "TPS63070RNMR",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/texas-instruments/TPS63070RNMR/6175216",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "currency": "USD",
+      "prices": {
+        "1": 3.37,
+        "10": 2.526,
+        "25": 2.3164,
+        "100": 2.0855
+      },
+      "note": "Cut-tape per-piece listing, other reel offers not interchangeable.",
+      "cache_evidence": {
+        "local_file": "/private/tmp/rover-interconnect-discovery/core-price-cache/power-and-capacitor-prices.txt",
+        "sha256": "6e8720ad7e1047b5941e992ad00dd55fbcdd5985df19142b84c145b96c9b78e6"
+      },
+      "unquoted": [
+        "shipping",
+        "tax",
+        "tariff",
+        "assembly",
+        "labor"
+      ],
+      "observation_original_kind": "distributor_observation",
+      "description": "Cut-tape per-piece listing, other reel offers not interchangeable.",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "package": "individual module / cut tape",
+      "source_note": "Cut-tape per-piece listing, other reel offers not interchangeable."
+    },
+    "P126": {
+      "mpn": "P126",
+      "seller": "Voltaic Systems",
+      "source": "https://voltaicsystems.com/2-watt-6-volt-solar-panel/",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "currency": "USD",
+      "prices": {
+        "1": 21.0,
+        "10": 18.9,
+        "50": 18.5,
+        "100": 18.14,
+        "250": 17.83
+      },
+      "note": "Factory lead included; exact mating inlet additional.",
+      "cache_evidence": {
+        "local_file": "/private/tmp/rover-interconnect-discovery/core-price-cache/retail-panel.txt",
+        "sha256": "8ac13bfb492a2424c69d0e1bfdcf043c66eff3f74264630284663ffcab18a1a4"
+      },
+      "unquoted": [
+        "shipping",
+        "tax",
+        "tariff",
+        "assembly",
+        "labor"
+      ],
+      "observation_original_kind": "manufacturer_specification",
+      "description": "Factory lead included; exact mating inlet additional.",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "package": "individual module / cut tape",
+      "source_note": "Factory lead included; exact mating inlet additional."
+    },
+    "GPS-18037": {
+      "mpn": "GPS-18037",
+      "seller": "SparkFun",
+      "source": "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "currency": "USD",
+      "prices": {
+        "1": 45.95
+      },
+      "note": "In-stock public observation, no stock reservation.",
+      "cache_evidence": {
+        "local_file": "/private/tmp/rover-interconnect-discovery/core-price-cache/focused-product-details.txt",
+        "sha256": "a34e381f97f0cb5fe4a59dfa2b1245b233f37a234507db1564e8c477a71ff32a"
+      },
+      "unquoted": [
+        "shipping",
+        "tax",
+        "tariff",
+        "assembly",
+        "labor"
+      ],
+      "observation_original_kind": "manufacturer_specification",
+      "description": "In-stock public observation, no stock reservation.",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "package": "individual module / cut tape",
+      "source_note": "In-stock public observation, no stock reservation."
+    },
+    "5291": {
+      "mpn": "5291",
+      "seller": "Adafruit",
+      "source": "https://www.adafruit.com/product/5291",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "currency": "USD",
+      "prices": {
+        "1": 19.05
+      },
+      "note": "Pi Zero 2 W listing observed out of stock; $15 historic MSRP is not current purchase quote.",
+      "cache_evidence": {
+        "local_file": "/private/tmp/rover-interconnect-discovery/core-price-cache/retail-pi.txt",
+        "sha256": "ba774890a17f63339d9253c89db804d4bdcba9c5cf783a83358a95aaf6bc7ef5"
+      },
+      "unquoted": [
+        "shipping",
+        "tax",
+        "tariff",
+        "assembly",
+        "labor"
+      ],
+      "observation_original_kind": "distributor_observation",
+      "description": "Pi Zero 2 W listing observed out of stock; $15 historic MSRP is not current purchase quote.",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "package": "individual module / cut tape",
+      "source_note": "Pi Zero 2 W listing observed out of stock; $15 historic MSRP is not current purchase quote."
+    },
+    "5657": {
+      "mpn": "5657",
+      "seller": "Adafruit",
+      "source": "https://www.adafruit.com/product/5657",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "currency": "USD",
+      "prices": {
+        "1": 29.25
+      },
+      "note": "Camera Module3 standard; included cable is not our selected 500mm cable.",
+      "cache_evidence": {
+        "local_file": "/private/tmp/rover-interconnect-discovery/core-price-cache/retail-camera.txt",
+        "sha256": "fdd876eb7efdb69de535f5f7775a9b2dbcaba50ed2c14e01e13a6233a3db56e3"
+      },
+      "unquoted": [
+        "shipping",
+        "tax",
+        "tariff",
+        "assembly",
+        "labor"
+      ],
+      "observation_original_kind": "distributor_observation",
+      "description": "Camera Module3 standard; included cable is not our selected 500mm cable.",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "package": "individual module / cut tape",
+      "source_note": "Camera Module3 standard; included cable is not our selected 500mm cable."
+    },
+    "5820": {
+      "mpn": "5820",
+      "seller": "Adafruit",
+      "source": "https://www.adafruit.com/product/5820",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "currency": "USD",
+      "prices": {
+        "1": 2.5
+      },
+      "note": "500mm 22-to-15 CAMERA cable. 5823 DISPLAY cable is not compatible.",
+      "cache_evidence": {
+        "local_file": "/private/tmp/rover-interconnect-discovery/core-price-cache/detail-and-available-alternates.txt",
+        "sha256": "af19cd5ae1c58906c78a394851ff99632fcdd515933443d272bd1a42bf96ef57"
+      },
+      "unquoted": [
+        "shipping",
+        "tax",
+        "tariff",
+        "assembly",
+        "labor"
+      ],
+      "observation_original_kind": "distributor_observation",
+      "description": "500mm 22-to-15 CAMERA cable. 5823 DISPLAY cable is not compatible.",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "package": "individual module / cut tape",
+      "source_note": "500mm 22-to-15 CAMERA cable. 5823 DISPLAY cable is not compatible."
+    },
+    "TPS2121RUXR": {
+      "mpn": "TPS2121RUXR",
+      "description": "TI primary/reserve mux",
+      "prices": {
+        "1": 3.13,
+        "10": 2.35,
+        "25": 2.15,
+        "100": 1.94
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.mouser.com/en/c/semiconductors/switch-ics/?series=TPS2121",
+      "observed_date": "2026-12-04",
+      "seller": "Mouser US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Exact RUXR row, 12,373 listed. Small-quantity cut tape.",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 0.0238,
+        "nominal": 0.028,
+        "high": 0.0322,
+        "source_kind": "distributor_observation",
+        "source": "https://www.mouser.ca/en/ProductDetail/Texas-Instruments/TPS2121RUXR?qs=qSfuJ%252Bfl%2Fd7dCYiVnUfngQ%3D%3D",
+        "basis": "distributor unit weight"
+      }
+    },
+    "BQ25798RQMR": {
+      "mpn": "BQ25798RQMR",
+      "description": "TI solar buck/boost charger",
+      "prices": {
+        "1": 5.9
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/filter/battery-chargers/781?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJANgFYwBOABguoF9Gg",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Exact MPN and cut-tape $5.90 from indexed category row. Charger IC only.",
+      "stock_observed": null
+    },
+    "BQ28Z610DRZR-R1": {
+      "mpn": "BQ28Z610DRZR-R1",
+      "description": "TI pack gauge/protection controller",
+      "prices": {
+        "1": 4.56
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/BQ28Z610DRZR-R1?qs=vHuUswq2%252Bsy%2FTR89mXazg%3D%3D",
+      "observed_date": "2026-12-04",
+      "seller": "Mouser US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "DRZT-R1 unit weight observed for adjacent reel variant only. Price is for bare gauge.",
+      "stock_observed": null
+    },
+    "REF3325AIDBZR": {
+      "mpn": "REF3325AIDBZR",
+      "description": "TI bank monitor reference",
+      "prices": {
+        "1": 2,
+        "10": 1.48,
+        "25": 1.35,
+        "100": 1.2
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.mouser.com/ProductDetail/Texas-Instruments/REF3325AIDBZR?qs=7KoJEllG3D34p%2Fkrwcdqhg%3D%3D",
+      "observed_date": "2026-12-04",
+      "seller": "Mouser US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Direct listing 81 in stock. Separately indexed category showed $2.60 at one. Preserve $2.00 direct-page observation and refresh before purchase.",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 0.00679575,
+        "nominal": 0.007995,
+        "high": 0.00919425,
+        "source_kind": "distributor_observation",
+        "source": "https://www.mouser.com/ProductDetail/Texas-Instruments/REF3325AIDBZR?qs=7KoJEllG3D34p%2Fkrwcdqhg%3D%3D",
+        "basis": "distributor unit weight"
+      }
+    },
+    "TLV1702AIDGKR": {
+      "mpn": "TLV1702AIDGKR",
+      "description": "TI dual comparator",
+      "prices": {
+        "1": 2.01,
+        "10": 1.48,
+        "25": 1.3476,
+        "100": 1.2025
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/texas-instruments/TLV1702AIDGKR/4555458",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "13,804 listed.",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 0.01615,
+        "nominal": 0.019,
+        "high": 0.02185,
+        "source_kind": "distributor_observation",
+        "source": "https://www.mouser.co.uk/en/ProductDetail/Texas-Instruments/TLV1702AIDGKR?qs=wrT8kFYR77%252BQt9zg9S%252BrrQ%3D%3D",
+        "basis": "distributor unit weight"
+      }
+    },
+    "TMP390A2DRLR": {
+      "mpn": "TMP390A2DRLR",
+      "description": "TI temperature switch",
+      "prices": {
+        "1": 0.86,
+        "10": 0.716,
+        "100": 0.6086
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/texas-instruments/TMP390A2DRLR/10434748",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "11,536 listed. This price refers to the A2 threshold family.",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 0.00272,
+        "nominal": 0.0032,
+        "high": 0.00368,
+        "source_kind": "distributor_observation",
+        "source": "https://www.mouser.in/ProductDetail/Texas-Instruments/TMP390A2DRLR?qs=T3oQrply3y%252BRdjD88wD%252Bdw%3D%3D",
+        "basis": "distributor unit weight"
+      }
+    },
+    "BSZ060NE2LSATMA1": {
+      "mpn": "BSZ060NE2LSATMA1",
+      "description": "LTC3350 reference switching FET",
+      "prices": {
+        "1": 1.21,
+        "10": 0.76,
+        "100": 0.499
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.mouser.com/en/ProductDetail/Infineon-Technologies/BSZ060NE2LSATMA1?qs=OwbwYO03UsIogM4kg2VcJw%3D%3D",
+      "observed_date": "2026-12-04",
+      "seller": "Mouser US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Two controller switches per candidate. Published field 0.003966 oz. Confirm assembly mass.",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 0.095574,
+        "nominal": 0.11244,
+        "high": 0.129306,
+        "source_kind": "distributor_observation",
+        "source": "https://www.mouser.com/en/ProductDetail/Infineon-Technologies/BSZ060NE2LSATMA1?qs=OwbwYO03UsIogM4kg2VcJw%3D%3D",
+        "basis": "distributor unit weight"
+      }
+    },
+    "SIS438DN-T1-GE3": {
+      "mpn": "SIS438DN-T1-GE3",
+      "description": "LTC3350 reference input ideal diode FET",
+      "prices": {
+        "1": 1.32,
+        "10": 0.616,
+        "100": 0.546
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.mouser.com/en/ProductDetail/Vishay-Semiconductors/SIS438DN-T1-GE3?qs=Q%2FXoyX8Lw1Fidbu9xOFdRw%3D%3D",
+      "observed_date": "2026-12-04",
+      "seller": "Mouser US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Supplier unit weight 0.032487 oz (0.921 g) is suspect for a PowerPAK 1212-8. Exclude from installed-mass evidence.",
+      "stock_observed": null
+    },
+    "1N4448HWT-7": {
+      "mpn": "1N4448HWT-7",
+      "description": "LTC3350 reference bootstrap diode",
+      "prices": {
+        "1": 0.22,
+        "10": 0.136,
+        "25": 0.1124,
+        "100": 0.0844
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/diodes-incorporated/1N4448HWT-7/583688",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "0 in stock in listing. Exact suffix -7. Price is a listed reference.",
+      "stock_observed": 0
+    },
+    "SRN5040-470M": {
+      "mpn": "SRN5040-470M",
+      "description": "candidate 47 µH charge inductor",
+      "prices": {
+        "1": 0.39,
+        "10": 0.32,
+        "100": 0.2634
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/bourns-inc/SRN5040-470M/4867720",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Proposed if selected in the drawing. 0.9 A rated, 1.1 A saturation, 0.324 Ω maximum DCR. 21,099 listed.",
+      "stock_observed": null
+    },
+    "RMCF2512FT2R70": {
+      "mpn": "RMCF2512FT2R70",
+      "description": "candidate LTC3350 2.7 Ω 1 W ballast",
+      "prices": {
+        "1": 0.25,
+        "10": 0.133,
+        "25": 0.1068,
+        "100": 0.0796
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF2512FT2R70/6265127",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Three shunt resistors in candidate external balancing current path. 2,104 listed.",
+      "stock_observed": null
+    },
+    "100-00028-07": {
+      "mpn": "100-00028-07",
+      "description": "Maxtena M1575HCT-15A-SMA compact active GNSS antenna",
+      "prices": {
+        "1": 75
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/maxtena-inc/M1575HCT-15A-SMA-100-00028-07/21787021",
+      "observed_date": "2026-12-04",
+      "seller": "Maxtena via DigiKey Marketplace US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Manufacturer marketplace listing displayed 13 and $14.99 flat shipment, captured by search ~6 months previously. Distributor alternative $156.93, possible tariff, https://www.mouser.com/en/ProductDetail/Maxtena/M1575HCT-15A-SMA?qs=W%2FMpXkg%252BdQ4v4smSWN9poA%3D%3D",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 9.01,
+        "nominal": 10.6,
+        "high": 12.19,
+        "source_kind": "manufacturer_specification",
+        "source": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf",
+        "basis": "manufacturer typical"
+      }
+    },
+    "ASMA020X174S11": {
+      "mpn": "ASMA020X174S11",
+      "description": "Siretta SMA male to bulkhead SMA female, 200 mm 50 Ω RG174",
+      "prices": {
+        "1": 13.26,
+        "10": 11.271,
+        "100": 9.5803
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/siretta-ltd/ASMA020X174S11/6573047",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "DigiKey listed 70. Mass from 0.705479 oz, accuracy and included fasteners unresolved. Siretta confirms male/female despite a Mouser description error. https://www.siretta.com/products/antennas/pigtail-smam-smaf-blkhd-rg174/",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 17.0,
+        "nominal": 20,
+        "high": 23.0,
+        "source_kind": "distributor_observation",
+        "source": "https://www.mouser.com/ProductDetail/Siretta/ASMA020X174S11?qs=QNEnbhJQKvZmoLnB8w%252BbxA%3D%3D",
+        "basis": "distributor unit weight"
+      }
+    },
+    "ESP32-S3-DevKitC-1-N8R8": {
+      "mpn": "ESP32-S3-DevKitC-1-N8R8",
+      "description": "Espressif controller development board",
+      "prices": {
+        "1": 15
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Exact SKU active, 0 in stock in indexed DigiKey listing. Mouser also quoted $15. Supplier unit weight 1.830 g is questionable for a headered dual-USB board. Preserve modeled mass pending actual weight.",
+      "stock_observed": 0
+    },
+    "2850": {
+      "mpn": "2850",
+      "description": "Pololu D24V25F5 5 V regulator module",
+      "prices": {
+        "1": 25.95
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.pololu.com/product/2850",
+      "observed_date": "2026-12-04",
+      "seller": "Pololu US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Rationed (active), backorders allowed. Increment qty by actual number of modules fitted.",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 2.21,
+        "nominal": 2.6,
+        "high": 2.99,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.pololu.com/product/2850/specs",
+        "basis": "manufacturer board only, headers excluded"
+      }
+    },
+    "MB100-G2": {
+      "mpn": "MB100-G2",
+      "description": "INJORA brushed ESC replacement",
+      "prices": {
+        "1": 24.99
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+      "observed_date": "2026-12-04",
+      "seller": "INJORA",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Official listed weight. Do not count donor ESC mass as installed alongside replacement.",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 8.5,
+        "nominal": 10,
+        "high": 11.5,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.injora.com/products/injora-mb100-g2-waterproof-brushed-esc-40a-for-1-24-1-18-rc-crawler-scx24-ax24-trx4m",
+        "basis": "manufacturer product"
+      }
+    },
+    "Redcat Ascent-18 brushed RTR": {
+      "mpn": "Redcat Ascent-18 brushed RTR",
+      "description": "complete donor, verify trim SKU",
+      "prices": {
+        "1": 129.99
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler",
+      "observed_date": "2026-12-04",
+      "seller": "Redcat",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "Listing covers standard brushed Ascent-18, exact HS/donor trim unverified. Includes one 750 mAh pack, original ESC/receiver, charger and transmitter. Purchased bundle cash; do not count original pack/ESC on installed vehicle with replacements.",
+      "stock_observed": null
+    },
+    "GEA222S60X76GT": {
+      "mpn": "GEA222S60X76GT",
+      "description": "Gens ace 2200 mAh 2S hardcase 60C G-Tech XT60",
+      "prices": {
+        "1": 22.39
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.genstattu.com/gens-ace-2200mah-2s-60c-7-4v-hardcase-g-tech-lipo-battery-pack-with-xt60-plug/",
+      "observed_date": "2026-12-04",
+      "seller": "Gens ace/Tattu US",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "$27.99 regular, $22.39 sale at source review, preceding local snapshot $25.19. GA-B-60C-2200-2S1P-HardCase-76-GT, 92.8 × 31.8 × 17.6 mm, XT60/G-Tech 3P. Battery variant adds one purchased pack per rover, one on vehicle total.",
+      "stock_observed": null,
+      "mass_g": {
+        "low": 87,
+        "nominal": 107,
+        "high": 127,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.genstattu.com/gens-ace-2200mah-2s-60c-7-4v-hardcase-g-tech-lipo-battery-pack-with-xt60-plug/",
+        "basis": "manufacturer 107 g ±20 g"
+      }
+    },
+    "RER31100": {
+      "mpn": "RER31100",
+      "description": "Redcat replacement 750 mAh 2S pack",
+      "prices": {
+        "1": 15.19
+      },
+      "source_kind": "distributor_observation",
+      "source": "https://www.redcatracing.com/products/rer31100",
+      "observed_date": "2026-12-04",
+      "seller": "Redcat",
+      "package": "individual module / cut tape",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "source_note": "$18.99 regular. Already included in donor; standalone replacement cash applies only if a separate spare is intentionally purchased.",
+      "stock_observed": null
+    },
+    "1826": {
+      "mpn": "1826",
+      "description": "Solder-tab Micro B plug with shell",
+      "source": "https://www.adafruit.com/product/1826",
+      "source_kind": "distributor_observation",
+      "prices": {
+        "1": 0.95
+      },
+      "observed_date": "2026-12-04",
+      "package": "each",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1
+    },
+    "762": {
+      "mpn": "762",
+      "description": "PG7 nylon gland",
+      "source": "https://www.adafruit.com/product/762",
+      "source_kind": "distributor_observation",
+      "prices": {
+        "1": 1.95
+      },
+      "observed_date": "2026-12-04",
+      "package": "each",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1
+    },
+    "0451010.MRL": {
+      "mpn": "0451010.MRL",
+      "description": "10 A candidate DC main fuse",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10 A candidate DC main fuse (0451010.MRL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.425,
+          "nominal": 0.85,
+          "high": 2.125
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "CSD17581Q3A": {
+      "mpn": "CSD17581Q3A",
+      "description": "N-MOSFET",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for N-MOSFET (CSD17581Q3A); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.375,
+          "nominal": 0.75,
+          "high": 1.875
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0710ML": {
+      "mpn": "RC0603FR-0710ML",
+      "description": "10M",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10M (RC0603FR-0710ML); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-075K1L": {
+      "mpn": "RC0603FR-075K1L",
+      "description": "5.1k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 5.1k (RC0603FR-075K1L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "2N7002K-7": {
+      "mpn": "2N7002K-7",
+      "description": "Discharge gate assist",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Discharge gate assist (2N7002K-7); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.375,
+          "nominal": 0.75,
+          "high": 1.875
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0710KL": {
+      "mpn": "RC0603FR-0710KL",
+      "description": "10k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10k (RC0603FR-0710KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0710RL": {
+      "mpn": "RC0603FR-0710RL",
+      "description": "10",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10 (RC0603FR-0710RL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07100RL": {
+      "mpn": "RC0603FR-07100RL",
+      "description": "100",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 100 (RC0603FR-07100RL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-075R1L": {
+      "mpn": "RC0603FR-075R1L",
+      "description": "5.1",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 5.1 (RC0603FR-075R1L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM188R71C105KA12D": {
+      "mpn": "GRM188R71C105KA12D",
+      "description": "1uF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1uF (GRM188R71C105KA12D); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM188R71H104KA93D": {
+      "mpn": "GRM188R71H104KA93D",
+      "description": "100nF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 100nF (GRM188R71H104KA93D); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM21BR71C225KA12L": {
+      "mpn": "GRM21BR71C225KA12L",
+      "description": "2.2uF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 2.2uF (GRM21BR71C225KA12L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "WSK25122L000FEA": {
+      "mpn": "WSK25122L000FEA",
+      "description": "2mOhm",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 2mOhm (WSK25122L000FEA); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.4,
+          "nominal": 0.8,
+          "high": 2.0
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "MM3Z5V6C": {
+      "mpn": "MM3Z5V6C",
+      "description": "5.6V bus clamp",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 5.6V bus clamp (MM3Z5V6C); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.09,
+          "nominal": 0.18,
+          "high": 0.45
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "103AT-2": {
+      "mpn": "103AT-2",
+      "description": "10k pack gauge sensor",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10k pack gauge sensor (103AT-2); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "BZT52C12T-7": {
+      "mpn": "BZT52C12T-7",
+      "description": "12V gate-source clamp",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 12V gate-source clamp (BZT52C12T-7); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.09,
+          "nominal": 0.18,
+          "high": 0.45
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM31CR71E106KA12L": {
+      "mpn": "GRM31CR71E106KA12L",
+      "description": "10uF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10uF (GRM31CR71E106KA12L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM188R71H473KA61D": {
+      "mpn": "GRM188R71H473KA61D",
+      "description": "47nF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 47nF (GRM188R71H473KA61D); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM21BR71C475KA73L": {
+      "mpn": "GRM21BR71C475KA73L",
+      "description": "4.7uF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 4.7uF (GRM21BR71C475KA73L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM188R71H102KA01D": {
+      "mpn": "GRM188R71H102KA01D",
+      "description": "1nF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1nF (GRM188R71H102KA01D); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "XAL5030-102MEC": {
+      "mpn": "XAL5030-102MEC",
+      "description": "1uH",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1uH (XAL5030-102MEC); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.85,
+          "nominal": 1.7,
+          "high": 4.25
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-076K04L": {
+      "mpn": "RC0603FR-076K04L",
+      "description": "6.04k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 6.04k (RC0603FR-076K04L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0730K1L": {
+      "mpn": "RC0603FR-0730K1L",
+      "description": "30.1k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 30.1k (RC0603FR-0730K1L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-075K23L": {
+      "mpn": "RC0603FR-075K23L",
+      "description": "5.23k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 5.23k (RC0603FR-075K23L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "M20-9990246": {
+      "mpn": "M20-9990246",
+      "description": "Normally OPEN commissioning link",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Normally OPEN commissioning link (M20-9990246); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.475,
+          "nominal": 0.95,
+          "high": 2.375
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07100KL": {
+      "mpn": "RC0603FR-07100KL",
+      "description": "100k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 100k (RC0603FR-07100KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "0451005.MRL": {
+      "mpn": "0451005.MRL",
+      "description": "5A candidate bank fuse",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 5A candidate bank fuse (0451005.MRL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.425,
+          "nominal": 0.85,
+          "high": 2.125
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "WSK2512R0100FEA": {
+      "mpn": "WSK2512R0100FEA",
+      "description": "10mOhm",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10mOhm (WSK2512R0100FEA); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.4,
+          "nominal": 0.8,
+          "high": 2.0
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "INA226AIDGSR": {
+      "mpn": "INA226AIDGSR",
+      "description": "Bidirectional bank terminal current, 0x41",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Bidirectional bank terminal current, 0x41 (INA226AIDGSR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "WSL2010R1600FEA": {
+      "mpn": "WSL2010R1600FEA",
+      "description": "160mOhm input limit",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 160mOhm input limit (WSL2010R1600FEA); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.4,
+          "nominal": 0.8,
+          "high": 2.0
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RT0603BRD07316KL": {
+      "mpn": "RT0603BRD07316KL",
+      "description": "316k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 316k (RT0603BRD07316KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RT0603BRD07100KL": {
+      "mpn": "RT0603BRD07100KL",
+      "description": "100k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 100k (RT0603BRD07100KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07107KL": {
+      "mpn": "RC0603FR-07107KL",
+      "description": "107k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 107k (RC0603FR-07107KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07499RL": {
+      "mpn": "RC0603FR-07499RL",
+      "description": "499",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 499 (RC0603FR-07499RL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM188R71H682KA01D": {
+      "mpn": "GRM188R71H682KA01D",
+      "description": "6.8nF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 6.8nF (GRM188R71H682KA01D); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM32ER71C226KE18L": {
+      "mpn": "GRM32ER71C226KE18L",
+      "description": "22uF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 22uF (GRM32ER71C226KE18L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "TPS70933DBVR": {
+      "mpn": "TPS70933DBVR",
+      "description": "3.3V regulator",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 3.3V regulator (TPS70933DBVR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RT0603BRD073K2L": {
+      "mpn": "RT0603BRD073K2L",
+      "description": "3.2k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 3.2k (RT0603BRD073K2L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "TPS3808G01DBVR": {
+      "mpn": "TPS3808G01DBVR",
+      "description": "Voltage supervisor, 20 ms nominal release",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Voltage supervisor, 20 ms nominal release (TPS3808G01DBVR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0747KL": {
+      "mpn": "RC0603FR-0747KL",
+      "description": "47k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 47k (RC0603FR-0747KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SN74LVC08ADR": {
+      "mpn": "SN74LVC08ADR",
+      "description": "SN74LVC08A",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for SN74LVC08A (SN74LVC08ADR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SN74LVC74ADR": {
+      "mpn": "SN74LVC74ADR",
+      "description": "Configuration permit cleared by faults and manager POR",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Configuration permit cleared by faults and manager POR (SN74LVC74ADR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-079K09L": {
+      "mpn": "RC0603FR-079K09L",
+      "description": "9.09k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 9.09k (RC0603FR-079K09L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0721K5L": {
+      "mpn": "RC0603FR-0721K5L",
+      "description": "21.5k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 21.5k (RC0603FR-0721K5L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-074K7L": {
+      "mpn": "RC0603FR-074K7L",
+      "description": "4.7k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 4.7k (RC0603FR-074K7L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "BSS84-7-F": {
+      "mpn": "BSS84-7-F",
+      "description": "PFI divider switch",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for PFI divider switch (BSS84-7-F); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.375,
+          "nominal": 0.75,
+          "high": 1.875
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0739K2L": {
+      "mpn": "RC0603FR-0739K2L",
+      "description": "39.2k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 39.2k (RC0603FR-0739K2L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0733KL": {
+      "mpn": "RC0603FR-0733KL",
+      "description": "33k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 33k (RC0603FR-0733KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0723K2L": {
+      "mpn": "RC0603FR-0723K2L",
+      "description": "23.2k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 23.2k (RC0603FR-0723K2L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0743K2L": {
+      "mpn": "RC0603FR-0743K2L",
+      "description": "43.2k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 43.2k (RC0603FR-0743K2L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM188R71H103KA01D": {
+      "mpn": "GRM188R71H103KA01D",
+      "description": "10nF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10nF (GRM188R71H103KA01D); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "XFL4020-152MEC": {
+      "mpn": "XFL4020-152MEC",
+      "description": "1.5uH",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1.5uH (XFL4020-152MEC); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.85,
+          "nominal": 1.7,
+          "high": 4.25
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RT0603BRD07523KL": {
+      "mpn": "RT0603BRD07523KL",
+      "description": "523k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 523k (RT0603BRD07523KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-0733RL": {
+      "mpn": "RC0603FR-0733RL",
+      "description": "33",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 33 (RC0603FR-0733RL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "A22E-M-02": {
+      "mpn": "A22E-M-02",
+      "description": "Maintained mechanical stop, two NC poles",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Maintained mechanical stop, two NC poles (A22E-M-02); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 16.5,
+          "nominal": 33,
+          "high": 82.5
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-071KL": {
+      "mpn": "RC0603FR-071KL",
+      "description": "1k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1k (RC0603FR-071KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "TPS3431SDRBR": {
+      "mpn": "TPS3431SDRBR",
+      "description": "Independent watchdog, 200ms",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Independent watchdog, 200ms (TPS3431SDRBR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SN74LVC14ADR": {
+      "mpn": "SN74LVC14ADR",
+      "description": "Schmitt inverters",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Schmitt inverters (SN74LVC14ADR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SN74HC74N": {
+      "mpn": "SN74HC74N",
+      "description": "Rearm latch, actuator power domain",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Rearm latch, actuator power domain (SN74HC74N); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "TPS3808G33DBVR": {
+      "mpn": "TPS3808G33DBVR",
+      "description": "Voltage supervisor, 20 ms nominal release",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Voltage supervisor, 20 ms nominal release (TPS3808G33DBVR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "0451002.MRL": {
+      "mpn": "0451002.MRL",
+      "description": "2 A logic branch",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 2 A logic branch (0451002.MRL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.425,
+          "nominal": 0.85,
+          "high": 2.125
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SN74AHCT125N": {
+      "mpn": "SN74AHCT125N",
+      "description": "5 V throttle and steering buffer",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 5 V throttle and steering buffer (SN74AHCT125N); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "2N3904G": {
+      "mpn": "2N3904G",
+      "description": "PWM enable sink",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for PWM enable sink (2N3904G); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.1,
+          "nominal": 0.2,
+          "high": 0.5
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07220RL": {
+      "mpn": "RC0603FR-07220RL",
+      "description": "220",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 220 (RC0603FR-07220RL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "TPS259470ARPWR": {
+      "mpn": "TPS259470ARPWR",
+      "description": "Protected Pi supply / auto retry",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Protected Pi supply / auto retry (TPS259470ARPWR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07357KL": {
+      "mpn": "RC0603FR-07357KL",
+      "description": "357k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 357k (RC0603FR-07357KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-071K1L": {
+      "mpn": "RC0603FR-071K1L",
+      "description": "1.1k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1.1k (RC0603FR-071K1L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-071M05L": {
+      "mpn": "RC0603FR-071M05L",
+      "description": "1.05M",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1.05M (RC0603FR-071M05L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM188R71H822KA01D": {
+      "mpn": "GRM188R71H822KA01D",
+      "description": "8.2nF",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 8.2nF (GRM188R71H822KA01D); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SN74LVC2G125DCUR": {
+      "mpn": "SN74LVC2G125DCUR",
+      "description": "AON status receivers",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for AON status receivers (SN74LVC2G125DCUR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07140KL": {
+      "mpn": "RC0603FR-07140KL",
+      "description": "140k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 140k (RC0603FR-07140KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07110KL": {
+      "mpn": "RC0603FR-07110KL",
+      "description": "110k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 110k (RC0603FR-07110KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SN74LVC32ADR": {
+      "mpn": "SN74LVC32ADR",
+      "description": "SN74LVC32A",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for SN74LVC32A (SN74LVC32ADR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "LTC6994IS6-1#TRMPBF": {
+      "mpn": "LTC6994IS6-1#TRMPBF",
+      "description": "Deadline, delayed rising edge",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Deadline, delayed rising edge (LTC6994IS6-1#TRMPBF); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07237KL": {
+      "mpn": "RC0603FR-07237KL",
+      "description": "237k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 237k (RC0603FR-07237KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-071ML": {
+      "mpn": "RC0603FR-071ML",
+      "description": "1M",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1M (RC0603FR-071ML); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RC0603FR-07887KL": {
+      "mpn": "RC0603FR-07887KL",
+      "description": "887k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 887k (RC0603FR-07887KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "7201SYZQE": {
+      "mpn": "7201SYZQE",
+      "description": "PV disconnect, DPDT pole A",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for PV disconnect, DPDT pole A (7201SYZQE); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 2.75,
+          "nominal": 5.5,
+          "high": 13.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "0451.500MRL": {
+      "mpn": "0451.500MRL",
+      "description": "PV input 0.5A fuse",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for PV input 0.5A fuse (0451.500MRL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.425,
+          "nominal": 0.85,
+          "high": 2.125
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "XT60-M": {
+      "mpn": "XT60-M",
+      "description": "Main mating service disconnect",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Main mating service disconnect (XT60-M); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.475,
+          "nominal": 0.95,
+          "high": 2.375
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "B3B-XH-A(LF)(SN)": {
+      "mpn": "B3B-XH-A(LF)(SN)",
+      "description": "Provisional G-Tech 3-contact receiver; ID unused",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Provisional G-Tech 3-contact receiver; ID unused (B3B-XH-A(LF)(SN)); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.475,
+          "nominal": 0.95,
+          "high": 2.375
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "0451003.MRL": {
+      "mpn": "0451003.MRL",
+      "description": "3 A compute + reserve charging branch",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 3 A compute + reserve charging branch (0451003.MRL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.425,
+          "nominal": 0.85,
+          "high": 2.125
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SDSQQNR-032G-GN6IA": {
+      "mpn": "SDSQQNR-032G-GN6IA",
+      "description": "32 GB High Endurance microSD",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 32 GB High Endurance microSD (SDSQQNR-032G-GN6IA); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 4.0,
+          "nominal": 8,
+          "high": 20.0
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "M20-6102045": {
+      "mpn": "M20-6102045",
+      "description": "2x20 female Pi connector",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 2x20 female Pi connector (M20-6102045); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 1.0,
+          "nominal": 2,
+          "high": 5.0
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "M20-9762046": {
+      "mpn": "M20-9762046",
+      "description": "2x20 male header installed on Zero 2 W",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 2x20 male header installed on Zero 2 W (M20-9762046); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.6,
+          "nominal": 1.2,
+          "high": 3.0
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "TCA9517DGKR": {
+      "mpn": "TCA9517DGKR",
+      "description": "Bidirectional BMS bus repeater",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Bidirectional BMS bus repeater (TCA9517DGKR); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.55,
+          "nominal": 1.1,
+          "high": 2.75
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "M20-9990346": {
+      "mpn": "M20-9990346",
+      "description": "Unpowered UART service header, no VCC pin",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Unpowered UART service header, no VCC pin (M20-9990346); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.475,
+          "nominal": 0.95,
+          "high": 2.375
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "ENC-REV026": {
+      "mpn": "ENC-REV026",
+      "description": "Enclosure, installed CAD material-volume model",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Enclosure, installed CAD material-volume model (ENC-REV026); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 11.0,
+          "nominal": 22,
+          "high": 55.0
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "PLT1M-M": {
+      "mpn": "PLT1M-M",
+      "description": "Panel / harness strain relief ties",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Panel / harness strain relief ties (PLT1M-M); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.25,
+          "nominal": 0.5,
+          "high": 1.25
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "ABM2S-A-C": {
+      "mpn": "ABM2S-A-C",
+      "description": "Adhesive tie mounts",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Adhesive tie mounts (ABM2S-A-C); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.25,
+          "nominal": 0.5,
+          "high": 1.25
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "ISO4762-M2.5x8-A2": {
+      "mpn": "ISO4762-M2.5x8-A2",
+      "description": "Module mounting screws",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Module mounting screws (ISO4762-M2.5x8-A2); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.075,
+          "nominal": 0.15,
+          "high": 0.375
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "M2.5-6MM-NYLON-FF": {
+      "mpn": "M2.5-6MM-NYLON-FF",
+      "description": "Nylon board standoffs",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Nylon board standoffs (M2.5-6MM-NYLON-FF); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.075,
+          "nominal": 0.15,
+          "high": 0.375
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SJ3540": {
+      "mpn": "SJ3540",
+      "description": "Hook-and-loop pack and bank retention",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Hook-and-loop pack and bank retention (SJ3540); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.375,
+          "nominal": 0.75,
+          "high": 1.875
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "201-2-300": {
+      "mpn": "201-2-300",
+      "description": "Bank terminal insulation sheet",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Bank terminal insulation sheet (201-2-300); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.3,
+          "nominal": 0.6,
+          "high": 1.5
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "C110-0.5x5x80": {
+      "mpn": "C110-0.5x5x80",
+      "description": "Copper group bus strip",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Copper group bus strip (C110-0.5x5x80); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.4,
+          "nominal": 0.8,
+          "high": 2.0
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SMA-NATIVE-FPC-RETAINER-044": {
+      "mpn": "SMA-NATIVE-FPC-RETAINER-044",
+      "description": "FPC clamp and antenna panel antirotation washer",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for FPC clamp and antenna panel antirotation washer (SMA-NATIVE-FPC-RETAINER-044); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.45,
+          "nominal": 0.9,
+          "high": 2.25
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "HARN-SPLICE-044": {
+      "mpn": "HARN-SPLICE-044",
+      "description": "Harness junction splice backing / insulation",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Harness junction splice backing / insulation (HARN-SPLICE-044); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 1.5,
+          "nominal": 3,
+          "high": 7.5
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "CARRIER-044-DRAFT": {
+      "mpn": "CARRIER-044-DRAFT",
+      "description": "Junction PCB, preliminary 50x65mm",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Junction PCB, preliminary 50x65mm (CARRIER-044-DRAFT); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 1.65,
+          "nominal": 3.3,
+          "high": 8.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "MAST-PIN-REV026": {
+      "mpn": "MAST-PIN-REV026",
+      "description": "Camera mast hinge pin, detent and keeper",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Camera mast hinge pin, detent and keeper (MAST-PIN-REV026); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.5,
+          "nominal": 1,
+          "high": 2.5
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "TETHER-REV026": {
+      "mpn": "TETHER-REV026",
+      "description": "Flexible camera retention lanyard",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Flexible camera retention lanyard (TETHER-REV026); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.1,
+          "nominal": 0.2,
+          "high": 0.5
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "ISO4762-M2.5x10-A2": {
+      "mpn": "ISO4762-M2.5x10-A2",
+      "description": "Separate solar rail mounting screws",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Separate solar rail mounting screws (ISO4762-M2.5x10-A2); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.1,
+          "nominal": 0.2,
+          "high": 0.5
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "PTS645SK43SMTR92LFS": {
+      "mpn": "PTS645SK43SMTR92LFS",
+      "description": "Battery wake/service",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Battery wake/service (PTS645SK43SMTR92LFS); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.5,
+          "nominal": 1,
+          "high": 2.5
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "3050 BK005": {
+      "mpn": "3050 BK005",
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/alpha-wire/3050-BK005/188639",
+      "description": "Alpha Wire, installed unit 1 mm; cash purchase in 100 ft spools",
+      "observed_date": "2026-12-04",
+      "prices": {
+        "30480": 0.002455708661417323
+      },
+      "package": "100 ft spool (30,480 mm)",
+      "order_multiple": 30480,
+      "minimum_order": 30480,
+      "minimum_order_verified": true,
+      "minimum_displayed_price_quantity": 30480,
+      "stock_observed": 939,
+      "lifecycle_observed": "active",
+      "source_note": "Spool price converted to per-mm basis; unmatched cut lengths remain inventory."
+    },
+    "3053 BK005": {
+      "mpn": "3053 BK005",
+      "source_kind": "distributor_observation",
+      "source": "https://www.digikey.com/en/products/detail/alpha-wire/3053-BK005/204390",
+      "description": "Alpha Wire, installed unit 1 mm; cash purchase in 100 ft spools",
+      "observed_date": "2026-12-04",
+      "prices": {
+        "30480": 0.0033051181102362204
+      },
+      "package": "100 ft spool (30,480 mm)",
+      "order_multiple": 30480,
+      "minimum_order": 30480,
+      "minimum_order_verified": true,
+      "minimum_displayed_price_quantity": 30480,
+      "stock_observed": 629,
+      "lifecycle_observed": "active",
+      "source_note": "Spool price converted to per-mm basis; unmatched cut lengths remain inventory."
+    },
+    "044-PCB-01": {
+      "mpn": "044-PCB-01",
+      "description": "PV charger bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for PV charger bare 4-layer PCB and fitted solder (044-PCB-01); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-02": {
+      "mpn": "044-PCB-02",
+      "description": "Pack protection bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Pack protection bare 4-layer PCB and fitted solder (044-PCB-02); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-03": {
+      "mpn": "044-PCB-03",
+      "description": "Reserve charger bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Reserve charger bare 4-layer PCB and fitted solder (044-PCB-03); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-04": {
+      "mpn": "044-PCB-04",
+      "description": "Reserve control / guards bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Reserve control / guards bare 4-layer PCB and fitted solder (044-PCB-04); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-05": {
+      "mpn": "044-PCB-05",
+      "description": "Held compute bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Held compute bare 4-layer PCB and fitted solder (044-PCB-05); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-06": {
+      "mpn": "044-PCB-06",
+      "description": "AON stop and bus control bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for AON stop and bus control bare 4-layer PCB and fitted solder (044-PCB-06); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RT0603BRD0747K5L": {
+      "mpn": "RT0603BRD0747K5L",
+      "description": "47.5k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 47.5k (RT0603BRD0747K5L); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RT0603BRD0710KL": {
+      "mpn": "RT0603BRD0710KL",
+      "description": "10k",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 10k (RT0603BRD0710KL); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.035,
+          "nominal": 0.07,
+          "high": 0.175
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-07": {
+      "mpn": "044-PCB-07",
+      "description": "Remote thermal sensor bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Remote thermal sensor bare 4-layer PCB and fitted solder (044-PCB-07); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-08": {
+      "mpn": "044-PCB-08",
+      "description": "Cell bus sense/ballast lands bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Cell bus sense/ballast lands bare 4-layer PCB and fitted solder (044-PCB-08); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "GRM155R71H102KA01D": {
+      "mpn": "GRM155R71H102KA01D",
+      "description": "1nF / 50V",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for 1nF / 50V (GRM155R71H102KA01D); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.095,
+          "nominal": 0.19,
+          "high": 0.475
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-09": {
+      "mpn": "044-PCB-09",
+      "description": "Pi stackthrough solder fanout bare 4-layer PCB and fitted solder",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Pi stackthrough solder fanout bare 4-layer PCB and fitted solder (044-PCB-09); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "RNF-100-1/8-0-SP": {
+      "mpn": "RNF-100-1/8-0-SP",
+      "description": "one 20mm RNF-100 sleeve per individual battery/motor splice",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for one 20mm RNF-100 sleeve per individual battery/motor splice (RNF-100-1/8-0-SP); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.25,
+          "nominal": 0.5,
+          "high": 1.25
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-10": {
+      "mpn": "044-PCB-10",
+      "description": "ESC/servo JR splitter; two 1x3 male headers and dedicated signal lands",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for ESC/servo JR splitter; two 1x3 male headers and dedicated signal lands (044-PCB-10); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "SSW-122-01-G-S": {
+      "mpn": "SSW-122-01-G-S",
+      "description": "J1 fanout socket",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for J1 fanout socket (SSW-122-01-G-S); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "1": {
+          "low": 0.475,
+          "nominal": 0.95,
+          "high": 2.375
+        }
+      },
+      "package": "individual item, or custom cut/board as described",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "044-PCB-11": {
+      "mpn": "044-PCB-11",
+      "description": "Socketed ESP fanout, individually drilled lead lands",
+      "source_kind": "design_assumption",
+      "rationale": "Unquoted US small-lot allowance for Socketed ESP fanout, individually drilled lead lands (044-PCB-11); estimate covers one installed unit or indicated raw-material increment.",
+      "prices": {
+        "5": {
+          "low": 2.25,
+          "nominal": 4.5,
+          "high": 11.25
+        }
+      },
+      "package": "Assumed fabrication batch of 5; unquoted unit price",
+      "order_multiple": 5,
+      "minimum_order": 5,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 5,
+      "stock_observed": null,
+      "lifecycle_observed": null
+    },
+    "A22-01S": {
+      "mpn": "A22-01S",
+      "description": "Omron microload NC, incremental to purchased A22E-M-02",
+      "source": "https://www.digikey.com/en/products/detail/omron-automation-and-safety/A22-01S/455979",
+      "source_kind": "distributor_observation",
+      "prices": {
+        "1": 58.66
+      },
+      "observed_date": "2026-12-04",
+      "package": "each",
+      "order_multiple": 1,
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "stock_observed": 5,
+      "source_note": "DigiKey exact A22-01S. Stock snapshot; no guaranteed availability."
+    }
+  },
+  "fabricator_observations": [
+    {
+      "vendor": "JLCPCB",
+      "source": "https://jlcpcb.com/help/article/how-do-i-place-an-order",
+      "corroboration": "https://jlcpcb.com/resources/pcb-prototyping",
+      "cache_evidence": {
+        "file": "vendor-terms.txt",
+        "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55"
+      },
+      "starting_material_usd": 2,
+      "advertised_lot_pieces": 5,
+      "promotional_max_dimensions_mm": [
+        100,
+        100
+      ],
+      "lead_time": "Selected standard boards from 24 hours; eligibility and capacity apply.",
+      "source_kind": "fabricator_observation",
+      "observed_date": "2026-12-04",
+      "shipping_usd": null,
+      "tax_usd": null,
+      "tariff_usd": null,
+      "assembly_usd": null
+    },
+    {
+      "vendor": "PCBWay",
+      "source": "https://m.pcbway.com/activitypcb.aspx",
+      "cache_evidence": {
+        "file": "vendor-terms.txt",
+        "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55",
+        "index_age_at_retrieval": "yesterday"
+      },
+      "starting_material_usd": 5,
+      "advertised_lot_pieces": 10,
+      "promotional_max_dimensions_mm": [
+        100,
+        100
+      ],
+      "layers": [
+        1,
+        2
+      ],
+      "lead_time": "Promotion advertises two to three days.",
+      "assembly_source": "https://www.pcbway.com/assembly-file-requirements.html",
+      "source_kind": "fabricator_observation",
+      "observed_date": "2026-12-04",
+      "shipping_usd": null,
+      "tax_usd": null,
+      "tariff_usd": null,
+      "assembly_usd": null
+    },
+    {
+      "vendor": "OSH Park",
+      "source": "https://docs.oshpark.com/services/two-layer/",
+      "cache_evidence": {
+        "file": "vendor-terms.txt",
+        "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55",
+        "index_age_at_retrieval": "today"
+      },
+      "material_usd_per_square_inch_per_lot": 5,
+      "advertised_lot_pieces": 3,
+      "order_multiple": 3,
+      "layers": [
+        2
+      ],
+      "lead_time": "Standard two-layer boards ship in 9 to 12 calendar days.",
+      "source_kind": "fabricator_observation",
+      "observed_date": "2026-12-04",
+      "shipping_usd": null,
+      "tax_usd": null,
+      "tariff_usd": null,
+      "assembly_usd": null
+    },
+    {
+      "vendor": "AISLER",
+      "source": "https://aisler.net/en-US",
+      "cache_evidence": {
+        "file": "vendors-and-software.txt",
+        "sha256": "39584a9e992a22c0402c560de04c24ed410cd782e916a3a9ec64b7cecf810ebf",
+        "index_age_at_retrieval": "today"
+      },
+      "starting_material_usd": 15.34,
+      "advertised_lot_pieces": null,
+      "lead_time": "Homepage advertises PCB manufacture in one business day and general project manufacture in two business days.",
+      "source_note": "Preliminary findings retain a separate $16.49 starting-price observation without a captured matching product page. The project calculator governs eligibility and order pricing.",
+      "earlier_reported_prices": [
+        {
+          "starting_material_usd": 16.49,
+          "source": "research/sources/interconnect-2026-12-04/preliminary-findings.md",
+          "primary_page_recovered": false
+        }
+      ],
+      "source_kind": "fabricator_observation",
+      "observed_date": "2026-12-04",
+      "shipping_usd": null,
+      "tax_usd": null,
+      "tariff_usd": null,
+      "assembly_usd": null
+    }
+  ]
+}

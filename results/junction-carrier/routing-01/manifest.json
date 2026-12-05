@@ -1,0 +1,20 @@
+{
+  "producer": "04da1f89cb3c32ff531802e9df64b63b369e1aa8",
+  "exit_code": 1,
+  "argv": [
+    "docker",
+    "exec",
+    "-w",
+    "/work",
+    "rover-kicad-tools",
+    "python3",
+    "-m",
+    "experiments.interconnect_carrier_native",
+    "make",
+    "results/junction-carrier/routing-01"
+  ],
+  "files": {
+    "unrouted.kicad_pcb": "0405b03e78611fcaf5c5bd256480b772882e86b9efe02f0594f06685e206c0e8",
+    "pcbnew.log": "3d1b01403a441e6cdbcfe339730b3229e94a94c58feb9f27d6d24e07e303cf52"
+  }
+}

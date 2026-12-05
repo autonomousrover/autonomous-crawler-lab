@@ -1,0 +1,67 @@
+{
+  "source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "6e894f9a229249040dea133ad1551ed1ac1ec75e",
+    "path": "results/rover-breadboard/run-02/review.html",
+    "sha256": "7e62173934e8b5e214a11143556de71592d7bfbfd104d509c572c44251f30153"
+  },
+  "method": "browser-screenshot",
+  "tool": {
+    "name": "CUA in-app browser capture",
+    "version": null,
+    "unknown_reason": "Capture API does not expose the browser engine or API version."
+  },
+  "captures": [
+    {
+      "path": "bb1-working-run02.jpg",
+      "captured_at": "2026-12-05T03:33:28.763Z",
+      "context": "Default BB1 native breadboard detail and all seven connection rows; full-page capture.",
+      "sha256": "61dd36e53e59a0060c75b9de8c6049c9cb1847c56882bca30bdcbd4949d2fb3a"
+    },
+    {
+      "path": "pcb11-working-run02.jpg",
+      "captured_at": "2026-12-05T03:34:16.342Z",
+      "context": "PCB11 fanout selected; 86 explicit connection rows, zoomed native assembly.",
+      "sha256": "2448f215da5e027ea06e90d6acf02150b26cb0eecb6142133fd15789d69222e5"
+    },
+    {
+      "path": "selected-conductor-run02.jpg",
+      "captured_at": "2026-12-05T03:34:16.472Z",
+      "context": "fixture-01 selected: PCB11.3 to BB1.pin2A, endpoint fit and connection table.",
+      "sha256": "64a15435aa442b6443c656435d7ef8990a029ceffc09c9ea123eabb8ba50f519"
+    },
+    {
+      "path": "electrical-aged-run02.jpg",
+      "captured_at": "2026-12-05T03:34:39.348Z",
+      "context": "Electrical trials, analog/reserve-aged; recorded figure, raw links and vector summary.",
+      "sha256": "51ae007ca44164779b1f3720546fcb9fa323ca66d71995a933888fa0b977c11a"
+    },
+    {
+      "path": "held-function-run02.jpg",
+      "captured_at": "2026-12-05T03:34:39.688Z",
+      "context": "Held Pi lifecycle control function, frozen native source sheet and six exact functional paths.",
+      "sha256": "98ddd18d3cfdd31519a2d511d5c5d5ec0d7c6d933cdbc11a7bb0035ae14466a7"
+    },
+    {
+      "path": "mobile-bb1-run02.jpg",
+      "captured_at": "2026-12-05T03:34:48.698Z",
+      "context": "Responsive 390\u00d7844 viewport, BB1 and seven connection rows; full-page capture.",
+      "sha256": "8dca10a717d15c84ca7029c97dc1af4a42e498cc8d248e63e8a59483ccb0112a"
+    }
+  ],
+  "checks": {
+    "default_bb1_rows": 7,
+    "pcb11_rows": 86,
+    "selected_conductor": "fixture-01: PCB11.3 \u2192 BB1.pin2A",
+    "held_function_paths": 6,
+    "aged_trial": "analog/reserve-aged",
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390
+    },
+    "runtime_issues": [],
+    "viewport_reset": true
+  },
+  "notes": "Exact label lookup includes nested select options; labels have explicit for/id bindings and ID-based controls work. Consider concise aria-labels in final publication UI. Screenshots are actual browser captures, distinct from native SVG and scientific figures."
+}

@@ -1,0 +1,280 @@
+{
+  "stage": "electrical-interface-closure-044",
+  "question": "Does the proposed native electrical drawing preserve every declared interface across both installed populations?",
+  "population": "One GEA222S60X76GT pack with verified midpoint required prior to assembly, donor chassis with replacement MB100-G2, one solar panel, one 2S4P reserve bank, held Pi and separate AON actuator domain.",
+  "native_tool": "KiCad 10.0.8. Record executable, container digest, actual sheet and endpoint counts, ERC output and canonical versus exported pin map.",
+  "sources": {
+    "PV charger": "TI BQ25798 SLUSDV2C pin table; BQ25798EVM SLUUCB5E circuit sheets",
+    "pack protection": "TI BQ28Z610-R1 SLUSE07B Table 6-1, Fig 9-1 and DRZ package drawing",
+    "reserve charger": "ADI LTC3350 Rev D and DC1937B Rev 3 sheet 1; charger only, no OUTFET",
+    "guard": "TMP390 SBOS904A, TLV1702 SBOS589D, REF33 SBOS392I; independent limits at two cell groups and both temperature extremes",
+    "compute": "TI TPS2121, TPS63070 and TPS25947 retained in research/sources/solar-2026-12-02/sources; prior integrated-electronics manual register",
+    "architecture": "research/sources/interconnect-2026-12-04/power-reference-audit.md",
+    "stop": "Omron A263-E1-20 pp43\u201344: A22E-M-02 + A22-01S replacing one stock A22-01. Study adds one no-charge spare removed block. https://www.ia.omron.com/products/family/1111/lineup.html"
+  },
+  "candidate_limits": {
+    "pv_stc_v": 7.21,
+    "pv_stc_a": 0.31,
+    "raw_pack_max_v": 8.4,
+    "bench_pack_charge_code_a": 0.37,
+    "installed_pack_charge_authorized": false,
+    "reserve_charge_target_v": 4.992,
+    "reserve_charge_nominal_a": 0.25,
+    "reserve_lower_trip_v_per_group_nominal": 2.58,
+    "bank_temp_window_c_nominal": [
+      0,
+      60
+    ],
+    "shutdown_energy_assumption_j": 30,
+    "aged_capacitance_f": 12.6,
+    "bank_endpoint_v": 4.025,
+    "nominal_converter_efficiency_assumption": 0.75,
+    "loaded_converter_falling_v": [
+      3.84,
+      4.025,
+      4.22
+    ],
+    "loaded_converter_rising_v": [
+      4.41,
+      4.6,
+      4.79
+    ],
+    "shutdown_deadline_nominal_s": 9.9405,
+    "shutdown_timeout_at_6W_J": 59.64,
+    "drive_fuse_A": 2,
+    "drive_continuous_assumption_A": 1.5,
+    "stop_microload_minimum_v": 5,
+    "stop_microload_minimum_a": 0.001,
+    "stop_microload_r_ohm": 4700,
+    "pack_autonomous_charging_allowed": false,
+    "stop_sense_absolute_wh_day": [
+      0.244,
+      0.428
+    ],
+    "stop_sense_increment_above_r703_wh_day": [
+      0.218,
+      0.402
+    ],
+    "stop_sense_existing_r703_wh_day": 0.026136
+  },
+  "migration": "The LTC3350 GPI uses a bank thermistor. TMP390, independently bonded at the cells, now provides separate overtemperature and undertemperature inputs to the hardware enable chain. The reserve-charge-temperature interface retains its identity; explicit output, bias and return paths replace the old BQ24640 TS roles.",
+  "failed_controls": [
+    "BQ33100 VCCPACK startup up to 5.5 V exceeds the selected 5.0 V bank, and cannot guarantee cold start.",
+    "A charge permit retained across an independent BQ25798 reset permits an unsafe register-default charge ceiling. Leave the physical authorizing link open.",
+    "Powering lifecycle control from unbuffered AON loses shutdown ownership after source loss.",
+    "Using CAPGD alone permits a low-energy startup at its lower threshold.",
+    "No old REG2, old 200 mm CSI cable, old 3 m magnetic antenna or second battery in installed quantity.",
+    "Worst-case high ready threshold can exceed the low charger regulation target: retain the never-ready outcome.",
+    "At 6 W, a full 9.9405 s timeout requires 59.64 J; optimistic aged nominal reserve gives 35.05 J before parasitics. A low ready/high cutoff corner can fail even 30 J."
+  ],
+  "acceptance": [
+    "All 25 functions and 89 interface IDs populated and connected",
+    "Every connected native pin reconciled with a physical model endpoint",
+    "Every required package pin accounted for, with deliberate open pins explicitly annotated",
+    "No unexplained ERC error or blanket waiver",
+    "Separate startup, hot, cold, polarity, stale completion and removed-source cases"
+  ],
+  "physical_gates": [
+    "No installed pack charging before pack manufacturer permissions, midpoint continuity and two independent pack thermistor placements are known",
+    "Verify pack fault current, fuse breaking capacity and stop DC rating, BMS data flash and isolation on actual hardware",
+    "Measure capacity, ESR, dropout, reserve-bank discharge and time available to Pi shutdown",
+    "Verify connector polarity, pin numbering and service source exclusion on actual assemblies",
+    "Validate loop stability, PCB switching-current loops, thermal limits, pack sense and leakage at power removal",
+    "GEA222S60X76GT requires supervised charging; the source study marked it inadmissible for installed autonomous solar charging. A compatible authorized pack or explicit change in manufacturer-supported use is required. Leave JP201 open.",
+    "Route the two individual Omron screw blocks independently. Opening either F1102.2 feed must isolate only its destination terminal. Confirm the panel return carries the same current as its supply and the 5V compute shunt sense conductors have full rail common-mode voltage. Verify the 20AWG AON supply and dedicated return and all six individually sleeved OEM joints."
+  ],
+  "erc_source_annotations": [
+    [
+      "CELL_N",
+      "BT1",
+      "N",
+      "Raw pack negative reference on main connector, isolated from protected return except the shunt."
+    ],
+    [
+      "GND",
+      "R109",
+      "4",
+      "Protected return hub supplied through 2 mOhm current shunt from raw pack negative."
+    ],
+    [
+      "PACK_SENSE",
+      "R106",
+      "1",
+      "BQ28 PACK analog power/sense supplied from PACK_P through 10 ohms."
+    ],
+    [
+      "PV_VBUS",
+      "Q202",
+      "5",
+      "PV_FUSED through source-to-source input pair in its enabled state."
+    ],
+    [
+      "BST1",
+      "C203",
+      "1",
+      "TI BQ25798 bootstrap circuit: internal REGN charging path with external 47 nF to SW1."
+    ],
+    [
+      "BST2",
+      "C204",
+      "1",
+      "TI BQ25798 bootstrap circuit: internal REGN charging path with external 47 nF to SW2."
+    ],
+    [
+      "PV_FUSED",
+      "F1101",
+      "2",
+      "P126 through disconnect and adjacent PV fuse."
+    ],
+    [
+      "PMID",
+      "U201",
+      "29",
+      "BQ25798 regulated midpoint after input current-sense/internal pass path, decoupled locally."
+    ],
+    [
+      "BST",
+      "D401",
+      "1",
+      "Charge from DRVCC through D401 to BST, local bootstrap capacitor returns to RES_SW."
+    ],
+    [
+      "CBUCK_PRE",
+      "Q401",
+      "5",
+      "Ideal-diode MOSFET drain; SYS_COMPUTE can cold-bias charger through the body diode."
+    ],
+    [
+      "SYS_COMPUTE",
+      "F1103",
+      "2",
+      "Protected charger SYS through dedicated 3 A branch fuse."
+    ],
+    [
+      "BANK_BUS",
+      "R301",
+      "4",
+      "Stack lead after F301 and common terminal shunt; charge branch and backup mux share this terminal."
+    ],
+    [
+      "SYS_LOGIC",
+      "F701",
+      "2",
+      "Charger SYS through 2 A logic fuse."
+    ],
+    [
+      "5V_SHUNTED",
+      "R801",
+      "4",
+      "5V_HELD through four-terminal compute current shunt."
+    ],
+    [
+      "ESC_BAT_PLUS",
+      "SW701",
+      "12",
+      "PACK_P through drive fuse and closed maintained physical energy pole."
+    ],
+    [
+      "PACK_P",
+      "Q102",
+      "1",
+      "Shared battery after fuse and both BMS high-side safety switches; solar charging otherwise physically inhibited."
+    ]
+  ],
+  "common_output_pads": {
+    "U601": [
+      "1",
+      "8"
+    ],
+    "U602": [
+      "7",
+      "8"
+    ]
+  },
+  "checks_for_stage045": [
+    "Force an individual HOT or COLD wire open with GPI telemetry still valid; each receiver must inhibit.",
+    "Remove remote TMP390 bias or unplug entire sensor: near-sensor pulls disappear, near-controller low defaults must inhibit. A ground-open fault with bias intact is separately unresolved.",
+    "Exhaust aged bank under 6 W until independent converter EN cutoff, keeping the real 9.9405 s deadline. Exercise threshold tolerance, ripple, rebound and recovered SYS while GPIO10 is held high.",
+    "Model BQ watchdog reset to 1 A while GPIO charge permit stays high and JP201 is physically open. Keep unqualified charging impossible; no jumper fitting assumed.",
+    "Test Pi data OE withdrawal, active-low shutdown, fresh low-to-high BCM26 complete after pending, stale levels, lost held supply and actuator independence. Preserve missing/stale completion and unclean cutoff outcomes.",
+    "Open XT60 with midpoint lead connected; only cell midpoint at J1105.2 remains and neither full-current rail has a balance bypass. Test Q103 body-diode orientation, both main MOSFET reverse blocking and commanded enhancement.",
+    "Unplug every signal branch and remove their grounds; verify dedicated main and bank return current paths and voltage drops independently. Model regulator/ESC/Pi/backfeed exposure for prohibited USB mixes and isolated service configurations.",
+    "Charge the released stop loop 24 \u00d7 [Vpack\u00b2/4700 + Vpack\u00b2/(10000+100000) + 3.3\u00b2/10000 (R722) + 3.3\u00b2/10000 (R703)] Wh/day, or 0.244\u20130.428 before rail losses. Only use increment 0.218\u20130.402 with a baseline that already includes R703. Preserve the failed former contact case and unsupported autonomous Gens charging."
+  ],
+  "reviewed_erc_pairs": [
+    {
+      "variant_scope": [
+        "harness",
+        "carrier"
+      ],
+      "rule": "pin_to_pin",
+      "reference": "U201",
+      "pin": "10",
+      "net": "GND",
+      "source_anchor": [
+        "R109",
+        "4"
+      ],
+      "severity": "error",
+      "source": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+      "basis": "TI BQ25798 SLUSDV2C Table 5-1 and Section 7.3.5.3, Fig 7-3/Table 7-6. Only port 1 has input FETs; VAC2 ties to VBUS and unused ACDRV2 directly to GND. POR locks its driver off. Ground power flag marks the actual return through R109 and does not supply an independent drive signal."
+    },
+    {
+      "variant_scope": [
+        "harness",
+        "carrier"
+      ],
+      "rule": "pin_to_pin",
+      "reference": "U201",
+      "pin": "22",
+      "net": "PACK_P",
+      "source_anchor": [
+        "Q102",
+        "1"
+      ],
+      "severity": "warning",
+      "source": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+      "basis": "TI BQ25798 SLUSDV2C Table 5-1, BAT 22 and 23, common battery charging power connection to pack positive. Battery charge and discharge can traverse this port; KiCad bidirectional pin vs one power-source flag represents the two directions. Both pins must remain at the protected positive terminal. JP201 open keeps physical charging inhibited."
+    },
+    {
+      "variant_scope": [
+        "harness",
+        "carrier"
+      ],
+      "rule": "pin_to_pin",
+      "reference": "U201",
+      "pin": "23",
+      "net": "PACK_P",
+      "source_anchor": [
+        "Q102",
+        "1"
+      ],
+      "severity": "warning",
+      "source": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+      "basis": "TI BQ25798 SLUSDV2C Table 5-1, BAT 22 and 23, common battery charging power connection to pack positive. Battery charge and discharge can traverse this port; KiCad bidirectional pin vs one power-source flag represents the two directions. Both pins must remain at the protected positive terminal. JP201 open keeps physical charging inhibited."
+    }
+  ],
+  "review_parent": "Run 03 passed its native self-consistency checks but was rejected by an independent physical-circuit and interface review. Revised candidate retains all 170 functional conductor obligations.",
+  "review_source_downloads": [
+    {
+      "local_cache": "esp-dev-rev11.pdf",
+      "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+      "sha256": "f116b5d9f1fdce126e9a63d8450388eb11295d8322d831502fbc9729442b72e4"
+    },
+    {
+      "local_cache": "mb-g2.pdf",
+      "url": "https://cdn.shopify.com/s/files/1/0279/0034/6416/files/MB100-G2_Instruction_Manual.pdf?v=1777273600",
+      "sha256": "bfa4ea09aa969fbc7e7019af94ee51b050b80b394450871c0782485c9e06e105"
+    }
+  ],
+  "operating_limit_register": {
+    "input": "configs/interconnect/operating-envelopes.json",
+    "scope": "Require an explicitly reviewed exact cut/mate endpoint pair, net, and context, plus an explicit named envelope for each physical context/net. Require each functional interface/conductor to match its ordered physical pin and net sequence and a named envelope for each segment net. No net-wide fallback authorizes a physical or functional role.",
+    "bank_temperature": "At 0 C, 5 V \u00d7 27.28/(10+27.28) = 3.659 V nominal unloaded. With TH301 open, GPI approaches INTVCC before finite ADC input loading. 5.5 V is explicit +10% engineering conductor headroom around the LTC3350 5 V nominal LDO, not a guaranteed regulator maximum. ADC allowable measurement range is a separate constraint: unbuffered 0\u20135 V, buffered 0\u20133.5 V (ADI Rev D p6). Cold and open cases can exceed buffered range. Qualify ADC configuration, sensor calibration and open detection before reporting a valid temperature.",
+    "solar_enable": "R208 10k from REGN to active-low CE holds U201.13 high with JP201 open. TI quotes a REGN maximum of 5.2 V at VBUS=15 V. Charge stays inhibited; check actual bias at candidate PV operating points.",
+    "shunt": "J1104.- to R109.1/R109.4 is in the 10 A force loop. R109.2 and .3 lead to separate R110/R111 100 ohm filters and SRP/SRN. 2 milliohm \u00d7 10 A = 20 mV shunt differential nominal. Engineering Kelvin wiring bounds are 50 mV magnitude relative to the local shunt return and 1 mA signal allocation. Faults/transients remain unmeasured.",
+    "functional_current": "current_limit_a is the minimum application allocation across the listed functional branch roles. application_envelopes names the role for each segment net, and physical_current_allocations_a separately reports the budget of each real downstream/shared cut or mated pair on that route. Empty physical allocations mean only local traces or internal component paths are involved.",
+    "key_pickups": "LTC3350 ICAP/VCAP 5.4V / 1mA instrumentation. ADI Rev D gives ICAP 30\u00b5A typical in the specified 32mV step-down condition. BQ gauge upper/reference are 8.4V / 100mA engineering allowances for supply/sense, balancing and programming. TI lists 250\u00b5A typical NORMAL with CHG/DSG on without flash writes. 100mA is a study allocation, not a guaranteed bound, including for transients or charge pump. Balancing excursions and cold/inrush not qualified. R107 100\u03a9, 1% gives 45mA midpoint allocation. Main pack force remains 10A, reserve discharge 5A, charging 0.30A.",
+    "additional_audit": "R109 Kelvin 50mV/1mA, R301 5.4V/15mA, R801 5.25V/15mA. CAPFB divider input 25\u00b5A, Pi supervisor divider 10\u00b5A, AON supervisor 1mA. Keep LTC3350 cell balancing taps separate from simple ADC paths. Q501 source SYS_COMPUTE and drain PFI_FEED supply the PFI divider; Q401 is on the charger board. Check individual MPN/package, pulse behavior and loading at bench."
+  }
+}

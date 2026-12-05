@@ -1,0 +1,62 @@
+{
+  "reviewed_utc": "2026-12-05T01:42:51.783404+00:00",
+  "source_run": "../run-03/manifest.json",
+  "tool": "Poppler pdftoppm 26.11.0; Pillow 13.0.0 contact sheets",
+  "generated_from": "KiCad 10.0.8 vector PDF exports",
+  "review_scope": "All 36 native pages rasterized and visually inspected in page order. Exact MPN, label direction, NC and source-marker detail inspected at enlarged scale on the solar sheet; solder-land numbering and cavity labels enlarged on the final carrier sheet. No page clipping observed. Connectivity was checked independently from native XML. Contact sheets are review images; the stage publication screenshot is separately captured by the integration owner.",
+  "render_commands": [
+    "pdftoppm -png -scale-to 1050 results/interconnect-schematic/run-03/VARIANT/schematic.pdf TMP/page",
+    "pdftoppm -f 3 -l 3 -scale-to 6000 -x 550 -y 205 -W 970 -H 850 -png -singlefile results/interconnect-schematic/run-03/harness/schematic.pdf TMP/solar-detail",
+    "pdftoppm -f 18 -l 18 -scale-to 3800 -x 1560 -y 1070 -W 680 -H 795 -png -singlefile results/interconnect-schematic/run-03/carrier/schematic.pdf TMP/carrier-lands-detail"
+  ],
+  "pdf_sha256": {
+    "harness": "45c2cc1bd32ed9fa00921223bfa442c69679e08c142b87ab7eb06920b95ee49c",
+    "carrier": "9f28d5810758c44af76c90ca7547b844b38ec41892bb9edce21acc3c6a9c6a12"
+  },
+  "raster_sha256": {
+    "harness/page-01.png": "995a8dcfda1a60bb129ee7fd894f3ff042dc5e7903cf730c93affd27a9fab861",
+    "harness/page-02.png": "163c6cb91ca3e32ae3a98dec961b605130a6a7740de27f1db23887141432292b",
+    "harness/page-03.png": "84dc4ec842dc9b731fef4927536857071f8b929fa84b0c495e70e2b2bd180d6c",
+    "harness/page-04.png": "22813e44cae0878b317ecb04eff96081276f0c417bceba0b80371654a8413e70",
+    "harness/page-05.png": "c53351a933387c0d61eff6589a67ad877fdebb5f30077555ab2bdad9214fc401",
+    "harness/page-06.png": "d3bdf059907d4b58c03ebb3e2211cf1ebd1df20cafa0cd7135c95f143117d4ac",
+    "harness/page-07.png": "cddcfbbf019351b66f77e23af56d1895187000d0878b9de676bd25f8569051a6",
+    "harness/page-08.png": "e13261b439390a3a565f99ef5e6746150007941e8456f8a3cf04758af267cba0",
+    "harness/page-09.png": "87a87dac5e52c92a7bb576a68516d8ac784f128422caedd1f577139efc51ddcd",
+    "harness/page-10.png": "0b48ad3f4b4427f58605d9c23ca630d42f4560ae3c6facc938b0a287dbe5705c",
+    "harness/page-11.png": "0c20cca1a0df1e3f4d45858cb75d3f7ca64d7c3ddf8ba01535999136347bd25f",
+    "harness/page-12.png": "cbfbb4792aa6930fb9ee31c2985193597880b135c07f59543d2f181d084ed3e0",
+    "harness/page-13.png": "8b7475793047e5e2bc540e2f1c3720e8824bf2b752145f9c669bd06c9787e0f2",
+    "harness/page-14.png": "b5e4af58cf1b2618b99ef9e3a4ca520e1ea5118e21291d91d2064b5b7a29e005",
+    "harness/page-15.png": "88edd744edab21a7df42809731f43fdee44b58637ddac442014e8e63aa952fda",
+    "harness/page-16.png": "a49ed2f2d259223907dff6eefc39563e37f7cf4d61b0e80cc7ff6e35f02eb412",
+    "harness/page-17.png": "1e27b8e674f1cb55fed633b5a918061aceaeb3970014d77a75aae4979fb9690d",
+    "harness/page-18.png": "e111ca557f6b97bdb5062e231af8f915be1c6ab733e789c4eecc2689907a6fac",
+    "carrier/page-01.png": "fc861e6082e57528215f6564013ddb97b7fe318a7182048d9d6eddb2a78af782",
+    "carrier/page-02.png": "163c6cb91ca3e32ae3a98dec961b605130a6a7740de27f1db23887141432292b",
+    "carrier/page-03.png": "84dc4ec842dc9b731fef4927536857071f8b929fa84b0c495e70e2b2bd180d6c",
+    "carrier/page-04.png": "22813e44cae0878b317ecb04eff96081276f0c417bceba0b80371654a8413e70",
+    "carrier/page-05.png": "c53351a933387c0d61eff6589a67ad877fdebb5f30077555ab2bdad9214fc401",
+    "carrier/page-06.png": "d3bdf059907d4b58c03ebb3e2211cf1ebd1df20cafa0cd7135c95f143117d4ac",
+    "carrier/page-07.png": "cddcfbbf019351b66f77e23af56d1895187000d0878b9de676bd25f8569051a6",
+    "carrier/page-08.png": "e13261b439390a3a565f99ef5e6746150007941e8456f8a3cf04758af267cba0",
+    "carrier/page-09.png": "87a87dac5e52c92a7bb576a68516d8ac784f128422caedd1f577139efc51ddcd",
+    "carrier/page-10.png": "0b48ad3f4b4427f58605d9c23ca630d42f4560ae3c6facc938b0a287dbe5705c",
+    "carrier/page-11.png": "0c20cca1a0df1e3f4d45858cb75d3f7ca64d7c3ddf8ba01535999136347bd25f",
+    "carrier/page-12.png": "cbfbb4792aa6930fb9ee31c2985193597880b135c07f59543d2f181d084ed3e0",
+    "carrier/page-13.png": "8b7475793047e5e2bc540e2f1c3720e8824bf2b752145f9c669bd06c9787e0f2",
+    "carrier/page-14.png": "b5e4af58cf1b2618b99ef9e3a4ca520e1ea5118e21291d91d2064b5b7a29e005",
+    "carrier/page-15.png": "88edd744edab21a7df42809731f43fdee44b58637ddac442014e8e63aa952fda",
+    "carrier/page-16.png": "a49ed2f2d259223907dff6eefc39563e37f7cf4d61b0e80cc7ff6e35f02eb412",
+    "carrier/page-17.png": "1e27b8e674f1cb55fed633b5a918061aceaeb3970014d77a75aae4979fb9690d",
+    "carrier/page-18.png": "094753742e34ab0f443f5dae2c0b93dab6775d80cc39d295a9820691f26d61e1"
+  },
+  "retained_preview_sha256": {
+    "carrier-lands-detail.png": "bc8d149b41d92ae5cd93e18b9590aa6be49765e5b01bc10d811f8493056585d4",
+    "carrier-run03-contact-0.png": "f531e105737370d9df6e3fdc25116796ca0c4348b6dc7fa575e7b99b11c266fb",
+    "carrier-run03-contact-1.png": "7063332acfd6e0f78b9d09d1090acdaad9515f391ecb8ea5369e3cead2223706",
+    "harness-run03-contact-0.png": "50cc323a23529d743fde0450a4ab3a81f6b56dc19b790fd9995a03a2dece2b47",
+    "harness-run03-contact-1.png": "f9ddc446fab3e664646920a736af3c46f9c239233e84b9f85b6e1cc7a2762808",
+    "solar-detail.png": "eca0ce0bf7afe0d39ba020eb1d2f1aae1d55a66671e70cfcc277e154ccf716ae"
+  }
+}
