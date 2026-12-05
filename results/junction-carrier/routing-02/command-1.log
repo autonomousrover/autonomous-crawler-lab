@@ -1,0 +1,33 @@
+2026-12-04 21:58:07.965 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-04 21:58:07.967 INFO   Hardware: 10 CPU cores, 13107 MB RAM
+2026-12-04 21:58:07.968 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-04 21:58:07.968 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-04 21:58:08.237 INFO   [1792D3\E9C45D] Loading board file 'junction.dsn'...
+2026-12-04 21:58:08.248 INFO   [1792D3\E9C45D] Job '1792D3\E9C45D' started at 2026-12-05T03:58:08.248949Z.
+2026-12-04 21:58:08.259 INFO   [1792D3\E9C45D] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-04 21:58:08.260 INFO   [1792D3\E9C45D] Fanout stage is enabled but skipped because the board has no SMD pins.
+2026-12-04 21:58:08.261 INFO   [1792D3\E9C45D] Auto-routing stage started on board '4626f9aa0534b7d47f5ebe233e743b09' with baseline score 0.00 for 55 unrouted items.
+2026-12-04 21:58:08.733 INFO   [1792D3\E9C45D] Auto-routing pass #1 on board '4626f9aa0534b7d47f5ebe233e743b09' was completed in 0.47 seconds with score 854.55 (6 unrouted and 0 violations).
+2026-12-04 21:58:08.922 INFO   [1792D3\E9C45D] Auto-routing pass #2 on board '708045b162b4f8cc6c121865596cb9c2' was completed in 0.19 seconds with score 951.52 (2 unrouted and 0 violations).
+2026-12-04 21:58:08.971 INFO   [1792D3\E9C45D] Auto-routing pass #3 on board '2dba5fb7482da6b1b87a9df5709a6aac' was completed in 0.05 seconds with score 975.76 (1 unrouted and 0 violations).
+2026-12-04 21:58:09.016 INFO   [1792D3\E9C45D] Auto-routing pass #4 on board 'e8e64fd48bd2f097d8d202c4a1eccafc' was completed in 0.04 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-04 21:58:09.020 INFO   [1792D3\E9C45D] Auto-routing pass #5 on board '1b938fa5a973653bea1451ac744f3cbe' was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-04 21:58:09.023 INFO   [1792D3\E9C45D] Auto-routing stage completed: started with 55 unrouted nets, completed in 0.76 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 0.0 MB peak heap usage.
+2026-12-04 21:58:09.026 INFO   [1792D3\E9C45D] Optimization stage started on board '1b938fa5a973653bea1451ac744f3cbe'. Baseline router score: 1000.00, optimizer score: 269.68, incomplete connections: 0, clearance violations: 0.
+2026-12-04 21:58:09.964 INFO   [1792D3\E9C45D] Optimizer pass #1 on board '4dfb1aaea8f9b478d89df60b9308c2ff' was completed in 0.93 seconds with the score of 296.64 (0 unrouted and 0 violations).
+2026-12-04 21:58:09.966 INFO   [1792D3\E9C45D] Optimizer pass #1: optimizer score 269.68 -> 296.64 (IMPROVED, 9.9971%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-04 21:58:10.848 INFO   [1792D3\E9C45D] Optimizer pass #2 on board 'd17b8a26def1b7877df95ce65a131aba' was completed in 0.88 seconds with the score of 306.04 (0 unrouted and 0 violations).
+2026-12-04 21:58:10.850 INFO   [1792D3\E9C45D] Optimizer pass #2: optimizer score 296.64 -> 306.04 (IMPROVED, 3.1682%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-04 21:58:11.916 INFO   [1792D3\E9C45D] Optimizer pass #3 on board 'c42a977d11835da72b950c6456f263d9' was completed in 1.06 seconds with the score of 322.08 (0 unrouted and 0 violations).
+2026-12-04 21:58:11.921 INFO   [1792D3\E9C45D] Optimizer pass #3: optimizer score 306.04 -> 322.08 (IMPROVED, 5.2420%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-04 21:58:13.036 INFO   [1792D3\E9C45D] Optimizer pass #4 on board 'b9918a0829d627c8cf1daaeb626b664c' was completed in 1.11 seconds with the score of 318.52 (0 unrouted and 0 violations).
+2026-12-04 21:58:13.036 INFO   [1792D3\E9C45D] Optimizer pass #4 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 322.08, incomplete connections: 0, clearance violations: 0).
+2026-12-04 21:58:13.039 INFO   [1792D3\E9C45D] Optimizer pass #4: optimizer score 322.08 -> 318.52 (REGRESSED, -1.1040%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-04 21:58:14.542 INFO   [1792D3\E9C45D] Optimizer pass #5 on board 'a93aef86b7326bb7b6c42fab8109e479' was completed in 1.50 seconds with the score of 325.56 (0 unrouted and 0 violations).
+2026-12-04 21:58:14.545 INFO   [1792D3\E9C45D] Optimizer pass #5: optimizer score 322.08 -> 325.56 (IMPROVED, 1.0802%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-04 21:58:14.545 INFO   [1792D3\E9C45D] Stopping optimizer because the improvement in this pass (1.0802%) is below the threshold (2.50%).
+2026-12-04 21:58:14.656 INFO   [1792D3\E9C45D] Step slide: 16 of 459 tried moves kept in 4 passes, trace length 1685.32 -> 1682.68 mm, bends 210 -> 207, vias 7 -> 7, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.11 seconds using 0.11 CPU seconds.
+2026-12-04 21:58:14.658 INFO   [1792D3\E9C45D] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 269.68, final router score: 1000.00, final optimizer score: 335.19, completed in 5.63 seconds, using 5.63 total CPU seconds, 11.79 GB total allocated, and 142.6 MB peak heap usage.
+2026-12-04 21:58:14.659 INFO   [1792D3\E9C45D] Job '1792D3\E9C45D' finished with state: COMPLETED (elapsed: 6.41 seconds, finished at UTC: 2026-12-05T03:58:14.659197Z).
+2026-12-04 21:58:14.668 INFO   Saving output file '/private/tmp/afton72-lab/results/junction-carrier/routing-02/junction.ses' (SES)...
+2026-12-04 21:58:14.668 INFO   Successfully saved output file '/private/tmp/afton72-lab/results/junction-carrier/routing-02/junction.ses' (16881 bytes).

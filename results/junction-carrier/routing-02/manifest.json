@@ -1,0 +1,63 @@
+{
+  "producer": "efb211682f006fa77325c60e67d1cb9eb57cc189",
+  "start": "2026-12-05T03:58:05.820152+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "router_sha256": "d613acc18d9d3a2e1a0807362f24fb25eb4a6c334150f990038bb21450c5f4f0",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "-w",
+        "/work",
+        "rover-kicad-tools",
+        "python3",
+        "-m",
+        "experiments.interconnect_carrier_native",
+        "make",
+        "results/junction-carrier/routing-02"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/private/tmp/afton72-lab/.tools/freerouting/freerouting-cli",
+        "--user_data_path=/private/tmp/afton72-lab/.tools/freerouting/state",
+        "-de",
+        "/private/tmp/afton72-lab/results/junction-carrier/routing-02/junction.dsn",
+        "-do",
+        "/private/tmp/afton72-lab/results/junction-carrier/routing-02/junction.ses",
+        "-mt",
+        "1",
+        "-mp",
+        "40"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "-w",
+        "/work",
+        "rover-kicad-tools",
+        "python3",
+        "-m",
+        "experiments.interconnect_carrier_native",
+        "import",
+        "results/junction-carrier/routing-02"
+      ],
+      "returncode": 0
+    }
+  ],
+  "board_sha256": "ef750f530bd4b935fe2b707da29a11002090e7da3d23b73bebb9e8b5aa357441",
+  "end": "2026-12-05T03:58:15.145238+00:00",
+  "files": {
+    "command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command-1.log": "262a9cbfb1d2d1428a0b8a2bac8e59d6571503c04fef06b7942828fcb6f55183",
+    "junction.ses": "26c28d357ef5a617f1228c8db024157f494b4f11c8a213f5fb6e2f9be558844d",
+    "unrouted.kicad_pcb": "a7d99ca182b422f74a572b5c8857b89dedf565e8aab7335e402719e3a355ba0c",
+    "junction.dsn": "934f6ae50b816b7513b5ce7f8b29fe824fc41a81132ed90afbcb7c66eca9766f"
+  }
+}
