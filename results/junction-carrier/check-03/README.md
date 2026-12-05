@@ -1,0 +1,1 @@
+KiCad 10.0.8 checked board/protocol 39905ad. DRC/parity and connectivity remained clean after adding explicit stackup. pcbnew inspect raised TypeError before file creation because GetBoardPolygonOutlines needed its explicit infer-outline flag. The corrected inspector rejects an inferred outline.

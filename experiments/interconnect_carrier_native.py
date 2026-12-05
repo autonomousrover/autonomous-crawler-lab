@@ -112,7 +112,7 @@ def make(out):
 
 def inspect(board):
     outline=k.SHAPE_POLY_SET()
-    if not board.GetBoardPolygonOutlines(outline):
+    if not board.GetBoardPolygonOutlines(outline,False):
         raise ValueError('no closed native outline')
     bbox=outline.BBox()
     widths=set()

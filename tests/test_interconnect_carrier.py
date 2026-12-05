@@ -74,3 +74,39 @@ def test_board_manufacturing_lots_use_actual_dimensions():
     assert actual['OSH Park']['outlay_usd']==round(2*5*94*66/25.4**2,2)
     assert actual['JLCPCB']['purchased']==5
     assert not fabricators(m,[101,66],1)['PCBWay']['dimensions_eligible']
+
+
+def test_raw_pack_thermistor_stays_an_external_complete_pair_in_both_boms():
+    from experiments.interconnect_study import source_model
+    model=source_model()
+    for variant in ['harness','carrier']:
+        components={p['reference']:p for p in model['components'] if variant in p['variants']}
+        for ref,mpn,quantity in [('J1539','0430250400',1),('J1540','0430200400',1),
+                                 ('CR1526','0430300007',2),('CR1527','0430310007',2)]:
+            assert (components[ref]['mpn'],components[ref]['quantity'])==(mpn,quantity)
+        assert components['J1540']['pins']['2']['net']=='CELL_N'
+        assert 'J1541' not in components
+
+
+def test_board_mass_responds_to_copper_and_holes():
+    from experiments.interconnect_study import board_mass
+    base=dict(dimensions_mm=[94,66],drill_area_mm2=200,plated_perimeter_mm=310,copper_area_mm2=[380,490])
+    before=board_mass(base)['nominal']
+    assert board_mass(dict(base,copper_area_mm2=[580,490]))['nominal']>before
+    assert board_mass(dict(base,drill_area_mm2=250))['nominal']<before
+
+
+def test_full_fleet_buys_two_three_board_lots_but_installs_one_junction_per_rover():
+    from experiments.interconnect_study import final_inputs,battery_swap,FAB
+    from experiments.interconnect_economics import variant_report
+    board=dict(dimensions_mm=[94,66],drill_area_mm2=193,plated_perimeter_mm=319,copper_area_mm2=[381,489])
+    m,market,coverage=final_inputs(board)
+    report=variant_report(m,market,'carrier',5)
+    assert coverage['required_assembly_count']==25 and coverage['required_interface_count']==89
+    assert report['procurement']['items'][FAB]['purchased_quantity']==6
+    assert report['installed_mass']['items']['MECH15']['installed_quantity']==1
+    assert report['tooling']['items']['0640160201']['purchased_quantity']==1
+    assert report['installed_mass']['items']['MECH2']['installed_mass_g']['nominal']==373.7307
+    swap=battery_swap(report,5)
+    assert swap['avoided_purchase_usd']==111.95
+    assert swap['mass_replacement_g']['nominal']==round(report['installed_mass']['total_g']['nominal']-107+60,3)
