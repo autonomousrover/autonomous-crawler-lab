@@ -1,0 +1,17 @@
+045 pack-reverse-off | explicit engineering equivalents; see protocol
+Vin src 0 -7.4
+Vmeas src a 0
+Rload out 0 1000
+.model body D(Is=1n N=1.4 Rs=.02)
+Dchg a drain body
+Ddsg out drain body
+Rch a drain 1e11
+Rds out drain 1e11
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1m 80m 0 0.1m uic
+wrdata trace.dat v(out) i(Vmeas)
+quit
+.endc
+.end

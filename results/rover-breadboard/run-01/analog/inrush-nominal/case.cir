@@ -1,0 +1,16 @@
+045 inrush-nominal | explicit engineering equivalents; see protocol
+Vheld src 0 4.984000000000001
+Vmeasure src input 0
+Bramp target 0 V=min(4.984000000000001,max(0,(time-.001)*243.9024390243903))
+Bswitch input out I=min(3.0309090909090908,max(0,v(target,out)/.04))
+Cload out 0 0.000492
+Rwork out 0 10
+Rbleed out 0 1000.0
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1m 80m 0 0.1m uic
+wrdata trace.dat v(out) i(Vmeasure) v(target)
+quit
+.endc
+.end

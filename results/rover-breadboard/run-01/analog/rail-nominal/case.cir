@@ -1,0 +1,20 @@
+045 rail-nominal | explicit engineering equivalents; see protocol
+Vpack raw 0 7.4
+Rpack raw sys 0.07
+Istep sys 0 PULSE(.25 1.5 10m 10u 10u 100m 200m)
+Baon aon 0 V=max(0,min(5,v(sys)-0.65))
+Bheld held 0 V=(v(sys)>4.0249999999999995) ? 4.984000000000001 : 0
+Rreg held ef 0.035
+Rswitch ef jack 0.058300000000000005
+Rload jack ret 4.15
+Rreturn ret 0 .025
+Blogic logic 0 V=max(0,min(3.3,v(aon)-.4))
+Bjack rail 0 V=v(jack,ret)
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1m 80m 0 0.1m uic
+wrdata trace.dat v(sys) v(rail) v(logic) v(held)
+quit
+.endc
+.end
