@@ -1,0 +1,873 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "observed_at": "2026-12-04T23:51:41Z",
+  "evidence_boundary": "Public listings and indexed excerpts, with no checkout quote or stock reservation. A displayed quantity is a pricing floor. Package multiples are procurement model inputs, with verification status recorded separately.",
+  "source_snapshots": [
+    {
+      "path": "research/sources/interconnect-2026-12-04/connector-price-observations.json",
+      "sha256": "75cd9bec688e258fa949400bfaea76e6a7c0b396209134efebca9f2e6511bb08"
+    },
+    {
+      "path": "research/sources/interconnect-2026-12-04/manufacturer-connector-masses.json",
+      "sha256": "bd6455f31008b7069404fe3f7cb92682a215fa0e87fc933d3db30a108d8e771f"
+    },
+    {
+      "path": "research/sources/interconnect-2026-12-04/preliminary-findings.md",
+      "sha256": "58c02dd567a0f0fb8e008bfec7ef87ad8aeb95d664aa741e4864cd9e427d9316"
+    },
+    {
+      "path": "research/sources/interconnect-2026-12-04/quantity-and-mass-comparison.md",
+      "sha256": "88610c21a2a778f34a13a699167fe203a69019cf983c945440f38629c756c737"
+    }
+  ],
+  "items": {
+    "0430250400": {
+      "mpn": "0430250400",
+      "description": "Micro-Fit3.0 four-position receptacle housing; contacts separate",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430250400/252497?s=N4IgTCBcDaIMwgLoF8g",
+      "cache_evidence": {
+        "file": "price-source-validation.txt",
+        "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+        "index_age_at_retrieval": "2 weeks ago"
+      },
+      "stock_observed": 234818,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1784-ND",
+      "prices": {
+        "1": 0.42,
+        "10": 0.357,
+        "25": 0.3348,
+        "50": 0.319,
+        "100": 0.3037,
+        "250": 0.28464,
+        "500": 0.27102,
+        "1000": 0.25807,
+        "2500": 0.2419
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "source_note": "Newer search-index observation differs slightly from older quantity breaks; quantity-one/five examples are unaffected. Raw older listing is retained.",
+      "mass_g": {
+        "low": 0.422,
+        "nominal": 0.422,
+        "high": 0.422,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430250400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "component-mass-source-search.txt",
+          "sha256": "961a6158b9ed2d9edb0acf3234da2bd6b7f79234a5ef0f52f01b3d9d38a8b886"
+        }
+      },
+      "earlier_observations": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/molex/0430250400/252497?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLKAJgAYAWNATioF8Gg",
+          "cache_evidence": {
+            "file": "price-source-validation.txt",
+            "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 174508,
+          "lifecycle_observed": "active",
+          "seller_sku": null,
+          "prices": {
+            "1": 0.42,
+            "10": 0.356,
+            "25": 0.3332,
+            "50": 0.3174,
+            "100": 0.3021,
+            "250": 0.2832,
+            "500": 0.26966,
+            "1000": 0.25677,
+            "2500": 0.24068
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1
+        },
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/molex/0430250400/252497?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJRAVgDYAWaxRAXwaA",
+          "cache_evidence": {
+            "file": "price-source-validation.txt",
+            "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 145427,
+          "lifecycle_observed": "active",
+          "seller_sku": null,
+          "prices": {
+            "1": 0.42,
+            "10": 0.356,
+            "25": 0.3332,
+            "50": 0.3174,
+            "100": 0.3021,
+            "250": 0.2832,
+            "500": 0.26966,
+            "1000": 0.25677,
+            "2500": 0.24068
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1
+        }
+      ]
+    },
+    "0430200400": {
+      "mpn": "0430200400",
+      "description": "Micro-Fit3.0 four-position plug housing; contacts separate",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430200400/252491?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJABgFYAmRMMATgF9Gg",
+      "cache_evidence": {
+        "file": "digikey-contacts-search.txt",
+        "sha256": "6ed5de904699089c354180066579577996998a49c2250f4bd004c4fa2350a35f",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 33038,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1778-ND",
+      "prices": {
+        "1": 0.68,
+        "10": 0.575,
+        "25": 0.5392,
+        "50": 0.5134,
+        "100": 0.4888,
+        "250": 0.45812,
+        "500": 0.43622,
+        "1000": 0.41538,
+        "2500": 0.38937
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 0.738,
+        "nominal": 0.738,
+        "high": 0.738,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430200400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "component-mass-source-search.txt",
+          "sha256": "961a6158b9ed2d9edb0acf3234da2bd6b7f79234a5ef0f52f01b3d9d38a8b886"
+        }
+      }
+    },
+    "0430300007": {
+      "mpn": "0430300007",
+      "description": "Micro-Fit3.0 loose female contact20\u201324AWG",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430300007/252479?s=N4Ig7CBcoIYE5QIwA5ECYA0IYBcoBYsAHASygFZlkA2ATnQF8Gg",
+      "cache_evidence": {
+        "file": "price-source-validation.txt",
+        "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+        "index_age_at_retrieval": "2 weeks ago"
+      },
+      "stock_observed": 560244,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1837-ND",
+      "prices": {
+        "1": 0.2,
+        "10": 0.171,
+        "25": 0.1608,
+        "50": 0.153,
+        "100": 0.1456,
+        "250": 0.13648,
+        "500": 0.12994,
+        "1000": 0.12373,
+        "2500": 0.11597
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 0.061,
+        "nominal": 0.061,
+        "high": 0.061,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430300007",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "contact-and-large-connector-masses.txt",
+          "sha256": "4df5103c23b7e110ad4b14913d93ef9c66bcf4cb9257142a1b1bffc4a18bb034"
+        }
+      },
+      "earlier_observations": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/molex/0430300007/252479?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJRANkQBYKBOAX3qA",
+          "cache_evidence": {
+            "file": "price-source-validation.txt",
+            "sha256": "b7e0d89807c3d6c3d9d4af5345845a673d1cf01c4987ff4fd610fe9afaf1282b",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 334153,
+          "lifecycle_observed": "active",
+          "seller_sku": "WM1837-ND",
+          "prices": {
+            "1": 0.2,
+            "10": 0.171,
+            "25": 0.1608,
+            "50": 0.153,
+            "100": 0.1456,
+            "250": 0.13648,
+            "500": 0.12994,
+            "1000": 0.12373,
+            "2500": 0.11597
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1
+        }
+      ]
+    },
+    "0430310007": {
+      "mpn": "0430310007",
+      "description": "Micro-Fit3.0 loose male contact20\u201324AWG; DigiKey WM1841-ND",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430310007/252483",
+      "cache_evidence": {
+        "file": "quantity-breaks-and-battery-interface.txt",
+        "sha256": "eb4169c4c864c29e0295a0cc1acf736ed897e551b391e3c1a2d1a6cbb749b10d",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 237606,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1841-ND",
+      "prices": {
+        "1": 0.23,
+        "10": 0.194,
+        "25": 0.1816,
+        "50": 0.173,
+        "100": 0.1647,
+        "250": 0.15432,
+        "500": 0.14694,
+        "1000": 0.13992,
+        "2500": 0.13115
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 0.061,
+        "nominal": 0.061,
+        "high": 0.061,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430310007",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "contact-and-large-connector-masses.txt",
+          "sha256": "4df5103c23b7e110ad4b14913d93ef9c66bcf4cb9257142a1b1bffc4a18bb034"
+        }
+      }
+    },
+    "0430450400": {
+      "mpn": "0430450400",
+      "description": "Micro-Fit3.0 four-position right-angle PCB header",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430450400/252527",
+      "cache_evidence": {
+        "file": "digikey-more-search.txt",
+        "sha256": "461da7ec36bc39320db0b698103079898ae9063f2d872a29376b94b67997d7ce",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 35642,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM1814-ND",
+      "prices": {
+        "1": 1.45,
+        "10": 1.232,
+        "100": 1.0465,
+        "500": 0.9341,
+        "2232": 0.84053,
+        "6696": 0.77788,
+        "11160": 0.75038
+      },
+      "package": "tray (distributor breaks down standard tray)",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 0.833,
+        "nominal": 0.833,
+        "high": 0.833,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430450400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "component-mass-source-search.txt",
+          "sha256": "961a6158b9ed2d9edb0acf3234da2bd6b7f79234a5ef0f52f01b3d9d38a8b886"
+        }
+      }
+    },
+    "0430252400": {
+      "mpn": "0430252400",
+      "description": "Micro-Fit3.0 twenty-four-position receptacle housing",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/filter/rectangular-connectors/rectangular-connector-housings/319?s=N4Ig7CBcoIYE5QIwA5ECYA0IYBcoGYsAHASygBZkAGVNAXzqA",
+      "cache_evidence": {
+        "file": "offshelf-and-large-connectors.txt",
+        "sha256": "1486e01aec89b9ab7d5f3a5c8f8263c9393bb6964d84c4891116c58c173909fa",
+        "index_age_at_retrieval": "3 weeks ago"
+      },
+      "stock_observed": 10233,
+      "lifecycle_observed": "active",
+      "seller_sku": null,
+      "prices": {
+        "1": 1.56
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 2.483,
+        "nominal": 2.483,
+        "high": 2.483,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430252400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "contact-and-large-connector-masses.txt",
+          "sha256": "4df5103c23b7e110ad4b14913d93ef9c66bcf4cb9257142a1b1bffc4a18bb034"
+        }
+      },
+      "earlier_observations": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/filter/rectangular-connectors/rectangular-connector-housings/24/319?s=N4IgjCBcoBw1oDGUBmBDANgZwKYBoQA3AOygBcAnAV3xAHsoBtcAVjAE4AmdkAXQIAOZKCADKlAJbEA5iAC%2BCoA",
+          "cache_evidence": {
+            "file": "offshelf-and-large-connectors.txt",
+            "sha256": "1486e01aec89b9ab7d5f3a5c8f8263c9393bb6964d84c4891116c58c173909fa",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 21429,
+          "lifecycle_observed": "active",
+          "seller_sku": null,
+          "prices": {
+            "1": 1.56
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1,
+          "source_note": "US tariff flagged; amount unquoted."
+        }
+      ]
+    },
+    "0430452400": {
+      "mpn": "0430452400",
+      "description": "Micro-Fit3.0 twenty-four-position PCB header",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0430452400/531428",
+      "cache_evidence": {
+        "file": "offshelf-and-large-connectors.txt",
+        "sha256": "1486e01aec89b9ab7d5f3a5c8f8263c9393bb6964d84c4891116c58c173909fa",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 1425,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM4728-ND",
+      "prices": {
+        "1": 6.79,
+        "10": 5.772,
+        "100": 4.9059,
+        "576": 4.33592,
+        "1152": 4.12918
+      },
+      "package": "tray (distributor breaks down standard tray)",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": {
+        "low": 3.643,
+        "nominal": 3.643,
+        "high": 3.643,
+        "source_kind": "manufacturer_specification",
+        "source": "https://www.molex.com/en-us/products/part-detail/430452400",
+        "observed_date": "2026-12-04",
+        "basis": "Published net mass per piece. Equal endpoints record the stated number because manufacturer tolerances and hardware measurements are unavailable.",
+        "cache_evidence": {
+          "file": "contact-and-large-connector-masses.txt",
+          "sha256": "4df5103c23b7e110ad4b14913d93ef9c66bcf4cb9257142a1b1bffc4a18bb034"
+        }
+      }
+    },
+    "XHP-4": {
+      "mpn": "XHP-4",
+      "description": "JST XH four-position housing",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-4/455-2267-ND/683353",
+      "cache_evidence": {
+        "file": "jst-and-tooling.txt",
+        "sha256": "46350ff32fbc6c1c0387ef9292148810ca18ef9f922674a60b345f9ec968e7ba",
+        "index_age_at_retrieval": "last month"
+      },
+      "stock_observed": 106980,
+      "lifecycle_observed": "active",
+      "seller_sku": null,
+      "prices": {
+        "1": 0.1,
+        "10": 0.065,
+        "25": 0.0612,
+        "50": 0.0584,
+        "100": 0.0555,
+        "250": 0.05204,
+        "500": 0.04954,
+        "1000": 0.04716,
+        "3000": 0.04364
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null
+    },
+    "B4B-XH-A": {
+      "mpn": "B4B-XH-A",
+      "description": "JST XH four-position board header",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/B4B-XH-A/1651047",
+      "cache_evidence": {
+        "file": "digikey-more-search.txt",
+        "sha256": "461da7ec36bc39320db0b698103079898ae9063f2d872a29376b94b67997d7ce",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 112324,
+      "lifecycle_observed": null,
+      "seller_sku": null,
+      "prices": {
+        "1": 0.17,
+        "10": 0.144,
+        "100": 0.1226,
+        "500": 0.10938,
+        "1000": 0.10415,
+        "5000": 0.09295,
+        "10000": 0.08852
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "source_note": "Lifecycle was not captured in the retained listing excerpt."
+    },
+    "SXH-001T-P0.6N": {
+      "mpn": "SXH-001T-P0.6N",
+      "description": "JST XH contact, observed cut-tape offer begins at100",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6N/7041446",
+      "cache_evidence": {
+        "file": "low-quantity-precrimp-leads.txt",
+        "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 430280,
+      "lifecycle_observed": "active",
+      "seller_sku": "455-4220CT-ND",
+      "prices": {
+        "100": 0.0579
+      },
+      "package": "cut tape",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 100,
+      "order_multiple": 1,
+      "mass_g": null,
+      "source_note": "100 pieces is the first displayed cut-tape price. The retained listing does not verify the minimum permitted order.",
+      "alternate_offers": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6N/7041446",
+          "cache_evidence": {
+            "file": "low-quantity-precrimp-leads.txt",
+            "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 430280,
+          "lifecycle_observed": "active",
+          "seller_sku": "455-4220TR-ND",
+          "prices": {
+            "5000": 0.03164,
+            "10000": 0.03013,
+            "15000": 0.02928,
+            "25000": 0.02824,
+            "35000": 0.02758,
+            "50000": 0.02689
+          },
+          "package": "tape and reel",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 5000,
+          "order_multiple": 5000,
+          "source_note": "The full-reel cost scenario assumes the displayed packaging uses 5000-piece increments. Ordering controls were not tested."
+        }
+      ]
+    },
+    "ASXHSXH22K152": {
+      "mpn": "ASXHSXH22K152",
+      "description": "JST double-ended precrimped lead22AWG152.4mm",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/6684931",
+      "cache_evidence": {
+        "file": "low-quantity-precrimp-leads.txt",
+        "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 11203,
+      "lifecycle_observed": "active",
+      "seller_sku": "455-3240-ND",
+      "prices": {
+        "1": 0.81,
+        "10": 0.692,
+        "25": 0.6484,
+        "50": 0.6176,
+        "100": 0.588,
+        "250": 0.55112,
+        "500": 0.52478,
+        "1000": 0.49971,
+        "3000": 0.46244
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "earlier_observations": [
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/455-3240-ND/6684931",
+          "cache_evidence": {
+            "file": "low-quantity-precrimp-leads.txt",
+            "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 10963,
+          "lifecycle_observed": "active",
+          "seller_sku": "455-3240-ND",
+          "prices": {},
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": null,
+          "order_multiple": 1,
+          "source_note": "Parallel search index snapshots with the same displayed crawl age; relative ordering unresolved."
+        },
+        {
+          "source_kind": "distributor_observation",
+          "observed_date": "2026-12-04",
+          "seller": "DigiKey",
+          "source": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/6684931?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJANgFZEAGC5AX3qA",
+          "cache_evidence": {
+            "file": "low-quantity-precrimp-leads.txt",
+            "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+            "index_age_at_retrieval": "2 months ago"
+          },
+          "stock_observed": 17862,
+          "lifecycle_observed": "active",
+          "seller_sku": "455-3240-ND",
+          "prices": {
+            "1": 0.81,
+            "10": 0.692,
+            "25": 0.6484,
+            "50": 0.6176,
+            "100": 0.588,
+            "250": 0.55112,
+            "500": 0.52478,
+            "1000": 0.49971,
+            "3000": 0.46244
+          },
+          "package": "bulk",
+          "minimum_order": null,
+          "minimum_order_verified": false,
+          "minimum_displayed_price_quantity": 1,
+          "order_multiple": 1,
+          "source_note": "Parallel search index snapshots with the same displayed crawl age; relative ordering unresolved."
+        }
+      ]
+    },
+    "221-412": {
+      "mpn": "221-412",
+      "description": "WAGO two-wire lever splice; one conductor position per circuit, not a two-circuit plug",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/wago-corporation/221-412/13175703?s=N4IgjCBcoLQdIDGUBmBDANgZwKYBoQB7KAbRACYBOAFgDYQBdAXwJnKlGUgBcAnAV3xFSISoyYsKI8uTAwABAHc0Ac2LMgA",
+      "cache_evidence": {
+        "file": "offshelf-and-large-connectors.txt",
+        "sha256": "1486e01aec89b9ab7d5f3a5c8f8263c9393bb6964d84c4891116c58c173909fa",
+        "index_age_at_retrieval": "2 weeks ago"
+      },
+      "stock_observed": 749550,
+      "lifecycle_observed": "active",
+      "seller_sku": "2946-221-412-ND",
+      "prices": {
+        "1": 0.62,
+        "10": 0.526,
+        "25": 0.4928,
+        "50": 0.4694,
+        "100": 0.4469,
+        "250": 0.41892,
+        "500": 0.39888,
+        "1000": 0.37983,
+        "2500": 0.35604
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null
+    },
+    "0640160201": {
+      "mpn": "0640160201",
+      "description": "Molex hand crimp tool; compatibility must match contact/wire",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/molex/0640160201/2074098?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLKAFgDYwBOZABgF8Gg",
+      "cache_evidence": {
+        "file": "jst-and-tooling.txt",
+        "sha256": "46350ff32fbc6c1c0387ef9292148810ca18ef9f922674a60b345f9ec968e7ba",
+        "index_age_at_retrieval": "2 months ago"
+      },
+      "stock_observed": 306,
+      "lifecycle_observed": "active",
+      "seller_sku": "WM17552-ND",
+      "prices": {
+        "1": 184.72,
+        "5": 171.214,
+        "10": 165.712,
+        "30": 157.36133
+      },
+      "package": "bag",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "category": "tooling"
+    },
+    "0797580002": {
+      "mpn": "0797580002",
+      "description": "Older Micro-Fit precrimp lead; not an available low-quantity baseline",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/filter/jumper-wires-pre-crimped-leads/453?s=N4IgjCBcoLQCxVAYygMwIYBsDOBTANCAG4B2aWehA9lANogBsATAKxgDsIAuoQA4AuUECAC+YoA",
+      "cache_evidence": {
+        "file": "low-quantity-precrimp-leads.txt",
+        "sha256": "792f899fbd271653286e1e8b2f91fb6b2b3c303760082b0a05a07eae06fbb30a",
+        "index_age_at_retrieval": "3 weeks ago"
+      },
+      "stock_observed": 0,
+      "lifecycle_observed": "obsolete",
+      "seller_sku": null,
+      "prices": null,
+      "package": "bag",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": null,
+      "order_multiple": 1,
+      "mass_g": null
+    },
+    "10-02875": {
+      "mpn": "10-02875",
+      "description": "Tensility3.5mmOD/1.1mmID jack to305mm wire leads; solar mating dimensional candidate, retention/seal/polarity unverified",
+      "source_kind": "distributor_observation",
+      "observed_date": "2026-12-04",
+      "seller": "DigiKey",
+      "source": "https://www.digikey.com/en/products/detail/tensility-international-corp/10-02875/8635382",
+      "cache_evidence": {
+        "file": "solar-adapter-options.txt",
+        "sha256": "b0069349e8c6a2e27205b0127165332b8ecf5152d7b0f2bbdde69f85f98e1daf",
+        "index_age_at_retrieval": "last month"
+      },
+      "stock_observed": 277,
+      "lifecycle_observed": "active",
+      "seller_sku": "839-10-02875-ND",
+      "prices": {
+        "1": 4.74,
+        "10": 4.025,
+        "25": 3.7724,
+        "50": 3.592,
+        "100": 3.4204,
+        "250": 3.20628,
+        "600": 3.01428,
+        "1200": 2.87053,
+        "3000": 2.69101
+      },
+      "package": "bulk",
+      "minimum_order": null,
+      "minimum_order_verified": false,
+      "minimum_displayed_price_quantity": 1,
+      "order_multiple": 1,
+      "mass_g": null,
+      "source_note": "Dimensional mating candidate only. Thread/seal, polarity, retention and installed rating were not verified."
+    }
+  },
+  "fabricator_observations": [
+    {
+      "vendor": "JLCPCB",
+      "source": "https://jlcpcb.com/help/article/how-do-i-place-an-order",
+      "corroboration": "https://jlcpcb.com/resources/pcb-prototyping",
+      "cache_evidence": {
+        "file": "vendor-terms.txt",
+        "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55"
+      },
+      "starting_material_usd": 2,
+      "advertised_lot_pieces": 5,
+      "promotional_max_dimensions_mm": [
+        100,
+        100
+      ],
+      "lead_time": "Selected standard boards from 24 hours; eligibility and capacity apply.",
+      "source_kind": "fabricator_observation",
+      "observed_date": "2026-12-04",
+      "shipping_usd": null,
+      "tax_usd": null,
+      "tariff_usd": null,
+      "assembly_usd": null
+    },
+    {
+      "vendor": "PCBWay",
+      "source": "https://m.pcbway.com/activitypcb.aspx",
+      "cache_evidence": {
+        "file": "vendor-terms.txt",
+        "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55",
+        "index_age_at_retrieval": "yesterday"
+      },
+      "starting_material_usd": 5,
+      "advertised_lot_pieces": 10,
+      "promotional_max_dimensions_mm": [
+        100,
+        100
+      ],
+      "layers": [
+        1,
+        2
+      ],
+      "lead_time": "Promotion advertises two to three days.",
+      "assembly_source": "https://www.pcbway.com/assembly-file-requirements.html",
+      "source_kind": "fabricator_observation",
+      "observed_date": "2026-12-04",
+      "shipping_usd": null,
+      "tax_usd": null,
+      "tariff_usd": null,
+      "assembly_usd": null
+    },
+    {
+      "vendor": "OSH Park",
+      "source": "https://docs.oshpark.com/services/two-layer/",
+      "cache_evidence": {
+        "file": "vendor-terms.txt",
+        "sha256": "8f4a95d230c77be083b8a4ec8f54ff00ae7aa50dbf097cce6598d7e3545daf55",
+        "index_age_at_retrieval": "today"
+      },
+      "material_usd_per_square_inch_per_lot": 5,
+      "advertised_lot_pieces": 3,
+      "order_multiple": 3,
+      "layers": [
+        2
+      ],
+      "lead_time": "Standard two-layer boards ship in 9 to 12 calendar days.",
+      "source_kind": "fabricator_observation",
+      "observed_date": "2026-12-04",
+      "shipping_usd": null,
+      "tax_usd": null,
+      "tariff_usd": null,
+      "assembly_usd": null
+    },
+    {
+      "vendor": "AISLER",
+      "source": "https://aisler.net/en-US",
+      "cache_evidence": {
+        "file": "vendors-and-software.txt",
+        "sha256": "39584a9e992a22c0402c560de04c24ed410cd782e916a3a9ec64b7cecf810ebf",
+        "index_age_at_retrieval": "today"
+      },
+      "starting_material_usd": 15.34,
+      "advertised_lot_pieces": null,
+      "lead_time": "Homepage advertises PCB manufacture in one business day and general project manufacture in two business days.",
+      "source_note": "Preliminary findings retain a separate $16.49 starting-price observation without a captured matching product page. The project calculator governs eligibility and order pricing.",
+      "earlier_reported_prices": [
+        {
+          "starting_material_usd": 16.49,
+          "source": "research/sources/interconnect-2026-12-04/preliminary-findings.md",
+          "primary_page_recovered": false
+        }
+      ],
+      "source_kind": "fabricator_observation",
+      "observed_date": "2026-12-04",
+      "shipping_usd": null,
+      "tax_usd": null,
+      "tariff_usd": null,
+      "assembly_usd": null
+    }
+  ]
+}

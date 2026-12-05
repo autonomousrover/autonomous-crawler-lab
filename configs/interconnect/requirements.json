@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "source": "research/sources/interconnect-2026-12-04/required-interface-checklist.md",
+  "evidence_boundary": "Independent coverage baseline for candidate topology and populations. Passing coverage establishes model consistency, not physical validation.",
+  "variants": [
+    "harness",
+    "carrier"
+  ],
+  "exact_component_counts": {
+    "battery": 1
+  },
+  "required_component_kinds": {
+    "panel-m3511-mate": {
+      "connector": 2
+    },
+    "pack-main-mate": {
+      "connector": 2
+    },
+    "gnss-sma-mate": {
+      "connector": 2
+    }
+  },
+  "mechanical_interfaces": [
+    "pv-cable-retention",
+    "pack-retention",
+    "gnss-bulkhead-support",
+    "pi-media",
+    "csi-cable-retention",
+    "reserve-bank-retention",
+    "temperature-placement",
+    "harness-strain-relief",
+    "vehicle-mounting",
+    "weather-sealing"
+  ],
+  "assemblies": [
+    {
+      "id": "solar-panel",
+      "checklist_row": 1,
+      "function": "P126 panel and factory cable",
+      "interfaces": [
+        "panel-m3511-mate",
+        "pv-input-protection",
+        "pv-cable-retention"
+      ]
+    },
+    {
+      "id": "shared-pack",
+      "checklist_row": 2,
+      "function": "One shared 2S pack",
+      "interfaces": [
+        "pack-main-mate",
+        "pack-main-protection",
+        "pack-cell-groups",
+        "pack-retention"
+      ]
+    },
+    {
+      "id": "pack-protection",
+      "checklist_row": 3,
+      "function": "Pack protector and balancer",
+      "interfaces": [
+        "pack-cell-groups",
+        "protected-pack-path",
+        "pack-fet-shunt",
+        "pack-bms-temperature",
+        "pack-bms-communications"
+      ]
+    },
+    {
+      "id": "solar-charger",
+      "checklist_row": 4,
+      "function": "Solar charger and power path",
+      "interfaces": [
+        "pv-input-protection",
+        "solar-charger-pack",
+        "solar-charger-sys",
+        "solar-charger-switching",
+        "solar-charger-control",
+        "solar-charger-temperature"
+      ]
+    },
+    {
+      "id": "always-on-supply",
+      "checklist_row": 5,
+      "function": "Always-on supply and supervision",
+      "interfaces": [
+        "aon-input",
+        "aon-5v-distribution",
+        "aon-3v3-distribution",
+        "aon-enable-supervision"
+      ]
+    },
+    {
+      "id": "esp32-controller",
+      "checklist_row": 6,
+      "function": "ESP32 controller with onboard Wi-Fi",
+      "interfaces": [
+        "aon-3v3-distribution",
+        "esp-control-gpio",
+        "gnss-uart-pps",
+        "pi-esp-isolation",
+        "safety-watchdog",
+        "monitoring-bus",
+        "esp-reset",
+        "esp-usb-service"
+      ]
+    },
+    {
+      "id": "gnss-receiver",
+      "checklist_row": 7,
+      "function": "Direct GNSS receiver",
+      "interfaces": [
+        "gnss-supply",
+        "gnss-uart-pps",
+        "gnss-antenna-bias",
+        "gnss-sma-mate"
+      ]
+    },
+    {
+      "id": "gnss-antenna",
+      "checklist_row": 8,
+      "function": "Active GNSS antenna and coax",
+      "interfaces": [
+        "gnss-antenna-bias",
+        "gnss-sma-mate",
+        "gnss-bulkhead-support"
+      ]
+    },
+    {
+      "id": "motor-esc",
+      "checklist_row": 9,
+      "function": "Motor and ESC power",
+      "interfaces": [
+        "drive-branch-protection",
+        "stop-energy-pole",
+        "esc-power-return",
+        "esc-motor-output"
+      ]
+    },
+    {
+      "id": "steering-servo",
+      "checklist_row": 10,
+      "function": "Steering servo and isolated BEC source",
+      "interfaces": [
+        "servo-bec-supply",
+        "servo-steer-signal"
+      ]
+    },
+    {
+      "id": "actuator-gate",
+      "checklist_row": 11,
+      "function": "Actuator signal gate and permission latch",
+      "interfaces": [
+        "actuator-raw-pwm",
+        "actuator-permission",
+        "actuator-safe-pwm"
+      ]
+    },
+    {
+      "id": "stop-watchdog-rearm",
+      "checklist_row": 12,
+      "function": "Physical stop, watchdog, POR, rearm and reset",
+      "interfaces": [
+        "stop-energy-pole",
+        "stop-sense-pole",
+        "safety-watchdog",
+        "actuator-permission",
+        "local-rearm",
+        "esp-reset"
+      ]
+    },
+    {
+      "id": "pi-power-switch",
+      "checklist_row": 13,
+      "function": "Pi power switch and compute current measurement",
+      "interfaces": [
+        "held-compute-power",
+        "compute-current-sense",
+        "pi-efuse-control",
+        "pi-rail-supervision",
+        "pi-rail-discharge",
+        "pi-pwr-in"
+      ]
+    },
+    {
+      "id": "pi-isolation",
+      "checklist_row": 14,
+      "function": "Pi lifecycle signals and off-domain isolation",
+      "interfaces": [
+        "pi-esp-isolation",
+        "pi-uart",
+        "pi-shutdown-request",
+        "pi-heartbeat",
+        "pi-poweroff-complete",
+        "pi-interface-enable",
+        "pi-isolation-supplies"
+      ]
+    },
+    {
+      "id": "pi-compute",
+      "checklist_row": 15,
+      "function": "Pi Zero 2 W and microSD",
+      "interfaces": [
+        "pi-pwr-in",
+        "pi-lifecycle-header",
+        "pi-media",
+        "pi-service"
+      ]
+    },
+    {
+      "id": "camera",
+      "checklist_row": 16,
+      "function": "Camera Module 3 and 500 mm CSI FPC",
+      "interfaces": [
+        "csi-camera-link",
+        "csi-cable-retention"
+      ]
+    },
+    {
+      "id": "reserve-bank",
+      "checklist_row": 17,
+      "function": "Eight-cell 2S4P reserve bank",
+      "interfaces": [
+        "reserve-bank-output",
+        "reserve-cell-midpoint",
+        "reserve-bank-retention"
+      ]
+    },
+    {
+      "id": "reserve-charger",
+      "checklist_row": 18,
+      "function": "Reserve charger",
+      "interfaces": [
+        "reserve-charge-sys-input",
+        "reserve-charge-bank-output",
+        "reserve-charge-sense",
+        "reserve-charge-switching",
+        "reserve-charge-enable",
+        "reserve-charge-temperature"
+      ]
+    },
+    {
+      "id": "reserve-management",
+      "checklist_row": 19,
+      "function": "Reserve health, balance and startup bias",
+      "interfaces": [
+        "reserve-cell-midpoint",
+        "reserve-manager-sense",
+        "reserve-manager-temperature",
+        "reserve-manager-communications",
+        "reserve-manager-balance",
+        "reserve-startup-bias"
+      ]
+    },
+    {
+      "id": "reserve-power-path",
+      "checklist_row": 20,
+      "function": "Main/reserve priority, reverse blocking and conversion",
+      "interfaces": [
+        "reserve-mux-main",
+        "reserve-mux-bank",
+        "reserve-mux-priority",
+        "reserve-converter-feedback",
+        "held-compute-power"
+      ]
+    },
+    {
+      "id": "held-lifecycle",
+      "checklist_row": 21,
+      "function": "Held Pi lifecycle control supply",
+      "interfaces": [
+        "held-control-power",
+        "held-latch-reset",
+        "held-shutdown-path"
+      ]
+    },
+    {
+      "id": "monitoring-bus",
+      "checklist_row": 22,
+      "function": "Shared monitoring/control bus",
+      "interfaces": [
+        "monitoring-bus",
+        "monitoring-pullups",
+        "monitoring-off-domain"
+      ]
+    },
+    {
+      "id": "temperature-sensing",
+      "checklist_row": 23,
+      "function": "Distinct pack, charger and reserve temperature sensing",
+      "interfaces": [
+        "pack-bms-temperature",
+        "solar-charger-temperature",
+        "reserve-charge-temperature",
+        "reserve-manager-temperature",
+        "temperature-placement"
+      ]
+    },
+    {
+      "id": "service-debug",
+      "checklist_row": 24,
+      "function": "USB, UART and backfeed control",
+      "interfaces": [
+        "esp-usb-service",
+        "esp-uart-service",
+        "pi-service",
+        "service-source-exclusion"
+      ]
+    },
+    {
+      "id": "physical-interconnect",
+      "checklist_row": 25,
+      "function": "Mates, contacts, cable cut list and vehicle integration",
+      "interfaces": [
+        "vehicle-harness-interfaces",
+        "harness-strain-relief",
+        "vehicle-mounting",
+        "weather-sealing"
+      ]
+    }
+  ],
+  "off_solderless_interfaces": [
+    "panel-m3511-mate",
+    "pv-input-protection",
+    "pack-main-mate",
+    "pack-main-protection",
+    "protected-pack-path",
+    "pack-fet-shunt",
+    "solar-charger-pack",
+    "solar-charger-sys",
+    "solar-charger-switching",
+    "drive-branch-protection",
+    "stop-energy-pole",
+    "esc-power-return",
+    "esc-motor-output",
+    "servo-bec-supply",
+    "held-compute-power",
+    "pi-pwr-in",
+    "reserve-bank-output",
+    "reserve-charge-sys-input",
+    "reserve-charge-bank-output",
+    "reserve-charge-switching",
+    "reserve-mux-main",
+    "reserve-mux-bank"
+  ]
+}
