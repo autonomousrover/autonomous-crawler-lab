@@ -90,8 +90,9 @@ def run(out):
     base=['docker','exec','-e','KICAD10_3DMODEL_DIR=/work/.tools/kicad-3d','-w','/work','rover-kicad-tools']
     cli=base+['kicad-cli']
     args=[]
+    project_files=[CAD/(NAME+'.'+ext) for ext in ['kicad_pcb','kicad_sch','kicad_pro']]
     sourcefiles=[*CONFIG.glob('*.json'),*ROOT.glob('experiments/interconnect_*.py'),
-                 ROOT/'tests/test_interconnect_carrier.py',*CAD.glob(NAME+'.kicad_*'),CAD/'junction-stackup.sexp',
+                 ROOT/'tests/test_interconnect_carrier.py',*project_files,CAD/'junction-stackup.sexp',
                  CAD/'fp-lib-table',CAD/'sym-lib-table',CAD.parent/'Rover.kicad_sym',
                  *CAD.parent.glob('Rover.pretty/*.kicad_mod'),SOURCES/'large-junction-observations.json',
                  ROOT/'configs/solar/revision-inventory.csv',ROOT/'results/junction-carrier/routing-03/manifest.json',
@@ -150,7 +151,7 @@ def run(out):
         summary=produce(board,out)
         material_figure(out,summary)
         # Keep the review ZIP editable with the exact used footprint data, without a global library dependency.
-        for f in CAD.glob(NAME+'.kicad_*'): shutil.copy2(f,native/f.name)
+        for f in project_files: shutil.copy2(f,native/f.name)
         shutil.copy2(CAD.parent/'Rover.kicad_sym',native/'Rover.kicad_sym')
         library=native/'Rover.pretty'
         library.mkdir()
