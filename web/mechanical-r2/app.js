@@ -31,7 +31,7 @@ async function get(name){
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
  return new Response(stream).json();
 }
-let summary,ledger,parts,units,baseObjects,model=[],selected,view='complete',version=0;
+let summary,ledger,parts,units,baseMesh,model=[],selected,view='complete',currentCase;
 let renderer,camera,orbit,scene,clip,serial=0,groups={},extents;
 const host=$('viewport');
 function paint(){if(renderer&&!serial)serial=requestAnimationFrame(()=>{serial=0;renderer.render(scene,camera);});}
@@ -138,6 +138,18 @@ function inspect(id){
  for(const k of ['step','stl','plan','elevation','features'])if(parts[id]?.[k])$('partfiles').append(link(k.toUpperCase(),url(parts[id][k])));
  paint();
 }
+async function locateInventoryItem(target){
+ const key='nominal-selected';
+ if($('case').value!==key||currentCase?.key!==key){
+  $('case').value=key;
+  switchCase();
+ }
+ const selection=currentCase;
+ if(!await selection.ready||!isCurrentCase(selection))return;
+ const item=model.find(o=>o.userData.id===target);
+ for(const [group,input] of Object.entries(groups))input.checked=group===item?.userData.group;
+ preset('complete');inspect(target);$('item').focus();host.scrollIntoView({block:'center'});
+}
 function showLedger(){
  const q=$('search').value.trim().toLowerCase(),body=$('rows'),frag=document.createDocumentFragment();
  let n=0;
@@ -146,43 +158,63 @@ function showLedger(){
   n++;const tr=document.createElement('tr'),c=make('td',''),part=make('td',r.mpn),sources=make('td','');
   const target=r.instances[0];
   if(target){
-   const btn=make('button',ref);btn.onclick=async()=>{if($('case').value!=='nominal-selected'){$('case').value='nominal-selected';await switchCase();}for(const [g,el] of Object.entries(groups))el.checked=g===model.find(o=>o.userData.id===target)?.userData.group;preset('complete');inspect(target);$('item').focus();host.scrollIntoView({block:'center'});};c.append(btn);
+   const btn=make('button',ref);btn.onclick=()=>locateInventoryItem(target);c.append(btn);
   } else c.textContent=ref;
   part.append(make('small',r.description));if(r.stock_mpn&&r.stock_mpn!==r.mpn)part.append(make('small','Stock '+r.stock_mpn));if(r.vendor_url)sources.append(link(r.vendor_url_via_parent?'Parent vendor':r.stock_ref?'Stock vendor':'Vendor',r.vendor_url));if(r.manual_url)sources.append(link(r.manual_url_via_parent?'Parent manual':r.stock_ref?'Stock data':'Technical',r.manual_url));if(parts[target]?.features)sources.append(link('Features',url(parts[target].features)));if(parts[target]?.plan)sources.append(link('Drawing',url(parts[target].plan)));if(!sources.children.length)sources.textContent=r.quantity===0?'Superseded':'Unresolved';
   tr.append(c,part,make('td',r.quantity+' '+(r.quantity_unit||'')+' · buy '+r.procurement_quantity+' '+(r.procurement_unit||r.quantity_unit||'')),make('td',r.included_in?'Included in '+r.included_in:r.disposition),sources);frag.append(tr);
  }
  body.replaceChildren(frag);$('results').textContent=n+' matching inventory rows';
 }
-async function switchCase(){
- const token=++version,key=$('case').value,c=summary.cases[key];
+function isCurrentCase(selection){
+ return currentCase===selection&&$('case').value===selection.key;
+}
+function switchCase(){
+ const selection={key:$('case').value};
+ currentCase=selection;
  $('status').textContent='Loading case geometry…';
- let records=baseObjects;
- if(['commercial-comparator','old-box-negative-control','larger-pack-adverse'].includes(key)){
-  const extra=(await get('cases/'+key+'.mesh.json.gz')).objects;
-  if(token!==version)return;
+ selection.ready=loadCase(selection).catch(error=>{
+  if(!isCurrentCase(selection))return false;
+  currentCase=null;
+  fail(error);
+  return false;
+ });
+ return selection.ready;
+}
+async function loadCase(selection){
+ const {key}=selection,c=summary.cases[key];
+ const hasExtraMesh=['commercial-comparator','old-box-negative-control','larger-pack-adverse'].includes(key);
+ const [mesh,report,extraMesh]=await Promise.all([baseMesh,get(c.report),hasExtraMesh?get('cases/'+key+'.mesh.json.gz'):null]);
+ if(!isCurrentCase(selection))return false;
+ let records=mesh.objects;
+ if(extraMesh){
+  const extra=extraMesh.objects;
   records=records.filter(p=>key==='larger-pack-adverse'?p.id!=='battery/BT1':!p.id.startsWith('frame/')&&[0,1,2,5].includes(p.layer)).concat(extra);
  }
  build(records);$('casename').textContent=cases[key][0];$('scope').textContent=cases[key][1];
  $('outcome').dataset.pass=c.pass;$('outcome').textContent=c.pass?'Modeled check passed':'Modeled check failed';
  $('casefile').href=url(c.report);
  const ext=summary.outside_envelopes;const dim=v=>v?.size_mm.map(x=>+x.toFixed(2)).join(' × ')+' mm';
- list($('counts'),[['Shell with ears',key==='nominal-selected'?dim(ext.case_solid):null],['Shell with fasteners',key==='nominal-selected'?dim(ext.case_with_fasteners):null],['Whole rover',key==='nominal-selected'?dim(ext.complete):null],['PV connector',key==='nominal-selected'&&summary.pv_mate?.validated===false?'5 mm assumed · unverified':null],['Native solids',c.solid_count],['Pairs checked',c.native_pairs],['Unintended overlaps',c.collisions],['Outside cavity',c.outside],['Invalid solids',c.invalid],['Operations',c.operation_count],['Obstructed',c.obstructions],['Raw pocket minimum',c.raw_min_pocket_af_mm==null?null:c.raw_min_pocket_af_mm+' mm'],...Object.entries(c.checks).filter(([,ok])=>!ok).map(([k])=>[k,'Failed'])]);
+ list($('counts'),[['Shell with ears',key==='nominal-selected'?dim(ext.case_solid):null],['Shell with fasteners',key==='nominal-selected'?dim(ext.case_with_fasteners):null],['Whole rover',key==='nominal-selected'?dim(ext.complete):null],['PV connector',key==='nominal-selected'&&summary.pv_mate?.validated===false?'5 mm assumed · unverified':null],['Native solids',c.solid_count],['Pairs checked',c.native_pairs],['Unintended overlaps',c.collisions],['Outside cavity',c.outside],['Invalid solids',c.invalid],['Native pair-query errors',Array.isArray(report.pairs?.errors)?report.pairs.errors.length:null],['Operations',c.operation_count],['Obstructed',c.obstructions],['Raw pocket minimum',c.raw_min_pocket_af_mm==null?null:c.raw_min_pocket_af_mm+' mm'],...Object.entries(c.checks).filter(([,ok])=>!ok).map(([k])=>[k,'Failed'])]);
  preset(key==='service-extraction'||key==='larger-pack-adverse'?'pack':'complete');
  inspect(key==='larger-pack-adverse'?'comparison/GEA402S60DGT':key==='service-extraction'?'battery/BT1':'');
  $('status').textContent='Recorded case · '+key+' · '+summary.reference_count+' released references · '+summary.station_count+' cassettes. Exploding hides cross-deck wires.';
+ return true;
 }
 function fail(e){$('status').textContent='Unable to display recorded data. '+e.message;$('outcome').textContent='Case unavailable';delete $('outcome').dataset.pass;console.error(e);}
 try{
- [summary,ledger,parts,units]=await Promise.all(['report.json','inventory.json','cut-schedule.json','unit-schedule.json'].map(get));
+ const [report,inventory,cutSchedule,unitSchedule,manifest]=await Promise.all(['report.json','inventory.json','cut-schedule.json','unit-schedule.json','manifest.json'].map(get));
+ if(!manifest.run_id||manifest.stage_id!==report.stage)throw Error('Run manifest and case summary disagree');
+ [summary,ledger,parts,units]=[report,inventory,cutSchedule,unitSchedule];
+ $('record-identity').textContent='Engineering record / '+manifest.run_id;
  for(const [title,file] of Object.entries(downloads))$('downloads').append(link(title,url(file)));
  for(const s of summary.limits)$('limits').append(make('li',s));
  for(const k of Object.keys(cases))$('case').add(new Option(cases[k][0],k));
  $('origin').textContent=summary.stage+' · Three.js '+THREE.REVISION+' · mm · +Z up · see manifest for source and tool versions';
  showLedger();$('search').oninput=showLedger;initialize();
- baseObjects=(await get('mesh.json.gz')).objects;
- await switchCase();
- $('case').onchange=()=>switchCase().catch(fail);
+ baseMesh=get('mesh.json.gz');
+ $('case').onchange=switchCase;
  $('reset').onclick=()=>{for(const el of Object.values(groups))el.checked=true;preset(view);};
  $('explode').oninput=()=>{update();reset();};$('section').oninput=update;$('item').onchange=e=>inspect(e.target.value);
  for(const el of document.querySelectorAll('[data-view]'))el.onclick=()=>preset(el.dataset.view);
+ await switchCase();
 }catch(e){fail(e);}

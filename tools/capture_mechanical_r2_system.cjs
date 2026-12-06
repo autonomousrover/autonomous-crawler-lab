@@ -89,12 +89,23 @@ async function main() {
     const summary=await page.evaluate(async href=>{const r=await fetch(href);if(!r.ok)throw Error('No recorded summary');return r.json();},new URL('report.json',recordsBase).href);
     const producer=await page.evaluate(async href=>{const r=await fetch(href);if(!r.ok)throw Error('No producing manifest');return r.json();},new URL('manifest.json',recordsBase).href);
     if (producer.run_id !== runId) throw Error('Producing manifest belongs to a different recorded run');
+    const displayedIdentity = await page.locator('#record-identity').textContent();
+    if (displayedIdentity !== 'Engineering record / ' + producer.run_id) throw Error('Displayed run differs from producing manifest');
+    const displayedOrigin = await page.locator('#origin').innerText();
+    if (!displayedOrigin.startsWith(producer.stage_id + ' · ')) throw Error('Displayed stage differs from producing manifest');
+    const nominalPath = decodeURIComponent(new URL(summary.cases['nominal-selected'].report, recordsBase).pathname.slice(1));
+    const nominal = JSON.parse(execFileSync('git', ['show', sourceCommit + ':' + nominalPath], {cwd:root,maxBuffer:100 * 1024 * 1024}));
+    if (!Array.isArray(nominal.pairs?.errors)) throw Error('Committed nominal case has no native pair-query error array');
     const caseIds=await page.locator('#case option').evaluateAll(xs=>xs.map(x=>x.value));
     if(caseIds.length!==6||caseIds.some(k=>!Object.hasOwn(summary.cases,k)))throw Error('Case options disagree with recorded summary');
     for(const id of caseIds){
       await selectCase(id);
       const displayed=await page.locator('#outcome').getAttribute('data-pass');
       if(displayed!==String(summary.cases[id].pass))throw Error('Displayed outcome differs from record: '+id);
+      if(id==='nominal-selected'){
+        const pairErrors=await page.locator('#counts').getByText('Native pair-query errors',{exact:true}).locator('xpath=./following-sibling::dd[1]').innerText();
+        if(pairErrors!==String(nominal.pairs.errors.length))throw Error('Displayed native pair-query error count differs from the committed nominal case');
+      }
       if(id==='larger-pack-adverse'){
         if((await page.locator('#item').inputValue())!=='comparison/GEA402S60DGT')throw Error('Adverse case selected the nominal battery object');
         const text=await page.locator('#properties').innerText();

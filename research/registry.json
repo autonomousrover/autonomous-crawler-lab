@@ -53229,19 +53229,109 @@
       "id": "mechanical-checkpointed-system-056",
       "title": "Checkpointed complete rover assembly and service audit",
       "stage": "layout",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "running",
+      "evidence_kind": "simulation",
       "created_at": "2026-12-06T08:43:17.704487Z",
-      "updated_at": "2026-12-06T08:43:17.704487Z",
+      "updated_at": "2026-12-06T21:43:29.181732Z",
       "question": "Can the unchanged complete rover finish every native fit, wired service, control and manufacturing screen with bounded diagnostic checkpoints and a larger declared runtime?",
-      "outcome": "Planned; no execution or physical validation claimed.",
+      "outcome": "Native execution 056-run-01 completed in hosted run47637684369, but all six case flags were false; selected static, wired, fitted and STEP acceptance failed. Full hashed delivery preserved and independently audited. Record remains in progress pending corrected hosted visual capture and terminal metadata; no physical acceptance or Task5 eligibility.",
       "notebook": "research/notebooks/mechanical-checkpointed-system-056.md",
-      "software": [],
-      "parts": [],
-      "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "software": [
+        {
+          "name": "python",
+          "version": "3.11.15",
+          "role": "Actual registered native CAD/exchange environment; conditional model evidence",
+          "evidence": "results/mechanical-r2/056-run-01/manifest.json"
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "Actual registered native CAD/exchange environment; conditional model evidence",
+          "evidence": "results/mechanical-r2/056-run-01/manifest.json"
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "Actual registered native CAD/exchange environment; conditional model evidence",
+          "evidence": "results/mechanical-r2/056-run-01/manifest.json"
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "role": "Actual registered native CAD/exchange environment; conditional model evidence",
+          "evidence": "results/mechanical-r2/056-run-01/manifest.json"
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1",
+          "role": "Actual registered native CAD/exchange environment; conditional model evidence",
+          "evidence": "results/mechanical-r2/056-run-01/manifest.json"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Gens ace GEA352S60X6GT / GA-A-60C-3500-2S1P-XT60-GT",
+          "revision": "Selected US SKU; delivered revision unresolved; source observation 2026-12-05",
+          "product_url": "https://www.genstattu.com/gens-ace-g-tech-3500mah-2s-7-4v-60c-lipo-battery-pack-with-xt60-plug/",
+          "manual_url": "https://genstattu.com/content/instock/Lipo-Manual.pdf"
+        }
+      ],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+          "path": "configs/mechanical-r2/protocol.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+          "path": "configs/mechanical-r2/system-placement-056-freeze.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+          "path": "configs/mechanical-r2/cad-requirements-lock.txt"
+        }
+      ],
+      "artifacts": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+          "path": "results/mechanical-r2/056-run-01/manifest.json",
+          "sha256": "7935f46f80df4a63c5332cd1394efb66ec0131f3b34367f86c5388f9b1f04542",
+          "description": "Actual registered six-case native execution manifest; all outputs and original tool versions."
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+          "path": "results/mechanical-r2/056-run-01/report.json",
+          "sha256": "bfc8f58d278e0bfda86ef27626a49c577fa5e3249b2b1c67d19f499356308300",
+          "description": "Actual six-case report; selected static, wired, fitted and STEP checks failed."
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "c6cf045e072571ba96ce8b7bd8ee935c8f248de2",
+          "path": "research/evidence/mechanical-checkpointed-system-056/native-case-summary.svg",
+          "sha256": "1d4be78bf554f6cea775338a775ce2e8e5f1c40a989f0b2a862a82969e2f9b40",
+          "description": "Actual derived failure figure with original thresholds and evidence boundaries."
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "c6cf045e072571ba96ce8b7bd8ee935c8f248de2",
+          "path": "research/evidence/mechanical-checkpointed-system-056/case-failure-summary.json",
+          "sha256": "c3900ed3aea228509e94a67fe3bede3c5417b6fd921437a48f02877a70887fd3",
+          "description": "Source-pinned raw failure summary, including own-interface query errors and unresolved equal-cardinality STEP correspondence."
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "c6cf045e072571ba96ce8b7bd8ee935c8f248de2",
+          "path": "research/evidence/mechanical-checkpointed-system-056/independent-export-audit.stdout.json",
+          "sha256": "b531c8d08348b834a724abc26fae4caa7c56231ecc725dee02e2d1452a25ccef",
+          "description": "Independent delivery byte/tree/coverage audit passed; physical fit did not."
+        }
+      ],
+      "metadata_notes": "Actual GitHub-hosted producer Ubuntu24.04.5/Python3.11.15; original manifest and six-case outputs pinned at raw packet3c6a9e56. Completed execution refuted selected fit/service predictions. Figure prepared and inspected; prior capture01 failed, capture02 machine checks passed but visual inspection caught a stale055 heading. Corrected hosted capture pending. Full823-row inventory3402 native labels/520 released refs and part/manual provenance remain in frozen descriptor/source closure; the parts field highlights the unchanged approved single3500mAh standard2S pack, not a complete physical inventory. No charging or hardware qualification.",
+      "next_steps": "Complete corrected GitHub-hosted replay capture and terminal metadata; continue separately registered057 native interface/panel diagnostic, evidence-supported corrections, reviewed committed freeze and one new full run. Task5 actual calculations remain gated."
     },
     {
       "id": "mechanical-interface-corrections-057",
