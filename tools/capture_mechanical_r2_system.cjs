@@ -9,8 +9,8 @@ async function main() {
   if (!urlText || !destination || !executable) throw Error('Usage: node tools/capture_mechanical_r2_system.cjs LOCAL_URL NEW_OUTPUT_DIRECTORY HEADLESS_EXECUTABLE');
   const url = new URL(urlText);
   if (url.hostname !== '127.0.0.1' || url.protocol !== 'http:') throw Error('Only a local test server is allowed');
-  const runId = url.searchParams.get('run') || '054-run-01';
-  if (runId !== '054-run-01') throw Error('This viewer only displays recorded run 054-run-01');
+  const runId = url.searchParams.get('run') || '055-run-01';
+  if (runId !== '055-run-01') throw Error('This viewer only displays recorded run 055-run-01');
   const recordsBase = new URL('../../results/mechanical-r2/'+runId+'/',url).href;
   const out = path.resolve(destination), root = process.cwd();
   if (!out.startsWith(root + path.sep)) throw Error('Evidence destination must be inside this checkout');

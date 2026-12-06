@@ -765,7 +765,7 @@ def band_properties(shape):
     if not all(map(math.isfinite,xyz)):raise ValueError('Invalid resin centroid')
     return dict(volume_mm3=V,area_mm2=a.Mass(),centre_mm=xyz)
 
-def band_identity(band,wire,at):
+def band_identity(band,wire,at,offset=None):
     """Exact equality to the canonical resin BRep plus independent analytic properties.
 
     OCCT TShape Free records whether the object is frozen against editing.
@@ -785,7 +785,8 @@ def band_identity(band,wire,at):
     try:
         actual=band.wrapped
         saved=encode(actual)
-        ref=tack_solid(wire,at).wrapped
+        ref=(tack_solid(wire,at) if offset is None else move(tack_solid(wire,at,offset),pose(offset))).wrapped
+        report["parent_datum_mm"]=offset
         # Each source reference is newly reconstructed. Matching this one flag
         # BEFORE reads proves equality on the original bytes as well as copies.
         ref.Free(actual.Free())
@@ -824,8 +825,8 @@ def band_nested_diagnostic(band,wire,at):
     except Exception as exc:
         return {'pass':False,'error':repr(exc)}
 
-def band_engaged(band,wire,at,detail=False):
-    check=band_identity(band,wire,at)
+def band_engaged(band,wire,at,detail=False,*,offset=None):
+    check=band_identity(band,wire,at,offset)
     if detail:
         check['nested_diagnostic']=band_nested_diagnostic(band,wire,at)
         return check
@@ -843,42 +844,120 @@ def bond_test(post,base,block):
     good=post.is_inside(tuple(r.sub(p,v))) and base.is_inside(tuple(r.add(p,v)))
     return {'pass':bool(good),'root_xyz':p}
 
+def pose(offset):
+    import build123d as b
+    if len(offset)!=3 or not all(math.isfinite(v)for v in offset):raise ValueError('Invalid parent datum')
+    return b.Location(tuple(offset)).wrapped
+
+def move(local,loc):
+    # Reuse the original TShape and orientation without transforming the surfaces.
+    # https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html
+    import build123d as b
+    target=b.Compound.cast(local.wrapped.Moved(loc))
+    target.label=local.label
+    if local.color:target.color=local.color
+    return target
+
+def state(shape):
+    import hashlib
+    from build123d.persistence import serialize_shape
+    payload=serialize_shape(shape.wrapped)
+    if not payload:raise ValueError('Empty native part')
+    return (hashlib.sha256(payload).hexdigest(),tuple(band_flags(shape.wrapped)))
+
+def placement_check(local,world,loc,offset):
+    from experiments.mechanical_r2_system_cad import properties
+    t=loc.Transformation()
+    requested=all(t.Value(i,j)==(offset[i-1]if j==4 else int(i==j))
+                  for i in range(1,4)for j in range(1,5))
+    shared=world.wrapped.IsPartner(local.wrapped)
+    inverse=world.wrapped.Moved(loc.Inverted()).IsEqual(local.wrapped)
+    a,b=properties(local),properties(world)
+    finite=lambda seq:all(math.isfinite(v)for v in seq)
+    flatten=lambda q:[v for row in q['central_inertia_mm5']for v in row]
+    def good(q):
+        return q['valid'] and q['volume_mm3']>0 and finite([q['volume_mm3'],*q['com_mm'],
+                *q['bounds_mm'][0],*q['bounds_mm'][1],*flatten(q)])
+    residual=dict(volume_mm3=abs(a['volume_mm3']-b['volume_mm3']),
+                  centre_mm=math.dist(r.add(a['com_mm'],offset),b['com_mm']),
+                  bounds_mm=max(math.dist(r.add(u,offset),v)for u,v in zip(a['bounds_mm'],b['bounds_mm'])),
+                  inertia_mm5=math.dist(flatten(a),flatten(b)))
+    limits=dict(volume_mm3=1e-7,centre_mm=1e-6,bounds_mm=1e-6,
+                inertia_mm5=1e-7+1e-9*math.hypot(*flatten(a)))
+    valid=good(a) and good(b) and len(world.solids())==len(local.solids())==1
+    return dict(datum_mm=offset,requested_translation=requested,shared_topology=shared,exact_inverse=inverse,
+                residual=residual,limits=limits,valid=valid,
+                **{'pass':requested and shared and inverse and valid and all(v<=limits[k]for k,v in residual.items())})
+
+def locate(local,loc,offset):
+    saved=state(local)
+    world=move(local,loc)
+    result=placement_check(local,world,loc,offset)
+    result['input_unchanged']=saved==state(local)
+    result['pass'] &= result['input_unchanged']
+    if not result['pass']:raise ValueError(f'Failed native placement: {result}')
+    return world,result
+
+def placed_tack(wire,at,offset):
+    return locate(tack_solid(wire,at,offset),pose(offset),offset)
+
+def construct_parent(parent,instances):
+    """Build one printed unit about its datum. Locate individually without re-cutting."""
+    name=parent['id']
+    if not parent.get('integral_guides'):raise ValueError('Missing guide records: '+name)
+    local=local_parent(parent)
+    delta=parent['xyz']
+    loc=pose(delta)
+    placement={};eyes={};tacks={}
+    def position(key,part):
+        try:
+            result,placement[key]=locate(part,loc,delta)
+        except Exception as exc:
+            raise ValueError(f'Parent {name}, member {key}, datum {delta}: {exc}')from exc
+        return result
+    world=position(name,local)
+    world.retention_base=position('base/'+name,local.retention_base)
+    world.retention_ribs={}
+    for rec in parent['integral_guides']:
+        key=rec['id']
+        post=position(key,local.retention_ribs[key])
+        world.retention_ribs[key]=post
+        eyes[key]={}
+        for seat in rec['wire_seats']:
+            wire=instances[seat['wire']]
+            at=seat['at'];label=seat['bond']
+            try:
+                eyes[key][label]=section_retained(post,wire,at)
+                tacks[label]=position(label,tack_solid(wire,at,delta))
+            except Exception as exc:
+                raise ValueError(f'Parent {name}, guide {key}, site {label}, datum {delta}: {exc}')from exc
+    return dict(world=world,eyes=eyes,tacks=tacks,placement=placement)
+
 def build(d):
     from experiments import mechanical_r2_study as st
     h=d['routing']['retention'];ins=d['instances']
     cuts=bore_schedule(d)
     fractions={}
-    pieces={};compiled={};witnesses={};batches=defaultdict(dict)
+    pieces={};witnesses={};placement={}
     for name,rec in h['trees'].items():
         expected=[(v['wire'],v['section'],v['diameter_mm'],*v['extent'])for v in rec['bores']]
         actual=[(k,i,ins[k]['od_mm']+2*x,*ext)for k,i,x,*ext in cuts[name]]
         if len(expected)!=len(actual) or any(a[:2]!=b[:2] or len(a)!=len(b) or math.dist(a[2:],b[2:])>1e-7
                                               for a,b in zip(expected,actual)):
             raise ValueError('Frozen bore schedule mismatch: '+name)
-        cutters=[]
-        for row in rec['bores']:
-            key=row['wire'],row['section'],row['diameter_mm'],*row['extent']
-            if key not in compiled:
-                compiled[key]=bore_solid(row)
-            cutters.append(compiled[key])
-        post=cast(rec['blocks'],cutters)
-        volume=sum(math.prod(r.sub(q['high'],q['low'])) for q in rec['blocks'])
-        fractions[name]=post.volume/volume
-        batches[rec['anchor']][name]=post
-        witnesses[name]={v['bond']:section_retained(post,ins[v['wire']],v['at']) for v in rec['wire_seats']}
     volume=0
-    for name,ribs in batches.items():
-        base=st.cad.native(ins[name])
-        p=integrated(base,list(ribs.values()))
-        # Keep exact pre-union members for the compliance clearance audit.
-        # Export and STEP comparisons use the single fused solid.
-        p.retention_base=base;p.retention_ribs=ribs
+    for name in dict.fromkeys(v['anchor']for v in h['trees'].values()):
+        result=construct_parent(ins[name],ins)
+        p=result['world']
         pieces[name]=p
-        volume+=p.volume-base.volume
-    for rec in h['trees'].values():
-        for seat in rec['wire_seats']:
-            pieces[seat['bond']]=tack_solid(ins[seat['wire']],seat['at'])
-    pieces['frame/deck-1'].native_construction=dict(eyes=witnesses,retained_volume_fraction=fractions,bore_sections=cuts,added_petg_volume_mm3=volume,
+        pieces.update(result['tacks'])
+        witnesses.update(result['eyes'])
+        placement.update(result['placement'])
+        volume+=p.volume-p.retention_base.volume
+        for key,post in p.retention_ribs.items():
+            gross=sum(math.prod(r.sub(q['high'],q['low'])) for q in h['trees'][key]['blocks'])
+            fractions[key]=post.volume/gross
+    pieces['frame/deck-1'].native_construction=dict(placement=placement,eyes=witnesses,retained_volume_fraction=fractions,bore_sections=cuts,added_petg_volume_mm3=volume,
         added_petg_mass_g=volume*1.27/1000,tack_volume_mm3=sum(pieces[k].volume for k in h['bonds']))
     return pieces
 
@@ -1093,7 +1172,7 @@ def audit(d,shapes):
                 failures.append((t,seat['bond'],'missing full-length PETG engagement'))
             wire=d['instances'][seat['wire']]
             jacket=jacket_engaged(shapes[seat['wire']],wire,seat['at'],detail=True)
-            band=band_engaged(shapes[seat['bond']],wire,seat['at'],detail=True)
+            band=band_engaged(shapes[seat['bond']],wire,seat['at'],detail=True,offset=d['instances'][tree['anchor']]['xyz'])
             certificates[seat['bond']]=band
             if not jacket['pass']:failures.append((t,seat['bond'],'incomplete jacket engagement',jacket))
             if not band['pass']:failures.append((t,seat['bond'],'incomplete bond engagement',band))
@@ -1114,7 +1193,7 @@ def audit(d,shapes):
             'gravity':response,'clearance':clearance}
 
 
-def isolated_parent_fixture(parent):
+def local_parent(parent):
     """One translated substrate and its own bored features, without the installed assembly."""
     from experiments import mechanical_r2_study as st
     delta=parent['xyz']
@@ -1129,11 +1208,17 @@ def isolated_parent_fixture(parent):
             if key not in cache:
                 cache[key]=bore_solid(b,delta)
             cuts.append(cache[key])
-        posts[x['id']]=cast(blocks,cuts)
+        try:posts[x['id']]=cast(blocks,cuts)
+        except Exception as exc:
+            ids=[(b['wire'],b['section'],b['diameter_mm'],b['extent'])for b in x['bores']]
+            raise ValueError(f"Guide {x['id']} in {parent['id']} at {delta} with cutters {ids}: {exc}") from exc
     shape=integrated(base,list(posts.values()))
     shape.retention_base=base;shape.retention_ribs=posts
     return shape
 
+
+def isolated_parent_fixture(parent):
+    return local_parent(parent)
 
 def plausible_pairs(d,analysis):
     """Conservative center samples. Add 0.5 mm on each path for a ≤1 mm step."""

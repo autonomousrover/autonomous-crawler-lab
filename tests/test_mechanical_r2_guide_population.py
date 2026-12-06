@@ -123,7 +123,7 @@ class IntegratedGuidePopulation(unittest.TestCase):
     def test_prepared_tree_equals_all_preserved_canonical_inputs(self):
         from tests.test_mechanical_r2_frozen_bores import FREEZE,project_legacy,successor
         old=project_legacy(pop.read(ROOT/FREEZE))
-        check=successor(ROOT,old,self.d)
+        check=successor(ROOT,old,self.d,'mechanical-native-guide-055')
         self.assertTrue(check['pass'],check)
 
     def test_input_has_only_the_five_canonical_fields(self):

@@ -34,3 +34,11 @@ Supplier tolerances, fitted print dimensions, resin and PETG properties, wire pr
 
 ## Next steps
 Retain full native fixture evidence, freeze the committed source closure and execute 054 once. Review all integrated outcomes and native exports, then inspect the recorded viewer and actual isolated headless captures before Task 5.
+
+
+## Registered 054 execution
+The actual producer was `ed31e0e960c112d75b6cf6d2f11b14a23084271f`, [hosted job 47593226410](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47593226410). All 322 covering checks passed in 1051.723 seconds. The registered attempt started at 2026-12-06T01:46:59.993461Z and stopped at 01:48:43.165125Z. Its 468 input hashes and three raw output hashes/sizes were independently checked against the producing Git objects and downloaded artifact.
+
+The independent descriptor audit passed with 520 released references and 3,402 proposed object records. Native construction then returned `InvalidResult: Invalid OCCT cut result` in `mechanical_r2_routing_support.cast`, called while constructing guide posts. The failure occurred before a complete assembly, six-case outcomes or native exports. No static fit, wired service, STEP reimport or loaded-platform result follows from this attempt. The [raw manifest](../../results/mechanical-r2/054-run-01/manifest.json), [coverage](../../results/mechanical-r2/054-run-01/runtime-coverage.json), [exception](../../results/mechanical-r2/054-run-01/execution-failure.json) and [separate actual replay](../../web/mechanical-r2/trials/054.html) preserve the observations.
+
+The exact guide identifier was not included in the original exception. The separately planned [055 successor](mechanical-native-guide-055.md) will compare individual source-defined casts in installed and parent coordinates, with cached and fresh tools, before any correction or new full assembly execution. Preserve this failed attempt unchanged.

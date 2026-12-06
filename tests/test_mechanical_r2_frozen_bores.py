@@ -14,6 +14,8 @@ ROOT=Path(__file__).resolve().parents[1]
 FREEZE='configs/mechanical-r2/system-placement-053-freeze.json'
 SUCCESSOR='configs/mechanical-r2/system-placement-054-freeze.json'
 STAGE='mechanical-system-portability-054'
+CURRENT='configs/mechanical-r2/system-placement-055-freeze.json'
+NEXT_STAGE='mechanical-native-guide-055'
 
 def project_legacy(d):
     # Explicit projection of a newly decoded historical file for a test only.
@@ -23,12 +25,12 @@ def project_legacy(d):
         for row in tree['bores']:del row['path']
     return d
 
-def successor(root,old,d):
+def successor(root,old,d,stage=STAGE):
     from experiments.mechanical_r2_study import runtime_coverage
     check=runtime_coverage(root,d,d['inventory'],d['instances'])
     matched=pop.exact(old['routing']['retention']['trees'],d['routing']['retention']['trees'])
     return dict(stage=d['stage'],canonical_trees_unchanged=matched,coverage=check,
-                **{'pass':d['stage']==STAGE and matched and check['pass']})
+                **{'pass':d['stage']==stage and matched and check['pass']})
 
 
 def differences(a,b,field=()):
@@ -81,7 +83,15 @@ def report(root):
     if (root/SUCCESSOR).exists() or os.environ.get('MECHANICAL_R2_FROZEN_054_REQUIRED')=='1':
         files[SUCCESSOR]=(root/SUCCESSOR).read_bytes()
         current=successor(root,old,json.loads(files[SUCCESSOR]))
-    return dict(scope='Pure comparison of historical 053, its projected cutter inputs and the 054 freeze when supplied. No native geometry.',
+    later=None
+    if (root/CURRENT).exists() or os.environ.get('MECHANICAL_R2_FROZEN_055_REQUIRED')=='1':
+        files[CURRENT]=(root/CURRENT).read_bytes()
+        later=successor(root,old,json.loads(files[CURRENT]),NEXT_STAGE)
+        legacy=json.loads(files[SUCCESSOR]);new=json.loads(files[CURRENT])
+        legacy['stage']=NEXT_STAGE
+        later['same_descriptor_except_stage']=pop.exact(legacy,new)
+        later['pass']=later['pass'] and later['same_descriptor_except_stage'] and current['pass']
+    return dict(actual_055=later,scope='Pure comparison of historical 053, its projected cutter inputs and saved successors. No native geometry.',
                 projected_053_pass=not checks,actual_054=current,legacy_bore_errors=legacy_errors,
                 platform=platform.platform(),libc=platform.libc_ver(),python=platform.python_version(),
                 hashes={k:hashlib.sha256(v).hexdigest()for k,v in files.items()},total=n,
@@ -95,10 +105,12 @@ class FrozenBoreDiagnostic(unittest.TestCase):
             folder=ROOT/'.tools/mechanical-r2-runner'
             folder.mkdir(parents=True,exist_ok=True)
             (folder/'frozen-bore-diagnostic.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
-        info={k:v for k,v in result.items() if k not in ('differences','audit_errors','legacy_bore_errors','actual_054')}
+        info={k:v for k,v in result.items() if k not in ('differences','audit_errors','legacy_bore_errors','actual_054','actual_055')}
         info["actual_054_pass"]=result["actual_054"]["pass"] if result["actual_054"] else None
+        info['actual_055_pass']=result['actual_055']['pass']if result['actual_055']else None
         print('Frozen bore diagnostic '+json.dumps(info,sort_keys=True),flush=True)
         self.assertFalse(result['audit_errors'],info)
 
         self.assertTrue(all(v['field'][0]=='path' and v['extent'] for v in result['differences']))
         if result['actual_054'] is not None:self.assertTrue(result['actual_054']['pass'],result['actual_054'])
+        if result['actual_055'] is not None:self.assertTrue(result['actual_055']['pass'],result['actual_055'])

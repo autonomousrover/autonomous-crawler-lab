@@ -12,7 +12,7 @@ class Geometry(unittest.TestCase):
     def setUpClass(cls):cls.d=st.frame_design(ROOT)
 
     def test_new_stage(self):
-        self.assertEqual(self.d['stage'],'mechanical-system-portability-054')
+        self.assertEqual(self.d['stage'],'mechanical-native-guide-055')
 
     def test_both_ends_of_raw_barrier_are_rooted_beyond_slot(self):
         # Inspect actual inverted placed feature descriptors.

@@ -52275,19 +52275,260 @@
       "id": "mechanical-system-portability-054",
       "title": "Portable retained-rover assembly and service audit",
       "stage": "layout",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "failed",
+      "evidence_kind": "simulation",
       "created_at": "2026-12-06T00:42:34.504853Z",
-      "updated_at": "2026-12-06T01:27:13.582336Z",
+      "updated_at": "2026-12-06T01:56:56.408327Z",
       "question": "Can the source-defined bore audit reproduce across preparation and execution platforms and support all six integrated native assembly screens?",
-      "outcome": "Planned; no execution or physical validation claimed.",
+      "outcome": "Independent descriptor coverage passed, then a native wire-guide Boolean cut returned invalid geometry during construction. All322 covering tests passed first; no complete assembly, six-case verdicts or assembly exports exist. Preserve054; diagnose a separately registered055 successor.",
       "notebook": "research/notebooks/mechanical-system-portability-054.md",
-      "software": [],
+      "software": [
+        {
+          "name": "python",
+          "version": "3.11.15",
+          "role": "Actual registered producer environment; native guide construction failed",
+          "evidence": "results/mechanical-r2/054-run-01/manifest.json"
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "Actual registered producer environment; native guide construction failed",
+          "evidence": "results/mechanical-r2/054-run-01/manifest.json"
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "Actual registered producer environment; native guide construction failed",
+          "evidence": "results/mechanical-r2/054-run-01/manifest.json"
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "role": "Actual registered producer environment; native guide construction failed",
+          "evidence": "results/mechanical-r2/054-run-01/manifest.json"
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1",
+          "role": "Actual registered producer environment; native guide construction failed",
+          "evidence": "results/mechanical-r2/054-run-01/manifest.json"
+        },
+        {
+          "name": "Ubuntu",
+          "version": "24.04.5 LTS",
+          "role": "Actual native producer operating system",
+          "evidence": "research/evidence/mechanical-system-portability-054/producer-environment/os-release.txt"
+        },
+        {
+          "name": "Node.js",
+          "version": "26.13.1",
+          "role": "Later isolated failure replay capture, separate from native producer",
+          "evidence": "research/evidence/mechanical-system-portability-054/capture-01/capture-audit.json"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "Later isolated failure replay capture, separate from native producer",
+          "evidence": "research/evidence/mechanical-system-portability-054/capture-01/capture-audit.json"
+        },
+        {
+          "name": "Chromium headless shell",
+          "version": "149.0.7827.55",
+          "role": "Later isolated failure replay capture, separate from native producer",
+          "evidence": "research/evidence/mechanical-system-portability-054/capture-01/capture-audit.json"
+        }
+      ],
       "parts": [],
-      "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Portable canonical descriptor frozen only after322 complete native tests without skips,14 isolated native methods, required-file Linux comparison and independent review05. Physical geometry unchanged;176 nominal wire diameters bound to approved prior input. One3500mAh2S pack; JP201 open. Native project results remain unexecuted before the exact execution marker.",
-      "next_steps": "Execute frozen054-run-01 once using the exact committed marker. Preserve every outcome and raw export. Independently review actual native six-case outputs/manufacturing/STEP and isolated headless viewer captures before Task5. Task5 must gate on finalmanifest/report/static/service/reimport outcomes; wire-loads selected_static_pass precedes reimport."
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ed31e0e960c112d75b6cf6d2f11b14a23084271f",
+          "path": "configs/mechanical-r2/protocol.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ed31e0e960c112d75b6cf6d2f11b14a23084271f",
+          "path": "configs/mechanical-r2/system-placement-054-freeze.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ed31e0e960c112d75b6cf6d2f11b14a23084271f",
+          "path": "configs/mechanical-r2/cad-requirements-lock.txt"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "configs/mechanical-r2/system-placement-054-freeze.json",
+          "sha256": "6e1419fb3e0bb34b2d8a3c7a703d709a50bf95b133871d3e1ea8d09c756836d3",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: system-placement-054-freeze.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/artifact-acquisition.json",
+          "sha256": "08329fb38770277699d0e43f29c4f645726f8c1dcaea1541b79c020468bcf9fc",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: artifact-acquisition.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/capture-01/capture-audit.json",
+          "sha256": "eae78834225e3c3ed5019e5cb61156189aef7f0cc838c64427d0d94dca09d3f6",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: capture-audit.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/capture-01/wire-guide-construction-failure-desktop.png",
+          "sha256": "98d8ff50398fc958a58999f18d9343ece2dbaefd92f799d8989e143667d4c7cd",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: wire-guide-construction-failure-desktop.png"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/capture-01/wire-guide-construction-failure-mobile.png",
+          "sha256": "c77a0a22a20e5949c58632c64d21654d985ea1a1b3578409d3198ad1d0bb03cb",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: wire-guide-construction-failure-mobile.png"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/input-git-audit.json",
+          "sha256": "913c792474b35d022b8d7b049bb3c70f77b88a1bf9df4cd3d334de588fd88c63",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: input-git-audit.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/pre-freeze-portability-review-05.md",
+          "sha256": "820cfac06b667f38d2783d1be3cbda0a519f7a00afd5fae5b54b6f5f9e2e0f55",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: pre-freeze-portability-review-05.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/054-run-01-start.json",
+          "sha256": "91db13bcd96f40271954eba4a04c366932a8b6c098427a116dd11feb67aa4767",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: 054-run-01-start.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/frozen-bore-diagnostic.json",
+          "sha256": "54f788534d410315ed7155d97c3e2ed4c26b6586ddefea5f0a2a7ea2bcb93407",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: frozen-bore-diagnostic.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/isolated-guides.json",
+          "sha256": "bdad8a65add7b627a30758eb4c9bf0a83a0ef15996e1991279310004771b1a0c",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: isolated-guides.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/isolated-topology.json",
+          "sha256": "7b6530f1028a87aa6c250bbef867792d9d0eb5dbf5ee28e35d44e319a639a917",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: isolated-topology.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/os-release.txt",
+          "sha256": "87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: os-release.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/python-version.txt",
+          "sha256": "b1d173e941dbfa8bbabe0c832c75d9449f31942f882d76510e027fa02de2cae0",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: python-version.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/quick-native.json",
+          "sha256": "3b0435a492ab0e27268ea291b1c3f1fc1b808570dd956ba721287895bb68b12d",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: quick-native.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/requirements-lock.txt",
+          "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: requirements-lock.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/source-commit.txt",
+          "sha256": "00347dd0ffc4320df073c7e89055622f36791024bc3e5ba19c59abafdf286405",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: source-commit.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/synthetic-toolchain-probe.step",
+          "sha256": "140d7a523e39b87fc603996be945e3b7750c88812bcc4c34e1772c9498a28b59",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: synthetic-toolchain-probe.step"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/toolchain-check.json",
+          "sha256": "c40cd1f70adf7f6d0144ee4ffded2d9f12b81fecdb2c5dadab3a9de7dd8f0653",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: toolchain-check.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/producer-environment/uname.txt",
+          "sha256": "ce12b5324c5c90c7758a282a1d26f9c2da6c3c298a6828ceee845584344eac62",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: uname.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-portability-054/wire-guide-construction-failure.svg",
+          "sha256": "332aa42a416e7b4a65cd91cb7d2c0981836fa073e88e11f5112a5dc490408608",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: wire-guide-construction-failure.svg"
+        },
+        {
+          "path": "results/mechanical-r2/054-run-01/execution-failure.json",
+          "sha256": "c1cbe53e56b755029a835c85ba8b415068d6b3cfbebc5a318a4139f6c706860f",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: execution-failure.json"
+        },
+        {
+          "path": "results/mechanical-r2/054-run-01/manifest.json",
+          "sha256": "01562b159ec77d6a6f7b291c7d5febfaa5ee7431a731cdbbcc7199c0efa10f80",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: manifest.json"
+        },
+        {
+          "path": "results/mechanical-r2/054-run-01/runtime-coverage.json",
+          "sha256": "b75993707febb76d8b66f685152d3830ac53a4342d5c9f6bc01c7c6543d213b1",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: runtime-coverage.json"
+        },
+        {
+          "path": "results/mechanical-r2/054-run-01/runtime.json",
+          "sha256": "46bb1094ba1e70a1e2086770de9c8412a18e9a8c20cee2cb5f72c80f081a15bc",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: runtime.json"
+        },
+        {
+          "path": "tools/capture_mechanical_r2_guide_failure.cjs",
+          "sha256": "e4ff97ffceae30432bc29653bc820c47adfe60368614f7e7bd9c986a9805023a",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: capture_mechanical_r2_guide_failure.cjs"
+        },
+        {
+          "path": "web/mechanical-r2/trials/054.html",
+          "sha256": "4f9d104fea8b448138b93e76741c30131ecec1f9c4eac37aebb9806ccd96db53",
+          "description": "Retained054 native failure, approved frozen input or separately pinned preparation/replay provenance: 054.html"
+        }
+      ],
+      "metadata_notes": "Actual producer ed31e0e960c112d75b6cf6d2f11b14a23084271f;468 frozen input hashes verified against producing Git objects and3raw output hashes/sizes verified. Descriptor coverage passed. Native construction ran from 2026-12-06T01:46:59.993461+00:00 to 2026-12-06T01:48:43.165125+00:00 and stopped at mechanical_r2_routing_support.cast. The exact failing guide and coordinate/cache effects await source-isolated diagnostics. Later replay 3c898ac6ac2e500074091d1e885c00e9fd4a37be was captured separately in isolated sandboxed headless Chromium; desktop/mobile inspected. No complete CAD fit, service, load or physical conclusion.",
+      "next_steps": "Preserve054 unchanged. Diagnose each source-defined standalone guide in original and parent coordinates with cached/fresh cutters. Review any correction, rerun native fixtures, then freeze planned055 for one explicit registered assembly run. Task5 remains gated on final static/service/STEP acceptance.",
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "research/evidence/mechanical-system-portability-054/wire-guide-construction-failure.svg",
+          "alt": "Actual054 native guide construction stopped after descriptor coverage passed",
+          "caption": "468 committed inputs verified; descriptor coverage passed but an invalid native Boolean cut stopped complete construction. Zero case verdicts and assembly exports. No CAD render or physical acceptance.",
+          "raw_artifacts": [
+            "results/mechanical-r2/054-run-01/manifest.json",
+            "results/mechanical-r2/054-run-01/runtime-coverage.json",
+            "results/mechanical-r2/054-run-01/execution-failure.json"
+          ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "research/evidence/mechanical-system-portability-054/capture-01/wire-guide-construction-failure-desktop.png",
+          "alt": "Actual later replay of retained054 native construction failure",
+          "caption": "Actual isolated desktop/mobile replay capture. No completed assembly or selected fit/service result exists for054.",
+          "raw_artifacts": [
+            "results/mechanical-r2/054-run-01/manifest.json",
+            "results/mechanical-r2/054-run-01/runtime-coverage.json",
+            "results/mechanical-r2/054-run-01/execution-failure.json",
+            "research/evidence/mechanical-system-portability-054/capture-01/capture-audit.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "3c898ac6ac2e500074091d1e885c00e9fd4a37be",
+              "path": "web/mechanical-r2/trials/054.html"
+            },
+            "captured_at": "2026-12-06T01:53:44.711Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "Isolated Chromium headless shell / Playwright 1.65.2",
+              "version": "149.0.7827.55"
+            },
+            "context": "Actual failed-native-construction JSON replay. Fresh temporary profile, sandbox, localhost-only network and committed served-byte verification. Desktop/mobile inspected; no user Chrome or profile accessed."
+          }
+        }
+      ]
     },
     {
       "id": "mechanical-native-guide-055",

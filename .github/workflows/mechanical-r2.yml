@@ -12,7 +12,8 @@ permissions:
 jobs:
   native-checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    # Includes expanded per-part placement fixtures, the 90-minute system step and artifact upload.
+    timeout-minutes: 180
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
