@@ -1,0 +1,93 @@
++ /usr/bin/python3 -m unittest discover -s tests -p test_dispatch_research_history.py -v
+test_admission_denial_records_result_and_never_runs_child (test_dispatch_research_history.ResearchHistoryDispatchTest.test_admission_denial_records_result_and_never_runs_child) ... ok
+test_audit_failure_prevents_build (test_dispatch_research_history.ResearchHistoryDispatchTest.test_audit_failure_prevents_build) ... ok
+test_bad_docs_ref_cannot_start_git_fetch_for_docs (test_dispatch_research_history.ResearchHistoryDispatchTest.test_bad_docs_ref_cannot_start_git_fetch_for_docs) ... ok
+test_failed_child_preserves_checkpoint_log_and_hash (test_dispatch_research_history.ResearchHistoryDispatchTest.test_failed_child_preserves_checkpoint_log_and_hash) ... ok
+test_historical_unittests_receive_verified_docs_checkout (test_dispatch_research_history.ResearchHistoryDispatchTest.test_historical_unittests_receive_verified_docs_checkout) ... + /usr/bin/python3 -m unittest discover -s tests -p test_dispatch_research_history.py -v
++ /usr/bin/python3 -m unittest discover -s tests -p test_research*.py -v
++ node --version
++ node --test tests/test_pi_policy_guide.cjs
++ /usr/bin/python3 -m unittest discover -s tests -p test_controller_protocol.py -v
++ /usr/bin/python3 scripts/check_research.py --source-repo https://github.com/pwdel/autonomous-crawler-docs=/home/runner/.local/state/autonomousrover-dispatch/jobs/research-47707591340-1-validate/scratch-mig0b8ow/tmpwo7u7h0m/.reference/autonomous-crawler-docs
++ /usr/bin/python3 tools/research-workflow/scripts/research.py --root . build
+ok
+test_hydration_pins_docs_and_keeps_both_histories (test_dispatch_research_history.ResearchHistoryDispatchTest.test_hydration_pins_docs_and_keeps_both_histories) ... ok
+test_wrong_bootstrap_sha_halts_before_network (test_dispatch_research_history.ResearchHistoryDispatchTest.test_wrong_bootstrap_sha_halts_before_network) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.054s
+
+OK
++ /usr/bin/python3 -m unittest discover -s tests -p test_research*.py -v
+test_audit_preserves_git_show_hashes_counts_and_uses_one_process_per_repository (test_research_batch.ResearchBatchTests.test_audit_preserves_git_show_hashes_counts_and_uses_one_process_per_repository) ... ok
+test_hash_mismatch_still_fails_and_closes_all_repository_processes (test_research_batch.ResearchBatchTests.test_hash_mismatch_still_fails_and_closes_all_repository_processes) ... ok
+test_missing_source_blob_still_fails_and_closes_all_repository_processes (test_research_batch.ResearchBatchTests.test_missing_source_blob_still_fails_and_closes_all_repository_processes) ... ok
+test_reader_preserves_spaced_paths_binary_contents_and_framing_after_missing_blob (test_research_batch.ResearchBatchTests.test_reader_preserves_spaced_paths_binary_contents_and_framing_after_missing_blob) ... ok
+test_executed_and_planned_evidence_stay_separate (test_research_history.ResearchHistoryTests.test_executed_and_planned_evidence_stay_separate) ... ok
+test_registered_history_and_snapshot_evidence (test_research_history.ResearchHistoryTests.test_registered_history_and_snapshot_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 47.597s
+
+OK
++ node --version
+v22.23.5
++ node --test tests/test_pi_policy_guide.cjs
+TAP version 13
+# Subtest: fixed-SOC uses selected usable capacity, not a fixed Wh or permanent-on promise
+ok 1 - fixed-SOC uses selected usable capacity, not a fixed Wh or permanent-on promise
+  ---
+  duration_ms: 4.189788
+  type: 'test'
+  ...
+# Subtest: bounded explanation matches the producing Python admission contract across pack sizes
+ok 2 - bounded explanation matches the producing Python admission contract across pack sizes
+  ---
+  duration_ms: 548.171558
+  type: 'test'
+  ...
+# Subtest: forecast adds a paid stored-energy gate without counting future harvest as stored
+ok 3 - forecast adds a paid stored-energy gate without counting future harvest as stored
+  ---
+  duration_ms: 0.27621
+  type: 'test'
+  ...
+# Subtest: service priority changes motor permission, not the Pi session duration or energy threshold
+ok 4 - service priority changes motor permission, not the Pi session duration or energy threshold
+  ---
+  duration_ms: 0.113493
+  type: 'test'
+  ...
+# Subtest: full pack can still be too small to satisfy its actual protected-energy rule
+ok 5 - full pack can still be too small to satisfy its actual protected-energy rule
+  ---
+  duration_ms: 0.122295
+  type: 'test'
+  ...
+# Subtest: missing captured parameters are explicit, never guessed
+ok 6 - missing captured parameters are explicit, never guessed
+  ---
+  duration_ms: 0.079765
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 913.447823
++ /usr/bin/python3 -m unittest discover -s tests -p test_controller_protocol.py -v
+test_archived_model_matches_recorded_origin_hash (test_controller_protocol.ControllerProtocolTests.test_archived_model_matches_recorded_origin_hash) ... ok
+test_protocol_experiment_preserves_failure_cases_and_timing (test_controller_protocol.ControllerProtocolTests.test_protocol_experiment_preserves_failure_cases_and_timing) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.698s
+
+OK
++ /usr/bin/python3 scripts/check_research.py --source-repo https://github.com/pwdel/autonomous-crawler-docs=/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.reference/autonomous-crawler-docs
+{"covered_sources": 4195, "edges": 140, "nodes": 95, "plugin_versions": {"engineering-story": "0.3.1", "research-workflow": "0.6.0"}, "runtime_version": "0.6.0", "verified_artifacts": 3494}
++ /usr/bin/python3 tools/research-workflow/scripts/research.py --root . build
+Built 95 stage pages in /home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/research-site

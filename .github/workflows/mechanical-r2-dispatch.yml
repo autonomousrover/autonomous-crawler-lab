@@ -2,11 +2,11 @@ name: Dispatch bounded mechanical R2 evidence
 on:
   push:
     branches:
-      - dispatch/mechanical-r2/interface057-probe01
-      - dispatch/mechanical-r2/capture056-attempt03
+      - dispatch/mechanical-r2/interface057-probe02
+      - dispatch/mechanical-r2/capture056-attempt04
     paths:
-      - 'configs/dispatch/interface057-probe01-request.json'
-      - 'configs/dispatch/capture056-attempt03-request.json'
+      - 'configs/dispatch/interface057-probe02-request.json'
+      - 'configs/dispatch/capture056-attempt04-request.json'
 permissions:
   contents: read
 concurrency:
@@ -18,11 +18,11 @@ jobs:
       github.run_attempt == '1' &&
       github.event_name == 'push' &&
       github.event.created && !github.event.deleted &&
-      ((github.ref_name == 'dispatch/mechanical-r2/interface057-probe01' &&
-        github.event.head_commit.message == 'Dispatch mechanical R2 interface057-probe01') ||
-       (github.ref_name == 'dispatch/mechanical-r2/capture056-attempt03' &&
-        github.event.head_commit.message == 'Dispatch mechanical R2 capture056-attempt03'))
-    runs-on: ubuntu-24.04
+      ((github.ref_name == 'dispatch/mechanical-r2/interface057-probe02' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 interface057-probe02') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture056-attempt04' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture056-attempt04'))
+    runs-on: ${{ github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt04' && 'ubuntu-22.04' || 'ubuntu-24.04' }}
     timeout-minutes: 44
     steps:
       - uses: actions/checkout@v7.0.1
@@ -37,7 +37,7 @@ jobs:
       - name: Guard and dispatch the exact request
         env:
           DISPATCH_EVIDENCE: ${{ runner.temp }}/mechanical-r2-dispatch
-        run: /usr/bin/python3 -B tools/dispatch-mechanical-r2/hosted_dispatch.py
+        run: bash tools/dispatch-mechanical-r2/select_hosted_python.sh
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
@@ -50,8 +50,8 @@ jobs:
         with:
           name: mechanical-r2-stage-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/mechanical-r2-dispatch/stage/interface057-probe01/
-            research/evidence/mechanical-checkpointed-system-056/capture-03/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/interface057-probe02/
+            research/evidence/mechanical-checkpointed-system-056/capture-04/
           if-no-files-found: ignore
           compression-level: 0
           retention-days: 30

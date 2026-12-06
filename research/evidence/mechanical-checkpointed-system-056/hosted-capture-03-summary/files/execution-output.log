@@ -1,0 +1,47 @@
+Serving immutable commit a3b173b8f6b5afabdd6a1f4f9b0bafea281173de on http://127.0.0.1:8878
+127.0.0.1 - - [06/Dec/2026 22:04:54] "HEAD /web/mechanical-r2/index.html?run=056-run-01 HTTP/1.1" 200 -
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+Chromium sandboxing failed!
+================================
+To avoid the sandboxing issue, do either of the following:
+  - (preferred): Configure your environment to support sandboxing
+  - (alternative): Launch Chromium without sandbox using 'chromiumSandbox: false' option
+================================
+
+Call log:
+  - <launching> /home/runner/work/_temp/mechanical-r2-dispatch/toolchain/browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --use-gl=angle --use-angle=swiftshader --user-data-dir=/home/runner/.local/state/autonomousrover-dispatch/jobs/capture056-attempt03-47707789148-execution/scratch-90z5gq5z/playwright_chromiumdev_profile-erakvb --remote-debugging-pipe --no-startup-window
+  - <launched> pid=2419
+  - [pid=2419][err] [1206/220454.699217:FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:145] No usable sandbox! If you are running on Ubuntu 23.10+ or another Linux distro that has disabled unprivileged user namespaces with AppArmor, see https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md. Otherwise see https://chromium.googlesource.com/chromium/src/+/main/docs/linux/suid_sandbox_development.md for more information on developing with the (older) SUID sandbox. If you want to live dangerously and need an immediate workaround, you can try using --no-sandbox.
+  - [pid=2419] <gracefully close start>
+  - [pid=2419] <kill>
+  - [pid=2419] <will force kill>
+  - [pid=2419] <process did exit: exitCode=null, signal=SIGTRAP>
+  - [pid=2419] starting temporary directories cleanup
+  - [pid=2419] finished temporary directories cleanup
+  - [pid=2419] <gracefully close end>
+
+    at main (/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/capture_mechanical_r2_system.cjs:70:30) {
+  log: [
+    '  - <launching> /home/runner/work/_temp/mechanical-r2-dispatch/toolchain/browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --use-gl=angle --use-angle=swiftshader --user-data-dir=/home/runner/.local/state/autonomousrover-dispatch/jobs/capture056-attempt03-47707789148-execution/scratch-90z5gq5z/playwright_chromiumdev_profile-erakvb --remote-debugging-pipe --no-startup-window',
+    '  - <launched> pid=2419',
+    '  - [pid=2419][err] [1206/220454.699217:FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:145] No usable sandbox! If you are running on Ubuntu 23.10+ or another Linux distro that has disabled unprivileged user namespaces with AppArmor, see https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md. Otherwise see https://chromium.googlesource.com/chromium/src/+/main/docs/linux/suid_sandbox_development.md for more information on developing with the (older) SUID sandbox. If you want to live dangerously and need an immediate workaround, you can try using --no-sandbox.',
+    '  - [pid=2419] <gracefully close start>',
+    '  - [pid=2419] <kill>',
+    '  - [pid=2419] <will force kill>',
+    '  - [pid=2419] <process did exit: exitCode=null, signal=SIGTRAP>',
+    '  - [pid=2419] starting temporary directories cleanup',
+    '  - [pid=2419] finished temporary directories cleanup',
+    '  - [pid=2419] <gracefully close end>'
+  ]
+}
+Traceback (most recent call last):
+  File "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch-mechanical-r2/hosted_dispatch.py", line 478, in <module>
+    capture(args[0], Path(args[1]), Path(args[2]))
+  File "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch-mechanical-r2/hosted_dispatch.py", line 342, in capture
+    run(pins["node_path"], "--require", str(HERE / "owned_browser_group.cjs"),
+  File "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch-mechanical-r2/hosted_dispatch.py", line 186, in run
+    subprocess.run(args, cwd=ROOT, check=True, **options)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/home/runner/work/_temp/mechanical-r2-dispatch/toolchain/node-v26.13.1-linux-x64/bin/node', '--require', '/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch-mechanical-r2/owned_browser_group.cjs', 'tools/capture_mechanical_r2_system.cjs', 'http://127.0.0.1:8878/web/mechanical-r2/index.html?run=056-run-01', '/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/research/evidence/mechanical-checkpointed-system-056/capture-03', '/home/runner/work/_temp/mechanical-r2-dispatch/toolchain/browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell')' returned non-zero exit status 1.

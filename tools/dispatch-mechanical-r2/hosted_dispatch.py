@@ -15,22 +15,24 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlencode
 
+from install_chromium import install_snapshot, snapshot_url
+from install_native_python import VERSION as PYTHON, loader_environment, native_python, runtime_identity
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CONFIG = ROOT / "configs/dispatch"
 VENDOR = HERE / "vendor"
-MODES = ("interface057-probe01", "capture056-attempt03")
+MODES = ("interface057-probe02", "capture056-attempt04")
+RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04"}
 PRODUCER = "ec3613b07d71b56f0af1f5e352ff44840919b4ca"
 PACKET = "3c6a9e56c2b2158010849db401d04a96ad3782e5"
 PACKET_DIR = "results/mechanical-r2/056-run-01"
 PACKET_RUNTIME_SHA256 = "f65582e0dcd027c1f98ffd597db8e346323d01063d02659c55f0cfc451fdc033"
-CAPTURE = ROOT / "research/evidence/mechanical-checkpointed-system-056/capture-03"
-PYTHON = "3.11.15"
+CAPTURE = ROOT / "research/evidence/mechanical-checkpointed-system-056/capture-04"
 NODE = "26.13.1"
 PLAYWRIGHT = "1.65.2"
 PLAYWRIGHT_BUNDLE_SHA256 = "874451b4e7acf90cda4330be42db2259c9e5036c22150f18016f04768434234c"
-CHROMIUM = "159.0.8154.6"
-CHROMIUM_REVISION = "1255"
+CHROMIUM_PIN = CONFIG / "capture056-attempt04-chromium.json"
 REPOSITORY = "pwdel/autonomous-crawler-lab"
 ORIGIN = f"https://github.com/{REPOSITORY}.git"
 WORKFLOW_RUNS_API = f"https://api.github.com/repos/{REPOSITORY}/actions/workflows/mechanical-r2-dispatch.yml/runs"
@@ -148,17 +150,29 @@ def read_run_history(branch, head, run_id, summary):
         json_write(summary / "workflow-history.json", receipt)
 
 
-def cached_native_python(env):
-    cache = env.get("RUNNER_TOOL_CACHE")
-    if not cache:
-        raise RuntimeError("Runner tool cache is unavailable")
-    executable = Path(cache) / "Python" / PYTHON / "x64" / "bin" / "python"
-    if not executable.is_file() or not os.access(executable, os.X_OK):
-        raise RuntimeError(f"Required cached Python {PYTHON} is unavailable")
-    version = subprocess.check_output([executable, "--version"], text=True, timeout=10).strip()
-    if version != f"Python {PYTHON}":
-        raise RuntimeError(f"Cached Python runtime does not match {PYTHON}")
-    return executable
+def runner_image(mode):
+    release = platform.freedesktop_os_release()
+    actual = f"{release.get('ID')}-{release.get('VERSION_ID')}"
+    if actual != RUNNER_IMAGES[mode]:
+        raise ValueError(f"Expected {RUNNER_IMAGES[mode]}, observed {actual}")
+    return actual
+
+
+def kernel_namespace_context():
+    paths = {
+        "apparmor_enabled": "/sys/module/apparmor/parameters/enabled",
+        "apparmor_restrict_unprivileged_userns": "/proc/sys/kernel/apparmor_restrict_unprivileged_userns",
+        "unprivileged_userns_clone": "/proc/sys/kernel/unprivileged_userns_clone",
+        "max_user_namespaces": "/proc/sys/user/max_user_namespaces",
+        "current_apparmor_label": "/proc/self/attr/current",
+    }
+    result = {}
+    for name, path in paths.items():
+        try:
+            result[name] = Path(path).read_text().strip()
+        except OSError as error:
+            result[name] = {"value": None, "errno": error.errno}
+    return result
 
 
 def verify_vendor(vendor=VENDOR):
@@ -235,16 +249,23 @@ def hydrate(mode, head, summary):
                        text=True, cwd=ROOT, check=True)
 
 
-def install(mode, tools, summary, native_python):
+def install(mode, tools, summary):
     if mode == MODES[0]:
+        runtime, identity = native_python(os.environ, tools, summary)
+        json_write(summary / "native-python.json", {"executable": str(runtime), **identity})
+        prefix = Path(identity["expected_prefix"])
+        child_env = loader_environment(prefix, os.environ)
         venv = tools / "venv"
-        run(native_python, "-m", "venv", str(venv))
+        run(runtime, "-I", "-m", "venv", str(venv), env=child_env)
         python = venv / "bin/python"
+        if runtime_identity(python, prefix, child_env, venv=venv)["pip"] is None:
+            raise RuntimeError("Native venv lacks pip")
         lock = ROOT / "configs/mechanical-r2/cad-requirements-lock.txt"
         run(str(python), "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir",
-            "--only-binary=:all:", "--no-deps", "-r", str(lock))
-        run(str(python), "-m", "pip", "check")
-        run(str(python), "-B", __file__, "verify-python", str(lock), str(summary))
+            "--only-binary=:all:", "--no-deps", "-r", str(lock), env=child_env)
+        run(str(python), "-m", "pip", "check", env=child_env)
+        run(str(python), "-B", __file__, "verify-python", str(lock), str(summary), str(venv),
+            env=child_env)
     else:
         # Use the exact official node archive for this known recorded runtime.
         url = f"https://nodejs.org/dist/v{NODE}/"
@@ -258,9 +279,9 @@ def install(mode, tools, summary, native_python):
             raise ValueError("Node archive digest differs from upstream checksum")
         run("tar", "-xJf", str(archive), "-C", str(tools))
         runtime = tools / filename.removesuffix(".tar.xz") / "bin"
+        archive.unlink()
         env = {**os.environ, "PATH": f"{runtime}:{os.environ['PATH']}",
-               "PLAYWRIGHT_BROWSERS_PATH": str(tools / "browsers"),
-               "npm_config_cache": os.environ["TMPDIR"]}
+               "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1", "npm_config_cache": os.environ["TMPDIR"]}
         if subprocess.check_output([runtime / "node", "--version"], text=True).strip() != f"v{NODE}":
             raise ValueError("Node runtime differs from pin")
         run(str(runtime / "npm"), "--prefix", str(tools), "install", "--no-save", "--no-package-lock",
@@ -271,36 +292,47 @@ def install(mode, tools, summary, native_python):
         bundle_hash = sha(package / "lib/coreBundle.js")
         if bundle_hash != PLAYWRIGHT_BUNDLE_SHA256:
             raise ValueError("Installed Playwright launcher bytes differ from reviewed bundle")
-        manifest = json.loads((package / "browsers.json").read_text())
-        shell = next(item for item in manifest["browsers"] if item["name"] == "chromium-headless-shell")
-        if (shell["browserVersion"], shell["revision"]) != (CHROMIUM, CHROMIUM_REVISION):
-            raise ValueError("Packaged Chromium headless shell differs from the reviewed pin")
-        run(str(runtime / "node"), str(package / "cli.js"), "install",
-            "--only-shell", "--no-progress", "chromium", env=env)
-        browser = (tools / "browsers" / f"chromium_headless_shell-{CHROMIUM_REVISION}"
-                   / "chrome-headless-shell-linux64/chrome-headless-shell")
-        if not browser.is_file() or not os.access(browser, os.X_OK):
-            raise ValueError("Playwright did not install the pinned Chromium headless shell")
-        browser_version = subprocess.check_output([browser, "--version"], text=True, timeout=15).strip()
-        if CHROMIUM not in browser_version.split():
-            raise ValueError(f"Installed Chromium headless shell differs from pin: {browser_version}")
+        pin = json.loads(CHROMIUM_PIN.read_text())
+        json_write(summary / "chromium-source.json", {**pin, "download_url": snapshot_url(pin),
+                                                      "pin_sha256": sha(CHROMIUM_PIN)})
+        browser, archive_sha256, browser_version = install_snapshot(
+            pin, Path(os.environ["TMPDIR"]), tools, summary)
         json_write(summary / "toolchain.json", {"node": NODE, "node_archive_sha256": hashes[filename],
-                                               "playwright": PLAYWRIGHT, "chromium": CHROMIUM,
+                                               "playwright": PLAYWRIGHT, "chromium": pin["version"],
                                                "playwright_core_bundle_sha256": bundle_hash,
                                                "owned_browser_group_sha256": sha(HERE / "owned_browser_group.cjs"),
-                                               "chromium_revision": CHROMIUM_REVISION,
+                                               "chromium_snapshot": pin,
+                                               "chromium_archive_sha256": archive_sha256,
                                                "chromium_version_output": browser_version,
                                                "chromium_executable_sha256": sha(browser),
                                                "browser": str(browser), "node_path": str(runtime / "node")})
 
 
 
-def verify_python(lock, summary):
+def verify_python(lock, summary, venv):
     pinned = dict(line.split("==") for line in lock.read_text().splitlines() if line)
     installed = {name: metadata.version(name) for name in pinned}
     if platform.python_version() != PYTHON or installed != pinned:
         raise ValueError("Python/CAD runtime differs from the committed pin set")
-    json_write(summary / "toolchain.json", {"python": PYTHON, "lock_sha256": sha(lock), "pins": installed})
+    native = json.loads((summary / "native-python.json").read_text())
+    identity = runtime_identity(sys.executable, Path(native["expected_prefix"]), os.environ, venv=venv)
+    json_write(summary / "toolchain.json", {"python": PYTHON, "lock_sha256": sha(lock),
+                                               "pins": installed, "native_runtime": native,
+                                               "venv": identity})
+
+
+def run_native(tools, summary, output):
+    toolchain = json.loads((summary / "toolchain.json").read_text())
+    native = toolchain["native_runtime"]
+    prefix = Path(native["expected_prefix"])
+    child_env = loader_environment(prefix, os.environ)
+    venv = tools / "venv"
+    python = venv / "bin/python"
+    identity = runtime_identity(python, prefix, child_env, venv=venv)
+    if identity != toolchain["venv"] or identity["mapped_libpython"] != native["mapped_libpython"]:
+        raise RuntimeError("Native runtime identity changed after install")
+    run(str(python), "-B", "-m", "experiments.mechanical_r2_interface_probe", "--output", str(output),
+        env=child_env)
 
 
 def stop_server(server):
@@ -344,7 +376,7 @@ def capture(head, tools, summary):
             str(CAPTURE), pins["browser"], env=env)
         result = json.loads((CAPTURE / "capture-audit.json").read_text())
         if (result["status"] != "passed" or result["source"]["commit"] != head
-                or result["tools"]["browser"] != CHROMIUM or len(result["captures"]) != 7
+                or result["tools"]["browser"] != pins["chromium"] or len(result["captures"]) != 7
                 or len(list(CAPTURE.glob("*.png"))) != 7):
             raise ValueError("Capture audit differs from expected source, browser or seven-image contract")
     finally:
@@ -425,31 +457,31 @@ def main():
                         git("show", "-s", "--format=%B", head),
                         git("diff-tree", "--no-commit-id", "--name-status", "-r", head).splitlines(), request)
         if sys.version_info < (3, 11) or platform.system() != "Linux" or platform.machine() != "x86_64":
-            raise ValueError("Expected system Python 3.11+ on GitHub-hosted x86_64 Linux")
+            raise ValueError("Expected installed Python 3.11+ on GitHub-hosted x86_64 Linux")
         if mode == MODES[1] and (CAPTURE.exists() or git(
                 "ls-tree", head, "--", CAPTURE.relative_to(ROOT).as_posix())):
             raise FileExistsError(CAPTURE)
         policy = CONFIG / f"{mode}-policy.json"
         status.update(mode=mode, source_commit=parents[0], host=platform.platform(),
                       event=env["GITHUB_EVENT_NAME"], ref=env["GITHUB_REF"],
-                      launcher_python=platform.python_version(),
+                      runner_image=runner_image(mode), image_version=env.get("ImageVersion"),
+                      launcher_python=platform.python_version(), launcher_executable=sys.executable,
                       policy=check_policy(policy), policy_sha256=sha(policy),
                       dispatcher=verify_vendor())
+        if mode == MODES[1]:
+            status["kernel_user_namespaces"] = kernel_namespace_context()
         json_write(summary / "host-context.json", status)
         status["phase"] = "workflow-history"
         read_run_history(env["GITHUB_REF"].removeprefix("refs/heads/"), head,
                          int(env["GITHUB_RUN_ID"]), summary)
-        status["phase"] = "runtime-prerequisite"
-        native_python = str(cached_native_python(env)) if mode == MODES[0] else sys.executable
         tools.mkdir()
         copy_diagnostics = mode == MODES[0]
         output = stage / mode if copy_diagnostics else CAPTURE
         cli = [sys.executable, "-B", __file__]
         work = {
             "inputs": [*cli, "hydrate", mode, head, str(summary)],
-            "install": [*cli, "install", mode, str(tools), str(summary), native_python],
-            "execution": ([str(tools / "venv/bin/python"), "-B", "-m",
-                           "experiments.mechanical_r2_interface_probe", "--output", str(output)]
+            "install": [*cli, "install", mode, str(tools), str(summary)],
+            "execution": ([*cli, "run-native", str(tools), str(summary), str(output)]
                           if mode == MODES[0] else [*cli, "capture", head, str(tools), str(summary)]),
         }
         for phase, command in work.items():
@@ -471,9 +503,11 @@ if __name__ == "__main__":
         if action == "hydrate" and args[0] in MODES:
             hydrate(args[0], args[1], Path(args[2]))
         elif action == "install" and args[0] in MODES:
-            install(args[0], Path(args[1]), Path(args[2]), args[3])
+            install(args[0], Path(args[1]), Path(args[2]))
         elif action == "verify-python":
-            verify_python(Path(args[0]), Path(args[1]))
+            verify_python(Path(args[0]), Path(args[1]), Path(args[2]))
+        elif action == "run-native":
+            run_native(Path(args[0]), Path(args[1]), Path(args[2]))
         elif action == "capture":
             capture(args[0], Path(args[1]), Path(args[2]))
         else:

@@ -1,0 +1,48 @@
+# Task 5 synthetic CAD bundle preparation review
+
+**Disposition — hold for corrections.** This review used the exporter and runner source at lab HEAD `14e5c858c2ed45fa6778a8fa88001e38fdb3158d` and invented fixtures. The reviewed reader SHA-256 is `023d21e6fea3459346d2957c1c9ee8e960cb7edf6ce6502196fdcac249f14dca`. The reviewed test SHA-256 is `f27c75dfe30a927ce3ec95e3ddabc981bd8e8e9c76fb4a19dbf136ff10bfadfa`. Task 4 production review remains a hard gate for project calculations.
+
+## Spec
+
+1. **Critical — Failed selected checks can yield an eligible bundle.** `experiments/mechanical_r2_analysis.py:179–203` mirrors direct dictionary check flags into the summary and compares the aggregate case flags across outputs. It accepts nominal `pass=true` with `pairs.pass=false` and service `pass=true` with an operation in `checks` reporting `pass=false`. Both invented bundles passed `require_eligible=True` after sealing. The producer aggregates the nominal checks and ANDs the result with STEP reimport, and aggregates the wired-service operations. The exporter summary exposes the service operation and obstruction counts for this purpose. Validate the source-defined final nominal and service aggregation, including the required reimport record and its outcome. Preserve honest failed selected cases as explicitly ineligible diagnostics. Keep the earlier wire-load flag outside the decision. See `experiments/mechanical_r2_system_cad.py:634,466,721–730,823–832`.
+2. **Important — A seventh raw case file can enter a verified bundle.** `experiments/mechanical_r2_analysis.py:139–159,427` requires the six expected paths and checks the declared case keys. It accepted a manifest-listed `cases/invented-extra.json`, then returned just the six known cases. Require exact raw case JSON paths once the manifest tree is closed. The exporter writes a raw record per case and uses `.mesh.json.gz` for comparison geometry. See `experiments/mechanical_r2_system_cad.py:762,809` and `experiments/mechanical_r2_system_run.py:99–105`.
+3. **Important — Partial or contradictory independent coverage can qualify a bundle.** `experiments/mechanical_r2_analysis.py:439–441` accepts coverage objects containing only `pass=true`. An invented bundle also remained eligible with nonempty `missing_rows` and `unexpected_native` diagnostics and counts inconsistent with the checked label sets. The source records those diagnostics and native counts, and computes pass from the diagnostics before appending counts. Validate the coverage structure, successful diagnostics and applicable label counts. See `experiments/mechanical_r2_study.py:373–387,453–506` and `experiments/mechanical_r2_system_run.py:145–156`.
+4. **Important — BT1 can have a conflicting component identity in the descriptor.** `experiments/mechanical_r2_analysis.py:223–251` verifies the selected and inventory MPNs, then exempts the identified BT1 component from the native pack MPN scan. A fixture with `mpn=INVENTED-DIFFERENT-PACK` on that very component remained eligible. If the frozen component explicitly carries an MPN, require it to agree with the selected and inventory MPN. The native props export references and role, so compare the identity in the descriptor. See `experiments/mechanical_r2_system_cad.py:753,763–764`.
+5. **Important — The inventory reader narrows the exporter's label relationship to a singleton.** `experiments/mechanical_r2_analysis.py:360–377` rejects any label listed under two inventory references. The producer accumulates each explicit reference for the same label and exports the full sorted set. A toy label explicitly listed under a parent and an included child was rejected even though both resolve to the same accounting root. Validate exact explicit membership and preserve the reference-to-root map. Ambiguous eventual mass allocation can be handled through its own rules. See `experiments/mechanical_r2_study.py:294–308,483–485` and `experiments/mechanical_r2_system_cad.py:763–764`.
+6. **Important — Producer unit metadata can disagree with the reader's interpretation.** `experiments/mechanical_r2_analysis.py:254–278,418–444` consumes properties named for millimetres and verifies the runtime's byte-level provenance relationships. It accepted an invented bundle whose manifest and runtime declare centimetres, cubic centimetres and centimetres to the fifth power, with a report declaring centimetres. Require the producer's exact manifest units and report length unit so a qualified bundle carries one unit convention. See `experiments/mechanical_r2_system_run.py:130–135` and `experiments/mechanical_r2_system_cad.py:768–769,829`.
+
+## Quality
+
+The reader makes the expected manifest SHA-256, producer commit, stage, run, frozen input map and tool map explicit call arguments. It checks artifact hashes and file-tree closure before using the results, and keeps the early wire-load flag out of eligibility. The included-parent root walk preserves the raw row fields. The shared fixture's nominal and service summaries are much smaller than the source-generated data. Use source-shaped synthetic positive records for nominal checks, service operations, native and descriptor coverage, and producer units, then mutate those records to cover each finding.
+
+Seven additional synthetic probes ran under Python 3.11. Six qualified malformed mock bundles and one rejected a source-shaped included alias. The owner reported 49 passing reader and math tests. This review used the additional probes and source comparison. Production inputs, run outputs, CAD geometry and project calculations were outside this review.
+
+## Re-review of the held corrections
+
+The re-review used producer source at `eea2bd399004cbd0d8715f96a84a1cbf0f180a35`, held reader SHA-256 `8ec0628c2b59fccbaebfb261fab9ec74cd4e49b42da961981dfc176663e74812`, test SHA-256 `e45390d3e353862d1bbf90ad7ab878f0e6171ceec0591ad10c27f6b3d67299d4`, and handoff SHA-256 `fcf6a398289098766d967f3f3f24d731601b979f146b13aea58a2e22e3684d17`. Only producer source and temporary invented bundles were used.
+
+### Spec
+
+All seven original probes now behave as intended. The reader rejects contradictory nominal and service aggregate flags, a seventh raw case, failed coverage diagnostics, a conflicting BT1 MPN and altered units. The same-root inventory alias qualifies and preserves its raw mass with provenance, procurement quantity, and price basis.
+
+**Critical residual — Pair and reimport evidence can still contradict a qualifying decision.** Two additional sealed invented bundles retained `eligible=True` with `require_eligible=True`. The first has nominal `pairs.pass=true` and a nonempty `pairs.collisions` list. The producer summary recomputes and reports one collision, yet the reader accepts the case. The second has `reimport.pass=true` with `matched=0` and a passing imported pair report for a nonempty set of solids. The producer checks exactly the mapped solids, so reimport `matched` must equal imported pair `solid_count`. For an honest passing reimport with no missing or extra solids, both also equal the original pair `solid_count`. Reconcile the two source-defined pair outcomes with their diagnostics, verify the nominal collision and invalid counts against the summary, and check the reimport count relationships. See `experiments/mechanical_r2_analysis.py:189–205,231–244` and `experiments/mechanical_r2_system_cad.py:113–123,141–153,724–728`.
+
+### Quality
+
+A fresh Python 3.11 run passed all 56 held tests. The independent re-review used the producer's `summary` function on invented records and checked the expected result for every probe. The same summary function regenerated the contradictory collision count in the residual probe, so an intact manifest and consistent summary counts alone cannot catch a stale pair pass flag.
+
+The held reader still needs the pair and reimport consistency correction. The Task 4 production review remains a hard gate before project calculations.
+
+## Re-review of the pair and reimport correction
+
+Producer source remained at `eea2bd399004cbd0d8715f96a84a1cbf0f180a35`. The held reader SHA-256 is `6f1ff8e49a79f08074fdeec8098e6794dfb961c7f7bd409e00e50ab14b4698e7`. The test SHA-256 is `660b3cff169161bd8aea1cd86ee1414bfe5aaedc99b7034176253ef86f7c1a41`. The handoff SHA-256 is `64aae04b5e6cd3ab533c5c41f316fa1b30c600050cd7f300350d589682dd5cf7`.
+
+### Spec
+
+The residual finding is closed for the synthetic input gate. The reader reconciles both pair outcomes with the producer's decisive diagnostics, checks pair candidate and summary counts, and requires the imported count to equal STEP matches. It also requires matched plus missing to equal the original solid count. See `experiments/mechanical_r2_analysis.py:189–248` and `experiments/mechanical_r2_system_cad.py:113–123,141–153,724–728`.
+
+Five independent sealed fixtures populated the report using the producer's `summary` function. The fixture with a stale passing collision flag and the fixture with a stale zero-match count both failed validation. The partial-match and no-match fixtures each returned explicit ineligible diagnostics and failed `require_eligible=True`. The passing fixture preserved a failed historical annular diagnostic and permitted supplier overlaps in both pair records.
+
+### Quality
+
+A fresh Python 3.11 run passed all 61 held tests. No Critical or Important finding remains in the synthetic input-gate review. The assigned review file records the disposition. Task 4 production review remains a hard gate before the first project calculation, and compatibility with the reviewed production bundle remains to be checked by the integration owner.

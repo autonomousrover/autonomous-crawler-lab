@@ -1,0 +1,20 @@
+............F.............
+======================================================================
+FAIL: test_native_cache_hit_avoids_download_and_cache_miss_uses_private_prefix (tests.test_mechanical_r2_dispatch.HostedDispatch.test_native_cache_hit_avoids_download_and_cache_miss_uses_private_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/patrick/.codex/worktrees/mechanical-r2-lab/tests/test_mechanical_r2_dispatch.py", line 378, in test_native_cache_hit_avoids_download_and_cache_miss_uses_private_prefix
+    ensurepip.assert_called_once_with(prefix / "bin/python", "-I", "-m", "ensurepip",
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 951, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 939, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: run(PosixPath('/Users/patrick/.local/state/autonomousrover-dispatch/jobs/correct-hosted-prereqs-pure-v8-02/scratch-nh410lpd/tmp0wec0a8c/tools/Python/3.11.15/x64/bin/python'), '-I', '-m', 'ensurepip', check=True, timeout=60, env={'RUNNER_TOOL_CACHE': '/Users/patrick/.local/state/autonomousrover-dispatch/jobs/correct-hosted-prereqs-pure-v8-02/scratch-nh410lpd/tmp0wec0a8c/cache', 'TMPDIR': '/Users/patrick/.local/state/autonomousrover-dispatch/jobs/correct-hosted-prereqs-pure-v8-02/scratch-nh410lpd/tmp0wec0a8c/scratch', 'LD_LIBRARY_PATH': '/Users/patrick/.local/state/autonomousrover-dispatch/jobs/correct-hosted-prereqs-pure-v8-02/scratch-nh410lpd/tmp0wec0a8c/tools/Python/3.11.15/x64/lib:/existing/loader', 'UNRELATED': 'keep'})
+  Actual: run([PosixPath('/Users/patrick/.local/state/autonomousrover-dispatch/jobs/correct-hosted-prereqs-pure-v8-02/scratch-nh410lpd/tmp0wec0a8c/tools/Python/3.11.15/x64/bin/python'), '-I', '-m', 'ensurepip'], check=True, timeout=60, env={'RUNNER_TOOL_CACHE': '/Users/patrick/.local/state/autonomousrover-dispatch/jobs/correct-hosted-prereqs-pure-v8-02/scratch-nh410lpd/tmp0wec0a8c/cache', 'TMPDIR': '/Users/patrick/.local/state/autonomousrover-dispatch/jobs/correct-hosted-prereqs-pure-v8-02/scratch-nh410lpd/tmp0wec0a8c/scratch', 'LD_LIBRARY_PATH': '/Users/patrick/.local/state/autonomousrover-dispatch/jobs/correct-hosted-prereqs-pure-v8-02/scratch-nh410lpd/tmp0wec0a8c/tools/Python/3.11.15/x64/lib:/existing/loader', 'UNRELATED': 'keep'})
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.910s
+
+FAILED (failures=1)

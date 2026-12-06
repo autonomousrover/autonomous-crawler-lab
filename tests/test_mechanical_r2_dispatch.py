@@ -1,4 +1,5 @@
 """Pure admission-orchestration tests for bounded hosted dispatch."""
+import base64
 import hashlib
 import io
 import importlib.util
@@ -6,22 +7,29 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
+import sys
+import tarfile
 import tempfile
 import unittest
 import urllib.error
+import zipfile
 from unittest.mock import Mock, patch
 
 SPEC = importlib.util.spec_from_file_location(
     "hosted_dispatch", Path(__file__).resolve().parents[1] /
     "tools/dispatch-mechanical-r2/hosted_dispatch.py")
 dispatch = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(dispatch)
+with patch.object(sys, "path", [str(Path(SPEC.origin).parent), *sys.path]):
+    SPEC.loader.exec_module(dispatch)
+native = sys.modules["install_native_python"]
+chromium = sys.modules["install_chromium"]
 
 
 class HostedDispatch(unittest.TestCase):
     def setUp(self):
-        self.mode = "capture056-attempt03"
+        self.mode = "capture056-attempt04"
         self.head, self.parent = "1" * 40, "2" * 40
         self.event = dict(created=True, deleted=False, after=self.head,
                           head_commit={"message": dispatch.marker_subject(self.mode)})
@@ -39,6 +47,16 @@ class HostedDispatch(unittest.TestCase):
                 ({**self.env, "RUNNER_ENVIRONMENT": "self-hosted"}, self.event)):
             with self.subTest(env=env, event=event), self.assertRaises(ValueError):
                 dispatch.request_mode(env, event)
+
+    def test_new_refs_bind_specific_runner_images_and_old_refs_are_ineligible(self):
+        self.assertEqual(dispatch.RUNNER_IMAGES, {"interface057-probe02": "ubuntu-24.04",
+                                                 "capture056-attempt04": "ubuntu-22.04"})
+        workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
+        self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt04' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
+        for old in ("interface057-probe01", "capture056-attempt03"):
+            with self.assertRaisesRegex(ValueError, "Unexpected mode"):
+                dispatch.request_mode({**self.env, "GITHUB_REF": f"refs/heads/dispatch/mechanical-r2/{old}"},
+                                      {**self.event, "head_commit": {"message": dispatch.marker_subject(old)}})
 
     def test_manual_dispatch_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "newly created exact push"):
@@ -144,8 +162,11 @@ class HostedDispatch(unittest.TestCase):
                 dispatch.verify_vendor(vendor)
 
     def test_policies_reserve_headroom(self):
-        for mode in dispatch.MODES:
-            policy = dispatch.check_policy(dispatch.CONFIG / f"{mode}-policy.json")
+        predecessors = ("interface057-probe01", "capture056-attempt03")
+        for mode, predecessor in zip(dispatch.MODES, predecessors, strict=True):
+            current = dispatch.CONFIG / f"{mode}-policy.json"
+            self.assertEqual(current.read_bytes(), (dispatch.CONFIG / f"{predecessor}-policy.json").read_bytes())
+            policy = dispatch.check_policy(current)
             self.assertGreater(policy["scratch_limit_mib"], 500)
             self.assertLessEqual(policy["memory_limit_mib"], 4096)
         with tempfile.TemporaryDirectory() as directory:
@@ -155,7 +176,7 @@ class HostedDispatch(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dispatch.check_policy(candidate)
 
-    def test_native_cache_miss_stops_before_fetch_or_install(self):
+    def test_native_cache_miss_reaches_admitted_install_without_a_setup_download(self):
         mode = dispatch.MODES[0]
         ref = f"refs/heads/dispatch/mechanical-r2/{mode}"
         request = dict(schema_version=1, mode=mode, event="push", source_commit=self.parent)
@@ -173,12 +194,15 @@ class HostedDispatch(unittest.TestCase):
                   patch.object(dispatch, "git", side_effect=[
                       f"{self.head} {self.parent}", json.dumps(request), dispatch.marker_subject(mode),
                       f"A\t{dispatch.request_path(mode)}"]),
-                  patch.object(dispatch, "dispatch") as phase,
+                  patch.object(dispatch.platform, "freedesktop_os_release",
+                               return_value={"ID": "ubuntu", "VERSION_ID": "24.04"}),
+                  patch.object(dispatch, "dispatch", side_effect=[None, RuntimeError("stop in install")]) as phase,
                   patch.object(dispatch, "read_run_history") as history):
-                with self.assertRaisesRegex(RuntimeError, "Required cached Python"):
+                with self.assertRaisesRegex(RuntimeError, "stop in install"):
                     dispatch.main()
                 history.assert_called_once()
-                phase.assert_not_called()
+                self.assertEqual([call.args[1] for call in phase.call_args_list], ["inputs", "install"])
+                self.assertEqual(phase.call_args.args[2][3], "install")
             result = json.loads((root / "evidence/summary/result-index.json").read_text())
             self.assertEqual(result["status"], "failed")
             self.assertEqual(result["files"], [])
@@ -197,6 +221,8 @@ class HostedDispatch(unittest.TestCase):
                    "GITHUB_EVENT_PATH": str(event), "GITHUB_RUN_ID": "20"}
             with (patch.dict(os.environ, env, clear=True),
                   patch.object(dispatch, "CAPTURE", dispatch.ROOT / "synthetic-not-created"),
+                  patch.object(dispatch.platform, "freedesktop_os_release",
+                               return_value={"ID": "ubuntu", "VERSION_ID": "22.04"}),
                   patch.object(dispatch.platform, "system", return_value="Linux"),
                   patch.object(dispatch.platform, "machine", return_value="x86_64"),
                   patch.object(dispatch, "git", side_effect=[
@@ -214,7 +240,7 @@ class HostedDispatch(unittest.TestCase):
     def test_summary_indexes_only_upload_tree_and_caps_diagnostics(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            output = root / "stage/interface057-probe01"
+            output = root / "stage/interface057-probe02"
             output.mkdir(parents=True)
             summary = root / "summary"
             summary.mkdir()
@@ -236,6 +262,302 @@ class HostedDispatch(unittest.TestCase):
                     {"path": "c.json", "reason": "file-limit"},
                 ]})
             self.assertEqual([path.name for path in (summary / "diagnostics").iterdir()], ["a.json"])
+
+    def test_bootstrap_selects_compatible_installed_interpreter(self):
+        selector = dispatch.HERE / "select_hosted_python.sh"
+        with tempfile.TemporaryDirectory() as directory:
+            candidates = [Path(directory) / name for name in ("old", "compatible")]
+            for index, candidate in enumerate(candidates):
+                candidate.write_text(f"#!/bin/sh\nexit {1 - index}\n")
+                candidate.chmod(0o700)
+            command = ["bash", "-c", 'source "$1"; shift; select_hosted_python "$@"',
+                       "test", str(selector), *map(str, candidates)]
+            result = subprocess.check_output(command, text=True).strip()
+            self.assertEqual(result, str(candidates[1]))
+            self.assertEqual(subprocess.run(command[:-1], capture_output=True).returncode, 1)
+
+    def test_download_validates_length_and_digest_before_use(self):
+        payload = b"fake archive"
+        digest = hashlib.sha256(payload).hexdigest()
+        cases = ((payload, len(payload), digest, None),
+                 (b"tampered!", len(payload), digest, "size or digest"),
+                 (payload, len(payload) - 1, digest, "reviewed size"))
+        for actual, size, sha256, error in cases:
+            with (self.subTest(error=error), tempfile.TemporaryDirectory() as directory,
+                  patch.object(native.urllib.request, "urlopen", return_value=io.BytesIO(actual))):
+                archive = Path(directory) / "archive"
+                if error:
+                    with self.assertRaisesRegex(ValueError, error):
+                        native.download_archive(archive, size=size, sha256=sha256)
+                else:
+                    native.download_archive(archive, size=size, sha256=sha256)
+                    self.assertEqual(archive.read_bytes(), payload)
+
+    @staticmethod
+    def make_native_archive(path, members):
+        with tarfile.open(path, "w:gz") as archive:
+            for name, kind, value in members:
+                member = tarfile.TarInfo(name)
+                member.type = kind
+                member.mode = 0o755
+                if member.isreg():
+                    member.size = len(value)
+                    archive.addfile(member, io.BytesIO(value))
+                else:
+                    if member.issym() or member.islnk():
+                        member.linkname = value
+                    archive.addfile(member)
+
+    def test_native_archive_extracts_into_create_only_private_prefix(self):
+        regular = ("./bin/python3.11", tarfile.REGTYPE, b"synthetic interpreter")
+        hardlink = ("./bin/python3", tarfile.LNKTYPE, "./bin/python3.11")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "python.tar.gz"
+            self.make_native_archive(archive, [regular, hardlink])
+            prefix = root / "private/Python/3.11.15/x64"
+            executable = native.extract_runtime(archive, prefix)
+            self.assertEqual(executable.resolve(), (prefix / "bin/python3.11").resolve())
+            self.assertEqual((prefix / "bin/python3").stat().st_ino, executable.stat().st_ino)
+            with self.assertRaises(FileExistsError):
+                native.extract_runtime(archive, prefix)
+
+    def test_native_archive_denies_unsafe_paths_links_and_unusable_runtimes(self):
+        regular = ("bin/python3.11", tarfile.REGTYPE, b"fake")
+        cases = (
+            ([("../outside", tarfile.REGTYPE, b"escape")], 100, "Invalid Python archive path"),
+            ([("/outside", tarfile.REGTYPE, b"escape")], 100, "Invalid Python archive path"),
+            ([("link", tarfile.SYMTYPE, "../outside")], 100, "outside"),
+            ([("link", tarfile.LNKTYPE, "../outside")], 100, "outside"),
+            ([("redirect", tarfile.SYMTYPE, "bin"), ("redirect/aliased", tarfile.REGTYPE, b"bad")],
+             100, "symlink parent"),
+            ([regular, regular], 100, "Duplicate path"),
+            ([regular], 3, "scratch budget"),
+            ([], 100, "lacks an executable"),
+        )
+        for members, maximum, message in cases:
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                archive = root / "python.tar.gz"
+                self.make_native_archive(archive, members)
+                with self.assertRaisesRegex((ValueError, RuntimeError, tarfile.FilterError), message):
+                    native.extract_runtime(archive, root / "private", maximum_bytes=maximum)
+                self.assertFalse((root / "outside").exists())
+
+    def test_native_cache_hit_avoids_download_and_cache_miss_uses_private_prefix(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            env = {"RUNNER_TOOL_CACHE": str(root / "cache"), "TMPDIR": str(root / "scratch")}
+            tools, summary = root / "tools", root / "summary"
+            summary.mkdir()
+            executable = root / "cache/Python/3.11.15/x64/bin/python"
+            executable.parent.mkdir(parents=True)
+            executable.touch(mode=0o700)
+            (executable.parent.parent / "lib").mkdir()
+            with (patch.object(native, "download_archive") as download,
+                  patch.object(native, "runtime_identity", return_value={"version": native.VERSION, "pip": "test"})):
+                result, identity = native.native_python(env, tools, summary)
+            self.assertEqual(result, executable)
+            self.assertEqual(identity["backend"], "runner-tool-cache")
+            download.assert_not_called()
+            (summary / "native-runtime-source.json").unlink()
+            executable.unlink()
+            prefix = tools / "Python/3.11.15/x64"
+            archive = root / "scratch" / native.FILENAME
+            archive.parent.mkdir()
+            (prefix / "lib").mkdir(parents=True)
+            fixture = {"version": native.VERSION, "prefix": str(prefix), "base_prefix": str(prefix)}
+            env.update(LD_LIBRARY_PATH="/existing/loader", UNRELATED="keep")
+            child_env = {**env, "LD_LIBRARY_PATH": f"{(prefix / 'lib').resolve()}:/existing/loader"}
+            with (patch.object(native, "download_archive", side_effect=lambda path: path.touch()) as download,
+                  patch.object(native, "extract_runtime", return_value=prefix / "bin/python") as extract,
+                  patch.object(native.subprocess, "run", return_value=Mock(returncode=0)) as ensurepip,
+                  patch.object(native, "runtime_identity",
+                               side_effect=[{**fixture, "pip": None}, {**fixture, "pip": "test"}]) as identify):
+                result, identity = native.native_python(env, tools, summary)
+            ensurepip.assert_called_once_with([prefix / "bin/python", "-I", "-m", "ensurepip"],
+                                             check=True, timeout=60, env=child_env)
+            self.assertEqual([call.args[2] for call in identify.call_args_list], [child_env, child_env])
+            self.assertEqual(env["LD_LIBRARY_PATH"], "/existing/loader")
+            self.assertEqual(result, prefix / "bin/python")
+            self.assertEqual(identity["archive_sha256"], native.ARCHIVE_SHA256)
+            download.assert_called_once_with(archive)
+            extract.assert_called_once_with(archive, prefix)
+            self.assertFalse(archive.exists())
+
+    def test_chromium_source_uses_exact_official_generation(self):
+        pin = json.loads(dispatch.CHROMIUM_PIN.read_text())
+        self.assertEqual(pin["source_commit"], "36f1592288604a916bf174e9b85db2660b819035")
+        self.assertEqual(pin["position"], 1763926)
+        self.assertEqual(pin["version"], "161.0.8206.0")
+        self.assertEqual(pin["archive_bytes"], 264959821)
+        self.assertEqual(pin["archive_md5_base64"], "msTdlFB4lQgxIau5wDDTHQ==")
+        self.assertEqual(pin["archive_crc32c_base64"], "a/T1kw==")
+        self.assertEqual(chromium.snapshot_url(pin),
+                         "https://storage.googleapis.com/download/storage/v1/b/"
+                         "chromium-browser-snapshots/o/Linux_x64%2F1763926%2Fchrome-linux.zip"
+                         "?generation=1796591707931484&alt=media")
+
+    def test_chromium_download_checks_size_md5_and_observed_generation(self):
+        fixture = b"fixture"
+        pin = json.loads(dispatch.CHROMIUM_PIN.read_text())
+        pin.update(archive_bytes=len(fixture),
+                   archive_md5_base64=base64.b64encode(hashlib.md5(fixture).digest()).decode())
+        for data, generation, message in (
+                (fixture, pin["generation"], None),
+                (fixture, "0", "generation differs"),
+                (b"tamper!", pin["generation"], "size or MD5"),
+                (b"unexpected extra bytes", pin["generation"], "reviewed size")):
+            response = io.BytesIO(data)
+            response.headers = {"x-goog-generation": generation}
+            with (self.subTest(message=message), tempfile.TemporaryDirectory() as directory,
+                  patch.object(chromium.urllib.request, "urlopen", return_value=response)):
+                archive = Path(directory) / "snapshot.zip"
+                if message:
+                    with self.assertRaisesRegex(ValueError, message):
+                        chromium.download_snapshot(archive, pin)
+                else:
+                    self.assertEqual(chromium.download_snapshot(archive, pin),
+                                     hashlib.sha256(fixture).hexdigest())
+                    self.assertEqual(archive.read_bytes(), fixture)
+
+    def test_chromium_extraction_is_create_only_and_rejects_escape_and_special_files(self):
+        browser_path = "chrome-linux/chrome"
+        for name, kind, maximum, message in (
+                (browser_path, stat.S_IFREG, 100, None),
+                ("chrome-linux/../../escape", stat.S_IFREG, 100, "Unsafe"),
+                ("/chrome-linux/chrome", stat.S_IFREG, 100, "Unsafe"),
+                (browser_path, stat.S_IFLNK, 100, "Unsafe"),
+                (browser_path, stat.S_IFREG, 1, "scratch budget")):
+            with self.subTest(name=name, kind=kind, limit=maximum), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                archive = root / "snapshot.zip"
+                entry = zipfile.ZipInfo(name)
+                entry.external_attr = (kind | 0o755) << 16
+                with zipfile.ZipFile(archive, "w") as package:
+                    package.writestr(entry, b"fixture")
+                if message:
+                    with self.assertRaisesRegex(ValueError, message):
+                        chromium.extract_snapshot(archive, root / "private", maximum_bytes=maximum)
+                    self.assertFalse((root / "escape").exists())
+                else:
+                    browser = chromium.extract_snapshot(archive, root / "private", maximum_bytes=maximum)
+                    self.assertEqual(browser, root / "private" / browser_path)
+                    self.assertTrue(os.access(browser, os.X_OK))
+                    with self.assertRaises(FileExistsError):
+                        chromium.extract_snapshot(archive, root / "private", maximum_bytes=maximum)
+
+    def test_snapshot_version_accepts_only_exact_unbranded_chromium(self):
+        version = "161.0.8206.0"
+        with tempfile.TemporaryDirectory() as directory:
+            browser = Path(directory) / "chrome"
+            browser.touch(mode=0o700)
+            for output in (f"Chromium {version}", f"Google Chrome for Testing {version}", "Chromium 160.0.0.0"):
+                with self.subTest(output=output), patch.object(
+                        chromium.subprocess, "run", return_value=Mock(stdout=output + "\n", returncode=0)):
+                    if output == f"Chromium {version}":
+                        self.assertEqual(chromium.snapshot_version(browser, version), output)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "Expected unbranded Chromium"):
+                            chromium.snapshot_version(browser, version)
+
+    def test_runtime_identity_requires_correct_loader_environment_and_library_mapping(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prefix = root / "native"
+            library = prefix / "lib/libpython3.11.so.1.0"
+            library.parent.mkdir(parents=True)
+            library.touch()
+            foreign = root / "libpython3.11.so.1.0"
+            foreign.touch()
+            script = root / "fake-python"
+            script.write_text(f"""#!{sys.executable}
+import os
+from pathlib import Path
+if os.environ["LD_LIBRARY_PATH"] != os.environ["EXPECTED_LOADER"]:
+    raise SystemExit(42)
+if os.environ["UNRELATED"] != "keep":
+    raise SystemExit(43)
+print(Path(os.environ["IDENTITY"]).read_text())
+""")
+            script.chmod(0o700)
+            fixture = root / "identity.json"
+            env = {**os.environ, "LD_LIBRARY_PATH": "/parent/loader",
+                   "EXPECTED_LOADER": f"{library.parent.resolve()}:/parent/loader",
+                   "IDENTITY": str(fixture), "UNRELATED": "keep"}
+            def write_identity(mapped):
+                fixture.write_text(json.dumps({"version": native.VERSION, "prefix": str(prefix),
+                                                "base_prefix": str(prefix), "pip": "test",
+                                                "mapped_libraries": [str(mapped)]}))
+            write_identity(library)
+            with self.assertRaises(subprocess.CalledProcessError) as missing:
+                native.runtime_identity(script, prefix, env)
+            self.assertEqual(missing.exception.returncode, 42)
+            child_env = native.loader_environment(prefix, env)
+            self.assertEqual(native.runtime_identity(script, prefix, child_env)["mapped_libpython"],
+                             str(library.resolve()))
+            write_identity(foreign)
+            with self.assertRaisesRegex(RuntimeError, "must load libpython from"):
+                native.runtime_identity(script, prefix, child_env)
+
+    def test_native_install_and_separately_admitted_execution_use_child_loader(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tools, summary = root / "tools", root / "summary"
+            summary.mkdir()
+            prefix = tools / "Python/3.11.15/x64"
+            (prefix / "lib").mkdir(parents=True)
+            library = (prefix / "lib/libpython3.11.so.1.0").resolve()
+            native_record = {"prefix": str(prefix), "expected_prefix": str(prefix),
+                             "mapped_libpython": str(library), "pip": "test"}
+            venv, output = tools / "venv", root / "output"
+            venv_record = {"prefix": str(venv), "base_prefix": str(prefix),
+                           "mapped_libpython": str(library), "pip": "test"}
+            env = {"LD_LIBRARY_PATH": "/original", "UNRELATED": "keep"}
+            expected = {**env, "LD_LIBRARY_PATH": f"{library.parent}:/original"}
+            with (patch.dict(os.environ, env, clear=True),
+                  patch.object(dispatch, "native_python", return_value=(prefix / "bin/python", native_record)),
+                  patch.object(dispatch, "runtime_identity", return_value=venv_record) as identify,
+                  patch.object(dispatch, "run") as child):
+                dispatch.install(dispatch.MODES[0], tools, summary)
+                dispatch.json_write(summary / "toolchain.json", {"native_runtime": native_record, "venv": venv_record})
+                dispatch.run_native(tools, summary, output)
+                self.assertEqual(dict(os.environ), env)
+            self.assertEqual([call.args[3] for call in child.call_args_list],
+                             ["venv", "install", "check", "verify-python",
+                              "experiments.mechanical_r2_interface_probe"])
+            self.assertTrue(all(call.kwargs["env"] == expected for call in child.call_args_list))
+            self.assertTrue(all(call.args[2] == expected for call in identify.call_args_list))
+            self.assertEqual(child.call_args.args[-1], str(output))
+
+    def test_verified_chromium_receipt_survives_extraction_and_version_failure(self):
+        pin = json.loads(dispatch.CHROMIUM_PIN.read_text())
+        observed = "f" * 64
+        for phase in ("extraction", "version"):
+            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                browser = root / "chrome"
+                browser.touch(mode=0o700)
+                failure = ValueError("fixture extraction failed") if phase == "extraction" else None
+                def download(path, candidate):
+                    path.touch()
+                    self.assertEqual(candidate, pin)
+                    return observed
+                with (patch.object(chromium, "download_snapshot", side_effect=download),
+                      patch.object(chromium, "extract_snapshot", return_value=browser, side_effect=failure),
+                      patch.object(chromium.subprocess, "run",
+                                   return_value=Mock(stdout="Google Chrome for Testing", returncode=0))):
+                    with self.assertRaisesRegex(ValueError, "fixture extraction failed|Expected unbranded"):
+                        chromium.install_snapshot(pin, root, root, root)
+                acquisition = json.loads((root / "chromium-archive-acquisition.json").read_text())
+                self.assertEqual(acquisition["observed_sha256"], observed)
+                self.assertEqual({name: acquisition[name] for name in pin}, pin)
+                version = root / "chromium-version.json"
+                if phase == "version":
+                    self.assertEqual(json.loads(version.read_text()), {
+                        "expected": "Chromium 161.0.8206.0", "observed": "Google Chrome for Testing", "exit_code": 0})
+                else:
+                    self.assertFalse(version.exists())
 
     def test_cleanup_reaps_server(self):
         server = Mock()
