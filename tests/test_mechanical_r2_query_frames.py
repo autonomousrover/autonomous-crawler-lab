@@ -299,3 +299,128 @@ class JacketJoinDiagnostic(unittest.TestCase):
         self.assertTrue(finite(out))
         self.assertTrue(all('value'in row['methods'][mode]for row in rows for mode in modes),
             [(row['bond'],mode,row['methods'][mode])for row in rows for mode in modes if 'value'not in row['methods'][mode]])
+
+
+def raw_probe_fields(wrapped):
+    """Read all raw native flags/tolerances before serialization/property reads."""
+    from OCP.TopAbs import TopAbs_VERTEX,TopAbs_EDGE,TopAbs_FACE
+    from OCP.TopoDS import TopoDS_Iterator
+    out={}
+    def visit(shape,path):
+        names=('Free','Modified','Checked','Orientable','Closed','Infinite','Convex','Locked')
+        t=shape.Location().Transformation()
+        row=dict(type=str(shape.ShapeType()),orientation=str(shape.Orientation()),
+                 flags={name:getattr(shape,name)()for name in names},
+                 location=[[t.Value(i,j)for j in range(1,5)]for i in range(1,4)])
+        if shape.ShapeType()in (TopAbs_VERTEX,TopAbs_EDGE,TopAbs_FACE):
+            value=float(shape.TShape().Tolerance())
+            row['raw_tolerance_mm']=value;row['raw_tolerance_hex']=value.hex()
+        out[path]=row
+        iterator=TopoDS_Iterator(shape,True,True);index=0
+        while iterator.More():
+            visit(iterator.Value(),path+'/'+str(index));iterator.Next();index+=1
+    visit(wrapped,'root')
+    return out
+
+
+def field_changes(before,after):
+    out=[]
+    for path in sorted(set(before)|set(after)):
+        if path not in before or path not in after:
+            out.append(dict(path=path,field='native_node',before=before.get(path),after=after.get(path)))
+            continue
+        for key in sorted(set(before[path])|set(after[path])):
+            if key=='flags':
+                for flag in before[path]['flags']:
+                    x,y=before[path]['flags'][flag],after[path]['flags'][flag]
+                    if x!=y:out.append(dict(path=path,field='flags.'+flag,before=x,after=y))
+            elif before[path].get(key)!=after[path].get(key):
+                out.append(dict(path=path,field=key,before=before[path].get(key),after=after[path].get(key)))
+    return out
+
+
+def probe_snapshot(shape):
+    from build123d.persistence import serialize_shape,deserialize_shape
+    raw=raw_probe_fields(shape.wrapped)
+    payload=serialize_shape(shape.wrapped)
+    after=raw_probe_fields(shape.wrapped)
+    # Copies are diagnostic only. Raw original tolerances remain fully recorded;
+    # round-trip floors must never be used to excuse an original tolerance change.
+    copied=deserialize_shape(payload)
+    copy_raw=raw_probe_fields(copied)
+    copied.Free(False)
+    normalized=serialize_shape(copied)
+    return dict(sha256=hashlib.sha256(payload).hexdigest(),bytes=len(payload),
+        raw_before_serialization=raw,raw_after_serialization=after,
+        serialization_field_changes=field_changes(raw,after),
+        independent_copy_roundtrip_field_changes=field_changes(after,copy_raw),
+        independent_copy_root_free_false_sha256=hashlib.sha256(normalized).hexdigest()),payload
+
+
+@unittest.skipUnless(NATIVE,'Pinned native toolchain required')
+class ProbeStateDiagnostic(unittest.TestCase):
+    def test_curved_canonical_probe_query_phases(self):
+        from tests.test_mechanical_r2_routing_support import curve
+        from experiments.mechanical_r2_system_cad import properties
+        _,meta=source();rows=[]
+        for radius in (17.416,175.525,5155.256):
+            wire=dict(path=curve(radius),od_mm=1.6256);at=18.765
+            carrier=r.tube(wire)
+            child=children(carrier)[0]
+            objects=dict(source_compound=carrier,source_child=child)
+            phases=[];initial={}
+            def capture():
+                records={};payloads={}
+                for name,shape in objects.items():
+                    records[name],payloads[name]=probe_snapshot(shape)
+                    if name not in initial:initial[name]=records[name]
+                return records,payloads
+            def phase(name,action):
+                before,bytes_before=capture()
+                result=attempt(action)
+                after,bytes_after=capture()
+                changes={}
+                for key in before:
+                    x,y=before[key],after[key]
+                    raw=field_changes(x['raw_before_serialization'],y['raw_before_serialization'])
+                    a,b=bytes_before[key],bytes_after[key]
+                    changes[key]=dict(binary_equal=a==b,byte_length_delta=len(b)-len(a),
+                        changed_byte_offsets=[i for i,(u,v)in enumerate(zip(a,b))if u!=v],
+                        raw_field_changes=raw,
+                        root_free_normalized_copy_equal=x['independent_copy_root_free_false_sha256']==y['independent_copy_root_free_false_sha256'],
+                        original_raw_tolerances_equal=all(
+                            'raw_tolerance'not in item['field']for item in raw))
+                phases.append(dict(phase=name,result=result,before=before,after=after,changes=changes))
+            # Observe pristine source reads before the production child validator.
+            phase('source_repeated_state',lambda:[rs.state(carrier)[0],rs.state(child)[0]])
+            phase('validate_actual_child',lambda:len(rs._jacket_children(carrier,1)))
+            [(v,a,b)]=rs.band_parts(wire,at)
+            def make(name,od,inner=0.):
+                objects[name]=rs.interval_solid(v,a,b,od,inner)
+                return name
+            phase('construct_outer',lambda:make('outer',wire['od_mm']))
+            phase('construct_inner',lambda:make('inner',wire['od_mm']-.10))
+            phase('probe_repeated_state',lambda:[rs.state(objects[k])[0]for k in ('outer','inner')])
+            phase('validity_outer',lambda:objects['outer'].is_valid)
+            phase('validity_inner',lambda:objects['inner'].is_valid)
+            phase('checked_volume_outer',lambda:rs.checked_volume(objects['outer'].wrapped))
+            phase('checked_volume_inner',lambda:rs.checked_volume(objects['inner'].wrapped))
+            phase('common_outer',lambda:rs.boolean_volume(objects['outer'],child,'common'))
+            phase('common_inner',lambda:rs.boolean_volume(objects['inner'],child,'common'))
+            phase('construct_annular',lambda:make('shell',wire['od_mm'],wire['od_mm']-.10))
+            phase('annular_repeated_state',lambda:rs.state(objects['shell'])[0])
+            phase('direct_annular_cut',lambda:rs.boolean_volume(objects['shell'],child,'cut'))
+            # These additional property reads are separately phased, never hidden
+            # inside the raw snapshots or used to excuse native state changes.
+            phase('geometry_properties',lambda:{name:properties(shape)for name,shape in objects.items()})
+            final,_=capture()
+            source_unchanged={key:initial[key]==final[key]for key in ('source_compound','source_child')}
+            rows.append(dict(radius_mm=radius,wire=wire,at_mm=at,source_unchanged=source_unchanged,
+                phases=phases,initial=initial,final=final))
+        out=dict(meta,scope='Exactly three existing curved source fixtures and their freshly generated probes. Raw state diagnostic only; no acceptance exception or production change.',
+            warning='Independent root-Free-normalized copy hashes are diagnostic. Original raw tolerances/flags and any serialization roundtrip changes remain recorded; no source state is normalized.',rows=rows)
+        save('probe-state-diagnostic.json',out)
+        self.assertEqual(len(rows),3)
+        self.assertTrue(all(len(row['phases'])==15 for row in rows))
+        self.assertTrue(finite(out))
+        self.assertTrue(all(all(row['source_unchanged'].values())for row in rows))
