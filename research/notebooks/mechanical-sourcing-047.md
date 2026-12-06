@@ -1,6 +1,6 @@
 # Larger battery and complete mechanical sourcing
 
-Documentation outcome: source selection and released-population accounting complete. The separate browser capture and registry amendment remain pending integration. Observations date to **2026-12-05**; this closure verifies retained bytes and calculations, rather than taking a new supplier quote. No CAD fit, mechanical load, bench or field result is claimed by 047.
+Documentation outcome: source selection and released-population accounting complete. The separate browser capture and registry amendment are recorded below. Observations date to **2026-12-05**; this closure verifies retained bytes and calculations, rather than taking a new supplier quote. No CAD fit, mechanical load, bench or field result is claimed by 047.
 
 ## Question
 
@@ -65,7 +65,7 @@ Actual focused verification passed **32 tests**. Reconciliation preserved 520/52
 
 The [mechanical source register](../sources/mechanical-r2-2026-12-05/sourcing-observations.json) documents candidates with product/vendor/manual links and observation dates. It includes Vector 169P84WE perforated copper-free FR4 stock, Wuerth 970250354 M3 and 970250154 M2.5 standoffs, Panduit TM2S6-C screw anchors, and Hammond 1554VB2GY / 1554VAPL enclosure/panel comparisons. These are initial 047 sourcing candidates; later 051–055 records refine actual sheet/stock/retention. In particular, R2-B uses proposed printed PETG floors rather than silently treating the 047 Vector stock as the final structural tray. Neither retained stock specifications nor catalog dimensions provide a supplier strength rating.
 
-Actual screenshot coverage: **PENDING**. The prepared viewer reads retained JSON/CSV from the repository, exposes source and comparison controls, and displays all released references with included-parent filtering. The integration owner must commit and capture this consumer with isolated headless Chromium, then append real screenshot hashes/tool/version/time/source metadata and apply the proposed registry amendment. There is no synthetic screenshot or invented capture timestamp here.
+Actual screenshot coverage: **CAPTURED AND INSPECTED**. Consumer `4e8ea7cada1948bdb45dbc7817c173f33a060e12` was captured separately from the historical source observation. [Desktop reference](../evidence/mechanical-sourcing-047/capture-04/sourcing-reference-desktop.png), [desktop adverse comparator](../evidence/mechanical-sourcing-047/capture-04/sourcing-adverse-desktop.png), and [390 × 844 mobile](../evidence/mechanical-sourcing-047/capture-04/sourcing-reference-mobile.png) show the actual DOM. All five comparison/search/included-child controls passed; all nine served resources matched committed bytes; mobile document width equals 390 px. [Capture audit](../evidence/mechanical-sourcing-047/capture-04/capture-audit.json) records actual timestamps and Node/Playwright/Chromium versions. Fresh sandboxed headless Chromium used localhost only; no user browser/profile. The first attempt retained a stopped local server failure; the second found source-hash text overflow, corrected in consumer HTML; the third identified absent HTTP UTF-8 charset metadata affecting Chromium response decoding. The final localhost server explicitly advertised UTF-8 and all exact-byte gates passed; no raw input bytes were changed. Failed attempts remain retained. The source-record.json pending flag describes its earlier pre-capture verification edition.
 
 ## Failures and exclusions
 
@@ -87,6 +87,6 @@ JP201 stays **open** and research-pack charging **inhibited**. The selected US p
 
 ## Next steps
 
-The integration owner commits the source-record viewer and evidence consumer, captures/inspects actual desktop/mobile historical record replay, adds separate capture provenance and screenshot artifacts, applies the proposed 047 registry amendment and runs visual/hash/graph/build validation. Publication routing, homepage/software reconciliation and the later Research MCP handoff remain with the integration owner. Continue later 051–055 stock/retention/native integration work under their own evidence boundaries and retain every adverse case.
+The source-record consumer was committed before capture; actual desktop/mobile screenshots were inspected and their separate provenance appended through the research amendment CLI. Visual/hash/graph/build validation follows this amendment. Publication routing, homepage/software reconciliation and the later Research MCP handoff remain with the integration owner. Continue later 051–055 stock/retention/native integration work under their own evidence boundaries and retain every adverse case.
 
 [Approved design](../../docs/superpowers/specs/2026-12-05-mechanical-r2-design.md) · [Implementation plan](../../docs/superpowers/plans/2026-12-05-mechanical-r2.md) · [Source findings, unchanged historical preparation](../sources/mechanical-r2-2026-12-05/findings.md)

@@ -47159,19 +47159,432 @@
       "id": "mechanical-sourcing-047",
       "title": "Larger battery and complete mechanical sourcing",
       "stage": "research",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "completed",
+      "evidence_kind": "documentation",
       "created_at": "2026-12-05T16:15:25.094306Z",
-      "updated_at": "2026-12-05T16:15:25.094306Z",
+      "updated_at": "2026-12-06T04:27:00.105470Z",
       "question": "Which larger2S pack and exact retention parts define a complete realistic mechanical revision?",
-      "outcome": "Planned; no execution or physical validation claimed.",
+      "outcome": "Completed baseline source selection and reference accounting documentation: selected one GEA352S60X6GT 3500 mAh 2S pack; retained 520 harness / 509 carrier references, quantities, units and included-parent boundaries. Dated 2026-12-05 price/specification arithmetic only; no CAD fit, load or physical qualification. Later stages 051–055 refine final stock, sheet and retention.",
       "notebook": "research/notebooks/mechanical-sourcing-047.md",
-      "software": [],
-      "parts": [],
-      "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "software": [
+        {
+          "name": "Python",
+          "version": "3.15.2",
+          "role": "Documentation source-integrity and inventory verification; standard-library SVG figure generation",
+          "evidence": "research/evidence/mechanical-sourcing-047/source-record.json; inventory-tests.txt; build_figure.py; verify_record.py"
+        },
+        {
+          "name": "Node.js",
+          "version": "26.13.1",
+          "role": "Sourcing viewer/capture-tool JavaScript syntax verification only; browser capture recorded separately",
+          "evidence": "node --check web/mechanical-r2/sourcing.js; node --check tools/capture_mechanical_r2_sourcing.cjs"
+        },
+        {
+          "name": "Node.js",
+          "version": "26.13.1",
+          "role": "Actual later isolated historical source record replay capture",
+          "evidence": "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "Actual later isolated historical source record replay capture",
+          "evidence": "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json"
+        },
+        {
+          "name": "Chromium headless shell",
+          "version": "149.0.7827.55",
+          "role": "Actual later isolated historical source record replay capture",
+          "evidence": "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Gens ace GEA352S60X6GT / GA-A-60C-3500-2S1P-XT60-GT",
+          "revision": "Selected US SKU; delivered revision unresolved; source observation 2026-12-05",
+          "product_url": "https://www.genstattu.com/gens-ace-g-tech-3500mah-2s-7-4v-60c-lipo-battery-pack-with-xt60-plug/",
+          "manual_url": "https://genstattu.com/content/instock/Lipo-Manual.pdf"
+        },
+        {
+          "name": "Vector Electronics 169P84WE (047 sourcing candidate, not final installed BOM)",
+          "revision": "Source observation 2026-12-05; drawing revision unmarked",
+          "product_url": "https://www.digikey.com/en/products/detail/vector-electronics/169P84WE/38869",
+          "manual_url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/996/Vectorbord.pdf"
+        },
+        {
+          "name": "Wuerth Elektronik 970250354 (047 sourcing candidate, not final installed BOM)",
+          "revision": "001.003 2020-07-28",
+          "product_url": "https://www.digikey.com/en/models/9488585",
+          "manual_url": "https://www.we-online.com/components/products/datasheet/970250354.pdf"
+        },
+        {
+          "name": "Wuerth Elektronik 970250154 (047 sourcing candidate, not final installed BOM)",
+          "revision": "001.003, 2020-07-28",
+          "product_url": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970250154/9488583",
+          "manual_url": "https://www.we-online.com/components/products/datasheet/970250154.pdf"
+        },
+        {
+          "name": "Panduit TM2S6-C (047 sourcing candidate, not final installed BOM)",
+          "revision": "Source observation 2026-12-05; drawing revision unmarked",
+          "product_url": "https://www.digikey.com/en/products/detail/panduit-corp/TM2S6-C/1306626",
+          "manual_url": "https://media.digikey.com/pdf/Data%20Sheets/Panduit%20PDFs/Cable_Ties_Wiring_Accessories_Cat.pdf"
+        }
+      ],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-options.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-decision.md"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/baseline-manifest.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/baseline-harness-bom.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/baseline-carrier-bom.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/baseline-placement-register.csv"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/sourcing-observations.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/findings.md"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-gea352s60x6gt-manufacturer.html"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-gea352s60x6gt-eu-manufacturer.html"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-gea222s60x76gt-manufacturer.html"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-family-operating-instructions.pdf"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "configs/mechanical-r2/selection.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "configs/mechanical-r2/assemblies.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "experiments/mechanical_r2_inventory.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "15ca65b8045374e4a72f43c596324d7aa10eab65",
+          "path": "tests/test_mechanical_r2_inventory.py"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-options.json",
+          "sha256": "22311e89785514b84dabc58fd1e92b4c50e6b49673928c0bc6450cf467046f95",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-decision.md",
+          "sha256": "4e1c4b94f3d2a8d58b4fa1351d785dff6fbb6970b10e4609f34f74aed7673a76",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/baseline-manifest.json",
+          "sha256": "ed43aef5f438a4206594cce61331a406d4f2d4dfed8fb79fa61b70a619698dbc",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/baseline-harness-bom.json",
+          "sha256": "26d454bffb4023d9cd5589921a1b63939fbf6b233f84f3d58b075297026f73fc",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/baseline-carrier-bom.json",
+          "sha256": "2dce29cfec1b22fcc4cd8558f26dbd41bf3cfce7de046f3f5fefc0c468dd322e",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/baseline-placement-register.csv",
+          "sha256": "63284c70fc614c22e08ff8bc182073b741ab70b82f4a2c2f1f71dc6317d5af6b",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/sourcing-observations.json",
+          "sha256": "912dc6b20813f0bb3eba83bfe493dc5075c6881ffa32d222a5a53a5330cd7cc9",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/findings.md",
+          "sha256": "2865a7520c05e0ab26e0eca7c4ed0d8757ef0d342cd75c936e0c80e11a0edf36",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-gea352s60x6gt-manufacturer.html",
+          "sha256": "6f7bdff62b51a3e0bb2d7856d2e29c9c647d76d8206bf5a1e89502ba09f6c03d",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-gea352s60x6gt-eu-manufacturer.html",
+          "sha256": "3c6f5ac66ee109e48151c382041abb550949f4503cdb89006479eb4e47cef59d",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-gea222s60x76gt-manufacturer.html",
+          "sha256": "a4682cced28201648a1d9c841d7c33611ce0b2de02339a5d4ecf98cb5d415be0",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/sources/mechanical-r2-2026-12-05/battery-family-operating-instructions.pdf",
+          "sha256": "9a6d5ceab1fcdbf72611490cc443c6f0150c23629592ae0fd28c43005ae35cce",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "configs/mechanical-r2/selection.json",
+          "sha256": "e65e5b15cde9cc340c14b61206f3526ee077e30a70ef49be94d8cb2f8e696620",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "configs/mechanical-r2/assemblies.json",
+          "sha256": "ffb955aed87ced5dfc6fb0a5916d2173f7eb72920225bcfd00e7755f56d31aa1",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "experiments/mechanical_r2_inventory.py",
+          "sha256": "16cfa8e62a99dec9053d7fa40303d5d846ccde8bbdce998c34260cc285059307",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "tests/test_mechanical_r2_inventory.py",
+          "sha256": "bc1a2446974f748d114bdc52e3cd0c236cd905e533487ffb6b6595859efa6ef7",
+          "description": "Historical retained sourcing input"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/battery-comparison.svg",
+          "sha256": "ad69a2fb7886d484095409f80e4868fa95dde8fdb86c745aa0761372de6ebee0",
+          "description": "047 source-record documentation artifact; no native/physical result"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/build_figure.py",
+          "sha256": "99afc7bec6b9a373db9ebaf70ecab2d6a9d19b4a58e380c147d99896e9b948d7",
+          "description": "047 source-record documentation artifact; no native/physical result"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/verify_record.py",
+          "sha256": "a04e9d1eb6e5497577a477f2eaef05e6d8f1506b32c29d8ba44e1fc10dcbfa48",
+          "description": "047 source-record documentation artifact; no native/physical result"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/source-record.json",
+          "sha256": "81f43c28c52bdc6fef0fbe048a5159673826d08a52b4e2536d2c98875dc4e452",
+          "description": "047 source-record documentation artifact; no native/physical result"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/inventory-tests.txt",
+          "sha256": "380582d64970087b7220430c4bf7d83501368a06051f4cf433e0a417957fc8e3",
+          "description": "047 source-record documentation artifact; no native/physical result"
+        },
+        {
+          "path": "web/mechanical-r2/sourcing.html",
+          "sha256": "fd951cce00af8bebb922aea4f3041b00565362363bc60e93609d8c2e78946ba2",
+          "description": "047 source-record documentation artifact; no native/physical result"
+        },
+        {
+          "path": "web/mechanical-r2/sourcing.js",
+          "sha256": "612f4cc3aca10e6e286ed2e965f95b1c4cf4ee7a2e30537d01592c168908e5f6",
+          "description": "047 source-record documentation artifact; no native/physical result"
+        },
+        {
+          "path": "tools/capture_mechanical_r2_sourcing.cjs",
+          "sha256": "53fe5dc31817c9f79368dd1185f7f426c475c497d1ce57966e4f016e971de14d",
+          "description": "047 source-record documentation artifact; no native/physical result"
+        },
+        {
+          "path": "research/notebooks/mechanical-sourcing-047.md",
+          "sha256": "25a158b7d4812a49061b1c3cc8f08ddd0b349751f1c06288fcca98251491d51d",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-01/capture-audit.json",
+          "sha256": "e56610bae59c367dd36e885bf2af7cef2d8037724c668f4fadb01b2d4d34a12d",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-02/capture-audit.json",
+          "sha256": "504281a033933934c4f0da6dd57713873672a47b9f2379de7a8d15c1f9f30082",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-02/sourcing-adverse-desktop.png",
+          "sha256": "d52b98e7ee4e8f5878b5e4f7dd312c5668cbf1e6e8d64188852169e14f9546f6",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-02/sourcing-reference-desktop.png",
+          "sha256": "63e5b3221345fbc7c4274da01772d084be8d0ceb4dcf7300ac3f68008dd212ed",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-03/capture-audit.json",
+          "sha256": "c8e87bb31f6dc46196ee09ad6526faac0ecb5a4916342abf73bea2bf67bad5ec",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-03/sourcing-adverse-desktop.png",
+          "sha256": "d52b98e7ee4e8f5878b5e4f7dd312c5668cbf1e6e8d64188852169e14f9546f6",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-03/sourcing-reference-desktop.png",
+          "sha256": "63e5b3221345fbc7c4274da01772d084be8d0ceb4dcf7300ac3f68008dd212ed",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-03/sourcing-reference-mobile.png",
+          "sha256": "2e30243c3540b66948d0304ecb5705bb9a39f912f7a64e99465b6e61ccf79d04",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json",
+          "sha256": "7a05bacfa42074cfb971794c49ab96ffaa4b6b947f583adecd7ba9286498a046",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-04/sourcing-adverse-desktop.png",
+          "sha256": "d52b98e7ee4e8f5878b5e4f7dd312c5668cbf1e6e8d64188852169e14f9546f6",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-04/sourcing-reference-desktop.png",
+          "sha256": "63e5b3221345fbc7c4274da01772d084be8d0ceb4dcf7300ac3f68008dd212ed",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        },
+        {
+          "path": "research/evidence/mechanical-sourcing-047/capture-04/sourcing-reference-mobile.png",
+          "sha256": "2e30243c3540b66948d0304ecb5705bb9a39f912f7a64e99465b6e61ccf79d04",
+          "description": "Actual source documentation or separate browser attempt evidence"
+        }
+      ],
+      "metadata_notes": "Documentation closure verifies retained dated manufacturer inputs, reference accounting and calculations. Source input commit15ca65b... is separate from later committed browser consumer 4e8ea7cada1948bdb45dbc7817c173f33a060e12. Actual capture-04 passed3screenshots/5controls/9served-byte checks and mobile390px; desktop/adverse/mobile images inspected. Captures01–03 preserve stopped-server, mobile-overflow and HTTP-charset failures; no CAD/native/bench/purchase claim. source-record.json remains the original pre-capture verification edition.",
+      "next_steps": "Complete actual source-viewer capture and integrated validation/publication; continue later stages 051–055 final stock, station, routing, fit and load work under separate records. JP201 remains open and research-pack charging inhibited.",
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "research/evidence/mechanical-sourcing-047/battery-comparison.svg",
+          "alt": "Dated manufacturer specifications and USD listing comparison of the 2200 mAh reference, 3500 mAh selected and 4000 mAh Deans adverse packs",
+          "caption": "2026-12-05 historical sourcing documentation. Capacity mAh; calculated nominal energy Wh; listed whole-pack mass g; supplier upper body mm; dated USD sale prices. Body excludes leads, plugs, padding and service access. No CAD fit or physical measurements.",
+          "raw_artifacts": [
+            "research/sources/mechanical-r2-2026-12-05/battery-options.json",
+            "configs/mechanical-r2/selection.json"
+          ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "research/evidence/mechanical-sourcing-047/capture-04/sourcing-reference-desktop.png",
+          "alt": "Actual historical sourcing record viewer: selected 3500 mAh versus 2200 mAh reference, desktop",
+          "caption": "Actual historical sourcing record replay; selected3500mAh pack and distinct comparison identities. No CAD, load or physical result.",
+          "raw_artifacts": [
+            "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json",
+            "research/sources/mechanical-r2-2026-12-05/battery-options.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "4e8ea7cada1948bdb45dbc7817c173f33a060e12",
+              "path": "web/mechanical-r2/sourcing.html"
+            },
+            "captured_at": "2026-12-06T04:25:45.300Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "Isolated Chromium headless shell / Playwright 1.65.2",
+              "version": "149.0.7827.55"
+            },
+            "context": "Fresh temporary Chromium profile; sandbox enabled; 127.0.0.1 server origin only; no user browser/profile access"
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "research/evidence/mechanical-sourcing-047/capture-04/sourcing-adverse-desktop.png",
+          "alt": "Actual source record: separate 4000 mAh Deans adverse comparator; not selected",
+          "caption": "Actual historical sourcing record replay; selected3500mAh pack and distinct comparison identities. No CAD, load or physical result.",
+          "raw_artifacts": [
+            "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json",
+            "research/sources/mechanical-r2-2026-12-05/battery-options.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "4e8ea7cada1948bdb45dbc7817c173f33a060e12",
+              "path": "web/mechanical-r2/sourcing.html"
+            },
+            "captured_at": "2026-12-06T04:25:45.399Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "Isolated Chromium headless shell / Playwright 1.65.2",
+              "version": "149.0.7827.55"
+            },
+            "context": "Fresh temporary Chromium profile; sandbox enabled; 127.0.0.1 server origin only; no user browser/profile access"
+          }
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "research/evidence/mechanical-sourcing-047/capture-04/sourcing-reference-mobile.png",
+          "alt": "Actual historical source record viewer at 390 × 844; tables scroll inside their containers",
+          "caption": "Actual historical sourcing record replay; selected3500mAh pack and distinct comparison identities. No CAD, load or physical result.",
+          "raw_artifacts": [
+            "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json",
+            "research/sources/mechanical-r2-2026-12-05/battery-options.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "4e8ea7cada1948bdb45dbc7817c173f33a060e12",
+              "path": "web/mechanical-r2/sourcing.html"
+            },
+            "captured_at": "2026-12-06T04:25:45.641Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "Isolated Chromium headless shell / Playwright 1.65.2",
+              "version": "149.0.7827.55"
+            },
+            "context": "Fresh temporary Chromium profile; sandbox enabled; 127.0.0.1 server origin only; no user browser/profile access"
+          }
+        }
+      ]
     },
     {
       "id": "mechanical-subassemblies-048",
