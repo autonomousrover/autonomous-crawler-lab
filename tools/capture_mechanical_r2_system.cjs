@@ -9,8 +9,8 @@ async function main() {
   if (!urlText || !destination || !executable) throw Error('Usage: node tools/capture_mechanical_r2_system.cjs LOCAL_URL NEW_OUTPUT_DIRECTORY HEADLESS_EXECUTABLE');
   const url = new URL(urlText);
   if (url.hostname !== '127.0.0.1' || url.protocol !== 'http:') throw Error('Only a local test server is allowed');
-  const runId = url.searchParams.get('run') || '055-run-01';
-  if (runId !== '055-run-01') throw Error('This viewer only displays recorded run 055-run-01');
+  const runId = url.searchParams.get('run') || '056-run-01';
+  if (runId !== '056-run-01') throw Error('This viewer only displays recorded run 056-run-01');
   const recordsBase = new URL('../../results/mechanical-r2/'+runId+'/',url).href;
   const out = path.resolve(destination), root = process.cwd();
   if (!out.startsWith(root + path.sep)) throw Error('Evidence destination must be inside this checkout');
@@ -29,14 +29,16 @@ async function main() {
     page.on('response', r => {
       if (r.status() >= 400) badResponses.push({status:r.status(),url:r.url()});
       if (!r.ok()) return;
-      validations.push((async()=>{
+      const validation=(async()=>{
         const relative = decodeURIComponent(new URL(r.url()).pathname.slice(1));
         if (relative.split('/').includes('..')) throw Error('Invalid served path');
         const expected = execFileSync('git',['show',sourceCommit+':'+relative],{maxBuffer:64*1024*1024});
         const actual = await r.body();
         if (sha(expected)!==sha(actual)) throw Error('Served bytes differ from committed source: '+relative);
         return {path:relative,sha256:sha(actual)};
-      })());
+      })();
+      validation.catch(()=>{}); // Awaited below so a byte failure is retained in the audit.
+      validations.push(validation);
     });
     await page.goto(url.href);
     await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Recorded case · nominal-selected'));

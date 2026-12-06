@@ -53,6 +53,8 @@ No final result files, manifest, persisted six-case outcomes, native property pa
 
 ![Actual execution timing;475 input hashes verified and no final case packet](../evidence/mechanical-native-guide-055/native-study-interruption.svg)
 
+A separate [actual desktop/mobile replay capture](../evidence/mechanical-native-guide-055/capture-02/capture-audit.json) used committed consumer `9a201ffc6656488a14799d8f009293577619c237`, Playwright1.65.2 and isolated sandboxed Chromium149.0.7827.55. Both screenshots were inspected; the mobile document remains390px wide. The first capture failed because the CDP text response dropped the raw log’s UTF-8BOM, despite exact HTTP bytes. That [failed attempt](../evidence/mechanical-native-guide-055/capture-01/controller-failure.json) is retained. Binary log transport preserves every original byte in the successful capture. No native CAD render is claimed.
+
 This is an interrupted simulation attempt. It is neither a passing assembly nor evidence that its physical dimensions fail. Successor056 will retain the physical input, add bounded phase/pair checkpoints and declare a longer runtime before one new registered execution. The executed055 run is preserved; changed executed revisions use a fresh ID.
 
 ## Failures and exclusions

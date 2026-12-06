@@ -7,6 +7,7 @@ from pathlib import Path
 from experiments import mechanical_r2_boolean as bo, mechanical_r2_cad as cad
 from experiments import mechanical_r2_study as st
 from experiments import mechanical_r2_loads as loads, mechanical_r2_ligaments as lg
+from experiments import mechanical_r2_checkpoints as cp
 
 from experiments.mechanical_r2_features import features,feature_html,raw_fastener,raw_stacks
 
@@ -95,6 +96,8 @@ def solid_pairs(solids,contacts,intrinsic=(),filter_pair=None,*,clip_ids=()):
     for i,j in candidates(boxes):
         if filter_pair and not filter_pair(i[0],j[0]):continue
         row=dict(pair=[i,j])
+        cp.pair_started(i,j)
+        query_error=False
         try:
             intersection=bo.common(operand(i,boxes[j]),operand(j,boxes[i]))
             volume=limited(intersection.volume,min(sizes[i],sizes[j]))
@@ -110,6 +113,8 @@ def solid_pairs(solids,contacts,intrinsic=(),filter_pair=None,*,clip_ids=()):
             results.append(row)
         except Exception as e:
             errors.append(dict(row,error=str(e)))
+            query_error=True
+        cp.pair_ended(i,j,query_error)
     bad=[k for k,s in solids.items() if not s.is_valid or not math.isfinite(sizes[k]) or sizes[k]<EPS]
     return {'pass':bool(solids) and not(hits or bad or errors),'solid_count':len(solids),
             'invalid':bad,'collisions':hits,'errors':errors,'intrinsic_supplier_overlaps':supplier,
@@ -588,7 +593,7 @@ def native_shapes(d):
     import build123d as b
     shapes={}
     for name,module in st.helpers():
-        for k,s in module.build(d).items():
+        for k,s in cp.measured('helper-build/'+name,module.build,d).items():
             if k in shapes or k not in d['instances']:raise ValueError('Unexpected native '+k)
             shapes[k]=s
     for k,p in d['instances'].items():
@@ -616,30 +621,43 @@ def clearance(d,shapes,margin=2):
 
 def build_system(d):
     print('Building registered native assembly',flush=True)
-    shapes=native_shapes(d)
+    shapes=cp.measured('native_shapes',native_shapes,d)
     cases={}
     extra={}
-    helpers={name:module.audit(d,shapes) for name,module in st.helpers()}
+    helpers={name:cp.measured('helper/'+name,module.audit,d,shapes,save=True) for name,module in st.helpers()}
     print('Checking selected per-solid interference and supports',flush=True)
     from experiments import mechanical_r2_docking as docking
     from experiments import mechanical_r2_material_plan as mfg
-    sizes={k:[y-x for x,y in zip(*bounds(shapes[k]))]for k in d['materials']['parts']}
-    nominal=dict(materials=mfg.audit(d['materials'],sizes),docking=docking.audit(d,shapes),local_retention=local_checks(d,shapes),coverage=st.runtime_coverage(Path.cwd(),d,d['inventory'],shapes),
-        pairs=pairs(shapes,d['contacts'],intrinsic(d)),
-        containment=containment(d,shapes,[[2,2,2],[st.L-2,st.W-2,st.H-2]]),
-        clearance=clearance(d,shapes),seating=seats(d,shapes),**helpers)
+    with cp.phase('nominal/materials'):
+        sizes={k:[y-x for x,y in zip(*bounds(shapes[k]))]for k in d['materials']['parts']}
+        materials=mfg.audit(d['materials'],sizes)
+        cp.snapshot('nominal/materials',materials)
+    nominal=dict(
+        materials=materials,
+        docking=cp.measured('nominal/docking',docking.audit,d,shapes,save=True),
+        local_retention=cp.measured('nominal/local_retention',local_checks,d,shapes,save=True),
+        coverage=cp.measured('nominal/coverage',st.runtime_coverage,Path.cwd(),d,d['inventory'],shapes,save=True),
+        pairs=cp.measured('nominal/pairs',pairs,shapes,d['contacts'],intrinsic(d),save=True),
+        containment=cp.measured('nominal/containment',containment,d,shapes,[[2,2,2],[st.L-2,st.W-2,st.H-2]],save=True),
+        clearance=cp.measured('nominal/clearance',clearance,d,shapes,save=True),
+        seating=cp.measured('nominal/seating',seats,d,shapes,save=True),**helpers)
     response=nominal['routing'].get('retention',{}).get('gravity')
-    nominal['printed_ligaments']=lg.audit(d,shapes)
-    nominal['reaction_coverage']=loads.coverage(d,response)
+    nominal['printed_ligaments']=cp.measured('nominal/printed_ligaments',lg.audit,d,shapes,save=True)
+    nominal['reaction_coverage']=cp.measured('nominal/reaction_coverage',loads.coverage,d,response,save=True)
     nominal['pass']=all(v['pass'] for v in nominal.values())
     cases['nominal-selected']=nominal
-    cases['worst-supplier-print-tolerance']=tolerance(d)
+    cp.snapshot('case/nominal-selected',nominal)
+    cases['worst-supplier-print-tolerance']=cp.measured('case/worst-supplier-print-tolerance',tolerance,d,save=True)
     print('Checking removal procedure and control enclosures',flush=True)
-    cases['service-extraction']=service(d,shapes)
+    cases['service-extraction']=cp.measured('case/service-extraction',service,d,shapes,save=True)
     for key,kind in [('old-box-negative-control','old'),('commercial-comparator','commercial')]:
-        cases[key],extra[key]=enclosure_control(d,shapes,kind)
+        with cp.phase('case/'+key):
+            cases[key],extra[key]=enclosure_control(d,shapes,kind)
+            cp.snapshot('case/'+key,cases[key])
     key='larger-pack-adverse'
-    cases[key],extra[key]=larger(d,shapes)
+    with cp.phase('case/'+key):
+        cases[key],extra[key]=larger(d,shapes)
+        cp.snapshot('case/'+key,cases[key])
     return dict(design=d,cases=cases,shapes=shapes,extra=extra)
 
 
@@ -752,97 +770,110 @@ def export_system(result,path):
         if not b.export_step(s,target):raise ValueError('STEP export '+str(target))
     d=result['design'];records=d['instances'];shapes=result['shapes'];cases=result['cases']
     stage=d['stage'].rsplit('-',1)[-1]
-    dump('design.json',d)
-    dump('inventory.json',d['inventory'])
-    dump('wire-schedule.json',d['routing'])
-    dump('exterior.json',d['exterior'])
-    dump('fastener-schedule.json',dict(integrated=d['mounts'],hinge=d['exterior'].get('hinge_fasteners',[]),
-         station_local={k:u['mounts'] for k,u in d['local']['stations'].items()},
-         purchased=[r for r in d['inventory'].values() if r.get('description')=='fastener']))
-    for k,v in cases.items():dump('cases/'+k+'.json',v)
-    props={k:dict(properties(s),group=records[k]['group'],role=records[k]['role'],
-                  references=sorted(st.refs(records[k])),parent=records[k].get('parent'),stock_ref=records[k].get('stock_ref')) for k,s in shapes.items()}
-    bases={k:properties(s.retention_base) for k,s in shapes.items() if hasattr(s,'retention_base')}
-    dump(loads.FILE,loads.report(d,cases['nominal-selected'],props,bases))
-    outer=outside_sizes(d,props)
-    dump('native-properties.json',dict(outside_envelopes=outer,frame=stage+' enclosure',chassis_origin_mm=d['chassis_origin_mm'],
-        tensor='central volume inertia in mm⁵, axes of enclosure. Multiply by mass in g / volume in mm³ for g mm². Proxy shapes need independent mass assignment.',instances=props))
+    with cp.phase('descriptor-and-case-copies'):
+        dump('design.json',d)
+        dump('inventory.json',d['inventory'])
+        dump('wire-schedule.json',d['routing'])
+        dump('exterior.json',d['exterior'])
+        dump('fastener-schedule.json',dict(integrated=d['mounts'],hinge=d['exterior'].get('hinge_fasteners',[]),
+             station_local={k:u['mounts'] for k,u in d['local']['stations'].items()},
+             purchased=[r for r in d['inventory'].values() if r.get('description')=='fastener']))
+        for k,v in cases.items():dump('cases/'+k+'.json',v)
+    with cp.phase('properties-and-loads'):
+        props={k:dict(properties(s),group=records[k]['group'],role=records[k]['role'],
+                      references=sorted(st.refs(records[k])),parent=records[k].get('parent'),stock_ref=records[k].get('stock_ref')) for k,s in shapes.items()}
+        bases={k:properties(s.retention_base) for k,s in shapes.items() if hasattr(s,'retention_base')}
+        dump(loads.FILE,loads.report(d,cases['nominal-selected'],props,bases))
+        outer=outside_sizes(d,props)
+        dump('native-properties.json',dict(outside_envelopes=outer,frame=stage+' enclosure',chassis_origin_mm=d['chassis_origin_mm'],
+            tensor='central volume inertia in mm⁵, axes of enclosure. Multiply by mass in g / volume in mm³ for g mm². Proxy shapes need independent mass assignment.',instances=props))
     print('Exporting installed native geometry',flush=True)
-    data=mesh(shapes,records,stage)
-    dump('mesh.json.gz',cad.encode_mesh(data))
-    by_key={p['id']:p for p in data['objects']}
-    schedule={}
-    for k,p in records.items():
-        if not has_drawing(p):continue
-        # Encode slashes to avoid user-controlled paths.
-        name=k.replace('/','--')
-        if '..' in name or '\\' in name:raise ValueError(k)
-        file='parts/'+name
-        target=path/(file+'.step')
-        target.parent.mkdir(exist_ok=True)
-        s=shapes[k]
-        step(s,target)
-        schedule[k]=dict(source=p['source'],role=p['role'],geometry=props[k],step=file+'.step',descriptor=p,feature_table=features(p),features='features.html#'+name)
-        if p['role']=='printed':
-            if not b.export_stl(s,path/(file+'.stl'),tolerance=.12,angular_tolerance=.35):raise ValueError(k)
-            schedule[k]['stl']=file+'.stl'
-        for view,text in drawings([by_key[k]],k,p['xyz']):
-            drawing=file+'-'+view+'.svg'
-            (path/drawing).write_text(text)
-            schedule[k][view]=drawing
-    dump('cut-schedule.json',schedule)
-    (path/'features.html').write_text(feature_html(schedule,stage))
-    dump('stock-schedule.json',d.get('materials',{}))
-    for group in ('all','0','1','2','3'):
-        objs=[p for p in data['objects'] if group=='all' or str(p['layer'])==group]
-        for view,text in drawings(objs,stage+' / '+group):
-            name=f'{group}-{view}.svg'
-            (path/name).write_text(text)
-            zip_file(name)
-    for key,more in result['extra'].items():
-        product=comparison_record(d,key)
-        rs={k:product for k in more}
-        if 'comparison_step' in product:
-            file=product['comparison_step'].removesuffix('.gz')
-            step(more[product['id']],path/file)
-            zip_file(file)
-        dump(f'cases/{key}.mesh.json.gz',cad.encode_mesh(mesh(more,rs,stage)))
-    units={}
-    (path/'units').mkdir()
-    for name,keys in file_groups(d).items():
-        filename='units/'+name+'.step'
-        unit_model=assembly({k:shapes[k] for k in keys},stage)
-        unit_model.label=name
-        step(unit_model,path/filename)
-        zip_file(filename)
-        units[name]={'members':keys,'step':filename+'.gz'}
-    dump('unit-schedule.json',units)
-    model=assembly(shapes,stage)
-    step(model,path/'assembly.step')
+    with cp.phase('installed-mesh'):
+        data=mesh(shapes,records,stage)
+        dump('mesh.json.gz',cad.encode_mesh(data))
+        by_key={p['id']:p for p in data['objects']}
+    with cp.phase('manufacturing'):
+        schedule={}
+        for k,p in records.items():
+            if not has_drawing(p):continue
+            # Encode slashes to avoid user-controlled paths.
+            name=k.replace('/','--')
+            if '..' in name or '\\' in name:raise ValueError(k)
+            file='parts/'+name
+            target=path/(file+'.step')
+            target.parent.mkdir(exist_ok=True)
+            s=shapes[k]
+            step(s,target)
+            schedule[k]=dict(source=p['source'],role=p['role'],geometry=props[k],step=file+'.step',descriptor=p,feature_table=features(p),features='features.html#'+name)
+            if p['role']=='printed':
+                if not b.export_stl(s,path/(file+'.stl'),tolerance=.12,angular_tolerance=.35):raise ValueError(k)
+                schedule[k]['stl']=file+'.stl'
+            for view,text in drawings([by_key[k]],k,p['xyz']):
+                drawing=file+'-'+view+'.svg'
+                (path/drawing).write_text(text)
+                schedule[k][view]=drawing
+        dump('cut-schedule.json',schedule)
+        (path/'features.html').write_text(feature_html(schedule,stage))
+        dump('stock-schedule.json',d.get('materials',{}))
+    with cp.phase('assembly-drawings'):
+        for group in ('all','0','1','2','3'):
+            objs=[p for p in data['objects'] if group=='all' or str(p['layer'])==group]
+            for view,text in drawings(objs,stage+' / '+group):
+                name=f'{group}-{view}.svg'
+                (path/name).write_text(text)
+                zip_file(name)
+    with cp.phase('comparison-geometry'):
+        for key,more in result['extra'].items():
+            product=comparison_record(d,key)
+            rs={k:product for k in more}
+            if 'comparison_step' in product:
+                file=product['comparison_step'].removesuffix('.gz')
+                step(more[product['id']],path/file)
+                zip_file(file)
+            dump(f'cases/{key}.mesh.json.gz',cad.encode_mesh(mesh(more,rs,stage)))
+    with cp.phase('assembly-units'):
+        units={}
+        (path/'units').mkdir()
+        for name,keys in file_groups(d).items():
+            filename='units/'+name+'.step'
+            unit_model=assembly({k:shapes[k] for k in keys},stage)
+            unit_model.label=name
+            step(unit_model,path/filename)
+            zip_file(filename)
+            units[name]={'members':keys,'step':filename+'.gz'}
+        dump('unit-schedule.json',units)
+    with cp.phase('assembly-step'):
+        model=assembly(shapes,stage)
+        step(model,path/'assembly.step')
     print('Matching STEP reimported solids and rechecking all candidate pairs',flush=True)
-    check=reimport(path/'assembly.step',shapes,d['contacts'],intrinsic(d))
-    cases['nominal-selected']['reimport']=check
-    cases['nominal-selected']['pass'] &= check['pass']
-    dump('cases/nominal-selected.json',cases['nominal-selected'])
-    zip_file('assembly.step')
-    if not b.export_gltf(model,path/'assembly.glb',binary=True,linear_deflection=.12,angular_deflection=.35):raise ValueError('GLB export')
-    report=dict(outside_envelopes=outer,pv_mate=cases['nominal-selected'].get('exterior',{}).get('pv_mate_diagnostic'),stage=d['stage'],schema_version=1,units='mm',shell_mm=d['shell_mm'],cases=summary(cases),
-                selected_static_pass=cases['nominal-selected']['pass'],
-                wired_service_pass=cases['service-extraction']['pass'],
-                fitted_screen_pass=cases['nominal-selected']['pass'] and cases['service-extraction']['pass'],
-                physical_acceptance=False,charging_enabled=False,pack_count=1,reference_count=len(d['required_refs']),
-                station_count=len(d['placements']),parts=len(schedule),inventory_rows=len(d['inventory']),
-                limits=['Liner profiles, 0.5 mm annular walls, encapsulated splices and the three 2.9 mm inserts require trial workholding and fit verification. Fabrication readiness is open.',
-                        'The 0.50 mm ligament and eye checks are nominal CAD criteria. Confirm print orientation, extrusion, finished thickness and perforated stiffness on representative parts.',
-                        'The wire-load record covers incremental 1g about an assumed stress-free curved path and constrained terminals. Confirm preload and individual joint properties. Two meshes estimate numerical sensitivity.',
-                        'Wire clearance under gravity depends on assumed conductor stiffness, mass, guide fixation and bonded joints. Verify assembly and resin access, slip, peel, creep and dynamic response on the bench.',
-                        'The passive rack is a field unit. Individual bonded leads require dismantling, bond removal and rethreading on the bench.',
-                        'Fitted parts require finished shoulders, pockets and bores.',
-                        'The Pi tray stanchion has a 1.5 mm relief for the provisional 16 mm ribbon width. Verify width and remaining section strength.',
-                        'PV barrel engagement uses a conditional 5 mm insertion depth. Verify recess, contact retention and continuity against delivered hardware.',
-                        'Pack connector gender, pin order, pack care and charging limits require confirmation. JP201 stays open.',
-                        'The donor geometry and mass remain provisional. Check payload stability and structural strength separately.',
-                        'Only recorded geometric operations are tested. Service wiring and connector fatigue require bench work.',
-                        'Board outlines and component capacity are modeled. Electrical layout and qualification remain open.'])
-    dump('report.json',report)
+    with cp.phase('step-reimport'):
+        check=reimport(path/'assembly.step',shapes,d['contacts'],intrinsic(d))
+        cp.snapshot('export/step-reimport',check,scope='EXPORT/PARTIAL')
+    with cp.phase('case-reimport-update-and-step-compression'):
+        cases['nominal-selected']['reimport']=check
+        cases['nominal-selected']['pass'] &= check['pass']
+        dump('cases/nominal-selected.json',cases['nominal-selected'])
+        zip_file('assembly.step')
+    with cp.phase('assembly-glb'):
+        if not b.export_gltf(model,path/'assembly.glb',binary=True,linear_deflection=.12,angular_deflection=.35):raise ValueError('GLB export')
+    with cp.phase('report'):
+        report=dict(outside_envelopes=outer,pv_mate=cases['nominal-selected'].get('exterior',{}).get('pv_mate_diagnostic'),stage=d['stage'],schema_version=1,units='mm',shell_mm=d['shell_mm'],cases=summary(cases),
+                    selected_static_pass=cases['nominal-selected']['pass'],
+                    wired_service_pass=cases['service-extraction']['pass'],
+                    fitted_screen_pass=cases['nominal-selected']['pass'] and cases['service-extraction']['pass'],
+                    physical_acceptance=False,charging_enabled=False,pack_count=1,reference_count=len(d['required_refs']),
+                    station_count=len(d['placements']),parts=len(schedule),inventory_rows=len(d['inventory']),
+                    limits=['Liner profiles, 0.5 mm annular walls, encapsulated splices and the three 2.9 mm inserts require trial workholding and fit verification. Fabrication readiness is open.',
+                            'The 0.50 mm ligament and eye checks are nominal CAD criteria. Confirm print orientation, extrusion, finished thickness and perforated stiffness on representative parts.',
+                            'The wire-load record covers incremental 1g about an assumed stress-free curved path and constrained terminals. Confirm preload and individual joint properties. Two meshes estimate numerical sensitivity.',
+                            'Wire clearance under gravity depends on assumed conductor stiffness, mass, guide fixation and bonded joints. Verify assembly and resin access, slip, peel, creep and dynamic response on the bench.',
+                            'The passive rack is a field unit. Individual bonded leads require dismantling, bond removal and rethreading on the bench.',
+                            'Fitted parts require finished shoulders, pockets and bores.',
+                            'The Pi tray stanchion has a 1.5 mm relief for the provisional 16 mm ribbon width. Verify width and remaining section strength.',
+                            'PV barrel engagement uses a conditional 5 mm insertion depth. Verify recess, contact retention and continuity against delivered hardware.',
+                            'Pack connector gender, pin order, pack care and charging limits require confirmation. JP201 stays open.',
+                            'The donor geometry and mass remain provisional. Check payload stability and structural strength separately.',
+                            'Only recorded geometric operations are tested. Service wiring and connector fatigue require bench work.',
+                            'Board outlines and component capacity are modeled. Electrical layout and qualification remain open.'])
+        dump('report.json',report)
     return report

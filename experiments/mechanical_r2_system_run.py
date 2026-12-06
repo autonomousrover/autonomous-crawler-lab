@@ -1,4 +1,5 @@
 """Execute exact committed system descriptors after the registered input freeze."""
+from contextlib import nullcontext
 from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
@@ -8,6 +9,7 @@ import platform
 import sys
 import traceback
 
+from experiments import mechanical_r2_checkpoints as cp
 from experiments.packaging_cad import committed_snapshot, require_fresh_output
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,7 +30,7 @@ MANDATORY={
     'research/sources/mechanical-r2-materials-2026-12-05/materials.json',
     'research/sources/mechanical-r2-system-2026-12-05/sheet-stock.json',
     *('experiments/mechanical_r2_'+n+'.py' for n in
-      ('system_run','study','system_cad','cad','docking','exterior','routing','geometry','inventory','population','features','material_plan','routing_support','loads','ligaments','boolean')),
+      ('system_run','checkpoints','study','system_cad','cad','docking','exterior','routing','geometry','inventory','population','features','material_plan','routing_support','loads','ligaments','boolean')),
     *('results/solar-routed-clearance/revision-P126-camera100-upright/'+n+'.step' for n in ('base','lid','tray'))}
 
 
@@ -55,6 +57,8 @@ def preflight(root, protocol_path):
     config=json.loads(protocol_path.read_text()).get('system_execution',{})
     if config.get('status')!='frozen':
         raise ValueError('System execution requires a frozen protocol')
+    if type(config.get('checkpoints',False)) is not bool:
+        raise ValueError('Frozen checkpoints flag must be a JSON boolean')
     relative=protocol_path.relative_to(root).as_posix()
     paths=config['commit_required_paths']
     if len(paths)!=len(set(paths)) or paths.count(relative)!=1:
@@ -133,31 +137,49 @@ def run(output, protocol_path=ROOT/'configs/mechanical-r2/protocol.json'):
                   started_at=datetime.now(timezone.utc).isoformat(),seed=None,
                   units={'length':'mm','volume':'mm3','central_volume_inertia':'mm5'},
                   scope='Native modeled assembly and wired service screens; no physical qualification')
+    checkpoint_dir=None
+    start_record=manifest
+    if config.get('checkpoints',False):
+        checkpoint_dir=cp.checkpoint_path(ROOT,config['run_id'])
+        cp.require_fresh_checkpoint(checkpoint_dir)
+        checkpoint_location=checkpoint_dir.resolve()
+        final_location=output.resolve()
+        if checkpoint_location.is_relative_to(final_location) or final_location.is_relative_to(checkpoint_location):
+            raise ValueError('Runner checkpoints must be outside the final output tree')
+        start_record=dict(manifest,checkpoints=True)
     # The exporter requires a fresh target. Preserve a start record separately
     # so even a runner interruption before export retains the producing inputs.
     log=ROOT/'.tools/mechanical-r2-runner'
     log.mkdir(parents=True,exist_ok=True)
     start=log/(config['run_id']+'-start.json')
-    with start.open('x') as f:json.dump(manifest,f,indent=2,allow_nan=False)
+    with start.open('x') as f:json.dump(start_record,f,indent=2,allow_nan=False)
     # Atomic exclusive reservation. Never finalize another invocation's output.
     output.mkdir(parents=True,exist_ok=False)
     audits={}
     try:
-        audits['descriptor']=study.runtime_coverage(ROOT,design,design['inventory'],design['instances'])
-        unchanged('descriptor coverage')
-        if not audits['descriptor']['pass']:raise RuntimeError('Independent descriptor coverage failed')
-        if study.CASES!=CASES:raise ValueError('Native case definitions disagree with guard')
-        result=study.build_system(design)
-        unchanged('native build',result.get('design'))
-        if result.get('design')!=design or set(result.get('cases',{}))!=set(CASES):
-            raise ValueError('Built design or cases disagree with frozen request')
-        audits['native']=study.runtime_coverage(ROOT,design,design['inventory'],result['shapes'])
-        unchanged('native coverage',result.get('design'))
-        if not audits['native']['pass']:raise RuntimeError('Independent native coverage failed')
-        payload=output/'payload'
-        report=study.export_system(result,payload)
-        unchanged('native export',result.get('design'))
-        validate_export(result,report,payload,config['stage_id'],design)
+        evidence=cp.recording(checkpoint_dir,start,start_record) if checkpoint_dir else nullcontext()
+        with evidence:
+            with cp.phase('coverage/descriptor'):
+                audits['descriptor']=study.runtime_coverage(ROOT,design,design['inventory'],design['instances'])
+                unchanged('descriptor coverage')
+                cp.snapshot('coverage/descriptor',audits['descriptor'])
+            if not audits['descriptor']['pass']:raise RuntimeError('Independent descriptor coverage failed')
+            if study.CASES!=CASES:raise ValueError('Native case definitions disagree with guard')
+            with cp.phase('build'):
+                result=study.build_system(design)
+                unchanged('native build',result.get('design'))
+                if result.get('design')!=design or set(result.get('cases',{}))!=set(CASES):
+                    raise ValueError('Built design or cases disagree with frozen request')
+            with cp.phase('coverage/native'):
+                audits['native']=study.runtime_coverage(ROOT,design,design['inventory'],result['shapes'])
+                unchanged('native coverage',result.get('design'))
+                cp.snapshot('coverage/native',audits['native'])
+            if not audits['native']['pass']:raise RuntimeError('Independent native coverage failed')
+            payload=output/'payload'
+            with cp.phase('export'):
+                report=study.export_system(result,payload)
+                unchanged('native export',result.get('design'))
+                validate_export(result,report,payload,config['stage_id'],design)
         for p in payload.iterdir():p.rename(output/p.name)
         payload.rmdir()
         manifest.update(status='executed',selected_static_pass=report['selected_static_pass'],

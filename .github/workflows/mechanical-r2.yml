@@ -395,8 +395,8 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-24.04
-    # Includes setup, the existing 90-minute system step, and artifact upload.
-    timeout-minutes: 115
+    # Includes setup, the declared 240-minute system step, and artifact upload.
+    timeout-minutes: 270
     steps:
       - *checkout
       - *setup-python
@@ -483,6 +483,9 @@ jobs:
           runner.require_fresh_output(root / 'results/mechanical-r2' / run_id)
           if key == 'system_execution':
               runner.require_fresh_output(root / '.tools/mechanical-r2-runner' / f'{run_id}-start.json')
+              if request.get('checkpoints', False):
+                  from experiments.mechanical_r2_checkpoints import checkpoint_path, require_fresh_checkpoint
+                  require_fresh_checkpoint(checkpoint_path(root, run_id))
 
           record = dict(
               status='PREFLIGHT_PASS', repository=repo, source_sha=source,
@@ -566,7 +569,7 @@ jobs:
           PYRUN
       - name: Execute an explicitly requested registered system study
         if: ${{ steps.reservation.outputs.reserved == 'true' }}
-        timeout-minutes: 90
+        timeout-minutes: 240
         run: |
           python - <<'PYSYSTEM'
           import json, subprocess
