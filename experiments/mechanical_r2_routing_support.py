@@ -564,16 +564,16 @@ def integrated(base,posts):
 VOLUME_TOL=1e-7
 ZERO=(0.,0.,0.)
 
-def interval_parts(path,start,stop):
+def interval_parts(path,start,stop,*,indexed=False):
     """Split at parent segment boundaries without reconstructing a short arc."""
     if not math.isfinite(start) or not math.isfinite(stop) or start<0 or stop<=start:
         raise ValueError('Invalid interval')
     origin=0.
     intervals=[]
-    for v in map(arc,path):
+    for index,v in enumerate(map(arc,path)):
         length=v['length_mm']
         a,b=max(start-origin,0.),min(stop-origin,length)
-        if b-a>1e-10:intervals.append((v,a,b))
+        if b-a>1e-10:intervals.append((index,v,a,b)if indexed else (v,a,b))
         origin+=length
     if stop>origin+1e-10 or not intervals:raise ValueError('Interval exceeds parent')
     return intervals
@@ -648,41 +648,62 @@ def boolean_volume(a,b,operation):
     from experiments import mechanical_r2_boolean as bo
     return checked_volume(bo.raw(operation,a,b))
 
-def nested_coverage(material,wire,at,inner,outer,offset=ZERO,direct=False):
-    """Filled sweeps avoid coincident inner faces in the decisive outer common."""
+def nested_coverage(material,wire,at,inner,outer,offset=ZERO,direct=False,*,_source_material=None):
+    """Filled sweeps avoid coincident inner faces in the decisive outer common.
+
+    The optional source materials are actual direct children, indexed by the
+    independent full source path. Each source sector has exactly one operand;
+    errors never select a neighbor or fall back to the whole Compound.
+    """
     if not material.is_valid:raise ValueError('Invalid coverage material')
     expected=math.pi*LENGTH*(outer**2-inner**2)/4
     retained=hole=missing=prior=total=0.
-    errors=[];diagnostics=[]
-    for v,a,b in band_parts(wire,at):
+    errors=[];diagnostics=[];sectors=[]
+    for source_index,v,a,b in interval_parts(wire['path'],at-LENGTH/2,at+LENGTH/2,indexed=True):
+        operand=material if _source_material is None else _source_material[source_index]
         O=interval_solid(v,a,b,outer,offset=offset)
         I=interval_solid(v,a,b,inner,offset=offset)
         vo,vi=(math.pi*(b-a)*x*x/4 for x in (outer,inner))
         total+=vo-vi
-        co=ci=None
+        co=ci=deficit=None
+        saved=None if _source_material is None else [state(q)for q in (operand,O,I)]
         try:
             if v['radius_mm'] is not None and v['radius_mm']<=outer/2:
                 raise ValueError('Invalid tube curvature')
             # The identical centerline, profile frame, and angle imply I ⊂ O.
             if abs(checked_volume(O.wrapped)-vo)>VOLUME_TOL or abs(checked_volume(I.wrapped)-vi)>VOLUME_TOL:
                 raise ValueError('Native filled sweep differs from analytic volume')
-            co=boolean_volume(O,material,'common')
-            ci=boolean_volume(I,material,'common')
-            missing+=annular_deficit(vo,vi,co,ci)
+            co=boolean_volume(O,operand,'common')
+            ci=boolean_volume(I,operand,'common')
+            deficit=annular_deficit(vo,vi,co,ci)
+            missing+=deficit
             retained+=co;hole+=ci
         except Exception as exc:
-            errors.append(dict(reason=str(exc),start_mm=a,stop_mm=b,outer=vo,inner=vi,outer_common=co,inner_common=ci))
+            errors.append(dict(reason=str(exc),source_index=source_index,start_mm=a,stop_mm=b,outer=vo,inner=vi,outer_common=co,inner_common=ci))
+        finally:
+            if saved is not None and [state(q)for q in (operand,O,I)]!=saved:
+                errors.append(dict(reason='Native source child or filled probe changed',source_index=source_index))
         if direct:
+            shell=None;saved_shell=None
             try:
                 shell=interval_solid(v,a,b,outer,inner,offset)
-                prior+=boolean_volume(shell,material,'cut')
+                if _source_material is not None:saved_shell=state(shell)
+                prior+=boolean_volume(shell,operand,'cut')
             except Exception as exc:diagnostics.append(str(exc))
+            finally:
+                if saved is not None and ([state(q)for q in (operand,O,I)]!=saved or
+                        (saved_shell is not None and state(shell)!=saved_shell)):
+                    errors.append(dict(reason='Native source child or annular probe changed',source_index=source_index))
+        if _source_material is not None:
+            sectors.append(dict(source_index=source_index,start_mm=a,stop_mm=b,
+                outer_mm3=vo,inner_mm3=vi,outer_common_mm3=co,inner_common_mm3=ci,missing_mm3=deficit))
     if abs(total-expected)>VOLUME_TOL:errors.append(dict(reason='Incomplete length'))
     result={'pass':not errors and missing<=VOLUME_TOL, 'errors':errors,
             'missing_mm3':None if errors else missing, 'expected_mm3':expected,
             'outer_common_mm3':retained,'inner_common_mm3':hole,'length_mm':LENGTH,
             'thickness_mm':(outer-inner)/2,'volume_tolerance_mm3':VOLUME_TOL,
             'method':'Filled nested sweeps with shared source radius, axis and interval. Gate validity, analytic volumes, bounds and monotonicity. Sum positive deficits across each segment.'}
+    if _source_material is not None:result['source_sectors']=sectors
     if direct:
         result.update(direct_cut_mm3=None if diagnostics else prior,direct_diagnostic_errors=diagnostics,
                       direct_agrees=not (diagnostics or errors) and abs(prior-missing)<=VOLUME_TOL)
@@ -832,8 +853,66 @@ def band_engaged(band,wire,at,detail=False,*,offset=None):
         return check
     return check['pass']
 
+def _jacket_children(installed,count):
+    """Actual ordered native children; no replacement or reference geometry.
+
+    tube() constructs one direct solid per complete source path segment, in
+    path order. CumOri/CumLoc retain the actual Compound placement. Requiring
+    per-index IsEqual to its actual solid traversal proves native membership;
+    it is not a claim of geometric identity with a reconstructed source solid.
+    """
+    import build123d as b
+    from OCP.TopAbs import TopAbs_COMPOUND,TopAbs_SOLID
+    from OCP.TopoDS import TopoDS_Iterator
+    if installed.wrapped.ShapeType()!=TopAbs_COMPOUND:
+        raise ValueError('Installed wire must be its native source Compound')
+    iterator=TopoDS_Iterator(installed.wrapped,True,True)
+    children=[]
+    while iterator.More():
+        raw=iterator.Value()
+        if raw.ShapeType()!=TopAbs_SOLID:raise ValueError('Source Compound child is not a solid')
+        children.append(b.Compound.cast(raw))
+        iterator.Next()
+    actual=list(installed.solids())
+    if len(children)!=count or len(actual)!=count:
+        raise ValueError('Source Compound child count differs from source path')
+    for index,(child,member)in enumerate(zip(children,actual,strict=True)):
+        if not child.wrapped.IsEqual(member.wrapped):
+            raise ValueError(f'Source child {index} differs from ordered actual Compound member')
+        if not child.is_valid or len(child.solids())!=1:
+            raise ValueError(f'Invalid actual source child {index}')
+        positive(checked_volume(child.wrapped))
+    return children
+
+
 def jacket_engaged(installed,wire,at,detail=False):
-    v=nested_coverage(installed,wire,at,wire['od_mm']-.10,wire['od_mm'],direct=True)
+    """Cover each independent source annular sector with its actual own child.
+
+    A direct native child is a subset of the actual Compound. Covering each
+    sector with that child therefore proves coverage by installed material;
+    adding the nonnegative sector deficits gives the original full-band bound.
+    The native whole-Compound Boolean is unreliable at some adjacent seams.
+    No alternative child, rebuilt carrier, or error fallback is permitted.
+    """
+    before=state(installed);children=[];saved=[]
+    ownership=dict(child_count=0,source_sections=len(wire['path']),sectors=[],source_unchanged=False)
+    try:
+        children=_jacket_children(installed,len(wire['path']))
+        saved=[state(child)for child in children]
+        ownership['child_count']=len(children)
+        v=nested_coverage(installed,wire,at,wire['od_mm']-.10,wire['od_mm'],direct=True,
+                          _source_material=children)
+        ownership['sectors']=v.pop('source_sectors')
+    except Exception as exc:
+        v={'pass':False,'errors':[dict(reason=str(exc))],'missing_mm3':None,
+           'volume_tolerance_mm3':VOLUME_TOL,'thickness_mm':.05}
+    finally:
+        ownership['source_unchanged']=state(installed)==before
+        ownership['children_unchanged']=all(state(child)==prior for child,prior in zip(children,saved,strict=False))
+    if not ownership['source_unchanged']or not ownership['children_unchanged']:
+        v['pass']=False
+        v['errors'].append(dict(reason='Installed source Compound or child changed'))
+    v['ownership']=ownership
     return v if detail else v['pass']
 
 def bond_test(post,base,block):

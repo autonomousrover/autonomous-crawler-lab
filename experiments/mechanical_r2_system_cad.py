@@ -13,8 +13,21 @@ from experiments.mechanical_r2_features import features,feature_html,raw_fastene
 EPS=1e-6
 
 def bounds(s):
-    b=s.bounding_box()
-    return [list(b.min),list(b.max)]
+    # Bound analytic geometry with its existing entity tolerances. This avoids
+    # triangulation/Clean mutation and frame-dependent AddOptimal defaults.
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
+    box=Bnd_Box()
+    if not s:return [[0.,0.,0.],[0.,0.,0.]]
+    wrapped=s.wrapped
+    if wrapped is not None and not wrapped.IsNull():
+        BRepBndLib.AddOptimal_s(wrapped,box,False,True)
+    if box.IsVoid():return [[0.,0.,0.],[0.,0.,0.]]
+    result=[list(box.CornerMin().Coord()),list(box.CornerMax().Coord())]
+    if not all(math.isfinite(v)for corner in result for v in corner)or any(
+            lo>hi for lo,hi in zip(*result)):
+        raise ValueError('Invalid native bounds')
+    return result
 
 def properties(s):
     from OCP.BRepGProp import BRepGProp

@@ -18,6 +18,8 @@ on:
       - 'tests/test_mechanical_r2_isolated_guides.py'
       - 'tests/test_mechanical_r2_world_guides.py'
       - 'tests/test_mechanical_r2_query_frames.py'
+      - 'tests/test_mechanical_r2_jacket_ownership.py'
+      - 'tests/test_mechanical_r2_native_bounds.py'
       - 'tests/test_mechanical_r2_frozen_bores.py'
       - 'configs/mechanical-r2/system-placement-054-freeze.json'
       - 'configs/mechanical-r2/system-placement-055-freeze.json'
@@ -145,9 +147,9 @@ jobs:
           expected={'python':'3.11.15','build123d':'0.13.0','cadquery-ocp-novtk':'8.0.1.1.0','numpy':'2.4.6','scipy':'1.17.1'}
           actual={'python':platform.python_version(),**{k:importlib.metadata.version(k) for k in expected if k!='python'}}
           if actual!=expected:raise RuntimeError(f'Guide diagnostic runtime differs from pins: {actual}')
-          suite=unittest.defaultTestLoader.loadTestsFromNames(['tests.test_mechanical_r2_world_guides.WorldGuideDiagnostic','tests.test_mechanical_r2_world_guides.PlacementRegression','tests.test_mechanical_r2_world_guides.FusionOmissionRegression'])
+          suite=unittest.defaultTestLoader.loadTestsFromNames(['tests.test_mechanical_r2_world_guides.WorldGuideDiagnostic','tests.test_mechanical_r2_world_guides.PlacementRegression','tests.test_mechanical_r2_world_guides.FusionOmissionRegression','tests.test_mechanical_r2_native_bounds.NativeBounds'])
           result=unittest.TextTestRunner(verbosity=2).run(suite)
-          if not result.wasSuccessful() or result.skipped or result.testsRun!=5:raise SystemExit(1)
+          if not result.wasSuccessful() or result.skipped or result.testsRun!=7:raise SystemExit(1)
           PYWORLD
       - uses: actions/upload-artifact@v7.0.2
         if: always()
@@ -192,9 +194,9 @@ jobs:
           expected={'python':'3.11.15','build123d':'0.13.0','cadquery-ocp-novtk':'8.0.1.1.0','numpy':'2.4.6','scipy':'1.17.1'}
           actual={'python':platform.python_version(),**{k:importlib.metadata.version(k) for k in expected if k!='python'}}
           if actual!=expected:raise RuntimeError(f'Guide diagnostic runtime differs from pins: {actual}')
-          suite=unittest.defaultTestLoader.loadTestsFromNames(['tests.test_mechanical_r2_world_guides.PlacedSources','tests.test_mechanical_r2_world_guides.WorldJacketSources'])
+          suite=unittest.defaultTestLoader.loadTestsFromNames(['tests.test_mechanical_r2_world_guides.PlacedSources','tests.test_mechanical_r2_world_guides.WorldJacketSources','tests.test_mechanical_r2_jacket_ownership.JacketOwnership'])
           result=unittest.TextTestRunner(verbosity=2).run(suite)
-          if not result.wasSuccessful() or result.skipped or result.testsRun!=3:raise SystemExit(1)
+          if not result.wasSuccessful() or result.skipped or result.testsRun!=5:raise SystemExit(1)
           PYWORLD
       - uses: actions/upload-artifact@v7.0.2
         if: always()

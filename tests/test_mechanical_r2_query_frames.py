@@ -47,8 +47,8 @@ def finite(value):
     return True
 
 
-def exact_move(shape,offset):
-    loc=rs.pose(offset)
+def exact_move(shape,offset,loc=None):
+    loc=rs.pose(offset)if loc is None else loc
     moved=rs.move(shape,loc)
     t=loc.Transformation()
     return moved,dict(shared_topology=moved.wrapped.IsPartner(shape.wrapped),
@@ -224,7 +224,7 @@ def evaluate(wire,at,mode,material_wire=None,displacement=None):
     parts=rs.band_parts(wire,at)
     datum=r.arc_point(parts[0][0],parts[0][1])if mode.startswith('local')else rs.ZERO
     transform=rs.pose(r.scale(datum,-1))
-    material,placement=exact_move(shape,r.scale(datum,-1))
+    material,placement=exact_move(shape,r.scale(datum,-1),transform)
     moved_members=[rs.move(c,transform)for c in members]
     rows=[]
     expected_parts=source_intervals(wire)
