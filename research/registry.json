@@ -53242,6 +53242,24 @@
       "artifacts": [],
       "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
       "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "mechanical-interface-corrections-057",
+      "title": "Corrected native interfaces and complete rover validation",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-06T13:44:10.505234Z",
+      "updated_at": "2026-12-06T13:56:34.963300Z",
+      "question": "Can source-corrected interfaces, clearances, tooling states and strict STEP matching satisfy the same complete six-case rover criteria after the recorded 056 failures?",
+      "outcome": "Planned correction; the completed 056 packet is preserved, and no 057 integrated execution or accepted correction is claimed.",
+      "notebook": "research/notebooks/mechanical-interface-corrections-057.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "The 3500mAh standard2S selection is unchanged. Native pins in the preregistration are intended versions; actual new-run environment and the complete changed source/input freeze remain required. Component diagnostics are preparation only.",
+      "next_steps": "Discriminate the exact native interface and panel matching mechanisms, implement and review only supported corrections, freeze all committed inputs, then execute the fresh registered six-case study once."
     }
   ],
   "edges": [
@@ -54078,6 +54096,12 @@
       "to": "mechanical-checkpointed-system-056",
       "relation": "informs",
       "rationale": "055 reached the selected audit block but exhausted its declared90-minute window without a final packet. Preserve it; keep physical inputs and all criteria while recording phase/pair checkpoints in a fresh registered study."
+    },
+    {
+      "from": "mechanical-checkpointed-system-056",
+      "to": "mechanical-interface-corrections-057",
+      "relation": "informs",
+      "rationale": "The completed 056 packet exposes exact physical overlaps, finished-stock and tooling-state defects, steering-proxy interference and unresolved native Common/STEP correspondence; preserve 056 and test a fresh preregistered correction."
     }
   ]
 }
