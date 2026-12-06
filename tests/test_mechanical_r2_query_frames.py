@@ -1,0 +1,300 @@
+"""Bounded diagnostics only; no assembly and no alternative production certificate.
+
+Two native tests collect query failures as data. Passing means the diagnostic
+scope ran and emitted finite measurements, never that manufacturing gates pass.
+Every query uses fresh source geometry; no serialization round trip is used.
+"""
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import unittest
+
+from experiments import mechanical_r2_routing_support as rs
+from experiments import mechanical_r2_routing as r
+from tests.test_mechanical_r2_world_guides import params
+
+ROOT=Path(__file__).resolve().parents[1]
+FREEZE='configs/mechanical-r2/system-placement-055-freeze.json'
+SHA='b6790901cd051e741b01b738eb16b39fb3c097c951f76f87a17142d412be38ff'
+NATIVE=importlib.util.find_spec('build123d')
+
+
+def source():
+    raw=(ROOT/FREEZE).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if digest!=SHA:raise ValueError('Diagnostic requires exact actual draft 055: '+digest)
+    return json.loads(raw),dict(source=FREEZE,sha256=digest)
+
+
+def save(name,value):
+    folder=ROOT/'.tools/mechanical-r2-runner'
+    folder.mkdir(parents=True,exist_ok=True)
+    (folder/name).write_text(json.dumps(value,sort_keys=True,indent=2,allow_nan=False)+'\n')
+
+
+def attempt(fn):
+    try:return dict(value=fn())
+    except Exception as exc:return dict(error=repr(exc))
+
+
+def finite(value):
+    if isinstance(value,float):return math.isfinite(value)
+    if isinstance(value,dict):return all(finite(v)for v in value.values())
+    if isinstance(value,(list,tuple)):return all(finite(v)for v in value)
+    return True
+
+
+def exact_move(shape,offset):
+    loc=rs.pose(offset)
+    moved=rs.move(shape,loc)
+    t=loc.Transformation()
+    return moved,dict(shared_topology=moved.wrapped.IsPartner(shape.wrapped),
+        exact_inverse=moved.wrapped.Moved(loc.Inverted()).IsEqual(shape.wrapped),
+        matrix=[[t.Value(i,j)for j in range(1,5)]for i in range(1,4)],
+        requested_translation=all(t.Value(i,j)==(offset[i-1]if j==4 else int(i==j))
+            for i in range(1,4)for j in range(1,5)))
+
+
+def bound_query(shape,method):
+    if method=='build123d':
+        box=shape.bounding_box()
+        return [list(box.min),list(box.max)]
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
+    box=Bnd_Box()
+    if method=='Add(False)':BRepBndLib.Add_s(shape.wrapped,box,False)
+    else:BRepBndLib.AddOptimal_s(shape.wrapped,box,False,method.endswith('True)'))
+    values=box.Get()
+    return [list(values[:3]),list(values[3:])]
+
+
+def edge_support(shape):
+    """Exact endpoints + coordinate extrema of native lines/circles/ellipses.
+
+    Other edge classes are explicitly reported as unsupported. Even complete
+    edge support alone cannot rule out extrema in the interior of a face.
+    """
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepAdaptor import BRepAdaptor_Curve
+    from OCP.GeomAbs import GeomAbs_Line,GeomAbs_Circle,GeomAbs_Ellipse
+    points=[];kinds={};unsupported=[]
+    for vertex in shape.vertices():
+        p=BRep_Tool.Pnt_s(vertex.wrapped)
+        points.append([p.X(),p.Y(),p.Z()])
+    vertices=len(points)
+    for i,edge in enumerate(shape.edges()):
+        curve=BRepAdaptor_Curve(edge.wrapped)
+        lo,hi=curve.FirstParameter(),curve.LastParameter()
+        kind=curve.GetType();name=str(kind)
+        kinds[name]=kinds.get(name,0)+1
+        values=[lo,hi]
+        if kind in (GeomAbs_Circle,GeomAbs_Ellipse):
+            conic=curve.Circle()if kind==GeomAbs_Circle else curve.Ellipse()
+            ax=conic.Position();xd=ax.XDirection();yd=ax.YDirection()
+            radii=(conic.Radius(),)*2 if kind==GeomAbs_Circle else (conic.MajorRadius(),conic.MinorRadius())
+            for k in (1,2,3):
+                u=math.atan2(radii[1]*yd.Coord(k),radii[0]*xd.Coord(k))
+                for n in range(math.floor((lo-u)/math.pi)-1,math.ceil((hi-u)/math.pi)+2):
+                    t=u+n*math.pi
+                    if lo<=t<=hi:values.append(t)
+        elif kind!=GeomAbs_Line:unsupported.append(dict(edge=i,type=name))
+        for u in values:
+            p=curve.Value(u);points.append([p.X(),p.Y(),p.Z()])
+    return dict(vertices=vertices,points=len(points),edge_types=kinds,unsupported=unsupported,
+        bounds_mm=[[min(p[k]for p in points)for k in range(3)],
+                   [max(p[k]for p in points)for k in range(3)]],
+        limitation='Interior face extrema not established; absence of support outside bounds does not prove no underbound.')
+
+
+@unittest.skipUnless(NATIVE,'Pinned native toolchain required')
+class BoundQueryDiagnostic(unittest.TestCase):
+    def test_one_source_post_fresh_queries(self):
+        d,meta=source();rec=d['routing']['retention']['trees']['retainer/494']
+        datum=d['instances'][rec['anchor']]['xyz']
+        self.assertEqual(rec['anchor'],'frame/deck-1');self.assertEqual(datum,[0,0,71])
+        methods=['build123d','Add(False)','AddOptimal(False,False)','AddOptimal(False,True)']
+        rows=[]
+        for method in methods:
+            for frame in ('local','world','inverse_restored'):
+                row=dict(method=method,frame=frame);rows.append(row)
+                try:
+                    blocks,tools=params(rec,datum,{})
+                    local=rs.cast(blocks,tools)
+                    saved_local=rs.state(local)
+                    world,row['placement']=exact_move(local,datum)
+                    restored=rs.move(world,rs.pose(datum).Inverted())
+                    row['restored_is_equal']=restored.wrapped.IsEqual(local.wrapped)
+                    shape=dict(local=local,world=world,inverse_restored=restored)[frame]
+                    before=rs.state(shape)
+                    row['valid']=shape.is_valid
+                    row['raw_state_before']=before
+                    row['query']=attempt(lambda:bound_query(shape,method))
+                    row['raw_state_after']=rs.state(shape)
+                    row['source_unchanged_after_bound']=rs.state(local)==saved_local
+                    row['query_operand_unchanged']=before==row['raw_state_after']
+                    row['support']=attempt(lambda:edge_support(shape))
+                    row['source_unchanged_after_support']=rs.state(local)==saved_local
+                    shift=datum if frame=='world' else rs.ZERO
+                    row['source_block_outer_bounds_mm']=[
+                        [min(b['low'][k]for b in blocks)+shift[k]for k in range(3)],
+                        [max(b['high'][k]for b in blocks)+shift[k]for k in range(3)]]
+                    if 'value'in row['query']:
+                        bb=row['query']['value'];outer=row['source_block_outer_bounds_mm']
+                        row['proven_overbound_beyond_stock_mm']=[
+                            [max(0.,outer[0][k]-bb[0][k])for k in range(3)],
+                            [max(0.,bb[1][k]-outer[1][k])for k in range(3)]]
+                        if 'value'in row['support']:
+                            sb=row['support']['value']['bounds_mm']
+                            row['proven_underbound_from_edge_support_mm']=[
+                                [max(0.,bb[0][k]-sb[0][k])for k in range(3)],
+                                [max(0.,sb[1][k]-bb[1][k])for k in range(3)]]
+                except Exception as exc:row['error']=repr(exc)
+        out=dict(meta,scope='One exact bored post only, fresh construction per method and frame; no parent fuse or production acceptance.',
+            id=rec['id'],datum_mm=datum,rows=rows,
+            interpretation='Stock enclosure proves reported excess is overbounding. Support points can prove underbounding; lack of violations cannot rule out interior face extrema.')
+        save('bound-query-diagnostic.json',out)
+        self.assertEqual(len(rows),12)
+        self.assertTrue(finite(out))
+        self.assertTrue(all('query'in row for row in rows),[row for row in rows if 'query'not in row])
+        self.assertTrue(all('value'in row['query']for row in rows))
+
+
+def children(shape):
+    """Extract actual direct native children; never build replacement carriers."""
+    import build123d as b
+    from OCP.TopoDS import TopoDS_Iterator
+    iterator=TopoDS_Iterator(shape.wrapped)
+    out=[]
+    while iterator.More():
+        out.append(b.Compound.cast(iterator.Value()))
+        iterator.Next()
+    return out
+
+
+def source_intervals(wire):
+    out=[];start=0.
+    for i,part in enumerate(map(r.arc,wire['path'])):
+        stop=start+part['length_mm']
+        out.append(dict(index=i,start_mm=start,stop_mm=stop,arc=part))
+        start=stop
+    return out
+
+
+def query_sector(material,outer,inner,shell,vo,vi):
+    operands=[material,outer,inner,shell]
+    before=[rs.state(v)for v in operands]
+    row=dict(valid=material.is_valid,outer_expected_mm3=vo,inner_expected_mm3=vi,
+             expected_annulus_mm3=vo-vi)
+    row['outer_native_mm3']=attempt(lambda:rs.checked_volume(outer.wrapped))
+    row['inner_native_mm3']=attempt(lambda:rs.checked_volume(inner.wrapped))
+    row['outer_common_mm3']=attempt(lambda:rs.boolean_volume(outer,material,'common'))
+    row['inner_common_mm3']=attempt(lambda:rs.boolean_volume(inner,material,'common'))
+    row['direct_annulus_common_mm3']=attempt(lambda:rs.boolean_volume(shell,material,'common'))
+    row['direct_annulus_missing_mm3']=attempt(lambda:rs.boolean_volume(shell,material,'cut'))
+    def deficit():
+        if not row['valid']:raise ValueError('Invalid actual material')
+        for name,target in [('outer_native_mm3',vo),('inner_native_mm3',vi)]:
+            if abs(row[name]['value']-target)>rs.VOLUME_TOL:raise ValueError('Native sweep differs from analytic volume')
+        return rs.annular_deficit(vo,vi,row['outer_common_mm3']['value'],row['inner_common_mm3']['value'])
+    row['nested_deficit_mm3']=attempt(deficit)
+    row['operands_unchanged']=[rs.state(v)==saved for v,saved in zip(operands,before,strict=True)]
+    row['raw_state_before']=before
+    row['raw_state_after']=[rs.state(v)for v in operands]
+    row['eligible']=all(row['operands_unchanged']) and row['valid'] and 'value'in row['nested_deficit_mm3']
+    return row
+
+
+def evaluate(wire,at,mode,material_wire=None,displacement=None):
+    """Fresh carrier per cell, then exact movement of that carrier AND probes."""
+    spec=material_wire or wire
+    shape=r.tube(spec)
+    if displacement:shape=rs.move(shape,rs.pose(displacement))
+    saved=rs.state(shape);members=children(shape)
+    intervals=source_intervals(spec)
+    native_solids=list(shape.solids())
+    membership=[dict(index=i,native_shape_type=str(child.wrapped.ShapeType()),valid=child.is_valid,solids=len(child.solids()),
+        direct_child_in_compound=any(child.wrapped.IsEqual(s.wrapped)for s in native_solids))
+        for i,child in enumerate(members)]
+    if len(members)!=len(intervals)or not all(v['valid']and v['solids']==1 and v['direct_child_in_compound']for v in membership):
+        raise ValueError('Actual child/source interval membership not established')
+    parts=rs.band_parts(wire,at)
+    datum=r.arc_point(parts[0][0],parts[0][1])if mode.startswith('local')else rs.ZERO
+    transform=rs.pose(r.scale(datum,-1))
+    material,placement=exact_move(shape,r.scale(datum,-1))
+    moved_members=[rs.move(c,transform)for c in members]
+    rows=[]
+    expected_parts=source_intervals(wire)
+    for sector,(v,a,b)in enumerate(parts):
+        # Match using the complete source arc, independently of child assertions.
+        source_index=next(item['index']for item in expected_parts if item['arc']==v)
+        sa=expected_parts[source_index]['start_mm']+a
+        sb=expected_parts[source_index]['start_mm']+b
+        candidates=[q['index']for q in intervals if q['stop_mm']>=sa-1e-10 and q['start_mm']<=sb+1e-10]
+        row=dict(sector=sector,source_index=source_index,source_interval_mm=[a,b],
+            global_station_interval_mm=[sa,sb],candidate_children=candidates,queries=[])
+        rows.append(row)
+        targets=[(None,material)]if mode.endswith('compound')else [(i,moved_members[i])for i in candidates]
+        for child_index,carrier in targets:
+            # Independent fresh probes for each actual child comparison.
+            od=wire['od_mm'];inner_od=od-.10
+            original=[rs.interval_solid(v,a,b,od),rs.interval_solid(v,a,b,inner_od),
+                      rs.interval_solid(v,a,b,od,inner_od)]
+            original_state=[rs.state(q)for q in original]
+            moved=[rs.move(q,transform)for q in original]
+            vo,vi=(math.pi*(b-a)*diam*diam/4 for diam in (od,inner_od))
+            result=query_sector(carrier,*moved,vo,vi)
+            result['child_index']=child_index
+            result['probe_exact_inverse']=[q.wrapped.Moved(transform.Inverted()).IsEqual(s.wrapped)
+                for q,s in zip(moved,original,strict=True)]
+            result['probe_originals_unchanged']=[rs.state(q)==state for q,state in zip(original,original_state,strict=True)]
+            row['queries'].append(result)
+        good=[q['nested_deficit_mm3']['value']for q in row['queries']if q['eligible']]
+        row['minimum_validated_nested_deficit_mm3']=min(good)if good else None
+    deficits=[row['minimum_validated_nested_deficit_mm3']for row in rows]
+    return dict(mode=mode,datum_mm=datum,placement=placement,membership=membership,
+        source_intervals=[{k:v for k,v in q.items()if k!='arc'}for q in intervals],
+        actual_material_valid=shape.is_valid,source_unchanged=rs.state(shape)==saved,
+        exact_carrier_inverse=material.wrapped.Moved(transform.Inverted()).IsEqual(shape.wrapped),
+        sectors=rows,diagnostic_sum_minimum_deficits_mm3=sum(deficits)if all(v is not None for v in deficits)else None,
+        warning='Diagnostic comparison only; candidate query errors remain recorded and no production fallback is installed.')
+
+
+@unittest.skipUnless(NATIVE,'Pinned native toolchain required')
+class JacketJoinDiagnostic(unittest.TestCase):
+    def test_all_source_join_sites_and_adverse_materials(self):
+        d,meta=source();sites=[]
+        for tree in d['routing']['retention']['trees'].values():
+            for seat in tree['wire_seats']:
+                wire=d['instances'][seat['wire']]
+                if len(rs.band_parts(wire,seat['at']))>1:sites.append((seat,wire))
+        sites.sort(key=lambda item:(item[0]['wire']!='harness/cut-144',item[0]['bond']))
+        modes=['world_compound','world_children','local_compound','local_children']
+        rows=[]
+        for seat,wire in sites:
+            row=dict(wire=seat['wire'],bond=seat['bond'],at_mm=seat['at']);rows.append(row)
+            baseline=r.tube(wire);before=rs.state(baseline)
+            row['production_query']=attempt(lambda:rs.jacket_engaged(baseline,wire,seat['at'],detail=True))
+            row['production_source_unchanged']=rs.state(baseline)==before
+            row['methods']={mode:attempt(lambda mode=mode:evaluate(wire,seat['at'],mode))for mode in modes}
+            print('Join query diagnostic',seat['wire'],seat['bond'],flush=True)
+        # Actual native two-child solids provide limiting cases across a seam.
+        wire=dict(id='diagnostic/seam',od_mm=1.6,path=[[[156,78,92],[1,0,0],[161,78,92]],[[161,78,92],[1,0,0],[166,78,92]]])
+        negatives={}
+        for label,material,displacement in [
+            ('positive',wire,None),('undersized',dict(wire,od_mm=1.58),None),
+            ('displaced',wire,[0,.015,0]),
+            ('truncated',dict(wire,path=r.subpath(wire['path'],0,5.2)),None)]:
+            negatives[label]={mode:attempt(lambda mode=mode,material=material,displacement=displacement:
+                evaluate(wire,5.,mode,material,displacement))for mode in modes}
+        out=dict(meta,scope='28 source join sites only; whole actual wire Compound versus its actual native child solids. No assembly or acceptance change.',
+            volume_tolerance_mm3=rs.VOLUME_TOL,jacket_thickness_mm=.05,rows=rows,adverse_materials=negatives)
+        save('jacket-join-query-diagnostic.json',out)
+        self.assertEqual(len(rows),28)
+        self.assertEqual(len({row['wire']for row in rows}),25)
+        self.assertEqual(len({row['bond']for row in rows}),28)
+        self.assertTrue(finite(out))
+        self.assertTrue(all('value'in row['methods'][mode]for row in rows for mode in modes),
+            [(row['bond'],mode,row['methods'][mode])for row in rows for mode in modes if 'value'not in row['methods'][mode]])

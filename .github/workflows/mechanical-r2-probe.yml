@@ -10,6 +10,7 @@ on:
       - 'experiments/mechanical_r2_system_cad.py'
       - 'tests/test_mechanical_r2_isolated_guides.py'
       - 'tests/test_mechanical_r2_world_guides.py'
+      - 'tests/test_mechanical_r2_query_frames.py'
       - 'tests/test_mechanical_r2_frozen_bores.py'
       - 'configs/mechanical-r2/system-placement-054-freeze.json'
       - 'configs/mechanical-r2/system-placement-055-freeze.json'
@@ -188,6 +189,52 @@ jobs:
         if: always()
         with:
           name: mechanical-r2-placed-source-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .tools/mechanical-r2-runner/
+          if-no-files-found: error
+          retention-days: 14
+
+  query-frame-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MECHANICAL_R2_REQUIRE_NATIVE: '1'
+      MECHANICAL_R2_FROZEN_055_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11.15'
+      - name: Install the pinned native CAD tools
+        run: python -m pip install -r configs/mechanical-r2/cad-requirements-lock.txt
+      - name: Record native query diagnostic environment
+        run: |
+          mkdir -p .tools/mechanical-r2-runner
+          git rev-parse HEAD > .tools/mechanical-r2-runner/source-commit.txt
+          cat /etc/os-release > .tools/mechanical-r2-runner/os-release.txt
+          uname -a > .tools/mechanical-r2-runner/uname.txt
+          python --version > .tools/mechanical-r2-runner/python-version.txt
+          python -m pip freeze > .tools/mechanical-r2-runner/requirements-lock.txt
+          echo 'Individual native queries only: one retained post and28join sites. Compare bounds and actual compound-child geometry; no acceptance change, complete assembly, FEM or registered project execution.' > .tools/mechanical-r2-runner/probe-scope.txt
+      - name: Diagnose native bounds and wire joins
+        run: |
+          python -B - <<'PYWORLD'
+          import build123d, importlib.metadata, platform, unittest
+          expected={'python':'3.11.15','build123d':'0.13.0','cadquery-ocp-novtk':'8.0.1.1.0','numpy':'2.4.6','scipy':'1.17.1'}
+          actual={'python':platform.python_version(),**{k:importlib.metadata.version(k) for k in expected if k!='python'}}
+          if actual!=expected:raise RuntimeError(f'Guide diagnostic runtime differs from pins: {actual}')
+          suite=unittest.defaultTestLoader.loadTestsFromNames(['tests.test_mechanical_r2_query_frames.BoundQueryDiagnostic','tests.test_mechanical_r2_query_frames.JacketJoinDiagnostic'])
+          result=unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful() or result.skipped or result.testsRun!=2:raise SystemExit(1)
+          PYWORLD
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: mechanical-r2-query-frame-${{ github.event.pull_request.head.sha || github.sha }}
           path: .tools/mechanical-r2-runner/
           if-no-files-found: error
           retention-days: 14
