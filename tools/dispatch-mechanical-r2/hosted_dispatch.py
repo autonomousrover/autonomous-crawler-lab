@@ -1,0 +1,480 @@
+"""Coordinate the two explicitly requested mechanical R2 jobs on GitHub-hosted Linux."""
+from datetime import datetime, timezone
+import hashlib
+from importlib import metadata
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from urllib.parse import urlencode
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+CONFIG = ROOT / "configs/dispatch"
+VENDOR = HERE / "vendor"
+MODES = ("interface057-probe01", "capture056-attempt03")
+PRODUCER = "ec3613b07d71b56f0af1f5e352ff44840919b4ca"
+PACKET = "3c6a9e56c2b2158010849db401d04a96ad3782e5"
+PACKET_DIR = "results/mechanical-r2/056-run-01"
+PACKET_RUNTIME_SHA256 = "f65582e0dcd027c1f98ffd597db8e346323d01063d02659c55f0cfc451fdc033"
+CAPTURE = ROOT / "research/evidence/mechanical-checkpointed-system-056/capture-03"
+PYTHON = "3.11.15"
+NODE = "26.13.1"
+PLAYWRIGHT = "1.65.2"
+PLAYWRIGHT_BUNDLE_SHA256 = "874451b4e7acf90cda4330be42db2259c9e5036c22150f18016f04768434234c"
+CHROMIUM = "159.0.8154.6"
+CHROMIUM_REVISION = "1255"
+REPOSITORY = "pwdel/autonomous-crawler-lab"
+ORIGIN = f"https://github.com/{REPOSITORY}.git"
+WORKFLOW_RUNS_API = f"https://api.github.com/repos/{REPOSITORY}/actions/workflows/mechanical-r2-dispatch.yml/runs"
+HISTORY_PAGE_SIZE = 50
+HISTORY_MAX_PAGES = 20
+PORT = 8878
+DIAGNOSTIC_FILE_BYTES = 1024 * 1024
+DIAGNOSTIC_TOTAL_BYTES = 8 * DIAGNOSTIC_FILE_BYTES
+BASE_PATHS = ("/tools/dispatch-mechanical-r2/", "/configs/dispatch/")
+
+
+def json_write(path, value):
+    with path.open("x") as file:
+        file.write(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+def sha(path):
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def git(*args, input=None):
+    return subprocess.check_output(
+        ["git", "-c", "gc.auto=0", *args], cwd=ROOT, input=input, text=True,
+        env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"},
+    ).strip()
+
+
+def marker_subject(mode):
+    return f"Dispatch mechanical R2 {mode}"
+
+
+def request_path(mode):
+    return f"configs/dispatch/{mode}-request.json"
+
+
+def request_mode(env, event):
+    if env["GITHUB_RUN_ATTEMPT"] != "1":
+        raise ValueError("Only the first GitHub run attempt is authorized")
+    if env["GITHUB_REPOSITORY"] != REPOSITORY or env["RUNNER_ENVIRONMENT"] != "github-hosted":
+        raise ValueError("An exact repository and GitHub-hosted runner are required")
+    if (env["GITHUB_EVENT_NAME"] != "push" or event.get("created") is not True
+            or event.get("deleted") is not False):
+        raise ValueError("Only a newly created exact push ref is authorized")
+    mode = env["GITHUB_REF"].removeprefix("refs/heads/dispatch/mechanical-r2/")
+    if event.get("head_commit", {}).get("message") != marker_subject(mode):
+        raise ValueError("Unexpected push marker message")
+    if event.get("after") != env["GITHUB_SHA"]:
+        raise ValueError("Push event SHA differs from checkout request")
+    if mode not in MODES or env["GITHUB_REF"] != f"refs/heads/dispatch/mechanical-r2/{mode}":
+        raise ValueError("Unexpected mode or dispatch branch")
+    return mode
+
+
+def validate_marker(mode, event_name, requested_sha, head, parents, message, changes, request):
+    expected = {"schema_version": 1, "mode": mode, "event": event_name,
+                "source_commit": parents[0] if len(parents) == 1 else None}
+    if head != requested_sha or len(parents) != 1 or not re.fullmatch("[0-9a-f]{40}", parents[0]):
+        raise ValueError("Exact marker SHA with one source parent required")
+    if message != marker_subject(mode) or changes != [f"A\t{request_path(mode)}"]:
+        raise ValueError("Marker must add only the exact request file")
+    if type(request.get("schema_version")) is not int or request != expected:
+        raise ValueError("Request must match the exact mode, event, and marker source parent")
+
+
+def read_run_history(branch, head, run_id, summary):
+    receipt = {"observed_at": datetime.now(timezone.utc).isoformat(), "branch": branch,
+               "head": head, "run_id": run_id, "pages": [], "observed_run_ids": [],
+               "status": "denied"}
+    runs = {}
+    total = None
+    try:
+        for page in range(1, HISTORY_MAX_PAGES + 1):
+            query = urlencode({"branch": branch, "event": "push", "page": page,
+                               "per_page": HISTORY_PAGE_SIZE})
+            request = urllib.request.Request(
+                f"{WORKFLOW_RUNS_API}?{query}",
+                headers={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
+            )
+            with urllib.request.urlopen(request, timeout=15) as response:
+                body = response.read(2 * 1024 * 1024 + 1)
+            if len(body) > 2 * 1024 * 1024:
+                raise ValueError("Workflow run history page exceeds its evidence limit")
+            receipt["pages"].append({"number": page, "sha256": hashlib.sha256(body).hexdigest()})
+            payload = json.loads(body)
+            count, page_runs = payload["total_count"], payload["workflow_runs"]
+            if type(count) is not int or not 0 <= count < HISTORY_MAX_PAGES * HISTORY_PAGE_SIZE:
+                raise ValueError("Workflow run history is outside the readable range")
+            if total is not None and count != total:
+                raise ValueError("Workflow run history changed while paginating")
+            total = count
+            if len(page_runs) != min(HISTORY_PAGE_SIZE, total - len(runs)):
+                raise ValueError("Workflow run history page is incomplete")
+            for run_record in page_runs:
+                seen_id = run_record["id"]
+                if (type(seen_id) is not int or seen_id <= 0 or seen_id in runs
+                        or run_record["head_branch"] != branch or run_record["event"] != "push"):
+                    raise ValueError("Workflow run history returned inconsistent rows")
+                runs[seen_id] = run_record["head_sha"]
+                receipt["observed_run_ids"].append(seen_id)
+            if len(runs) == total:
+                break
+        if len(runs) != total or not runs or runs.get(run_id) != head:
+            raise ValueError("Workflow run history lacks the exact current run")
+        if min(runs) != run_id:
+            raise ValueError("An earlier push run already exists for this branch")
+        receipt["status"] = "accepted-first-push"
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        if isinstance(exc, urllib.error.HTTPError):
+            receipt["http_status"] = exc.code
+        elif type(exc) is ValueError:
+            receipt["reason"] = str(exc)
+        raise RuntimeError("Read-only workflow history did not establish an eligible first push") from None
+    finally:
+        json_write(summary / "workflow-history.json", receipt)
+
+
+def cached_native_python(env):
+    cache = env.get("RUNNER_TOOL_CACHE")
+    if not cache:
+        raise RuntimeError("Runner tool cache is unavailable")
+    executable = Path(cache) / "Python" / PYTHON / "x64" / "bin" / "python"
+    if not executable.is_file() or not os.access(executable, os.X_OK):
+        raise RuntimeError(f"Required cached Python {PYTHON} is unavailable")
+    version = subprocess.check_output([executable, "--version"], text=True, timeout=10).strip()
+    if version != f"Python {PYTHON}":
+        raise RuntimeError(f"Cached Python runtime does not match {PYTHON}")
+    return executable
+
+
+def verify_vendor(vendor=VENDOR):
+    provenance = json.loads((vendor / "provenance.json").read_text())
+    names = {"scripts/job_dispatch.py", "references/dispatch-policy.json"}
+    if (provenance["release"], provenance["package"]) != ("v0.8.0", "research-workflow"):
+        raise ValueError("Unexpected dispatcher release")
+    if set(provenance["sha256"]) != names:
+        raise ValueError("Unexpected dispatcher provenance file list")
+    for name, expected in provenance["sha256"].items():
+        if sha(vendor / name) != expected:
+            raise ValueError(f"Vendored byte hash mismatch: {name}")
+    return provenance
+
+
+def check_policy(path):
+    spec = json.loads(path.read_text())
+    if (spec["max_concurrent_jobs"] != 1 or spec["min_free_disk_gib"] < 6
+            or spec["min_available_memory_mib"] < 2048):
+        raise ValueError("Hosted policy must reserve headroom and allow one active job")
+    return spec
+
+
+def run(*args, **options):
+    subprocess.run(args, cwd=ROOT, check=True, **options)
+
+
+def fetch_blob_paths(commit, paths):
+    listing = git("ls-tree", "-r", commit, "--", *paths).splitlines()
+    object_ids = sorted({info.split()[2] for line in listing
+                         for info, _ in [line.split("\t", 1)] if info.split()[1] == "blob"})
+    if not object_ids:
+        raise ValueError(f"No pinned blobs found for {commit}")
+    git("fetch", "--no-tags", "--no-write-fetch-head", "--recurse-submodules=no",
+        "--filter=blob:none", ORIGIN, "--stdin", input="\n".join(object_ids) + "\n")
+
+
+def hydrate(mode, head, summary):
+    if mode == MODES[0]:
+        run("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
+            "--no-recurse-submodules", "--filter=blob:none", ORIGIN, PRODUCER, PACKET)
+        paths = [f"{PACKET_DIR}/{name}" for name in
+                 ("runtime.json", "native-properties.json", "design.json", "cases/nominal-selected.json",
+                  "assembly.step.gz", "units/roof.step.gz")]
+        fetch_blob_paths(PACKET, paths)
+        runtime_path = f"{PACKET}:{PACKET_DIR}/runtime.json"
+        runtime_bytes = subprocess.check_output(
+            ["git", "cat-file", "blob", runtime_path], cwd=ROOT,
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"})
+        if hashlib.sha256(runtime_bytes).hexdigest() != PACKET_RUNTIME_SHA256:
+            raise ValueError("Pinned packet runtime hash mismatch during input discovery")
+        inputs = [item["path"] for item in json.loads(runtime_bytes)["inputs"]
+                  if item["path"].startswith("experiments/")]
+        fetch_blob_paths(PRODUCER, [*inputs, "configs/mechanical-r2/system-placement-056-freeze.json",
+                                    "configs/solar/source-cad/P126_3D.stp"])
+        sparse = (*BASE_PATHS, "/experiments/", "/configs/mechanical-r2/cad-requirements-lock.txt",
+                  "/configs/solar/source-cad/P126_3D.stp")
+        subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                       input="\n".join(sparse) + "\n", text=True, cwd=ROOT, check=True)
+        with (summary / "input-verification.json").open("xb") as output:
+            run(sys.executable, "-B", "-m", "experiments.mechanical_r2_interface_probe",
+                "--verify-inputs-only", stdout=output)
+        result = json.loads((summary / "input-verification.json").read_text())
+        if len(result["hashes"]) != 30 or result["eligible_final_verdict"] is not False:
+            raise ValueError("Expected 30 verified input blobs and diagnostic-only scope")
+    else:
+        paths = ["web/mechanical-r2", "web/solar/vendor", f"{PACKET_DIR}/cases"]
+        paths.extend(f"{PACKET_DIR}/{name}" for name in (
+            "report.json", "inventory.json", "cut-schedule.json", "unit-schedule.json",
+            "manifest.json", "mesh.json.gz"))
+        fetch_blob_paths(head, paths)
+        subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                       input="\n".join((*BASE_PATHS, "/tools/capture_mechanical_r2_system.cjs")) + "\n",
+                       text=True, cwd=ROOT, check=True)
+
+
+def install(mode, tools, summary, native_python):
+    if mode == MODES[0]:
+        venv = tools / "venv"
+        run(native_python, "-m", "venv", str(venv))
+        python = venv / "bin/python"
+        lock = ROOT / "configs/mechanical-r2/cad-requirements-lock.txt"
+        run(str(python), "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir",
+            "--only-binary=:all:", "--no-deps", "-r", str(lock))
+        run(str(python), "-m", "pip", "check")
+        run(str(python), "-B", __file__, "verify-python", str(lock), str(summary))
+    else:
+        # Use the exact official node archive for this known recorded runtime.
+        url = f"https://nodejs.org/dist/v{NODE}/"
+        filename = f"node-v{NODE}-linux-x64.tar.xz"
+        with urllib.request.urlopen(url + "SHASUMS256.txt", timeout=30) as response:
+            hashes = {name: digest for digest, name in (line.split() for line in response.read().decode().splitlines())}
+        archive = Path(os.environ["TMPDIR"]) / filename
+        with (urllib.request.urlopen(url + filename, timeout=30) as response, archive.open("xb") as file):
+            shutil.copyfileobj(response, file)
+        if sha(archive) != hashes[filename]:
+            raise ValueError("Node archive digest differs from upstream checksum")
+        run("tar", "-xJf", str(archive), "-C", str(tools))
+        runtime = tools / filename.removesuffix(".tar.xz") / "bin"
+        env = {**os.environ, "PATH": f"{runtime}:{os.environ['PATH']}",
+               "PLAYWRIGHT_BROWSERS_PATH": str(tools / "browsers"),
+               "npm_config_cache": os.environ["TMPDIR"]}
+        if subprocess.check_output([runtime / "node", "--version"], text=True).strip() != f"v{NODE}":
+            raise ValueError("Node runtime differs from pin")
+        run(str(runtime / "npm"), "--prefix", str(tools), "install", "--no-save", "--no-package-lock",
+            "--ignore-scripts", "--no-fund", "--no-audit", f"playwright-core@{PLAYWRIGHT}", env=env)
+        package = tools / "node_modules/playwright-core"
+        if json.loads((package / "package.json").read_text())["version"] != PLAYWRIGHT:
+            raise ValueError("Playwright runtime differs from pin")
+        bundle_hash = sha(package / "lib/coreBundle.js")
+        if bundle_hash != PLAYWRIGHT_BUNDLE_SHA256:
+            raise ValueError("Installed Playwright launcher bytes differ from reviewed bundle")
+        manifest = json.loads((package / "browsers.json").read_text())
+        shell = next(item for item in manifest["browsers"] if item["name"] == "chromium-headless-shell")
+        if (shell["browserVersion"], shell["revision"]) != (CHROMIUM, CHROMIUM_REVISION):
+            raise ValueError("Packaged Chromium headless shell differs from the reviewed pin")
+        run(str(runtime / "node"), str(package / "cli.js"), "install",
+            "--only-shell", "--no-progress", "chromium", env=env)
+        browser = (tools / "browsers" / f"chromium_headless_shell-{CHROMIUM_REVISION}"
+                   / "chrome-headless-shell-linux64/chrome-headless-shell")
+        if not browser.is_file() or not os.access(browser, os.X_OK):
+            raise ValueError("Playwright did not install the pinned Chromium headless shell")
+        browser_version = subprocess.check_output([browser, "--version"], text=True, timeout=15).strip()
+        if CHROMIUM not in browser_version.split():
+            raise ValueError(f"Installed Chromium headless shell differs from pin: {browser_version}")
+        json_write(summary / "toolchain.json", {"node": NODE, "node_archive_sha256": hashes[filename],
+                                               "playwright": PLAYWRIGHT, "chromium": CHROMIUM,
+                                               "playwright_core_bundle_sha256": bundle_hash,
+                                               "owned_browser_group_sha256": sha(HERE / "owned_browser_group.cjs"),
+                                               "chromium_revision": CHROMIUM_REVISION,
+                                               "chromium_version_output": browser_version,
+                                               "chromium_executable_sha256": sha(browser),
+                                               "browser": str(browser), "node_path": str(runtime / "node")})
+
+
+
+def verify_python(lock, summary):
+    pinned = dict(line.split("==") for line in lock.read_text().splitlines() if line)
+    installed = {name: metadata.version(name) for name in pinned}
+    if platform.python_version() != PYTHON or installed != pinned:
+        raise ValueError("Python/CAD runtime differs from the committed pin set")
+    json_write(summary / "toolchain.json", {"python": PYTHON, "lock_sha256": sha(lock), "pins": installed})
+
+
+def stop_server(server):
+    if server.poll() is None:
+        server.terminate()
+        try:
+            server.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            server.kill()
+            server.wait(timeout=5)
+
+
+def capture(head, tools, summary):
+    pins = json.loads((summary / "toolchain.json").read_text())
+    if CAPTURE.exists() or git("ls-tree", head, "--", CAPTURE.relative_to(ROOT).as_posix()):
+        raise FileExistsError(CAPTURE)
+    CAPTURE.parent.mkdir(parents=True, exist_ok=True)
+    url = f"http://127.0.0.1:{PORT}/web/mechanical-r2/index.html?run=056-run-01"
+    env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1",
+           "NODE_PATH": str(tools / "node_modules"),
+           "MECHANICAL_R2_OWNED_BROWSER": pins["browser"]}
+    server = subprocess.Popen([sys.executable, "-B", str(HERE / "serve_committed_tree.py"),
+                               "--repo", str(ROOT), "--commit", head, "--port", str(PORT)],
+                              cwd=ROOT, env=env)
+    loopback = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        for _ in range(40):
+            if server.poll() is not None:
+                raise RuntimeError("Commit-pinned loopback server exited during startup")
+            try:
+                with loopback.open(urllib.request.Request(url, method="HEAD"), timeout=1) as response:
+                    if response.headers["X-Source-Commit"] != head:
+                        raise RuntimeError("Loopback server returned a different Git source")
+                    break
+            except (OSError, urllib.error.URLError):
+                time.sleep(0.25)
+        else:
+            raise RuntimeError("Loopback server did not become ready")
+        run(pins["node_path"], "--require", str(HERE / "owned_browser_group.cjs"),
+            "tools/capture_mechanical_r2_system.cjs", url,
+            str(CAPTURE), pins["browser"], env=env)
+        result = json.loads((CAPTURE / "capture-audit.json").read_text())
+        if (result["status"] != "passed" or result["source"]["commit"] != head
+                or result["tools"]["browser"] != CHROMIUM or len(result["captures"]) != 7
+                or len(list(CAPTURE.glob("*.png"))) != 7):
+            raise ValueError("Capture audit differs from expected source, browser or seven-image contract")
+    finally:
+        stop_server(server)
+
+
+def dispatch(policy, phase, command, job_id, summary):
+    cli = [sys.executable, "-B", str(VENDOR / "scripts/job_dispatch.py")]
+    args = ["--workspace", str(ROOT), "--policy", str(policy)]
+    with (summary / f"{phase}-admission.json").open("xb") as output:
+        checked = subprocess.run([*cli, "check", *args], stdout=output)
+    if checked.returncode:
+        raise RuntimeError(f"Admission denied or unavailable for {phase}")
+    status_path = summary / f"{phase}-status.json"
+    with status_path.open("xb") as output:
+        completed = subprocess.run([*cli, "run", *args, "--job-id", job_id, "--", *command], stdout=output)
+    status = json.loads(status_path.read_text())
+    if "checkpoint" in status:
+        checkpoint = Path(status["checkpoint"])
+        for name in ("checkpoint.json", "output.log"):
+            source = checkpoint.with_name(name)
+            if source.is_file():
+                shutil.copyfile(source, summary / f"{phase}-{name}")
+    if completed.returncode or status.get("status") != "succeeded":
+        raise RuntimeError(f"Dispatcher did not complete {phase}: {status.get('status')}")
+
+
+def summarize(path, summary, status, copy_diagnostics):
+    files = []
+    diagnostics = {"copied_bytes": 0, "omissions": []}
+    if path is not None:
+        for file in sorted(path.rglob("*")):
+            if not file.is_file() or file.is_symlink():
+                continue
+            relative = file.relative_to(path)
+            size = file.stat().st_size
+            record = {"path": relative.as_posix(), "bytes": size, "sha256": sha(file)}
+            files.append(record)
+            if not copy_diagnostics or file.suffix != ".json":
+                continue
+            if size > DIAGNOSTIC_FILE_BYTES:
+                diagnostics["omissions"].append({"path": record["path"], "reason": "file-limit"})
+            elif size + diagnostics["copied_bytes"] > DIAGNOSTIC_TOTAL_BYTES:
+                diagnostics["omissions"].append({"path": record["path"], "reason": "total-limit"})
+            else:
+                destination = summary / "diagnostics" / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                with file.open("rb") as source, destination.open("xb") as target:
+                    shutil.copyfileobj(source, target)
+                diagnostics["copied_bytes"] += size
+                record["summary_path"] = destination.relative_to(summary).as_posix()
+    status["files"] = files
+    if copy_diagnostics:
+        status["diagnostics"] = diagnostics
+    json_write(summary / "result-index.json", status)
+
+
+def main():
+    env = os.environ
+    artifacts = Path(env["DISPATCH_EVIDENCE"])
+    artifacts.mkdir()
+    summary = artifacts / "summary"
+    summary.mkdir()
+    stage = artifacts / "stage"
+    stage.mkdir()
+    output = None
+    copy_diagnostics = False
+    status = {"run_id": env["GITHUB_RUN_ID"], "head": env["GITHUB_SHA"],
+              "run_attempt": env["GITHUB_RUN_ATTEMPT"], "eligible_final_verdict": False,
+              "status": "failed"}
+    tools = artifacts / "toolchain"
+    try:
+        event = json.loads(Path(env["GITHUB_EVENT_PATH"]).read_text())
+        mode = request_mode(env, event)
+        head, *parents = git("rev-list", "--parents", "-n", "1", "HEAD").split()
+        request = json.loads(git("show", f"HEAD:{request_path(mode)}"))
+        validate_marker(mode, env["GITHUB_EVENT_NAME"], env["GITHUB_SHA"], head, parents,
+                        git("show", "-s", "--format=%B", head),
+                        git("diff-tree", "--no-commit-id", "--name-status", "-r", head).splitlines(), request)
+        if sys.version_info < (3, 11) or platform.system() != "Linux" or platform.machine() != "x86_64":
+            raise ValueError("Expected system Python 3.11+ on GitHub-hosted x86_64 Linux")
+        if mode == MODES[1] and (CAPTURE.exists() or git(
+                "ls-tree", head, "--", CAPTURE.relative_to(ROOT).as_posix())):
+            raise FileExistsError(CAPTURE)
+        policy = CONFIG / f"{mode}-policy.json"
+        status.update(mode=mode, source_commit=parents[0], host=platform.platform(),
+                      event=env["GITHUB_EVENT_NAME"], ref=env["GITHUB_REF"],
+                      launcher_python=platform.python_version(),
+                      policy=check_policy(policy), policy_sha256=sha(policy),
+                      dispatcher=verify_vendor())
+        json_write(summary / "host-context.json", status)
+        status["phase"] = "workflow-history"
+        read_run_history(env["GITHUB_REF"].removeprefix("refs/heads/"), head,
+                         int(env["GITHUB_RUN_ID"]), summary)
+        status["phase"] = "runtime-prerequisite"
+        native_python = str(cached_native_python(env)) if mode == MODES[0] else sys.executable
+        tools.mkdir()
+        copy_diagnostics = mode == MODES[0]
+        output = stage / mode if copy_diagnostics else CAPTURE
+        cli = [sys.executable, "-B", __file__]
+        work = {
+            "inputs": [*cli, "hydrate", mode, head, str(summary)],
+            "install": [*cli, "install", mode, str(tools), str(summary), native_python],
+            "execution": ([str(tools / "venv/bin/python"), "-B", "-m",
+                           "experiments.mechanical_r2_interface_probe", "--output", str(output)]
+                          if mode == MODES[0] else [*cli, "capture", head, str(tools), str(summary)]),
+        }
+        for phase, command in work.items():
+            status["phase"] = phase
+            dispatch(policy, phase, command, f"{mode}-{env['GITHUB_RUN_ID']}-{phase}", summary)
+        status["status"] = "diagnostic-completed" if mode == MODES[0] else "capture-completed"
+    except Exception as exc:
+        status["error"] = f"{type(exc).__name__}: {exc}"
+        raise
+    finally:
+        summarize(output, summary, status, copy_diagnostics)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        main()
+    else:
+        action, *args = sys.argv[1:]
+        if action == "hydrate" and args[0] in MODES:
+            hydrate(args[0], args[1], Path(args[2]))
+        elif action == "install" and args[0] in MODES:
+            install(args[0], Path(args[1]), Path(args[2]), args[3])
+        elif action == "verify-python":
+            verify_python(Path(args[0]), Path(args[1]))
+        elif action == "capture":
+            capture(args[0], Path(args[1]), Path(args[2]))
+        else:
+            raise SystemExit("Unknown internal dispatcher phase")

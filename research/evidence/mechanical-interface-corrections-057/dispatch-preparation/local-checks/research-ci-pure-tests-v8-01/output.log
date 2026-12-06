@@ -1,0 +1,22 @@
+test_admission_denial_records_result_and_never_runs_child (test_dispatch_research_history.ResearchHistoryDispatchTest.test_admission_denial_records_result_and_never_runs_child) ... ok
+test_audit_failure_prevents_build (test_dispatch_research_history.ResearchHistoryDispatchTest.test_audit_failure_prevents_build) ... ok
+test_bad_docs_ref_cannot_start_git_fetch_for_docs (test_dispatch_research_history.ResearchHistoryDispatchTest.test_bad_docs_ref_cannot_start_git_fetch_for_docs) ... ok
+test_failed_child_preserves_checkpoint_log_and_hash (test_dispatch_research_history.ResearchHistoryDispatchTest.test_failed_child_preserves_checkpoint_log_and_hash) ... ok
+test_hydration_pins_docs_and_keeps_both_histories (test_dispatch_research_history.ResearchHistoryDispatchTest.test_hydration_pins_docs_and_keeps_both_histories) ... ERROR
+test_wrong_bootstrap_sha_halts_before_network (test_dispatch_research_history.ResearchHistoryDispatchTest.test_wrong_bootstrap_sha_halts_before_network) ... ok
+
+======================================================================
+ERROR: test_hydration_pins_docs_and_keeps_both_histories (test_dispatch_research_history.ResearchHistoryDispatchTest.test_hydration_pins_docs_and_keeps_both_histories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/patrick/.codex/worktrees/mechanical-r2-lab/tests/test_dispatch_research_history.py", line 32, in test_hydration_pins_docs_and_keeps_both_histories
+    history.hydrate(self.root, self.evidence, self.sha)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/patrick/.codex/worktrees/mechanical-r2-lab/tools/dispatch_research_history.py", line 67, in hydrate
+    raise ValueError("Lab history is still shallow")
+ValueError: Lab history is still shallow
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+FAILED (errors=1)

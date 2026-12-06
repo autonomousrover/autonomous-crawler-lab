@@ -8,24 +8,6 @@ on:
         default: all
         type: choice
         options: [all, bounds, joins, probes, owned]
-  pull_request:
-    paths:
-      - '.github/workflows/mechanical-r2-probe.yml'
-      - 'experiments/mechanical_r2_boolean.py'
-      - 'experiments/mechanical_r2_routing_support.py'
-      - 'experiments/mechanical_r2_ligaments.py'
-      - 'experiments/mechanical_r2_system_cad.py'
-      - 'tests/test_mechanical_r2_isolated_guides.py'
-      - 'tests/test_mechanical_r2_world_guides.py'
-      - 'tests/test_mechanical_r2_query_frames.py'
-      - 'tests/test_mechanical_r2_jacket_ownership.py'
-      - 'tests/test_mechanical_r2_native_bounds.py'
-      - 'tests/test_mechanical_r2_frozen_bores.py'
-      - 'configs/mechanical-r2/system-placement-054-freeze.json'
-      - 'configs/mechanical-r2/system-placement-055-freeze.json'
-      - 'configs/mechanical-r2/system-placement-056-freeze.json'
-      - 'tests/test_mechanical_r2_routing_support.py'
-      - 'configs/mechanical-r2/routing-retention-053.json'
 permissions:
   contents: read
 jobs:

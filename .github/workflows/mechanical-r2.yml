@@ -1,12 +1,6 @@
 name: Validate mechanical R2 CAD
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - '.github/workflows/mechanical-r2.yml'
-      - 'experiments/mechanical_r2*.py'
-      - 'tests/test_mechanical_r2*.py'
-      - 'configs/mechanical-r2/**'
 permissions:
   contents: read
 env:
