@@ -102,17 +102,40 @@ class JacketOwnership(unittest.TestCase):
             members.append(b.Compound.cast(iterator.Value()));iterator.Next()
         good=rs.jacket_engaged(original,wire,5.,detail=True)
         self.assertTrue(good['pass'],good)
-        for name,bad in [
-            ('reordered',b.Compound(children=list(reversed(members)))),
-            ('duplicated',b.Compound(children=[members[0],members[0]])),
-            ('removed',b.Compound(children=members[:1])),
-            ('extra',b.Compound(children=[*members,b.Solid.make_box(1,1,1)]))]:
+        # Every occurrence needs its own Python tree node. The native payload
+        # remains the actual original child; duplicate geometry is not rebuilt.
+        def wrappers(indices):
+            return [b.Compound.cast(members[i].wrapped)for i in indices]
+        def duplicate_fixture():
+            duplicate_nodes=wrappers([0,0])
+            self.assertIsNot(duplicate_nodes[0],duplicate_nodes[1])
+            duplicate=b.Compound(children=duplicate_nodes)
+            iterator=TopoDS_Iterator(duplicate.wrapped,True,True);direct=[]
+            while iterator.More():
+                direct.append(iterator.Value());iterator.Next()
+            self.assertEqual(len(direct),2)
+            self.assertTrue(direct[0].IsPartner(direct[1]))
+            self.assertTrue(all(q.IsEqual(members[0].wrapped)for q in direct))
+            self.assertEqual(len(duplicate.solids()),1)
+            return duplicate
+        source_before=rs.state(original)
+        member_before=[rs.state(member)for member in members]
+        for name,construct in [
+            ('reordered',lambda:b.Compound(children=wrappers([1,0]))),
+            ('duplicated',duplicate_fixture),
+            ('removed',lambda:b.Compound(children=wrappers([0]))),
+            ('extra',lambda:b.Compound(children=[*wrappers([0,1]),b.Solid.make_box(1,1,1)]))]:
             with self.subTest(name=name):
+                bad=construct()
+                self.assertEqual(rs.state(original),source_before)
+                self.assertEqual([rs.state(member)for member in members],member_before)
                 before=rs.state(bad)
                 result=rs.jacket_engaged(bad,wire,5.,detail=True)
                 self.assertFalse(result['pass'],result)
                 self.assertEqual(rs.state(bad),before)
                 self.assertTrue(result['ownership']['source_unchanged'])
+                self.assertEqual(rs.state(original),source_before)
+                self.assertEqual([rs.state(member)for member in members],member_before)
         # A source path reorder is equally disallowed: no neighbor fallback.
         before=rs.state(original)
         result=rs.jacket_engaged(original,dict(wire,path=list(reversed(wire['path']))),5.,detail=True)
