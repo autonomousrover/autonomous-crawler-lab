@@ -1,6 +1,13 @@
 name: Probe isolated mechanical R2 geometry
 on:
   workflow_dispatch:
+    inputs:
+      query:
+        description: 'Run every probe or one native query diagnostic'
+        required: true
+        default: all
+        type: choice
+        options: [all, bounds, joins]
   pull_request:
     paths:
       - '.github/workflows/mechanical-r2-probe.yml'
@@ -20,6 +27,7 @@ permissions:
   contents: read
 jobs:
   isolated-native-probe:
+    if: github.event_name != 'workflow_dispatch' || inputs.query == 'all'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -70,6 +78,7 @@ jobs:
           retention-days: 14
 
   frozen-source-comparison:
+    if: github.event_name != 'workflow_dispatch' || inputs.query == 'all'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
@@ -102,6 +111,7 @@ jobs:
           retention-days: 14
 
   world-guide-diagnostic:
+    if: github.event_name != 'workflow_dispatch' || inputs.query == 'all'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -148,6 +158,7 @@ jobs:
           retention-days: 14
 
   placed-source-components:
+    if: github.event_name != 'workflow_dispatch' || inputs.query == 'all'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -202,6 +213,7 @@ jobs:
       MKL_NUM_THREADS: '1'
       MECHANICAL_R2_REQUIRE_NATIVE: '1'
       MECHANICAL_R2_FROZEN_055_REQUIRED: '1'
+      QUERY_SELECTION: ${{ inputs.query || 'all' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -223,13 +235,17 @@ jobs:
       - name: Diagnose native bounds and wire joins
         run: |
           python -B - <<'PYWORLD'
-          import build123d, importlib.metadata, platform, unittest
+          import build123d, importlib.metadata, platform, unittest, os
           expected={'python':'3.11.15','build123d':'0.13.0','cadquery-ocp-novtk':'8.0.1.1.0','numpy':'2.4.6','scipy':'1.17.1'}
           actual={'python':platform.python_version(),**{k:importlib.metadata.version(k) for k in expected if k!='python'}}
           if actual!=expected:raise RuntimeError(f'Guide diagnostic runtime differs from pins: {actual}')
-          suite=unittest.defaultTestLoader.loadTestsFromNames(['tests.test_mechanical_r2_query_frames.BoundQueryDiagnostic','tests.test_mechanical_r2_query_frames.JacketJoinDiagnostic'])
+          selected=os.environ['QUERY_SELECTION']
+          choices={'all':['BoundQueryDiagnostic','JacketJoinDiagnostic'],'bounds':['BoundQueryDiagnostic'],'joins':['JacketJoinDiagnostic']}
+          names=['tests.test_mechanical_r2_query_frames.'+n for n in choices[selected]]
+          print('Native query scope:',selected,names,flush=True)
+          suite=unittest.defaultTestLoader.loadTestsFromNames(names)
           result=unittest.TextTestRunner(verbosity=2).run(suite)
-          if not result.wasSuccessful() or result.skipped or result.testsRun!=2:raise SystemExit(1)
+          if not result.wasSuccessful() or result.skipped or result.testsRun!=len(names):raise SystemExit(1)
           PYWORLD
       - uses: actions/upload-artifact@v7.0.2
         if: always()

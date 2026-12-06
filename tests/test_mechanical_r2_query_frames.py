@@ -67,8 +67,9 @@ def bound_query(shape,method):
     box=Bnd_Box()
     if method=='Add(False)':BRepBndLib.Add_s(shape.wrapped,box,False)
     else:BRepBndLib.AddOptimal_s(shape.wrapped,box,False,method.endswith('True)'))
-    values=box.Get()
-    return [list(values[:3]),list(values[3:])]
+    # OCP 8's Get() exposes an unregistered Bnd_Box::Limits return type.
+    # Corner points use the registered gp_Pnt binding, as build123d does.
+    return [list(box.CornerMin().Coord()),list(box.CornerMax().Coord())]
 
 
 def edge_support(shape):
