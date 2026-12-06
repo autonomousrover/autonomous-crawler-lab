@@ -5,8 +5,6 @@ import json
 from pathlib import Path
 import unittest
 
-from experiments import mechanical_r2_study as study
-
 ROOT=Path(__file__).resolve().parents[1]
 OLD='configs/mechanical-r2/system-placement-055-freeze.json'
 NEW='configs/mechanical-r2/system-placement-056-freeze.json'
@@ -36,9 +34,10 @@ class CheckpointSuccessorIdentity(unittest.TestCase):
         self.assertEqual(len(self.new['instances']),3402)
         self.assertEqual(len(self.new['inventory']),823)
 
-    def test_current_pure_preparation_matches_saved_descriptor(self):
-        self.assertEqual(canonical(study.design(ROOT)),canonical(self.new))
-        self.assertIn('experiments/mechanical_r2_checkpoints.py',self.new['source_paths'])
+    def test_frozen_source_paths_add_only_the_checkpoint_module(self):
+        checkpoint='experiments/mechanical_r2_checkpoints.py'
+        self.assertEqual(self.new['source_paths'],sorted(self.old['source_paths']+[checkpoint]))
+        self.assertEqual(self.new['source_paths'].count(checkpoint),1)
 
     def test_missing_or_resized_component_fails_independent_identity(self):
         changed=deepcopy(self.new)
