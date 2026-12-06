@@ -27,14 +27,16 @@ async function main() {
     page.on('response', r => {
       if (r.status() >= 400) badResponses.push({status:r.status(),url:r.url()});
       if (!r.ok()) return;
-      validations.push((async()=>{
+      const validation=(async()=>{
         const relative = decodeURIComponent(new URL(r.url()).pathname.slice(1));
         if (relative.split('/').includes('..')) throw Error('Invalid served path');
         const expected = execFileSync('git',['show',sourceCommit+':'+relative],{maxBuffer:64*1024*1024});
         const actual = await r.body();
         if (sha(expected)!==sha(actual)) throw Error('Served bytes differ from committed source: '+relative);
         return {path:relative,sha256:sha(actual)};
-      })());
+      })();
+      validation.catch(()=>{}); // Keep rejection observable by the awaited audit and its finally record.
+      validations.push(validation);
     });
     await page.goto(url.href);
     await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Interrupted at time limit'));
