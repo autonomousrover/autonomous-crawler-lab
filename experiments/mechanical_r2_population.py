@@ -1,6 +1,7 @@
 """Independent retained population and fabrication procurement records."""
 from collections import defaultdict
 from pathlib import Path
+import hashlib
 import json
 import math
 from experiments import mechanical_r2_material_plan as mfg
@@ -78,6 +79,59 @@ def tack_row(plan):
     return dict(mpn='301/8OZ',quantity=len(labels),quantity_unit='bonded tack band',
                 procurement_quantity=1,procurement_unit='8 oz two-component kit',instances=labels)
 
+def exact(a,b):
+    """Typed equality of JSON source values, including signed binary64 zero."""
+    if type(a) is not type(b):return False
+    if type(a) is float:return math.isfinite(a) and a.hex()==b.hex()
+    if type(a) is list:return len(a)==len(b) and all(exact(x,y)for x,y in zip(a,b))
+    if type(a) is dict:return a.keys()==b.keys() and all(exact(a[k],b[k])for k in a)
+    return a==b
+
+WIRE_SOURCE='configs/mechanical-r2/system-placement-053-freeze.json'
+WIRE_SOURCE_SHA='c4e41202aa75f5488d0c18f2550fe996ceeb68bafc417c605751cf057f2114de'
+
+def wire_diameters(root,d):
+    """Bind round-wire OD to the approved 053 design scenario for unchanged hardware."""
+    try:
+        raw=(Path(root)/WIRE_SOURCE).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=WIRE_SOURCE_SHA:
+            raise ValueError('Reference SHA-256 differs from the registered 053 input')
+        prior=json.loads(raw)
+        approved={k:z['shape'] for k,z in prior['routing']['routes'].items()}
+        sizes={k:p['od_mm'] for k,p in prior['instances'].items() if p['kind']=='routing'}
+        if (not sizes or len(sizes)!=len(approved) or set(sizes)!=set(approved.values()) or
+            any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in sizes.values())):
+            raise ValueError('Invalid source wire population')
+    except (OSError,ValueError,KeyError,TypeError) as e:
+        return [dict(error='invalid_wire_source',source=WIRE_SOURCE,reason=str(e))]
+    routes=d.get('routing',{}).get('routes',{})
+    parts=d['instances']
+    issues=[]
+    if set(routes)!=set(approved) or {k for k,p in parts.items() if p.get('kind')=='routing'}!=set(sizes):
+        issues.append(dict(error='wrong_round_wire_population'))
+    for key,wire in approved.items():
+        candidate=routes.get(key,{})
+        if (candidate.get('shape')!=wire or not exact(candidate.get('spec',{}).get('od_mm'),sizes[wire])
+                or not exact(parts.get(wire,{}).get('od_mm'),sizes[wire])):
+            issues.append(dict(error='wrong_wire_diameter',wire=wire))
+    return issues
+
+def guide_sources(root,plan,parts):
+    """Independently bind each cutter's parent wire to the released route."""
+    import csv
+    from experiments import mechanical_r2_routing as route
+    paths=read(Path(root)/route.PATHS)
+    with (Path(root)/route.RAW).open() as f:
+        cuts={f'harness/cut-{i:03}':row['segment_id'] for i,row in enumerate(csv.DictReader(f),1)}
+    errors=[]
+    for wire in sorted({b[0] for seq in plan['bores'].values() for b in seq}):
+        key=cuts.get(wire,wire.removeprefix('harness/'))
+        item=parts.get(wire,{})
+        if (key not in paths or not exact(item.get('path'),paths[key]) or
+            (wire in cuts and item.get('segment_id')!=key)):
+            errors.append(dict(error='wrong_guide_wire_source',wire=wire))
+    return errors
+
 def guide_errors(plan,parts,shapes):
     """Compare the sites and rooted branches against the separate support plan.
 
@@ -100,28 +154,30 @@ def guide_errors(plan,parts,shapes):
         if (key not in shapes or wire not in shapes or p.get('kind')!='tack' or
             p.get('role')!='adhesive' or p.get('wire')!=wire or p.get('retainer')!=tree):
             errors.append(dict(error='wrong_tack_identity',id=key,wire=wire,tree=tree))
-    from experiments.mechanical_r2_routing import subpath
+    from experiments.mechanical_r2_routing import arc
     bores=defaultdict(list)
     for key,seq in plan.get('bores',{}).items():
         for wire,section,relief,*extent in seq:
             try:
-                path=[parts[wire]['path'][section]]
-                if extent:path=subpath(path,*extent)
+                if type(section) is not int or section<0:raise ValueError('Invalid section')
+                segment=parts[wire]['path'][section]
+                length=arc(segment)['length_mm']
+                if extent and not (len(extent)==2 and 0<=extent[0]<extent[1]<=length+1e-8):raise ValueError('Invalid interval')
                 diameter=parts[wire]['od_mm']+2*relief
             except (IndexError,KeyError,TypeError,ValueError):
                 errors.append(dict(error='missing_bore_reference',id=key,wire=wire,section=section))
                 continue
-            bores[key].append(dict(wire=wire,section=section,extent=extent,diameter_mm=diameter,path=path,source_segment=parts[wire]['path'][section]))
+            bores[key].append(dict(wire=wire,section=section,extent=extent,diameter_mm=diameter,source_segment=segment))
     seen=set()
     def ordered(seq):return sorted(seq,key=lambda e:e['bond'])
     for parent,p in parts.items():
         for tree in p.get('integral_guides',[]):
             key=tree['id']
             if (key in seen or key not in groups or groups[key][0]['base']!=parent or
-                tree.get('anchor')!=parent or tree.get('blocks')!=groups[key] or
-                ordered(tree.get('wire_seats',[]))!=ordered(seats[key])):
+                tree.get('anchor')!=parent or not exact(tree.get('blocks'),groups[key]) or
+                not exact(ordered(tree.get('wire_seats',[])),ordered(seats[key]))):
                 errors.append(dict(error='wrong_integral_guide',id=key,parent=parent))
-            if tree.get('bores',[])!=bores[key]:
+            if not exact(tree.get('bores',[]),bores[key]):
                 errors.append(dict(error='wrong_bore_schedule',id=key,parent=parent))
             seen.add(key)
     for key,blocks in groups.items():
@@ -153,7 +209,15 @@ def contract(root):
 def functional_errors(root,d,rows,shapes):
     parents,expected=contract(root)
     labels=set(parents)
-    issues=guide_errors(read(Path(root)/GUIDES),d['instances'],shapes)
+    plan=read(Path(root)/GUIDES)
+    issues=guide_errors(plan,d['instances'],shapes)
+    issues+=guide_sources(root,plan,d['instances'])
+    issues+=wire_diameters(root,d)
+    execution=d.get('routing',{}).get('retention',{}).get('trees',{})
+    intended={t['id']:t for p in d['instances'].values() for t in p.get('integral_guides',[])}
+    for key in sorted(set(execution)|set(intended)):
+        if not exact(execution.get(key),intended.get(key)):
+            issues.append(dict(error='wrong_execution_tree',id=key))
     required_plan=mfg.finished_plan(read(Path(root)/MATERIALS))
     if required_plan!=d.get('materials'):issues.append(dict(error='wrong_material_plan'))
     for label,material in required_plan['parts'].items():

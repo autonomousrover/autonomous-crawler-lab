@@ -49,7 +49,10 @@ def features(rec):
             rows.append(dict(id=block['id'],kind='box',operation='union',
                              xyz_mm=relative(block['low']),size_mm=[b-a for a,b in zip(block['low'],block['high'])]))
         for i,bore in enumerate(tree.get('bores',[]),1):
-            centerline('bore of '+tree['id'],tree['id']+'.B'+str(i),bore['path'],bore['diameter_mm'],
+            from experiments.mechanical_r2_routing import subpath
+            path=[bore['source_segment']]
+            if bore['extent']:path=subpath(path,*bore['extent'])
+            centerline('bore of '+tree['id'],tree['id']+'.B'+str(i),path,bore['diameter_mm'],
                        canonical=bore,wire=bore.get('wire'),section=bore.get('section'),extent_mm=bore.get('extent'))
     if rec['kind']=='tack':
         centerline('deposit','P.T',rec['path'],rec['od_mm'],rec['inner_mm'],wire=rec.get('wire'))
@@ -57,15 +60,15 @@ def features(rec):
                 shape_definition='Boolean construction in installed axes. Coordinates relative to the minimum corner of the base primitive. U, H and C denote added feature, bore and cut within the parent feature. Subtraction tools may overrun the exterior by design.',
                 source=rec.get('source'),stock_ref=rec.get('stock_ref'))
 
-def feature_html(records):
+def feature_html(records,stage="R2"):
     def show(v):
         if v is None:return '—'
         if isinstance(v,(float,int)):return ('%.4f'%v).rstrip('0').rstrip('.')
         if isinstance(v,(list,tuple)):return ' / '.join(map(show,v))
         return escape(str(v))
-    html=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>053 · Part features</title>',
+    html=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'+escape(stage)+' · Part features</title>',
           '<style>body{font:15px system-ui;margin:4vw;color:#153349}td,th{padding:.36rem .7rem;text-align:left;border-bottom:1px solid #bcc9c9}table{border-collapse:collapse;font-variant-numeric:tabular-nums}section{overflow:auto;margin:3rem 0}section:target{border-top:4px solid #047773}a{color:#046667}</style>',
-          '<h1>053 · Part features</h1><p>All dimensions in mm. The red D marks the minimum corner of the indicated base primitive in installed X, Y and Z. Feature origins are relative to that datum. For a Z-axis drill the axis coordinates show X and Y. For a Y-axis drill they show X and Z. U adds a solid, H drills a cylindrical hole, and C removes material. A nested feature acts on its immediate parent. The boxes identified as retainers form printed branches. Their numbered bores follow the listed start and end positions along a line or circular arc defined by the initial tangent and radius. Wire section indices begin at zero in the wire schedule. A section interval lists the start and end arc lengths from that section’s start. A blank interval covers the entire section. Each bore acts on the indicated printed branch before its union with the parent. For a deposited adhesive band the envelope gives the datum and the tube sweep defines the deposit. Negative coordinates and tool overruns are intentional. Actual bores and pockets require inspection. For curved or imported geometry use the native STEP and source descriptor. The nominal schedule leaves finishing and strength qualification open.</p>']
+          '<h1>'+escape(stage)+' · Part features</h1><p>All dimensions in mm. The red D marks the minimum corner of the indicated base primitive in installed X, Y and Z. Feature origins are relative to that datum. For a Z-axis drill the axis coordinates show X and Y. For a Y-axis drill they show X and Z. U adds a solid, H drills a cylindrical hole, and C removes material. A nested feature acts on its immediate parent. The boxes identified as retainers form printed branches. Their numbered bores follow the listed start and end positions along a line or circular arc defined by the initial tangent and radius. Wire section indices begin at zero in the wire schedule. A section interval lists the start and end arc lengths from that section’s start. A blank interval covers the entire section. Each bore acts on the indicated printed branch before its union with the parent. For a deposited adhesive band the envelope gives the datum and the tube sweep defines the deposit. Negative coordinates and tool overruns are intentional. Actual bores and pockets require inspection. For curved or imported geometry use the native STEP and source descriptor. The nominal schedule leaves finishing and strength qualification open.</p>']
     fields=['id','operation','kind','xyz_mm','size_mm','axis_direction','axis_mm','diameter_mm','inner_diameter_mm','across_flats_mm','end_mm','tangent','radius_mm','length_mm','wire','section','extent_mm']
     for key,rec in records.items():
         f=rec['feature_table']

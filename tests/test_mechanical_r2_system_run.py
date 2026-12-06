@@ -112,6 +112,21 @@ class NewSourceClosure(unittest.TestCase):
                 self.amend(root,c)
                 with self.assertRaisesRegex(ValueError,'mandatory'):runner.preflight(root,root/'protocol.json')
 
+    def test_direct_data_cannot_be_removed_from_both_source_lists(self):
+        for name in ('results/junction-carrier/run-05/harness/wire-cut-list.csv',
+                     'configs/mechanical-r2/routing-paths.json',
+                     'configs/mechanical-r2/system-placement-053-freeze.json'):
+            with self.subTest(path=name),TemporaryDirectory() as td:
+                self.assertIn(name,runner.MANDATORY)
+                root,c=self.fixture(td)
+                d=json.loads((root/'design.json').read_text())
+                d['source_paths']=[v for v in d['source_paths'] if v!=name]
+                (root/'design.json').write_text(json.dumps(d))
+                c['commit_required_paths'].remove(name)
+                self.amend(root,c)
+                with self.assertRaisesRegex(ValueError,'mandatory'):
+                    runner.preflight(root,root/'protocol.json')
+
 class Orchestration(unittest.TestCase):
     fixture=Freeze.fixture
     commit=Freeze.commit

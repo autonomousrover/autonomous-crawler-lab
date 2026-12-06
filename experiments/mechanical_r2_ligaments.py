@@ -69,7 +69,7 @@ def check(tree,parts,diameter=DIAMETER,pitch=PITCH,options=None):
     origin=center.copy()
     origin[axis]-=sign*depth
     boxes=inside_boxes(tree['blocks'])
-    cutters=[(source_arc(b) if 'source_segment' in b else rt.arc(seg),b['diameter_mm']*.5) for b in tree['bores'] for seg in b['path']]
+    cutters=[(source_arc(b),b['diameter_mm']*.5) for b in tree['bores']]
     low=np.min([b[0]for b in boxes],axis=0)
     high=np.max([b[1]for b in boxes],axis=0)
     grid=[o+pitch*np.arange(math.floor((l-o)/pitch),1+math.ceil((h-o)/pitch)) for l,h,o in zip(low,high,origin)]

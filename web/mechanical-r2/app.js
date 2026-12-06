@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../solar/vendor/OrbitControls.js';
 
-const base=new URL('../../results/mechanical-r2/053-run-01/',import.meta.url);
+const base=new URL('../../results/mechanical-r2/054-run-01/',import.meta.url);
 const url=name=>new URL(name,base).href, $=id=>document.getElementById(id);
 const cases={
  'nominal-selected':['Selected assembly','Finished surfaces and the supplier’s upper pack envelope. The installation check includes native interference, containment, wiring, hardware and STEP reimport.'],

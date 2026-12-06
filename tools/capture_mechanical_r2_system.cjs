@@ -9,8 +9,8 @@ async function main() {
   if (!urlText || !destination || !executable) throw Error('Usage: node tools/capture_mechanical_r2_system.cjs LOCAL_URL NEW_OUTPUT_DIRECTORY HEADLESS_EXECUTABLE');
   const url = new URL(urlText);
   if (url.hostname !== '127.0.0.1' || url.protocol !== 'http:') throw Error('Only a local test server is allowed');
-  const runId = url.searchParams.get('run') || '053-run-01';
-  if (!/^\d{3}-run-\d{2}$/.test(runId)) throw Error('Invalid recorded run ID');
+  const runId = url.searchParams.get('run') || '054-run-01';
+  if (runId !== '054-run-01') throw Error('This viewer only displays recorded run 054-run-01');
   const recordsBase = new URL('../../results/mechanical-r2/'+runId+'/',url).href;
   const out = path.resolve(destination), root = process.cwd();
   if (!out.startsWith(root + path.sep)) throw Error('Evidence destination must be inside this checkout');
@@ -40,6 +40,8 @@ async function main() {
     });
     await page.goto(url.href);
     await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Recorded case · nominal-selected'));
+    const assemblyHref = await page.locator('a[href$="/assembly.step.gz"]').getAttribute('href');
+    if (new URL(assemblyHref,url).href !== new URL('assembly.step.gz',recordsBase).href) throw Error('Displayed assembly download belongs to a different recorded run');
     const captures=[],checks=[];
     async function settle(){await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));}
     async function pixels(){await settle();return sha(await page.locator('#viewport').screenshot());}
@@ -51,6 +53,7 @@ async function main() {
     async function selectCase(id){await page.locator('#case').selectOption(id);await page.waitForFunction(id=>document.querySelector('#status').textContent.includes('Recorded case · '+id+' ·'),id);await settle();}
     const summary=await page.evaluate(async href=>{const r=await fetch(href);if(!r.ok)throw Error('No recorded summary');return r.json();},new URL('report.json',recordsBase).href);
     const producer=await page.evaluate(async href=>{const r=await fetch(href);if(!r.ok)throw Error('No producing manifest');return r.json();},new URL('manifest.json',recordsBase).href);
+    if (producer.run_id !== runId) throw Error('Producing manifest belongs to a different recorded run');
     const caseIds=await page.locator('#case option').evaluateAll(xs=>xs.map(x=>x.value));
     if(caseIds.length!==6||caseIds.some(k=>!Object.hasOwn(summary.cases,k)))throw Error('Case options disagree with recorded summary');
     for(const id of caseIds){

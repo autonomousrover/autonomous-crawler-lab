@@ -630,14 +630,14 @@ def build_system(d):
     return dict(design=d,cases=cases,shapes=shapes,extra=extra)
 
 
-def assembly(shapes):
+def assembly(shapes,stage="R2"):
     import build123d as b
     c=b.Compound(children=list(shapes.values()))
-    c.label='053 assembled rover'
+    c.label=stage+' assembled rover'
     return c
 
-def mesh(shapes,records):
-    data=cad.station_mesh(dict(id='053',instances=records),shapes)
+def mesh(shapes,records,stage="R2"):
+    data=cad.station_mesh(dict(id=stage,instances=records),shapes)
     data['frame']='enclosure, +X forward, +Y left, +Z up'
     for p in data['objects']:
         rec=records[p['id']]
@@ -738,6 +738,7 @@ def export_system(result,path):
     def step(s,target):
         if not b.export_step(s,target):raise ValueError('STEP export '+str(target))
     d=result['design'];records=d['instances'];shapes=result['shapes'];cases=result['cases']
+    stage=d['stage'].rsplit('-',1)[-1]
     dump('design.json',d)
     dump('inventory.json',d['inventory'])
     dump('wire-schedule.json',d['routing'])
@@ -751,10 +752,10 @@ def export_system(result,path):
     bases={k:properties(s.retention_base) for k,s in shapes.items() if hasattr(s,'retention_base')}
     dump(loads.FILE,loads.report(d,cases['nominal-selected'],props,bases))
     outer=outside_sizes(d,props)
-    dump('native-properties.json',dict(outside_envelopes=outer,frame='053 enclosure',chassis_origin_mm=d['chassis_origin_mm'],
+    dump('native-properties.json',dict(outside_envelopes=outer,frame=stage+' enclosure',chassis_origin_mm=d['chassis_origin_mm'],
         tensor='central volume inertia in mm⁵, axes of enclosure. Multiply by mass in g / volume in mm³ for g mm². Proxy shapes need independent mass assignment.',instances=props))
     print('Exporting installed native geometry',flush=True)
-    data=mesh(shapes,records)
+    data=mesh(shapes,records,stage)
     dump('mesh.json.gz',cad.encode_mesh(data))
     by_key={p['id']:p for p in data['objects']}
     schedule={}
@@ -777,11 +778,11 @@ def export_system(result,path):
             (path/drawing).write_text(text)
             schedule[k][view]=drawing
     dump('cut-schedule.json',schedule)
-    (path/'features.html').write_text(feature_html(schedule))
+    (path/'features.html').write_text(feature_html(schedule,stage))
     dump('stock-schedule.json',d.get('materials',{}))
     for group in ('all','0','1','2','3'):
         objs=[p for p in data['objects'] if group=='all' or str(p['layer'])==group]
-        for view,text in drawings(objs,'053 / '+group):
+        for view,text in drawings(objs,stage+' / '+group):
             name=f'{group}-{view}.svg'
             (path/name).write_text(text)
             zip_file(name)
@@ -792,18 +793,18 @@ def export_system(result,path):
             file=product['comparison_step'].removesuffix('.gz')
             step(more[product['id']],path/file)
             zip_file(file)
-        dump(f'cases/{key}.mesh.json.gz',cad.encode_mesh(mesh(more,rs)))
+        dump(f'cases/{key}.mesh.json.gz',cad.encode_mesh(mesh(more,rs,stage)))
     units={}
     (path/'units').mkdir()
     for name,keys in file_groups(d).items():
         filename='units/'+name+'.step'
-        unit_model=assembly({k:shapes[k] for k in keys})
+        unit_model=assembly({k:shapes[k] for k in keys},stage)
         unit_model.label=name
         step(unit_model,path/filename)
         zip_file(filename)
         units[name]={'members':keys,'step':filename+'.gz'}
     dump('unit-schedule.json',units)
-    model=assembly(shapes)
+    model=assembly(shapes,stage)
     step(model,path/'assembly.step')
     print('Matching STEP reimported solids and rechecking all candidate pairs',flush=True)
     check=reimport(path/'assembly.step',shapes,d['contacts'],intrinsic(d))

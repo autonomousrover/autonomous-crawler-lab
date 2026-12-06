@@ -1,4 +1,4 @@
-"""Integrated revision 053. Descriptor preparation is pure; root guard owns execution."""
+"""Integrated revision 054. Descriptor preparation is pure; root guard owns execution."""
 from collections import defaultdict
 from copy import deepcopy
 import itertools
@@ -43,7 +43,7 @@ def place(d,key,p,group,layer,role=None,reference=None,source=None):
 def _flat_poses(root):
     root=Path(root)
     local=read(root/LOCAL)
-    d=dict(stage='mechanical-system-retention-053',units='mm',shell_mm=[L,W,H],chassis_origin_mm=[L/2,W/2,-28],
+    d=dict(stage='mechanical-system-portability-054',units='mm',shell_mm=[L,W,H],chassis_origin_mm=[L/2,W/2,-28],
            local=local,placements={},layers={},instances={},contacts=[],mounts=[],endpoints={},baseline=read(root/BASE),
            selection=read(root/SEL),required_native=[],required_refs=[x['reference'] for x in read(root/BASE)])
     layers=deepcopy(LAYERS)
@@ -420,7 +420,7 @@ def design(root):
     for name,module in helpers():
         module.prepare(root,d)
         d['source_paths']+=['experiments/mechanical_r2_'+name+'.py',*d[name].get('source_paths',[])]
-    d['source_paths']+=['configs/mechanical-r2/system-placement-freeze.json',pop.POPULATION,'experiments/mechanical_r2_population.py','experiments/mechanical_r2_features.py']
+    d['source_paths']+=['configs/mechanical-r2/system-placement-freeze.json',pop.POPULATION,pop.WIRE_SOURCE,'experiments/mechanical_r2_population.py','experiments/mechanical_r2_features.py']
     for m in d['mounts']:
         m['tool_od_mm']=m.pop('tool')['size'][0]
         m['tool_reach']='Head to 5 mm beyond remaining exterior at each release.'

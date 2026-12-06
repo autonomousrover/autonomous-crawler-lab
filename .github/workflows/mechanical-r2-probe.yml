@@ -9,6 +9,8 @@ on:
       - 'experiments/mechanical_r2_ligaments.py'
       - 'experiments/mechanical_r2_system_cad.py'
       - 'tests/test_mechanical_r2_isolated_guides.py'
+      - 'tests/test_mechanical_r2_frozen_bores.py'
+      - 'configs/mechanical-r2/system-placement-054-freeze.json'
       - 'tests/test_mechanical_r2_routing_support.py'
       - 'configs/mechanical-r2/routing-retention-053.json'
 permissions:
@@ -69,6 +71,7 @@ jobs:
     timeout-minutes: 5
     env:
       MECHANICAL_R2_WRITE_DIAGNOSTIC: '1'
+      MECHANICAL_R2_FROZEN_054_REQUIRED: '1'
     steps:
       - uses: actions/checkout@v7.0.1
         with:

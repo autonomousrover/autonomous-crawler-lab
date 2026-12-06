@@ -103,9 +103,8 @@ def prepare(root,d):
         rec=dict(id=t,blocks=branches,anchor=base,wire_seats=held[t],radial_relief_mm=RELIEF)
         rec['bores']=[]
         for k,i,delta,*extent in cfg.get('bores',{}).get(t,[]):
-            path=[ins[k]['path'][i]]
             rec['bores'].append(dict(wire=k,section=i,diameter_mm=ins[k]['od_mm']+2*delta,
-                                     path=r.subpath(path,*extent) if extent else path,extent=extent,source_segment=path[0]))
+                                     extent=extent,source_segment=ins[k]['path'][i]))
         trees[t]=rec
         ins[base].setdefault('integral_guides',[]).append(rec)
     kit=8*28.349523125
@@ -1126,7 +1125,7 @@ def isolated_parent_fixture(parent):
         blocks=[dict(id=b['id'],low=shift(b['low']),high=shift(b['high']))for b in x['blocks']]
         cuts=[]
         for b in x['bores']:
-            key=b['wire'],b['section'],b['diameter_mm'],tuple(b['path'][0][0]),tuple(b['path'][0][2])
+            key=b['wire'],b['section'],b['diameter_mm'],*b['extent']
             if key not in cache:
                 cache[key]=bore_solid(b,delta)
             cuts.append(cache[key])
