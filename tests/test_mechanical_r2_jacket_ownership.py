@@ -27,7 +27,8 @@ class JacketBoundary(unittest.TestCase):
         def interval(v,a,b,od,inner=0.,offset=rs.ZERO):
             q=SimpleNamespace(wrapped=None,revision=0,index=0 if v['a'][0]==0 else 1,
                 volume=__import__('math').pi*(b-a)*(od*od-inner*inner)/4,
-                outer=(od==1.6),shell=inner>0)
+                outer=(od==1.6),shell=inner>0,free=True)
+            q.Free=lambda value:setattr(q,'free',value)
             q.wrapped=q;self.probes.append(q);return q
         self.stack.enter_context(patch.object(rs,'interval_solid',side_effect=interval))
         self.stack.enter_context(patch.object(rs,'checked_volume',side_effect=lambda q:q.volume))
@@ -46,6 +47,8 @@ class JacketBoundary(unittest.TestCase):
         self.assertEqual([v['source_index']for v in result['ownership']['sectors']],[0,1])
         self.assertTrue(all(source==child for source,child,operation in self.calls))
         self.assertEqual([child for source,child,op in self.calls if op=='common'],[0,0,1,1])
+        self.assertTrue(all(not q.free for q in self.probes if not q.outer and not q.shell))
+        self.assertTrue(all(q.free for q in self.probes if q.outer or q.shell))
 
     def test_sum_of_small_sector_deficits_must_meet_original_total_limit(self):
         self.per_sector_deficit=.75*rs.VOLUME_TOL
@@ -115,3 +118,58 @@ class JacketOwnership(unittest.TestCase):
         result=rs.jacket_engaged(original,dict(wire,path=list(reversed(wire['path']))),5.,detail=True)
         self.assertFalse(result['pass'],result)
         self.assertEqual(rs.state(original),before)
+
+
+    def test_curved_owned_inner_probe_initialization_preserves_exact_query_state(self):
+        import hashlib
+        from build123d.persistence import serialize_shape
+        from tests.test_mechanical_r2_query_frames import raw_probe_fields,field_changes,save
+        from tests.test_mechanical_r2_routing_support import curve
+        def raw(shape):
+            return dict(binary=hashlib.sha256(serialize_shape(shape.wrapped)).hexdigest(),
+                        fields=raw_probe_fields(shape.wrapped))
+        def compact(record):
+            return dict(binary_sha256=record['binary'],raw_fields_sha256=hashlib.sha256(
+                json.dumps(record['fields'],sort_keys=True,allow_nan=False).encode()).hexdigest())
+        original_interval=rs.interval_solid;original_query=rs.boolean_volume
+        proofs=[]
+        for radius in (17.416,175.525,5155.256):
+            with self.subTest(radius=radius):
+                wire=dict(path=curve(radius),od_mm=1.6256)
+                installed=r.tube(wire);before=raw(installed);created=[];queries=[]
+                def construct(v,a,b,od,inner=0.,offset=rs.ZERO):
+                    probe=original_interval(v,a,b,od,inner,offset)
+                    created.append(dict(probe=probe,initial=raw(probe),inner=(od==wire['od_mm']-.10 and inner==0.)))
+                    return probe
+                def query(probe,child,operation):
+                    saved=raw(probe),raw(child)
+                    result=original_query(probe,child,operation)
+                    after=raw(probe),raw(child)
+                    self.assertEqual(after,saved)
+                    queries.append(dict(operation=operation,probe_free=probe.wrapped.Free(),
+                        before=[compact(q)for q in saved],after=[compact(q)for q in after],
+                        raw_field_change_counts=[len(field_changes(a['fields'],b['fields']))for a,b in zip(saved,after,strict=True)],unchanged=True))
+                    return result
+                with patch.object(rs,'interval_solid',side_effect=construct),patch.object(rs,'boolean_volume',side_effect=query):
+                    result=rs.jacket_engaged(installed,wire,18.765,detail=True)
+                self.assertTrue(result['pass'],result)
+                self.assertEqual(raw(installed),before)
+                self.assertEqual(len(created),3)
+                self.assertEqual(len(queries),3)
+                self.assertTrue(result['ownership']['source_unchanged'])
+                self.assertTrue(result['ownership']['children_unchanged'])
+                construction=[]
+                for row in created:
+                    final=raw(row['probe'])
+                    construction.append(dict(inner_probe=row['inner'],initial=compact(row['initial']),
+                        final=compact(final),field_changes=field_changes(row['initial']['fields'],final['fields'])))
+                    if row['inner']:
+                        self.assertFalse(row['probe'].wrapped.Free())
+                        self.assertEqual(field_changes(row['initial']['fields'],final['fields']),
+                            [dict(path='root',field='flags.Free',before=True,after=False)])
+                    else:self.assertEqual(final,row['initial'])
+                proofs.append(dict(radius_mm=radius,result=result,queries=queries,construction=construction,
+                    source_before=compact(before),source_after=compact(raw(installed)),source_unchanged=True))
+        if __import__('os').environ.get('MECHANICAL_R2_REQUIRE_NATIVE')=='1':
+            save('jacket-probe-initialization.json',dict(scope='Only three existing curved native fixtures; owned inner root Free initialized before exact state baselines.',
+                radii_mm=[17.416,175.525,5155.256],results=proofs))

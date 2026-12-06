@@ -7,7 +7,7 @@ on:
         required: true
         default: all
         type: choice
-        options: [all, bounds, joins, probes]
+        options: [all, bounds, joins, probes, owned]
   pull_request:
     paths:
       - '.github/workflows/mechanical-r2-probe.yml'
@@ -196,7 +196,7 @@ jobs:
           if actual!=expected:raise RuntimeError(f'Guide diagnostic runtime differs from pins: {actual}')
           suite=unittest.defaultTestLoader.loadTestsFromNames(['tests.test_mechanical_r2_world_guides.PlacedSources','tests.test_mechanical_r2_world_guides.WorldJacketSources','tests.test_mechanical_r2_jacket_ownership.JacketOwnership'])
           result=unittest.TextTestRunner(verbosity=2).run(suite)
-          if not result.wasSuccessful() or result.skipped or result.testsRun!=5:raise SystemExit(1)
+          if not result.wasSuccessful() or result.skipped or result.testsRun!=6:raise SystemExit(1)
           PYWORLD
       - uses: actions/upload-artifact@v7.0.2
         if: always()
@@ -243,7 +243,7 @@ jobs:
           if actual!=expected:raise RuntimeError(f'Guide diagnostic runtime differs from pins: {actual}')
           selected=os.environ['QUERY_SELECTION']
           choices={'all':['BoundQueryDiagnostic','JacketJoinDiagnostic','ProbeStateDiagnostic'],'bounds':['BoundQueryDiagnostic'],'joins':['JacketJoinDiagnostic'],'probes':['ProbeStateDiagnostic']}
-          names=['tests.test_mechanical_r2_query_frames.'+n for n in choices[selected]]
+          names=(['tests.test_mechanical_r2_jacket_ownership.JacketOwnership.test_curved_owned_inner_probe_initialization_preserves_exact_query_state'] if selected=='owned' else ['tests.test_mechanical_r2_query_frames.'+n for n in choices[selected]])
           print('Native query scope:',selected,names,flush=True)
           suite=unittest.defaultTestLoader.loadTestsFromNames(names)
           result=unittest.TextTestRunner(verbosity=2).run(suite)

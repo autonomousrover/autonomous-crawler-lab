@@ -663,6 +663,9 @@ def nested_coverage(material,wire,at,inner,outer,offset=ZERO,direct=False,*,_sou
         operand=material if _source_material is None else _source_material[source_index]
         O=interval_solid(v,a,b,outer,offset=offset)
         I=interval_solid(v,a,b,inner,offset=offset)
+        # OCCT freezes fully reused inner inputs. Initialize only this fresh
+        # owned jacket probe as read-only before its strict state baseline.
+        if _source_material is not None:I.wrapped.Free(False)
         vo,vi=(math.pi*(b-a)*x*x/4 for x in (outer,inner))
         total+=vo-vi
         co=ci=deficit=None
