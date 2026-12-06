@@ -51986,19 +51986,290 @@
       "id": "mechanical-system-retention-053",
       "title": "Connected rover structure, retained harness and complete service revision",
       "stage": "layout",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "failed",
+      "evidence_kind": "simulation",
       "created_at": "2026-12-05T21:15:43.931797Z",
-      "updated_at": "2026-12-05T21:15:43.931797Z",
+      "updated_at": "2026-12-06T01:13:53.081639Z",
       "question": "Can the corrected connected tray, complete screw service paths, retained wiring and fully accounted custom material set pass the integrated native assembly screens?",
-      "outcome": "Planned; no execution or physical validation claimed.",
+      "outcome": "Independent descriptor audit rejected54 bore schedules before native assembly construction. All312 covering tests passed first; zero integrated case verdicts and zero assembly exports exist. Registered054 corrects redundant platform-dependent drawing coordinates.",
       "notebook": "research/notebooks/mechanical-system-retention-053.md",
-      "software": [],
+      "software": [
+        {
+          "name": "python",
+          "version": "3.11.15",
+          "role": "Actual registered producer environment; descriptor audit stopped before native construction",
+          "evidence": "results/mechanical-r2/053-run-01/manifest.json"
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "Actual registered producer environment; descriptor audit stopped before native construction",
+          "evidence": "results/mechanical-r2/053-run-01/manifest.json"
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "Actual registered producer environment; descriptor audit stopped before native construction",
+          "evidence": "results/mechanical-r2/053-run-01/manifest.json"
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "role": "Actual registered producer environment; descriptor audit stopped before native construction",
+          "evidence": "results/mechanical-r2/053-run-01/manifest.json"
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1",
+          "role": "Actual registered producer environment; descriptor audit stopped before native construction",
+          "evidence": "results/mechanical-r2/053-run-01/manifest.json"
+        },
+        {
+          "name": "Ubuntu",
+          "version": "24.04.5 LTS",
+          "role": "Actual producer operating system",
+          "evidence": "research/evidence/mechanical-system-retention-053/producer-environment/os-release.txt"
+        },
+        {
+          "name": "Node.js",
+          "version": "26.13.1",
+          "role": "Later isolated failure replay capture; separate from producer",
+          "evidence": "research/evidence/mechanical-system-retention-053/capture-01/capture-audit.json"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "Later isolated failure replay capture; separate from producer",
+          "evidence": "research/evidence/mechanical-system-retention-053/capture-01/capture-audit.json"
+        },
+        {
+          "name": "Chromium headless shell",
+          "version": "149.0.7827.55",
+          "role": "Later isolated failure replay capture; separate from producer",
+          "evidence": "research/evidence/mechanical-system-retention-053/capture-01/capture-audit.json"
+        }
+      ],
       "parts": [],
-      "sources": [],
-      "artifacts": [],
-      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
-      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "0d11830067916be61166e331cf806c9af8e5182d",
+          "path": "configs/mechanical-r2/protocol.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "0d11830067916be61166e331cf806c9af8e5182d",
+          "path": "configs/mechanical-r2/system-placement-053-freeze.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "0d11830067916be61166e331cf806c9af8e5182d",
+          "path": "configs/mechanical-r2/cad-requirements-lock.txt"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "configs/mechanical-r2/system-placement-053-freeze.json",
+          "sha256": "c4e41202aa75f5488d0c18f2550fe996ceeb68bafc417c605751cf057f2114de",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: system-placement-053-freeze.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/artifact-acquisition.json",
+          "sha256": "eda0fa976e5127812900ed1c2eb1854605925f51a0ea3654d4765ab67cd20cae",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: artifact-acquisition.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/capture-01/capture-audit.json",
+          "sha256": "67c5e58bebaf2e40e80b98e2d061a2bf336ac10f7e24aaf9f1caa24243cf492d",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: capture-audit.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/capture-01/descriptor-audit-failure-desktop.png",
+          "sha256": "e785dad59078735ee7833a52f83e93b24eff6284c098a6ed7be0a66f9745004b",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: descriptor-audit-failure-desktop.png"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/capture-01/descriptor-audit-failure-mobile.png",
+          "sha256": "4518aa074e2f524a56581041f49e73136073ac88d2407d2faef20733046eb504",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: descriptor-audit-failure-mobile.png"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/descriptor-audit-failure.svg",
+          "sha256": "636f1c352baff5a1e0e054a2b81a2c6267b98b2edd6b91d667672630cb8a8de0",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: descriptor-audit-failure.svg"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/input-git-audit.json",
+          "sha256": "8d48ee4514f78c34e5a31508122db916839ef519690f70fee44afafab5b40f7f",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: input-git-audit.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/pre-execution-guard-review-02.md",
+          "sha256": "ecb05c04f7819af0707b1170d02cd24962a9c21bdd3e529f20b3a011469428df",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: pre-execution-guard-review-02.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/pre-freeze-integration-review-02.md",
+          "sha256": "92238f8ab3052c6185c5949dbbc34f9b78930c94be83d8731a8139596d7b4774",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: pre-freeze-integration-review-02.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/pre-freeze-integration-review-03.md",
+          "sha256": "cb11465435ec56b02f200149c95538abf1944763725feef374fe7b1a28947aa8",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: pre-freeze-integration-review-03.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/pre-freeze-support-review-01.md",
+          "sha256": "6b4ceb6dd5b6934c8938c022b46815b0bbc0c6b927493ef610e7a120919fa43a",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: pre-freeze-support-review-01.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/pre-freeze-support-review-02.md",
+          "sha256": "691b0c5771f0fab9e8033e9b751e95d8d0c7a428bef16e2d36433fe6a30db6ef",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: pre-freeze-support-review-02.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/pre-freeze-support-review-03.md",
+          "sha256": "584d5b3bc817ffb1a0aec95a09e1583f409b51255ec416f4111b95180fa5543b",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: pre-freeze-support-review-03.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/pre-freeze-support-review-04.md",
+          "sha256": "6337bb52cbd7bf834fae7136e91c93a5ea72d3f43fb6eee9675bc9f5a4487c1d",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: pre-freeze-support-review-04.md"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/053-run-01-start.json",
+          "sha256": "e80db094c66f32475db20a5f09561cf4d0bec889e442cb8b940c3216e6bc91ec",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: 053-run-01-start.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/command-transcript.txt",
+          "sha256": "ec8185b79d67f120c4c2ae064f0cf600a123fa1eb92f488694982d86cd60380a",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: command-transcript.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/isolated-guides.json",
+          "sha256": "a1bb03a619513f3c56d6a86e2cc382b79442a7679d0219c71366e26adf6cecf8",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: isolated-guides.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/isolated-topology.json",
+          "sha256": "7b6530f1028a87aa6c250bbef867792d9d0eb5dbf5ee28e35d44e319a639a917",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: isolated-topology.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/os-release.txt",
+          "sha256": "87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: os-release.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/python-version.txt",
+          "sha256": "b1d173e941dbfa8bbabe0c832c75d9449f31942f882d76510e027fa02de2cae0",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: python-version.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/quick-native.json",
+          "sha256": "40ea25cb6479c82e2661fae439349ce3b036599ae2767bf6ac43c50bd902d4af",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: quick-native.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/requirements-lock.txt",
+          "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: requirements-lock.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/source-commit.txt",
+          "sha256": "227d78bacdbb2ad0620533c60fc94f3a8f12b60b06247572656198fcec8c617b",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: source-commit.txt"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/synthetic-toolchain-probe.step",
+          "sha256": "ad87c53ba69aa58f1628bd67e7050225e904b86d05860511cd8c4535a0bdb726",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: synthetic-toolchain-probe.step"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/toolchain-check.json",
+          "sha256": "c40cd1f70adf7f6d0144ee4ffded2d9f12b81fecdb2c5dadab3a9de7dd8f0653",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: toolchain-check.json"
+        },
+        {
+          "path": "research/evidence/mechanical-system-retention-053/producer-environment/uname.txt",
+          "sha256": "dfb3f4312579e97d25c2bb21b686964433370a3895e3bf731403d7b57738a9cf",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: uname.txt"
+        },
+        {
+          "path": "results/mechanical-r2/053-run-01/execution-failure.json",
+          "sha256": "e93e2d7ea21ba28944526591a671214352b306cbb271dd552bcee4501d5a4c95",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: execution-failure.json"
+        },
+        {
+          "path": "results/mechanical-r2/053-run-01/manifest.json",
+          "sha256": "d66de5cda84698f7329b116995c2f0ae4e99687ce45db1792c766aa45eff0e0c",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: manifest.json"
+        },
+        {
+          "path": "results/mechanical-r2/053-run-01/runtime-coverage.json",
+          "sha256": "6875639587f8c7a3a6d70a8e3e72e94055d58323e5a9d8dc91df8916cada19bc",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: runtime-coverage.json"
+        },
+        {
+          "path": "results/mechanical-r2/053-run-01/runtime.json",
+          "sha256": "68fe09d08ec348a6462e309f9a85e5446cde60fd43568893b2b570ff906d1d59",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: runtime.json"
+        },
+        {
+          "path": "tools/capture_mechanical_r2_failed_run.cjs",
+          "sha256": "d3ddde86093a77b511136d3705d55a4e884dcc837855646cdf03901ec724079c",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: capture_mechanical_r2_failed_run.cjs"
+        },
+        {
+          "path": "web/mechanical-r2/trials/053.html",
+          "sha256": "9a30cc898a6d182b34d3fd337887dfc8f76e2b415f53d44a730880a26589d2ad",
+          "description": "Retained053 failed audit, original frozen input or separately pinned replay provenance: 053.html"
+        }
+      ],
+      "metadata_notes": "Actual producer 0d11830067916be61166e331cf806c9af8e5182d;414 frozen input hashes verified against producing Git objects;3raw outputs verified. No native project construction or project FEM started. Later isolated replay a4107246fb5182042b4aff634c48444f8df49ef2 is separate from the native environment; desktop/mobile screenshots inspected. Physical qualification and charging remain open.",
+      "next_steps": "Preserve053 unchanged. Complete native portability fixtures and review, freeze054 and execute it once. Require reviewed actual integrated geometry and wired service before Task5 load analysis or publication.",
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "research/evidence/mechanical-system-retention-053/descriptor-audit-failure.svg",
+          "alt": "Actual053 audit stopped before native construction",
+          "caption": "414 committed inputs verified;54 independent descriptor mismatches stopped the attempt before construction. Zero case verdicts and assembly exports. No CAD render or physical claim.",
+          "raw_artifacts": [
+            "results/mechanical-r2/053-run-01/manifest.json",
+            "results/mechanical-r2/053-run-01/runtime-coverage.json",
+            "results/mechanical-r2/053-run-01/execution-failure.json"
+          ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "research/evidence/mechanical-system-retention-053/capture-01/descriptor-audit-failure-desktop.png",
+          "alt": "Actual isolated replay of retained053 audit failure",
+          "caption": "Later actual desktop/mobile replay capture; no assembly geometry exists for this failed attempt.",
+          "raw_artifacts": [
+            "results/mechanical-r2/053-run-01/manifest.json",
+            "results/mechanical-r2/053-run-01/runtime-coverage.json",
+            "results/mechanical-r2/053-run-01/execution-failure.json",
+            "research/evidence/mechanical-system-retention-053/capture-01/capture-audit.json"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "a4107246fb5182042b4aff634c48444f8df49ef2",
+              "path": "web/mechanical-r2/trials/053.html"
+            },
+            "captured_at": "2026-12-06T01:12:52.675Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "Isolated Chromium headless shell / Playwright 1.65.2",
+              "version": "149.0.7827.55"
+            },
+            "context": "Actual failed-audit JSON replay. Fresh temporary profile, sandbox and localhost-only network; every served byte verified against committed capture source. Desktop/mobile inspected. No user Chrome access."
+          }
+        }
+      ]
     },
     {
       "id": "mechanical-system-portability-054",
