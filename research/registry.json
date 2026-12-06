@@ -51999,6 +51999,24 @@
       "artifacts": [],
       "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
       "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
+    },
+    {
+      "id": "mechanical-system-portability-054",
+      "title": "Portable retained-rover assembly and service audit",
+      "stage": "layout",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-06T00:42:34.504853Z",
+      "updated_at": "2026-12-06T00:42:34.504853Z",
+      "question": "Can the source-defined bore audit reproduce across preparation and execution platforms and support all six integrated native assembly screens?",
+      "outcome": "Planned; no execution or physical validation claimed.",
+      "notebook": "research/notebooks/mechanical-system-portability-054.md",
+      "software": [],
+      "parts": [],
+      "sources": [],
+      "artifacts": [],
+      "metadata_notes": "Planned stage; toolchain, exact versions and applicable parts/manuals await selection.",
+      "next_steps": "Specify hypothesis, acceptance criteria, environment and source snapshots before execution."
     }
   ],
   "edges": [
@@ -52817,6 +52835,12 @@
       "to": "mechanical-system-retention-053",
       "relation": "informs",
       "rationale": "Explicitly selected predecessor for this planned stage."
+    },
+    {
+      "from": "mechanical-system-retention-053",
+      "to": "mechanical-system-portability-054",
+      "relation": "informs",
+      "rationale": "Registered053 stopped at its independent descriptor audit before construction; correct the portable canonical bore representation and preserve the failed source."
     }
   ]
 }

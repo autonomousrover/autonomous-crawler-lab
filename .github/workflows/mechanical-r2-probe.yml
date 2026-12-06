@@ -63,3 +63,33 @@ jobs:
           path: .tools/mechanical-r2-runner/
           if-no-files-found: error
           retention-days: 14
+
+  frozen-source-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      MECHANICAL_R2_WRITE_DIAGNOSTIC: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11.15'
+      - name: Record the pure descriptor comparison environment
+        run: |
+          mkdir -p .tools/mechanical-r2-runner
+          git rev-parse HEAD > .tools/mechanical-r2-runner/source-commit.txt
+          cat /etc/os-release > .tools/mechanical-r2-runner/os-release.txt
+          uname -a > .tools/mechanical-r2-runner/uname.txt
+          python --version > .tools/mechanical-r2-runner/python-version.txt
+          echo 'Pure frozen-source numerical comparison. No CAD, FEM, installed assembly or registered project execution.' > .tools/mechanical-r2-runner/probe-scope.txt
+      - name: Compare preserved frozen bore records on Linux
+        run: python -S -B -m unittest tests.test_mechanical_r2_frozen_bores -v
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: mechanical-r2-frozen-audit-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .tools/mechanical-r2-runner/
+          if-no-files-found: error
+          retention-days: 14
