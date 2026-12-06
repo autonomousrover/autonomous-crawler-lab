@@ -7,7 +7,7 @@ on:
         required: true
         default: all
         type: choice
-        options: [all, bounds, joins]
+        options: [all, bounds, joins, probes]
   pull_request:
     paths:
       - '.github/workflows/mechanical-r2-probe.yml'
@@ -242,7 +242,7 @@ jobs:
           actual={'python':platform.python_version(),**{k:importlib.metadata.version(k) for k in expected if k!='python'}}
           if actual!=expected:raise RuntimeError(f'Guide diagnostic runtime differs from pins: {actual}')
           selected=os.environ['QUERY_SELECTION']
-          choices={'all':['BoundQueryDiagnostic','JacketJoinDiagnostic'],'bounds':['BoundQueryDiagnostic'],'joins':['JacketJoinDiagnostic']}
+          choices={'all':['BoundQueryDiagnostic','JacketJoinDiagnostic','ProbeStateDiagnostic'],'bounds':['BoundQueryDiagnostic'],'joins':['JacketJoinDiagnostic'],'probes':['ProbeStateDiagnostic']}
           names=['tests.test_mechanical_r2_query_frames.'+n for n in choices[selected]]
           print('Native query scope:',selected,names,flush=True)
           suite=unittest.defaultTestLoader.loadTestsFromNames(names)
