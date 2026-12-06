@@ -865,6 +865,45 @@ def state(shape):
     if not payload:raise ValueError('Empty native part')
     return (hashlib.sha256(payload).hexdigest(),tuple(band_flags(shape.wrapped)))
 
+class MissingNativeMaterial(ValueError):
+    """The actual fused printed body does not provably cover a source member."""
+
+
+def native_material_coverage(fused,members,parent):
+    """Check full source-minus-fused differences at the stable parent datum.
+
+    Query the native operands directly: serialization round trips can clamp raw
+    vertex tolerances. Non-destructive Booleans must leave both original byte
+    streams and raw topology flags/tolerances unchanged, including on failure.
+    """
+    from experiments import mechanical_r2_boolean as bo
+    records={}
+    for key,source in members.items():
+        try:
+            before_source,before_fused=state(source),state(fused)
+            try:
+                for q in (source,fused):
+                    volume=float(q.volume)
+                    solids=list(q.solids())
+                    if not (q.is_valid and len(solids)==1 and solids[0].is_valid
+                            and math.isfinite(volume) and volume>0):
+                        raise ValueError('invalid native operand')
+                missing=bo.cut(source,fused)
+                volume=float(missing.volume)
+                if not missing.is_valid or not math.isfinite(volume) or volume<0:
+                    raise ValueError(f'invalid missing volume {volume}')
+            finally:
+                if (state(source),state(fused))!=(before_source,before_fused):
+                    raise ValueError('native query inputs changed')
+            if volume>VOLUME_TOL:
+                raise ValueError(f'missing volume {volume} mm3 exceeds {VOLUME_TOL} mm3')
+            records[key]=dict(missing_mm3=volume,volume_tolerance_mm3=VOLUME_TOL,
+                              source_unchanged=True,fused_unchanged=True,**{'pass':True})
+        except Exception as exc:
+            raise MissingNativeMaterial(f'Missing native material in parent {parent}, member {key}: {exc}')from exc
+    return records
+
+
 def placement_check(local,world,loc,offset):
     from experiments.mechanical_r2_system_cad import properties
     t=loc.Transformation()
@@ -916,6 +955,7 @@ def construct_parent(parent,instances):
             raise ValueError(f'Parent {name}, member {key}, datum {delta}: {exc}')from exc
         return result
     world=position(name,local)
+    world.retention_coverage=local.retention_coverage
     world.retention_base=position('base/'+name,local.retention_base)
     world.retention_ribs={}
     for rec in parent['integral_guides']:
@@ -931,14 +971,14 @@ def construct_parent(parent,instances):
                 tacks[label]=position(label,tack_solid(wire,at,delta))
             except Exception as exc:
                 raise ValueError(f'Parent {name}, guide {key}, site {label}, datum {delta}: {exc}')from exc
-    return dict(world=world,eyes=eyes,tacks=tacks,placement=placement)
+    return dict(world=world,eyes=eyes,tacks=tacks,placement=placement,native_coverage=local.retention_coverage)
 
 def build(d):
     from experiments import mechanical_r2_study as st
     h=d['routing']['retention'];ins=d['instances']
     cuts=bore_schedule(d)
     fractions={}
-    pieces={};witnesses={};placement={}
+    pieces={};witnesses={};placement={};native_coverage={}
     for name,rec in h['trees'].items():
         expected=[(v['wire'],v['section'],v['diameter_mm'],*v['extent'])for v in rec['bores']]
         actual=[(k,i,ins[k]['od_mm']+2*x,*ext)for k,i,x,*ext in cuts[name]]
@@ -953,11 +993,12 @@ def build(d):
         pieces.update(result['tacks'])
         witnesses.update(result['eyes'])
         placement.update(result['placement'])
+        native_coverage[name]=result['native_coverage']
         volume+=p.volume-p.retention_base.volume
         for key,post in p.retention_ribs.items():
             gross=sum(math.prod(r.sub(q['high'],q['low'])) for q in h['trees'][key]['blocks'])
             fractions[key]=post.volume/gross
-    pieces['frame/deck-1'].native_construction=dict(placement=placement,eyes=witnesses,retained_volume_fraction=fractions,bore_sections=cuts,added_petg_volume_mm3=volume,
+    pieces['frame/deck-1'].native_construction=dict(placement=placement,native_coverage=native_coverage,eyes=witnesses,retained_volume_fraction=fractions,bore_sections=cuts,added_petg_volume_mm3=volume,
         added_petg_mass_g=volume*1.27/1000,tack_volume_mm3=sum(pieces[k].volume for k in h['bonds']))
     return pieces
 
@@ -1213,6 +1254,7 @@ def local_parent(parent):
             ids=[(b['wire'],b['section'],b['diameter_mm'],b['extent'])for b in x['bores']]
             raise ValueError(f"Guide {x['id']} in {parent['id']} at {delta} with cutters {ids}: {exc}") from exc
     shape=integrated(base,list(posts.values()))
+    shape.retention_coverage=native_material_coverage(shape,{'base/'+parent['id']:base,**posts},parent['id'])
     shape.retention_base=base;shape.retention_ribs=posts
     return shape
 

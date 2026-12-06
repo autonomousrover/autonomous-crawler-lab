@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 from time import perf_counter
 import unittest
+from unittest.mock import patch
 
 from experiments import mechanical_r2_routing_support as rs, mechanical_r2_boolean as bo
 from experiments import mechanical_r2_routing as r
@@ -207,6 +208,33 @@ class PlacementRegression(unittest.TestCase):
         self.assertFalse(rs.band_identity(tack.translate((0,0,.001)),wire,4.,shift)['pass'])
 
 @unittest.skipUnless(NATIVE,'Pinned native stack required')
+class FusionOmissionRegression(unittest.TestCase):
+    def test_actual_parent_rejects_omitted_posts(self):
+        file,sha,d=current()
+        tree=d['routing']['retention']['trees'][FAILURE]
+        parent=d['instances'][tree['anchor']]
+        # A valid actual substrate with all correct standalone metadata used to
+        # pass the fusion boundary. The fault changes only the returned body.
+        faulty=[]
+        def omit(base,posts):
+            self.assertTrue(base.is_valid)
+            self.assertEqual(len(base.solids()),1)
+            base.retention_base=base
+            base.retention_ribs={rec['id']:post for rec,post in zip(parent['integral_guides'],posts,strict=True)}
+            faulty.append(base)
+            return base
+        with patch.object(rs,'integrated',side_effect=omit):
+            with self.assertRaises(rs.MissingNativeMaterial) as caught:
+                rs.construct_parent(parent,d['instances'])
+        self.assertIn('parent '+parent['id'],str(caught.exception))
+        self.assertIn('member '+parent['integral_guides'][0]['id'],str(caught.exception))
+        self.assertIn('missing volume ',str(caught.exception))
+        self.assertEqual(len(faulty),1)
+        self.assertEqual(set(faulty[0].retention_ribs),{v['id'] for v in parent['integral_guides']})
+        save('fusion-omission.json',dict(source=file,sha256=sha,parent=parent['id'],
+             posts=len(parent['integral_guides']),omitted_actual_posts=True,rejected=True,error=str(caught.exception)))
+
+@unittest.skipUnless(NATIVE,'Pinned native stack required')
 class PlacedSources(unittest.TestCase):
     def test_all_separate_printed_parents(self):
         from experiments import mechanical_r2_ligaments as lg
@@ -221,6 +249,9 @@ class PlacedSources(unittest.TestCase):
                 result=rs.construct_parent(p,d['instances'])
                 world=result['world']
                 row['placement']=result['placement']
+                row['native_coverage']=result['native_coverage']
+                self.assertEqual(set(result['native_coverage']),{'base/'+k,*[v['id'] for v in p['integral_guides']]})
+                self.assertTrue(all(v['pass'] for v in result['native_coverage'].values()))
                 row['eye_records']=result['eyes']
                 for tree in p['integral_guides']:
                     key=tree['id']
