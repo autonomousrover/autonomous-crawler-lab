@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from experiments import mechanical_r2_interface_probe as probe
 
@@ -21,6 +21,41 @@ def mock_native_identity(first, second):
 
 
 class ProbeTests(unittest.TestCase):
+    def test_shape_inspection_uses_ocp8_face_and_edge_downcasts(self):
+        face_kind, edge_kind, vertex_kind = object(), object(), object()
+        face = SimpleNamespace(ShapeType=lambda: face_kind,
+                               TShape=lambda: SimpleNamespace(Tolerance=lambda: 1e-7))
+        edge = SimpleNamespace(ShapeType=lambda: edge_kind)
+        typed_face, typed_edge = object(), object()
+        downcast_face = Mock(return_value=typed_face)
+        downcast_edge = Mock(return_value=typed_edge)
+        is_closed = Mock(return_value=True)
+        adaptor = Mock(return_value=SimpleNamespace(GetType=lambda: "GeomAbs_Cylinder"))
+        checker = SimpleNamespace(Result=lambda _: SimpleNamespace(Status=lambda: ["NoError"]),
+                                  IsValid=lambda: True)
+        modules = {
+            "OCP.BRep": SimpleNamespace(BRep_Tool=SimpleNamespace(IsClosed_s=is_closed)),
+            "OCP.BRepAdaptor": SimpleNamespace(BRepAdaptor_Surface=adaptor),
+            "OCP.BRepCheck": SimpleNamespace(BRepCheck_Analyzer=lambda _: checker),
+            "OCP.TopAbs": SimpleNamespace(
+                TopAbs_FACE=face_kind, TopAbs_EDGE=edge_kind, TopAbs_VERTEX=vertex_kind),
+            "OCP.TopoDS": SimpleNamespace(
+                TopoDS=SimpleNamespace(Face=downcast_face, Edge=downcast_edge)),
+        }
+        with (patch.dict(sys.modules, modules),
+              patch.object(probe, "native_occurrences", side_effect=[[((), face)], [((0,), edge)]]),
+              patch.object(probe, "occurrence_state", return_value={"shape_type": "TopAbs_FACE"}),
+              patch("experiments.mechanical_r2_system_cad.properties", return_value=properties(0)),
+              patch("experiments.mechanical_r2_routing_support.state", return_value=("stable",))):
+            result = probe.inspect_shape(SimpleNamespace(wrapped=face))
+
+        downcast_face.assert_called_once_with(face)
+        downcast_edge.assert_called_once_with(edge)
+        adaptor.assert_called_once_with(typed_face)
+        is_closed.assert_called_once_with(typed_edge, typed_face)
+        self.assertEqual(result["subshapes"][0]["surface"], "GeomAbs_Cylinder")
+        self.assertEqual(result["subshapes"][0]["seam_occurrences"], [(0,)])
+
     def test_exact_matching_recovers_greedy_ambiguity(self):
         left = [properties(0), properties(0.00015)]
         right = [properties(0.000075), properties(0)]
@@ -347,5 +382,63 @@ class ProbeTests(unittest.TestCase):
             probe.recorded_pair(report, first, second)
 
 
+def run_native_regressions():
+    """Run only by explicit request with the admitted, exact CAD toolchain."""
+    from importlib.metadata import version
+    import platform
+
+    class NativeProbeTests(unittest.TestCase):
+        @classmethod
+        def setUpClass(cls):
+            if platform.python_version() != "3.11.15":
+                raise RuntimeError("The native probe regression requires Python 3.11.15")
+            lock = probe.ROOT / "configs/mechanical-r2/cad-requirements-lock.txt"
+            for pin in lock.read_text().splitlines():
+                name, expected = pin.split("==")
+                actual = version(name)
+                if actual != expected:
+                    raise RuntimeError(f"{name} requires {expected}, observed {actual}")
+
+        def test_box_surfaces_and_periodic_cylinder_seam(self):
+            import build123d as b
+
+            box = probe.inspect_shape(b.Box(1, 1, 1))
+            faces = [row for row in box["subshapes"] if row["shape_type"] == "TopAbs_FACE"]
+            self.assertTrue(box["valid"])
+            self.assertEqual(len(faces), 6)
+            for face in faces:
+                self.assertEqual(face["surface"], "GeomAbs_Plane")
+                self.assertEqual(face["seam_occurrences"], [])
+
+            cylinder = probe.inspect_shape(b.Cylinder(1, 1))
+            faces = [row for row in cylinder["subshapes"] if row["shape_type"] == "TopAbs_FACE"]
+            self.assertTrue(cylinder["valid"])
+            periodic = [row for row in faces if row["surface"] == "GeomAbs_Cylinder"]
+            self.assertEqual(len(periodic), 1)
+            self.assertIsInstance(periodic[0]["seam_occurrences"], list)
+            self.assertTrue(periodic[0]["seam_occurrences"])
+
+        def test_analytic_common_controls(self):
+            controls = probe.controls()
+            expected = {"disjoint": 0, "touching": 0,
+                        "positive_below_pair_gate": 5e-7, "positive_above_pair_gate": 2e-6}
+            self.assertEqual(controls.keys(), expected.keys())
+            for name, expected_mm3 in expected.items():
+                with self.subTest(control=name):
+                    control = controls[name]
+                    self.assertNotIn("error", control)
+                    self.assertTrue(control["agrees"], control)
+                    observed = control["observed"]
+                    self.assertEqual(observed["errors"], [])
+                    self.assertAlmostEqual(observed["gross_mm3"], expected_mm3, delta=1e-9)
+                    self.assertEqual(observed["exceeds_pair_threshold"], expected_mm3 > 1e-6)
+                    self.assertTrue(all(observed["operands_unchanged"]))
+
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(NativeProbeTests)
+    return unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--native"]:
+        sys.exit(0 if run_native_regressions() else 1)
     unittest.main()

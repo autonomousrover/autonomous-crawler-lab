@@ -110,6 +110,17 @@ class ResearchHistoryDispatchTest(unittest.TestCase):
         environment = discovery[0].kwargs["env"]
         self.assertEqual(environment["CRAWLER_DOCS_REPO"], str(docs.resolve()))
         self.assertEqual(environment["TEST_RUN_MARKER"], "kept")
+        capture = [call for call in run.call_args_list
+                   if "test_mechanical_r2_dispatch.py" in call.args[0]]
+        self.assertEqual(len(capture), 1, "Capture dispatcher regressions must run in guarded CI")
+        self.assertEqual(capture[0].kwargs["env"], environment)
+        probe = [call for call in run.call_args_list
+                 if "test_mechanical_r2_interface_probe.py" in call.args[0]]
+        self.assertEqual(len(probe), 1, "Native inspector contract regressions must run in guarded CI")
+        self.assertEqual(probe[0].kwargs["env"], environment)
+        self.assertLess(run.call_args_list.index(capture[0]),
+                        next(i for i, call in enumerate(run.call_args_list)
+                             if "scripts/check_research.py" in call.args[0]))
 
     def test_audit_failure_prevents_build(self):
         (self.evidence / "sources.json").write_text(json.dumps({

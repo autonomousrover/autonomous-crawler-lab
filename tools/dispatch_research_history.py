@@ -100,6 +100,10 @@ def validate(root, evidence, lab_sha):
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
         "-p", "test_dispatch_research_history.py", "-v", env=environment)
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
+        "-p", "test_mechanical_r2_dispatch.py", "-v", env=environment)
+    run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
+        "-p", "test_mechanical_r2_interface_probe.py", "-v", env=environment)
+    run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
         "-p", "test_research*.py", "-v", env=environment)
     run(root, "node", "--version", env=environment)
     run(root, "node", "--test", "tests/test_pi_policy_guide.cjs", env=environment)
