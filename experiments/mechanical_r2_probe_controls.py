@@ -71,13 +71,13 @@ def valid_faces(report):
 
 def check_box(report):
     faces = valid_faces(report)
-    if len(faces) != 6 or any(face["surface"] != "GeomAbs_Plane"
+    if len(faces) != 6 or any(face["surface"] not in ("GeomAbs_Plane", "GeomAbs_SurfaceType.GeomAbs_Plane")
                               or face["seam_occurrences"] != [] for face in faces):
         raise ValueError("Box must have six planar faces without seams")
 
 
 def check_cylinder(report):
-    periodic = [face for face in valid_faces(report) if face["surface"] == "GeomAbs_Cylinder"]
+    periodic = [face for face in valid_faces(report) if face["surface"] in ("GeomAbs_Cylinder", "GeomAbs_SurfaceType.GeomAbs_Cylinder")]
     if len(periodic) != 1:
         raise ValueError("Cylinder must have one periodic cylindrical face")
     seams = periodic[0]["seam_occurrences"]
