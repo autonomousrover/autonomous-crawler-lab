@@ -294,11 +294,11 @@ def inspect_shape(shape):
         if kind in (TopAbs_EDGE, TopAbs_FACE, TopAbs_VERTEX):
             node["raw_tolerance_mm"] = attempt(lambda: float(child.TShape().Tolerance()))
         if kind == TopAbs_FACE:
-            face = TopoDS.Face_s(child)
+            face = TopoDS.Face(child)
             node["surface"] = attempt(lambda: str(BRepAdaptor_Surface(face).GetType()))
             node["seam_occurrences"] = attempt(lambda: [
                 edge_path for edge_path, edge in native_occurrences(face)
-                if edge.ShapeType() == TopAbs_EDGE and BRep_Tool.IsClosed_s(TopoDS.Edge_s(edge), face)
+                if edge.ShapeType() == TopAbs_EDGE and BRep_Tool.IsClosed_s(TopoDS.Edge(edge), face)
             ])
         observations.append(node)
     valid = bool(checker.IsValid())
