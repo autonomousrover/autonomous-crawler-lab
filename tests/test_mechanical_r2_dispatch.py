@@ -53,6 +53,8 @@ PAIR_LOCAL_MODE = "native-pair-local063-attempt01"
 PAIR_LOCAL_MODULE = "experiments.mechanical_r2_pair_local_probe"
 PAIR_LOCAL_INPUTS = (*SOURCE_INPUTS, "experiments/mechanical_r2_pair_local_probe.py")
 REPLAY_MODE = "capture-replay058-064-attempt01"
+SOURCE_POSITIVE_REPLAY_MODE = "capture-source065-attempt01"
+SOURCE_POSITIVE_REPLAY_STAGE = "mechanical-source-positive-065"
 CORPUS_MODE = "native-interface064-attempt01"
 CORPUS_MODULE = "experiments.mechanical_r2_interface_corpus"
 CORPUS_INPUTS = (*PAIR_LOCAL_INPUTS, "experiments/mechanical_r2_interface_corpus.py")
@@ -99,7 +101,8 @@ class HostedDispatch(unittest.TestCase):
                                                  PAIR_LOCAL_MODE: "ubuntu-24.04",
                                                  CORPUS_MODE: "ubuntu-24.04",
                                                  REPLAY_MODE: "ubuntu-22.04",
-                                                 SOURCE_POSITIVE_MODE: "ubuntu-24.04"})
+                                                 SOURCE_POSITIVE_MODE: "ubuntu-24.04",
+                                                 SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         prefix = "refs/heads/dispatch/mechanical-r2/"
         self.assertIn(
@@ -151,6 +154,220 @@ class HostedDispatch(unittest.TestCase):
 
     def test_replay_mode_binds_exact_first_creation_push_and_workflow_selector(self):
         self.assert_mode_first_push_and_selector(REPLAY_MODE, 8)
+
+    def test_source_positive_capture_mode_preserves_routes_and_existing_browser_pins(self):
+        mode = SOURCE_POSITIVE_REPLAY_MODE
+        self.assertEqual(dispatch.MODES[:10], (
+            "interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE,
+            OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE, SOURCE_POSITIVE_MODE,
+        ))
+        self.assertEqual(getattr(dispatch, "SOURCE_POSITIVE_REPLAY_MODE", None), mode)
+        self.assert_mode_first_push_and_selector(mode, 10)
+        self.assertEqual(dispatch.RUNNER_IMAGES[mode], "ubuntu-22.04")
+        self.assertNotIn(mode, dispatch.CURRENT_NATIVE_INPUTS)
+        policy = dispatch.CONFIG / f"{mode}-policy.json"
+        self.assertEqual(policy.read_bytes(),
+                         (dispatch.CONFIG / "capture056-attempt06-policy.json").read_bytes())
+        self.assertEqual(dispatch.sha(policy),
+                         "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575")
+        self.assertEqual(dispatch.sha(dispatch.CHROMIUM_PIN),
+                         "b81a921bf4ccb2ee3a0a91a1833fa80fa51547c05458c0648297a413c696fbb4")
+
+    def test_source_positive_capture_manifest_has_one_replay_and_rejects_scope_drift(self):
+        mode = SOURCE_POSITIVE_REPLAY_MODE
+        manifest = dispatch.load_replay_manifest(mode)
+        self.assertEqual(dispatch.SOURCE_POSITIVE_REPLAY_MANIFEST,
+                         dispatch.CONFIG / f"{mode}-manifest.json")
+        self.assertEqual(dispatch.load_replay_manifest()["mode"], REPLAY_MODE)
+        self.assertEqual(manifest["mode"], mode)
+        self.assertEqual(manifest["distinct_paths"], 6)
+        self.assertEqual(manifest["mobile_overflow_only"],
+                         {"stage_suffix": "065", "width": 390, "height": 844})
+        replay, = manifest["replays"]
+        self.assertEqual(replay["stage"], SOURCE_POSITIVE_REPLAY_STAGE)
+        self.assertEqual(replay["native_run"], 47820536880)
+        base = f"research/evidence/{SOURCE_POSITIVE_REPLAY_STAGE}"
+        self.assertEqual(replay["expected_rows"], len(json.loads(
+            (dispatch.ROOT / base / "visualization/data.json").read_text())["rows"]))
+        for field, names in (
+            ("viewer_inputs", [f"visualization/{n}" for n in ("replay.html", "data.json", "summary.svg")]),
+            ("raw_fetch_inputs", [f"attempt01/{n}" for n in
+                                  ("manifest.json", "pcb8-positive-common.brep", "pcb8-positive-query-ready.json")]),
+        ):
+            self.assertCountEqual([x["path"] for x in replay[field]], [f"{base}/{n}" for n in names])
+        with tempfile.TemporaryDirectory() as directory:
+            candidate = Path(directory) / "manifest.json"
+            for defect in ("stage", "archive", "oversized"):
+                with self.subTest(defect=defect):
+                    changed = json.loads(json.dumps(manifest))
+                    case = changed["replays"][0]
+                    raw = case["raw_fetch_inputs"][0]
+                    if defect == "stage":
+                        case["stage"] = "mechanical-interface-corpus-064"
+                    elif defect == "archive":
+                        raw["path"] = f"{base}/attempt01/provider-stage.zip"
+                    else:
+                        raw["bytes"] = 2 * 1024 * 1024 + 1
+                    candidate.write_text(json.dumps(changed))
+                    with patch.object(dispatch, "SOURCE_POSITIVE_REPLAY_MANIFEST", candidate):
+                        with self.assertRaises(ValueError):
+                            dispatch.load_replay_manifest(mode)
+
+    def test_source_positive_capture_hydrates_only_current_static_inputs(self):
+        mode = SOURCE_POSITIVE_REPLAY_MODE
+        manifest = dispatch.load_replay_manifest(mode)
+        paths = {name: item["sha256"]
+                 for name, item in dispatch.replay_asset_index(manifest).items()}
+        manifest_path = f"configs/dispatch/{mode}-manifest.json"
+        bootstrap = {path.strip("/") for path in dispatch.BASE_PATHS}
+        with (tempfile.TemporaryDirectory() as directory,
+              patch.object(dispatch, "fetch_blob_paths") as fetched,
+              patch.object(dispatch, "run") as execute,
+              patch.object(dispatch.subprocess, "run") as sparse):
+            summary = Path(directory)
+            dispatch.hydrate(mode, self.head, summary)
+            execute.assert_not_called()
+            requested = set()
+            for call in fetched.call_args_list:
+                head, names = call.args
+                self.assertEqual(head, self.head)
+                self.assertTrue(set(names) <= {*paths, manifest_path, *bootstrap})
+                requested.update(names)
+            self.assertTrue(set(paths) <= requested)
+            sparse.assert_called_once()
+            patterns = set(sparse.call_args.kwargs["input"].splitlines())
+            self.assertTrue({f"/{name}" for name in paths} <= patterns)
+            self.assertTrue(patterns <= {*dispatch.BASE_PATHS, *(f"/{name}" for name in paths),
+                                         f"/{manifest_path}"})
+            self.assertEqual(json.loads((summary / "input-verification.json").read_text()),
+                             dict(mode=mode, head=self.head, hashes=paths, eligible_final_verdict=False))
+
+    def test_source_positive_capture_has_three_guarded_phases_and_owned_execution_alias(self):
+        mode = SOURCE_POSITIVE_REPLAY_MODE
+        message = dispatch.marker_subject(mode)
+        request = dict(schema_version=1, mode=mode, event="push", source_commit=self.parent)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            evidence = root / "evidence"
+            summary, tools, output = (evidence / "summary", evidence / "toolchain",
+                                      evidence / "stage" / mode)
+            event = root / "event.json"
+            event.write_text(json.dumps({**self.event, "head_commit": {"message": message}}))
+            ref = f"refs/heads/dispatch/mechanical-r2/{mode}"
+            env = {**self.env, "GITHUB_REF": ref, "DISPATCH_EVIDENCE": str(evidence),
+                   "GITHUB_EVENT_PATH": str(event), "GITHUB_RUN_ID": "20"}
+            phases, aliases = [], []
+
+            def guard(policy, phase, command, job_id, actual_summary):
+                self.assertEqual(policy.name, f"{mode}-policy.json")
+                self.assertEqual(job_id, f"{mode}-20-{phase}")
+                self.assertEqual(actual_summary, summary)
+                phases.append((phase, command[3:]))
+                if phase == "execution":
+                    alias = Path(command[-1])
+                    self.assertTrue(alias.is_dir())
+                    aliases.append(alias)
+                    raise RuntimeError("capture stopped")
+
+            with (patch.dict(os.environ, env, clear=True),
+                  patch.object(dispatch.platform, "system", return_value="Linux"),
+                  patch.object(dispatch.platform, "machine", return_value="x86_64"),
+                  patch.object(dispatch.platform, "freedesktop_os_release",
+                               return_value={"ID": "ubuntu", "VERSION_ID": "22.04"}),
+                  patch.object(dispatch, "git", side_effect=[
+                      f"{self.head} {self.parent}", json.dumps(request), message,
+                      f"A\t{dispatch.request_path(mode)}"]),
+                  patch.object(dispatch, "dispatch", side_effect=guard),
+                  patch.object(dispatch, "read_run_history") as history):
+                with self.assertRaisesRegex(RuntimeError, "capture stopped"):
+                    dispatch.main()
+            history.assert_called_once_with(ref.removeprefix("refs/heads/"), self.head, 20, summary)
+            alias, = aliases
+            self.assertFalse(alias.exists())
+            self.assertEqual(phases, [
+                ("inputs", ["hydrate", mode, self.head, str(summary)]),
+                ("install", ["install", mode, str(tools), str(summary)]),
+                ("execution", ["capture-replays", self.head, str(tools), str(summary),
+                               str(output), str(alias)]),
+            ])
+
+    def test_source_positive_capture_child_selects_065_manifest_and_committed_page(self):
+        mode = SOURCE_POSITIVE_REPLAY_MODE
+        manifest = dispatch.load_replay_manifest(mode)
+        assets = dispatch.replay_asset_index(manifest)
+        replay, = manifest["replays"]
+        with tempfile.TemporaryDirectory() as directory:
+            evidence = Path(directory).resolve()
+            summary, tools, output = (evidence / "summary", evidence / "toolchain",
+                                      evidence / "stage" / mode)
+            for owned in (summary, tools, output.parent):
+                owned.mkdir()
+            dispatch.json_write(summary / "input-verification.json", dict(
+                mode=mode, head=self.head, eligible_final_verdict=False,
+                hashes={name: item["sha256"] for name, item in assets.items()}))
+            pins = dict(node=dispatch.NODE, playwright=dispatch.PLAYWRIGHT, chromium="161.0.8206.0",
+                        node_path="/fixture/node", browser="/fixture/chromium",
+                        playwright_core_bundle_sha256=dispatch.PLAYWRIGHT_BUNDLE_SHA256,
+                        owned_browser_group_sha256=dispatch.sha(dispatch.HERE / "owned_browser_group.cjs"))
+            dispatch.json_write(summary / "toolchain.json", pins)
+            server = Mock()
+            server.poll.return_value = None
+            response = io.BytesIO(b"")
+            response.headers = {"X-Source-Commit": self.head}
+            opener = Mock()
+            opener.open.return_value = response
+            origin = f"http://127.0.0.1:{dispatch.PORT}"
+            source_path = f"research/evidence/{replay['stage']}/visualization/replay.html"
+
+            def capture(*args, **kwargs):
+                self.assertEqual(args, (
+                    pins["node_path"], "--require", str(dispatch.HERE / "owned_browser_group.cjs"),
+                    str(dispatch.HERE / "replay_capture.cjs"), origin, str(output), pins["browser"],
+                    str(dispatch.SOURCE_POSITIVE_REPLAY_MANIFEST), self.head,
+                ))
+                self.assertEqual(kwargs["env"], {"browser": "owned"})
+                output.mkdir()
+                image = output / replay["desktop_png"]
+                viewport = manifest["desktop_viewport"]
+                image.write_bytes(bytes.fromhex("89504e470d0a1a0a0000000d49484452")
+                                  + viewport["width"].to_bytes(4, "big")
+                                  + viewport["height"].to_bytes(4, "big") + bytes(9))
+                control = dict(stage=replay["stage"], viewport=viewport, mobile=False, ready=True,
+                               filter=replay["representative_filter"], reset=True,
+                               native_run=replay["native_run"], rows=replay["expected_rows"])
+                report = dict(
+                    status="passed", source={"commit": self.head}, verifiedAssets=list(assets.values()),
+                    tools=dict(platform="linux", arch="x64", node=dispatch.NODE,
+                               playwright=dispatch.PLAYWRIGHT, browser=pins["chromium"]),
+                    captures=[dict(path=image.name, dimensions=viewport, viewport=viewport,
+                                   stage=replay["stage"], native_run=replay["native_run"],
+                                   source_path=source_path, url=f"{origin}/{source_path}",
+                                   bytes=image.stat().st_size, sha256=dispatch.sha(image))],
+                    controls=[control, {**control, "mobile": True,
+                                        "viewport": {"width": 390, "height": 844}}],
+                )
+                dispatch.json_write(output / "capture-audit.json", report)
+
+            with (patch.dict(os.environ, {"DISPATCH_EVIDENCE": str(evidence), "GITHUB_SHA": self.head}),
+                  patch.object(dispatch, "capture_browser_environment",
+                               return_value={"browser": "owned"}),
+                  patch.object(dispatch.subprocess, "Popen", return_value=server) as serve,
+                  patch.object(dispatch.urllib.request, "build_opener", return_value=opener),
+                  patch.object(dispatch, "stop_server") as stop,
+                  patch.object(dispatch, "run", side_effect=capture) as driver):
+                dispatch.capture_replays(self.head, tools, summary, output, evidence / "alias")
+            driver.assert_called_once()
+            stop.assert_called_once_with(server)
+            self.assertIn(self.head, serve.call_args.args[0])
+            self.assertEqual(opener.open.call_args.args[0].full_url, f"{origin}/{source_path}")
+            proof = json.loads((output / "manifest.json").read_text())
+            self.assertEqual(proof["mode"], mode)
+            self.assertEqual(proof["capture_manifest_sha256"],
+                             dispatch.sha(dispatch.SOURCE_POSITIVE_REPLAY_MANIFEST))
+            self.assertEqual(len(proof["captures"]), 1)
+            self.assertEqual(len(proof["controls"]), 2)
+            self.assertIs(proof["eligible_native_result"], False)
+            self.assertIs(proof["eligible_final_verdict"], False)
 
     def test_replay_mode_is_a_browser_mode_with_the_existing_chromium_pin(self):
         self.assertEqual(getattr(dispatch, "REPLAY_MODE", None), REPLAY_MODE)
