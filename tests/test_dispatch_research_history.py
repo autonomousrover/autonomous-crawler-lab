@@ -160,6 +160,8 @@ class ResearchHistoryDispatchTest(unittest.TestCase):
                       "PCB8 successor contracts must run in the guarded combined suite")
         self.assertIn("test_mechanical_r2_pcb8_topology_069.py", str(correction[0].args[0]),
                       "Retained PCB8 topology contracts must run in the guarded combined suite")
+        self.assertIn("test_mechanical_r2_pcb8_local_trim_070.py", str(correction[0].args[0]),
+                      "Local trim contracts must run in the guarded combined suite")
         self.assertLess(run.call_args_list.index(correction[0]), run.call_args_list.index(source_positive[0]))
         visual_audit = [call for call in run.call_args_list if "visual-audit" in call.args[0]]
         self.assertEqual(len(visual_audit), 1)
