@@ -1,0 +1,84 @@
+{
+  "id": "mechanical-source-positive-065",
+  "mode": "capture-source065-attempt01",
+  "status": "hosted-validation-passed",
+  "covered_stage_ids": [
+    "mechanical-source-positive-065"
+  ],
+  "frozen_at": "2026-12-07T12:45:43.259871+00:00",
+  "source_commit": "3ef97bcfdba8a2940d3f5f0034b4bd0091bf4154",
+  "source_tree": "366d3e68d18a08756eb711d45aca81133c49cb07",
+  "local_checkpoint": "9eb8829577ee13764588f58dfa4d5ea363d574c4",
+  "local_tree_equal": true,
+  "ci_run": 47822691267,
+  "tested_merge_sha": "2329e1f887ec2c1f36b5c2b5e913f51d15def53d",
+  "ci_zip_sha256": "6cc74a37c3ea4d922246ec94da8f491bdeca8967c33e7d9c1ab7746cc0b3caf6",
+  "node_count": 103,
+  "edge_count": 151,
+  "driver_tests": 9,
+  "dispatch_tests": 76,
+  "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+  "manifest_sha256": "2747d65a0b12be5bb92200162aa1aac3db0ce2f6e85a678d95f8fa9b32e41d88",
+  "inputs": {
+    "tools/dispatch-mechanical-r2/hosted_dispatch.py": "31f38ea3f49b11f8de072a559ee0f20dd6146864da13475f5e1323333af9bc0f",
+    "tools/dispatch-mechanical-r2/replay_capture.cjs": "568fe0c3571f698644ccf4756604c75bc1aa5b9684e35ef5afa098392528b719",
+    "tools/dispatch-mechanical-r2/serve_committed_tree.py": "0282e070bd96aac9b76f7589aaaa4653ccb3a3f13f8aa34aaba8271e94c0d81f",
+    "tools/dispatch-mechanical-r2/owned_browser_group.cjs": "ee5b3910a3a65bc4180c8a7a5e609bcd676149ef022c51bc3bb564ddb5c3a627",
+    "tools/dispatch-mechanical-r2/select_hosted_python.sh": "9e2e37cd56cf59a8717a7d4cf06630be6b9583dabedcb3f0daa99669a97fed6a",
+    "tools/dispatch-mechanical-r2/install_chromium.py": "acd50b795402d1a0eac3b291e3c7ad95bd4cc318c9f4d915d1ac031d7fc2517c",
+    ".github/workflows/mechanical-r2-dispatch.yml": "1d18b877d091a8ff0614786525cbf44ef20c91d35215f6e2ccd710239689c112",
+    "configs/dispatch/capture-source065-attempt01-policy.json": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+    "configs/dispatch/capture056-attempt06-chromium.json": "b81a921bf4ccb2ee3a0a91a1833fa80fa51547c05458c0648297a413c696fbb4",
+    "configs/dispatch/capture-source065-attempt01-manifest.json": "2747d65a0b12be5bb92200162aa1aac3db0ce2f6e85a678d95f8fa9b32e41d88",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398"
+  },
+  "static_assets": {
+    "research/evidence/mechanical-source-positive-065/visualization/summary.svg": {
+      "path": "research/evidence/mechanical-source-positive-065/visualization/summary.svg",
+      "bytes": 2227,
+      "sha256": "07608182127bdaf23dccf52f92924a1081ac791c10ef81f93955a339d3cbca07"
+    },
+    "research/evidence/mechanical-source-positive-065/visualization/data.json": {
+      "path": "research/evidence/mechanical-source-positive-065/visualization/data.json",
+      "bytes": 4252,
+      "sha256": "abb87411925a311e2a2f012bebdda77184ca3b111ab76474fdfed693acaf1e0a"
+    },
+    "research/evidence/mechanical-source-positive-065/visualization/replay.html": {
+      "path": "research/evidence/mechanical-source-positive-065/visualization/replay.html",
+      "bytes": 4682,
+      "sha256": "64d2a60a105f2a23197e60b5bf69a7abf325d03b64e84f71e846fde4efb2a2bb"
+    },
+    "research/evidence/mechanical-source-positive-065/attempt01/manifest.json": {
+      "path": "research/evidence/mechanical-source-positive-065/attempt01/manifest.json",
+      "bytes": 9466,
+      "sha256": "dd5a6a7e8b75ee5dcc292fb77c7656c9644047532ce83e072fd031318d1f49fd"
+    },
+    "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-query-ready.json": {
+      "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-query-ready.json",
+      "bytes": 471016,
+      "sha256": "643745313c203e17134ecd38ea6eeff3d71c2cf92e9a1cefdfea15d200cdcb60"
+    },
+    "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-common.brep": {
+      "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-common.brep",
+      "bytes": 4938,
+      "sha256": "4a9c47cb462f6f05839372f85b1934c70a331eb3551ec2eb0ed2d8e8a1fd0b52"
+    }
+  },
+  "static_paths": 6,
+  "static_bytes": 496581,
+  "backend": "GitHub-hosted Ubuntu22.04 x86_64",
+  "planned_runtime": {
+    "Node": "26.13.1",
+    "playwright-core": "1.65.2",
+    "Chromium": "161.0.8206.0",
+    "scope": "Executing host must verify actual pins before capture"
+  },
+  "review": "Independent additive route method/spec/quality PASS; final controller prelaunch review pending",
+  "resource_scope": "Same capture05606 policy; fresh check and locked run perphase with default shared state; no relaxation",
+  "capture_scope": "One desktop PNG, six exact served-byte proofs, filter/reset and065mobileoverflow/control record only. NoCAD/STEP/archive/gzip/native execution.",
+  "native065": "Terminal completed and independently audited; never rerun. Later screenshot has separate source/tool/time.",
+  "native_request": "NONE; do not repeat47820536880",
+  "browser_request": "NONE; sole immutable request only after final prelaunch review",
+  "next": "Review registration/controller/source/absence and history; invoke python3 .tools/create-source-positive065-capture.py capture-source065-attempt01 once; observe exact run and preserve all partial results without retry."
+}

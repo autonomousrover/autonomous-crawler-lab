@@ -55,6 +55,7 @@ PAIR_LOCAL_INPUTS = (*SOURCE_INPUTS, "experiments/mechanical_r2_pair_local_probe
 REPLAY_MODE = "capture-replay058-064-attempt01"
 SOURCE_POSITIVE_REPLAY_MODE = "capture-source065-attempt01"
 SOURCE_POSITIVE_REPLAY_STAGE = "mechanical-source-positive-065"
+SOURCE_POSITIVE_REPLAY_SECOND_MODE = "capture-source065-attempt02"
 CORPUS_MODE = "native-interface064-attempt01"
 CORPUS_MODULE = "experiments.mechanical_r2_interface_corpus"
 CORPUS_INPUTS = (*PAIR_LOCAL_INPUTS, "experiments/mechanical_r2_interface_corpus.py")
@@ -102,7 +103,8 @@ class HostedDispatch(unittest.TestCase):
                                                  CORPUS_MODE: "ubuntu-24.04",
                                                  REPLAY_MODE: "ubuntu-22.04",
                                                  SOURCE_POSITIVE_MODE: "ubuntu-24.04",
-                                                 SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04"})
+                                                 SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04",
+                                                 SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         prefix = "refs/heads/dispatch/mechanical-r2/"
         self.assertIn(
@@ -369,6 +371,37 @@ class HostedDispatch(unittest.TestCase):
             self.assertIs(proof["eligible_native_result"], False)
             self.assertIs(proof["eligible_final_verdict"], False)
 
+    def test_source_positive_capture02_preserves_eleven_routes_and_static_scope(self):
+        mode = SOURCE_POSITIVE_REPLAY_SECOND_MODE
+        self.assertEqual(dispatch.MODES[:11], (
+            "interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE,
+            OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE, SOURCE_POSITIVE_MODE,
+            SOURCE_POSITIVE_REPLAY_MODE,
+        ))
+        self.assertEqual(getattr(dispatch, "SOURCE_POSITIVE_REPLAY_SECOND_MODE", None), mode)
+        self.assert_mode_first_push_and_selector(mode, 11)
+        self.assertEqual(dispatch.RUNNER_IMAGES[mode], "ubuntu-22.04")
+        self.assertNotIn(mode, dispatch.CURRENT_NATIVE_INPUTS)
+        self.assertEqual((dispatch.CONFIG / f"{mode}-policy.json").read_bytes(),
+                         (dispatch.CONFIG / "capture056-attempt06-policy.json").read_bytes())
+        self.assertEqual(dispatch.SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST,
+                         dispatch.CONFIG / f"{mode}-manifest.json")
+        original = dispatch.load_replay_manifest(SOURCE_POSITIVE_REPLAY_MODE)
+        successor = dispatch.load_replay_manifest(mode)
+        self.assertEqual(successor["mode"], mode)
+        self.assertEqual(successor["distinct_paths"], 6)
+        self.assertEqual(successor["replays"], original["replays"])
+        self.assertEqual(successor["mobile_overflow_only"], original["mobile_overflow_only"])
+        self.assertEqual(dispatch.replay_asset_index(successor), dispatch.replay_asset_index(original))
+
+    def test_source_positive_capture02_hydrates_the_same_six_static_inputs(self):
+        with patch.dict(globals(), SOURCE_POSITIVE_REPLAY_MODE=SOURCE_POSITIVE_REPLAY_SECOND_MODE):
+            self.test_source_positive_capture_hydrates_only_current_static_inputs()
+
+    def test_source_positive_capture02_has_three_guarded_phases_and_owned_alias(self):
+        with patch.dict(globals(), SOURCE_POSITIVE_REPLAY_MODE=SOURCE_POSITIVE_REPLAY_SECOND_MODE):
+            self.test_source_positive_capture_has_three_guarded_phases_and_owned_execution_alias()
+
     def test_replay_mode_is_a_browser_mode_with_the_existing_chromium_pin(self):
         self.assertEqual(getattr(dispatch, "REPLAY_MODE", None), REPLAY_MODE)
         self.assertNotIn(REPLAY_MODE, dispatch.CURRENT_NATIVE_INPUTS)
@@ -601,6 +634,193 @@ class HostedDispatch(unittest.TestCase):
                     receipt = (summary / "workflow-history.json").read_text()
                     self.assertNotIn("sensitive detail", receipt)
                     self.assertEqual(json.loads(receipt)["status"] == "accepted-first-push", eligible)
+
+    def history_visibility_fixture(self, bodies):
+        clock = [0.0]
+        positions = []
+
+        def advance(seconds):
+            self.assertGreater(seconds, 0)
+            clock[0] += seconds
+
+        def observe(request, *, timeout):
+            self.assertEqual(request.get_method(), "GET")
+            self.assertIsNone(request.get_header("Authorization"))
+            self.assertGreater(timeout, 0)
+            positions.append(clock[0])
+            body = bodies[min(len(positions) - 1, len(bodies) - 1)]
+            return io.BytesIO(body)
+
+        self.enterContext(patch.object(dispatch, "HISTORY_VISIBILITY_TIMEOUT_SECONDS", 2, create=True))
+        self.enterContext(patch.object(dispatch, "HISTORY_VISIBILITY_POLL_SECONDS", 1, create=True))
+        self.enterContext(patch.object(dispatch.time, "monotonic", side_effect=lambda: clock[0]))
+        self.enterContext(patch.object(dispatch.time, "sleep", side_effect=advance))
+        self.enterContext(patch.object(dispatch.urllib.request, "urlopen", side_effect=observe))
+        return positions
+
+    def assert_history_observations(self, receipt, bodies, run_ids):
+        observations = receipt["observations"]
+        self.assertEqual(len(observations), len(bodies))
+        from datetime import datetime
+        times = []
+        for item, body, ids in zip(observations, bodies, run_ids):
+            timestamp = datetime.fromisoformat(item["observed_at"])
+            self.assertIsNotNone(timestamp.utcoffset())
+            times.append(timestamp)
+            self.assertEqual(item["observed_run_ids"], ids)
+            self.assertEqual(item["pages"], [{"number": 1,
+                                              "sha256": hashlib.sha256(body).hexdigest()}])
+        self.assertEqual(times, sorted(times))
+
+    def test_capture065_history_accepts_current_first_row_after_empty_index_observation(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        current = {"id": 20, "head_branch": branch, "head_sha": self.head, "event": "push"}
+        empty = b'{"total_count":0,"workflow_runs":[]}'
+        visible = json.dumps({"total_count": 1, "workflow_runs": [current]}).encode()
+        positions = self.history_visibility_fixture([empty, visible])
+        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+        dispatch.read_run_history(branch, self.head, 20, summary)
+
+        self.assertEqual(positions, [0.0, 1.0])
+        receipt = json.loads((summary / "workflow-history.json").read_text())
+        self.assertEqual(receipt["status"], "accepted-first-push")
+        self.assertEqual(receipt["observed_run_ids"], [20])
+        self.assert_history_observations(receipt, [empty, visible], [[], [20]])
+
+    def test_capture065_history_rejects_earlier_row_after_empty_index_observation(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        current = {"id": 20, "head_branch": branch, "head_sha": self.head, "event": "push"}
+        earlier = {**current, "id": 10, "head_sha": self.parent, "conclusion": "failure"}
+        empty = b'{"total_count":0,"workflow_runs":[]}'
+        visible = json.dumps({"total_count": 2, "workflow_runs": [current, earlier]}).encode()
+        positions = self.history_visibility_fixture([empty, visible])
+        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+        with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+            dispatch.read_run_history(branch, self.head, 20, summary)
+
+        self.assertEqual(positions, [0.0, 1.0])
+        receipt = json.loads((summary / "workflow-history.json").read_text())
+        self.assertEqual(receipt["status"], "denied")
+        self.assertIn("earlier push run", receipt["reason"])
+        self.assert_history_observations(receipt, [empty, visible], [[], [20, 10]])
+
+    def test_capture065_history_visibility_bound_denies_before_resource_phase(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        empty = b'{"total_count":0,"workflow_runs":[]}'
+        positions = self.history_visibility_fixture([empty])
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        evidence = root / "evidence"
+        event = root / "event.json"
+        event.write_text(json.dumps(self.event))
+        env = {**self.env, "GITHUB_REF": f"refs/heads/{branch}", "GITHUB_EVENT_PATH": str(event),
+               "DISPATCH_EVIDENCE": str(evidence), "GITHUB_RUN_ID": "20"}
+        mode = SOURCE_POSITIVE_REPLAY_MODE
+        request = dict(schema_version=1, mode=mode, event="push", source_commit=self.parent)
+        # Use the accepted attempt01 policy fixture to isolate the history/resource boundary.
+        # The actual branch reaching read_run_history is the new immutable attempt02.
+        with (patch.dict(os.environ, env, clear=True),
+              patch.object(dispatch, "request_mode", return_value=mode),
+              patch.object(dispatch.platform, "system", return_value="Linux"),
+              patch.object(dispatch.platform, "machine", return_value="x86_64"),
+              patch.object(dispatch.platform, "freedesktop_os_release",
+                           return_value={"ID": "ubuntu", "VERSION_ID": "22.04"}),
+              patch.object(dispatch, "git", side_effect=[
+                  f"{self.head} {self.parent}", json.dumps(request), dispatch.marker_subject(mode),
+                  f"A\t{dispatch.request_path(mode)}"]),
+              patch.object(dispatch, "dispatch") as resource):
+            with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+                dispatch.main()
+            resource.assert_not_called()
+        self.assertEqual(positions, [0.0, 1.0])
+        summary = evidence / "summary"
+        receipt = json.loads((summary / "workflow-history.json").read_text())
+        self.assertEqual(receipt["status"], "denied")
+        self.assert_history_observations(receipt, [empty, empty], [[], []])
+        index = json.loads((summary / "result-index.json").read_text())
+        self.assertEqual(index["phase"], "workflow-history")
+        self.assertFalse((evidence / "toolchain").exists())
+
+    def test_capture065_history_denies_malformed_empty_container_without_polling(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        for container in ({}, ""):
+            with self.subTest(container=container), tempfile.TemporaryDirectory() as directory:
+                malformed = json.dumps({"total_count": 0, "workflow_runs": container}).encode()
+                positions = self.history_visibility_fixture([malformed])
+                summary = Path(directory)
+                with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+                    dispatch.read_run_history(branch, self.head, 20, summary)
+                self.assertEqual(positions, [0.0])
+                receipt = json.loads((summary / "workflow-history.json").read_text())
+                self.assertEqual(receipt["status"], "denied")
+                self.assert_history_observations(receipt, [malformed], [[]])
+
+    def test_capture065_history_denies_exact_current_response_after_deadline(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        current = {"id": 20, "head_branch": branch, "head_sha": self.head, "event": "push"}
+        empty = b'{"total_count":0,"workflow_runs":[]}'
+        visible = json.dumps({"total_count": 1, "workflow_runs": [current]}).encode()
+        positions = self.history_visibility_fixture([empty, visible])
+        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        observe = dispatch.urllib.request.urlopen.side_effect
+        elapsed_from_read = [0]
+        monotonic = dispatch.time.monotonic.side_effect
+
+        class DelayedResponse(io.BytesIO):
+            def read(self, *args):
+                elapsed_from_read[0] = 2
+                return super().read(*args)
+
+        def delayed_observation(*args, **kwargs):
+            response = observe(*args, **kwargs)
+            if len(positions) == 2:
+                with response:
+                    return DelayedResponse(response.read())
+            return response
+
+        with (patch.object(dispatch.time, "monotonic",
+                           side_effect=lambda: monotonic() + elapsed_from_read[0]),
+              patch.object(dispatch.urllib.request, "urlopen", side_effect=delayed_observation)):
+            with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+                dispatch.read_run_history(branch, self.head, 20, summary)
+        self.assertEqual(positions, [0.0, 1.0])
+        receipt = json.loads((summary / "workflow-history.json").read_text())
+        self.assertEqual(receipt["status"], "denied")
+        self.assertIn("deadline", receipt["reason"])
+        observations = receipt["observations"]
+        self.assertEqual(len(observations), 2)
+        self.assert_history_observations(receipt, [empty, visible],
+                                         [[], observations[1]["observed_run_ids"]])
+
+    def test_capture065_history_denies_malformed_sha_on_later_row(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        current = {"id": 20, "head_branch": branch, "head_sha": self.head, "event": "push"}
+        for invalid_sha in (None, "g" * 40):
+            with self.subTest(head_sha=invalid_sha), tempfile.TemporaryDirectory() as directory:
+                later = {**current, "id": 30, "head_sha": invalid_sha}
+                body = json.dumps({"total_count": 2, "workflow_runs": [later, current]}).encode()
+                positions = self.history_visibility_fixture([body])
+                summary = Path(directory)
+                with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+                    dispatch.read_run_history(branch, self.head, 20, summary)
+                self.assertEqual(positions, [0.0])
+                receipt = json.loads((summary / "workflow-history.json").read_text())
+                self.assertEqual(receipt["status"], "denied")
+                self.assert_history_observations(receipt, [body], [[]])
+
+    def test_capture065_history_timeout_keeps_prior_empty_observation_decisions(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        empty = b'{"total_count":0,"workflow_runs":[]}'
+        positions = self.history_visibility_fixture([empty])
+        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+            dispatch.read_run_history(branch, self.head, 20, summary)
+        self.assertEqual(positions, [0.0, 1.0])
+        receipt = json.loads((summary / "workflow-history.json").read_text())
+        self.assertEqual(receipt["status"], "denied")
+        self.assertEqual([item["status"] for item in receipt["observations"]],
+                         ["waiting-valid-empty", "waiting-valid-empty"])
 
     def test_marker_binds_event_parent_and_request_only(self):
         request = dict(schema_version=1, mode=self.mode, event="push", source_commit=self.parent)

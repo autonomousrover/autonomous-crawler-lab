@@ -12,6 +12,7 @@ on:
       - dispatch/mechanical-r2/native-interface064-attempt01
       - dispatch/mechanical-r2/capture-replay058-064-attempt01
       - dispatch/mechanical-r2/capture-source065-attempt01
+      - dispatch/mechanical-r2/capture-source065-attempt02
       - dispatch/mechanical-r2/native-source-positive065-attempt01
     paths:
       - 'configs/dispatch/interface057-probe02-request.json'
@@ -24,6 +25,7 @@ on:
       - 'configs/dispatch/native-interface064-attempt01-request.json'
       - 'configs/dispatch/capture-replay058-064-attempt01-request.json'
       - 'configs/dispatch/capture-source065-attempt01-request.json'
+      - 'configs/dispatch/capture-source065-attempt02-request.json'
       - 'configs/dispatch/native-source-positive065-attempt01-request.json'
 permissions:
   contents: read
@@ -57,8 +59,10 @@ jobs:
        (github.ref_name == 'dispatch/mechanical-r2/native-source-positive065-attempt01' &&
         github.event.head_commit.message == 'Dispatch mechanical R2 native-source-positive065-attempt01') ||
        (github.ref_name == 'dispatch/mechanical-r2/capture-source065-attempt01' &&
-        github.event.head_commit.message == 'Dispatch mechanical R2 capture-source065-attempt01'))
-    runs-on: ${{ github.ref == 'refs/heads/dispatch/mechanical-r2/capture-source065-attempt01' && 'ubuntu-22.04' || (github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01') && 'ubuntu-22.04' || 'ubuntu-24.04' }}
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-source065-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture-source065-attempt02' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-source065-attempt02'))
+    runs-on: ${{ github.ref == 'refs/heads/dispatch/mechanical-r2/capture-source065-attempt02' && 'ubuntu-22.04' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-source065-attempt01' && 'ubuntu-22.04' || (github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01') && 'ubuntu-22.04' || 'ubuntu-24.04' }}
     timeout-minutes: 44
     steps:
       - uses: actions/checkout@v7.0.1
@@ -95,6 +99,7 @@ jobs:
             ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-interface064-attempt01/
             ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-replay058-064-attempt01/
             ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-source065-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-source065-attempt02/
             ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-source-positive065-attempt01/
             research/evidence/mechanical-checkpointed-system-056/capture-06/
           if-no-files-found: ignore

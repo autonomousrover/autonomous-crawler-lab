@@ -1,0 +1,23 @@
+{
+  "scope": "Capture startup proof correction only; no browser request or new native science",
+  "focused_red": {
+    "run": 47826184872,
+    "source": "99288104b1a6770395099b38105c765fc41062a6",
+    "tested_merge": "2c8256be73ce6067920f9312347221a116885b36",
+    "artifact": 16063091465,
+    "bytes": 13964,
+    "sha256": "703733a2d6e7f928457b1076dd073a572dfe6fc8da07771fa5663878fc0d7f0d",
+    "observed": "86 methods; four new methods exposed six expected failing cases. All prior82methods passed. Two malformed-empty subcases, two malformed-laterSHA subcases, late valid response and overwritten prior waiting decision failed as intended."
+  },
+  "correction": "Require list-shaped workflow_runs before considering empty; retain response digest then enforce deadline before parsing/acceptance; require40hex row source revisions on new02branch; preserve completed waiting snapshot decisions when outerdeadline denies. New02onlycompletevalidemptyread wait,30secondacceptance deadline/1secondpoll. No resource phase before exact first-push proof.",
+  "current_sha256": {
+    "tools/dispatch-mechanical-r2/hosted_dispatch.py": "75047a3dd26cad618a8bbbb869d77701bb874895f010c6e78b192eae72592bc4",
+    ".github/workflows/mechanical-r2-dispatch.yml": "6ddde77d243c172dc8f1cee0f65fc653a4bc669dbcf7440ce99b7496ffa838ed",
+    "tests/test_mechanical_r2_dispatch.py": "c4ec84962bcb90f8541fef0cc10f457671d34ea22ef133681b7b3f46784f6d16",
+    "configs/dispatch/capture-source065-attempt02-policy.json": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+    "configs/dispatch/capture-source065-attempt02-manifest.json": "06e5ab490b8fb1f8c82e1d3a85cddcaa62a175b4e6ff3091b18ce45cf0e1a895"
+  },
+  "unchanged": "All86testbodies from focusedRED, previous11modes, browserdriver/pins, three default-shared guarded phases, native065 and failedcapture01 records; noresourcebudget/thresholdrelaxation",
+  "timing_limit": "urlopen timeout is a socket-operation inactivity timeout, not a hard total response-latency limit. Explicit post-read and pre-acceptance deadline checks deny late proof; workflow outertimeout remains. No hard30second wall-duration guarantee is claimed.",
+  "remaining": "Independent final review and actual full guarded hostedGREEN, exact sourcefreeze and separate one-shot02request; actual screenshot still missing"
+}
