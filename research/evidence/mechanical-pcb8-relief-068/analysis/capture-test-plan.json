@@ -1,0 +1,27 @@
+{
+  "source": "tests/test_mechanical_r2_dispatch.py",
+  "base_sha256": "f421023f31291963631dd3738cb0b7c4c71f79d773add12974f3c51185163643",
+  "new_sha256": "eaefd28604569d55ceff84857feb56cf1fb15676cc3997cd1fe749e951bf9f13",
+  "tests_before": 110,
+  "tests_after": 115,
+  "new_tests": [
+    "test_pcb8_replay_keeps_existing_routes_and_requires_exact_first_push",
+    "test_pcb8_replay_manifest_binds_six_exact_assets_and_rejects_scope_drift",
+    "test_pcb8_replay_hydrates_only_the_explicit_static_closure",
+    "test_pcb8_replay_uses_authenticated_history_and_three_guarded_capture_phases",
+    "test_pcb8_replay_capture_proof_rejects_wrong_run_controls_and_image"
+  ],
+  "additive_expected_map_edits": [
+    "test_new_refs_bind_specific_runner_images_and_old_refs_are_ineligible",
+    "test_pcb8_relief_history_token_is_exactly_scoped_and_required"
+  ],
+  "mode": "capture-pcb8-relief068-attempt01",
+  "mode_index": 16,
+  "manifest_sha256": "077220cd28cc310162320df9949b4deb6989005c1d0472b677aa332dcc72f77d",
+  "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+  "native_run": 47874186326,
+  "paths": 6,
+  "asset_bytes": 44687,
+  "largest_file_bytes": 22255,
+  "validation": "AST only. Hosted missing-route RED pending."
+}

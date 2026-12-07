@@ -1,0 +1,147 @@
+{
+  "archives": {
+    "stage": {
+      "bytes": 270140,
+      "expanded_bytes": 258656,
+      "id": 16083547357,
+      "members": 33,
+      "sha256": "d06ee73681a36b485ec5dc61dcc54b532ac6391c46615824b301e374a461bf39"
+    },
+    "summary": {
+      "bytes": 27327,
+      "expanded_bytes": 87695,
+      "id": 16084131853,
+      "members": 24,
+      "sha256": "7200f5f4b2909e4963dfddf0c76ed22c214d15349594b48687ba4bda40e884a8"
+    }
+  },
+  "cleanup": "No independent post-exit inventory",
+  "collector_finish": "2026-12-07T17:05:10.664545+00:00",
+  "collector_sources": {
+    "experiments/mechanical_r2_pcb8_relief_material.py": "06d63bfb0552a9973fc6be4c29d97b5665634e3e68ee64f76ca89390c387f43f",
+    "experiments/mechanical_r2_pcb8_relief_probe.py": "21cb5195f4bf11a5debe2408521bd1ae73582c3e3c39e16ed024cd09e991bf7d"
+  },
+  "collector_start": "2026-12-07T17:05:03.229833+00:00",
+  "collector_timeout_seconds": 240,
+  "controls": {
+    "contained-forward": {
+      "distance_mm": 0.0,
+      "inner_solution": true,
+      "is_done": true,
+      "performed": true,
+      "solution_count": 1
+    },
+    "contained-reverse": {
+      "distance_mm": 0.0,
+      "inner_solution": true,
+      "is_done": true,
+      "performed": true,
+      "solution_count": 1
+    },
+    "disjoint": {
+      "distance_mm": 1.0,
+      "inner_solution": false,
+      "is_done": true,
+      "performed": true,
+      "solution_count": 4
+    }
+  },
+  "eligible_final_verdict": false,
+  "eligible_nominal_clearance": false,
+  "executing_identities": 38,
+  "expanded_gzip_bytes": 756838,
+  "failure": "ValueError: Unaccounted native axial event",
+  "first_band": {
+    "actual_intersection_volume_mm3": 169.38399999999993,
+    "directed_extra": {
+      "dimension": -1,
+      "valid": true,
+      "volume_mm3": null
+    },
+    "directed_missing": {
+      "dimension": -1,
+      "valid": true,
+      "volume_mm3": null
+    },
+    "observed_internal_vertex_z_mm": [
+      141.0
+    ],
+    "oracle_volume_mm3": 169.38400000000001,
+    "scope": "Partial band-0 set comparison only. Complete topology guard did not pass.",
+    "z_interval_mm": [
+      138,
+      141.1
+    ]
+  },
+  "frozen_identities": 30,
+  "gzip_reports": 13,
+  "indexed_stage_members": 33,
+  "job": 146821379199,
+  "manifest_sha256": "9f634e0992518ca4c6582f58e087c95080859a52e32dc86e9f2ff56f2606c6d6",
+  "marker": "fd62954a2a577e6d61527d8d2b4f9c59f579882a",
+  "not_reached": [
+    "remaining tower topology/bands",
+    "13 tray witnesses",
+    "target screw distance and Common",
+    "adverse arm",
+    "whole-tray delta"
+  ],
+  "observations_sha256": "98f094896b5d85e2e9cf8f88556b17e5c2d3f78c8f55c6c14ef18c6361e43f30",
+  "original_064": "failed-not-replaced",
+  "package_pins": 58,
+  "phase_statuses": {
+    "execution": {
+      "elapsed_seconds": 8.255282163619995,
+      "exit_code": 1,
+      "group_rss_bytes": 27635712,
+      "reason": null,
+      "status": "failed"
+    },
+    "inputs": {
+      "elapsed_seconds": 4.132750988006592,
+      "exit_code": 0,
+      "group_rss_bytes": 0,
+      "reason": null,
+      "status": "succeeded"
+    },
+    "install": {
+      "elapsed_seconds": 40.245134353637695,
+      "exit_code": 0,
+      "group_rss_bytes": 200601600,
+      "reason": null,
+      "status": "succeeded"
+    }
+  },
+  "pinset_sha256": "bda9eaf613af30c8547bfddedc12ee1c3cd5c39575e780c2e8c08b0d27af97a7",
+  "python": "3.11.15",
+  "quality": "PASS for retained execution evidence subject to explicit limits",
+  "registration_sha256": "7026cbb3c178d020a8f561805fe8f8beee47b20c918b70608e4025a92d26b8a5",
+  "resource_limits": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720
+  },
+  "result_index_sha256": "e4dc68908513b8695df8e42a07fd54b345ede75b1bd8a33eeaf70702af9e7b15",
+  "retained_science_bytes": 258656,
+  "rss_boundary": "Final recorded group sample, no peak claim",
+  "run": 47874186326,
+  "source": "c06113e520c1d4e2e47319874c258dc4e822e4c1",
+  "spec": "FAIL for 068 clearance and protection gates",
+  "thread_env": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "unit_order": [
+    "disjoint",
+    "contained-forward",
+    "contained-reverse",
+    "nominal"
+  ]
+}

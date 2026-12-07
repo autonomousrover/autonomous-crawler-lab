@@ -1,0 +1,411 @@
+{
+  "status": "Retrospective private diagnosis from retained records and frozen source. No native classification, test, retry or edit to 068.",
+  "run": {
+    "id": "47874186326",
+    "job_id": "146821379199",
+    "head": "fd62954a2a577e6d61527d8d2b4f9c59f579882a",
+    "source": "c06113e520c1d4e2e47319874c258dc4e822e4c1",
+    "pinset": "bda9eaf613af30c8547bfddedc12ee1c3cd5c39575e780c2e8c08b0d27af97a7",
+    "error": "ValueError: Unaccounted native axial event",
+    "unit_order": [
+      "disjoint",
+      "contained-forward",
+      "contained-reverse",
+      "nominal"
+    ],
+    "terminal": "failed",
+    "whole_nominal_result": {
+      "arm": "nominal",
+      "status": "failed",
+      "nominal_clearance_eligible": false
+    }
+  },
+  "byte_identity": {
+    "stage_files_verified_against_summary_index": 33,
+    "sha256": {
+      ".tools/native068-terminal/stage/manifest.json": "9f634e0992518ca4c6582f58e087c95080859a52e32dc86e9f2ff56f2606c6d6",
+      ".tools/native068-terminal/stage/nominal.json": "d6761b2128d25c224a4153dbbd760fc03a10ef7dd20aea3518993b6d0ba1737d",
+      ".tools/native068-terminal/stage/nominal-build-material-detail.json.gz": "a6b743ddf52bdd2d0265f9c7a71615cd905c93d406edd4bde5e606dc0495f519",
+      ".tools/native068-terminal/stage/nominal-protected-material-detail.json.gz": "0c28c4627d1e30f9df6d3bb13c1a4e6b2db176c188411684e89fbda16bdf7ec4",
+      ".tools/native068-terminal/summary/result-index.json": "e4dc68908513b8695df8e42a07fd54b345ede75b1bd8a33eeaf70702af9e7b15",
+      ".tools/native068-terminal/archive-inventory.json": "ebf6ecaf4be4b86409f9f9b45e9656e3a72acb53de38c27c9668332310519351",
+      ".tools/native068-terminal/acquisition.json": "a825e3984df5195f0e94c74c96522756b6dfa0686765ceefbadd9e6e39ead97a",
+      "configs/mechanical-r2/system-placement-056-freeze.json": "639919f1a41ae89abcbb000d000f21ed815f01c41d20ba7abfe77813c0c4e4e0",
+      "experiments/mechanical_r2_pcb8_relief_material.py": "06d63bfb0552a9973fc6be4c29d97b5665634e3e68ee64f76ca89390c387f43f",
+      "experiments/mechanical_r2_boolean.py": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b",
+      "experiments/mechanical_r2_cad.py": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d",
+      "experiments/mechanical_r2_docking.py": "21f34b772f6856ce6ff0702e3ef495ef18b2655667562578e2146d9f614a0987",
+      "research/evidence/mechanical-pcb8-relief-068/preregistration/scope.json": "6d75f9b5b70525c813dda3d42028df257212c2a0a24a8b4d98e71360681baf1c",
+      "research/evidence/mechanical-pcb8-relief-068/preregistration/pcb8-protected-witness-contract.json": "570c4e928b7a68466198a6d64cc0ae0b7673f4328407a02fe94f91ecca25c293"
+    },
+    "provider_archives": [
+      {
+        "kind": "summary",
+        "id": 16084131853,
+        "bytes": 27327,
+        "sha256": "7200f5f4b2909e4963dfddf0c76ed22c214d15349594b48687ba4bda40e884a8",
+        "members": 24
+      },
+      {
+        "kind": "stage",
+        "id": 16083547357,
+        "bytes": 270140,
+        "sha256": "d06ee73681a36b485ec5dc61dcc54b532ac6391c46615824b301e374a461bf39",
+        "members": 33
+      }
+    ]
+  },
+  "controls": {
+    "disjoint": {
+      "is_done": true,
+      "performed": true,
+      "distance_mm": 1.0,
+      "inner_solution": false,
+      "solution_count": 4
+    },
+    "contained-forward": {
+      "is_done": true,
+      "performed": true,
+      "distance_mm": 0.0,
+      "inner_solution": true,
+      "solution_count": 1
+    },
+    "contained-reverse": {
+      "is_done": true,
+      "performed": true,
+      "distance_mm": 0.0,
+      "inner_solution": true,
+      "solution_count": 1
+    }
+  },
+  "band0_completed_operations": [
+    {
+      "name": "band-0-entire-tray-intersection",
+      "completed": true,
+      "valid": true,
+      "dimension": 3,
+      "shape_counts": {
+        "TopAbs_COMPOUND": 1,
+        "TopAbs_EDGE": 48,
+        "TopAbs_FACE": 10,
+        "TopAbs_SHELL": 1,
+        "TopAbs_SOLID": 1,
+        "TopAbs_VERTEX": 96,
+        "TopAbs_WIRE": 10
+      },
+      "volume_mm3": 169.38399999999993,
+      "brep_receipt": {
+        "bytes": 11697,
+        "path": "state-3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af.brep",
+        "sha256": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af"
+      },
+      "before_equals_after": true,
+      "state_receipt": {
+        "bytes": 795,
+        "expanded_bytes": 12789,
+        "expanded_sha256": "c6997bdacbeb1aebd88779d7ec28e745dd7772bd799015b9df5f963fe8cec0ff",
+        "path": "state-c6997bdacbeb1aebd88779d7ec28e745dd7772bd799015b9df5f963fe8cec0ff.json.gz",
+        "sha256": "122c48606c900d636cee82e7fb03c43d2403174961fa53972d5d1f657c8d82c2"
+      },
+      "state_observation_stable": true,
+      "closed": true,
+      "solid_count": 1,
+      "properties": {
+        "bounds_mm": [
+          [
+            21.99999985,
+            193.24999985,
+            137.99999985
+          ],
+          [
+            30.00000015,
+            201.25000015,
+            141.10000015
+          ]
+        ],
+        "central_inertia_mm5": [
+          [
+            913.3996113520116,
+            -195.08268228394445,
+            -2.3283064365386963e-10
+          ],
+          [
+            -195.08268228394445,
+            1014.1755142812617,
+            9.313225746154785e-10
+          ],
+          [
+            -2.3283064365386963e-10,
+            9.313225746154785e-10,
+            1656.278418963775
+          ]
+        ],
+        "com_mm": [
+          25.648828696925328,
+          197.7296486090776,
+          139.54999999999995
+        ],
+        "valid": true,
+        "volume_mm3": 169.38399999999993
+      }
+    },
+    {
+      "name": "band-0-oracle",
+      "completed": true,
+      "valid": true,
+      "dimension": 3,
+      "shape_counts": {
+        "TopAbs_COMPOUND": 1,
+        "TopAbs_EDGE": 36,
+        "TopAbs_FACE": 8,
+        "TopAbs_SHELL": 1,
+        "TopAbs_SOLID": 1,
+        "TopAbs_VERTEX": 72,
+        "TopAbs_WIRE": 8
+      },
+      "volume_mm3": 169.38400000000001,
+      "brep_receipt": {
+        "bytes": 6936,
+        "path": "state-33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34.brep",
+        "sha256": "33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34"
+      },
+      "before_equals_after": true,
+      "state_receipt": {
+        "bytes": 771,
+        "expanded_bytes": 10002,
+        "expanded_sha256": "efbb7caa0242928a916d6872f9795642f54400b6284f4648f3806ce70f21e88c",
+        "path": "state-efbb7caa0242928a916d6872f9795642f54400b6284f4648f3806ce70f21e88c.json.gz",
+        "sha256": "7fc750d651df65d6152f64b7de98bd28afd53e9f3ae0f362b0e698dc5c4aae37"
+      },
+      "state_observation_stable": true,
+      "closed": true,
+      "solid_count": 1,
+      "properties": {
+        "bounds_mm": [
+          [
+            21.99999985,
+            193.24999985,
+            137.99999985
+          ],
+          [
+            30.00000015,
+            201.25000015,
+            141.10000015
+          ]
+        ],
+        "central_inertia_mm5": [
+          [
+            913.3996113557369,
+            -195.08268228417728,
+            -1.1641532182693481e-10
+          ],
+          [
+            -195.08268228417728,
+            1014.175514280796,
+            -9.313225746154785e-10
+          ],
+          [
+            -1.1641532182693481e-10,
+            -9.313225746154785e-10,
+            1656.278418966569
+          ]
+        ],
+        "com_mm": [
+          25.64882869692533,
+          197.72964860907757,
+          139.54999999999998
+        ],
+        "valid": true,
+        "volume_mm3": 169.38400000000001
+      }
+    },
+    {
+      "name": "band-0-missing-material",
+      "completed": true,
+      "valid": true,
+      "dimension": -1,
+      "shape_counts": {
+        "TopAbs_COMPOUND": 1
+      },
+      "volume_mm3": null,
+      "brep_receipt": {
+        "bytes": 171,
+        "path": "state-396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0.brep",
+        "sha256": "396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0"
+      },
+      "before_equals_after": true,
+      "state_receipt": {
+        "bytes": 351,
+        "expanded_bytes": 797,
+        "expanded_sha256": "4c4f6b11dc164bdcdd8aecf884aa8fcb0e265ecdd796bc9a16da8c57237ddba1",
+        "path": "state-4c4f6b11dc164bdcdd8aecf884aa8fcb0e265ecdd796bc9a16da8c57237ddba1.json.gz",
+        "sha256": "cdd097a1cef5d0125f29b735705ea73d1d497f229d3aaa77a2fe83b05ec763df"
+      },
+      "state_observation_stable": true,
+      "closed": false,
+      "solid_count": 0,
+      "properties": null
+    },
+    {
+      "name": "band-0-extra-material",
+      "completed": true,
+      "valid": true,
+      "dimension": -1,
+      "shape_counts": {
+        "TopAbs_COMPOUND": 1
+      },
+      "volume_mm3": null,
+      "brep_receipt": {
+        "bytes": 171,
+        "path": "state-396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0.brep",
+        "sha256": "396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0"
+      },
+      "before_equals_after": true,
+      "state_receipt": {
+        "bytes": 351,
+        "expanded_bytes": 797,
+        "expanded_sha256": "4c4f6b11dc164bdcdd8aecf884aa8fcb0e265ecdd796bc9a16da8c57237ddba1",
+        "path": "state-4c4f6b11dc164bdcdd8aecf884aa8fcb0e265ecdd796bc9a16da8c57237ddba1.json.gz",
+        "sha256": "cdd097a1cef5d0125f29b735705ea73d1d497f229d3aaa77a2fe83b05ec763df"
+      },
+      "state_observation_stable": true,
+      "closed": false,
+      "solid_count": 0,
+      "properties": null
+    }
+  ],
+  "topology_observation": {
+    "vertices_z_mm": [
+      141.0
+    ],
+    "faces_recorded": [],
+    "same_before_and_after": true,
+    "canonical_state": "c6997bdacbeb1aebd88779d7ec28e745dd7772bd799015b9df5f963fe8cec0ff"
+  },
+  "frozen_features": {
+    "tray_origin": [
+      6,
+      136.25,
+      138
+    ],
+    "base_size": [
+      114,
+      58,
+      3
+    ],
+    "U6_relative": {
+      "xyz": [
+        16,
+        57,
+        0
+      ],
+      "size": [
+        8,
+        8,
+        3
+      ],
+      "kind": "box"
+    },
+    "U7_relative": {
+      "xyz": [
+        16,
+        57,
+        3
+      ],
+      "size": [
+        8,
+        8,
+        39.5
+      ],
+      "kind": "box"
+    },
+    "C20_relative": {
+      "xyz": [
+        20.1,
+        46.19999999999999,
+        -0.09999999999999432
+      ],
+      "size": [
+        41.8,
+        13.200000000000006,
+        3.2
+      ],
+      "kind": "box"
+    },
+    "world_foot_and_tower_xy": [
+      [
+        22,
+        193.25
+      ],
+      [
+        30,
+        201.25
+      ]
+    ],
+    "base_top_and_foot_to_tower_plane": 141,
+    "tower_top": 180.5,
+    "slot_top": 141.1,
+    "clipped_foot_removed_xy": [
+      3.9,
+      2.4
+    ],
+    "full_area_mm2": 54.64,
+    "covered_tool_xy": [
+      [
+        28,
+        187.75
+      ],
+      [
+        34,
+        193.75
+      ]
+    ],
+    "base_and_foot_overlap_mm3": 12.3
+  },
+  "causal_trace": [
+    "Material profile table coalesced the unchanged L-shaped cross-section from z138 to 141.1; it did not specify the construction interface z141 as a topological inspection interval boundary.",
+    "The implemented _prism endpoint-only test rejected an observed 141.0 mm vertex. Its distances from the two selected limits are 3.0 and 0.1 mm. The code raised before it could inspect a face.",
+    "The unifying Boolean is non-destructive, with no explicit same-domain simplification in raw(). The independently constructed profile and production clip have different topology occurrence counts despite mutual empty material differences.",
+    "A side-face or edge subdivision inherited from the foot/plate-to-tower interface or introduced where the clip intersects it is consistent with the measurements. The exact first vertex XY, edge/face incidence, orientation and provenance were not observed."
+  ],
+  "gates_unreached": [
+    "remaining band0 topology and normal/area checks",
+    "other five bands and native transitions",
+    "13 tray and 1 screw bearing-material probes",
+    "target nominal distance/Common",
+    "adverse arm and whole-tray delta"
+  ],
+  "future_proposal": {
+    "application_status": "Unapplied; new planned node, independent review and explicit admission required before any execution.",
+    "changed_membership": "Keep six original material profiles. Give first profile two fixed proof intervals separated by independently sourced z141.0; seven proof intervals total. Keep the original unsplit parent material comparison.",
+    "subintervals": [
+      {
+        "z_mm": [
+          138,
+          141
+        ],
+        "area_mm2": 54.64,
+        "volume_mm3": 163.92
+      },
+      {
+        "z_mm": [
+          141,
+          141.1
+        ],
+        "area_mm2": 54.64,
+        "volume_mm3": 5.464
+      }
+    ],
+    "transition_z_mm": 141,
+    "extra_transition_expected_common_face_area_mm2": 54.64,
+    "signed_limits_unchanged": true,
+    "criteria": [
+      "Require stable named profile identifiers rather than shifting the old i-based expected-cutter selection.",
+      "Retain directed missing/extra checks, vertical/prismatic face checks, closed single solids, strict cap area and endpoint-only Z checks inside each proof interval, in both arms.",
+      "Compare actual opposing end-face sets at 141 in both directions (account for split coplanar faces); require complete shared L footprint and original core continuity.",
+      "Prospectively retain every observed vertex XYZ plus incident face identifiers/planes/normals, measured cap footprint, internal-intersection state and after snapshots before evaluating the verdict. Never infer new permitted planes from a failing run.",
+      "Discriminate seam-only from thin missing/added layer, altered same-area footprint, interior z141.05, tilted/nonaxial wall, disconnected section or partial transition. Preserve all earlier checks and separately identified later gates."
+    ]
+  },
+  "limits": "Equal volume and two valid empty whole-band material differences are local results. No qualified complete band topology/minimum, actual z141 transition bearing patch, nominal target clearance, adverse result or production outcome."
+}
