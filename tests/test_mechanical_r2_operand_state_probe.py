@@ -203,6 +203,24 @@ class OperandStateProbeTests(unittest.TestCase):
         self.assertIsNone(failed_attribution["first_differing_boundary"])
         self.assertIs(failed_attribution["eligible_final_verdict"], False)
 
+    def test_inspection_observer_change_prevents_query_attribution(self):
+        def observing_inspection(operand):
+            if isinstance(operand, Operand) and operand.pair == 1:
+                operand.flags += 1
+                operand.payload = b"changed by inspection"
+            return self.inspect_shape(operand)
+
+        self.inspect.side_effect = observing_inspection
+        self.assertEqual(subject.run(self.out), 0)
+        row = self.boundary("inspection-only")
+        self.assertEqual(row["classification"], "observer-sensitive")
+        self.assertEqual(self.read_payload(row["baseline"][1]["serialization"]), b"immutable right")
+        self.assertEqual(self.read_payload(row["endpoint"][1]["serialization"]), b"changed by inspection")
+        status = read_json(self.out / "manifest.json")
+        self.assertIs(status["observer_sensitive"], True)
+        self.assertIsNone(status["first_differing_boundary"])
+        self.assertIs(status["eligible_final_verdict"], False)
+
     def test_observer_failure_retains_available_exact_evidence_and_terminal_manifest(self):
         right_inspections = []
 
