@@ -56,6 +56,9 @@ REPLAY_MODE = "capture-replay058-064-attempt01"
 CORPUS_MODE = "native-interface064-attempt01"
 CORPUS_MODULE = "experiments.mechanical_r2_interface_corpus"
 CORPUS_INPUTS = (*PAIR_LOCAL_INPUTS, "experiments/mechanical_r2_interface_corpus.py")
+SOURCE_POSITIVE_MODE = "native-source-positive065-attempt01"
+SOURCE_POSITIVE_MODULE = "experiments.mechanical_r2_source_positive_probe"
+SOURCE_POSITIVE_INPUTS = (*CORPUS_INPUTS, "experiments/mechanical_r2_source_positive_probe.py")
 ARCHIVED_GLOBAL_DIRECTORY = "research/evidence/mechanical-source-interface-062/attempt01"
 ARCHIVED_GLOBAL_HASHES = {
     f"{ARCHIVED_GLOBAL_DIRECTORY}/persistent-jacket.json":
@@ -95,7 +98,8 @@ class HostedDispatch(unittest.TestCase):
                                                  SOURCE_MODE: "ubuntu-24.04",
                                                  PAIR_LOCAL_MODE: "ubuntu-24.04",
                                                  CORPUS_MODE: "ubuntu-24.04",
-                                                 REPLAY_MODE: "ubuntu-22.04"})
+                                                 REPLAY_MODE: "ubuntu-22.04",
+                                                 SOURCE_POSITIVE_MODE: "ubuntu-24.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         prefix = "refs/heads/dispatch/mechanical-r2/"
         self.assertIn(
@@ -323,6 +327,14 @@ class HostedDispatch(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dispatch.request_mode(invalid_env, invalid_event)
 
+    def test_source_positive_mode_preserves_existing_routes_and_requires_first_push(self):
+        self.assertEqual(dispatch.MODES[:9], (
+            "interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE,
+            OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE,
+        ))
+        self.assert_mode_first_push_and_selector(SOURCE_POSITIVE_MODE, 9)
+        self.assertEqual(dispatch.RUNNER_IMAGES[SOURCE_POSITIVE_MODE], "ubuntu-24.04")
+
     def test_manual_dispatch_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "newly created exact push"):
             dispatch.request_mode({**self.env, "GITHUB_EVENT_NAME": "workflow_dispatch"}, self.event)
@@ -429,6 +441,10 @@ class HostedDispatch(unittest.TestCase):
 
     def test_corpus_hydration_preserves_frozen_and_ten_current_inputs_without_archived_query(self):
         self.assert_frozen_and_current_hydration(CORPUS_MODE, CORPUS_INPUTS)
+
+    def test_source_positive_hydration_requires_eleven_current_and_thirty_frozen_inputs(self):
+        self.assertEqual(len(SOURCE_POSITIVE_INPUTS), 11)
+        self.assert_frozen_and_current_hydration(SOURCE_POSITIVE_MODE, SOURCE_POSITIVE_INPUTS)
 
     def assert_frozen_and_current_hydration(self, mode, inputs, archived=None,
                                             *, tamper_archive=False):
@@ -591,6 +607,9 @@ class HostedDispatch(unittest.TestCase):
     def test_corpus_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
         self.assert_native_dispatch(CORPUS_MODE, "run-interface-corpus-native")
 
+    def test_source_positive_dispatch_guards_three_phases_for_one_case_action(self):
+        self.assert_native_dispatch(SOURCE_POSITIVE_MODE, "run-source-positive-native")
+
     def assert_native_dispatch(self, mode, action):
         self.assertIn(mode, dispatch.MODES, "Missing native execution mode")
         ref = f"refs/heads/dispatch/mechanical-r2/{mode}"
@@ -718,6 +737,12 @@ class HostedDispatch(unittest.TestCase):
                          "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
         self.assertEqual(policy.read_bytes(),
                          (dispatch.CONFIG / f"{PAIR_LOCAL_MODE}-policy.json").read_bytes())
+
+    def test_source_positive_policy_is_byte_identical_to_corpus_policy(self):
+        policy = dispatch.CONFIG / f"{SOURCE_POSITIVE_MODE}-policy.json"
+        self.assertTrue(policy.is_file(), "Missing stage 065 policy")
+        self.assertEqual(policy.read_bytes(),
+                         (dispatch.CONFIG / f"{CORPUS_MODE}-policy.json").read_bytes())
 
     def test_owned_execution_keeps_default_shared_dispatch_and_create_only_receipts(self):
         policy = dispatch.CONFIG / f"{OWNED_MODE}-policy.json"
@@ -1120,6 +1145,10 @@ print(Path(os.environ["IDENTITY"]).read_text())
     def test_native_corpus_module_uses_verified_venv_and_scoped_loader(self):
         self.assertEqual(getattr(dispatch, "CORPUS_MODULE", None), CORPUS_MODULE)
         self.assert_native_module_uses_verified_loader(CORPUS_MODULE)
+
+    def test_native_source_positive_module_uses_verified_venv_and_scoped_loader(self):
+        self.assertEqual(getattr(dispatch, "SOURCE_POSITIVE_MODULE", None), SOURCE_POSITIVE_MODULE)
+        self.assert_native_module_uses_verified_loader(SOURCE_POSITIVE_MODULE)
 
     def assert_native_module_uses_verified_loader(self, module):
         with tempfile.TemporaryDirectory() as directory:
