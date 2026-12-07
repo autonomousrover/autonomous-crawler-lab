@@ -420,7 +420,7 @@ class CollectorContract(unittest.TestCase):
                         for name in (CLIP, ORACLE)}
         self.native = Mock()
         self.native.owns_occurrence.return_value = True
-        self.native.decode.side_effect = lambda raw: raw.decode()
+        self.native.decode.side_effect = {CLIP.encode(): CLIP, ORACLE.encode(): ORACLE}.__getitem__
         self.native.snapshot.side_effect = lambda name: (body_state(name), name.encode())
         self.native.census.side_effect = lambda name: {
             "synthetic_fixture": True, "name": name, "vertices_xyz_mm": [[22., 193.25, 141.]],
@@ -493,7 +493,7 @@ class CollectorContract(unittest.TestCase):
 
     def test_complete_synthetic_path_requires_all_controls_and_actual_caps(self):
         self.successful_geometry()
-        self.assertEqual(subject.run(self.out), 0)
+        self.assertEqual(subject.run(self.out), 0, self.terminal())
         terminal = self.terminal()
         self.assertEqual(terminal["status"], "diagnostic-completed")
         self.assertTrue(terminal["continuity_qualified"])

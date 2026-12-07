@@ -5,6 +5,7 @@ from copy import deepcopy
 import gzip
 import hashlib
 from importlib import import_module, metadata
+from importlib.util import find_spec
 import io
 from itertools import combinations
 import json
@@ -231,7 +232,22 @@ def verify_runtime():
 
 
 def load_native():
-    return import_module(MODULE)
+    package = MODULE.partition(".")[0]
+    expected_package = ROOT / package
+    expected = ROOT / (MODULE.replace(".", "/") + ".py")
+    namespace = find_spec(package)
+    require(namespace is not None and namespace.name == package and namespace.origin is None
+            and tuple(namespace.submodule_search_locations or ()) == (str(expected_package),),
+            "Unverified native helper namespace")
+    spec = find_spec(MODULE)
+    require(spec is not None and spec.name == MODULE and spec.origin == str(expected)
+            and spec.submodule_search_locations is None and spec.loader is not None
+            and expected.resolve() == expected, "Unverified native helper spec origin")
+    adapter = import_module(MODULE)
+    require(adapter.__name__ == MODULE and adapter.__file__ == str(expected)
+            and adapter.__spec__ is not None and adapter.__spec__.origin == str(expected),
+            "Loaded native helper differs from verified origin")
+    return adapter
 
 
 def check_deadline():
@@ -347,12 +363,38 @@ def strict_properties(old, new):
         return False
 
 
+def consistent_orientation(state):
+    placement = state.get("placement")
+    if not isinstance(placement, dict):
+        return False
+    native = placement.get("orientation")
+    normalized = state.get("orientation", native)
+    return (isinstance(native, str) and isinstance(normalized, str)
+            and native.rsplit(".", 1)[-1] == normalized.rsplit(".", 1)[-1])
+
+
+def observation_valid(state):
+    return (isinstance(state, dict) and state.get("observation_stable") is True
+            and state.get("error") is None)
+
+
+def valid_endpoint(endpoint):
+    return (isinstance(endpoint, dict) and observation_valid(endpoint.get("state"))
+            and isinstance(endpoint.get("brep"), bytes) and bool(endpoint["brep"])
+            and endpoint.get("error") is None
+            and ("valid" not in endpoint["state"] or endpoint["state"]["valid"] is True))
+
+
 def compare_readback(archived_state, observed_state, input_bytes, output_bytes):
     fields = ("root_type", "placement", "free", "valid", "closed",
               "solid_count", "shells_closed", "shape_counts", "flags")
     props = strict_properties(archived_state, observed_state)
     changed = [key for key in fields if key not in archived_state or key not in observed_state
                or archived_state[key] != observed_state[key]]
+    if not all(consistent_orientation(row) for row in (archived_state, observed_state)):
+        changed.append("orientation")
+    if not observation_valid(observed_state):
+        changed.append("observation_status")
     if input_bytes != output_bytes or not input_bytes:
         changed.append("serialized_bytes")
     root = (archived_state.get("root_type") == "TopAbs_COMPOUND"
@@ -370,6 +412,8 @@ def area_close(actual, expected):
 def raw_result(row):
     return (isinstance(row, dict) and row.get("completed") is True and row.get("valid") is True
             and isinstance(row.get("brep"), bytes) and bool(row["brep"])
+            and row.get("error") is None
+            and ("state" not in row or observation_valid(row["state"]))
             and ("fingerprint" not in row or row["fingerprint"] == sha(row["brep"])))
 
 
@@ -458,6 +502,7 @@ def face_query(adapter, retain, id_, method, source, targets):
     try:
         for face in faces:
             before.append(take_snapshot(adapter, face["handle"]))
+        require(all(map(valid_endpoint, before)), "Invalid starting native face snapshot")
         if method == "cut":
             row = adapter.cut_faces(source["handle"], tuple(x["handle"] for x in targets))
         else:
@@ -471,7 +516,7 @@ def face_query(adapter, retain, id_, method, source, targets):
         error = f"{type(exc).__name__}: {exc}"
     retain({"id": id_, "method": method, "args": [f["id"] for f in faces],
             "before": before, "after": after, "result": row, "error": error})
-    return row if error is None and before == after else None
+    return row if error is None and before == after and all(map(valid_endpoint, after)) else None
 
 
 def observe_cap_sets(label, sets, adapter, retain):
@@ -529,11 +574,11 @@ def support(row):
     return matches[0]
 
 
-def validate_census(census, interval, role, *, seam=False, state=None):
+def validate_census(census, interval, role, *, seam=False, state=None, qualify_seam=True):
     require(census["owner"] == role and not census.get("errors"), "Incomplete owner census")
     if "before" in census or "after" in census:
-        require(census.get("before") and census["before"] == census.get("after"),
-                "Census changed its restored operand")
+        require(valid_endpoint(census.get("before")) and valid_endpoint(census.get("after"))
+                and census["before"] == census["after"], "Census has invalid or changed endpoint state")
     vertices, edges, faces = (census[k] for k in ("vertices", "edges", "faces"))
     require(vertices and edges and faces, "Incomplete native occurrence census")
     lo, hi = interval
@@ -591,7 +636,7 @@ def validate_census(census, interval, role, *, seam=False, state=None):
             require(seam and abs(xyz[2] - 141.) <= EPS, "Unexpected native axial event")
             internal.add(k)
     matched = set()
-    if seam:
+    if seam and qualify_seam:
         for key, group in uses.items():
             edge = edges[key]
             a, b = edge["endpoints"]
@@ -680,6 +725,7 @@ def validate_body_geometry(bundle, parents, native, restored, source_states, eve
                 and ticket["owner"] == owner_name and ticket["source"] == source_roles[role]
                 and tuple(ticket["interval"]) == ticket_intervals(role)
                 and isinstance(ticket["brep"], bytes) and sha(ticket["brep"]) == ticket["brep_sha256"]
+                and valid_endpoint(before)
                 and take_snapshot(native, handle) == before, "Invalid native owner or body ticket")
         if role in ("P", "O"):
             name = source_roles[role]
@@ -699,7 +745,8 @@ def validate_body_geometry(bundle, parents, native, restored, source_states, eve
         require((row["id"], row["method"], tuple(row["args"])) == expected and not row.get("error"),
                 "Body operation roster or argument order disagrees")
         before = [{"state": tickets[k]["state"], "brep": tickets[k]["brep"]} for k in args]
-        require(row["before"] == row["after"] == before, "Body operation changed an endpoint")
+        require(row["before"] == row["after"] == before and all(map(valid_endpoint, row["before"])),
+                "Body operation has invalid or changed endpoint state")
         raw = row["result"]
         require(raw_result(raw) and raw.get("fingerprint") == sha(raw["brep"]),
                 f"Invalid native body result: {id_}")
@@ -724,7 +771,7 @@ def validate_body_geometry(bundle, parents, native, restored, source_states, eve
         if "before" in census:
             require(census["before"] == before, "Body census belongs to another native operand")
         for row in census["faces"]:
-            require(native.owns_occurrence(tickets[role]["handle"], row["handle"]) is not False,
+            require(native.owns_occurrence(tickets[role]["handle"], row["handle"]) is True,
                     "Face ticket does not resolve to its actual native owner")
         for side, rows in validate_census(census, ticket_intervals(role), role, seam=role == "P",
                                           state=tickets[role]["state"]).items():
@@ -772,7 +819,7 @@ def run(out):
         manifest["runtime"] = verify_runtime()
         check_deadline()
         adapter = load_native()
-        restored, observed, parents, proof = {}, {}, {}, {}
+        restored, observed, parents, proof, census_states = {}, {}, {}, {}, {}
         for name in (CLIP, ORACLE):
             raw = records[name]["brep"]
             store.retain_bytes(f"{name}-original.brep", raw)
@@ -784,15 +831,29 @@ def run(out):
                                            raw, baseline["brep"])
             store.retain_report(f"{name}-readback.json.gz", evidence_value(
                 {"proof": proof[name], "readback": baseline}, store), case=name)
-            census = parents[name] = adapter.census(handle)
-            store.retain_report(f"{name}-census.json.gz", evidence_value(census, store), case=name)
-            require(take_snapshot(adapter, handle) == baseline, "Parent census changed its restored operand")
+            if valid_endpoint(baseline):
+                census = parents[name] = adapter.census(handle)
+                store.retain_report(f"{name}-census.json.gz", evidence_value(census, store), case=name)
+                after = census_states[name] = take_snapshot(adapter, handle)
+                if after != baseline or not valid_endpoint(after):
+                    store.retain_report(f"{name}-post-census.json.gz",
+                                        evidence_value(after, store), case=name)
             check_deadline()
         manifest["readback"] = proof
         require(all(row["historically_comparable"] for row in proof.values()),
                 "Archived comparison is inconclusive")
-        manifest["classification"] = classify_censuses(parents)
-        manifest["historical_interpretation"] = "retained-support-subdivision"
+        for name, role in ((CLIP, "P"), (ORACLE, "O")):
+            baseline, census = observed[name], parents[name]
+            require(census_states[name] == baseline and valid_endpoint(census_states[name]),
+                    "Parent census has invalid or changed restored operand")
+            if "before" in census:
+                require(census["before"] == baseline, "Parent census does not bind to restored operand")
+            validate_census(census, WHOLE, role, seam=name == CLIP, state=baseline["state"],
+                            qualify_seam=False)
+            for face in census["faces"]:
+                require(adapter.owns_occurrence(restored[name], face["handle"]) is True,
+                        "Parent face lacks verified native ownership")
+        classification = classify_censuses(parents)
         events = []
         receipts = manifest["body_operations"]
 
@@ -823,7 +884,8 @@ def run(out):
         manifest["transition"] = observe_cap_sets("actual", transition, adapter, keep_actual)
         require(manifest["transition"]["sets_equal_and_disjoint"], "Actual cap coverage is unqualified")
         check_deadline()
-        manifest.update(status="diagnostic-completed", continuity_qualified=True)
+        manifest.update(status="diagnostic-completed", continuity_qualified=True,
+                        classification=classification, historical_interpretation="retained-support-subdivision")
     except Exception as exc:
         manifest["error"] = f"{type(exc).__name__}: {exc}"
         if getattr(exc, "evidence", None) is not None:

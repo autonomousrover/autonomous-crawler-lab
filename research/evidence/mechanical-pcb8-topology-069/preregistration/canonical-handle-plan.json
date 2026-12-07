@@ -1,0 +1,14 @@
+{
+  "prior_test_sha256": "96d1274bce9ed6959e61d0649139b1563757d9adcbfa01b3f918a31ddb301adc",
+  "test_sha256": "b3fd6bf15152bb02d97eac4f905219fc427811d05d7c461893e93e1d45a15060",
+  "methods": 30,
+  "source_of_failure": {
+    "run": 47891777199,
+    "positive_complete_failure": true,
+    "terminal_error_unobserved": true
+  },
+  "static_root_cause": "raw.decode() yields equal-valued distinct string from independent canonical P/O ticket handles; native.is_same is unconfigured Mock. Production intentionally requires same object or literalTrue native IsSame, so fixture must return its canonical handles. No production equality relaxation.",
+  "change": "Canonical bytes-to-handle map for synthetic decode; add manifest assertion diagnostic, unchanged assertion behavior.",
+  "executed": "No local imports/tests/native; AST3.11 only",
+  "next": "Independent fixture+main review, then guardedhosted softwareverification."
+}
