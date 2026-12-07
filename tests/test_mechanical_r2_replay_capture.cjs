@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
+const {spawnSync} = require('node:child_process');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const os = require('node:os');
@@ -311,4 +312,57 @@ test('063 checks mobile filter/reset and rejects horizontal overflow without a s
     assert.equal(seen.contexts.every(x => x.closed), true);
     assert.equal(seen.browserClosed, 1);
   });
+});
+
+
+test('the real capture CLI loads only the admitted playwright-core package', async () => {
+  const directory = await fsp.mkdtemp(path.join(os.tmpdir(), 'replay-cli-contract-'));
+  try {
+    const packageRoot = path.join(directory, 'node_modules', 'playwright-core');
+    await fsp.mkdir(packageRoot, {recursive: true});
+    await fsp.writeFile(path.join(packageRoot, 'package.json'), JSON.stringify({
+      name: 'playwright-core', version: '1.65.2', main: 'index.cjs',
+    }));
+    const sentinel = 'Pinned playwright-core launch sentinel';
+    await fsp.writeFile(path.join(packageRoot, 'index.cjs'),
+      'exports.chromium={launch:async()=>{throw Error(' + JSON.stringify(sentinel) + ');}};');
+    const preload = path.join(directory, 'pinned-loader.cjs');
+    await fsp.writeFile(preload, `
+const Module = require('node:module');
+const load = Module._load;
+Module._load = function(request, ...args) {
+  if (request === 'playwright' || request.startsWith('playwright/')) {
+    throw Object.assign(Error('Unadmitted playwright package'), {code: 'MODULE_NOT_FOUND'});
+  }
+  if (request === 'playwright-core' || request === 'playwright-core/package.json') {
+    return load.call(this, require('node:path').join(__dirname, 'node_modules', 'playwright-core',
+      request.endsWith('package.json') ? 'package.json' : 'index.cjs'), ...args);
+  }
+  return load.call(this, request, ...args);
+};
+`);
+    const manifestPath = path.join(directory, 'replay-plan.json');
+    const output = path.join(directory, 'fresh-audit');
+    await fsp.writeFile(manifestPath, JSON.stringify({
+      desktop_viewport: desktop, mobile_overflow_only: {stage_suffix: '063', ...mobile},
+      replays: [fixtureReplay('058').spec],
+    }));
+    const result = spawnSync(process.execPath, ['--require', preload, driverPath, origin,
+      output, '/reviewed/chromium', manifestPath, sourceCommit], {
+      cwd: directory, env: {...process.env, NODE_PATH: path.join(directory, 'node_modules'), NODE_OPTIONS: ''},
+      encoding: 'utf8', timeout: 5000,
+    });
+    assert.ifError(result.error);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, new RegExp(sentinel));
+    assert.doesNotMatch(result.stderr, /MODULE_NOT_FOUND|Unadmitted playwright package/);
+    const audit = JSON.parse(await fsp.readFile(path.join(output, 'capture-audit.json')));
+    assert.equal(audit.status, 'failed');
+    assert.equal(audit.tools.playwright, '1.65.2');
+    assert.match(audit.error, new RegExp(sentinel));
+    assert.deepEqual(audit.captures, []);
+    assert.deepEqual(await fsp.readdir(output), ['capture-audit.json']);
+  } finally {
+    await fsp.rm(directory, {recursive: true, force: true});
+  }
 });
