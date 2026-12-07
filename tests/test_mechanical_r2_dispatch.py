@@ -52,6 +52,9 @@ SOURCE_INPUTS = (*OWNED_INPUTS, "experiments/mechanical_r2_source_probe.py")
 PAIR_LOCAL_MODE = "native-pair-local063-attempt01"
 PAIR_LOCAL_MODULE = "experiments.mechanical_r2_pair_local_probe"
 PAIR_LOCAL_INPUTS = (*SOURCE_INPUTS, "experiments/mechanical_r2_pair_local_probe.py")
+CORPUS_MODE = "native-interface064-attempt01"
+CORPUS_MODULE = "experiments.mechanical_r2_interface_corpus"
+CORPUS_INPUTS = (*PAIR_LOCAL_INPUTS, "experiments/mechanical_r2_interface_corpus.py")
 ARCHIVED_GLOBAL_DIRECTORY = "research/evidence/mechanical-source-interface-062/attempt01"
 ARCHIVED_GLOBAL_HASHES = {
     f"{ARCHIVED_GLOBAL_DIRECTORY}/persistent-jacket.json":
@@ -89,7 +92,8 @@ class HostedDispatch(unittest.TestCase):
                                                  STATE_MODE: "ubuntu-24.04",
                                                  OWNED_MODE: "ubuntu-24.04",
                                                  SOURCE_MODE: "ubuntu-24.04",
-                                                 PAIR_LOCAL_MODE: "ubuntu-24.04"})
+                                                 PAIR_LOCAL_MODE: "ubuntu-24.04",
+                                                 CORPUS_MODE: "ubuntu-24.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
         self.assertIn("configs/dispatch/capture056-attempt06-request.json", workflow)
@@ -132,6 +136,9 @@ class HostedDispatch(unittest.TestCase):
 
     def test_pair_local_mode_binds_exact_first_creation_push_and_workflow_selector(self):
         self.assert_mode_first_push_and_selector(PAIR_LOCAL_MODE, 6)
+
+    def test_corpus_mode_binds_exact_first_creation_push_and_workflow_selector(self):
+        self.assert_mode_first_push_and_selector(CORPUS_MODE, 7)
 
     def assert_mode_first_push_and_selector(self, mode, index):
         self.assertIn(mode, dispatch.MODES, "Missing hosted native mode")
@@ -256,6 +263,9 @@ class HostedDispatch(unittest.TestCase):
     def test_pair_local_hydration_rejects_modified_archived_global_result(self):
         self.assert_frozen_and_current_hydration(PAIR_LOCAL_MODE, PAIR_LOCAL_INPUTS,
                                                 ARCHIVED_GLOBAL_HASHES, tamper_archive=True)
+
+    def test_corpus_hydration_preserves_frozen_and_ten_current_inputs_without_archived_query(self):
+        self.assert_frozen_and_current_hydration(CORPUS_MODE, CORPUS_INPUTS)
 
     def assert_frozen_and_current_hydration(self, mode, inputs, archived=None,
                                             *, tamper_archive=False):
@@ -415,6 +425,9 @@ class HostedDispatch(unittest.TestCase):
     def test_pair_local_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
         self.assert_native_dispatch(PAIR_LOCAL_MODE, "run-pair-local-native")
 
+    def test_corpus_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
+        self.assert_native_dispatch(CORPUS_MODE, "run-interface-corpus-native")
+
     def assert_native_dispatch(self, mode, action):
         self.assertIn(mode, dispatch.MODES, "Missing native execution mode")
         ref = f"refs/heads/dispatch/mechanical-r2/{mode}"
@@ -438,7 +451,7 @@ class HostedDispatch(unittest.TestCase):
                 observed.append((phase, command[3:]))
                 if phase == "execution":
                     output.mkdir()
-                    if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE):
+                    if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE):
                         (output / "over-budget.json").write_bytes(
                             b" " * (dispatch.DIAGNOSTIC_FILE_BYTES + 1))
                     (output / "manifest.json").write_text(
@@ -469,7 +482,7 @@ class HostedDispatch(unittest.TestCase):
             self.assertEqual(index["files"][0]["summary_path"], "diagnostics/manifest.json")
             self.assertEqual((evidence / "summary/diagnostics/manifest.json").read_bytes(),
                              (output / "manifest.json").read_bytes())
-            if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE):
+            if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE):
                 self.assertFalse((evidence / "summary/diagnostics/over-budget.json").exists())
                 self.assertEqual(index["diagnostics"]["omissions"],
                                  [{"path": "over-budget.json", "reason": "file-limit"}])
@@ -534,6 +547,14 @@ class HostedDispatch(unittest.TestCase):
                          "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
         self.assertEqual(policy.read_bytes(),
                          (dispatch.CONFIG / f"{SOURCE_MODE}-policy.json").read_bytes())
+
+    def test_corpus_policy_is_byte_identical_to_existing_native_policy(self):
+        policy = dispatch.CONFIG / f"{CORPUS_MODE}-policy.json"
+        self.assertTrue(policy.is_file(), "Missing stage 064 policy")
+        self.assertEqual(hashlib.sha256(policy.read_bytes()).hexdigest(),
+                         "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
+        self.assertEqual(policy.read_bytes(),
+                         (dispatch.CONFIG / f"{PAIR_LOCAL_MODE}-policy.json").read_bytes())
 
     def test_owned_execution_keeps_default_shared_dispatch_and_create_only_receipts(self):
         policy = dispatch.CONFIG / f"{OWNED_MODE}-policy.json"
@@ -932,6 +953,10 @@ print(Path(os.environ["IDENTITY"]).read_text())
     def test_native_pair_local_module_uses_verified_venv_and_scoped_loader(self):
         self.assertEqual(getattr(dispatch, "PAIR_LOCAL_MODULE", None), PAIR_LOCAL_MODULE)
         self.assert_native_module_uses_verified_loader(PAIR_LOCAL_MODULE)
+
+    def test_native_corpus_module_uses_verified_venv_and_scoped_loader(self):
+        self.assertEqual(getattr(dispatch, "CORPUS_MODULE", None), CORPUS_MODULE)
+        self.assert_native_module_uses_verified_loader(CORPUS_MODULE)
 
     def assert_native_module_uses_verified_loader(self, module):
         with tempfile.TemporaryDirectory() as directory:

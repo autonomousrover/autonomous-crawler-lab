@@ -67,7 +67,14 @@ def native_placement_verified(proof, datum):
 def construct_source_pair(design, first, second):
     keys = first, second
     if keys == JACKET:
-        return source.construct_source_pair(design, first, second)
+        pair, setup = source.construct_source_pair(design, first, second)
+        for receipt in setup:
+            match = pair_local.compare_properties(
+                receipt["owner_properties"], receipt["frozen_owner_properties"])
+            receipt["owner_property_comparison"] = match
+            receipt["owner_matches_frozen"] = (
+                receipt["owner_matches_frozen"] and match["strict_edge"] and match["inertia_matches"])
+        return pair, setup
 
     setup = source.owned.PairSetup()
     if keys == PCB8:
