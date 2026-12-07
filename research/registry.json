@@ -56352,10 +56352,10 @@
       "status": "running",
       "evidence_kind": "simulation",
       "created_at": "2026-12-07T12:07:58.778903+00:00",
-      "updated_at": "2026-12-07T13:06:28.651230+00:00",
+      "updated_at": "2026-12-07T13:16:12.556481+00:00",
       "question": "Does the exact frozen PCB8 source pair preserve a valid above-threshold overlap and strict original/local state under one verified common translation, without replacing the failed064 direct-free analytic gate?",
-      "outcome": "Native065 positive-preservation passed and independent audit is retained. Separate capture01 failed before resource phases because its complete empty workflow-history listing lacked the current run; zero images. The native result is unaffected. Record completion awaits an actual screenshot.",
-      "next_steps": "All six focused history proof failures were reproduced in47826184872 and originalZIPretained. Corrected list/SHA/deadline/observation handling awaits independent final review and full hostedGREEN. Freeze before sole new02capture; native065 and failedcapture01 must not rerun.",
+      "outcome": "Native065 positive-preservation passed and independent audit is retained. Capture01 stopped on an empty history listing; capture02 stopped on HTTP403 before resource admission/browser. Both emitted zero images. Native result unchanged; record completion waits for an actual screenshot.",
+      "next_steps": "Preserve failed captures01/02 and investigate denied read-only workflow-history access without repeating requests or changing resource limits. Continue independent manufacturing/tray corrections; separately reviewed source freeze precedes any future capture. Native065mustnotrerun.",
       "notebook": "research/notebooks/mechanical-source-positive-065.md",
       "software": [
         {
@@ -56723,6 +56723,61 @@
           "path": "research/evidence/mechanical-source-positive-065/capture-preparation/visibility-02/proof-correction.json",
           "sha256": "07e966ee791bf612e36fe7fb48239b5b2922073a2a949b8d60953ef0698f19f6",
           "description": "Focused original history-proof RED and narrow correction; no new screenshot/native execution"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/provider-summary.zip",
+          "sha256": "8c9936b1e4608b33be984dd44dcc363c158b1ac0ac19150a613e761dd6eb51f1",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/host-context.json",
+          "sha256": "5a1d65a17dfebcf125dee3c08d6f78aeba8e7c5da9f291ec7336dd02af3e37bd",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/result-index.json",
+          "sha256": "c208c34d91fa316d0cd3cf8767c0fefd4a8a1ea21f16e0c9a2febab4aa7fd4e1",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/workflow-history.json",
+          "sha256": "9c80e111497e293be8f612a184525dea5ddc06cec43814fc924c19bf17d223e5",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/acquisition.json",
+          "sha256": "9147d55f86959f85e3611334337faa5d355bef24b8fd7860e5e956e3a22d4b66",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/dispatch-receipt.json",
+          "sha256": "fef61101b583b11cadc496fd86798c6a99210a612b0a076147a2833f8dbd407a",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/source-registration.json",
+          "sha256": "cbba53bbc56f0b7d349fdda12a33a91c08cbb8689d84205e55a419af35bdffca",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/full-software-green-provider.zip",
+          "sha256": "8ed784326ca0c6a344039ce222b18573c4b8c5cdc950e0bb6c0d26f4662aa91c",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/provenance.json",
+          "sha256": "0ac6792364eb25c2f24a0e8e4798fb41d4404e5314385cfa8dcbb75d7dd3bdeb",
+          "description": "Original capture02 HTTP403 startup failure; no admission/browser/native execution or image"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/failure-analysis.md",
+          "sha256": "6ec6049918a4a1aaac9e4d3aa36c9cd5c92e3b588e0ac6cf04f89f8f8f42bfe3",
+          "description": "Independent HTTP403 startup failure analysis; no cause or new authorization inferred"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-attempt02/failure-analysis.json",
+          "sha256": "0f9ee03fc9ff767927b2ade312c8962fa17cefac301ae4e31b9bded4ebe22521",
+          "description": "Independent HTTP403 startup failure analysis; no cause or new authorization inferred"
         }
       ],
       "visuals": [
@@ -56736,6 +56791,72 @@
             "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-query-ready.json",
             "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-common.brep"
           ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-finish-corrections-066",
+      "title": "GNSS finish audit and PCB8 corner relief",
+      "stage": "design",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-07T13:22:26.668037+00:00",
+      "updated_at": "2026-12-07T13:22:26.668037+00:00",
+      "question": "Can independent finish/stock checks and one successor tray relief correct the two bounded contracts without changing original source or claiming native/physical fit?",
+      "outcome": "Planned only; production changes and native066 remain unexecuted. Software tests precede implementation.",
+      "next_steps": "Observe guarded hosted RED for both pure test contracts; assign disjoint file owners, then review/fullGREEN before any separately frozen native request.",
+      "notebook": "research/notebooks/mechanical-finish-corrections-066.md",
+      "software": [],
+      "parts": [],
+      "metadata_notes": "Bounded hand registration under local heavy admission denial; Git history is authoritative, no CLI event is claimed. Stock, parts/manuals and approved GEA352S60X6GT3500mAh standard2S pack unchanged; no purchase/charging. Proposed evidence association capability-mobility pending Docs sync; no hierarchy copy or acceptance change. Pure software/descriptor preparation is not native clearance or physical fit.",
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "1be7df80d9475b5526da238199ec087be268f32c",
+          "path": "experiments/mechanical_r2_material_plan.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "1be7df80d9475b5526da238199ec087be268f32c",
+          "path": "experiments/mechanical_r2_docking.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "1be7df80d9475b5526da238199ec087be268f32c",
+          "path": "research/sources/mechanical-r2-materials-2026-12-05/materials.json"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/evidence/mechanical-finish-corrections-066/preregistration/pcb8-test-contract.md",
+          "sha256": "e8f2b6a758d0bea44e2a73efd64236a77e97ddaf0bf0626301bc38b78d3e8a81",
+          "description": "Planned bounded correction contract; no066execution result"
+        },
+        {
+          "path": "research/evidence/mechanical-finish-corrections-066/preregistration/gnss-test-contract.md",
+          "sha256": "b8e55190281ed024e95b151e5f9cd58f2071f7aea2701e63c2f53a38a82ecfeb",
+          "description": "Planned bounded correction contract; no066execution result"
+        },
+        {
+          "path": "research/evidence/mechanical-finish-corrections-066/preregistration/gnss-finish-test.patch",
+          "sha256": "ad0c1351906021f8236df81b215cc640d4bd6d69fdba2278190fb6d76101d01b",
+          "description": "Planned bounded correction contract; no066execution result"
+        },
+        {
+          "path": "research/evidence/mechanical-finish-corrections-066/preregistration/pcb8-relief-test.patch",
+          "sha256": "cb5f8e9af4abf358ca22de0759e10ad6a7952288e12f42ca70cc1cfa8c635b9c",
+          "description": "Planned bounded correction contract; no066execution result"
+        },
+        {
+          "path": "research/evidence/mechanical-finish-corrections-066/preregistration/implementation-plan.md",
+          "sha256": "08a6bb59efc447d413db39f224eb48bef5c561bfad11b7d1b30ebd65a0ffe3b5",
+          "description": "Planned bounded correction contract; no066execution result"
+        }
+      ],
+      "links": [
+        {
+          "label": "Manufacturer-associated donor assembly manual; exact physical revision unverified",
+          "url": "https://drive.google.com/file/d/1JAdic4eCIFJRQ-XWygVB1BTW4FHep1Cx/view"
         }
       ]
     }
@@ -57646,6 +57767,24 @@
       "to": "mechanical-source-positive-065",
       "relation": "informs",
       "rationale": "The frozen nominal PCB8 collision supplies exact original geometry, order and positive volume for preservation."
+    },
+    {
+      "from": "mechanical-checkpointed-system-056",
+      "to": "mechanical-finish-corrections-066",
+      "relation": "informs",
+      "rationale": "Original failed manufacturing/PCB8geometry identifies the two correction targets"
+    },
+    {
+      "from": "mechanical-interface-corrections-057",
+      "to": "mechanical-finish-corrections-066",
+      "relation": "informs",
+      "rationale": "Earlier reviewed correction plan defines unchanged thresholds and outstanding gates"
+    },
+    {
+      "from": "mechanical-source-positive-065",
+      "to": "mechanical-finish-corrections-066",
+      "relation": "informs",
+      "rationale": "Original exact-source PCB8 positive is the preserved comparator; no rerun"
     }
   ]
 }
