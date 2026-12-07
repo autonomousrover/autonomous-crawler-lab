@@ -1,0 +1,91 @@
+{
+  "id": "mechanical-pcb8-relief-068",
+  "observed_at": "2026-12-07T17:07:27.079498+00:00",
+  "run": 47874186326,
+  "job": 146821379199,
+  "source": "c06113e520c1d4e2e47319874c258dc4e822e4c1",
+  "marker": "fd62954a2a577e6d61527d8d2b4f9c59f579882a",
+  "status": "failed native execution; capture and publication pending",
+  "error": "ValueError: Unaccounted native axial event",
+  "controls": {
+    "disjoint": {
+      "distance_mm": 1.0,
+      "inner_solution": false
+    },
+    "contained-forward": {
+      "distance_mm": 0.0,
+      "inner_solution": true
+    },
+    "contained-reverse": {
+      "distance_mm": 0.0,
+      "inner_solution": true
+    }
+  },
+  "first_band": {
+    "z_interval_mm": [
+      138,
+      141.1
+    ],
+    "observed_internal_vertex_z_mm": [
+      141.0
+    ],
+    "actual_intersection_volume_mm3": 169.38399999999993,
+    "oracle_volume_mm3": 169.38400000000001,
+    "directed_missing": {
+      "valid": true,
+      "dimension": -1,
+      "volume_mm3": null
+    },
+    "directed_extra": {
+      "valid": true,
+      "dimension": -1,
+      "volume_mm3": null
+    },
+    "scope": "Partial band-0 set comparison only. Complete topology guard did not pass."
+  },
+  "not_reached": [
+    "remaining tower topology/bands",
+    "13 tray witnesses",
+    "target screw distance and Common",
+    "adverse arm",
+    "whole-tray delta"
+  ],
+  "runtime": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "OCP": "8.0.1.1.0",
+    "package_count": 58,
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "resources": {
+    "elapsed_seconds": 8.255282163619995,
+    "endpoint_group_rss_bytes": 27635712,
+    "rss_boundary": "Endpoint sample only; not peak",
+    "terminal_status": "failed",
+    "reason": null,
+    "independent_cleanup_inventory": "not recorded"
+  },
+  "eligible_final_verdict": false,
+  "eligible_nominal_clearance": false,
+  "original_064": "failed-not-replaced",
+  "raw_archives": {
+    "summary": {
+      "bytes": 27327,
+      "sha256": "7200f5f4b2909e4963dfddf0c76ed22c214d15349594b48687ba4bda40e884a8"
+    },
+    "stage": {
+      "bytes": 270140,
+      "sha256": "d06ee73681a36b485ec5dc61dcc54b532ac6391c46615824b301e374a461bf39"
+    }
+  },
+  "verification": {
+    "all33stage_indexed_members": true,
+    "provider_sha_crc": true,
+    "frozen30_and_executing38_equal_registration": true,
+    "raw_gzip_expanded_lengths_and_hashes": true
+  }
+}

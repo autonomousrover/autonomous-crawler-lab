@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch-mechanical-r2/hosted_dispatch.py", line 1098, in <module>
+    run_pcb8_relief_native(*(Path(arg) for arg in args[:3]), args[3])
+  File "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch-mechanical-r2/hosted_dispatch.py", line 727, in run_pcb8_relief_native
+    run(str(python), "-s", "-B", "-m", PCB8_RELIEF_MODULE, "--output", str(output),
+  File "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch-mechanical-r2/hosted_dispatch.py", line 364, in run
+    subprocess.run(args, cwd=ROOT, check=True, **options)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/home/runner/work/_temp/mechanical-r2-dispatch/toolchain/venv/bin/python', '-s', '-B', '-m', 'experiments.mechanical_r2_pcb8_relief_probe', '--output', '/home/runner/work/_temp/mechanical-r2-dispatch/stage/native-pcb8-relief068-attempt01', '--pinset-sha256', 'bda9eaf613af30c8547bfddedc12ee1c3cd5c39575e780c2e8c08b0d27af97a7', '--source-commit', 'c06113e520c1d4e2e47319874c258dc4e822e4c1')' returned non-zero exit status 1.
