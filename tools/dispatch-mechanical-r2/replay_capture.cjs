@@ -292,11 +292,11 @@ async function main() {
     throw Error('Usage: node replay_capture.cjs ORIGIN NEW_OUTPUT_DIR CHROMIUM MANIFEST_JSON SOURCE_COMMIT');
   }
   const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
-  const {chromium} = require('playwright');
+  const {chromium} = require('playwright-core');
   const result = await captureReplays({
     origin, outputDirectory, outputParent: path.dirname(path.resolve(outputDirectory)),
     chromium, executablePath, manifest, sourceCommit, browserEnvironment: process.env,
-    playwrightVersion: require('playwright/package.json').version,
+    playwrightVersion: require('playwright-core/package.json').version,
   });
   console.log(JSON.stringify({status: result.status, captures: result.captures.length, assets: result.verifiedAssets.length}));
 }
