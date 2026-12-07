@@ -1,0 +1,42 @@
+{
+  "mode": "native-pcb8-local-trim070-attempt01",
+  "index": 19,
+  "methods_before": 125,
+  "methods_after": 130,
+  "test_sha256": "1b607899e0ae2c789b40f7696f7e4c01527967f060c5754b3b808cb85559ef9e",
+  "base_test_sha256": "0fc42930008b1e0c56442ef009fb3931ac6eca79c77314bf782b9b8affede7e0",
+  "pinset_sha256": "1a9bfba15cd7269491c02976fd23c8dad7ed9d426321217209da620faea5d40a",
+  "core_green_run": 47927307280,
+  "inputs": {
+    "executing": 21,
+    "archived": 17,
+    "members": 1
+  },
+  "api": [
+    "hydrate_pcb8_local_trim070(head, parent, summary)",
+    "run_pcb8_local_trim_native(tools, summary, output, parent)"
+  ],
+  "cli": {
+    "preflight": [
+      "--verify-inputs-only",
+      "--pinset-sha256",
+      "SHA256",
+      "--source-commit",
+      "PARENT"
+    ],
+    "runtime": [
+      "--out",
+      "DIR",
+      "--pinset-sha256",
+      "SHA256",
+      "--source-commit",
+      "PARENT"
+    ]
+  },
+  "software_tests_executed": false,
+  "additional_lineage_mutations": [
+    "wrong run",
+    "wrong marker",
+    "wrong source"
+  ]
+}
