@@ -1,6 +1,6 @@
 {
   "status": "pure test/interface draft pending exact independent review",
-  "test_sha256": "3aec94413d73ca750930e168b26d1aed5b7fb88e0b52b0c157823c648c2c3396",
+  "test_sha256": "f58d071bbe9dbeb42452963e6112d4a92bca29c6e19ba59ce7b80cfe374f232c",
   "methods": [
     "test_continuous_crossing_reports_strict_interval",
     "test_on_boundary_and_corner_only_do_not_intersect",
@@ -10,7 +10,7 @@
     "test_chart_rejects_non_orthogonal_or_non_signed_permutation_axes",
     "test_final_uv_only_packed_after_exact_world_inverse",
     "test_associated_native_affine_is_accepted_with_unknown_storage",
-    "test_matching_rounded_values_cannot_hide_mismatched_analytic_origin",
+    "test_rounded_world_values_cannot_hide_exact_uv_seam_offset",
     "test_affine_slope_mismatch_cannot_be_fit_from_endpoint_samples",
     "test_wrong_adaptor_face_or_edge_association_denies",
     "test_wrong_directed_parameter_sense_and_shortened_bounds_deny",
@@ -29,14 +29,17 @@
     "test_whole_p_roster_and_source_binding_fail_before_target_qualification",
     "test_no_target_after_failed_control_and_raw_evaluation_is_durable",
     "test_emitted_bundle_survives_later_exception_with_exact_raw_receipt",
+    "test_returned_bundle_is_durable_before_evaluation_without_observer_emission",
+    "test_classifier_raw_receipts_survive_pre_and_post_snapshot_failures",
     "test_source_and_runtime_gate_precede_native_loading",
     "test_existing_output_does_not_overwrite_or_verify_inputs",
     "test_member_path_size_sha_and_crc_are_checked",
+    "test_provider_summary_root_index_is_canonical_unique_and_content_checked",
     "test_physical_reserve_and_deduplicated_bytes_preserve_prior_partial",
     "test_expansion_limit_rejects_tiny_but_overexpanded_gzip",
     "test_manifest_overflow_cannot_publish_a_truncated_success"
   ],
-  "count": 33,
+  "count": 36,
   "scope_sha256": "274939c4a4f21d539bc1535f836643e99a3146de5bcb83ae156c51eb28deb4fa",
   "protocol_sha256": "6b3d14f08cb35c31948ddadfce1f9c3b04c2cbbf7edca6131d91804209b1cc40",
   "main": "experiments/mechanical_r2_pcb8_local_trim_070.py",
@@ -68,5 +71,12 @@
   "fixture_note": "P synthetic preflight retains complete archived census/readback and immutable bytes; 069 measured 3D ranges and Value endpoints reused. Newly observed line coefficients and UV curves are synthetic.",
   "revision": 3,
   "corroboration": "exact authoritative UV; bounded 3D full affine endpoint squared norm and nine endpoint comparisons; old exact booleans retained",
-  "fixture_revision": 4
+  "fixture_revision": 4,
+  "review_regressions": {
+    "provider_summary": "Canonical root result-index.json accepted with existing exact pin/length/hash/CRC/uniqueness checks.",
+    "collector_ownership": "Full return persisted before any evaluation even without observer emissions.",
+    "classifier_partial": "Retain an obtained invalid pre-state before deny, and retain valid pre-state plus raw measured observation when independent post snapshots fail.",
+    "adaptor_association": "Mandatory live 3D adaptor edge, bound to the same owned signed coedge as the 2D adaptor. Absence, different identity or opposite sense denies.",
+    "receipt_schema": "Terminal files maps artifact names to receipt objects. String inventory paths are preserved."
+  }
 }

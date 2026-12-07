@@ -26,7 +26,7 @@ Qualify five genuine native controls before targets: positive stepped pair, off-
 
 ## Observations and raw results
 
-None. Exact-version stubs and immutable OCCT sources support signatures but do not establish runtime behavior. Selected-source hashes/URLs/CRC receipts are retained; the whole typing wheel was not downloaded or rehashed. At initial registration no070test/module/pinset/controller/request/native run/screenshot existed. A reviewed33method pure contract and concrete native API are now prepared; all33methods are unexecuted and both production modules remain absent.
+None. Exact-version stubs and immutable OCCT sources support signatures but do not establish runtime behavior. Selected-source hashes/URLs/CRC receipts are retained; the whole typing wheel was not downloaded or rehashed. At initial registration no070test/module/pinset/controller/request/native run/screenshot existed. At the first test-only checkpoint, the reviewed33method pure contract was unexecuted and both production modules were absent. Initial versioned production drafts and a focused36method extension are now prepared; neither tests nor native operations have run against those drafts.
 
 ## Failures and exclusions
 
@@ -43,3 +43,17 @@ All original fit/service/strictSTEP/manufacturing/production-review/loadedplatfo
 ## Next steps
 
 The [33method pure contract and API](../evidence/mechanical-pcb8-local-trim-070/preregistration/test-interface.md) passed [independent test review](../evidence/mechanical-pcb8-local-trim-070/preregistration/pure-test-review.json) and [native-boundary review](../evidence/mechanical-pcb8-local-trim-070/preregistration/native-interface-v3-review.json), using source-faithful synthetic observations. All167archivedoccurrences,18selectedranges/Value endpoints, measured per-path tolerances and signed normals are retained; unknown new coefficients/UVcurves remain synthetic. Earlier drafts/HOLDs are archived. No tests ran. The existing guarded combined CI selector now includes the070contract. Publish test-only source and preserve actual hosted missing-module RED plus exact checkpoint before implementing either new module. Later fullsoftwareGREEN/source/inputfreeze/prelaunchreview precede anynative attempt. Keep both resumed engineering notices and the Docs-selected historical Lab import. Remove IN PROGRESS only after every original deliverable and final verification passes.
+
+
+## Actual software baseline before implementation
+
+[Guarded hosted47920885288](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47920885288), job146983229801, tested merge41f54aa98ac3c0a59472b1e7bef20a507e856bc9. The7wrapper tests passed. The combined suite ran78entries: prior77including two historical native skips, plus one loader error from the absent070main module. All33proposed070methods were unexecuted. Subsidiary suites, source/visual audits and build were not reached. This is a software baseline, not a070native failure.
+
+The original12,475-byte [provider archive](../evidence/mechanical-pcb8-local-trim-070/preregistration/software-missing-module-red-provider.zip), artifact16105199064/SHA-256d8dafbbc7b564c03900a8a962124c17fe221916272d0f25201e911220ddc379c, was hash/CRC/index verified. [Exact checkpoint](../evidence/mechanical-pcb8-local-trim-070/preregistration/software-missing-module-red.json): remote sourceb50cdfc79484bd79173f2c85983d75e7bfbd0fb7, local8efe9750720c13546c647e3475dc96a629e1b6b7, equal tree670c5993c63cf9c5f2195bdedf15d6c3855791b7. Only after saving that baseline were the versioned main collector and native observer authorized for bounded source authoring. Those new files remain unverified; tests, interface and protocol stay frozen. No native request or result exists.
+
+
+## Initial source review and focused software regressions
+
+Initialmain3adf103a1f54e8e3237f7f1444cc24d81c58d77cd058d5128a3b4227b2a8c739 and nativeobserver0420b5697670da632d60c77ed5652d41253fe61c2ad8be5a5160570d2b00ba55 passed Python3.11 syntax checks only. [Main source review](../evidence/mechanical-pcb8-local-trim-070/preregistration/main-source-review-initial.json) held actual root ZIP-member handling and durable returned-bundle/partial-query evidence. [Native review](../evidence/mechanical-pcb8-local-trim-070/preregistration/native-source-review-initial.json) held the missing independently exposed signed3Dadaptor ticket. These files remain unchanged before recording actual focused softwareRED.
+
+The [36method contract](../evidence/mechanical-pcb8-local-trim-070/preregistration/test-interface.md), SHA-256f58d071bbe9dbeb42452963e6112d4a92bca29c6e19ba59ce7b80cfe374f232c, adds three archive/retention groups and required signed3Dassociation in an existing group. All original33case purposes remain. Physical receipt readers were corrected before [independent readiness review](../evidence/mechanical-pcb8-local-trim-070/preregistration/review-regressions-review.json); all earlier drafts/HOLDs remain archived. No method has yet run against initial070code. The next hosted result must retain the actual failures rather than assume expected regressions. Native bindings, exactUVclosure and every originalfit gate remain unverified.

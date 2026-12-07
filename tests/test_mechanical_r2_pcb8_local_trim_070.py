@@ -10,6 +10,7 @@ from pathlib import Path
 import struct
 from tempfile import TemporaryDirectory
 import unittest
+import warnings
 from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
@@ -186,7 +187,7 @@ class FixtureObserver:
                 surface_values.append(vector([q(o)+u*q(x)+v*q(y) for o,x,y in zip(
                     point(chart["origin"]),point(chart["u_axis"]),point(chart["v_axis"]))]))
             edges.append(dict(path=edge_path,handle=coedge,vertices=vertices,curve2d=l2,curve3d=l3,
-                              surface_values=surface_values,adaptor_edge=coedge,adaptor_face=handle,
+                              surface_values=surface_values,adaptor_edge=coedge,adaptor_3d_edge=coedge,adaptor_face=handle,
                               storage=None,storage_reason="synthetic unobserved storage",
                               degenerated=False,seam=seam,tolerance=scalar(1e-7)))
         wire_path = f"{path}/wire/0"
@@ -221,7 +222,7 @@ class FixtureObserver:
                 for e in current["coedges"]:
                     source = old_edges[frozenset(point(v["xyz"]) for v in e["vertices"])]
                     e["handle"] = Ticket(source["handle"].group,e["handle"].orientation)
-                    e["adaptor_edge"] = e["handle"]
+                    e["adaptor_edge"] = e["adaptor_3d_edge"] = e["handle"]
                     e["adaptor_face"] = current["handle"]
                     self.binding[(owner,e["path"])] = e["handle"]
                     for v in e["vertices"]:
@@ -311,7 +312,7 @@ class FixtureObserver:
                 coedge["path"] = "/".join(map(str,key))
                 coedge["handle"] = by_path[key]["handle"]
                 coedge["tolerance"] = by_path[key]["tolerance"]
-                coedge["adaptor_edge"] = coedge["handle"]
+                coedge["adaptor_edge"] = coedge["adaptor_3d_edge"] = coedge["handle"]
                 coedge["adaptor_face"] = dossier["handle"]
                 prior = self.retained["edges"][retained["edge"]]
                 r0,r1 = prior["parameter_range"]
@@ -470,9 +471,15 @@ class NativeCoedgeContract(unittest.TestCase):
             self.certify(edge)
 
     def test_wrong_adaptor_face_or_edge_association_denies(self):
-        for key in ("adaptor_edge","adaptor_face"):
+        for key in ("adaptor_edge","adaptor_face","adaptor_3d_edge"):
             with self.subTest(key=key),self.assertRaises(ValueError):
                 self.certify({**self.edge,key:Ticket("unrelated")})
+        handle = self.edge["handle"]
+        with self.subTest(defect="same-edge-opposite-sense"), self.assertRaises(ValueError):
+            self.certify({**self.edge, "adaptor_3d_edge": Ticket(handle.group, -handle.orientation)})
+        missing = {key: value for key, value in self.edge.items() if key != "adaptor_3d_edge"}
+        with self.subTest(defect="missing-3d-association"), self.assertRaises(ValueError):
+            self.certify(missing)
 
     def test_wrong_directed_parameter_sense_and_shortened_bounds_deny(self):
         for defect in ("sense","short"):
@@ -702,7 +709,7 @@ class CollectorContract(unittest.TestCase):
         match=next(e for e in upper["coedges"] if e["path"]==edge["seam_paths"]["upper"])
         replacement=Ticket("coincident copy",match["handle"].orientation)
         self.obs.binding[(bundle["owner"],match["path"])]=replacement
-        match.update(handle=replacement,adaptor_edge=replacement)
+        match.update(handle=replacement,adaptor_edge=replacement,adaptor_3d_edge=replacement)
         with self.assertRaises(ValueError):
             subject.evaluate_case(bundle,self.obs,Mock())
 
@@ -843,6 +850,85 @@ class CollectorContract(unittest.TestCase):
         self.assertEqual(sha(raw),row["sha256"])
         self.assertFalse(self.terminal()["local_trim_qualified"])
 
+    def journal_objects(self):
+        rows = []
+        for receipt in self.terminal()["files"].values():
+            path = self.out / receipt["path"]
+            if path.suffix != ".gz":
+                continue
+            data = path.read_bytes()
+            self.assertEqual(len(data), receipt["bytes"])
+            self.assertEqual(sha(data), receipt["sha256"])
+            rows.append(json.loads(gzip.decompress(data)))
+        return rows
+
+    def test_returned_bundle_is_durable_before_evaluation_without_observer_emission(self):
+        bundle = self.obs.make_bundle("stepped")
+        face_path = next(iter(bundle["faces_by_path"]))
+
+        def evaluation(*args):
+            stored = [json.loads(gzip.decompress(p.read_bytes()))
+                      for p in self.out.glob("*.json.gz")]
+            complete = [row for row in stored if row.get("case") == "stepped"
+                        and "owner_inventory" in row and "faces_by_path" in row]
+            self.assertTrue(complete, "Full returned bundle must be on disk before evaluation")
+            self.assertEqual([row["path"] for row in complete[0]["owner_inventory"]],
+                             [row["path"] for row in bundle["owner_inventory"]])
+            self.assertEqual(len(complete[0]["faces_by_path"][face_path]["coedges"]),
+                             len(bundle["faces_by_path"][face_path]["coedges"]))
+            raise ValueError("synthetic evaluation stop after durable return")
+
+        with patch.object(self.obs, "observe_case", return_value=bundle), \
+                patch.object(subject, "evaluate_case", side_effect=evaluation):
+            self.assertEqual(subject.run(self.out), 1)
+        self.assertIn("synthetic evaluation stop after durable return", self.terminal()["error"])
+        self.assertTrue(self.journal_objects())
+
+    def test_classifier_raw_receipts_survive_pre_and_post_snapshot_failures(self):
+        for failure in ("invalid-before", "owner-after", "face-after"):
+            with self.subTest(failure=failure):
+                self.out = self.root / failure
+                original_snapshot = self.obs.snapshot
+                original_classify = self.obs.classify
+                owner_after = False
+                measured = None
+
+                def snapshot_with_failure(handle):
+                    nonlocal owner_after
+                    if measured is not None:
+                        if failure == "owner-after" or (failure == "face-after" and owner_after):
+                            raise ValueError("synthetic independent post-snapshot failure")
+                        owner_after = True
+                    receipt = original_snapshot(handle)
+                    if failure == "invalid-before" and handle in self.obs.face_rows:
+                        receipt["state"]["observation_stable"] = False
+                        receipt["state"]["error"] = "synthetic invalid starting face"
+                    return receipt
+
+                def measure(*args, **kwargs):
+                    nonlocal measured
+                    measured = original_classify(*args, **kwargs)
+                    return measured
+
+                with patch.object(self.obs, "snapshot", side_effect=snapshot_with_failure), \
+                        patch.object(self.obs, "classify", side_effect=measure) as called:
+                    self.assertEqual(subject.run(self.out), 1)
+                journal = self.journal_objects()
+                if failure == "invalid-before":
+                    called.assert_not_called()
+                    self.assertTrue(any(
+                        row.get("queried_face_before", {}).get("state", {}).get("error")
+                        == "synthetic invalid starting face" for row in journal))
+                else:
+                    called.assert_called_once()
+                    self.assertTrue(any(
+                        row.get("owner_before", {}).get("state")
+                        and row.get("queried_face_before", {}).get("state")
+                        and row.get("observation", {}).get("packed_uv") == measured["packed_uv"]
+                        and row["observation"]["state"] == measured["state"]
+                        for row in journal))
+                self.assertFalse(self.terminal()["local_trim_qualified"])
+
     def test_source_and_runtime_gate_precede_native_loading(self):
         for guard in (self.input,self.runtime):
             with self.subTest(guard=guard):
@@ -879,6 +965,32 @@ class ArchiveAndRetentionContract(unittest.TestCase):
             dest.write_bytes(dest.read_bytes().replace(raw,b"x"+raw[1:],1))
             with self.assertRaises(ValueError):
                 subject.verify_member(dest,pin)
+
+    def test_provider_summary_root_index_is_canonical_unique_and_content_checked(self):
+        retained = Path("research/evidence/mechanical-pcb8-topology-069/attempt01")
+        name = "result-index.json"
+        raw = (retained / name).read_bytes()
+        pin = {"member": name, "bytes": len(raw), "sha256": sha(raw)}
+        self.assertEqual(subject.verify_member(retained / "provider-summary.zip", pin), raw)
+        with TemporaryDirectory() as directory:
+            dest = Path(directory) / "fixture.zip"
+            with ZipFile(dest, "w") as archive:
+                for entry in (name, "../" + name, "./" + name, "/" + name):
+                    archive.writestr(entry, raw)
+            for defect in ({"member": "../" + name}, {"member": "./" + name},
+                           {"member": "/" + name}, {"bytes": len(raw) - 1}, {"sha256": "0" * 64}):
+                with self.subTest(defect=defect), self.assertRaises(ValueError):
+                    subject.verify_member(dest, {**pin, **defect})
+            dest.write_bytes(dest.read_bytes().replace(raw, b"!" + raw[1:], 1))
+            with self.assertRaises(ValueError):
+                subject.verify_member(dest, pin)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)
+                with ZipFile(dest, "w") as archive:
+                    archive.writestr(name, raw)
+                    archive.writestr(name, raw)
+            with self.assertRaises(ValueError):
+                subject.verify_member(dest, pin)
 
     def test_physical_reserve_and_deduplicated_bytes_preserve_prior_partial(self):
         with TemporaryDirectory() as directory:
