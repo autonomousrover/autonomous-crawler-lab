@@ -9,6 +9,11 @@ import unittest
 from unittest.mock import Mock, call, patch
 
 from experiments import mechanical_r2_pcb8_relief_probe as subject
+from experiments import mechanical_r2_pcb8_relief_material as material_subject
+
+
+REAL_CAPTURE_STATE = subject.capture_state
+REAL_VERIFY_INPUTS = subject.verify_inputs
 
 
 SOLID = "TopAbs_SOLID"
@@ -120,6 +125,71 @@ class DistanceAdapterTests(unittest.TestCase):
                 self.snapshot.side_effect = [before, ({**before[0], **change}, before[1])]
                 with self.assertRaises(ValueError):
                     subject.observe_distance(self.owners, self.operands)
+
+
+    def test_bridge_retains_complete_rejected_native_state_records(self):
+        operands = tuple(SimpleNamespace(wrapped=Mock()) for _ in range(2))
+        owners = tuple(SimpleNamespace(wrapped=object(), solids=lambda x=x: [x],
+                                       label=f"synthetic-owner-{i}") for i, x in enumerate(operands))
+        for operand in operands:
+            operand.wrapped.IsSame.side_effect = lambda other, w=operand.wrapped: other is w
+        incomplete = dict(root_type=SOLID, valid=True, closed=True, solid_count=1,
+                          observation_stable=False, flags=[False, ["changed-during-read"]],
+                          properties=None, placement={"synthetic": True}, sha256="a" * 64)
+        captured = [dict(incomplete) for _ in range(4)]
+        context = SimpleNamespace(retain_brep=Mock(), retain_report=Mock())
+        token = subject.ACTIVE.set(context)
+        try:
+            with patch.object(subject, "material_module", return_value=material_subject), \
+                 patch.object(material_subject, "_state", side_effect=captured), \
+                 patch.object(subject.historical, "native_occurrences", side_effect=(
+                     [((), operands[0].wrapped)], [((), operands[1].wrapped)])):
+                with self.assertRaises(ValueError):
+                    REAL_CAPTURE_STATE(owners, operands)
+        finally:
+            subject.ACTIVE.reset(token)
+        self.assertEqual(context.retain_report.call_count, 2)
+        for recorded in context.retain_report.call_args_list:
+            name, state = recorded.args
+            self.assertTrue(name.startswith("state-") and name.endswith(".json.gz"))
+            self.assertIs(state["observation_stable"], False)
+            self.assertEqual(state["flags"], incomplete["flags"])
+            self.assertIs(state["owner_state"]["observation_stable"], False)
+            self.assertEqual(state["placement"], incomplete["placement"])
+
+
+class VerifiedContextAssemblyTests(unittest.TestCase):
+    def test_verified_real_scope_translates_screw_membership_for_both_arms(self):
+        # Isolate verified-context assembly; archive, transport and namespace proofs
+        # are separate gates. Real frozen scope bytes keep this field mapping honest.
+        root = Path(subject.__file__).resolve().parents[1]
+        pins067 = json.loads((root / "configs/dispatch/native-gnss067-attempt01-inputs.json").read_bytes())
+        frozen = pins067["frozen_hashes"]
+        scope = json.loads((root / subject.SCOPE).read_bytes())
+        pins = {"frozen_hashes": frozen,
+                "supplemental_current": {name: digest((root / name).read_bytes())
+                                         for name in subject.SUPPLEMENTS}}
+        geometry = set(subject.gnss.REPLACEMENTS)
+        native_inputs = SimpleNamespace(env={}, hashes=dict(frozen),
+            packet=lambda name: json.dumps({"instances": {}} if name == "native-properties.json"
+                                            else {"pairs": []}).encode())
+        recorded = {"pair": scope["operand_order"], "gross_mm3": .011918107087989722}
+        with patch.object(subject.historical, "Inputs", return_value=native_inputs), \
+             patch.object(subject, "read_pins", return_value=pins), \
+             patch.object(subject.gnss, "archive", return_value=({}, {}, geometry)), \
+             patch.object(subject.gnss, "check_imports"), \
+             patch.object(subject.historical, "recorded_pair", return_value=recorded):
+            context = REAL_VERIFY_INPUTS({})
+        selected = scope["witness_contract"]["selected_for_each_arm"]
+        for arm in ("nominal", "adverse"):
+            self.assertEqual(set(context.selected_by_arm[arm]),
+                             {"tray_probes", "tower_bands_z_mm", "screw_contains"})
+            self.assertEqual(context.selected_by_arm[arm]["screw_contains"],
+                             selected["actual_screw_contains"])
+            self.assertEqual(context.selected_by_arm[arm]["tray_probes"], selected["tray_probes"])
+            self.assertEqual(context.selected_by_arm[arm]["tower_bands_z_mm"],
+                             selected["tower_bands_z_mm"])
+        self.assertEqual(context.scope_data, scope)
 
 
 class ReliefOrchestrationTests(unittest.TestCase):
@@ -437,3 +507,31 @@ class ReliefOrchestrationTests(unittest.TestCase):
         self.assertEqual((self.out / name).read_bytes(), compressed)
         self.assertEqual(manifest["raw_report_failures"]["adverse-detail.json.gz"]["reason"],
                          "expanded-byte-limit")
+
+    def test_terminal_manifest_overflow_fails_and_preserves_attempted_manifest(self):
+        large_note = "synthetic oversized manifest metadata:" + "x" * subject.MANIFEST_RESERVE
+
+        def oversized_inputs(manifest):
+            context = self.verify_inputs(manifest)
+            manifest["oversized_note"] = large_note
+            return context
+
+        self.inputs.side_effect = oversized_inputs
+        self.assertEqual(subject.run(self.out), 1)
+        manifest_path = self.out / "manifest.json"
+        self.assertLessEqual(manifest_path.stat().st_size, subject.MANIFEST_RESERVE)
+        saved = json.loads(manifest_path.read_bytes())
+        self.assertEqual(saved["status"], "failed")
+        self.assertIn("manifest", json.dumps(saved["error"]).lower())
+        proof = saved["attempted_manifest"]
+        raw = gzip.decompress((self.out / proof["path"]).read_bytes())
+        self.assertEqual(len(raw), proof["expanded_bytes"])
+        self.assertEqual(digest(raw), proof["expanded_sha256"])
+        attempted = json.loads(raw)
+        self.assertEqual(attempted["oversized_note"], large_note)
+        for arm in ("nominal", "adverse"):
+            name = f"{arm}-common.brep"
+            self.assertEqual((self.out / name).read_bytes(), COMMON_BYTES)
+            self.assertEqual(attempted["outputs"][name], digest(COMMON_BYTES))
+        self.assertLessEqual(sum(path.stat().st_size for path in self.out.iterdir() if path.is_file()),
+                             subject.COMPRESSED_TOTAL)
