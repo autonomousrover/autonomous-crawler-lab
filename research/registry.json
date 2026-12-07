@@ -57196,13 +57196,13 @@
       "id": "mechanical-gnss-finish-067",
       "title": "Native GNSS finished-strip measurement",
       "stage": "design",
-      "status": "running",
+      "status": "completed",
       "evidence_kind": "simulation",
       "created_at": "2026-12-07T13:45:54.028340+00:00",
-      "updated_at": "2026-12-07T15:17:30.223865+00:00",
+      "updated_at": "2026-12-07T15:28:04.582470+00:00",
       "question": "Does only the frozen GNSS native strip match the independent finished dimensions while stock stays unchanged?",
-      "outcome": "Native067run47842641817 passed one valid Solid and nominal extent29.00000030000001\u00d77.750000300000011\u00d71.6000003000000333mm; Euclideanerror5.196152737260453e-7mm within0.002mm. Stockblank29\u00d79\u00d71.6mm andlayout unchanged. Rawarchives/30historical+28currenthashes/58runtimepins independently verified. Figure/replay prepared; actual067screenshot pending.",
-      "next_steps": "Minimal static067capture route passed independent review after actual hosted RED47849864216. Observe full guarded hosted GREEN, then freeze/source-review one-shot screenshot request. Do not rerun native067 or previous captures. All original engineering gates remain open.",
+      "outcome": "One valid native Solid met the independent29\u00d77.75\u00d71.6mm nominal target (Euclidean error5.196152737260453e-7mm\u22640.002mm), stock29\u00d79\u00d71.6mm unchanged. Native47842641817 archived/audited; separate actual screenshot47853626206 passed independent visual/control/hash audit. Nominal CAD extent only; physical fit/manufacturing remain open.",
+      "next_steps": "Continue PCB8 native protected-material/clearance, tolerance-qualified PV/PCB10 redesign, complete wired service, strict STEP identity, manufacturing exports, production review and loaded-platform gates. Never rerun executed native/capture controllers.",
       "notebook": "research/notebooks/mechanical-gnss-finish-067.md",
       "software": [
         {
@@ -57238,7 +57238,7 @@
           "manual_url": "https://www.fortex.co.uk/product/fr4-plain-laminate-base-material/"
         }
       ],
-      "metadata_notes": "Native execution is terminalsuccess; running describes incomplete actual screenshot/publication record. Nominal CADoneSolid/extentonly; no native bore, seating/web, physical fit, machining, strength or finalplatform acceptance. Figure uses actualJSON/rawBREP; no newgeometry/render was executed to make it. Originalparts/materialsources andsingle3500mAh standard2S battery preserved. Proposedcapability-mobility association awaitsDocs sync; no hierarchy/importadvance. Git is authoritative for hand edits, no CLIevent claimed.",
+      "metadata_notes": "Completed only the bounded native GNSS extent/integrity experiment and its later actual screenshot record. Native source/runtime remain separate from capture marker74e4c465ea1d6b64baf77bf21c64854a2447198d,2026-12-07T15:24:38.046Z,Playwright1.65.2/Chromium161.0.8206.0/Node26.13.1. No native bore, seating/web, physical fit, machining, strength or platform acceptance. Original sources/stock and single3500mAh standard2S pack preserved; Docs-selected Lab import unchanged. Git is authoritative for hand edits; no CLI event fabricated.",
       "sources": [
         {
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
@@ -57666,6 +57666,136 @@
           "path": "research/evidence/mechanical-gnss-finish-067/capture-preparation/software-preparation.json",
           "sha256": "2eeb46d51c26c9c3648fdf60d5bb8ca8547698c3dd284aedfa50ddcd4dfa667e",
           "description": "Independent static capture-route review and implementation preparation; hosted GREEN and actual screenshot pending"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/067-desktop.png",
+          "sha256": "0cec34e6b88d22ffac509cd42cabaf60e83cfded0747246521f55943ef481064",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/acquisition.json",
+          "sha256": "5c25888d94aa60728d7fcaaaaa4668e72f34c02a314c6d859bc1a57ace77c0ce",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/capture-audit.json",
+          "sha256": "aff6b2565a0d8d54ed68aa2166444bc71661df8104c7fef3afaebb5ad8b99b48",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/chromium-version.json",
+          "sha256": "bf308cdc53087b3e90c729ea389d83e45a54a49ce72afeedf7c46572ffdb16d4",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/dispatch-receipt.json",
+          "sha256": "d94ada984153706f8f2123b2f2f0d2917408e6c50d53680442bfd39ece76e7ef",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/execution-checkpoint.json",
+          "sha256": "bdc7cca0af4543f984c9d7b79de4371d1a8120e544b20fd98321c93fe0c7369a",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/input-verification.json",
+          "sha256": "0100bdd89a2841779dbb3a9045f13f3b4949553687217b2f81de9cfe2354467b",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/inputs-checkpoint.json",
+          "sha256": "117a1dd9ea62f14c07bd799055b10ac032d4580055250baa8bf0442e35bfd745",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/install-checkpoint.json",
+          "sha256": "9c20ad3b9a91a5510f27f411f83c0d3f45c5ac02a4aba5b4fe519485ffa5b0d1",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/manifest.json",
+          "sha256": "cbbb2ddb4f5c1b943900aed88e9a3c3d98f7fbbc032770534dc4c69ddf5fbbf5",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/prelaunch-live-notices.json",
+          "sha256": "e5b3dcad79de60a9748d632139b99204417c107b14961c935f8aa978cd6c4835",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/prelaunch-review.json",
+          "sha256": "313e60f5905d40896990f18b98b7febf83cc9f8b1753e04d67992b6bab3a1e68",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/prelaunch-review.md",
+          "sha256": "d626fa2cfaaa2db70cfb8216a2d6d936a24c2fcd4401f548f1a8f293fac80a1c",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/provenance.json",
+          "sha256": "eae239a223dd7bf12be80a4ff7c418ea2f8fd9406c43df1cd799304088283bc6",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/provider-stage.zip",
+          "sha256": "c826cde2684339ac22622156e358044d0ec2624113c35992b8357a6b89acf41d",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/provider-summary.zip",
+          "sha256": "f87d942a8b2b31f52a7f11c86d283a0ccb1c942ac34ce9e47cf0503908fc21f0",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/result-index.json",
+          "sha256": "03c489c3b9890262d07f5c35c889823a9072e0c20299856642a3208241e66f4f",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/route-green-provider.zip",
+          "sha256": "ca227dbfcacff5c1633cc1a7fb0f7a49a443d73f5cee0a82d1520018e8a46380",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/route-green.json",
+          "sha256": "2cd9f81f1f9781951954a4354087ec00cccb64bd6afd3bffd1a6d84152818f44",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/source-controller.py",
+          "sha256": "113a07cc6462932b8cb3c8985c92136c85bcd85c7191eb7e015bcdd04b14d57e",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/source-registration.json",
+          "sha256": "c583b2cfd71c5f18b7fbca80de3bb555929557c7656b7058fab098310ecd6ac4",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/toolchain.json",
+          "sha256": "f67ca961d2c6d4b1aeb6097f4e62a4cfb4343a6f906935e6008cbe89a0fd5221",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/visual-audit.json",
+          "sha256": "2417dcd6df5bc3d5539c02695c5f680451d2d69f1be1e96f35b683d90f6fcae7",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/visual-audit.md",
+          "sha256": "7f3fdd81646f3ff97276dacb0987e2a35242b58e1994ef9e6d277ea23dc5fdba",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/workflow-history.json",
+          "sha256": "30c6baac3443da2e4a4e20b23e038abdc8b27452a28f2c9b404f3551213dbbc7",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/workflow.json",
+          "sha256": "e45a2a1cdd951ca771f27d05f09f5407ffc14dab7f45b093740339ecbec36915",
+          "description": "Actual later recorded-result screenshot, original provider archive, immutable source/runtime/resource evidence or independent audit; bounded nominal CAD scope in provenance"
         }
       ],
       "visuals": [
@@ -57679,6 +57809,31 @@
             "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.json",
             "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.brep"
           ]
+        },
+        {
+          "kind": "screenshot",
+          "artifact": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/067-desktop.png",
+          "alt": "Recorded GNSS strip result showing five observations, including the measured nominal extent and unchanged stock blank.",
+          "caption": "Replay of the one-solid GNSS strip measurement. The recorded finished extent passed the 0.002 mm Euclidean limit and the starting stock reservation stayed unchanged. Physical fit and manufacturing remain unverified.",
+          "raw_artifacts": [
+            "research/evidence/mechanical-gnss-finish-067/attempt01/manifest.json",
+            "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.json",
+            "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.brep"
+          ],
+          "capture": {
+            "source": {
+              "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+              "commit": "74e4c465ea1d6b64baf77bf21c64854a2447198d",
+              "path": "research/evidence/mechanical-gnss-finish-067/visualization/replay.html"
+            },
+            "captured_at": "2026-12-07T15:24:38.046Z",
+            "method": "browser-screenshot",
+            "tool": {
+              "name": "Playwright Core",
+              "version": "1.65.2"
+            },
+            "context": "Hosted capture run 47853626206 replayed native run 47842641817 using sandboxed unbranded Chromium 161.0.8206.0 and Node 26.13.1. No native geometry was reconstructed."
+          }
         }
       ]
     }

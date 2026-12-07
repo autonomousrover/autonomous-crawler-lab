@@ -1,0 +1,95 @@
+{
+  "verdict": "PASS",
+  "capture_run": 47853626206,
+  "capture_job": 146748592709,
+  "capture_marker": "74e4c465ea1d6b64baf77bf21c64854a2447198d",
+  "capture_parent": "d264105287142a265a4bdac721a33ead90e22274",
+  "native_run": 47842641817,
+  "native_marker": "8c92da8e594730f776b382852f675c21aa7d8c4c",
+  "png": {
+    "bytes": 190304,
+    "sha256": "0cec34e6b88d22ffac509cd42cabaf60e83cfded0747246521f55943ef481064",
+    "dimensions": {
+      "width": 1440,
+      "height": 1236
+    }
+  },
+  "capture_tools": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "26.13.1",
+    "playwright": "1.65.2",
+    "browser": "161.0.8206.0"
+  },
+  "captured_at": "2026-12-07T15:24:38.046Z",
+  "controls": [
+    {
+      "stage": "mechanical-gnss-finish-067",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "mobile": false,
+      "ready": true,
+      "filter": "Euclidean extent error",
+      "reset": true,
+      "native_run": 47842641817,
+      "rows": 5
+    },
+    {
+      "stage": "mechanical-gnss-finish-067",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobile": true,
+      "ready": true,
+      "filter": "Euclidean extent error",
+      "reset": true,
+      "native_run": 47842641817,
+      "rows": 5
+    }
+  ],
+  "exact_served_assets": 6,
+  "served_bytes": 38439,
+  "provider_archives": {
+    "summary": {
+      "id": 16074394970,
+      "bytes": 14994,
+      "sha256": "f87d942a8b2b31f52a7f11c86d283a0ccb1c942ac34ce9e47cf0503908fc21f0"
+    },
+    "stage": {
+      "id": 16075108362,
+      "bytes": 197068,
+      "sha256": "c826cde2684339ac22622156e358044d0ec2624113c35992b8357a6b89acf41d"
+    }
+  },
+  "terminal_execution_group_rss_sample_bytes": 1267556352,
+  "peak_rss": "unknown",
+  "cleanup": "Successful terminal execution and normally finished browser audit. Independent post-job alias, process and scratch inventory not retained.",
+  "proposed_visual": {
+    "kind": "screenshot",
+    "artifact": "research/evidence/mechanical-gnss-finish-067/capture-attempt01/067-desktop.png",
+    "alt": "Recorded GNSS strip result showing five observations, including the measured nominal extent and unchanged stock blank.",
+    "caption": "Replay of the one-solid GNSS strip measurement. The recorded finished extent passed the 0.002 mm Euclidean limit and the starting stock reservation stayed unchanged. Physical fit and manufacturing remain unverified.",
+    "raw_artifacts": [
+      "research/evidence/mechanical-gnss-finish-067/attempt01/manifest.json",
+      "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.json",
+      "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.brep"
+    ],
+    "capture": {
+      "source": {
+        "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+        "commit": "74e4c465ea1d6b64baf77bf21c64854a2447198d",
+        "path": "research/evidence/mechanical-gnss-finish-067/visualization/replay.html"
+      },
+      "captured_at": "2026-12-07T15:24:38.046Z",
+      "method": "browser-screenshot",
+      "tool": {
+        "name": "Playwright Core",
+        "version": "1.65.2"
+      },
+      "context": "Hosted capture run 47853626206 replayed native run 47842641817 using sandboxed unbranded Chromium 161.0.8206.0 and Node 26.13.1. No native geometry was reconstructed."
+    }
+  }
+}

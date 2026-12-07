@@ -1,0 +1,155 @@
+{
+  "phase": "create-ref POST succeeded and ref verified; observe the exact run",
+  "source_commit": "d264105287142a265a4bdac721a33ead90e22274",
+  "source_tree": "4bc3c2e2ae829b9133e3784ebf14280f2f0fd940",
+  "branch": "dispatch/mechanical-r2/capture-gnss067-attempt01",
+  "request": {
+    "schema_version": 1,
+    "mode": "capture-gnss067-attempt01",
+    "event": "push",
+    "source_commit": "d264105287142a265a4bdac721a33ead90e22274"
+  },
+  "request_path": "configs/dispatch/capture-gnss067-attempt01-request.json",
+  "request_sha256": "2a0b6c66ecfbccad90829aa51b0d2df3c03355db02536438a476110633096e3c",
+  "registration": {
+    "status": "hosted-validation-passed",
+    "frozen_at": "2026-12-07T15:22:41.873922+00:00",
+    "source_commit": "d264105287142a265a4bdac721a33ead90e22274",
+    "source_tree": "4bc3c2e2ae829b9133e3784ebf14280f2f0fd940",
+    "local_checkpoint": "13ead948cf6b562ee6ac827a73804fbdfe8db62a",
+    "local_tree_equal": true,
+    "ci_run": 47852322067,
+    "tested_merge_sha": "8e50bf4f2016391270ec927a1c266aece1f29e0c",
+    "ci_artifact": 16073409389,
+    "ci_zip_sha256": "ca227dbfcacff5c1633cc1a7fb0f7a49a443d73f5cee0a82d1520018e8a46380",
+    "node_count": 105,
+    "edge_count": 156,
+    "fresh_live_proof": "/Users/patrick/.codex/worktrees/mechanical-r2-lab/.tools/capture067-prelaunch-live.json",
+    "fresh_live_proof_sha256": "e5b3dcad79de60a9748d632139b99204417c107b14961c935f8aa978cd6c4835",
+    "orchestration_inputs": {
+      "tools/dispatch-mechanical-r2/hosted_dispatch.py": "dea6d90c0a9034d967b9f420083d28d5b8235e310aa8cd2d91e5636388392b34",
+      ".github/workflows/mechanical-r2-dispatch.yml": "b4805546e5228911b0763eadcb5e1b1d58dcb7801ecbcc2c1b14ab6884aea58a",
+      "tools/dispatch-mechanical-r2/select_hosted_python.sh": "d3d4525eeb804ef8e6fe79cd75db276998f0a8fe295e8ddcf6ece48b9fa5860d",
+      "tools/dispatch-mechanical-r2/install_native_python.py": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677",
+      "tools/dispatch-mechanical-r2/install_chromium.py": "acd50b795402d1a0eac3b291e3c7ad95bd4cc318c9f4d915d1ac031d7fc2517c",
+      "tools/dispatch-mechanical-r2/replay_capture.cjs": "568fe0c3571f698644ccf4756604c75bc1aa5b9684e35ef5afa098392528b719",
+      "tools/dispatch-mechanical-r2/owned_browser_group.cjs": "ee5b3910a3a65bc4180c8a7a5e609bcd676149ef022c51bc3bb564ddb5c3a627",
+      "tests/test_mechanical_r2_dispatch.py": "ae6db85068513b5fcbc8a7fb38b63082d15fc94ddf32924668dfaa398f33fa26"
+    },
+    "dispatcher_release": "0.8.0",
+    "dispatcher_sha256": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "eligible_final_verdict": false,
+    "request": "NONE; controller is preparation only",
+    "review": "Exact unexecuted controller/registration independent prelaunch review pending; 104dispatch/fullhosted source checks passed",
+    "id": "mechanical-gnss-finish-067",
+    "mode": "capture-gnss067-attempt01",
+    "runner": "github-hosted ubuntu-22.04",
+    "policy_path": "configs/dispatch/capture-gnss067-attempt01-policy.json",
+    "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+    "limits": {
+      "schema_version": 1,
+      "min_free_disk_gib": 6,
+      "min_available_memory_mib": 2048,
+      "max_concurrent_jobs": 1,
+      "memory_limit_mib": 2560,
+      "scratch_limit_mib": 1536,
+      "timeout_seconds": 360,
+      "poll_seconds": 2,
+      "output_limit_mib": 4
+    },
+    "scope": "Later recorded native067 GNSS result screenshot only: six immutable static inputs, 38439bytes, five rows/filter and one desktop image/mobile control+overflow checks; no native reconstruction/physics/STEP/exports or fit/manufacturing acceptance",
+    "inputs": {
+      "research/evidence/mechanical-gnss-finish-067/visualization/replay.html": "a0e0155499dac80bac6c04d6ffd938c5be39a344437641586ed1d9564949bcc5",
+      "research/evidence/mechanical-gnss-finish-067/visualization/data.json": "d661db961421c3fc2be5e4eb4b4ffa6d45e80f487cd0b64281c6d5e07449140a",
+      "research/evidence/mechanical-gnss-finish-067/visualization/summary.svg": "a0d56126c33896b88ca2f9f91d8a09ec57c2a7558244ac538279d611414c933a",
+      "research/evidence/mechanical-gnss-finish-067/attempt01/manifest.json": "346135f1658ad19bce0a3cc1d62817f1a0436ec21a4bf2ef847ff998adeff336",
+      "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.json": "b4fb79d974ad89be0b89d74632eb9a4a862b691ec27703b26d9816db9c77cde5",
+      "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.brep": "d67ae6656d66eda3188a78fc3a434f3d95711e9538c7097a754d394db3061439"
+    },
+    "manifest_path": "configs/dispatch/capture-gnss067-attempt01-manifest.json",
+    "manifest_sha256": "4d758c1d5bfde9b3744bf4380b4fcde24db37e6d50029d78193c87ffa7e1e298",
+    "planned_runtime": "Node26.13.1/Playwright-core1.65.2/unbrandedChromium161.0.8206.0/Ubuntu22.04/fresh sandboxed context; no Chrome/profile; actual captureversions pending"
+  },
+  "registration_sha256": "c583b2cfd71c5f18b7fbca80de3bb555929557c7656b7058fab098310ecd6ac4",
+  "gate_proof": "/Users/patrick/.codex/worktrees/paused-status-publication/autonomous-crawler-docs/.tools/progress-replay-20261207/live-after/verification.json",
+  "gate_sha256": "e9dcf6c94479ea1ed656f99a0756dba1c918668b8b2015f5762ba53cafb4a404",
+  "before_preparation": {
+    "observed_at": "2026-12-07T15:24:08.914328+00:00",
+    "branch_absent": true,
+    "prior_run_count": 0
+  },
+  "runner": "github-hosted ubuntu-22.04",
+  "read_only_next": {
+    "ref": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/ref/heads/dispatch/mechanical-r2/capture-gnss067-attempt01",
+    "runs": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/workflows/mechanical-r2-dispatch.yml/runs?branch=dispatch%2Fmechanical-r2%2Fcapture-gnss067-attempt01&event=push&per_page=50"
+  },
+  "marker": "74e4c465ea1d6b64baf77bf21c64854a2447198d",
+  "marker_tree": "074913f8d3bff83aa3fee9234768d6376635169d",
+  "request_blob": "3584ac9a6f345cf6b1b02a81a941b3e6f457d44d",
+  "marker_response": {
+    "sha": "74e4c465ea1d6b64baf77bf21c64854a2447198d",
+    "node_id": "C_kwDOWCUtfNoAKDc0ZTRjNDY1ZWExZDZiNjRiYWY3N2JmMjFjNjQ4NTRhMjQ0NzE5OGQ",
+    "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/74e4c465ea1d6b64baf77bf21c64854a2447198d",
+    "html_url": "https://github.com/pwdel/autonomous-crawler-lab/commit/74e4c465ea1d6b64baf77bf21c64854a2447198d",
+    "author": {
+      "name": "Patrick Delaney",
+      "email": "patrick.del@gmail.com",
+      "date": "2026-12-07T15:24:10Z"
+    },
+    "committer": {
+      "name": "Patrick Delaney",
+      "email": "patrick.del@gmail.com",
+      "date": "2026-12-07T15:24:10Z"
+    },
+    "tree": {
+      "sha": "074913f8d3bff83aa3fee9234768d6376635169d",
+      "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/trees/074913f8d3bff83aa3fee9234768d6376635169d"
+    },
+    "message": "Dispatch mechanical R2 capture-gnss067-attempt01",
+    "parents": [
+      {
+        "sha": "d264105287142a265a4bdac721a33ead90e22274",
+        "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/d264105287142a265a4bdac721a33ead90e22274",
+        "html_url": "https://github.com/pwdel/autonomous-crawler-lab/commit/d264105287142a265a4bdac721a33ead90e22274"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "immediate_before_creation": {
+    "observed_at": "2026-12-07T15:24:12.715985+00:00",
+    "branch_absent": true,
+    "prior_run_count": 0
+  },
+  "fresh_notice_prepost_gate": {
+    "checked_at": "2026-12-07T15:24:12.716142+00:00",
+    "age_seconds": 90.849091
+  },
+  "post_response_at": "2026-12-07T15:24:13.758650+00:00",
+  "create_ref_response": {
+    "ref": "refs/heads/dispatch/mechanical-r2/capture-gnss067-attempt01",
+    "node_id": "REF_kwDOWCUtfNoAO3JlZnMvaGVhZHMvZGlzcGF0Y2gvbWVjaGFuaWNhbC1yMi9jYXB0dXJlLWduc3MwNjctYXR0ZW1wdDAx",
+    "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/refs/heads/dispatch/mechanical-r2/capture-gnss067-attempt01",
+    "object": {
+      "sha": "74e4c465ea1d6b64baf77bf21c64854a2447198d",
+      "type": "commit",
+      "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/74e4c465ea1d6b64baf77bf21c64854a2447198d"
+    }
+  },
+  "ref_observed_at": "2026-12-07T15:24:14.120733+00:00",
+  "ref_observation": {
+    "ref": "refs/heads/dispatch/mechanical-r2/capture-gnss067-attempt01",
+    "node_id": "REF_kwDOWCUtfNoAO3JlZnMvaGVhZHMvZGlzcGF0Y2gvbWVjaGFuaWNhbC1yMi9jYXB0dXJlLWduc3MwNjctYXR0ZW1wdDAx",
+    "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/refs/heads/dispatch/mechanical-r2/capture-gnss067-attempt01",
+    "object": {
+      "sha": "74e4c465ea1d6b64baf77bf21c64854a2447198d",
+      "type": "commit",
+      "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/74e4c465ea1d6b64baf77bf21c64854a2447198d"
+    }
+  }
+}
