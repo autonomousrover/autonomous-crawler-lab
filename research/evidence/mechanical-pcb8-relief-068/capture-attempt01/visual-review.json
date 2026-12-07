@@ -1,0 +1,101 @@
+{
+  "spec": "PASS for the recorded failure screenshot",
+  "quality": "PASS",
+  "capture_run": 47878391868,
+  "capture_job": 146836169235,
+  "capture_marker": "46ee615c5904260c87a97cb2a7b1828ba035f4ce",
+  "capture_parent": "8968bd531ed49af951071a25439a9800b57f821e",
+  "captured_at": "2026-12-07T17:24:56.817Z",
+  "native_run": 47874186326,
+  "native_marker": "fd62954a2a577e6d61527d8d2b4f9c59f579882a",
+  "native_outcome": "failed",
+  "png": {
+    "bytes": 232577,
+    "sha256": "9e06aed25aad5781a2d033b1f330dd98d6f9ba90b605ab44d7a3736ada58d074",
+    "dimensions": {
+      "width": 1440,
+      "height": 1488
+    }
+  },
+  "capture_tools": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "26.13.1",
+    "playwright": "1.65.2",
+    "browser": "161.0.8206.0"
+  },
+  "launcher_python": "3.11.18",
+  "controls": [
+    {
+      "stage": "mechanical-pcb8-relief-068",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "mobile": false,
+      "ready": true,
+      "filter": "Nominal guard stop",
+      "reset": true,
+      "native_run": 47874186326,
+      "rows": 5
+    },
+    {
+      "stage": "mechanical-pcb8-relief-068",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobile": true,
+      "ready": true,
+      "filter": "Nominal guard stop",
+      "reset": true,
+      "native_run": 47874186326,
+      "rows": 5
+    }
+  ],
+  "status_filter_exercised": false,
+  "mobile_screenshot": false,
+  "terminal_group_rss_sample_bytes": 8232960,
+  "execution_seconds": 1.7933277,
+  "peak_rss": "not established",
+  "independent_cleanup_inventory": false,
+  "verified_assets": 6,
+  "verified_asset_bytes": 44687,
+  "provider_archives": {
+    "summary": {
+      "id": 16084354931,
+      "bytes": 15077,
+      "sha256": "343c47deee8d7c479e04b072ee0f7854a3751f6e6cd5c6ffa869c922fffc19ac"
+    },
+    "stage": {
+      "id": 16087045761,
+      "bytes": 239376,
+      "sha256": "42d1acf7e09a309f896968f9da770ec6a696acd31bbafa0c9b2d0df5430bb831"
+    }
+  },
+  "proposed_visual": {
+    "kind": "screenshot",
+    "artifact": "research/evidence/mechanical-pcb8-relief-068/capture-attempt01/068-desktop.png",
+    "alt": "Recorded PCB8 coupon failure replay with all five observations and the nominal stop at z 141 mm.",
+    "caption": "Three distance controls passed. The nominal arm stopped at an internal vertex before target clearance or the adverse arm was reached. The screenshot preserves the reported failure.",
+    "raw_artifacts": [
+      "research/evidence/mechanical-pcb8-relief-068/attempt01/observations.json",
+      "research/evidence/mechanical-pcb8-relief-068/attempt01/manifest.json",
+      "research/evidence/mechanical-pcb8-relief-068/attempt01/result-index.json"
+    ],
+    "capture": {
+      "source": {
+        "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+        "commit": "46ee615c5904260c87a97cb2a7b1828ba035f4ce",
+        "path": "research/evidence/mechanical-pcb8-relief-068/visualization/replay.html"
+      },
+      "captured_at": "2026-12-07T17:24:56.817Z",
+      "method": "browser-screenshot",
+      "tool": {
+        "name": "Playwright Core",
+        "version": "1.65.2"
+      },
+      "context": "Hosted capture run 47878391868 used sandboxed unbranded Chromium 161.0.8206.0 and Node 26.13.1 to replay failed native run 47874186326. No native geometry was reconstructed."
+    }
+  }
+}
