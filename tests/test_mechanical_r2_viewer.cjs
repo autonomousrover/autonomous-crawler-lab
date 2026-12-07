@@ -39,11 +39,17 @@ function viewer({ realGeometry = false } = {}) {
   const requests = new Map();
   const errors = [];
   const geometries = [];
-  let readModel;
+  let readModel, failingGeometry;
   class Geometry {
     attributes = {};
     disposalCount = 0;
-    constructor() { geometries.push(this); }
+    constructor() {
+      if (geometries.length === failingGeometry) {
+        failingGeometry = undefined;
+        throw Error('Synthetic geometry allocation failed');
+      }
+      geometries.push(this);
+    }
     setAttribute(name, value) { this.attributes[name] = value; }
     setIndex(index) { this.index = index; }
     computeVertexNormals() { this.attributes.normal = { values: [0, 0, 1] }; }
@@ -173,7 +179,8 @@ function viewer({ realGeometry = false } = {}) {
       .map((label, i) => [label.textContent, children[2 * i + 1].textContent]));
   }
   return { element, calls, errors, requests, startup, tick, finishMesh, start, select, clickBattery,
-    counts, geometries, modelState: () => readModel(), meshRecord };
+    counts, geometries, modelState: () => readModel(), meshRecord,
+    failGeometryBuildAfter: successful => { failingGeometry = geometries.length + successful; } };
 }
 
 test('a startup selection supersedes initial loading while the base mesh is pending', async () => {
@@ -303,4 +310,37 @@ test('shared-mesh cases reuse geometry while resetting view and inspection state
   }
   assert.equal(v.modelState().selected, undefined);
   assert.equal(v.errors.length, 0);
+});
+
+test('returning to the nominal case restores geometry after a partial comparator build', async () => {
+  const v = viewer({ realGeometry: true });
+  await v.start();
+  const nominalObjects = Array.from(v.modelState().model);
+  assert.deepEqual(nominalObjects.map(item => item.userData.id), ['battery/BT1', 'frame/base']);
+
+  v.failGeometryBuildAfter(1);
+  const failed = v.select(comparator);
+  v.requests.get('comparator.json').shift().resolve({});
+  v.requests.get('cases/' + comparator + '.mesh.json.gz').shift().resolve({
+    objects: [v.meshRecord('comparison/hammond', 'comparison', 1)],
+  });
+  assert.equal(await failed, false);
+  assert.match(v.element('status').textContent, /Synthetic geometry allocation failed/);
+  assert.equal(Object.hasOwn(v.element('outcome').dataset, 'pass'), false);
+  assert.deepEqual(Array.from(v.modelState().model, item => item.userData.id), ['battery/BT1']);
+  const partial = v.modelState().model[0];
+  for (const object of nominalObjects) assert.equal(object.geometry.disposalCount, 1);
+
+  const recovered = v.select(nominal);
+  v.requests.get('nominal.json').shift().resolve({ pairs: { errors: [] } });
+  assert.equal(await recovered, true);
+  assert.deepEqual(Array.from(v.modelState().model, item => item.userData.id),
+    ['battery/BT1', 'frame/base'], 'Recovered nominal must rebuild the complete scene');
+  assert.equal(partial.geometry.disposalCount, 1);
+  assert.equal(partial.material.disposalCount, 1);
+  assert.equal(v.modelState().groups.frame.checked, true);
+  assert.match(v.element('status').textContent, /^Recorded case · nominal-selected ·/);
+  assert.equal(v.element('outcome').dataset.pass, false);
+  assert.equal(v.counts()['Native pair-query errors'], 0);
+  assert.equal(v.errors.length, 1);
 });
