@@ -154,6 +154,8 @@ class ResearchHistoryDispatchTest(unittest.TestCase):
                              for arg in call.args[0])]
         self.assertEqual(len(correction), 1, "Both correction suites must run together in guarded CI")
         self.assertEqual(correction[0].kwargs["env"], environment)
+        self.assertIn("test_mechanical_r2_gnss_finish_probe.py", str(correction[0].args[0]),
+                      "GNSS successor contracts must run before native-probe suites")
         self.assertLess(run.call_args_list.index(correction[0]), run.call_args_list.index(source_positive[0]))
         visual_audit = [call for call in run.call_args_list if "visual-audit" in call.args[0]]
         self.assertEqual(len(visual_audit), 1)

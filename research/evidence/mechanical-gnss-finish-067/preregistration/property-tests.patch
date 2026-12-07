@@ -1,0 +1,93 @@
+diff --git a/tests/test_mechanical_r2_gnss_finish_probe.py b/tests/test_mechanical_r2_gnss_finish_probe.py
+--- a/tests/test_mechanical_r2_gnss_finish_probe.py
++++ b/tests/test_mechanical_r2_gnss_finish_probe.py
+@@ -137,6 +137,24 @@
+ NATIVE_BYTES = b"opaque mock BREP"
+ 
+ 
++def native_sample(extent=None):
++    dimensions = FINISH_MM.copy() if extent is None else list(extent)
++    origin = [230.0, 170.0, 125.0]
++    return {
++        "valid": True,
++        "solid_count": 1,
++        "extent_mm": dimensions,
++        "properties": {
++            "valid": True,
++            "volume_mm3": 337.0,
++            "com_mm": [244.5, 173.8, 125.8],
++            "central_inertia_mm5": [[1800.0, 0.0, 0.0], [0.0, 23700.0, 0.0],
++                                    [0.0, 0.0, 25400.0]],
++            "bounds_mm": [origin, [datum + span for datum, span in zip(origin, dimensions)]],
++        },
++    }
++
++
+ class GNSSCollectorTests(unittest.TestCase):
+     def setUp(self):
+         self.out = Path(self.enterContext(TemporaryDirectory())) / "067"
+@@ -154,7 +172,7 @@
+                                                        side_effect=self.measure_strip))
+         self.full_audit = self.enterContext(patch.object(
+             materials, "audit", side_effect=AssertionError("Unexpected full material audit")))
+-        self.native = dict(valid=True, solid_count=1, extent_mm=FINISH_MM.copy())
++        self.native = native_sample()
+ 
+     def verify_inputs(self, manifest):
+         self.assertTrue(self.out.is_dir())
+@@ -200,6 +218,7 @@
+         self.assertEqual(measurement["part"], STRIP)
+         self.assertEqual(measurement["expected_extent_mm"], FINISH_MM)
+         self.assertEqual(measurement["measured"]["extent_mm"], FINISH_MM)
++        self.assertEqual(measurement["measured"]["properties"], self.native["properties"])
+         self.assertEqual(measurement["stock_blank_mm"], [29, 9, 1.6])
+         self.assertEqual(measurement["extent_tolerance_mm"], .002)
+         self.assertIs(measurement["native_bore_measurement"], False)
+@@ -209,19 +228,41 @@
+         self.assertEqual((self.out / "gnss-finish.brep").read_bytes(), NATIVE_BYTES)
+ 
+     def test_rejects_invalid_disconnected_nonfinite_or_wrong_extent_and_retains_measurement(self):
++        cases = []
+         for changed in (
+             {"valid": False},
+             {"solid_count": 2},
++            {"solid_count": True},
+             {"extent_mm": [29, float("nan"), 1.6]},
+-            {"extent_mm": [29, 9, 1.6]},
+-            {"extent_mm": [29, 7.5, 1.6]},
+-            {"extent_mm": [29, 7.753, 1.6]},
++            {"extent_mm": [29, "7.75", 1.6]},
++            {"extent_mm": [29, 7.749, 1.6]},
+         ):
+-            with self.subTest(measurement=changed), TemporaryDirectory() as directory:
++            cases.append({**native_sample(), **changed})
++        # Keep each rejected physical extent internally coherent with its bounds.
++        # The final case differs by only 0.0015 mm on each of two axes.
++        for dims in ([29, 9, 1.6], [29, 7.5, 1.6], [29, 7.753, 1.6], [29.0015, 7.7515, 1.6]):
++            cases.append(native_sample(dims))
++        for changed in (
++            {"valid": False},
++            {"volume_mm3": -1},
++            {"volume_mm3": 0},
++            {"volume_mm3": float("inf")},
++            {"volume_mm3": True},
++            {"com_mm": [244.5, float("nan"), 125.8]},
++            {"com_mm": [244.5, "173.8", 125.8]},
++            {"central_inertia_mm5": [[1800, 0, 0], [0, 23700, 0], [0, 0, float("inf")]]},
++            {"central_inertia_mm5": [[1800, 0, 0], [0, 23700, 0]]},
++            {"bounds_mm": [[230, 170, 125], [229, 177.75, 126.6]]},
++            {"bounds_mm": [[230, 170, 125], [259, float("inf"), 126.6]]},
++        ):
++            sample = native_sample()
++            sample["properties"].update(changed)
++            cases.append(sample)
++        for measurement in cases:
++            with self.subTest(measurement=measurement), TemporaryDirectory() as directory:
+                 self.out = Path(directory) / "067"
+                 self.steps.clear()
+-                self.native = dict(valid=True, solid_count=1, extent_mm=FINISH_MM.copy())
+-                self.native.update(changed)
++                self.native = measurement
+                 self.assertEqual(subject.run(self.out), 1)
+                 self.assertEqual(self.steps, ["input", "runtime", "native"])
+                 self.assertEqual(self.manifest()["status"], "failed")
