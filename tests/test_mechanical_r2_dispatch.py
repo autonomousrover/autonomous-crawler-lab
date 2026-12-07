@@ -46,6 +46,9 @@ STATE_INPUTS = (
 OWNED_MODE = "native-owned061-attempt01"
 OWNED_MODULE = "experiments.mechanical_r2_owned_controls"
 OWNED_INPUTS = (*STATE_INPUTS, "experiments/mechanical_r2_owned_controls.py")
+SOURCE_MODE = "native-source062-attempt01"
+SOURCE_MODULE = "experiments.mechanical_r2_source_probe"
+SOURCE_INPUTS = (*OWNED_INPUTS, "experiments/mechanical_r2_source_probe.py")
 
 
 class HostedDispatch(unittest.TestCase):
@@ -74,7 +77,8 @@ class HostedDispatch(unittest.TestCase):
                                                  "capture056-attempt06": "ubuntu-22.04",
                                                  CONTROLS_MODE: "ubuntu-24.04",
                                                  STATE_MODE: "ubuntu-24.04",
-                                                 OWNED_MODE: "ubuntu-24.04"})
+                                                 OWNED_MODE: "ubuntu-24.04",
+                                                 SOURCE_MODE: "ubuntu-24.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
         self.assertIn("configs/dispatch/capture056-attempt06-request.json", workflow)
@@ -111,6 +115,9 @@ class HostedDispatch(unittest.TestCase):
 
     def test_owned_mode_binds_exact_first_creation_push_and_workflow_selector(self):
         self.assert_mode_first_push_and_selector(OWNED_MODE, 4)
+
+    def test_source_mode_binds_exact_first_creation_push_and_workflow_selector(self):
+        self.assert_mode_first_push_and_selector(SOURCE_MODE, 5)
 
     def assert_mode_first_push_and_selector(self, mode, index):
         self.assertIn(mode, dispatch.MODES, "Missing hosted native mode")
@@ -225,6 +232,72 @@ class HostedDispatch(unittest.TestCase):
             self.assertNotIn("ignore-this-path", source_paths)
             self.assertEqual(json.loads((summary / "input-verification.json").read_text()), verified)
 
+    def test_source_hydration_preserves_frozen_receipt_and_hashes_current_inputs(self):
+        self.assertIn(SOURCE_MODE, dispatch.MODES, "Missing source-only native route")
+        producer_paths = [f"experiments/frozen_{i:02}.py" for i in range(22)]
+        ignored = "fixtures/not-an-experiment.step"
+        fixture = json.dumps({"inputs": [{"path": path}
+                                         for path in [*producer_paths, ignored]]}).encode()
+        packet_paths = [f"{dispatch.PACKET_DIR}/{name}" for name in (
+            "runtime.json", "native-properties.json", "design.json", "cases/nominal-selected.json",
+            "assembly.step.gz", "units/roof.step.gz")]
+        supplier = "configs/solar/source-cad/P126_3D.stp"
+        freeze = "configs/mechanical-r2/system-placement-056-freeze.json"
+        frozen = {path: hashlib.sha256(path.encode()).hexdigest()
+                  for path in [*producer_paths, freeze, supplier, *packet_paths]}
+        receipt = {"hashes": frozen, "eligible_final_verdict": False}
+        verify_cmd = (sys.executable, "-B", "-m", "experiments.mechanical_r2_interface_probe",
+                      "--verify-inputs-only")
+
+        def run_phase(*args, **options):
+            if args == verify_cmd:
+                options["stdout"].write(json.dumps(receipt).encode())
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            summary = root / "summary"
+            summary.mkdir()
+            current = {}
+            for path in SOURCE_INPUTS:
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(f"current marker fixture for {path}")
+                current[path] = hashlib.sha256(file.read_bytes()).hexdigest()
+
+            with (patch.object(dispatch, "ROOT", root),
+                  patch.object(dispatch, "PACKET_RUNTIME_SHA256", hashlib.sha256(fixture).hexdigest()),
+                  patch.object(dispatch, "fetch_blob_paths") as blobs,
+                  patch.object(dispatch, "run", side_effect=run_phase) as command,
+                  patch.object(dispatch.subprocess, "check_output", return_value=fixture) as runtime,
+                  patch.object(dispatch.subprocess, "run") as sparse):
+                dispatch.hydrate(SOURCE_MODE, self.head, summary)
+
+            self.assertEqual([call.args for call in blobs.call_args_list],
+                             [(dispatch.PACKET, packet_paths),
+                              (dispatch.PRODUCER, [*producer_paths, freeze, supplier])])
+            runtime.assert_called_once()
+            self.assertEqual(runtime.call_args.args[0],
+                             ["git", "cat-file", "blob",
+                              f"{dispatch.PACKET}:{dispatch.PACKET_DIR}/runtime.json"])
+            self.assertEqual(runtime.call_args.kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")
+            sparse.assert_called_once()
+            self.assertEqual(sparse.call_args.args[0],
+                             ["git", "sparse-checkout", "set", "--no-cone", "--stdin"])
+            self.assertEqual(sparse.call_args.kwargs["cwd"], root)
+            self.assertEqual(set(sparse.call_args.kwargs["input"].splitlines()),
+                             {*dispatch.BASE_PATHS, "/experiments/",
+                              "/configs/mechanical-r2/cad-requirements-lock.txt", f"/{supplier}"})
+            self.assertEqual([call.args for call in command.call_args_list], [
+                ("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
+                 "--no-recurse-submodules", "--filter=blob:none", dispatch.ORIGIN,
+                 dispatch.PRODUCER, dispatch.PACKET),
+                verify_cmd,
+            ])
+            self.assertEqual(json.loads((summary / "input-verification.json").read_text()), receipt)
+            current_receipt = json.loads((summary / "current-source-inputs.json").read_text())
+            self.assertEqual(current_receipt, dict(mode=SOURCE_MODE, head=self.head,
+                                                  eligible_final_verdict=False, hashes=current))
+
     def test_controls_inputs_materialize_and_hash_only_current_source(self):
         self.assert_current_native_inputs(CONTROLS_MODE, CONTROLS_INPUTS)
 
@@ -282,6 +355,9 @@ class HostedDispatch(unittest.TestCase):
     def test_owned_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
         self.assert_native_dispatch(OWNED_MODE, "run-owned-native")
 
+    def test_source_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
+        self.assert_native_dispatch(SOURCE_MODE, "run-source-native")
+
     def assert_native_dispatch(self, mode, action):
         self.assertIn(mode, dispatch.MODES, "Missing native execution mode")
         ref = f"refs/heads/dispatch/mechanical-r2/{mode}"
@@ -305,7 +381,7 @@ class HostedDispatch(unittest.TestCase):
                 observed.append((phase, command[3:]))
                 if phase == "execution":
                     output.mkdir()
-                    if mode in (STATE_MODE, OWNED_MODE):
+                    if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE):
                         (output / "over-budget.json").write_bytes(
                             b" " * (dispatch.DIAGNOSTIC_FILE_BYTES + 1))
                     (output / "manifest.json").write_text(
@@ -336,7 +412,7 @@ class HostedDispatch(unittest.TestCase):
             self.assertEqual(index["files"][0]["summary_path"], "diagnostics/manifest.json")
             self.assertEqual((evidence / "summary/diagnostics/manifest.json").read_bytes(),
                              (output / "manifest.json").read_bytes())
-            if mode in (STATE_MODE, OWNED_MODE):
+            if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE):
                 self.assertFalse((evidence / "summary/diagnostics/over-budget.json").exists())
                 self.assertEqual(index["diagnostics"]["omissions"],
                                  [{"path": "over-budget.json", "reason": "file-limit"}])
@@ -385,6 +461,14 @@ class HostedDispatch(unittest.TestCase):
                          "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
         self.assertEqual(policy.read_bytes(),
                          (dispatch.CONFIG / f"{STATE_MODE}-policy.json").read_bytes())
+
+    def test_source_policy_is_byte_identical_to_existing_native_policy(self):
+        policy = dispatch.CONFIG / f"{SOURCE_MODE}-policy.json"
+        self.assertTrue(policy.is_file(), "Missing stage 062 policy")
+        self.assertEqual(hashlib.sha256(policy.read_bytes()).hexdigest(),
+                         "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
+        self.assertEqual(policy.read_bytes(),
+                         (dispatch.CONFIG / f"{OWNED_MODE}-policy.json").read_bytes())
 
     def test_owned_execution_keeps_default_shared_dispatch_and_create_only_receipts(self):
         policy = dispatch.CONFIG / f"{OWNED_MODE}-policy.json"
@@ -775,6 +859,10 @@ print(Path(os.environ["IDENTITY"]).read_text())
     def test_native_owned_module_uses_verified_venv_and_scoped_loader(self):
         self.assertEqual(getattr(dispatch, "OWNED_MODULE", None), OWNED_MODULE)
         self.assert_native_module_uses_verified_loader(OWNED_MODULE)
+
+    def test_native_source_module_uses_verified_venv_and_scoped_loader(self):
+        self.assertEqual(getattr(dispatch, "SOURCE_MODULE", None), SOURCE_MODULE)
+        self.assert_native_module_uses_verified_loader(SOURCE_MODULE)
 
     def assert_native_module_uses_verified_loader(self, module):
         with tempfile.TemporaryDirectory() as directory:
