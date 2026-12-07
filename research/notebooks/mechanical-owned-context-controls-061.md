@@ -22,7 +22,9 @@ After actual hosted RED/GREEN and independent review, freeze committed source an
 
 ## Observations and raw results
 
-Planned only. No061native execution, numerical observations, result figure or screenshot exists. The scaffold planned diagram is not experimental evidence.
+No061native execution, numerical observations, result figure or screenshot exists. The scaffold planned diagram is not experimental evidence.
+
+Software preparation has actual hosted receipts: missing-module RED47784960574; initial helper run47785735014 exposed an inconsistent all-case zero mock; after scoping that mock to the deliberately corrupted direct-disjoint case,47786297800 passed all eight helper fixtures and observed exactly seven missing-route failures among44dispatcher tests. The unchanged production helper passed independent source review. See [original provider ZIPs and preparation record](../evidence/mechanical-owned-context-controls-061/preregistration/software-preparation.json). This verifies test selection and pure orchestration only; full hosted GREEN and real native ownership remain open.
 
 ## Failures and exclusions
 
@@ -38,4 +40,4 @@ Analytic Compound ownership is not mechanical retention or a hardware measuremen
 
 ## Next steps
 
-Observe pure missing-module RED, implement/review the comparison, validate its new bounded route and complete source/registry checks, then execute once from the frozen parent. Inspect all traces and old-checker outcomes before proposing any correction or real interface study.
+Complete the narrow route implementation after observed mode RED, obtain full hosted GREEN and final review, freeze exact source/inputs and execute once from the frozen parent. Inspect all traces and old-checker outcomes before proposing any correction or real interface study.
