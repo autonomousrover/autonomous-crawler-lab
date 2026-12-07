@@ -1,0 +1,55 @@
+{
+  "stage": "mechanical-operand-state-localization-060",
+  "title": "Compound state localization",
+  "status": "Diagnostic collection completed",
+  "native_run": 47779153233,
+  "native_source_parent": "b840d2da35db3cab00e8d3a64afaa1ff12a168db",
+  "native_request_marker": "2cd2a13d71a7b6e72d500eb1b68c7460a66c9f84",
+  "eligible_final_verdict": false,
+  "units": "Byte offsets are zero-based. Free is the root mutability flag.",
+  "observation_boundary": "Stage 060 sampled Build and cast together. The diagnostic did not admit the changed operands or establish fit.",
+  "rows": [
+    {
+      "unit": "Observer shams",
+      "state": "Stable",
+      "finding": "Serialization, inspection and solids lookup left both operands unchanged."
+    },
+    {
+      "unit": "Common helper",
+      "state": "State changed",
+      "finding": "First observed difference after combined native Build and Compound.cast."
+    },
+    {
+      "unit": "Retained BREP",
+      "state": "One byte per side",
+      "finding": "Root Compound Free changed 1 to 0. Left offset 4,583 and right offset 4,680."
+    },
+    {
+      "unit": "Later query prefixes",
+      "state": "Same changed state",
+      "finding": "Result inspection, measurement and operand post-inspection retained the changed hashes."
+    }
+  ],
+  "raw_sources": [
+    {
+      "label": "findings-summary.json",
+      "href": "../attempt01/findings-summary.json",
+      "sha256": "fbf00aa4d03cae42f3cb0a280386759fd18a0be539b37105fe936e3404f7ac5e"
+    },
+    {
+      "label": "byte-analysis.json",
+      "href": "../attempt01/byte-analysis.json",
+      "sha256": "f22be1b28e768aa7e5abfefb8aa2ec534bfe7392f0723a9e60089aa02c971d1c"
+    },
+    {
+      "label": "manifest.json",
+      "href": "../attempt01/manifest.json",
+      "sha256": "ea96a87b0d652318779cf60e4d6da30e21613dd697cbb2cac62d269f498bd55f"
+    },
+    {
+      "label": "archive-parts.json",
+      "href": "../attempt01/archive-parts.json",
+      "sha256": "0ce27262feedc0b3ca29741e361aa20878efd6f61b6cebab3ff171eae388c9b7"
+    }
+  ]
+}

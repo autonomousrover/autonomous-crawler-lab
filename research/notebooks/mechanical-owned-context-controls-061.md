@@ -22,17 +22,21 @@ After actual hosted RED/GREEN and independent review, freeze committed source an
 
 ## Observations and raw results
 
-No061native execution, numerical observations, result figure or screenshot exists. The scaffold planned diagram is not experimental evidence.
+The sole native run [47787829351](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47787829351) completed its controls at09:14:40.938124–09:14:43.982485UTC. Source parentc28a9313e19f657b11be5cbdd7a18c93fd843e51 and request-only markera69eef3b0dddf71070af0209689a9930d36f616d are deliberately separate. Actual Python3.11.15, build123d0.13.0, OCP8.0.1.1.0 and all58package pins/one-thread settings match the admitted manifests. Dispatcher execution exited0 in3.693seconds without a resource stop. Last retained RSS403496960B is not a measured peak.
 
-Software preparation has actual hosted receipts: missing-module RED47784960574; initial helper run47785735014 exposed an inconsistent all-case zero mock; after scoping that mock to the deliberately corrupted direct-disjoint case,47786297800 passed all eight helper fixtures and observed exactly seven missing-route failures among44dispatcher tests. The unchanged production helper passed independent source review. See [original provider ZIPs and preparation record](../evidence/mechanical-owned-context-controls-061/preregistration/software-preparation.json). This verifies test selection and pure orchestration only; full hosted GREEN and real native ownership remain open.
+All4owned traces retained exact bytes, fullflags, properties and placement through rawBuild and cast. The unchanged checker on separate fresh pairs measured0,0,4.99999999999575e-7,1.9999999999997797e-6mm³. The other3direct cases agree. Directdisjoint changed only rootFree true→false at the rawBuild interval; cast added no further change. Its old-checker acceptedvolume remainsnull and both immutability flags false. The separate detector isolated right+1mmY translation with unchanged left. No guide/jacket witness was measured.
+
+All62original outputs match recorded size/SHA/CRC. Original provider archives, ordered stageZIPparts, manifest, exact [findings table](../evidence/mechanical-owned-context-controls-061/attempt01/findings-summary.json), [independent audit](../evidence/mechanical-owned-context-controls-061/attempt01/native-analysis.md) and provenance are preserved underattempt01. No provider archive was recompressed. The actual execution is terminal success; the registry remainsrunning solely pending separate result figure/screenshot audit. No new061request is permitted.
+
+Software preparation receipts remain underpreregistration: actual helperRED47784960574, fixturefailure47785735014, corrected helperGREEN/modeRED47786297800 and full hostedGREEN47786989869. The test-fixture correction changed only which deliberately corrupted case the mock affects, retaining all assertions and production code.
 
 ## Failures and exclusions
 
-059disjoint failed strict immutability.060localized a rootFree byte change to the composite helper containing Build and cast. These original results remain intact.061excludes real component fit, integrated CAD, manufacturing or load acceptance and all baseline or threshold relaxation.
+059disjoint and060original observations remain intact.061reproduced the direct disjoint mutation/null negative, without any baseline reset. All declared unit predictions passed; no case was excluded.061excludes real component fit, integrated CAD, manufacturing or load acceptance and all threshold relaxation.
 
 ## Interpretation
 
-Only explicit parent-held analytic context can be qualified. Direct source mutation remains rejected, and successful collection never proves a production design. Any later application to actual components needs its own reviewed evidence and freeze.
+The four explicit parent-held analytic contexts are now supported under the existing checker. The tested direct mutability change occurs before result cast, within the rawBuildhelper interval; no internalOCCT call trace was captured. Direct source mutation remains rejected. Actual component applicability needs separately registered062evidence and cannot inherit final acceptance.
 
 ## Limitations
 
@@ -40,4 +44,4 @@ Analytic Compound ownership is not mechanical retention or a hardware measuremen
 
 ## Next steps
 
-Complete the narrow route implementation after observed mode RED, obtain full hosted GREEN and final review, freeze exact source/inputs and execute once from the frozen parent. Inspect all traces and old-checker outcomes before proposing any correction or real interface study.
+Complete the pending visual audit and the preregistered [source-only062](mechanical-source-interface-062.md) preparation. Its first historical query must preserve exact source identity and distinguish a valid but uncertified empty/null result from a certified numerical zero. No STEP or integrated-fit progression follows automatically.
