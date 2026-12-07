@@ -1,0 +1,61 @@
+--- a/tests/test_mechanical_r2_dispatch.py
++++ b/tests/test_mechanical_r2_dispatch.py
+@@ -1011,6 +1011,58 @@
+         self.assertEqual(env["PYTHONNOUSERSITE"], "1")
+         self.assertEqual(env["PYTHONDONTWRITEBYTECODE"], "1")
+ 
++    def test_gnss_install_uses_native_runtime_and_cleans_every_child_environment(self):
++        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        tools, summary = root / "tools", root / "summary"
++        summary.mkdir()
++        prefix, venv = tools / "Python/3.11.15/x64", tools / "venv"
++        library = prefix / "lib/libpython3.11.so.1.0"
++        runtime, python = prefix / "bin/python", venv / "bin/python"
++        native = {"expected_prefix": str(prefix), "mapped_libpython": str(library)}
++        dirty = self.gnss_child_env_fixture()
++
++        def native_python(env, actual_tools, actual_summary):
++            self.assert_gnss_child_env(env)
++            self.assertEqual((actual_tools, actual_summary), (tools, summary))
++            return runtime, native
++
++        def scoped_loader(actual_prefix, env):
++            self.assertEqual(actual_prefix, prefix)
++            self.assert_gnss_child_env(env)
++            return {**env, "LD_LIBRARY_PATH": str(library.parent)}
++
++        with (patch.dict(os.environ, dirty, clear=True),
++              patch.object(dispatch, "native_python", side_effect=native_python) as select,
++              patch.object(dispatch, "loader_environment", side_effect=scoped_loader) as loader,
++              patch.object(dispatch, "runtime_identity", return_value={"pip": "fixture"}) as identify,
++              patch.object(dispatch, "run") as child,
++              patch.object(dispatch.urllib.request, "urlopen",
++                           side_effect=AssertionError("Unexpected browser installation")) as browser):
++            dispatch.install(GNSS_AUTH_MODE, tools, summary)
++            self.assertEqual(dict(os.environ), dirty)
++
++        select.assert_called_once()
++        loader.assert_called_once()
++        identify.assert_called_once()
++        browser.assert_not_called()
++        args, kwargs = identify.call_args
++        self.assertEqual(args[:2], (python, prefix))
++        self.assertEqual(kwargs, {"venv": venv})
++        self.assert_gnss_child_env(args[2])
++        self.assertEqual(args[2]["LD_LIBRARY_PATH"], str(library.parent))
++        self.assertEqual([call.args for call in child.call_args_list], [
++            (runtime, "-I", "-m", "venv", str(venv)),
++            (str(python), "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir",
++             "--only-binary=:all:", "--no-deps", "-r", str(dispatch.ROOT / dispatch.CAD_LOCK)),
++            (str(python), "-m", "pip", "check"),
++            (str(python), "-B", dispatch.__file__, "verify-python",
++             str(dispatch.ROOT / dispatch.CAD_LOCK), str(summary), str(venv)),
++        ])
++        for call in child.call_args_list:
++            self.assertEqual(call.kwargs["env"], args[2])
++        self.assertEqual(json.loads((summary / "native-python.json").read_text()),
++                         {"executable": str(runtime), **native})
++
+     def test_gnss_native_route_scrubs_environment_and_rechecks_verified_venv(self):
+         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+         tools, summary, output = (root / name for name in ("tools", "summary", "output"))
