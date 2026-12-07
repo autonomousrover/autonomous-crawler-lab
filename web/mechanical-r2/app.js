@@ -191,6 +191,7 @@ async function loadCase(selection){
   records=records.filter(p=>key==='larger-pack-adverse'?p.id!=='battery/BT1':!p.id.startsWith('frame/')&&[0,1,2,5].includes(p.layer)).concat(extra);
  }
  if(records!==renderedRecords){
+  renderedRecords=null;
   build(records);
   renderedRecords=records;
  }else{
