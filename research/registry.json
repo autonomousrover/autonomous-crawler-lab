@@ -56352,10 +56352,10 @@
       "status": "running",
       "evidence_kind": "simulation",
       "created_at": "2026-12-07T12:07:58.778903+00:00",
-      "updated_at": "2026-12-07T12:35:48.093595+00:00",
+      "updated_at": "2026-12-07T12:41:19.690959+00:00",
       "question": "Does the exact frozen PCB8 source pair preserve a valid above-threshold overlap and strict original/local state under one verified common translation, without replacing the failed064 direct-free analytic gate?",
       "outcome": "Native065 completed and independently audited: one frozen PCB8 pair preserved positive overlap0.011918107088027126mm\u00b3 with exact endpoint state and retained raw BREP. This collision still needs redesign. Record completion waits for a separate actual hosted screenshot; native execution itself is terminal, not running.",
-      "next_steps": "Complete focused capture-route RED/GREEN and review, freeze the committed six-file static closure, then take and inspect one actual hosted screenshot. Only then close this record; retain failed064 and all original mechanical gates.",
+      "next_steps": "Capture-only missing-route RED47821984374 retained; additive route implemented. Independent review and full hostedGREEN must precede one source-pinned actual screenshot. Native065 is complete and must not rerun.",
       "notebook": "research/notebooks/mechanical-source-positive-065.md",
       "software": [
         {
@@ -56623,6 +56623,21 @@
           "path": "research/evidence/mechanical-source-positive-065/visualization/summary.svg",
           "sha256": "07608182127bdaf23dccf52f92924a1081ac791c10ef81f93955a339d3cbca07",
           "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-preparation/provider-red.zip",
+          "sha256": "171641073f9e845093a8f0affc35372707a8dc717ee6828ccb8891915e57a5f1",
+          "description": "Later screenshot preparation and original hosted missing-route RED; not new native science"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/capture-preparation/software-preparation.json",
+          "sha256": "ad8721a38c8904b7a7a3ff34c768842045b15dd5aebfb07556a538f993613991",
+          "description": "Later screenshot preparation and original hosted missing-route RED; not new native science"
+        },
+        {
+          "path": "configs/dispatch/capture-source065-attempt01-policy.json",
+          "sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+          "description": "Later screenshot preparation and original hosted missing-route RED; not new native science"
         }
       ],
       "visuals": [
