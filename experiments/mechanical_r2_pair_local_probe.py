@@ -26,6 +26,10 @@ ARCHIVE_SHAPE_COUNTS = {
     "TopAbs_COMPOUND": 1, "TopAbs_SOLID": 1, "TopAbs_SHELL": 1, "TopAbs_FACE": 2,
     "TopAbs_WIRE": 2, "TopAbs_EDGE": 8, "TopAbs_VERTEX": 16,
 }
+ROOT_MAX_DIMENSION = {
+    **state_probe.DIMENSIONS,
+    "TopAbs_COMPOUND": 3, "TopAbs_COMPSOLID": 3, "TopAbs_SHELL": 2, "TopAbs_WIRE": 1,
+}
 PLACEMENT_FLAGS = (
     "pass", "valid", "requested_translation", "shared_topology", "exact_inverse", "input_unchanged",
 )
@@ -179,14 +183,41 @@ def observe_local(out, manifest, row, original, local, order):
         artifact = row["raw_common_brep"] = state_probe.retain_bytes(
             out, manifest, "pair-local-common.brep", serialize_result(retained[0]))
         fingerprint = row.get("query", {}).get("raw", {}).get("fingerprint")
-        if fingerprint is not None and artifact["sha256"] != fingerprint:
-            raise ValueError("Retained Common BREP differs from the raw observation fingerprint")
+        if fingerprint != artifact["sha256"]:
+            raise ValueError("Raw observation fingerprint is missing or differs from retained Common BREP")
     except Exception as exc:
         row["raw_common_error"] = source.probe.error(exc)
         errors.append(row["raw_common_error"])
     if errors:
         row["evidence_errors"] = errors
         raise ValueError("Pair-local query or evidence capture did not complete")
+
+
+def coherent_raw_observation(query):
+    raw = query.get("raw", {})
+    counts = raw.get("shape_counts")
+    root = query.get("raw_result_type")
+    if not isinstance(root, str) or not isinstance(counts, dict):
+        return False
+    root = root.removeprefix("TopAbs_ShapeEnum.")
+    if (root not in counts or any(kind not in ROOT_MAX_DIMENSION
+                                  or type(count) is not int or count <= 0
+                                  for kind, count in counts.items())):
+        return False
+    dimension = max(state_probe.DIMENSIONS.get(kind, -1) for kind in counts)
+    if (type(query.get("raw_dimension")) is not int or query["raw_dimension"] != dimension
+            or dimension > ROOT_MAX_DIMENSION[root]
+            or "gross_mm3" not in query or "exceeds_pair_threshold" not in query):
+        return False
+
+    valid = raw.get("valid")
+    if query["gross_mm3"] is not None:
+        return source.numerical_eligible(query, stable=True)
+    if query["exceeds_pair_threshold"] is not None:
+        return False
+    if valid is True:
+        return dimension == -1 and query.get("errors") == [source.UNCERTIFIED]
+    return valid is False and query.get("errors") == ["ValueError: Invalid raw OCCT Common"]
 
 
 def run_pair(out, manifest, design, history, archive):
@@ -215,21 +246,7 @@ def run_pair(out, manifest, design, history, archive):
         stable = (row["original_before"] == row["original_after_query"]
                   and row["local_before"] == row["local_after"] and source.checker_unchanged(query))
         row["operands_state_verified_unchanged"] = stable
-        raw = query.get("raw", {})
-        counts = raw.get("shape_counts", {})
-        dimension = max((state_probe.DIMENSIONS.get(kind, -1) for kind in counts), default=-1)
-        errors = query.get("errors")
-        if raw.get("valid") is True:
-            raw_observation_complete = (errors == [] or (
-                errors == [source.UNCERTIFIED] and dimension == -1
-                and counts == {"TopAbs_COMPOUND": 1} and query.get("gross_mm3") is None))
-        else:
-            raw_observation_complete = (raw.get("valid") is False
-                                        and errors == ["ValueError: Invalid raw OCCT Common"]
-                                        and query.get("gross_mm3") is None)
-        row["representation_conclusion_eligible"] = (
-            stable and raw_observation_complete and bool(counts)
-            and query.get("raw_dimension") == dimension)
+        row["representation_conclusion_eligible"] = stable and coherent_raw_observation(query)
         row["numerical_conclusion_eligible"] = (
             row["representation_conclusion_eligible"] and source.numerical_eligible(query, stable))
         row["status"] = "source-diagnostic-completed"
