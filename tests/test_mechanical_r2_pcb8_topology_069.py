@@ -427,7 +427,12 @@ class CollectorContract(unittest.TestCase):
             "incidence": [{"vertex": "v", "edges": ["fixture-edge"], "faces": ["fixture-face"]}],
         }
         self.inputs = self.enterContext(patch.object(subject, "verify_inputs", return_value=self.records))
-        self.runtime = self.enterContext(patch.object(subject, "verify_runtime"))
+        # JSON-safe software fixture only. No native versions are measured here.
+        self.runtime = self.enterContext(patch.object(subject, "verify_runtime", return_value={
+            "synthetic_fixture": True, "python": "3.11.15",
+            "packages": {"build123d": "0.13.0", "cadquery-ocp-novtk": "8.0.1.1.0"},
+            "thread_env": {"MKL_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"},
+        }))
         self.loader = self.enterContext(patch.object(subject, "load_native", return_value=self.native))
 
     def successful_geometry(self, mutate=None):
