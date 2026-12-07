@@ -56349,42 +56349,73 @@
       "id": "mechanical-source-positive-065",
       "title": "Standalone actual-source PCB8 overlap preservation",
       "stage": "analysis",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "running",
+      "evidence_kind": "simulation",
       "created_at": "2026-12-07T12:07:58.778903+00:00",
-      "updated_at": "2026-12-07T12:24:42.868464+00:00",
+      "updated_at": "2026-12-07T12:35:48.093595+00:00",
       "question": "Does the exact frozen PCB8 source pair preserve a valid above-threshold overlap and strict original/local state under one verified common translation, without replacing the failed064 direct-free analytic gate?",
-      "outcome": "Planned only. No065 native result, general method adoption, geometry correction or fit acceptance exists.",
-      "next_steps": "Actual missing-helper RED and helper GREEN/route RED are retained. Complete independent final route review and full guarded hosted validation before source freeze and one new actual-source request.",
+      "outcome": "Native065 completed and independently audited: one frozen PCB8 pair preserved positive overlap0.011918107088027126mm\u00b3 with exact endpoint state and retained raw BREP. This collision still needs redesign. Record completion waits for a separate actual hosted screenshot; native execution itself is terminal, not running.",
+      "next_steps": "Complete focused capture-route RED/GREEN and review, freeze the committed six-file static closure, then take and inspect one actual hosted screenshot. Only then close this record; retain failed064 and all original mechanical gates.",
       "notebook": "research/notebooks/mechanical-source-positive-065.md",
-      "software": [],
+      "software": [
+        {
+          "name": "Python",
+          "version": "3.11.15",
+          "role": "Native diagnostic runtime",
+          "evidence": "research/evidence/mechanical-source-positive-065/attempt01/manifest.json"
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "Native CAD source construction",
+          "evidence": "research/evidence/mechanical-source-positive-065/attempt01/manifest.json"
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "OpenCascade native geometry",
+          "evidence": "research/evidence/mechanical-source-positive-065/attempt01/manifest.json"
+        },
+        {
+          "name": "Git",
+          "version": "2.56.1",
+          "role": "Immutable source input reads",
+          "evidence": "research/evidence/mechanical-source-positive-065/attempt01/manifest.json"
+        },
+        {
+          "name": "Research Workflow",
+          "version": "0.8.0",
+          "role": "Default shared hosted admission and supervision",
+          "evidence": "research/evidence/mechanical-source-positive-065/attempt01/host-context.json"
+        }
+      ],
       "parts": [],
-      "metadata_notes": "Separate actual source context;064 failed gate remains unchanged. Same one approved GEA352S60X6GT3500mAh standard2S pack, no procurement/charging/manual changes. Preserve exact native owners and all prior controls/failures. No synthetic fixture or other source pair is included. Bounded hand registration under local denial; Git history is authoritative, no CLI event is claimed. Full validation/build remains hosted.",
+      "metadata_notes": "Native run47820536880 is terminal success; running describes the unfinished record capture/publication gate. Standalone source context only, stage064_analytic_gate=failed-not-replaced, eligible_final_verdict=false. Raw Status binding exceptions are retrieval gaps, not native codes. Parts, manuals, approved single3500mAh standard2S pack, procurement and charging unchanged. Shared metadata hand edits use Git as authority; no CLI event is claimed.",
       "sources": [
         {
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
-          "commit": "f8054d0ba943b1a187149c6c4a49a02c26c63e7b",
+          "commit": "2c6e6bc33f683ac69959654d1b3276fc67df258d",
+          "path": "experiments/mechanical_r2_source_positive_probe.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "2c6e6bc33f683ac69959654d1b3276fc67df258d",
           "path": "experiments/mechanical_r2_interface_corpus.py"
         },
         {
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
-          "commit": "f8054d0ba943b1a187149c6c4a49a02c26c63e7b",
+          "commit": "2c6e6bc33f683ac69959654d1b3276fc67df258d",
           "path": "experiments/mechanical_r2_pair_local_probe.py"
         },
         {
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
-          "commit": "f8054d0ba943b1a187149c6c4a49a02c26c63e7b",
+          "commit": "2c6e6bc33f683ac69959654d1b3276fc67df258d",
           "path": "experiments/mechanical_r2_source_probe.py"
         },
         {
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
-          "commit": "f8054d0ba943b1a187149c6c4a49a02c26c63e7b",
+          "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
           "path": "experiments/mechanical_r2_cad.py"
-        },
-        {
-          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
-          "commit": "f8054d0ba943b1a187149c6c4a49a02c26c63e7b",
-          "path": "configs/mechanical-r2/cad-requirements-lock.txt"
         }
       ],
       "artifacts": [
@@ -56412,6 +56443,199 @@
           "path": "research/evidence/mechanical-source-positive-065/preregistration/software-preparation.json",
           "sha256": "015429b0e5016c28316e7547afcc5498328c46dd6425c660265877e0d4c14480",
           "description": "Original helper GREEN and expected missing-route RED; source preparation only"
+        },
+        {
+          "path": "configs/dispatch/capture-source065-attempt01-manifest.json",
+          "sha256": "2747d65a0b12be5bb92200162aa1aac3db0ce2f6e85a678d95f8fa9b32e41d88",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/README.md",
+          "sha256": "8f23677e365e5309b0a37a6516aa3dead69cbfce49ba7234d0471f55d4eb42a1",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/acquisition.json",
+          "sha256": "28a721a343a48e8982f18cebb23518eae3206941b29375839ed514eb204e7dad",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/current-source-inputs.json",
+          "sha256": "ae8dd045fd7de0bc52a7e31db9be1c368b0030c1a8adf58210981c7d4c66d409",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/dispatch-receipt.json",
+          "sha256": "497cc8f4a351d9dbcbd2421a06ed9af68598ae908baf39673142a599e1c0e193",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/execution-checkpoint.json",
+          "sha256": "8e3e79e97df53f1472178493c39880fbd5041aefb6fa082502beff21edb2be61",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/execution-status.json",
+          "sha256": "8e3e79e97df53f1472178493c39880fbd5041aefb6fa082502beff21edb2be61",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/full-software-green-provider.zip",
+          "sha256": "25a215e25ca12e786beac19b9a79740b93b13ab52505484722fc57aa5f5ca242",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/host-context.json",
+          "sha256": "c5679e04e0b1833436798abf8f2ac4fd0bd85dc775b2f69ce374754ba03e43d4",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/input-verification.json",
+          "sha256": "b4b56eae6d9b152dba1ceb1a7b7776845e087f97bedeef8e570f4b746cb6b9dc",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/inputs-status.json",
+          "sha256": "9da357311c3fd2a04991cedf6ca2d595d27b30b54d1230183842a650f1eb3b0f",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/install-status.json",
+          "sha256": "10d1982eb1d0ccbb994cc01eac7863867bc279eb1747e1e31b876148b514f604",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/manifest.json",
+          "sha256": "dd5a6a7e8b75ee5dcc292fb77c7656c9644047532ce83e072fd031318d1f49fd",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/native-analysis.json",
+          "sha256": "39fa13371d37d3dfecd2c096b713f9e7f3cc13cfea182bebf3b7aea0006b96ad",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/native-analysis.md",
+          "sha256": "30a8ae2f87a16731646e903ee98d3dddc03e3f8bf2faed2ff9b8a49b0fb7dfe5",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-common.brep",
+          "sha256": "4a9c47cb462f6f05839372f85b1934c70a331eb3551ec2eb0ed2d8e8a1fd0b52",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-constructed.json",
+          "sha256": "e0e2ab727c7bd43a3931e194138d883c2f430eef2c17402469757e06c803d0b9",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-query-ready.json",
+          "sha256": "643745313c203e17134ecd38ea6eeff3d71c2cf92e9a1cefdfea15d200cdcb60",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-started.json",
+          "sha256": "500e970ae4d8aca7d99ee1cb4cf3661bf8e8d8abc8932845bedf513e4fb9ef5b",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive.json.gz",
+          "sha256": "6c94d2e7571a025a312712eea613d4b7e15a6070918c21a20d6dd68cb21c1953",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/prelaunch-live-notices.json",
+          "sha256": "f98e6bc4f59ae71d2c9300e5f5b56090a808b95155fcb8d39e20a2d907dbb48d",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/provenance.json",
+          "sha256": "f997b31f8789acee9b4419dcb77594334d5d2938b9a7c882a5cc450fa6a3ef92",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/provider-stage-parts.json",
+          "sha256": "0d2ec96223d0e351fa067f8c6de4597b58cf746dd5f49c07277872337c3fdcd0",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/provider-stage.zip.part01",
+          "sha256": "018e97bf6fed841a0abb09418a9780149a53143d9a41a0f8aed0b715bb536710",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/provider-stage.zip.part02",
+          "sha256": "cc676d009f1c6a8eec1ddc97027f009fe403d2cd0aba583cdd2d4dd451235e34",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/provider-stage.zip.part03",
+          "sha256": "b95273f7b2eff375d426a34aa68c3d80270ef1c9e3baae97122df69958e806a8",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/provider-stage.zip.part04",
+          "sha256": "cf2413ff390ef346b0878ce0e98f065f90a9dbcb8ba75d8e398cf3f147a3f44f",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/provider-summary.zip",
+          "sha256": "12ac6115a17195d8265d05b13a0b7a3db185a58c99dd4dc1ea67b5732f5ae8cc",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/result-index.json",
+          "sha256": "432c9c7f8d5501561d52db9e47f02f0e6c72837c16d3d229d4f9bacaa87626d3",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/source-registration.json",
+          "sha256": "5eaffadc141ff231778bd560671de5a27cd45aceddaa199c528e8735dd4c70b6",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/stage-acquisition.json",
+          "sha256": "bea0e782d502deb5c5b2fa748f23522e4a17874db49f10fb68a5615f30bb75b6",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/toolchain.json",
+          "sha256": "17e22d8f3f84b9ac18c620583fb5907ec8256c7476d14f633d89f87e136cb1d0",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/workflow-history.json",
+          "sha256": "ca342236b3e7779aef3899e2d40b1f90b960e4ef0e1324af7ec68c0eb4e8122f",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/visualization/data.json",
+          "sha256": "abb87411925a311e2a2f012bebdda77184ca3b111ab76474fdfed693acaf1e0a",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/visualization/replay.html",
+          "sha256": "64d2a60a105f2a23197e60b5bf69a7abf325d03b64e84f71e846fde4efb2a2bb",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/visualization/summary.svg",
+          "sha256": "07608182127bdaf23dccf52f92924a1081ac791c10ef81f93955a339d3cbca07",
+          "description": "Verified native065 evidence, original archive recovery or recorded replay/capture plan; actual screenshot remains pending"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "research/evidence/mechanical-source-positive-065/visualization/summary.svg",
+          "alt": "Recorded PCB8 Common volume compared with the archived value, with translation and native endpoint checks",
+          "caption": "The frozen PCB8 tray and screw retained a modeled Common of 0.011918107088027126 mm\u00b3. The archived difference was 3.74e-14 mm\u00b3 against a 1.1191810708798972e-07 mm\u00b3 preservation limit. Original and translated endpoint states were unchanged. The stage 064 analytic gate remains failed and vehicle fit is unverified.",
+          "raw_artifacts": [
+            "research/evidence/mechanical-source-positive-065/attempt01/manifest.json",
+            "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-query-ready.json",
+            "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-common.brep"
+          ]
         }
       ]
     }
