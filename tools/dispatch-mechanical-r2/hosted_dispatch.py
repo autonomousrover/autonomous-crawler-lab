@@ -64,12 +64,21 @@ PCB8_TOPOLOGY_MODULE = "experiments.mechanical_r2_pcb8_topology_069"
 PCB8_TOPOLOGY_PINSET = CONFIG / f"{PCB8_TOPOLOGY_MODE}-inputs.json"
 PCB8_TOPOLOGY_PINSET_SHA256 = "ad6ac50a506f6c59ec99169e5b6f955cbf530059dcbe4a8c1cb4a15a2a86638d"
 PCB8_TOPOLOGY_SCOPE = "research/evidence/mechanical-pcb8-topology-069/preregistration/scope.json"
+PCB8_TOPOLOGY_REPLAY_MODE = "capture-pcb8-topology069-attempt01"
+PCB8_TOPOLOGY_REPLAY_MANIFEST = CONFIG / f"{PCB8_TOPOLOGY_REPLAY_MODE}-manifest.json"
+PCB8_TOPOLOGY_REPLAY_MANIFEST_SHA256 = "640579b3e967697b0c01ac5449e500eb0d41787521eae8560e234d973548df2a"
+PCB8_TOPOLOGY_REPLAY_STAGE = "mechanical-pcb8-topology-069"
+PCB8_TOPOLOGY_REPLAY_PROOF = {
+    "path": f"research/evidence/{PCB8_TOPOLOGY_REPLAY_STAGE}/attempt01/band-0-entire-tray-intersection-census.json.gz",
+    "bytes": 7202,
+    "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
+}
 AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE, GNSS_REPLAY_MODE,
-                      PCB8_RELIEF_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_MODE)
+                      PCB8_RELIEF_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_MODE, PCB8_TOPOLOGY_REPLAY_MODE)
 HISTORY_TOKEN_ENV = "MECHANICAL_R2_HISTORY_TOKEN"
 SINGLE_REPLAY_MODES = (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE,
                        SOURCE_POSITIVE_REPLAY_THIRD_MODE)
-REPLAY_MODES = (REPLAY_MODE, *SINGLE_REPLAY_MODES, GNSS_REPLAY_MODE, PCB8_REPLAY_MODE)
+REPLAY_MODES = (REPLAY_MODE, *SINGLE_REPLAY_MODES, GNSS_REPLAY_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_REPLAY_MODE)
 REPLAY_STAGES = (
     "mechanical-interface-probe-058",
     "mechanical-native-controls-059",
@@ -91,7 +100,8 @@ RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_THIRD_MODE: "ubuntu-22.04", GNSS_MODE: "ubuntu-24.04",
                  GNSS_REPLAY_MODE: "ubuntu-22.04", PCB8_RELIEF_MODE: "ubuntu-24.04",
-                 PCB8_REPLAY_MODE: "ubuntu-22.04", PCB8_TOPOLOGY_MODE: "ubuntu-24.04"}
+                 PCB8_REPLAY_MODE: "ubuntu-22.04", PCB8_TOPOLOGY_MODE: "ubuntu-24.04",
+                 PCB8_TOPOLOGY_REPLAY_MODE: "ubuntu-22.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
@@ -394,7 +404,8 @@ def replay_manifest_path(mode):
              SOURCE_POSITIVE_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_MANIFEST,
              SOURCE_POSITIVE_REPLAY_SECOND_MODE: SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST,
              SOURCE_POSITIVE_REPLAY_THIRD_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MANIFEST,
-             GNSS_REPLAY_MODE: GNSS_REPLAY_MANIFEST, PCB8_REPLAY_MODE: PCB8_REPLAY_MANIFEST}
+             GNSS_REPLAY_MODE: GNSS_REPLAY_MANIFEST, PCB8_REPLAY_MODE: PCB8_REPLAY_MANIFEST,
+             PCB8_TOPOLOGY_REPLAY_MODE: PCB8_TOPOLOGY_REPLAY_MANIFEST}
     if mode not in paths:
         raise ValueError("Unexpected static replay mode")
     return paths[mode]
@@ -408,10 +419,13 @@ def load_replay_manifest(mode=REPLAY_MODE):
         stages, path_count, mobile_suffix = ("mechanical-gnss-finish-067",), 6, "067"
     elif mode == PCB8_REPLAY_MODE:
         stages, path_count, mobile_suffix = ("mechanical-pcb8-relief-068",), 6, "068"
+    elif mode == PCB8_TOPOLOGY_REPLAY_MODE:
+        stages, path_count, mobile_suffix = (PCB8_TOPOLOGY_REPLAY_STAGE,), 6, "069"
     else:
         stages, path_count, mobile_suffix = ("mechanical-source-positive-065",), 6, "065"
     pinned = {GNSS_REPLAY_MODE: ("GNSS", GNSS_REPLAY_MANIFEST_SHA256),
-              PCB8_REPLAY_MODE: ("PCB8", PCB8_REPLAY_MANIFEST_SHA256)}.get(mode)
+              PCB8_REPLAY_MODE: ("PCB8", PCB8_REPLAY_MANIFEST_SHA256),
+              PCB8_TOPOLOGY_REPLAY_MODE: ("PCB8 topology", PCB8_TOPOLOGY_REPLAY_MANIFEST_SHA256)}.get(mode)
     if pinned:
         label, digest = pinned
         body = path.read_bytes()
@@ -433,6 +447,13 @@ def load_replay_manifest(mode=REPLAY_MODE):
         if manifest.get(key) != {"path": file.relative_to(ROOT).as_posix(),
                                  "bytes": file.stat().st_size, "sha256": sha(file)}:
             raise ValueError(f"Unexpected replay manifest {key}")
+    if mode == PCB8_TOPOLOGY_REPLAY_MODE and manifest.get("input_reference_commits") != {
+        "native_marker": "f58cc9c0c091f7ac962f5ca289709ba86b14af4f",
+        "native_source_parent": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+        "raw_evidence_source": "2954d370abeae7818fa3ea62092cc6dc867d9928",
+        "display_source": "efbde146f6f4c305ae22b4979358a96285b4cdc1",
+    }:
+        raise ValueError("Unexpected PCB8 topology replay source references")
     replays = manifest.get("replays")
     if not isinstance(replays, list) or len(replays) != len(stages):
         raise ValueError("Expected the complete selected static replay set")
@@ -450,13 +471,18 @@ def load_replay_manifest(mode=REPLAY_MODE):
         viewer, raw = replay.get("viewer_inputs"), replay.get("raw_fetch_inputs")
         if not isinstance(viewer, list) or len(viewer) != 3 or not isinstance(raw, list) or not raw:
             raise ValueError(f"Missing replay inputs for {stage}")
+        if mode != PCB8_TOPOLOGY_REPLAY_MODE and "interactive_proof" in replay:
+            raise ValueError("Interactive proof is restricted to the PCB8 topology replay")
         for record in viewer + raw:
             if not isinstance(record, dict) or set(record) != {"path", "bytes", "sha256"}:
                 raise ValueError(f"Malformed asset record for {stage}")
             name, size, digest = record["path"], record["bytes"], record["sha256"]
+            topology_gzip = (mode == PCB8_TOPOLOGY_REPLAY_MODE and record == PCB8_TOPOLOGY_REPLAY_PROOF
+                             and record is raw[0])
             if (not isinstance(name, str)
-                    or not re.fullmatch(r"research/evidence/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)+"
-                                        r"[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:html|json|svg|brep)", name)
+                    or (not topology_gzip and not re.fullmatch(
+                        r"research/evidence/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)+"
+                        r"[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:html|json|svg|brep)", name))
                     or type(size) is not int or not 0 < size <= 2 * 1024**2
                     or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)):
                 raise ValueError(f"Invalid static asset for {stage}")
@@ -490,6 +516,14 @@ def load_replay_manifest(mode=REPLAY_MODE):
                     or replay["native_run"] != 47874186326 or replay["expected_rows"] != 5
                     or replay["representative_filter"] != "Nominal guard stop"):
                 raise ValueError("Unexpected standalone PCB8 relief068 replay scope")
+        if mode == PCB8_TOPOLOGY_REPLAY_MODE:
+            base = f"research/evidence/{stage}/attempt01"
+            if ([record["path"] for record in raw] != [
+                    PCB8_TOPOLOGY_REPLAY_PROOF["path"], f"{base}/manifest.json", f"{base}/result-index.json"]
+                    or raw[0] != PCB8_TOPOLOGY_REPLAY_PROOF or replay.get("interactive_proof") != raw[0]
+                    or replay["native_run"] != 47899067762 or replay["expected_rows"] != 7
+                    or replay["representative_filter"] != "Failed E5 criterion"):
+                raise ValueError("Unexpected standalone PCB8 topology069 replay scope")
     sizes = [record["bytes"] for record in assets.values()]
     if (len(sizes) != path_count or manifest.get("distinct_paths") != len(sizes)
             or manifest.get("total_references") != references
@@ -497,6 +531,7 @@ def load_replay_manifest(mode=REPLAY_MODE):
             or sum(sizes) > (8 * 1024**2 if mode == REPLAY_MODE else 1024**2)
             or (mode == GNSS_REPLAY_MODE and sum(sizes) != 38439)
             or (mode == PCB8_REPLAY_MODE and (sum(sizes) != 44687 or max(sizes) != 22255))
+            or (mode == PCB8_TOPOLOGY_REPLAY_MODE and (sum(sizes) != 60170 or max(sizes) != 24395))
             or manifest.get("largest_file_bytes") != max(sizes)):
         raise ValueError("Unexpected static replay byte closure")
     if mode == SOURCE_POSITIVE_REPLAY_THIRD_MODE:
@@ -927,13 +962,22 @@ def verify_replay_capture(output, result, head, origin, manifest, pins):
                  "ready": True, "filter": replay["representative_filter"], "reset": True,
                  "native_run": replay["native_run"], "rows": replay["expected_rows"]}
                 for replay in replays]
+    if manifest.get("mode") == PCB8_TOPOLOGY_REPLAY_MODE:
+        if replays[0].get("interactive_proof") != PCB8_TOPOLOGY_REPLAY_PROOF:
+            raise ValueError("Unexpected approved PCB8 topology proof")
+        controls[0].update(reset_method="button", interactive_proof={
+            **PCB8_TOPOLOGY_REPLAY_PROOF, "status": "verified", "verified_requests": 1,
+        })
     mobile = manifest["mobile_overflow_only"]
     mobile_stage = next(item for item in controls
                         if item["stage"].endswith(f'-{mobile["stage_suffix"]}'))
     controls.append({**mobile_stage, "mobile": True,
                      "viewport": {key: mobile[key] for key in ("width", "height")}})
     if result["controls"] != controls:
-        raise ValueError("Replay selection, reset or mobile controls differ from approved manifest")
+        raise ValueError("Replay selection, reset, interactive proof or mobile controls differ from approved manifest")
+    if manifest.get("mode") == PCB8_TOPOLOGY_REPLAY_MODE and any(
+            type(row["interactive_proof"]["verified_requests"]) is not int for row in result["controls"]):
+        raise ValueError("PCB8 topology capture requires an integer verified-request count")
 
 
 def capture_replays(head, tools, summary, output, alias_parent):
@@ -1091,7 +1135,8 @@ def main():
             reference_mode = {GNSS_MODE: SOURCE_POSITIVE_MODE, PCB8_RELIEF_MODE: SOURCE_POSITIVE_MODE,
                               PCB8_TOPOLOGY_MODE: PCB8_RELIEF_MODE,
                               GNSS_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE,
-                              PCB8_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE}.get(mode, MODES[1])
+                              PCB8_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE,
+                              PCB8_TOPOLOGY_REPLAY_MODE: PCB8_REPLAY_MODE}.get(mode, MODES[1])
             if policy.read_bytes() != (CONFIG / f"{reference_mode}-policy.json").read_bytes():
                 raise ValueError("Opt-in route policy differs from the existing resource limits")
         status.update(mode=mode, source_commit=parents[0], host=platform.platform(),

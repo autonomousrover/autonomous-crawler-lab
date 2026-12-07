@@ -1,0 +1,146 @@
+name: Dispatch bounded mechanical R2 evidence
+on:
+  push:
+    branches:
+      - dispatch/mechanical-r2/interface057-probe02
+      - dispatch/mechanical-r2/capture056-attempt06
+      - dispatch/mechanical-r2/native-controls059-attempt01
+      - dispatch/mechanical-r2/native-state060-attempt01
+      - dispatch/mechanical-r2/native-owned061-attempt01
+      - dispatch/mechanical-r2/native-source062-attempt01
+      - dispatch/mechanical-r2/native-pair-local063-attempt01
+      - dispatch/mechanical-r2/native-interface064-attempt01
+      - dispatch/mechanical-r2/capture-replay058-064-attempt01
+      - dispatch/mechanical-r2/capture-source065-attempt01
+      - dispatch/mechanical-r2/capture-source065-attempt02
+      - dispatch/mechanical-r2/native-source-positive065-attempt01
+      - dispatch/mechanical-r2/capture-source065-attempt03
+      - dispatch/mechanical-r2/native-gnss067-attempt01
+      - dispatch/mechanical-r2/capture-gnss067-attempt01
+      - dispatch/mechanical-r2/native-pcb8-relief068-attempt01
+      - dispatch/mechanical-r2/capture-pcb8-relief068-attempt01
+      - dispatch/mechanical-r2/native-pcb8-topology069-attempt01
+      - dispatch/mechanical-r2/capture-pcb8-topology069-attempt01
+    paths:
+      - 'configs/dispatch/interface057-probe02-request.json'
+      - 'configs/dispatch/capture056-attempt06-request.json'
+      - 'configs/dispatch/native-controls059-attempt01-request.json'
+      - 'configs/dispatch/native-state060-attempt01-request.json'
+      - 'configs/dispatch/native-owned061-attempt01-request.json'
+      - 'configs/dispatch/native-source062-attempt01-request.json'
+      - 'configs/dispatch/native-pair-local063-attempt01-request.json'
+      - 'configs/dispatch/native-interface064-attempt01-request.json'
+      - 'configs/dispatch/capture-replay058-064-attempt01-request.json'
+      - 'configs/dispatch/capture-source065-attempt01-request.json'
+      - 'configs/dispatch/capture-source065-attempt02-request.json'
+      - 'configs/dispatch/native-source-positive065-attempt01-request.json'
+      - 'configs/dispatch/capture-source065-attempt03-request.json'
+      - 'configs/dispatch/native-gnss067-attempt01-request.json'
+      - 'configs/dispatch/capture-gnss067-attempt01-request.json'
+      - 'configs/dispatch/native-pcb8-relief068-attempt01-request.json'
+      - 'configs/dispatch/capture-pcb8-relief068-attempt01-request.json'
+      - 'configs/dispatch/native-pcb8-topology069-attempt01-request.json'
+      - 'configs/dispatch/capture-pcb8-topology069-attempt01-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: mechanical-r2-bounded-dispatch
+  cancel-in-progress: false
+jobs:
+  bounded-evidence:
+    permissions:
+      contents: read
+      actions: read
+    if: >-
+      github.run_attempt == '1' &&
+      github.event_name == 'push' &&
+      github.event.created && !github.event.deleted &&
+      ((github.ref_name == 'dispatch/mechanical-r2/interface057-probe02' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 interface057-probe02') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture056-attempt06' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture056-attempt06') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-controls059-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-controls059-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-state060-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-state060-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-owned061-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-owned061-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-source062-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-source062-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-pair-local063-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-pair-local063-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-interface064-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-interface064-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture-replay058-064-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-replay058-064-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-source-positive065-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-source-positive065-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture-source065-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-source065-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture-source065-attempt02' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-source065-attempt02') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture-source065-attempt03' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-source065-attempt03') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-gnss067-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-gnss067-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture-gnss067-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-gnss067-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-pcb8-relief068-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-pcb8-relief068-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture-pcb8-relief068-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-pcb8-relief068-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-pcb8-topology069-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-pcb8-topology069-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/capture-pcb8-topology069-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 capture-pcb8-topology069-attempt01'))
+    runs-on: ${{ github.ref == 'refs/heads/dispatch/mechanical-r2/capture-pcb8-topology069-attempt01' && 'ubuntu-22.04' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-pcb8-relief068-attempt01' && 'ubuntu-22.04' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-gnss067-attempt01' && 'ubuntu-22.04' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-source065-attempt03' && 'ubuntu-22.04' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-source065-attempt02' && 'ubuntu-22.04' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-source065-attempt01' && 'ubuntu-22.04' || (github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01') && 'ubuntu-22.04' || 'ubuntu-24.04' }}
+    timeout-minutes: 44
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/dispatch-mechanical-r2/
+            /configs/dispatch/
+      - name: Guard and dispatch the exact request
+        env:
+          DISPATCH_EVIDENCE: ${{ runner.temp }}/mechanical-r2-dispatch
+          MECHANICAL_R2_HISTORY_TOKEN: ${{ (github.ref == 'refs/heads/dispatch/mechanical-r2/capture-source065-attempt03' || github.ref == 'refs/heads/dispatch/mechanical-r2/native-gnss067-attempt01' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-gnss067-attempt01' || github.ref == 'refs/heads/dispatch/mechanical-r2/native-pcb8-relief068-attempt01' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-pcb8-relief068-attempt01' || github.ref == 'refs/heads/dispatch/mechanical-r2/native-pcb8-topology069-attempt01' || github.ref == 'refs/heads/dispatch/mechanical-r2/capture-pcb8-topology069-attempt01') && github.token || '' }}
+        run: bash tools/dispatch-mechanical-r2/select_hosted_python.sh
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: mechanical-r2-summary-${{ github.run_id }}
+          path: ${{ runner.temp }}/mechanical-r2-dispatch/summary/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: mechanical-r2-stage-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/interface057-probe02/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-controls059-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-state060-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-owned061-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-source062-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-pair-local063-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-interface064-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-replay058-064-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-source065-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-source065-attempt02/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-source-positive065-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-source065-attempt03/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-gnss067-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-gnss067-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-pcb8-relief068-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-pcb8-relief068-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-pcb8-topology069-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/capture-pcb8-topology069-attempt01/
+            research/evidence/mechanical-checkpointed-system-056/capture-06/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 30
