@@ -56,11 +56,15 @@ PCB8_RELIEF_REPLACEMENTS = {
     "experiments/mechanical_r2_docking.py":
         "21f34b772f6856ce6ff0702e3ef495ef18b2655667562578e2146d9f614a0987",
 }
-AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE, GNSS_REPLAY_MODE, PCB8_RELIEF_MODE)
+PCB8_REPLAY_MODE = "capture-pcb8-relief068-attempt01"
+PCB8_REPLAY_MANIFEST = CONFIG / f"{PCB8_REPLAY_MODE}-manifest.json"
+PCB8_REPLAY_MANIFEST_SHA256 = "077220cd28cc310162320df9949b4deb6989005c1d0472b677aa332dcc72f77d"
+AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE, GNSS_REPLAY_MODE,
+                      PCB8_RELIEF_MODE, PCB8_REPLAY_MODE)
 HISTORY_TOKEN_ENV = "MECHANICAL_R2_HISTORY_TOKEN"
 SINGLE_REPLAY_MODES = (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE,
                        SOURCE_POSITIVE_REPLAY_THIRD_MODE)
-REPLAY_MODES = (REPLAY_MODE, *SINGLE_REPLAY_MODES, GNSS_REPLAY_MODE)
+REPLAY_MODES = (REPLAY_MODE, *SINGLE_REPLAY_MODES, GNSS_REPLAY_MODE, PCB8_REPLAY_MODE)
 REPLAY_STAGES = (
     "mechanical-interface-probe-058",
     "mechanical-native-controls-059",
@@ -81,7 +85,8 @@ RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_THIRD_MODE: "ubuntu-22.04", GNSS_MODE: "ubuntu-24.04",
-                 GNSS_REPLAY_MODE: "ubuntu-22.04", PCB8_RELIEF_MODE: "ubuntu-24.04"}
+                 GNSS_REPLAY_MODE: "ubuntu-22.04", PCB8_RELIEF_MODE: "ubuntu-24.04",
+                 PCB8_REPLAY_MODE: "ubuntu-22.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
@@ -384,7 +389,7 @@ def replay_manifest_path(mode):
              SOURCE_POSITIVE_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_MANIFEST,
              SOURCE_POSITIVE_REPLAY_SECOND_MODE: SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST,
              SOURCE_POSITIVE_REPLAY_THIRD_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MANIFEST,
-             GNSS_REPLAY_MODE: GNSS_REPLAY_MANIFEST}
+             GNSS_REPLAY_MODE: GNSS_REPLAY_MANIFEST, PCB8_REPLAY_MODE: PCB8_REPLAY_MANIFEST}
     if mode not in paths:
         raise ValueError("Unexpected static replay mode")
     return paths[mode]
@@ -396,12 +401,17 @@ def load_replay_manifest(mode=REPLAY_MODE):
         stages, path_count, mobile_suffix = REPLAY_STAGES, 63, "063"
     elif mode == GNSS_REPLAY_MODE:
         stages, path_count, mobile_suffix = ("mechanical-gnss-finish-067",), 6, "067"
+    elif mode == PCB8_REPLAY_MODE:
+        stages, path_count, mobile_suffix = ("mechanical-pcb8-relief-068",), 6, "068"
     else:
         stages, path_count, mobile_suffix = ("mechanical-source-positive-065",), 6, "065"
-    if mode == GNSS_REPLAY_MODE:
+    pinned = {GNSS_REPLAY_MODE: ("GNSS", GNSS_REPLAY_MANIFEST_SHA256),
+              PCB8_REPLAY_MODE: ("PCB8", PCB8_REPLAY_MANIFEST_SHA256)}.get(mode)
+    if pinned:
+        label, digest = pinned
         body = path.read_bytes()
-        if hashlib.sha256(body).hexdigest() != GNSS_REPLAY_MANIFEST_SHA256:
-            raise ValueError("GNSS replay manifest differs from the reviewed digest")
+        if hashlib.sha256(body).hexdigest() != digest:
+            raise ValueError(f"{label} replay manifest differs from the reviewed digest")
         manifest = json.loads(body)
     else:
         manifest = json.loads(path.read_text())
@@ -468,12 +478,20 @@ def load_replay_manifest(mode=REPLAY_MODE):
                     or replay["native_run"] != 47842641817 or replay["expected_rows"] != 5
                     or replay["representative_filter"] != "Euclidean extent error"):
                 raise ValueError("Unexpected standalone GNSS067 replay scope")
+        if mode == PCB8_REPLAY_MODE:
+            expected_raw = [f"research/evidence/{stage}/attempt01/{name}" for name in
+                            ("observations.json", "manifest.json", "result-index.json")]
+            if ([record["path"] for record in raw] != expected_raw
+                    or replay["native_run"] != 47874186326 or replay["expected_rows"] != 5
+                    or replay["representative_filter"] != "Nominal guard stop"):
+                raise ValueError("Unexpected standalone PCB8 relief068 replay scope")
     sizes = [record["bytes"] for record in assets.values()]
     if (len(sizes) != path_count or manifest.get("distinct_paths") != len(sizes)
             or manifest.get("total_references") != references
             or manifest.get("distinct_bytes") != sum(sizes)
             or sum(sizes) > (8 * 1024**2 if mode == REPLAY_MODE else 1024**2)
             or (mode == GNSS_REPLAY_MODE and sum(sizes) != 38439)
+            or (mode == PCB8_REPLAY_MODE and (sum(sizes) != 44687 or max(sizes) != 22255))
             or manifest.get("largest_file_bytes") != max(sizes)):
         raise ValueError("Unexpected static replay byte closure")
     if mode == SOURCE_POSITIVE_REPLAY_THIRD_MODE:
@@ -1016,7 +1034,8 @@ def main():
         policy = CONFIG / f"{mode}-policy.json"
         if mode in AUTH_HISTORY_MODES:
             reference_mode = {GNSS_MODE: SOURCE_POSITIVE_MODE, PCB8_RELIEF_MODE: SOURCE_POSITIVE_MODE,
-                              GNSS_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE}.get(mode, MODES[1])
+                              GNSS_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE,
+                              PCB8_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE}.get(mode, MODES[1])
             if policy.read_bytes() != (CONFIG / f"{reference_mode}-policy.json").read_bytes():
                 raise ValueError("Opt-in route policy differs from the existing resource limits")
         status.update(mode=mode, source_commit=parents[0], host=platform.platform(),

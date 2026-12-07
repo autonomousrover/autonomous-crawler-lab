@@ -1,0 +1,131 @@
+{
+  "stage": "mechanical-pcb8-relief-068",
+  "title": "PCB8 nominal relief stopped at the first band",
+  "native_run": 47874186326,
+  "native_job": 146821379199,
+  "native_request_marker": "fd62954a2a577e6d61527d8d2b4f9c59f579882a",
+  "native_source_parent": "c06113e520c1d4e2e47319874c258dc4e822e4c1",
+  "status": "failed",
+  "eligible_final_verdict": false,
+  "eligible_nominal_clearance": false,
+  "observation_boundary": "Three distance controls passed. The native coupon stopped at the nominal topology guard before any target clearance measurement.",
+  "runtime": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "OCP": "8.0.1.1.0",
+    "package_count": 58,
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "controls": {
+    "disjoint": {
+      "distance_mm": 1.0,
+      "inner_solution": false
+    },
+    "contained-forward": {
+      "distance_mm": 0.0,
+      "inner_solution": true
+    },
+    "contained-reverse": {
+      "distance_mm": 0.0,
+      "inner_solution": true
+    }
+  },
+  "first_band": {
+    "z_interval_mm": [
+      138,
+      141.1
+    ],
+    "observed_internal_vertex_z_mm": [
+      141.0
+    ],
+    "actual_intersection_volume_mm3": 169.38399999999993,
+    "oracle_volume_mm3": 169.38400000000001,
+    "directed_missing": {
+      "valid": true,
+      "dimension": -1,
+      "volume_mm3": null
+    },
+    "directed_extra": {
+      "valid": true,
+      "dimension": -1,
+      "volume_mm3": null
+    },
+    "scope": "Partial band-0 set comparison only. Complete topology guard did not pass."
+  },
+  "not_reached": [
+    "remaining tower topology/bands",
+    "13 tray witnesses",
+    "target screw distance and Common",
+    "adverse arm",
+    "whole-tray delta"
+  ],
+  "rows": [
+    {
+      "unit": "Disjoint control",
+      "state": "Passed",
+      "finding": "Distance 1.0 mm. InnerSolution=false."
+    },
+    {
+      "unit": "Contained control, forward",
+      "state": "Passed",
+      "finding": "Distance 0.0 mm. InnerSolution=true in forward load order."
+    },
+    {
+      "unit": "Contained control, reverse",
+      "state": "Passed",
+      "finding": "Distance 0.0 mm. InnerSolution=true in reverse load order."
+    },
+    {
+      "unit": "Nominal guard stop",
+      "state": "Stopped",
+      "finding": "Band 0, z = 138–141.1 mm, had an internal vertex at z = 141 mm. The actual and oracle volumes were both about 169.384 mm³. Both directed differences were valid and empty, with numerical volume null. The complete topology guard did not pass."
+    },
+    {
+      "unit": "Adverse Ø5 arm",
+      "state": "Unexecuted",
+      "finding": "The nominal stop came before the remaining band checks, 13 tray probes, target screw distance or Common, the adverse arm, and whole-tray delta."
+    }
+  ],
+  "raw_sources": [
+    {
+      "label": "Native observation summary",
+      "href": "../attempt01/observations.json",
+      "sha256": "98f094896b5d85e2e9cf8f88556b17e5c2d3f78c8f55c6c14ef18c6361e43f30",
+      "bytes": 2456
+    },
+    {
+      "label": "Original native manifest",
+      "href": "../attempt01/manifest.json",
+      "sha256": "9f634e0992518ca4c6582f58e087c95080859a52e32dc86e9f2ff56f2606c6d6",
+      "bytes": 22255
+    },
+    {
+      "label": "Guarded run output index",
+      "href": "../attempt01/result-index.json",
+      "sha256": "e4dc68908513b8695df8e42a07fd54b345ede75b1bd8a33eeaf70702af9e7b15",
+      "bytes": 8237
+    }
+  ],
+  "download_archive": {
+    "label": "Original provider stage archive",
+    "href": "../attempt01/provider-stage.zip",
+    "bytes": 270140,
+    "sha256": "d06ee73681a36b485ec5dc61dcc54b532ac6391c46615824b301e374a461bf39"
+  },
+  "native_material_detail": {
+    "sha256": "0c28c4627d1e30f9df6d3bb13c1a4e6b2db176c188411684e89fbda16bdf7ec4",
+    "expanded_sha256": "f047a51810bfde5de4257bf4368145d1d75a3d18328bfc42c3b573fe5b3d7545",
+    "member": "nominal-protected-material-detail.json.gz"
+  },
+  "row_status": {
+    "Disjoint control": "passed",
+    "Contained control, forward": "passed",
+    "Contained control, reverse": "passed",
+    "Nominal guard stop": "failed",
+    "Adverse Ø5 arm": "unexecuted"
+  }
+}
