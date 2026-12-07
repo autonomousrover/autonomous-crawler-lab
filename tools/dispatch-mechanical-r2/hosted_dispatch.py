@@ -30,12 +30,24 @@ OWNED_MODE = "native-owned061-attempt01"
 SOURCE_MODE = "native-source062-attempt01"
 PAIR_LOCAL_MODE = "native-pair-local063-attempt01"
 CORPUS_MODE = "native-interface064-attempt01"
+REPLAY_MODE = "capture-replay058-064-attempt01"
+REPLAY_MANIFEST = CONFIG / f"{REPLAY_MODE}-manifest.json"
+REPLAY_STAGES = (
+    "mechanical-interface-probe-058",
+    "mechanical-native-controls-059",
+    "mechanical-operand-state-localization-060",
+    "mechanical-owned-context-controls-061",
+    "mechanical-source-interface-062",
+    "mechanical-pair-local-interface-063",
+    "mechanical-interface-corpus-064",
+)
 MODES = ("interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE, OWNED_MODE,
-         SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE)
+         SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE)
 RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  CONTROLS_MODE: "ubuntu-24.04", STATE_MODE: "ubuntu-24.04",
                  OWNED_MODE: "ubuntu-24.04", SOURCE_MODE: "ubuntu-24.04",
-                 PAIR_LOCAL_MODE: "ubuntu-24.04", CORPUS_MODE: "ubuntu-24.04"}
+                 PAIR_LOCAL_MODE: "ubuntu-24.04", CORPUS_MODE: "ubuntu-24.04",
+                 REPLAY_MODE: "ubuntu-22.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
@@ -255,8 +267,89 @@ def fetch_blob_paths(commit, paths):
         "--filter=blob:none", ORIGIN, "--stdin", input="\n".join(object_ids) + "\n")
 
 
+def replay_asset_index(manifest):
+    return {record["path"]: record for replay in manifest["replays"]
+            for group in ("viewer_inputs", "raw_fetch_inputs") for record in replay[group]}
+
+
+def load_replay_manifest():
+    manifest = json.loads(REPLAY_MANIFEST.read_text())
+    if (not isinstance(manifest, dict)
+            or manifest.get("mode") != REPLAY_MODE
+            or manifest.get("branch") != f"dispatch/mechanical-r2/{REPLAY_MODE}"
+            or manifest.get("request_path") != request_path(REPLAY_MODE)
+            or manifest.get("runner") != "github-hosted ubuntu-22.04 x86_64"
+            or manifest.get("desktop_viewport") != {"width": 1440, "height": 1040}
+            or manifest.get("mobile_overflow_only") != {"stage_suffix": "063", "width": 390, "height": 844}):
+        raise ValueError("Unexpected replay manifest metadata")
+    for key, file in (("policy_reference", CONFIG / "capture056-attempt06-policy.json"),
+                      ("chromium_reference", CHROMIUM_PIN)):
+        if manifest.get(key) != {"path": file.relative_to(ROOT).as_posix(),
+                                 "bytes": file.stat().st_size, "sha256": sha(file)}:
+            raise ValueError(f"Unexpected replay manifest {key}")
+    replays = manifest.get("replays")
+    if not isinstance(replays, list) or len(replays) != len(REPLAY_STAGES):
+        raise ValueError("Expected all seven replay stages")
+    assets = {}
+    references = 0
+    for stage, replay in zip(REPLAY_STAGES, replays):
+        suffix = stage.rsplit("-", 1)[1]
+        if (not isinstance(replay, dict) or replay.get("stage") != stage
+                or replay.get("desktop_png") != f"{suffix}-desktop.png"
+                or type(replay.get("native_run")) is not int or not 0 < replay["native_run"] < 2**53
+                or type(replay.get("expected_rows")) is not int or not 0 < replay["expected_rows"] < 2**53
+                or not isinstance(replay.get("representative_filter"), str)
+                or not replay["representative_filter"].strip()):
+            raise ValueError(f"Unexpected replay metadata for {stage}")
+        viewer, raw = replay.get("viewer_inputs"), replay.get("raw_fetch_inputs")
+        if not isinstance(viewer, list) or len(viewer) != 3 or not isinstance(raw, list) or not raw:
+            raise ValueError(f"Missing replay inputs for {stage}")
+        for record in viewer + raw:
+            if not isinstance(record, dict) or set(record) != {"path", "bytes", "sha256"}:
+                raise ValueError(f"Malformed asset record for {stage}")
+            name, size, digest = record["path"], record["bytes"], record["sha256"]
+            if (not isinstance(name, str)
+                    or not re.fullmatch(r"research/evidence/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)+"
+                                        r"[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:html|json|svg|brep)", name)
+                    or type(size) is not int or not 0 < size <= 2 * 1024**2
+                    or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+                raise ValueError(f"Invalid static asset for {stage}")
+            if name in assets and assets[name] != record:
+                raise ValueError(f"Conflicting static asset identity for {name}")
+            assets[name] = record
+            references += 1
+        expected_viewer = {f"research/evidence/{stage}/visualization/{name}"
+                           for name in ("replay.html", "data.json", "summary.svg")}
+        if ({record["path"] for record in viewer} != expected_viewer
+                or len({record["path"] for record in viewer + raw}) != len(viewer) + len(raw)):
+            raise ValueError(f"Invalid viewer triple or duplicate replay input for {stage}")
+    sizes = [record["bytes"] for record in assets.values()]
+    if (len(sizes) != 63 or manifest.get("distinct_paths") != len(sizes)
+            or manifest.get("total_references") != references
+            or manifest.get("distinct_bytes") != sum(sizes) or sum(sizes) > 8 * 1024**2
+            or manifest.get("largest_file_bytes") != max(sizes)):
+        raise ValueError("Unexpected static replay byte closure")
+    return manifest
+
+
 def hydrate(mode, head, summary):
-    if mode in (MODES[0], SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE):
+    if mode == REPLAY_MODE:
+        assets = replay_asset_index(load_replay_manifest())
+        fetch_blob_paths(head, sorted(assets))
+        sparse = (*BASE_PATHS, *(f"/{path}" for path in sorted(assets)))
+        subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                       input="\n".join(sparse) + "\n", text=True, cwd=ROOT, check=True)
+        hashes = {}
+        for name, record in assets.items():
+            path = ROOT / name
+            if (path.resolve() != path or not path.is_file()
+                    or path.stat().st_size != record["bytes"] or sha(path) != record["sha256"]):
+                raise ValueError(f"Static replay input differs from manifest: {name}")
+            hashes[name] = record["sha256"]
+        json_write(summary / "input-verification.json", {
+            "mode": mode, "head": head, "eligible_final_verdict": False, "hashes": hashes,
+        })
+    elif mode in (MODES[0], SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE):
         run("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
             "--no-recurse-submodules", "--filter=blob:none", ORIGIN, PRODUCER, PACKET)
         paths = [f"{PACKET_DIR}/{name}" for name in
@@ -481,6 +574,122 @@ def capture(head, tools, summary, alias_parent):
         stop_server(server)
 
 
+def verify_replay_capture(output, result, head, origin, manifest, pins):
+    replays = manifest["replays"]
+    viewport = manifest["desktop_viewport"]
+    expected_tools = {"platform": "linux", "arch": "x64", "node": NODE,
+                      "playwright": PLAYWRIGHT, "browser": pins["chromium"]}
+    if (result["status"] != "passed" or result["source"]["commit"] != head
+            or result["tools"] != expected_tools):
+        raise ValueError("Replay capture source or toolchain differs from pins")
+    proofs = result["verifiedAssets"]
+    if len(proofs) != manifest["distinct_paths"] or {
+            record["path"]: record for record in proofs} != replay_asset_index(manifest):
+        raise ValueError("Replay capture asset proofs differ from approved manifest")
+    names = [replay["desktop_png"] for replay in replays]
+    captures = result["captures"]
+    if ([item["path"] for item in captures] != names
+            or {path.name for path in output.glob("*.png")} != set(names)):
+        raise ValueError("Replay capture image set or order differs from approved manifest")
+    for replay, item in zip(replays, captures):
+        source_path = f'research/evidence/{replay["stage"]}/visualization/replay.html'
+        image = output / replay["desktop_png"]
+        if image.is_symlink() or not image.is_file():
+            raise ValueError(f"Missing owned replay image: {image.name}")
+        with image.open("rb") as file:
+            header = file.read(33)
+        width = int.from_bytes(header[16:20], "big")
+        height = int.from_bytes(header[20:24], "big")
+        if (len(header) != 33 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
+                or width != viewport["width"] or not viewport["height"] <= height <= 16384
+                or item["dimensions"] != {"width": width, "height": height}
+                or item["viewport"] != viewport or item["stage"] != replay["stage"]
+                or item["native_run"] != replay["native_run"] or item["source_path"] != source_path
+                or item["url"] != f"{origin}/{source_path}" or item["bytes"] != image.stat().st_size
+                or item["sha256"] != sha(image)):
+            raise ValueError(f"Replay image proof differs from captured bytes: {image.name}")
+    controls = [{"stage": replay["stage"], "viewport": viewport, "mobile": False,
+                 "ready": True, "filter": replay["representative_filter"], "reset": True,
+                 "native_run": replay["native_run"], "rows": replay["expected_rows"]}
+                for replay in replays]
+    mobile = manifest["mobile_overflow_only"]
+    mobile_stage = next(item for item in controls
+                        if item["stage"].endswith(f'-{mobile["stage_suffix"]}'))
+    controls.append({**mobile_stage, "mobile": True,
+                     "viewport": {key: mobile[key] for key in ("width", "height")}})
+    if result["controls"] != controls:
+        raise ValueError("Replay selection, reset or mobile controls differ from approved manifest")
+
+
+def capture_replays(head, tools, summary, output, alias_parent):
+    evidence = Path(os.environ["DISPATCH_EVIDENCE"])
+    stage = evidence / "stage"
+    if (not evidence.is_absolute() or evidence.resolve() != evidence
+            or output != stage / REPLAY_MODE or tools != evidence / "toolchain"
+            or summary != evidence / "summary"):
+        raise ValueError("Unexpected replay capture destination")
+    for directory in (evidence, stage, tools, summary):
+        info = directory.lstat()
+        if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid()
+                or stat.S_IMODE(info.st_mode) & 0o022):
+            raise ValueError(f"Replay capture requires an owned output directory: {directory}")
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    if not re.fullmatch(r"[0-9a-f]{40}", head) or head != os.environ.get("GITHUB_SHA"):
+        raise ValueError("Replay capture source does not match the request SHA")
+    manifest = load_replay_manifest()
+    assets = replay_asset_index(manifest)
+    receipt = json.loads((summary / "input-verification.json").read_text())
+    if receipt != {"mode": REPLAY_MODE, "head": head, "eligible_final_verdict": False,
+                   "hashes": {name: record["sha256"] for name, record in assets.items()}}:
+        raise ValueError("Replay capture input receipt differs from the committed manifest")
+    pins = json.loads((summary / "toolchain.json").read_text())
+    chromium = json.loads(CHROMIUM_PIN.read_text())
+    if (pins["node"] != NODE or pins["playwright"] != PLAYWRIGHT
+            or pins["chromium"] != chromium["version"]
+            or pins["playwright_core_bundle_sha256"] != PLAYWRIGHT_BUNDLE_SHA256
+            or pins["owned_browser_group_sha256"] != sha(HERE / "owned_browser_group.cjs")):
+        raise ValueError("Replay capture toolchain receipt differs from installed pins")
+    origin = f"http://127.0.0.1:{PORT}"
+    first_page = f'{origin}/research/evidence/{REPLAY_STAGES[0]}/visualization/replay.html'
+    env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1",
+           "NODE_PATH": str(tools / "node_modules"),
+           "MECHANICAL_R2_OWNED_BROWSER": pins["browser"]}
+    browser_env = capture_browser_environment(env, alias_parent)
+    server = subprocess.Popen([sys.executable, "-B", str(HERE / "serve_committed_tree.py"),
+                               "--repo", str(ROOT), "--commit", head, "--port", str(PORT)],
+                              cwd=ROOT, env=env)
+    loopback = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        for _ in range(40):
+            if server.poll() is not None:
+                raise RuntimeError("Commit-pinned loopback server exited during startup")
+            try:
+                with loopback.open(urllib.request.Request(first_page, method="HEAD"), timeout=1) as response:
+                    if response.headers["X-Source-Commit"] != head:
+                        raise RuntimeError("Loopback server returned a different Git source")
+                    break
+            except (OSError, urllib.error.URLError):
+                time.sleep(0.25)
+        else:
+            raise RuntimeError("Loopback server did not become ready")
+        run(pins["node_path"], "--require", str(HERE / "owned_browser_group.cjs"),
+            str(HERE / "replay_capture.cjs"), origin, str(output), pins["browser"],
+            str(REPLAY_MANIFEST), head, env=browser_env)
+        audit = output / "capture-audit.json"
+        result = json.loads(audit.read_text())
+        verify_replay_capture(output, result, head, origin, manifest, pins)
+        json_write(output / "manifest.json", {
+            "status": "passed", "mode": REPLAY_MODE, "source_commit": head,
+            "eligible_final_verdict": False, "eligible_native_result": False,
+            "capture_manifest_sha256": sha(REPLAY_MANIFEST), "capture_audit_sha256": sha(audit),
+            "captures": result["captures"], "controls": result["controls"],
+            "verified_assets": result["verifiedAssets"],
+        })
+    finally:
+        stop_server(server)
+
+
 def dispatch(policy, phase, command, job_id, summary):
     cli = [sys.executable, "-B", str(VENDOR / "scripts/job_dispatch.py")]
     args = ["--workspace", str(ROOT), "--policy", str(policy)]
@@ -566,7 +775,7 @@ def main():
                       launcher_python=platform.python_version(), launcher_executable=sys.executable,
                       policy=check_policy(policy), policy_sha256=sha(policy),
                       dispatcher=verify_vendor())
-        if mode == MODES[1]:
+        if mode in (MODES[1], REPLAY_MODE):
             status["kernel_user_namespaces"] = kernel_namespace_context()
         json_write(summary / "host-context.json", status)
         status["phase"] = "workflow-history"
@@ -576,7 +785,9 @@ def main():
         copy_diagnostics = mode != MODES[1]
         output = stage / mode if copy_diagnostics else CAPTURE
         cli = [sys.executable, "-B", __file__]
-        if copy_diagnostics:
+        if mode == REPLAY_MODE:
+            execution = [*cli, "capture-replays", head, str(tools), str(summary), str(output)]
+        elif copy_diagnostics:
             action = {
                 CONTROLS_MODE: "run-controls-native",
                 STATE_MODE: "run-state-native",
@@ -596,7 +807,7 @@ def main():
         for phase, command in work.items():
             status["phase"] = phase
             job_id = f"{mode}-{env['GITHUB_RUN_ID']}-{phase}"
-            if mode == MODES[1] and phase == "execution":
+            if mode in (MODES[1], REPLAY_MODE) and phase == "execution":
                 with capture_temp_alias() as alias_parent:
                     dispatch(policy, phase, [*command, alias_parent], job_id, summary)
             else:
@@ -634,6 +845,8 @@ if __name__ == "__main__":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=PAIR_LOCAL_MODULE)
         elif action == "run-interface-corpus-native":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=CORPUS_MODULE)
+        elif action == "capture-replays" and len(args) == 5:
+            capture_replays(args[0], *(Path(arg) for arg in args[1:]))
         elif action == "capture":
             capture(args[0], Path(args[1]), Path(args[2]), Path(args[3]))
         else:

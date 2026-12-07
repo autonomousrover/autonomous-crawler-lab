@@ -52,6 +52,7 @@ SOURCE_INPUTS = (*OWNED_INPUTS, "experiments/mechanical_r2_source_probe.py")
 PAIR_LOCAL_MODE = "native-pair-local063-attempt01"
 PAIR_LOCAL_MODULE = "experiments.mechanical_r2_pair_local_probe"
 PAIR_LOCAL_INPUTS = (*SOURCE_INPUTS, "experiments/mechanical_r2_pair_local_probe.py")
+REPLAY_MODE = "capture-replay058-064-attempt01"
 CORPUS_MODE = "native-interface064-attempt01"
 CORPUS_MODULE = "experiments.mechanical_r2_interface_corpus"
 CORPUS_INPUTS = (*PAIR_LOCAL_INPUTS, "experiments/mechanical_r2_interface_corpus.py")
@@ -93,9 +94,13 @@ class HostedDispatch(unittest.TestCase):
                                                  OWNED_MODE: "ubuntu-24.04",
                                                  SOURCE_MODE: "ubuntu-24.04",
                                                  PAIR_LOCAL_MODE: "ubuntu-24.04",
-                                                 CORPUS_MODE: "ubuntu-24.04"})
+                                                 CORPUS_MODE: "ubuntu-24.04",
+                                                 REPLAY_MODE: "ubuntu-22.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
-        self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
+        prefix = "refs/heads/dispatch/mechanical-r2/"
+        self.assertIn(
+            f"(github.ref == '{prefix}capture056-attempt06' || github.ref == '{prefix}{REPLAY_MODE}')"
+            " && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
         self.assertIn("configs/dispatch/capture056-attempt06-request.json", workflow)
         self.assertIn(dispatch.marker_subject("capture056-attempt06"), workflow)
         self.assertIn("research/evidence/mechanical-checkpointed-system-056/capture-06/", workflow)
@@ -139,6 +144,164 @@ class HostedDispatch(unittest.TestCase):
 
     def test_corpus_mode_binds_exact_first_creation_push_and_workflow_selector(self):
         self.assert_mode_first_push_and_selector(CORPUS_MODE, 7)
+
+    def test_replay_mode_binds_exact_first_creation_push_and_workflow_selector(self):
+        self.assert_mode_first_push_and_selector(REPLAY_MODE, 8)
+
+    def test_replay_mode_is_a_browser_mode_with_the_existing_chromium_pin(self):
+        self.assertEqual(getattr(dispatch, "REPLAY_MODE", None), REPLAY_MODE)
+        self.assertNotIn(REPLAY_MODE, dispatch.CURRENT_NATIVE_INPUTS)
+        self.assertEqual(hashlib.sha256(dispatch.CHROMIUM_PIN.read_bytes()).hexdigest(),
+                         "b81a921bf4ccb2ee3a0a91a1833fa80fa51547c05458c0648297a413c696fbb4")
+
+    def test_replay_manifest_rejects_unsafe_paths_conflicting_hashes_and_incomplete_batch(self):
+        load = getattr(dispatch, "load_replay_manifest", None)
+        self.assertTrue(callable(load), "Missing static replay manifest validation")
+        approved = load()
+        self.assertEqual(approved["mode"], REPLAY_MODE)
+        self.assertEqual(len(approved["replays"]), 7)
+        with tempfile.TemporaryDirectory() as directory:
+            candidate = Path(directory) / "manifest.json"
+            for defect in ("traversal", "step", "conflicting-hash", "missing-replay"):
+                with self.subTest(defect=defect):
+                    data = json.loads(json.dumps(approved))
+                    raw = data["replays"][0]["raw_fetch_inputs"]
+                    if defect == "traversal":
+                        raw[0]["path"] = "research/evidence/../../configs/settings.json"
+                    elif defect == "step":
+                        raw[0]["path"] = "research/evidence/example/assembly.step.gz"
+                    elif defect == "conflicting-hash":
+                        raw.append({**raw[0], "sha256":
+                                    "0" * 64 if raw[0]["sha256"] != "0" * 64 else "1" * 64})
+                    else:
+                        data["replays"].pop()
+                    candidate.write_text(json.dumps(data))
+                    with patch.object(dispatch, "REPLAY_MANIFEST", candidate):
+                        with self.assertRaises(ValueError):
+                            load()
+
+    def test_replay_hydration_only_hashes_current_explicit_static_closure(self):
+        self.assertIn(REPLAY_MODE, dispatch.MODES, "Missing replay hydration mode")
+        manifest = dispatch.load_replay_manifest()
+        expected = {item["path"]: item["sha256"]
+                    for replay in manifest["replays"]
+                    for field in ("viewer_inputs", "raw_fetch_inputs")
+                    for item in replay[field]}
+        self.assertEqual(len(expected), 63)
+        manifest_path = dispatch.REPLAY_MANIFEST.relative_to(dispatch.ROOT).as_posix()
+        self.assertEqual(manifest_path, f"configs/dispatch/{REPLAY_MODE}-manifest.json")
+        with tempfile.TemporaryDirectory() as directory:
+            summary = Path(directory)
+            with (patch.object(dispatch, "fetch_blob_paths") as blobs,
+                  patch.object(dispatch, "run") as commanded,
+                  patch.object(dispatch.subprocess, "run") as sparse):
+                dispatch.hydrate(REPLAY_MODE, self.head, summary)
+            commanded.assert_not_called()
+            fetched = set()
+            bootstrap = {path.strip("/") for path in dispatch.BASE_PATHS}
+            for call in blobs.call_args_list:
+                revision, paths = call.args
+                self.assertEqual(revision, self.head)
+                self.assertTrue(set(paths) <= set(expected) | {manifest_path} | bootstrap)
+                fetched.update(paths)
+            self.assertTrue(set(expected) <= fetched)
+            sparse.assert_called_once()
+            self.assertEqual(sparse.call_args.args[0],
+                             ["git", "sparse-checkout", "set", "--no-cone", "--stdin"])
+            patterns = set(sparse.call_args.kwargs["input"].splitlines())
+            self.assertTrue({f"/{path}" for path in expected} <= patterns)
+            self.assertTrue(patterns <= {f"/{path}" for path in (*expected, manifest_path)}
+                            | set(dispatch.BASE_PATHS))
+            receipt = json.loads((summary / "input-verification.json").read_text())
+            self.assertEqual(receipt["mode"], REPLAY_MODE)
+            self.assertEqual(receipt["head"], self.head)
+            self.assertIs(receipt["eligible_final_verdict"], False)
+            receipt_hashes = receipt["hashes"]
+            self.assertEqual({path: digest for path, digest in receipt_hashes.items()
+                              if path != manifest_path}, expected)
+
+    def test_replay_dispatch_keeps_three_phases_and_short_alias_around_execution(self):
+        self.assertIn(REPLAY_MODE, dispatch.MODES, "Missing replay execution mode")
+        message = dispatch.marker_subject(REPLAY_MODE)
+        ref = f"refs/heads/dispatch/mechanical-r2/{REPLAY_MODE}"
+        request = dict(schema_version=1, mode=REPLAY_MODE, event="push", source_commit=self.parent)
+        with tempfile.TemporaryDirectory() as directory:
+            evidence = Path(directory) / "evidence"
+            summary, tools, output = (evidence / "summary", evidence / "toolchain",
+                                      evidence / "stage" / REPLAY_MODE)
+            event_file = Path(directory) / "event.json"
+            event_file.write_text(json.dumps({**self.event, "head_commit": {"message": message}}))
+            env = {**self.env, "GITHUB_REF": ref, "DISPATCH_EVIDENCE": str(evidence),
+                   "GITHUB_EVENT_PATH": str(event_file), "GITHUB_RUN_ID": "20"}
+            phases, aliases = [], []
+
+            def guarded_phase(policy, phase, command, job_id, observed_summary):
+                self.assertEqual(policy.name, f"{REPLAY_MODE}-policy.json")
+                self.assertEqual(job_id, f"{REPLAY_MODE}-20-{phase}")
+                self.assertEqual(observed_summary, summary)
+                self.assertEqual(command[:3], [sys.executable, "-B", dispatch.__file__])
+                phases.append((phase, command[3:]))
+                if phase == "execution":
+                    alias = Path(command[-1])
+                    self.assertTrue(alias.is_dir())
+                    aliases.append(alias)
+                    output.mkdir()
+                    (output / "manifest.json").write_text('{"eligible_final_verdict": false}')
+                    raise RuntimeError("simulated capture failure")
+
+            with (patch.dict(os.environ, env, clear=True),
+                  patch.object(dispatch.platform, "system", return_value="Linux"),
+                  patch.object(dispatch.platform, "machine", return_value="x86_64"),
+                  patch.object(dispatch.platform, "freedesktop_os_release",
+                               return_value={"ID": "ubuntu", "VERSION_ID": "22.04"}),
+                  patch.object(dispatch, "git", side_effect=[
+                      f"{self.head} {self.parent}", json.dumps(request), message,
+                      f"A\t{dispatch.request_path(REPLAY_MODE)}"]),
+                  patch.object(dispatch, "dispatch", side_effect=guarded_phase),
+                  patch.object(dispatch, "read_run_history") as history):
+                with self.assertRaisesRegex(RuntimeError, "simulated capture failure"):
+                    dispatch.main()
+                self.assertEqual(dict(os.environ), env)
+            history.assert_called_once_with(ref.removeprefix("refs/heads/"), self.head, 20, summary)
+            self.assertEqual(len(aliases), 1)
+            self.assertEqual(phases, [
+                ("inputs", ["hydrate", REPLAY_MODE, self.head, str(summary)]),
+                ("install", ["install", REPLAY_MODE, str(tools), str(summary)]),
+                ("execution", ["capture-replays", self.head, str(tools), str(summary),
+                               str(output), str(aliases[0])]),
+            ])
+            self.assertFalse(aliases[0].exists())
+            self.assertEqual((summary / "diagnostics/manifest.json").read_bytes(),
+                             (output / "manifest.json").read_bytes())
+
+    def test_replay_policy_and_execution_keep_existing_limits_and_shared_state(self):
+        policy = dispatch.CONFIG / f"{REPLAY_MODE}-policy.json"
+        existing = dispatch.CONFIG / "capture056-attempt06-policy.json"
+        self.assertTrue(policy.is_file(), "Missing replay capture policy")
+        self.assertEqual(policy.read_bytes(), existing.read_bytes())
+        self.assertEqual(hashlib.sha256(policy.read_bytes()).hexdigest(),
+                         "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575")
+        cli = [sys.executable, "-B", str(dispatch.VENDOR / "scripts/job_dispatch.py")]
+        args = ["--workspace", str(dispatch.ROOT), "--policy", str(policy)]
+        job = f"{REPLAY_MODE}-20-execution"
+        command = ["mock-capture-replays"]
+        with tempfile.TemporaryDirectory() as directory:
+            summary = Path(directory)
+
+            def invoke(argv, stdout):
+                stdout.write(b'{"status":"succeeded"}')
+                return subprocess.CompletedProcess(argv, 0)
+
+            with patch.object(dispatch.subprocess, "run", side_effect=invoke) as child:
+                dispatch.dispatch(policy, "execution", command, job, summary)
+                self.assertEqual([call.args[0] for call in child.call_args_list],
+                                 [[*cli, "check", *args],
+                                  [*cli, "run", *args, "--job-id", job, "--", *command]])
+                receipt = (summary / "execution-status.json").read_bytes()
+                with self.assertRaises(FileExistsError):
+                    dispatch.dispatch(policy, "execution", command, job, summary)
+                self.assertEqual(child.call_count, 2)
+                self.assertEqual((summary / "execution-status.json").read_bytes(), receipt)
 
     def assert_mode_first_push_and_selector(self, mode, index):
         self.assertIn(mode, dispatch.MODES, "Missing hosted native mode")

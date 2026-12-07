@@ -1,0 +1,80 @@
+{
+  "diagnostics": {
+    "copied_bytes": 581935,
+    "omissions": []
+  },
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "error": "RuntimeError: Dispatcher did not complete execution: failed",
+  "event": "push",
+  "files": [
+    {
+      "bytes": 171,
+      "path": "analytic-disjoint-common.brep",
+      "sha256": "396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0"
+    },
+    {
+      "bytes": 34846,
+      "path": "analytic-disjoint-constructed.json",
+      "sha256": "e894b7512bbe799d80fb65d50d6dbd67b8264bf2610c0b2cc76f9bbc62a7b6c1",
+      "summary_path": "diagnostics/analytic-disjoint-constructed.json"
+    },
+    {
+      "bytes": 36074,
+      "path": "analytic-disjoint-query-ready.json",
+      "sha256": "75c6f4536cffb2ad7db3590404bbd2731b06233acfbd2dce83e53d4bcb0877f8",
+      "summary_path": "diagnostics/analytic-disjoint-query-ready.json"
+    },
+    {
+      "bytes": 121,
+      "path": "analytic-disjoint-started.json",
+      "sha256": "77f934f49779d5f16f5aa2fbf70b24b4b61e5d633faa31cc641b7c99466df4aa",
+      "summary_path": "diagnostics/analytic-disjoint-started.json"
+    },
+    {
+      "bytes": 501442,
+      "path": "analytic-disjoint.json",
+      "sha256": "39f878b6e24f135de2afe9b21637bc2382967d0d88fee4415610438e71d8f345",
+      "summary_path": "diagnostics/analytic-disjoint.json"
+    },
+    {
+      "bytes": 9452,
+      "path": "manifest.json",
+      "sha256": "59a67830a9db18c7f5802445c29bcb3ddec78e378d40872007c223c8fb1eeab4",
+      "summary_path": "diagnostics/manifest.json"
+    }
+  ],
+  "head": "46afdfe2ac99c35bceccff21c63034f80f7629a1",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "image_version": "20261129.29.1",
+  "launcher_executable": "/usr/bin/python3",
+  "launcher_python": "3.12.3",
+  "mode": "native-interface064-attempt01",
+  "phase": "execution",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720
+  },
+  "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "ref": "refs/heads/dispatch/mechanical-r2/native-interface064-attempt01",
+  "run_attempt": "1",
+  "run_id": "47808415690",
+  "runner_image": "ubuntu-24.04",
+  "source_commit": "f8054d0ba943b1a187149c6c4a49a02c26c63e7b",
+  "status": "failed"
+}

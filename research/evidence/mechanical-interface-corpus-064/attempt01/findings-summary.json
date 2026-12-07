@@ -1,0 +1,45 @@
+{
+  "scope": "Failed direct Solid-root disjoint prerequisite; not a vehicle fit or method adoption",
+  "run": 47808415690,
+  "job": 146592235334,
+  "marker": "46afdfe2ac99c35bceccff21c63034f80f7629a1",
+  "source_parent": "f8054d0ba943b1a187149c6c4a49a02c26c63e7b",
+  "status": "failed",
+  "executed_units": [
+    "analytic-disjoint"
+  ],
+  "not_executed": [
+    "touching analytic",
+    "below-threshold analytic",
+    "above-threshold analytic",
+    "PCB8 positive",
+    "own-jacket reference",
+    "J1524 full-parent"
+  ],
+  "translation": {
+    "delta_mm": [
+      -1.5100000000000002,
+      -0.05,
+      -0.05
+    ],
+    "originals_unchanged_after_placement": true,
+    "source_and_local_mutated_after_query": true,
+    "observed_changes": "Only each root Free flag true to false, root flag bit and BREP fingerprint; other86-row flags, geometry and placement stable. Operand bytes were not retained, so no byte offset is claimed."
+  },
+  "raw_common": {
+    "valid": true,
+    "dimension": -1,
+    "accepted_mm3": null,
+    "errors": [
+      "Operand state changed or could not be verified"
+    ],
+    "brep_path": "analytic-disjoint-common.brep",
+    "bytes": 171,
+    "sha256": "396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0"
+  },
+  "representation_conclusion_eligible": false,
+  "numerical_conclusion_eligible": false,
+  "eligible_final_verdict": false,
+  "interpretation": "Rigid relocation shares topology and did not protect original operand state in this direct free-root control. No internal OCCT causal call is identified. Prior063 remains a separate one-pair observation, not universal qualification.",
+  "next_gate": "Preserve this failed gate; separately plan exact source-context positive preservation before any method adoption. No corpus rerun or conversion of null to zero."
+}
