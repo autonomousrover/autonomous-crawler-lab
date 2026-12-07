@@ -57844,12 +57844,12 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-07T15:44:35.012624+00:00",
-      "updated_at": "2026-12-07T16:24:37.619715+00:00",
+      "updated_at": "2026-12-07T16:30:58.778770+00:00",
       "question": "Can the exact nominal PCB8 corner relief provide positive native solid separation and preserve the complete local tower/guide material while an independent undersized relief retains the original-type collision?",
-      "outcome": "Nativeunexecuted. MissingmoduleRED47859788210 and actual3failurehardeningRED47864552347 preserved. Three minimalmainfixes passed independent spec/qualityreview against unchanged18tests/material/scope; fullguardedsoftwareGREEN pending. No native or originalsystemgatepassed.",
-      "next_steps": "Observe fullguardedsoftwareGREEN onexactreviewedmaincandidate. Thenfreeze literalinputpin/source and add6routecontracts for actualmissing-native-routeRED before routerimplementation/fullGREEN/prelaunchreview. No native068request yet.",
+      "outcome": "Nativeunexecuted. All47combinedsoftwaremethods passed(twohistoricalnativeSKIPs) and104dispatch passed in47866145033; publication validation correctly rejected a newupstreamdoc reference misclassified as projectcheckout. Referenceclassification corrected with unchanged exactrevision/hash receipts; fullguardedsource/build verification pending. No native/originalsystemgatepassed.",
+      "next_steps": "Verify correctedreference metadata through unchangedfullhostedsource/visual/106pagepipeline; then fixedinputpin and6routecontracts actualRED before routerimplementation/fullGREEN/prelaunchreview.",
       "notebook": "research/notebooks/mechanical-pcb8-relief-068.md",
-      "metadata_notes": "Planned nominal CAD coupon only. Custom R2 PETGtray and frozen nominal SSCF-M3-10-A2 screw proxy are geometric inputs; no new part/vendor selection. Existing056BOM/manufacturer sources stay authoritative; actual delivered tolerances/print material remain unqualified. Empty parts list is not an inventory. All11externalbearingpatches and every original system/manufacturing/load gate remain open. No native execution, result figure or actual screenshot exists. Nativecontrol failure064 and archivedpositive065 preserved. Root hand edits use Git authority, no fabricated CLIevents.",
+      "metadata_notes": "Planned nominal CAD coupon only. Custom R2 PETGtray and frozen nominal SSCF-M3-10-A2 screw proxy are geometric inputs; no new part/vendor selection. Existing056BOM/manufacturer sources stay authoritative; actual delivered tolerances/print material remain unqualified. Empty parts list is not an inventory. All11externalbearingpatches and every original system/manufacturing/load gate remain open. No native execution, result figure or actual screenshot exists. Nativecontrol failure064 and archivedpositive065 preserved. Root hand edits use Git authority, no fabricated CLIevents. UpstreamOCCT C++ is an immutable URL/hash review reference, not a projectsource checkout compiled by this coupon; actualOCPwheel/runtime and behavior remain separate.",
       "software": [
         {
           "name": "Python",
@@ -57887,11 +57887,6 @@
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
           "commit": "37e744d961f25e41bb3699c14e76a66b80f16b56",
           "path": "experiments/mechanical_r2_docking.py"
-        },
-        {
-          "repository": "https://github.com/Open-Cascade-SAS/OCCT",
-          "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
-          "path": "src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.cxx"
         }
       ],
       "artifacts": [
@@ -58049,6 +58044,31 @@
           "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/software-preparation.json",
           "sha256": "2ae511a4ed2fa6be407085824ccf4988fd382aec6ba0de3115f4efcfc4b500ae",
           "description": "Independent sourcehardeningPASS and exactcandidate preparation after actualRED; fullhostedGREEN/nativevalidation pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/software-green-attempt01-provider.zip",
+          "sha256": "0df98aa576391b3d9b1378bb00b603f01c967be0ac7af8b03f16406acb3e3f07",
+          "description": "Original publication-check failure and minimal upstream-reference metadata correction; softwarepassed/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/software-green-attempt01.json",
+          "sha256": "2600663034379a5bc77b6f886d65f0bdbadfb6222d23485a4fbe57188973d87a",
+          "description": "Original publication-check failure and minimal upstream-reference metadata correction; softwarepassed/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/upstream-reference-classification.md",
+          "sha256": "2e70b9e896c40e76b9d79459170e0775831a8d4363830cc2d247c90614e1d195",
+          "description": "Original publication-check failure and minimal upstream-reference metadata correction; softwarepassed/no nativeCAD"
+        }
+      ],
+      "links": [
+        {
+          "label": "Pinned upstream OCCT8.0.1 distance implementation reference; filehash in source receipt",
+          "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.cxx"
+        },
+        {
+          "label": "Pinned upstream OCCT8.0.1 distance API header reference; filehash in source receipt",
+          "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.hxx"
         }
       ]
     }
