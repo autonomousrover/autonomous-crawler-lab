@@ -12,9 +12,13 @@ from experiments import mechanical_r2_pair_local_probe as subject
 KEYS = (("harness/cut-118", 3), ("tack/cut-118-2", 0))
 DELTA = [-32, -40, -79]
 UNCERTIFIED = "Unbounded volume or empty result without certified separation/contact"
+RESULT_FINGERPRINT = hashlib.sha256(b"invalid BREP").hexdigest()
+COMPOUND_TYPE = "TopAbs_ShapeEnum.TopAbs_COMPOUND"
 INVALID = {"gross_mm3": None, "errors": ["ValueError: Invalid raw OCCT Common"],
            "exceeds_pair_threshold": None, "operands_unchanged": [True, True],
-           "raw_dimension": 3, "raw": {"valid": False, "shape_counts": {"TopAbs_SOLID": 1}}}
+           "raw_dimension": 3, "raw_result_type": COMPOUND_TYPE,
+           "raw": {"valid": False, "fingerprint": RESULT_FINGERPRINT,
+                   "shape_counts": {"TopAbs_COMPOUND": 1, "TopAbs_SOLID": 1}}}
 
 
 def shape_state(name, com, free):
@@ -210,8 +214,10 @@ class PairLocalProbeTests(unittest.TestCase):
                     self.observe(first, second, known_empty=known_empty, retained=retained)
                     self.frees[changed] = not prior
                     return {"gross_mm3": 2e-6, "errors": [], "raw_dimension": 3,
+                            "raw_result_type": COMPOUND_TYPE,
                             "exceeds_pair_threshold": True, "operands_unchanged": [True, True],
-                            "raw": {"valid": True, "shape_counts": {"TopAbs_SOLID": 1}}}
+                            "raw": {"valid": True, "fingerprint": RESULT_FINGERPRINT,
+                                    "shape_counts": {"TopAbs_COMPOUND": 1, "TopAbs_SOLID": 1}}}
 
                 try:
                     self.query.side_effect = mutating_query
@@ -228,8 +234,10 @@ class PairLocalProbeTests(unittest.TestCase):
         def empty_query(first, second, *, known_empty, retained):
             self.observe(first, second, known_empty=known_empty, retained=retained)
             return {"gross_mm3": None, "errors": [UNCERTIFIED], "raw_dimension": -1,
+                    "raw_result_type": COMPOUND_TYPE,
                     "exceeds_pair_threshold": None, "operands_unchanged": [True, True],
-                    "raw": {"valid": True, "shape_counts": {"TopAbs_COMPOUND": 1}}}
+                    "raw": {"valid": True, "fingerprint": RESULT_FINGERPRINT,
+                            "shape_counts": {"TopAbs_COMPOUND": 1}}}
 
         self.query.side_effect = empty_query
         self.assertEqual(subject.run(self.out), 0)
@@ -238,6 +246,32 @@ class PairLocalProbeTests(unittest.TestCase):
         self.assertIs(row["numerical_conclusion_eligible"], False)
         self.assertTrue(row["query"]["raw"]["valid"])
         self.assertIsNone(row["query"]["gross_mm3"])
+
+    def test_missing_or_incoherent_raw_proof_never_supports_conclusions(self):
+        for defect in ("missing_fingerprint", "wrong_fingerprint", "missing_result_type", "null_threshold"):
+            with self.subTest(defect=defect):
+                output = self.out.with_name(defect)
+                raw = json.loads(json.dumps(INVALID))
+                if defect == "missing_fingerprint":
+                    raw["raw"].pop("fingerprint")
+                elif defect == "wrong_fingerprint":
+                    raw["raw"]["fingerprint"] = "0" * 64
+                elif defect == "missing_result_type":
+                    raw.pop("raw_result_type")
+                else:
+                    raw["exceeds_pair_threshold"] = True
+
+                def incomplete_query(first, second, *, known_empty, retained):
+                    self.observe(first, second, known_empty=known_empty, retained=retained)
+                    return raw
+
+                self.query.side_effect = incomplete_query
+                subject.run(output)
+                row = json.loads((output / "pair-local.json").read_bytes())
+                self.assertEqual(row["query"], raw)
+                self.assertIs(row["representation_conclusion_eligible"], False)
+                self.assertIs(row["numerical_conclusion_eligible"], False)
+                self.assertEqual((output / row["raw_common_brep"]["path"]).read_bytes(), b"invalid BREP")
 
     def test_existing_output_directory_is_never_overwritten(self):
         self.out.mkdir()
