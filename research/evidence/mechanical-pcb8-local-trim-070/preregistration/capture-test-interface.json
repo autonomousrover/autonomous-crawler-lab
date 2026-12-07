@@ -1,0 +1,26 @@
+{
+  "mode": "capture-pcb8-local-trim070-attempt01",
+  "index": 20,
+  "display_source": "bdd8926aee70a81a95927499b401881db18606b3",
+  "manifest_sha256": "288389804f0040a62a09b6750570099116f827ffbe296307f8e5365c90f967ce",
+  "python": {
+    "before": 130,
+    "after": 135,
+    "sha256": "ff12213acf439556f9e816542835e676360ef5aa67772c0e8f0153167f0a5a73"
+  },
+  "node": {
+    "before": 12,
+    "after": 16,
+    "sha256": "f114bda2d072a4ddd5ae6fccad20840b7497594db10368e99a792cb8877ce014"
+  },
+  "interface": [
+    "PCB8_LOCAL_TRIM_REPLAY_MODE",
+    "PCB8_LOCAL_TRIM_REPLAY_MANIFEST",
+    "PCB8_LOCAL_TRIM_REPLAY_MANIFEST_SHA256",
+    "load_replay_manifest",
+    "captureReplays",
+    "verify_replay_capture"
+  ],
+  "status": "test-only candidate; hosted RED pending",
+  "expected_first_red": "Current driver does not admit 070 interactive proof. Current dispatcher mode and manifest selector are absent. Frozen viewer handler test is independent of missing route."
+}

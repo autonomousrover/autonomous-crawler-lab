@@ -1,0 +1,46 @@
+{
+  "status": "planning only; final display source and asset pins pending",
+  "mode": "capture-pcb8-local-trim070-attempt01",
+  "index": 20,
+  "preserve_existing_modes": 20,
+  "runner": "ubuntu-22.04",
+  "stage": "mechanical-pcb8-local-trim-070",
+  "native_run": 47936545214,
+  "rows": 8,
+  "representative_filter": "E6 exact UV closure",
+  "raw_source": "9e58ecc18aa3e9343e44ec21579bdc3746e5b613",
+  "display_source": null,
+  "raw_inputs": [
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/attempted-manifest.json.gz",
+      "bytes": 47775,
+      "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/manifest.json",
+      "bytes": 447,
+      "sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/result-index.json",
+      "bytes": 58890,
+      "sha256": "f432dc4b4dae0657a37da89b572fcb10696eefaf200e283cc54f1e695c2d57d4"
+    }
+  ],
+  "proof_status": {
+    "idle": "Ready to re-fetch the original gzip.",
+    "pending": "Fetching original attempted-manifest gzip…",
+    "verified": "Verified original attempted manifest · 47775 bytes · SHA-256 4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760",
+    "failed_prefix": "Proof failed · "
+  },
+  "future_tests": [
+    "tests/test_mechanical_r2_dispatch.py",
+    "tests/test_mechanical_r2_replay_capture.cjs"
+  ],
+  "future_backend": [
+    "tools/dispatch-mechanical-r2/hosted_dispatch.py",
+    "tools/dispatch-mechanical-r2/replay_capture.cjs",
+    ".github/workflows/mechanical-r2-dispatch.yml"
+  ],
+  "verification": "Read-only source and receipt inspection; no test or capture execution."
+}

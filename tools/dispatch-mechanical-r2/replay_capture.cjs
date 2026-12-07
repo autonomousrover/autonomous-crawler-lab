@@ -16,6 +16,13 @@ const topologyProof = {
   bytes: 7202,
   sha256: 'c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a',
 };
+const localTrimMode = 'capture-pcb8-local-trim070-attempt01';
+const localTrimStage = 'mechanical-pcb8-local-trim-070';
+const localTrimProof = {
+  path: 'research/evidence/' + localTrimStage + '/attempt01/attempted-manifest.json.gz',
+  bytes: 47775,
+  sha256: '4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760',
+};
 const proofIdle = 'Ready to re-fetch the original gzip.';
 
 function requireLoopback(origin) {
@@ -153,8 +160,16 @@ function replayPlan(replay, mode) {
         !isDeepStrictEqual(replay.raw_fetch_inputs[0], topologyProof)) {
       throw Error('Unexpected 069 interactive proof plan');
     }
-  } else if (replay.stage === topologyStage || Object.hasOwn(replay, 'interactive_proof')) {
-    throw Error('Interactive proof is only allowed for the exact 069 capture mode');
+  } else if (mode === localTrimMode) {
+    if (replay.stage !== localTrimStage || replay.native_run !== 47936545214 ||
+        replay.desktop_png !== '070-desktop.png' || replay.expected_rows !== 8 ||
+        replay.representative_filter !== 'E6 exact UV closure' ||
+        !isDeepStrictEqual(replay.interactive_proof, localTrimProof) ||
+        !isDeepStrictEqual(replay.raw_fetch_inputs[0], localTrimProof)) {
+      throw Error('Unexpected 070 interactive proof plan');
+    }
+  } else if ([topologyStage, localTrimStage].includes(replay.stage) || Object.hasOwn(replay, 'interactive_proof')) {
+    throw Error('Interactive proof is only allowed for the exact pinned capture modes');
   }
   const [page, data, figure] = paths;
   return {page, data, figure, ...replay, assets: assetIndex([...replay.viewer_inputs, ...replay.raw_fetch_inputs])};
@@ -173,7 +188,7 @@ async function requireIdleProof(page) {
   if (!await status.isVisible() || await status.getAttribute('data-state') !== 'idle' ||
       await status.getAttribute('data-bytes') !== null || await status.getAttribute('data-sha256') !== null ||
       await status.textContent() !== proofIdle) {
-    throw Error('069 proof status did not start idle with cleared attributes');
+    throw Error('Interactive proof status did not start idle with cleared attributes');
   }
 }
 
@@ -182,11 +197,11 @@ async function settleProofRequests(proofRequests, failures) {
   if (failures.length) throw failures[0];
 }
 
-async function verifyInteractiveProof(page, expected, proofRequests, failures) {
+async function verifyInteractiveProof(page, expected, proofRequests, failures, stage) {
   await settleProofRequests(proofRequests, failures);
   const before = proofRequests.verified;
   const button = page.locator('#verify-proof');
-  if (!await button.isVisible()) throw Error('069 proof button is not visible');
+  if (!await button.isVisible()) throw Error('Interactive proof button is not visible');
   await button.click({timeout: 10000});
   await page.waitForFunction(() => {
     const status = document.querySelector('#proof-status');
@@ -194,14 +209,15 @@ async function verifyInteractiveProof(page, expected, proofRequests, failures) {
   }, undefined, {timeout: 10000});
   await settleProofRequests(proofRequests, failures);
   const status = page.locator('#proof-status');
-  const label = 'Verified original clip census · ' + expected.bytes + ' bytes · SHA-256 ' + expected.sha256;
+  const labelPrefix = stage === localTrimStage ? 'Verified original attempted manifest' : 'Verified original clip census';
+  const label = labelPrefix + ' · ' + expected.bytes + ' bytes · SHA-256 ' + expected.sha256;
   if (!await status.isVisible() || await status.getAttribute('data-state') !== 'verified' ||
       await status.getAttribute('data-bytes') !== String(expected.bytes) ||
       await status.getAttribute('data-sha256') !== expected.sha256 || await status.textContent() !== label) {
-    throw Error('069 proof status differs from verified census bytes');
+    throw Error('Interactive proof status differs from verified evidence bytes');
   }
   if (proofRequests.verified - before !== 1) {
-    throw Error('069 proof click did not produce exactly one fresh verified census GET');
+    throw Error('Interactive proof click did not produce exactly one fresh verified evidence GET');
   }
   return {...expected, status: 'verified', verified_requests: 1};
 }
@@ -267,7 +283,8 @@ async function verifyReplay({page, replay, origin, observe, bodies, failures, pr
   const controls = {ready: true, filter, reset: true, native_run: replay.native_run, rows: data.rows.length};
   if (proofRequests) {
     controls.reset_method = 'button';
-    controls.interactive_proof = await verifyInteractiveProof(page, replay.interactive_proof, proofRequests, failures);
+    controls.interactive_proof = await verifyInteractiveProof(
+      page, replay.interactive_proof, proofRequests, failures, replay.stage);
     if (mobile) {
       const verified = await observe(page);
       if (!verified.tableVisible || verified.width !== viewport.width || verified.scrollWidth > verified.width) {
@@ -293,7 +310,9 @@ async function captureReplays({
   }
   const replays = manifest.replays.map(replay => replayPlan(replay, manifest.mode));
   if ((manifest.mode === topologyMode && (replays.length !== 1 ||
-      manifest.mobile_overflow_only.stage_suffix !== '069')) || !replays.length || replays.length > 7 ||
+      manifest.mobile_overflow_only.stage_suffix !== '069')) ||
+      (manifest.mode === localTrimMode && (replays.length !== 1 ||
+      manifest.mobile_overflow_only.stage_suffix !== '070')) || !replays.length || replays.length > 7 ||
       new Set(replays.map(replay => replay.desktop_png)).size !== replays.length) {
     throw Error('Unexpected capture plan or duplicate screenshot paths');
   }

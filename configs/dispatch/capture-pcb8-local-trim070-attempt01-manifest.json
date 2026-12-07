@@ -1,0 +1,85 @@
+{
+  "status": "Planned separate later capture of failed native070 and recorded retention overflow; no capture execution",
+  "mode": "capture-pcb8-local-trim070-attempt01",
+  "branch": "dispatch/mechanical-r2/capture-pcb8-local-trim070-attempt01",
+  "request_path": "configs/dispatch/capture-pcb8-local-trim070-attempt01-request.json",
+  "parent": "Exact committed capture parent will be frozen before request; capture audit records marker SHA",
+  "runner": "github-hosted ubuntu-22.04 x86_64",
+  "policy_reference": {
+    "path": "configs/dispatch/capture056-attempt06-policy.json",
+    "bytes": 245,
+    "sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575"
+  },
+  "chromium_reference": {
+    "path": "configs/dispatch/capture056-attempt06-chromium.json",
+    "bytes": 411,
+    "sha256": "b81a921bf4ccb2ee3a0a91a1833fa80fa51547c05458c0648297a413c696fbb4"
+  },
+  "desktop_viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "mobile_overflow_only": {
+    "stage_suffix": "070",
+    "width": 390,
+    "height": 844
+  },
+  "replays": [
+    {
+      "stage": "mechanical-pcb8-local-trim-070",
+      "native_run": 47936545214,
+      "desktop_png": "070-desktop.png",
+      "representative_filter": "E6 exact UV closure",
+      "expected_rows": 8,
+      "viewer_inputs": [
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/replay.html",
+          "bytes": 7000,
+          "sha256": "8226e71955641c1da688adce215d2052cba23353f15c48e6853da5ee422887d0"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/data.json",
+          "bytes": 21106,
+          "sha256": "4c03b8c6923d17afc4e2b137f79f7ff5dd0af22e967139db24e24f0607d26f96"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/summary.svg",
+          "bytes": 4400,
+          "sha256": "6356d22622c29d419ef22881235536122e3ecb1ebf44797e21994ca321ef360a"
+        }
+      ],
+      "raw_fetch_inputs": [
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/attempted-manifest.json.gz",
+          "bytes": 47775,
+          "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/manifest.json",
+          "bytes": 447,
+          "sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/result-index.json",
+          "bytes": 58890,
+          "sha256": "f432dc4b4dae0657a37da89b572fcb10696eefaf200e283cc54f1e695c2d57d4"
+        }
+      ],
+      "interactive_proof": {
+        "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/attempted-manifest.json.gz",
+        "bytes": 47775,
+        "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760"
+      }
+    }
+  ],
+  "input_reference_commits": {
+    "native_marker": "1c68f1ca086bceda62255f7249339a01ad04b3ee",
+    "native_source_parent": "7e5938207ea12d3c9daca1c7dca22583501becae",
+    "raw_evidence_source": "9e58ecc18aa3e9343e44ec21579bdc3746e5b613",
+    "display_source": "bdd8926aee70a81a95927499b401881db18606b3"
+  },
+  "distinct_paths": 6,
+  "total_references": 6,
+  "distinct_bytes": 139618,
+  "largest_file_bytes": 58890
+}

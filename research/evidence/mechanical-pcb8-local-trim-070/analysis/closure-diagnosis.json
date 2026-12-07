@@ -1,0 +1,1251 @@
+{
+  "status": "Retrospective actual-receipt diagnosis; no new execution",
+  "native_terminal": {
+    "run": 47936545214,
+    "job": 147038601642,
+    "source": "7e5938207ea12d3c9daca1c7dca22583501becae",
+    "marker": "1c68f1ca086bceda62255f7249339a01ad04b3ee",
+    "status": "failed",
+    "exit": 1,
+    "scientific_error": "ValueError: Exact UV wire closure failed",
+    "terminal_error": "Manifest overflow",
+    "failure": {
+      "face": "P/face/0.0.1",
+      "edge": "E6",
+      "end": "P/0/0/1/0/1",
+      "start": "P/0/0/1/0/2",
+      "exact_uv_end_minus_start": [
+        [
+          13,
+          1125899906842624
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "qualified_controls": [
+      "stepped",
+      "notch",
+      "overlap",
+      "off-plane",
+      "reversed"
+    ],
+    "qualified_edges": [],
+    "eligible_final_verdict": false,
+    "manifest_sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc",
+    "attempt_gzip_sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760",
+    "attempt_expanded_sha256": "d1678614fea32fd90799ed13745e006783b901e75e85562910103c41f2b66d86",
+    "summary_zip_sha256": "94ad4464dae52252a8fd8d9d7b559d0f4aaadf95cee798af8fb64a3866bb68d6",
+    "stage_zip_sha256": "c4f7084af459d18c6c00598eafde0542948def633693f461c3d578581a0a1c4a",
+    "verified_attempt_files": 345,
+    "verified_expanded_refs": 325,
+    "verified_expanded_bytes": 7818565,
+    "launcher_reason": null,
+    "last_sampled_group_rss_bytes": 460898304,
+    "execution_elapsed_s": 5.46214747428894,
+    "cleanup_independently_verified": false
+  },
+  "operational_terminal": {
+    "attempted_bytes": 142170,
+    "attempted_manifest": {
+      "bytes": 47775,
+      "expanded_bytes": 142170,
+      "expanded_sha256": "d1678614fea32fd90799ed13745e006783b901e75e85562910103c41f2b66d86",
+      "path": "attempted-manifest.json.gz",
+      "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760"
+    },
+    "attempted_sha256": "d1678614fea32fd90799ed13745e006783b901e75e85562910103c41f2b66d86",
+    "eligible_final_verdict": false,
+    "error": "Manifest overflow",
+    "status": "failed"
+  },
+  "scientific": {
+    "error": "ValueError: Exact UV wire closure failed",
+    "status": "failed",
+    "qualified_controls": [
+      "stepped",
+      "notch",
+      "overlap",
+      "off-plane",
+      "reversed"
+    ],
+    "qualified_edges": [],
+    "reached": [
+      "stepped",
+      "notch",
+      "overlap",
+      "off-plane",
+      "reversed",
+      "P"
+    ],
+    "unreached": [],
+    "local_trim_qualified": false,
+    "eligible_final_verdict": false
+  },
+  "diagnosis": "The only unequal join is E6 upper P/face/0.0.1, outer wire P/0/0/1/0. At shared vertex V7, edge 7 ends at u=112589990684269/2^50 mm and edge 8 starts at u=112589990684256/2^50 mm. Both v coordinates equal 577023702256845/2^47 mm. The signed difference, next start minus previous end, is (−13/2^50,0) mm, about −1.1546319456101628e−14 mm along world Z. E7 advances in +u and overruns the start of E8. This is not evidence of an open physical volume.",
+  "source_explanation": "Face chart origin is (22,193.25,141) mm, u points along +Z and v along +X. Both coedges are REVERSED. E7 traverses V6→V7 on a native 2D line with direction (−1,0), with decreasing directed parameters. Its u displacement equals the retained parameter span. E8 traverses V7→V1 on a line with direction (0,+1) and constant u equal to represented top-Z minus 141. Their native UV Values already differ: u7=0x1.9999999999b40p−4 and u8=0x1.9999999999800p−4. At world z≈141 the discrepancy is 13/32 of one binary64 ULP; both native surface Values and the shared vertex have identical XYZ bits. E7 and E8 have actual successful native IsSame and IsEqual checks for returned 3D edge, pcurve edge and pcurve face. Source order, signed traversal, shared vertex identity and exact affine arithmetic reproduce all 18 emitted coedge proofs. Seventeen of the 18 cyclic joins match exactly, including the wraparound. The measured source-representation mismatch suffices to explain the failure. Its historical cause and pcurve storage ancestry are unknown.",
+  "validity": "Both individual coedges passed their bounded 3D corroboration. For measured E7 the v2 exact-slope diagnostic is true, exact-intercept false, signed intercept residual Z −2⁻⁴⁶ mm, maximum squared discrepancy 2⁻⁹² mm². The earlier synthetic test had different unmeasured coefficients. Bounded 3D evidence does not change the required exact UV closure. P before/after states agree, the native root analyzer reports valid, the shell reports closed, and the wire has its native Closed flag set. A standalone native wire validity analysis was not separately executed in 070. The exact UV predicate has its own observed result.",
+  "reach": "All five method controls qualified. E5 emitted 20 segment/strip rows, no crossings and four completed seeds: lower face IN/OUT and upper face OUT/IN on lower/upper strips. NoWires and Rejected were false throughout those four. E6 lower reached its full-closure check and E6 upper emitted individual affine results, then failed closure before its strip and seed tests. No P-outcome, no qualified_edges and no local trim qualification. The attempted manifest’s empty owner-level unreached list only means P started.",
+  "manifest_interpretation": "Scientific status from attempted-manifest.json.gz is failed, “ValueError: Exact UV wire closure failed.” Its 142,170-byte expanded terminal was 11,098 bytes over the 131,072-byte reserve. The separate 447-byte manifest reports “Manifest overflow” and pins the 47,775-byte gzip plus expanded hash. Neither failure cancels the other.",
+  "decision": "No repeat of this strict ring run is needed. The discrepant join is at the excluded E6 longitudinal endpoint (represented x=26.1) and t≈0.1 mm, above the 0.05 mm strip. That location does not waive the registered full-ring gate. Prioritize separately established macroscopic 056 collisions (PV fork screw/deck–PCB10 tray) under a new protected-design correction if advancing hardware integration. The tiny UV difference provides no physical cut dimension. If the blocked local certificate itself remains decision-critical, a distinct prospective question could rigorously enclose every geometrically admissible join connection and prove all of them stay off the *unchanged* strips with the same whole-cell winding. It would require a justified uncertainty model, full enclosure and independent adverse controls. This is a proposal only; it neither snaps the vertex nor relaxes 070 or qualifies PCB8.",
+  "all_directed_joins": [
+    {
+      "face": "P/face/0.0.5",
+      "edge_end": "P/0/0/5/0/0",
+      "edge_start": "P/0/0/5/0/1",
+      "vertex": "P/TopAbs_VERTEX/0",
+      "end_uv": [
+        "3",
+        "0"
+      ],
+      "next_start_uv": [
+        "3",
+        "0"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.5",
+      "edge_end": "P/0/0/5/0/1",
+      "edge_start": "P/0/0/5/0/2",
+      "vertex": "P/TopAbs_VERTEX/5",
+      "end_uv": [
+        "3",
+        "-1"
+      ],
+      "next_start_uv": [
+        "3",
+        "-1"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.5",
+      "edge_end": "P/0/0/5/0/2",
+      "edge_start": "P/0/0/5/0/3",
+      "vertex": "P/TopAbs_VERTEX/4",
+      "end_uv": [
+        "0",
+        "-1"
+      ],
+      "next_start_uv": [
+        "0",
+        "-1"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.5",
+      "edge_end": "P/0/0/5/0/3",
+      "edge_start": "P/0/0/5/0/0",
+      "vertex": "P/TopAbs_VERTEX/15",
+      "end_uv": [
+        "0",
+        "0"
+      ],
+      "next_start_uv": [
+        "0",
+        "0"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.0",
+      "edge_end": "P/0/0/0/0/0",
+      "edge_start": "P/0/0/0/0/1",
+      "vertex": "P/TopAbs_VERTEX/1",
+      "end_uv": [
+        "3518437208883/35184372088832",
+        "0"
+      ],
+      "next_start_uv": [
+        "3518437208883/35184372088832",
+        "0"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.0",
+      "edge_end": "P/0/0/0/0/1",
+      "edge_start": "P/0/0/0/0/2",
+      "vertex": "P/TopAbs_VERTEX/2",
+      "end_uv": [
+        "3518437208883/35184372088832",
+        "-8"
+      ],
+      "next_start_uv": [
+        "3518437208883/35184372088832",
+        "-8"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.0",
+      "edge_end": "P/0/0/0/0/2",
+      "edge_start": "P/0/0/0/0/3",
+      "vertex": "P/TopAbs_VERTEX/3",
+      "end_uv": [
+        "-3",
+        "-8"
+      ],
+      "next_start_uv": [
+        "-3",
+        "-8"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.0",
+      "edge_end": "P/0/0/0/0/3",
+      "edge_start": "P/0/0/0/0/4",
+      "vertex": "P/TopAbs_VERTEX/4",
+      "end_uv": [
+        "-3",
+        "-1"
+      ],
+      "next_start_uv": [
+        "-3",
+        "-1"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.0",
+      "edge_end": "P/0/0/0/0/4",
+      "edge_start": "P/0/0/0/0/5",
+      "vertex": "P/TopAbs_VERTEX/5",
+      "end_uv": [
+        "0",
+        "-1"
+      ],
+      "next_start_uv": [
+        "0",
+        "-1"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.0",
+      "edge_end": "P/0/0/0/0/5",
+      "edge_start": "P/0/0/0/0/0",
+      "vertex": "P/TopAbs_VERTEX/0",
+      "end_uv": [
+        "0",
+        "0"
+      ],
+      "next_start_uv": [
+        "0",
+        "0"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.6",
+      "edge_end": "P/0/0/6/0/0",
+      "edge_start": "P/0/0/6/0/1",
+      "vertex": "P/TopAbs_VERTEX/14",
+      "end_uv": [
+        "0",
+        "577023702256845/140737488355328"
+      ],
+      "next_start_uv": [
+        "0",
+        "577023702256845/140737488355328"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.6",
+      "edge_end": "P/0/0/6/0/1",
+      "edge_start": "P/0/0/6/0/2",
+      "vertex": "P/TopAbs_VERTEX/6",
+      "end_uv": [
+        "3",
+        "577023702256845/140737488355328"
+      ],
+      "next_start_uv": [
+        "3",
+        "577023702256845/140737488355328"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.6",
+      "edge_end": "P/0/0/6/0/2",
+      "edge_start": "P/0/0/6/0/3",
+      "vertex": "P/TopAbs_VERTEX/0",
+      "end_uv": [
+        "3",
+        "0"
+      ],
+      "next_start_uv": [
+        "3",
+        "0"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.6",
+      "edge_end": "P/0/0/6/0/3",
+      "edge_start": "P/0/0/6/0/0",
+      "vertex": "P/TopAbs_VERTEX/15",
+      "end_uv": [
+        "0",
+        "0"
+      ],
+      "next_start_uv": [
+        "0",
+        "0"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.1",
+      "edge_end": "P/0/0/1/0/0",
+      "edge_start": "P/0/0/1/0/1",
+      "vertex": "P/TopAbs_VERTEX/6",
+      "end_uv": [
+        "0",
+        "577023702256845/140737488355328"
+      ],
+      "next_start_uv": [
+        "0",
+        "577023702256845/140737488355328"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.1",
+      "edge_end": "P/0/0/1/0/1",
+      "edge_start": "P/0/0/1/0/2",
+      "vertex": "P/TopAbs_VERTEX/7",
+      "end_uv": [
+        "112589990684269/1125899906842624",
+        "577023702256845/140737488355328"
+      ],
+      "next_start_uv": [
+        "3518437208883/35184372088832",
+        "577023702256845/140737488355328"
+      ],
+      "next_start_minus_end_mm": [
+        "-13/1125899906842624",
+        "0"
+      ],
+      "equal": false
+    },
+    {
+      "face": "P/face/0.0.1",
+      "edge_end": "P/0/0/1/0/2",
+      "edge_start": "P/0/0/1/0/3",
+      "vertex": "P/TopAbs_VERTEX/1",
+      "end_uv": [
+        "3518437208883/35184372088832",
+        "0"
+      ],
+      "next_start_uv": [
+        "3518437208883/35184372088832",
+        "0"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    },
+    {
+      "face": "P/face/0.0.1",
+      "edge_end": "P/0/0/1/0/3",
+      "edge_start": "P/0/0/1/0/0",
+      "vertex": "P/TopAbs_VERTEX/0",
+      "end_uv": [
+        "0",
+        "0"
+      ],
+      "next_start_uv": [
+        "0",
+        "0"
+      ],
+      "next_start_minus_end_mm": [
+        "0",
+        "0"
+      ],
+      "equal": true
+    }
+  ],
+  "failing_join_native": [
+    {
+      "record": "P-038-coedge.json.gz",
+      "coedge": "P/0/0/1/0/1",
+      "identity": "P/TopAbs_EDGE/7",
+      "sense": "TopAbs_REVERSED",
+      "storage": null,
+      "native_origin_direction_directed_bounds": {
+        "origin": [
+          {
+            "bits": "bff8ccccccccccc0",
+            "hex": "-0x1.8ccccccccccc0p+0",
+            "ratio": [
+              -109071553475379,
+              70368744177664
+            ]
+          },
+          {
+            "bits": "4010666666666668",
+            "hex": "0x1.0666666666668p+2",
+            "ratio": [
+              577023702256845,
+              140737488355328
+            ]
+          }
+        ],
+        "direction": [
+          {
+            "bits": "bff0000000000000",
+            "hex": "-0x1.0000000000000p+0",
+            "ratio": [
+              -1,
+              1
+            ]
+          },
+          {
+            "bits": "0000000000000000",
+            "hex": "0x0.0p+0",
+            "ratio": [
+              0,
+              1
+            ]
+          }
+        ],
+        "directed_bounds": [
+          {
+            "bits": "bff8ccccccccccc0",
+            "hex": "-0x1.8ccccccccccc0p+0",
+            "ratio": [
+              -109071553475379,
+              70368744177664
+            ]
+          },
+          {
+            "bits": "bffa666666666674",
+            "hex": "-0x1.a666666666674p+0",
+            "ratio": [
+              -1857734846290333,
+              1125899906842624
+            ]
+          }
+        ]
+      },
+      "native_uv_at_V7": [
+        {
+          "bits": "3fb9999999999b40",
+          "hex": "0x1.9999999999b40p-4",
+          "ratio": [
+            112589990684269,
+            1125899906842624
+          ]
+        },
+        {
+          "bits": "4010666666666668",
+          "hex": "0x1.0666666666668p+2",
+          "ratio": [
+            577023702256845,
+            140737488355328
+          ]
+        }
+      ],
+      "native_surface_xyz_at_V7": [
+        {
+          "bits": "403a19999999999a",
+          "hex": "0x1.a19999999999ap+4",
+          "ratio": [
+            3673248446074061,
+            140737488355328
+          ]
+        },
+        {
+          "bits": "4068280000000000",
+          "hex": "0x1.8280000000000p+7",
+          "ratio": [
+            773,
+            4
+          ]
+        },
+        {
+          "bits": "4061a33333333333",
+          "hex": "0x1.1a33333333333p+7",
+          "ratio": [
+            4964514901734195,
+            35184372088832
+          ]
+        }
+      ],
+      "topological_xyz_at_V7": [
+        {
+          "bits": "403a19999999999a",
+          "hex": "0x1.a19999999999ap+4",
+          "ratio": [
+            3673248446074061,
+            140737488355328
+          ]
+        },
+        {
+          "bits": "4068280000000000",
+          "hex": "0x1.8280000000000p+7",
+          "ratio": [
+            773,
+            4
+          ]
+        },
+        {
+          "bits": "4061a33333333333",
+          "hex": "0x1.1a33333333333p+7",
+          "ratio": [
+            4964514901734195,
+            35184372088832
+          ]
+        }
+      ],
+      "native_associations": {
+        "installed_edge": {
+          "expected_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_EDGE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                6.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                136.25
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                138.0
+              ]
+            ]
+          },
+          "intended_path": "P/0/0/1/0/1",
+          "is_equal": true,
+          "is_same": true,
+          "returned_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_EDGE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                6.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                136.25
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                138.0
+              ]
+            ]
+          }
+        },
+        "pcurve_edge": {
+          "expected_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_EDGE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                6.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                136.25
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                138.0
+              ]
+            ]
+          },
+          "intended_path": "P/0/0/1/0/1",
+          "is_equal": true,
+          "is_same": true,
+          "returned_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_EDGE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                6.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                136.25
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                138.0
+              ]
+            ]
+          }
+        },
+        "pcurve_face": {
+          "expected_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_FACE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          },
+          "intended_path": "P/0/0/1",
+          "is_equal": true,
+          "is_same": true,
+          "returned_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_FACE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      "corroboration": {
+        "threshold_mm": [
+          944473296573929,
+          9444732965739290427392
+        ],
+        "max_affine_squared_mm2": [
+          1,
+          4951760157141521099596496896
+        ],
+        "signed_intercept_mm": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            70368744177664
+          ]
+        ],
+        "v2_exact_intercept": false,
+        "v2_exact_slope": true
+      }
+    },
+    {
+      "record": "P-040-coedge.json.gz",
+      "coedge": "P/0/0/1/0/2",
+      "identity": "P/TopAbs_EDGE/8",
+      "sense": "TopAbs_REVERSED",
+      "storage": null,
+      "native_origin_direction_directed_bounds": {
+        "origin": [
+          {
+            "bits": "3fb9999999999800",
+            "hex": "0x1.9999999999800p-4",
+            "ratio": [
+              3518437208883,
+              35184372088832
+            ]
+          },
+          {
+            "bits": "0000000000000000",
+            "hex": "0x0.0p+0",
+            "ratio": [
+              0,
+              1
+            ]
+          }
+        ],
+        "direction": [
+          {
+            "bits": "0000000000000000",
+            "hex": "0x0.0p+0",
+            "ratio": [
+              0,
+              1
+            ]
+          },
+          {
+            "bits": "3ff0000000000000",
+            "hex": "0x1.0000000000000p+0",
+            "ratio": [
+              1,
+              1
+            ]
+          }
+        ],
+        "directed_bounds": [
+          {
+            "bits": "4010666666666668",
+            "hex": "0x1.0666666666668p+2",
+            "ratio": [
+              577023702256845,
+              140737488355328
+            ]
+          },
+          {
+            "bits": "0000000000000000",
+            "hex": "0x0.0p+0",
+            "ratio": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "native_uv_at_V7": [
+        {
+          "bits": "3fb9999999999800",
+          "hex": "0x1.9999999999800p-4",
+          "ratio": [
+            3518437208883,
+            35184372088832
+          ]
+        },
+        {
+          "bits": "4010666666666668",
+          "hex": "0x1.0666666666668p+2",
+          "ratio": [
+            577023702256845,
+            140737488355328
+          ]
+        }
+      ],
+      "native_surface_xyz_at_V7": [
+        {
+          "bits": "403a19999999999a",
+          "hex": "0x1.a19999999999ap+4",
+          "ratio": [
+            3673248446074061,
+            140737488355328
+          ]
+        },
+        {
+          "bits": "4068280000000000",
+          "hex": "0x1.8280000000000p+7",
+          "ratio": [
+            773,
+            4
+          ]
+        },
+        {
+          "bits": "4061a33333333333",
+          "hex": "0x1.1a33333333333p+7",
+          "ratio": [
+            4964514901734195,
+            35184372088832
+          ]
+        }
+      ],
+      "topological_xyz_at_V7": [
+        {
+          "bits": "403a19999999999a",
+          "hex": "0x1.a19999999999ap+4",
+          "ratio": [
+            3673248446074061,
+            140737488355328
+          ]
+        },
+        {
+          "bits": "4068280000000000",
+          "hex": "0x1.8280000000000p+7",
+          "ratio": [
+            773,
+            4
+          ]
+        },
+        {
+          "bits": "4061a33333333333",
+          "hex": "0x1.1a33333333333p+7",
+          "ratio": [
+            4964514901734195,
+            35184372088832
+          ]
+        }
+      ],
+      "native_associations": {
+        "installed_edge": {
+          "expected_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_EDGE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                22.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                193.25
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                138.0
+              ]
+            ]
+          },
+          "intended_path": "P/0/0/1/0/2",
+          "is_equal": true,
+          "is_same": true,
+          "returned_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_EDGE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                22.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                193.25
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                138.0
+              ]
+            ]
+          }
+        },
+        "pcurve_edge": {
+          "expected_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_EDGE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                22.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                193.25
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                138.0
+              ]
+            ]
+          },
+          "intended_path": "P/0/0/1/0/2",
+          "is_equal": true,
+          "is_same": true,
+          "returned_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_EDGE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                22.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                193.25
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                138.0
+              ]
+            ]
+          }
+        },
+        "pcurve_face": {
+          "expected_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_FACE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          },
+          "intended_path": "P/0/0/1",
+          "is_equal": true,
+          "is_same": true,
+          "returned_pose": {
+            "orientation": "TopAbs_Orientation.TopAbs_REVERSED",
+            "shape_type": "TopAbs_FACE",
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      "corroboration": {
+        "threshold_mm": [
+          944473296573929,
+          9444732965739290427392
+        ],
+        "max_affine_squared_mm2": [
+          0,
+          1
+        ],
+        "signed_intercept_mm": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "v2_exact_intercept": true,
+        "v2_exact_slope": true
+      }
+    }
+  ],
+  "E5_seeds": [
+    [
+      "E5-lower-lower-seed.json.gz",
+      "IN",
+      -1,
+      false,
+      false
+    ],
+    [
+      "E5-lower-upper-seed.json.gz",
+      "OUT",
+      0,
+      false,
+      false
+    ],
+    [
+      "E5-upper-lower-seed.json.gz",
+      "OUT",
+      0,
+      false,
+      false
+    ],
+    [
+      "E5-upper-upper-seed.json.gz",
+      "IN",
+      -1,
+      false,
+      false
+    ]
+  ],
+  "raw_files": [
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5.lower-affine.json.gz",
+      "bytes": 773,
+      "sha256": "b0a65d670cc3ef8114c34c5aa1f5634629492253516b217e05c4d3ae33d85d4b",
+      "expanded_bytes": 18641,
+      "expanded_sha256": "d7cc92da38214df7fa92e128a7ad5c4536f61d7b0f6c2042a00d9c088c32e937"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5.upper-affine.json.gz",
+      "bytes": 1042,
+      "sha256": "720398dc954f664bfeed6ab5f9758f92618460ddef8e3e38bd969b68909d22d9",
+      "expanded_bytes": 28887,
+      "expanded_sha256": "8216d904ac09a62603d532ab36d4773c0d82c853527f9801f02becd025e42484"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E6.lower-affine.json.gz",
+      "bytes": 871,
+      "sha256": "fffe916e333d842d295c4b8ee2b0633bf1b9a7604790776d9fa961168e2b013f",
+      "expanded_bytes": 19649,
+      "expanded_sha256": "b0c90449a0d306c740e5b0a2f5404c232a607c2e023e83e1ec7a13b14aa26ac5"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E6.upper-affine.json.gz",
+      "bytes": 1159,
+      "sha256": "4fdb278ea55c02de609f64933dfe56228e3c397800a36265a130113862daf97f",
+      "expanded_bytes": 21117,
+      "expanded_sha256": "38f71899e268e3a773c88d7525c25aea064b9d2eda1765c89b3545a65021c26b"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/P-038-coedge.json.gz",
+      "bytes": 1128,
+      "sha256": "b240c6363b5b99d8e753559cb29bc34dfc404ed85154b3a02aa6f82a3f9db366",
+      "expanded_bytes": 7250,
+      "expanded_sha256": "1dbbab37251d4565ec93437523bbb427f27b819c7979fdd0eef1348a2485c292"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/P-040-coedge.json.gz",
+      "bytes": 1039,
+      "sha256": "422f546b2e5bc20633249c8ff7b4596b2823b08b540b8da42b176d9ee73cb320",
+      "expanded_bytes": 6983,
+      "expanded_sha256": "8e8c736d02e9ff6006fab2e70fb62fb10c08eaec501966e7fac103e5b1707995"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-lower-lower-seed.json.gz",
+      "bytes": 6708,
+      "sha256": "36847593fc9c63d35dbf62e9bf5a4972bbd5f096992934ec395fe2d4b0f859f1",
+      "expanded_bytes": 183524,
+      "expanded_sha256": "39d6a5ea64c2b9ef84b3a73cae90aa04ff014a8e4f9c0b05222a169e604d4482"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-lower-upper-seed.json.gz",
+      "bytes": 6702,
+      "sha256": "8d77021438b477d260b7fca21221c6ed0780af9721d8c2d7e355f269e3148cc4",
+      "expanded_bytes": 183525,
+      "expanded_sha256": "e7ec7b2b91c170ef0d8e8f30728ee908ef21746b995c1b163746d8b948d7d951"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-upper-lower-seed.json.gz",
+      "bytes": 6749,
+      "sha256": "383240417ed07c753983c7b29d92c857d276b71e38e7fb53eb1519da79d1d247",
+      "expanded_bytes": 189266,
+      "expanded_sha256": "b54fb529c96b2f9966933a5af7e315cefc466363cab76912fddc1c0e45e07db0"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-upper-upper-seed.json.gz",
+      "bytes": 6755,
+      "sha256": "0fc0842983504bc0a540876b21bc3a1b05d437d5f8ae02162807585b351d6814",
+      "expanded_bytes": 189253,
+      "expanded_sha256": "3c3665b1b8a8f6cd836e0b04d88a8ac24214471e74e89cbfd93b3b5d87cba67d"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-strip-intersections.json.gz",
+      "bytes": 449,
+      "sha256": "cdf128249f26078b84c625bb9c4777b20dbaaf9c134decd15000b9ad6e514e70",
+      "expanded_bytes": 4429,
+      "expanded_sha256": "0ca2b4f84be452d431d3e3270e02fe8aed8c8462f99290a7313caea02844a356"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/P-043-face.json.gz",
+      "bytes": 1962,
+      "sha256": "986735de22605af20e9921569411fa7f0228bcda8910b68d1f4e446a74b3574c",
+      "expanded_bytes": 30007,
+      "expanded_sha256": "59983714654fac29c1f7ca4ff1113c7774b5aa0c02dca378f2a2d7cdb107dd98"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/P-observed.json.gz",
+      "bytes": 9532,
+      "sha256": "caabc43b6ed22df5d9f4d4ef0008bb45cf4f06a5274f8783a86d4c6f8b8cfd7e",
+      "expanded_bytes": 292721,
+      "expanded_sha256": "371a6465bcfae7edae462728082a6daa34e94ca58d374188e66bde738a992ed9"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/attempted-manifest.json.gz",
+      "bytes": 47775,
+      "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760",
+      "expanded_bytes": 142170,
+      "expanded_sha256": "d1678614fea32fd90799ed13745e006783b901e75e85562910103c41f2b66d86"
+    },
+    {
+      "path": ".tools/native070-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/manifest.json",
+      "bytes": 447,
+      "sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc"
+    }
+  ],
+  "source_receipts": [
+    {
+      "path": "experiments/mechanical_r2_pcb8_local_trim_070.py",
+      "bytes": 56208,
+      "sha256": "e20a6b52f23474758995f1042f117f78af225f1811a3331d48dd94a1d6d52203"
+    },
+    {
+      "path": "experiments/mechanical_r2_pcb8_local_trim_native_070.py",
+      "bytes": 28535,
+      "sha256": "0d79afa93def9537e34f701e53222c0c5a9d181b045e31cd63f6df21ea8c0494"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/preregistration/protocol-v3.json",
+      "bytes": 28104,
+      "sha256": "6b3d14f08cb35c31948ddadfce1f9c3b04c2cbbf7edca6131d91804209b1cc40"
+    },
+    {
+      "path": ".tools/pcb8-070-native-terminal-review.json",
+      "bytes": 1442,
+      "sha256": "21a224a12ddd0a8d6088f643d9d06d278882714cd63b546152670cd81277acf5"
+    },
+    {
+      "path": ".tools/native070-terminal/result-index.json",
+      "bytes": 58890,
+      "sha256": "f432dc4b4dae0657a37da89b572fcb10696eefaf200e283cc54f1e695c2d57d4"
+    }
+  ],
+  "field_pointers": {
+    "wire": "P-043-face.json.gz#/face/wire_inventory/0",
+    "E7_native": "P-038-coedge.json.gz#/coedge/curve2d/values/0",
+    "E8_native": "P-040-coedge.json.gz#/coedge/curve2d/values/1",
+    "E7_end": "E6.upper-affine.json.gz#/coedges/P~10~10~11~10~11/end_uv",
+    "E8_start": "E6.upper-affine.json.gz#/coedges/P~10~10~11~10~12/start_uv",
+    "P": "P-observed.json.gz#/faces_by_path/P~1face~10.0.1",
+    "terminal": "attempted-manifest.json.gz#/error; /qualified_controls; /qualified_edges; manifest.json#/attempted_manifest",
+    "E5": "E5-strip-intersections.json.gz#/checks and /crossings; four E5-*-seed.json.gz#/observation/state"
+  }
+}

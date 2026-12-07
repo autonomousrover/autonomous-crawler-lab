@@ -1,0 +1,64 @@
+{
+  "acquisition_sha256": "0483db61c6a907ad0450e118cf9ec14bbbee900177ca54828a09d3df19acfc45",
+  "assets": {
+    "data.json": {
+      "bytes": 21106,
+      "sha256": "4c03b8c6923d17afc4e2b137f79f7ff5dd0af22e967139db24e24f0607d26f96"
+    },
+    "replay.html": {
+      "bytes": 7000,
+      "sha256": "8226e71955641c1da688adce215d2052cba23353f15c48e6853da5ee422887d0"
+    },
+    "summary.svg": {
+      "bytes": 4400,
+      "sha256": "6356d22622c29d419ef22881235536122e3ecb1ebf44797e21994ca321ef360a"
+    }
+  },
+  "capture": {
+    "browser": null,
+    "captured_at": null,
+    "display_commit": null,
+    "reason": "A separate hosted capture must bind the immutable display revision.",
+    "status": "pending"
+  },
+  "command": "python3 research/evidence/mechanical-pcb8-local-trim-070/visualization/derive.py",
+  "dispatch_marker": "1c68f1ca086bceda62255f7249339a01ad04b3ee",
+  "evidence_catalog": "data.json#/row_evidence",
+  "fixed_inputs": {
+    "attempted-manifest.json.gz": {
+      "bytes": 47775,
+      "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760"
+    },
+    "manifest.json": {
+      "bytes": 447,
+      "sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc"
+    },
+    "provider-stage.zip": {
+      "bytes": 611835,
+      "sha256": "c4f7084af459d18c6c00598eafde0542948def633693f461c3d578581a0a1c4a"
+    },
+    "result-index.json": {
+      "bytes": 58890,
+      "sha256": "f432dc4b4dae0657a37da89b572fcb10696eefaf200e283cc54f1e695c2d57d4"
+    }
+  },
+  "generator": {
+    "dependencies": "Python standard library",
+    "implementation": "CPython",
+    "path": "derive.py",
+    "python": "3.15.2",
+    "sha256": "227f9b851dccf8daf773e3a954a0e253fb12bf83a2e1bbc89e7b18db7d743ccf"
+  },
+  "measured_geometry": "Replay of native output only",
+  "native_job": 147038601642,
+  "native_run": 47936545214,
+  "native_runtime_reference": "https://github.com/pwdel/autonomous-crawler-lab/blob/9e58ecc18aa3e9343e44ec21579bdc3746e5b613/research/evidence/mechanical-pcb8-local-trim-070/attempt01/toolchain.json",
+  "producing_source": "7e5938207ea12d3c9daca1c7dca22583501becae",
+  "raw_base_url": "https://github.com/pwdel/autonomous-crawler-lab/blob/9e58ecc18aa3e9343e44ec21579bdc3746e5b613/research/evidence/mechanical-pcb8-local-trim-070/",
+  "raw_publication": "9e58ecc18aa3e9343e44ec21579bdc3746e5b613",
+  "raw_tree": "470f06ab0bffa9138c1bda5a6e3e5122b4b3052b",
+  "representative_filter": "E6 exact UV closure",
+  "source_boundary": "The plotted wall uses only the four retained upper coedges. Shading indicates the registered bands. The offset ruler magnifies the native UV discrepancy; it is not a physical gap measurement.",
+  "stage": "mechanical-pcb8-local-trim-070",
+  "verification": "Fixed digests for raw mirrors, result index and original provider stage ZIP; unique roster and sizes matched to index and acquisition. Each consumed member verified by CRC, SHA-256 and size. Used native UV scalars and independently checked their agreement with exact affine proof endpoints."
+}

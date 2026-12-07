@@ -1,0 +1,225 @@
+{
+  "disposition": "PASS for the captured replay and documented interactions",
+  "caption": "Hosted Chromium replay of native experiment 070. Five method controls qualified. E5 recorded four seed results. At shared vertex V7, the E7 end and E8 start differed by 13/2⁵⁰ mm along the E6 upper face coordinate, so exact closure failed before E6 strip classification. Physical clearance remains unmeasured.",
+  "alt": "PCB8 replay with the E6 wall outline on the left and the E7–E8 endpoint offset on the right. Eight rows show five qualified controls, partial E5 results, failed E6 closure and a manifest overflow.",
+  "evidence_type": "later replay screenshot",
+  "direct_inspection": "Viewed original full-size staged desktop PNG. Axes, unequal-scale note, shared V7, E7/E8 labels, the exponent and coordinate units, legend, eight rows, source hashes and proof status are readable. The complete centered page includes the final note, with no visible horizontal clipping or overlapping text.",
+  "scientific_evidence": {
+    "attempt_error": "ValueError: Exact UV wire closure failed",
+    "qualified_controls": [
+      "stepped",
+      "notch",
+      "overlap",
+      "off-plane",
+      "reversed"
+    ],
+    "qualified_edges": [],
+    "E5": {
+      "checks": 20,
+      "crossings": 0,
+      "states": [
+        "IN",
+        "OUT",
+        "OUT",
+        "IN"
+      ]
+    },
+    "E6_world_xyz_interpretation": "Both evaluated surface endpoints and owned vertex round to the same world coordinates; no physical gap inferred.",
+    "E6_receipt": {
+      "bytes": 1159,
+      "expanded_bytes": 21117,
+      "expanded_sha256": "38f71899e268e3a773c88d7525c25aea064b9d2eda1765c89b3545a65021c26b",
+      "member": "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E6.upper-affine.json.gz",
+      "path": "attempt01/provider-stage.zip",
+      "pointer": "/coedges/P~10~10~11~10~11/end_uv",
+      "sha256": "4fdb278ea55c02de609f64933dfe56228e3c397800a36265a130113862daf97f"
+    },
+    "E6_field_pointers": [
+      "/coedges/P~10~10~11~10~11/end_uv",
+      "/coedges/P~10~10~11~10~12/start_uv"
+    ],
+    "E7_end_minus_E8_start_uv_mm": [
+      "13/1125899906842624",
+      "0"
+    ],
+    "final_manifest_error": "Manifest overflow",
+    "attempted_manifest_bytes": 142170,
+    "manifest_limit_bytes": 131072,
+    "terminal_manifest_bytes": 447
+  },
+  "native_run": 47936545214,
+  "native_job": 147038601642,
+  "source_references": {
+    "native_marker": "1c68f1ca086bceda62255f7249339a01ad04b3ee",
+    "native_source_parent": "7e5938207ea12d3c9daca1c7dca22583501becae",
+    "raw_evidence_source": "9e58ecc18aa3e9343e44ec21579bdc3746e5b613",
+    "display_source": "bdd8926aee70a81a95927499b401881db18606b3"
+  },
+  "capture_job": 147064191533,
+  "capture_run": 47943893558,
+  "capture_parent": "d968442bd93af9e1e5ed03dc2920a9ec21b58d22",
+  "capture_marker": "8bf6ba8ee8c418f2e77d685ecf70a24fb967bcf3",
+  "capture_role": "browser-screenshot",
+  "capture_context": "Sandboxed hosted headless Chromium; fresh contexts, blocked service workers, commit-pinned loopback responses.",
+  "capture": {
+    "stage": "mechanical-pcb8-local-trim-070",
+    "native_run": 47936545214,
+    "source_path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/replay.html",
+    "url": "http://127.0.0.1:8878/research/evidence/mechanical-pcb8-local-trim-070/visualization/replay.html",
+    "path": "070-desktop.png",
+    "bytes": 287677,
+    "sha256": "2c2b4b8ed0f07f3a3b59cf28caeaf3823fc5721bfd891a0c68270016122add97",
+    "dimensions": {
+      "width": 1440,
+      "height": 1781
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 1040
+    },
+    "captured_at": "2026-12-07T23:23:51.337Z"
+  },
+  "display_source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "bdd8926aee70a81a95927499b401881db18606b3",
+    "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/replay.html"
+  },
+  "actual_capture_source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "8bf6ba8ee8c418f2e77d685ecf70a24fb967bcf3"
+  },
+  "toolchain": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "26.13.1",
+    "playwright": "1.65.2",
+    "browser": "161.0.8206.0"
+  },
+  "version_probe": {
+    "exit_code": 0,
+    "expected": "Chromium 161.0.8206.0",
+    "observed": "Chromium 161.0.8206.0"
+  },
+  "verified_assets": [
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/replay.html",
+      "bytes": 7000,
+      "sha256": "8226e71955641c1da688adce215d2052cba23353f15c48e6853da5ee422887d0"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/summary.svg",
+      "bytes": 4400,
+      "sha256": "6356d22622c29d419ef22881235536122e3ecb1ebf44797e21994ca321ef360a"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/data.json",
+      "bytes": 21106,
+      "sha256": "4c03b8c6923d17afc4e2b137f79f7ff5dd0af22e967139db24e24f0607d26f96"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/attempted-manifest.json.gz",
+      "bytes": 47775,
+      "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/manifest.json",
+      "bytes": 447,
+      "sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/result-index.json",
+      "bytes": 58890,
+      "sha256": "f432dc4b4dae0657a37da89b572fcb10696eefaf200e283cc54f1e695c2d57d4"
+    }
+  ],
+  "verified_unique_asset_bytes": 139618,
+  "interactive_receipts": [
+    {
+      "stage": "mechanical-pcb8-local-trim-070",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "mobile": false,
+      "ready": true,
+      "filter": "E6 exact UV closure",
+      "reset": true,
+      "native_run": 47936545214,
+      "rows": 8,
+      "reset_method": "button",
+      "interactive_proof": {
+        "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/attempted-manifest.json.gz",
+        "bytes": 47775,
+        "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760",
+        "status": "verified",
+        "verified_requests": 1
+      }
+    },
+    {
+      "stage": "mechanical-pcb8-local-trim-070",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobile": true,
+      "ready": true,
+      "filter": "E6 exact UV closure",
+      "reset": true,
+      "native_run": 47936545214,
+      "rows": 8,
+      "reset_method": "button",
+      "interactive_proof": {
+        "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/attempted-manifest.json.gz",
+        "bytes": 47775,
+        "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760",
+        "status": "verified",
+        "verified_requests": 1
+      }
+    }
+  ],
+  "proof_predicate": "Captured byte-proof click triggered one fresh GET in each context after its baseline. Proof matched full literal gzip byte count and SHA-256. Filter selected the E6 row and the actual reset restored all eight. Driver checks the table and document width before and after the proof.",
+  "original_provider_artifacts": [
+    {
+      "id": 16114308242,
+      "kind": "summary",
+      "bytes": 15287,
+      "sha256": "89fde6977256e9c88ab135e0891cc193bb1f13c2c3973083650c46ffad3239d1"
+    },
+    {
+      "id": 16114997147,
+      "kind": "stage",
+      "bytes": 296000,
+      "sha256": "6805f5da6e76f05a1cbb1a03a33409a1171e2f331801bdfb6f8117379d603d97"
+    }
+  ],
+  "capture_result_index": [
+    {
+      "bytes": 287677,
+      "path": "070-desktop.png",
+      "sha256": "2c2b4b8ed0f07f3a3b59cf28caeaf3823fc5721bfd891a0c68270016122add97"
+    },
+    {
+      "bytes": 3854,
+      "path": "capture-audit.json",
+      "sha256": "d4cd79948185a464f98ac7bc06240e16606468bcd65384825d411e6c1f6019c3",
+      "summary_path": "diagnostics/capture-audit.json"
+    },
+    {
+      "bytes": 3647,
+      "path": "manifest.json",
+      "sha256": "1bc42e918fd565e8a60fec67814bd0e6e160004fb62549997f19cf3a23c8537f",
+      "summary_path": "diagnostics/manifest.json"
+    }
+  ],
+  "capture_result_index_bytes": 295178,
+  "limitations": [
+    "Only desktop was captured as an image. Mobile has an audited 390 × 844 interaction/overflow check.",
+    "The evidence-details drawer is collapsed. Interaction with the drawer was outside capture coverage.",
+    "The byte proof authenticates the selected gzip file. It adds no geometric, load, fabrication or vehicle-fit qualification.",
+    "The capture passed; the native experiment and terminal manifest remained failed."
+  ],
+  "output_eligibility": {
+    "native": false,
+    "final_verdict": false
+  }
+}
