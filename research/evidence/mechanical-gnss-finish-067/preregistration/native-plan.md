@@ -1,3 +1,5 @@
+Scope clarification for stage067: execute only the nominal GNSS native extent and one-valid-Solid criterion. Native bore, ligament, seating and web measurements remain later work; their references below are prospective. The PCB8 unit below is future planning and will require its own preregistration. The stage067 property contract and notebook define this bounded acceptance.
+
 # Stage 066 bounded native protocol proposal
 
 Split the native evidence into two independently checkpointed units. GNSS can answer one installed-dimension question from existing inputs. PCB8 needs a case list and protected-material gates before execution. Neither unit runs the old global corpus, the 064 failed analytic gate, 065 again, full assembly, STEP, rendering or export. This is a plan only.
