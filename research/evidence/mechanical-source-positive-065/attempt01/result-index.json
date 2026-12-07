@@ -1,0 +1,83 @@
+{
+  "diagnostics": {
+    "copied_bytes": 957259,
+    "omissions": [
+      {
+        "path": "pcb8-positive.json",
+        "reason": "file-limit"
+      }
+    ]
+  },
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "event": "push",
+  "files": [
+    {
+      "bytes": 9466,
+      "path": "manifest.json",
+      "sha256": "dd5a6a7e8b75ee5dcc292fb77c7656c9644047532ce83e072fd031318d1f49fd",
+      "summary_path": "diagnostics/manifest.json"
+    },
+    {
+      "bytes": 4938,
+      "path": "pcb8-positive-common.brep",
+      "sha256": "4a9c47cb462f6f05839372f85b1934c70a331eb3551ec2eb0ed2d8e8a1fd0b52"
+    },
+    {
+      "bytes": 476660,
+      "path": "pcb8-positive-constructed.json",
+      "sha256": "e0e2ab727c7bd43a3931e194138d883c2f430eef2c17402469757e06c803d0b9",
+      "summary_path": "diagnostics/pcb8-positive-constructed.json"
+    },
+    {
+      "bytes": 471016,
+      "path": "pcb8-positive-query-ready.json",
+      "sha256": "643745313c203e17134ecd38ea6eeff3d71c2cf92e9a1cefdfea15d200cdcb60",
+      "summary_path": "diagnostics/pcb8-positive-query-ready.json"
+    },
+    {
+      "bytes": 117,
+      "path": "pcb8-positive-started.json",
+      "sha256": "500e970ae4d8aca7d99ee1cb4cf3661bf8e8d8abc8932845bedf513e4fb9ef5b",
+      "summary_path": "diagnostics/pcb8-positive-started.json"
+    },
+    {
+      "bytes": 7139675,
+      "path": "pcb8-positive.json",
+      "sha256": "28ba60e89f37013ca5afde572f10af06a7155ede9acf731abc8d4bbe27087bb0"
+    }
+  ],
+  "head": "2c6e6bc33f683ac69959654d1b3276fc67df258d",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "image_version": "20261129.29.1",
+  "launcher_executable": "/usr/bin/python3",
+  "launcher_python": "3.12.3",
+  "mode": "native-source-positive065-attempt01",
+  "phase": "execution",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720
+  },
+  "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "ref": "refs/heads/dispatch/mechanical-r2/native-source-positive065-attempt01",
+  "run_attempt": "1",
+  "run_id": "47820536880",
+  "runner_image": "ubuntu-24.04",
+  "source_commit": "1f495b1b800eb099cafb0203f6c62540147fbb17",
+  "status": "diagnostic-completed"
+}

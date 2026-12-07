@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCB8 positive overlap preserved · Recorded diagnostic</title>
+<style>
+:root{font:16px/1.5 system-ui;color:#142f38;background:#eef4f3}body{margin:0}main{max-width:980px;margin:auto;padding:2.5rem 1rem}header{border-bottom:1px solid #a9c5c3}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.25rem 0}a{color:#17636b}label{display:block;font-weight:650}select{max-width:100%;font:inherit;margin:.2rem 0 .8rem}table{border-collapse:collapse;background:white;width:100%}th,td{overflow-wrap:anywhere;border-bottom:1px solid #cadbd9;text-align:left;vertical-align:top;padding:.65rem}code{overflow-wrap:anywhere}li{margin:.55rem 0}
+</style></head><body><main>
+<header><p>Recorded native diagnostic · Stage 065</p><h1>PCB8 positive overlap preserved</h1>
+<p>Passed · one source pair · <a href="https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47820536880">Native run 47820536880</a></p><p>The exact frozen PCB8 tray and screw retained their modeled positive overlap. The overlap remains a collision for redesign.</p></header>
+<p id="status" role="status">Checking replay data…</p>
+<section id="results" hidden><h2>Retained observations</h2><p>Placement in mm and modeled Common volume in mm³. Python 3.11.15, build123d 0.13.0 and OCP 8.0.1.1.0. The run verified all 58 CAD pins.</p>
+<label for="observation">Show observation</label><select id="observation"><option value="">All observations</option></select> <button id="reset" type="button">Reset observations</button>
+<table><thead><tr><th scope="col">Observation</th><th scope="col">Result</th><th scope="col">Recorded detail</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Source receipts</h2><p>Native request <code>2c6e6bc33f683ac69959654d1b3276fc67df258d</code></p><ul id="sources"></ul>
+<p><a href="../attempt01/pcb8-positive.json.gz">Download full native report (gzip)</a><br>
+Original JSON SHA-256 <code>28ba60e89f37013ca5afde572f10af06a7155ede9acf731abc8d4bbe27087bb0</code>. The replay verifies the three bounded files listed above.</p>
+<p><a href="summary.svg">Result figure</a> · <a href="data.json">Replay data and hashes</a></p></section>
+</main><script type="module">
+const byId=id=>document.getElementById(id);
+const element=(name,text)=>Object.assign(document.createElement(name),{textContent:text});
+async function sha256(bytes){
+ const digest=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+}
+try {
+ const response=await fetch('data.json',{redirect:'error'});
+ if(!response.ok) throw Error('HTTP '+response.status);
+ const bytes=await response.arrayBuffer();
+ const digest=await sha256(bytes);
+ if(digest!=='abb87411925a311e2a2f012bebdda77184ca3b111ab76474fdfed693acaf1e0a') throw Error('Replay data hash mismatch');
+ const data=JSON.parse(new TextDecoder().decode(bytes));
+ if(data.stage!=='mechanical-source-positive-065'||data.native_run!==47820536880||data.eligible_final_verdict!==false) throw Error('Unexpected replay identity');
+ for(const source of data.raw_sources){
+  const url=new URL(source.href,location.href);
+  if(url.origin!==location.origin) throw Error('Off-origin raw evidence');
+  const response=await fetch(url,{redirect:'error'});
+  if(!response.ok) throw Error(source.label+' · HTTP '+response.status);
+  const raw=await response.arrayBuffer();
+  if(raw.byteLength!==source.bytes||await sha256(raw)!==source.sha256) throw Error(source.label+' · raw evidence hash mismatch');
+ }
+ const select=byId('observation');
+ for(const row of data.rows) select.add(new Option(row.unit,row.unit));
+ for(const source of data.raw_sources) {
+  const li=element('li',''),link=element('a',source.label);link.href=source.href;
+  li.append(link,' · SHA-256 ',element('code',source.sha256));byId('sources').append(li);
+ }
+ function show(){
+  const rows=data.rows.filter(row=>!select.value||row.unit===select.value);
+  byId('rows').replaceChildren(...rows.map(row=>{
+   const tr=element('tr',''),th=element('th',row.unit);th.scope='row';
+   tr.append(th,element('td',row.state),element('td',row.finding));return tr;
+  }));
+  byId('status').textContent='Verified replay data · '+rows.length+' of '+data.rows.length+' observations · '+data.raw_sources.length+' raw files verified';
+ }
+ select.addEventListener('change',show);
+ byId('reset').addEventListener('click',()=>{select.value='';show();select.focus();});
+ show();byId('results').hidden=false;
+} catch(error) {byId('status').textContent='Unable to display replay: '+error.message;}
+</script></body></html>

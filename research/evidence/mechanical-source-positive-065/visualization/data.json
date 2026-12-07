@@ -1,0 +1,126 @@
+{
+  "stage": "mechanical-source-positive-065",
+  "title": "PCB8 positive overlap preserved",
+  "status": "Passed · one source pair",
+  "native_run": 47820536880,
+  "native_source_parent": "1f495b1b800eb099cafb0203f6c62540147fbb17",
+  "native_request_marker": "2c6e6bc33f683ac69959654d1b3276fc67df258d",
+  "qualification": "standalone-source-context",
+  "stage064_analytic_gate": "failed-not-replaced",
+  "eligible_final_verdict": false,
+  "representation_conclusion_eligible": true,
+  "numerical_conclusion_eligible": true,
+  "units": "Placement in mm and modeled Common volume in mm³.",
+  "observation_boundary": "The exact frozen PCB8 tray and screw retained their modeled positive overlap. The overlap remains a collision for redesign.",
+  "runtime": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "OCP": "8.0.1.1.0",
+    "verified_package_pins": 58,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "source_pair": [
+    [
+      "PCB8/PCB8-tray",
+      0
+    ],
+    [
+      "dock/PCB8-post0-screw",
+      0
+    ]
+  ],
+  "translation_mm": [
+    -31.0,
+    -190.75,
+    -138.94548547717844
+  ],
+  "state": {
+    "root_type": "TopAbs_SOLID",
+    "free": [
+      false,
+      false
+    ],
+    "original_endpoints_equal": true,
+    "translated_endpoints_equal": true
+  },
+  "common": {
+    "gross_mm3": 0.011918107088027126,
+    "archived_gross_mm3": 0.011918107087989722,
+    "absolute_difference_mm3": 3.7404107589011915e-14,
+    "preservation_limit_mm3": 1.1191810708798972e-07,
+    "pair_threshold_mm3": 1e-06,
+    "dimension": 3,
+    "shape_counts": {
+      "TopAbs_COMPOUND": 1,
+      "TopAbs_SOLID": 1,
+      "TopAbs_SHELL": 1,
+      "TopAbs_FACE": 5,
+      "TopAbs_WIRE": 5,
+      "TopAbs_EDGE": 18,
+      "TopAbs_VERTEX": 36
+    },
+    "valid": true,
+    "errors": [],
+    "brep": {
+      "path": "pcb8-positive-common.brep",
+      "bytes": 4938,
+      "sha256": "4a9c47cb462f6f05839372f85b1934c70a331eb3551ec2eb0ed2d8e8a1fd0b52"
+    }
+  },
+  "rows": [
+    {
+      "unit": "Source pair",
+      "state": "Verified",
+      "finding": "Frozen PCB8 tray[0] and contact-post screw[0] in the original argument order. All 30 frozen inputs and 58 CAD pins were verified."
+    },
+    {
+      "unit": "Shared translation",
+      "state": "Passed",
+      "finding": "Δ = (−31, −190.75, −138.94548547717844) mm. Placement, inverse pose and shared topology met the existing checks."
+    },
+    {
+      "unit": "Native endpoint state",
+      "state": "Unchanged",
+      "finding": "Both original and both translated roots stayed Solid with Free=false. BREP fingerprints, flags, properties and placement stayed identical at the recorded endpoints."
+    },
+    {
+      "unit": "Positive Common volume",
+      "state": "Preserved",
+      "finding": "0.011918107088027126 mm³ versus 0.011918107087989722 mm³ archived. The absolute difference of 3.74e-14 mm³ was within the 1.1191810708798972e-07 mm³ limit. Valid 3-D Common, one Solid, with a retained 4938-byte BREP."
+    },
+    {
+      "unit": "Scope",
+      "state": "One modeled collision",
+      "finding": "Stage 064’s analytic prerequisite remains failed. This run did not repeat the global query, process STEP geometry or evaluate another pair. The PCB8 collision still needs redesign. Fit and final verdict remain open."
+    }
+  ],
+  "raw_sources": [
+    {
+      "label": "Native manifest",
+      "href": "../attempt01/manifest.json",
+      "bytes": 9466,
+      "sha256": "dd5a6a7e8b75ee5dcc292fb77c7656c9644047532ce83e072fd031318d1f49fd"
+    },
+    {
+      "label": "Query-ready placement and operand state",
+      "href": "../attempt01/pcb8-positive-query-ready.json",
+      "bytes": 471016,
+      "sha256": "643745313c203e17134ecd38ea6eeff3d71c2cf92e9a1cefdfea15d200cdcb60"
+    },
+    {
+      "label": "Raw Common BREP",
+      "href": "../attempt01/pcb8-positive-common.brep",
+      "bytes": 4938,
+      "sha256": "4a9c47cb462f6f05839372f85b1934c70a331eb3551ec2eb0ed2d8e8a1fd0b52"
+    }
+  ],
+  "full_report_download": {
+    "href": "../attempt01/pcb8-positive.json.gz",
+    "original_bytes": 7139675,
+    "original_sha256": "28ba60e89f37013ca5afde572f10af06a7155ede9acf731abc8d4bbe27087bb0"
+  }
+}
