@@ -1,7 +1,7 @@
 # Mechanical R2 hosted dispatch
 
 The current request modes are `interface057-probe02` on GitHub-hosted Ubuntu
-24.04 x86_64 and `capture056-attempt04` on GitHub-hosted Ubuntu 22.04 x86_64.
+24.04 x86_64 and `capture056-attempt05` on GitHub-hosted Ubuntu 22.04 x86_64.
 Each uses one hosted job. Both mode policies preserve their previous limits and
 require 6 GiB free disk and 2 GiB available RAM beyond their declared
 reservations. Capacity stays unknown until the runner measures it. Each
@@ -47,13 +47,20 @@ contains the identical viewer, packet and capture code, since the marker
 adds only the request. Existing source and results remain read-only inputs.
 Native packed replay inputs and partial probe reports appear in stage
 artifacts. Expanded STEP and coupon files use dispatcher-owned scratch and are cleaned. Capture artifacts hold
-the new `capture-04` output and retain partial images or audit on tool failure.
+the new `capture-05` output and retain partial images or audit on tool failure.
 The Ubuntu 22.04 image addresses the Ubuntu 24.04 user-namespace failure
 observed in `capture-03`. Host context records the image and read-only kernel
-namespace settings. The capture uses a fresh sandbox-enabled Chromium profile
+namespace settings. In `capture-04`, Chromium exited before opening the viewer
+because its singleton socket pathname exceeded the Linux limit. For execution
+only, the outer controller creates a private short alias parent in `/tmp`.
+The admitted child links that alias to the dispatcher's own scratch and uses
+the short path for the browser-driving child. The loopback server keeps its
+original temporary environment. The dispatcher monitors and cleans the real
+scratch. After the dispatcher returns, the outer controller removes the alias
+parent, including when the execution is failed or terminated. A hard kill of the outer controller or host cannot run Python cleanup; only the alias symlink is outside scratch on the disposable hosted runner. The capture uses a fresh sandbox-enabled Chromium profile
 and commit-pinned loopback route validation. The Playwright 1.65.2 library
 drives official unbranded Chromium 161.0.8206.0 from the immutable snapshot
-specified in `capture056-attempt04-chromium.json`. Install verifies object
+specified in `capture056-attempt05-chromium.json`. Install verifies object
 generation binding, byte length, official MD5, and exact Chromium branding
 and version. The summary keeps the verified archive SHA-256 before extraction
 or execution, records the observed version output when available and records
