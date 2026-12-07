@@ -1,0 +1,5 @@
+# Native061 original evidence
+
+The complete original stage ZIP is byte-preserved in ordered parts listed by archive-parts.json. Reassembling the parts yields the recorded provider SHA256 and all62 files, each checked against result-index.json. The original summary ZIP contains the bounded raw JSON diagnostics and execution receipts. No provider archive was recompressed. All raw scientific streams remain available inside these original archives; selected manifests and a compact findings table are also copied here.
+
+native-analysis.md/json are verbatim copies of the independently prepared owned061-native-analysis.md/json. The prose may use that original acquisition filename for its companion; the published companion is native-analysis.json. The exact recorded source parent and marker differ intentionally: the marker adds only the one request JSON. This is an analytic compatibility result, not validated vehicle fit, manufacturing, charging or a physical test. Terminal execution succeeded; separate visual evidence is still pending.
