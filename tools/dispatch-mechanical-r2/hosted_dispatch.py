@@ -35,6 +35,8 @@ REPLAY_MODE = "capture-replay058-064-attempt01"
 REPLAY_MANIFEST = CONFIG / f"{REPLAY_MODE}-manifest.json"
 SOURCE_POSITIVE_REPLAY_MODE = "capture-source065-attempt01"
 SOURCE_POSITIVE_REPLAY_MANIFEST = CONFIG / f"{SOURCE_POSITIVE_REPLAY_MODE}-manifest.json"
+SOURCE_POSITIVE_REPLAY_SECOND_MODE = "capture-source065-attempt02"
+SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST = CONFIG / f"{SOURCE_POSITIVE_REPLAY_SECOND_MODE}-manifest.json"
 REPLAY_STAGES = (
     "mechanical-interface-probe-058",
     "mechanical-native-controls-059",
@@ -46,13 +48,14 @@ REPLAY_STAGES = (
 )
 MODES = ("interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE, OWNED_MODE,
          SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE, SOURCE_POSITIVE_MODE,
-         SOURCE_POSITIVE_REPLAY_MODE)
+         SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE)
 RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  CONTROLS_MODE: "ubuntu-24.04", STATE_MODE: "ubuntu-24.04",
                  OWNED_MODE: "ubuntu-24.04", SOURCE_MODE: "ubuntu-24.04",
                  PAIR_LOCAL_MODE: "ubuntu-24.04", CORPUS_MODE: "ubuntu-24.04",
                  REPLAY_MODE: "ubuntu-22.04", SOURCE_POSITIVE_MODE: "ubuntu-24.04",
-                 SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04"}
+                 SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04",
+                 SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
@@ -103,6 +106,8 @@ ORIGIN = f"https://github.com/{REPOSITORY}.git"
 WORKFLOW_RUNS_API = f"https://api.github.com/repos/{REPOSITORY}/actions/workflows/mechanical-r2-dispatch.yml/runs"
 HISTORY_PAGE_SIZE = 50
 HISTORY_MAX_PAGES = 20
+HISTORY_VISIBILITY_TIMEOUT_SECONDS = 30
+HISTORY_VISIBILITY_POLL_SECONDS = 1
 PORT = 8878
 DIAGNOSTIC_FILE_BYTES = 1024 * 1024
 DIAGNOSTIC_TOTAL_BYTES = 8 * DIAGNOSTIC_FILE_BYTES
@@ -166,46 +171,75 @@ def validate_marker(mode, event_name, requested_sha, head, parents, message, cha
 def read_run_history(branch, head, run_id, summary):
     receipt = {"observed_at": datetime.now(timezone.utc).isoformat(), "branch": branch,
                "head": head, "run_id": run_id, "pages": [], "observed_run_ids": [],
-               "status": "denied"}
-    runs = {}
-    total = None
+               "observations": [], "status": "denied"}
+    wait_for_empty = branch == f"dispatch/mechanical-r2/{SOURCE_POSITIVE_REPLAY_SECOND_MODE}"
+    deadline = time.monotonic() + HISTORY_VISIBILITY_TIMEOUT_SECONDS if wait_for_empty else None
     try:
-        for page in range(1, HISTORY_MAX_PAGES + 1):
-            query = urlencode({"branch": branch, "event": "push", "page": page,
-                               "per_page": HISTORY_PAGE_SIZE})
-            request = urllib.request.Request(
-                f"{WORKFLOW_RUNS_API}?{query}",
-                headers={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
-            )
-            with urllib.request.urlopen(request, timeout=15) as response:
-                body = response.read(2 * 1024 * 1024 + 1)
-            if len(body) > 2 * 1024 * 1024:
-                raise ValueError("Workflow run history page exceeds its evidence limit")
-            receipt["pages"].append({"number": page, "sha256": hashlib.sha256(body).hexdigest()})
-            payload = json.loads(body)
-            count, page_runs = payload["total_count"], payload["workflow_runs"]
-            if type(count) is not int or not 0 <= count < HISTORY_MAX_PAGES * HISTORY_PAGE_SIZE:
-                raise ValueError("Workflow run history is outside the readable range")
-            if total is not None and count != total:
-                raise ValueError("Workflow run history changed while paginating")
-            total = count
-            if len(page_runs) != min(HISTORY_PAGE_SIZE, total - len(runs)):
-                raise ValueError("Workflow run history page is incomplete")
-            for run_record in page_runs:
-                seen_id = run_record["id"]
-                if (type(seen_id) is not int or seen_id <= 0 or seen_id in runs
-                        or run_record["head_branch"] != branch or run_record["event"] != "push"):
-                    raise ValueError("Workflow run history returned inconsistent rows")
-                runs[seen_id] = run_record["head_sha"]
-                receipt["observed_run_ids"].append(seen_id)
-            if len(runs) == total:
-                break
-        if len(runs) != total or not runs or runs.get(run_id) != head:
-            raise ValueError("Workflow run history lacks the exact current run")
-        if min(runs) != run_id:
-            raise ValueError("An earlier push run already exists for this branch")
-        receipt["status"] = "accepted-first-push"
+        while True:
+            if deadline is not None and time.monotonic() >= deadline:
+                raise ValueError("Workflow run history remained empty past its visibility deadline")
+            observation = {"observed_at": datetime.now(timezone.utc).isoformat(),
+                           "pages": [], "observed_run_ids": [], "status": "observing"}
+            receipt["observations"].append(observation)
+            receipt["pages"] = observation["pages"]
+            receipt["observed_run_ids"] = observation["observed_run_ids"]
+            runs = {}
+            total = None
+            for page in range(1, HISTORY_MAX_PAGES + 1):
+                query = urlencode({"branch": branch, "event": "push", "page": page,
+                                   "per_page": HISTORY_PAGE_SIZE})
+                request = urllib.request.Request(
+                    f"{WORKFLOW_RUNS_API}?{query}",
+                    headers={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
+                )
+                timeout = 15 if deadline is None else min(15, deadline - time.monotonic())
+                if timeout <= 0:
+                    raise ValueError("Workflow run history exceeded its visibility deadline")
+                with urllib.request.urlopen(request, timeout=timeout) as response:
+                    body = response.read(2 * 1024 * 1024 + 1)
+                if len(body) > 2 * 1024 * 1024:
+                    raise ValueError("Workflow run history page exceeds its evidence limit")
+                observation["pages"].append({"number": page, "sha256": hashlib.sha256(body).hexdigest()})
+                payload = json.loads(body)
+                count, page_runs = payload["total_count"], payload["workflow_runs"]
+                if type(count) is not int or not 0 <= count < HISTORY_MAX_PAGES * HISTORY_PAGE_SIZE:
+                    raise ValueError("Workflow run history is outside the readable range")
+                if total is not None and count != total:
+                    raise ValueError("Workflow run history changed while paginating")
+                total = count
+                if len(page_runs) != min(HISTORY_PAGE_SIZE, total - len(runs)):
+                    raise ValueError("Workflow run history page is incomplete")
+                for run_record in page_runs:
+                    seen_id = run_record["id"]
+                    if (type(seen_id) is not int or seen_id <= 0 or seen_id in runs
+                            or run_record["head_branch"] != branch or run_record["event"] != "push"):
+                        raise ValueError("Workflow run history returned inconsistent rows")
+                    runs[seen_id] = run_record["head_sha"]
+                    observation["observed_run_ids"].append(seen_id)
+                if len(runs) == total:
+                    break
+            if len(runs) != total:
+                raise ValueError("Workflow run history snapshot is incomplete")
+            observation["total_count"] = total
+            # Only the new request may wait, and only after a complete valid empty snapshot.
+            # No transport, malformed, nonempty, wrong-source or earlier-run denial is retried.
+            if wait_for_empty and total == 0:
+                observation["status"] = "waiting-valid-empty"
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise ValueError("Workflow run history remained empty past its visibility deadline")
+                time.sleep(min(HISTORY_VISIBILITY_POLL_SECONDS, remaining))
+                continue
+            if not runs or runs.get(run_id) != head:
+                raise ValueError("Workflow run history lacks the exact current run")
+            if min(runs) != run_id:
+                raise ValueError("An earlier push run already exists for this branch")
+            observation["status"] = "accepted-first-push"
+            receipt["status"] = "accepted-first-push"
+            break
     except (OSError, ValueError, KeyError, TypeError) as exc:
+        if receipt["observations"]:
+            receipt["observations"][-1]["status"] = "denied"
         if isinstance(exc, urllib.error.HTTPError):
             receipt["http_status"] = exc.code
         elif type(exc) is ValueError:
@@ -283,8 +317,9 @@ def replay_asset_index(manifest):
 def load_replay_manifest(mode=REPLAY_MODE):
     if mode == REPLAY_MODE:
         path, stages, path_count, mobile_suffix = REPLAY_MANIFEST, REPLAY_STAGES, 63, "063"
-    elif mode == SOURCE_POSITIVE_REPLAY_MODE:
-        path = SOURCE_POSITIVE_REPLAY_MANIFEST
+    elif mode in (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
+        path = (SOURCE_POSITIVE_REPLAY_MANIFEST if mode == SOURCE_POSITIVE_REPLAY_MODE
+                else SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST)
         stages, path_count, mobile_suffix = ("mechanical-source-positive-065",), 6, "065"
     else:
         raise ValueError("Unexpected static replay mode")
@@ -338,7 +373,7 @@ def load_replay_manifest(mode=REPLAY_MODE):
         if ({record["path"] for record in viewer} != expected_viewer
                 or len({record["path"] for record in viewer + raw}) != len(viewer) + len(raw)):
             raise ValueError(f"Invalid viewer triple or duplicate replay input for {stage}")
-        if mode == SOURCE_POSITIVE_REPLAY_MODE:
+        if mode in (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
             expected_raw = {f"research/evidence/{stage}/attempt01/{name}" for name in
                             ("manifest.json", "pcb8-positive-common.brep", "pcb8-positive-query-ready.json")}
             if ({record["path"] for record in raw} != expected_raw
@@ -349,14 +384,14 @@ def load_replay_manifest(mode=REPLAY_MODE):
     if (len(sizes) != path_count or manifest.get("distinct_paths") != len(sizes)
             or manifest.get("total_references") != references
             or manifest.get("distinct_bytes") != sum(sizes)
-            or sum(sizes) > (1024**2 if mode == SOURCE_POSITIVE_REPLAY_MODE else 8 * 1024**2)
+            or sum(sizes) > (1024**2 if mode in (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE) else 8 * 1024**2)
             or manifest.get("largest_file_bytes") != max(sizes)):
         raise ValueError("Unexpected static replay byte closure")
     return manifest
 
 
 def hydrate(mode, head, summary):
-    if mode in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE):
+    if mode in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
         assets = replay_asset_index(load_replay_manifest(mode))
         fetch_blob_paths(head, sorted(assets))
         sparse = (*BASE_PATHS, *(f"/{path}" for path in sorted(assets)))
@@ -646,9 +681,11 @@ def verify_replay_capture(output, result, head, origin, manifest, pins):
 
 def capture_replays(head, tools, summary, output, alias_parent):
     mode = output.name
-    if mode not in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE):
+    if mode not in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
         raise ValueError("Unexpected replay capture mode")
-    manifest_path = REPLAY_MANIFEST if mode == REPLAY_MODE else SOURCE_POSITIVE_REPLAY_MANIFEST
+    manifest_path = (REPLAY_MANIFEST if mode == REPLAY_MODE else
+                     SOURCE_POSITIVE_REPLAY_MANIFEST if mode == SOURCE_POSITIVE_REPLAY_MODE else
+                     SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST)
     evidence = Path(os.environ["DISPATCH_EVIDENCE"])
     stage = evidence / "stage"
     if (not evidence.is_absolute() or evidence.resolve() != evidence
@@ -802,7 +839,7 @@ def main():
                       launcher_python=platform.python_version(), launcher_executable=sys.executable,
                       policy=check_policy(policy), policy_sha256=sha(policy),
                       dispatcher=verify_vendor())
-        if mode in (MODES[1], REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE):
+        if mode in (MODES[1], REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
             status["kernel_user_namespaces"] = kernel_namespace_context()
         json_write(summary / "host-context.json", status)
         status["phase"] = "workflow-history"
@@ -812,7 +849,7 @@ def main():
         copy_diagnostics = mode != MODES[1]
         output = stage / mode if copy_diagnostics else CAPTURE
         cli = [sys.executable, "-B", __file__]
-        if mode in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE):
+        if mode in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
             execution = [*cli, "capture-replays", head, str(tools), str(summary), str(output)]
         elif copy_diagnostics:
             action = {
@@ -835,7 +872,7 @@ def main():
         for phase, command in work.items():
             status["phase"] = phase
             job_id = f"{mode}-{env['GITHUB_RUN_ID']}-{phase}"
-            if mode in (MODES[1], REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE) and phase == "execution":
+            if mode in (MODES[1], REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE) and phase == "execution":
                 with capture_temp_alias() as alias_parent:
                     dispatch(policy, phase, [*command, alias_parent], job_id, summary)
             else:

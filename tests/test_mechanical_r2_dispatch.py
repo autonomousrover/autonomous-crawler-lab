@@ -742,6 +742,86 @@ class HostedDispatch(unittest.TestCase):
         self.assertEqual(index["phase"], "workflow-history")
         self.assertFalse((evidence / "toolchain").exists())
 
+    def test_capture065_history_denies_malformed_empty_container_without_polling(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        for container in ({}, ""):
+            with self.subTest(container=container), tempfile.TemporaryDirectory() as directory:
+                malformed = json.dumps({"total_count": 0, "workflow_runs": container}).encode()
+                positions = self.history_visibility_fixture([malformed])
+                summary = Path(directory)
+                with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+                    dispatch.read_run_history(branch, self.head, 20, summary)
+                self.assertEqual(positions, [0.0])
+                receipt = json.loads((summary / "workflow-history.json").read_text())
+                self.assertEqual(receipt["status"], "denied")
+                self.assert_history_observations(receipt, [malformed], [[]])
+
+    def test_capture065_history_denies_exact_current_response_after_deadline(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        current = {"id": 20, "head_branch": branch, "head_sha": self.head, "event": "push"}
+        empty = b'{"total_count":0,"workflow_runs":[]}'
+        visible = json.dumps({"total_count": 1, "workflow_runs": [current]}).encode()
+        positions = self.history_visibility_fixture([empty, visible])
+        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        observe = dispatch.urllib.request.urlopen.side_effect
+        elapsed_from_read = [0]
+        monotonic = dispatch.time.monotonic.side_effect
+
+        class DelayedResponse(io.BytesIO):
+            def read(self, *args):
+                elapsed_from_read[0] = 2
+                return super().read(*args)
+
+        def delayed_observation(*args, **kwargs):
+            response = observe(*args, **kwargs)
+            if len(positions) == 2:
+                with response:
+                    return DelayedResponse(response.read())
+            return response
+
+        with (patch.object(dispatch.time, "monotonic",
+                           side_effect=lambda: monotonic() + elapsed_from_read[0]),
+              patch.object(dispatch.urllib.request, "urlopen", side_effect=delayed_observation)):
+            with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+                dispatch.read_run_history(branch, self.head, 20, summary)
+        self.assertEqual(positions, [0.0, 1.0])
+        receipt = json.loads((summary / "workflow-history.json").read_text())
+        self.assertEqual(receipt["status"], "denied")
+        self.assertIn("deadline", receipt["reason"])
+        observations = receipt["observations"]
+        self.assertEqual(len(observations), 2)
+        self.assert_history_observations(receipt, [empty, visible],
+                                         [[], observations[1]["observed_run_ids"]])
+
+    def test_capture065_history_denies_malformed_sha_on_later_row(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        current = {"id": 20, "head_branch": branch, "head_sha": self.head, "event": "push"}
+        for invalid_sha in (None, "g" * 40):
+            with self.subTest(head_sha=invalid_sha), tempfile.TemporaryDirectory() as directory:
+                later = {**current, "id": 30, "head_sha": invalid_sha}
+                body = json.dumps({"total_count": 2, "workflow_runs": [later, current]}).encode()
+                positions = self.history_visibility_fixture([body])
+                summary = Path(directory)
+                with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+                    dispatch.read_run_history(branch, self.head, 20, summary)
+                self.assertEqual(positions, [0.0])
+                receipt = json.loads((summary / "workflow-history.json").read_text())
+                self.assertEqual(receipt["status"], "denied")
+                self.assert_history_observations(receipt, [body], [[]])
+
+    def test_capture065_history_timeout_keeps_prior_empty_observation_decisions(self):
+        branch = "dispatch/mechanical-r2/capture-source065-attempt02"
+        empty = b'{"total_count":0,"workflow_runs":[]}'
+        positions = self.history_visibility_fixture([empty])
+        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        with self.assertRaisesRegex(RuntimeError, "eligible first push"):
+            dispatch.read_run_history(branch, self.head, 20, summary)
+        self.assertEqual(positions, [0.0, 1.0])
+        receipt = json.loads((summary / "workflow-history.json").read_text())
+        self.assertEqual(receipt["status"], "denied")
+        self.assertEqual([item["status"] for item in receipt["observations"]],
+                         ["waiting-valid-empty", "waiting-valid-empty"])
+
     def test_marker_binds_event_parent_and_request_only(self):
         request = dict(schema_version=1, mode=self.mode, event="push", source_commit=self.parent)
         changes = [f"A\t{dispatch.request_path(self.mode)}"]
