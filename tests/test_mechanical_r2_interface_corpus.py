@@ -1,4 +1,5 @@
 """Pure gates for the initial frozen source interface corpus."""
+from copy import deepcopy
 from dataclasses import dataclass, replace
 import hashlib
 import json
@@ -21,6 +22,7 @@ HISTORIC = 0.011918107087989722
 UNCERTIFIED = "Unbounded volume or empty result without certified separation/contact"
 COMPOUND = "TopAbs_ShapeEnum.TopAbs_COMPOUND"
 SOURCE_CASES = {"pcb8-positive": POSITIVE, "own-jacket-reference": REFERENCE, "j1524-full-parent": PARENT}
+REAL_CONSTRUCT_SOURCE_PAIR = subject.construct_source_pair
 
 
 @dataclass(eq=False)
@@ -339,6 +341,29 @@ class CorpusTests(unittest.TestCase):
         self.assertNotEqual(subject.run(self.out), 0)
         self.assertEqual(self.report("own-jacket-reference")["query"]["gross_mm3"], 5e-7)
         self.assert_case_stopped("own-jacket-reference")
+
+    def test_real_jacket_factory_rejects_owner_central_inertia_drift(self):
+        for inertia_drift in (0, 1e-3):
+            with self.subTest(inertia_drift=inertia_drift):
+                self.constructed.clear()
+                pair, setup = self.source_pair(self.design, *REFERENCE)
+                for row, operand in zip(setup, pair, strict=True):
+                    properties = self.operand_state(operand)["properties"]
+                    row.update(owner_properties=deepcopy(properties),
+                               frozen_owner_properties=deepcopy(properties))
+                setup[0]["owner_properties"]["central_inertia_mm5"][0][0] += inertia_drift
+                with patch.object(subject.source, "construct_source_pair",
+                                  return_value=(pair, setup)) as delegated:
+                    selected, receipts = REAL_CONSTRUCT_SOURCE_PAIR(self.design, *REFERENCE)
+                delegated.assert_called_once_with(self.design, *REFERENCE)
+                self.assertIs(selected, pair)
+                self.assertIs(receipts, setup)
+                self.assertEqual(receipts[0]["owner_properties"]["bounds_mm"],
+                                 receipts[0]["frozen_owner_properties"]["bounds_mm"])
+                self.assertEqual(receipts[0]["owner_properties"]["volume_mm3"],
+                                 receipts[0]["frozen_owner_properties"]["volume_mm3"])
+                self.assertIs(receipts[0]["owner_matches_frozen"], inertia_drift == 0)
+                self.assertIs(receipts[1]["owner_matches_frozen"], True)
 
     def test_existing_output_stays_untouched(self):
         self.out.mkdir()
