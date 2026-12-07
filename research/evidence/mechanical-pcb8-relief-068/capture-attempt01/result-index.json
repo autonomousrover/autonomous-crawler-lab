@@ -1,0 +1,68 @@
+{
+  "diagnostics": {
+    "copied_bytes": 6001,
+    "omissions": []
+  },
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "event": "push",
+  "files": [
+    {
+      "bytes": 232577,
+      "path": "068-desktop.png",
+      "sha256": "9e06aed25aad5781a2d033b1f330dd98d6f9ba90b605ab44d7a3736ada58d074"
+    },
+    {
+      "bytes": 3106,
+      "path": "capture-audit.json",
+      "sha256": "6f3b4b4f40dc3afaca187d01933c9f654707aa13f71833088f4c4062d6689dfa",
+      "summary_path": "diagnostics/capture-audit.json"
+    },
+    {
+      "bytes": 2895,
+      "path": "manifest.json",
+      "sha256": "1d988e7a8b97a39ffd1056cbd27ed42d73647eaa685744580b9b710a229c2329",
+      "summary_path": "diagnostics/manifest.json"
+    }
+  ],
+  "head": "46ee615c5904260c87a97cb2a7b1828ba035f4ce",
+  "host": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+  "image_version": "20261129.378.1",
+  "kernel_user_namespaces": {
+    "apparmor_enabled": "Y",
+    "apparmor_restrict_unprivileged_userns": "0",
+    "current_apparmor_label": "unconfined",
+    "max_user_namespaces": "63862",
+    "unprivileged_userns_clone": "1"
+  },
+  "launcher_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+  "launcher_python": "3.11.18",
+  "mode": "capture-pcb8-relief068-attempt01",
+  "phase": "execution",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 2560,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 360
+  },
+  "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+  "ref": "refs/heads/dispatch/mechanical-r2/capture-pcb8-relief068-attempt01",
+  "run_attempt": "1",
+  "run_id": "47878391868",
+  "runner_image": "ubuntu-22.04",
+  "source_commit": "8968bd531ed49af951071a25439a9800b57f821e",
+  "status": "diagnostic-completed"
+}
