@@ -53232,7 +53232,7 @@
       "status": "running",
       "evidence_kind": "simulation",
       "created_at": "2026-12-06T08:43:17.704487Z",
-      "updated_at": "2026-12-06T21:43:29.181732Z",
+      "updated_at": "2026-12-07T06:30:00.998336Z",
       "question": "Can the unchanged complete rover finish every native fit, wired service, control and manufacturing screen with bounded diagnostic checkpoints and a larger declared runtime?",
       "outcome": "Native execution 056-run-01 completed in hosted run47637684369, but all six case flags were false; selected static, wired, fitted and STEP acceptance failed. Full hashed delivery preserved and independently audited. Record remains in progress pending corrected hosted visual capture and terminal metadata; no physical acceptance or Task5 eligibility.",
       "notebook": "research/notebooks/mechanical-checkpointed-system-056.md",
@@ -53266,6 +53266,24 @@
           "version": "1.17.1",
           "role": "Actual registered native CAD/exchange environment; conditional model evidence",
           "evidence": "results/mechanical-r2/056-run-01/manifest.json"
+        },
+        {
+          "name": "Node.js",
+          "version": "26.13.1",
+          "role": "Later hosted capture attempt04 runtime; browser startup failed before viewer or screenshot verification, separate from original native production",
+          "evidence": "research/evidence/mechanical-checkpointed-system-056/capture-04/hosted-provenance.json"
+        },
+        {
+          "name": "Playwright",
+          "version": "1.65.2",
+          "role": "Later hosted capture attempt04 runtime; browser startup failed before viewer or screenshot verification, separate from original native production",
+          "evidence": "research/evidence/mechanical-checkpointed-system-056/capture-04/hosted-provenance.json"
+        },
+        {
+          "name": "Chromium",
+          "version": "161.0.8206.0",
+          "role": "Later hosted capture attempt04 runtime; browser startup failed before viewer or screenshot verification, separate from original native production",
+          "evidence": "research/evidence/mechanical-checkpointed-system-056/capture-04/hosted-provenance.json"
         }
       ],
       "parts": [
@@ -53328,6 +53346,26 @@
           "path": "research/evidence/mechanical-checkpointed-system-056/independent-export-audit.stdout.json",
           "sha256": "b531c8d08348b834a724abc26fae4caa7c56231ecc725dee02e2d1452a25ccef",
           "description": "Independent delivery byte/tree/coverage audit passed; physical fit did not."
+        },
+        {
+          "path": "research/evidence/mechanical-checkpointed-system-056/capture-04/capture-audit.json",
+          "sha256": "49904659309b3ab32c063013e12a35a454b20e82135d02fab20a646bb32dc75a",
+          "description": "Retained capture attempt04 startup failure; zero screenshots and no viewer replay acceptance"
+        },
+        {
+          "path": "research/evidence/mechanical-checkpointed-system-056/capture-04/hosted-provenance.json",
+          "sha256": "ef7d42bab64fcd91e7a77aa2d2415d1ca14ef70a54d6fa6ac2f5c476d6285673",
+          "description": "Retained capture attempt04 startup failure; zero screenshots and no viewer replay acceptance"
+        },
+        {
+          "path": "research/evidence/mechanical-checkpointed-system-056/capture-04/provider-stage.zip",
+          "sha256": "bbcfae5f090516992b8c5866d903e1bfc881497d723becb53ea1aec5b49e5508",
+          "description": "Original provider artifact ZIP for failed capture04 with complete small receipts and diagnostics"
+        },
+        {
+          "path": "research/evidence/mechanical-checkpointed-system-056/capture-04/provider-summary.zip",
+          "sha256": "87489f2b7b959fb3bc78c99deae14bfa837eeeafb6473a75181f910a2dd7958f",
+          "description": "Original provider artifact ZIP for failed capture04 with complete small receipts and diagnostics"
         }
       ],
       "metadata_notes": "Actual GitHub-hosted producer Ubuntu24.04.5/Python3.11.15; original manifest and six-case outputs pinned at raw packet3c6a9e56. Completed execution refuted selected fit/service predictions. Figure prepared and inspected; prior capture01 failed, capture02 machine checks passed but visual inspection caught a stale055 heading. Corrected hosted capture pending. Full823-row inventory3402 native labels/520 released refs and part/manual provenance remain in frozen descriptor/source closure; the parts field highlights the unchanged approved single3500mAh standard2S pack, not a complete physical inventory. No charging or hardware qualification.",
@@ -53340,7 +53378,7 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-06T13:44:10.505234Z",
-      "updated_at": "2026-12-06T13:56:34.963300Z",
+      "updated_at": "2026-12-07T06:30:00.998336Z",
       "question": "Can source-corrected interfaces, clearances, tooling states and strict STEP matching satisfy the same complete six-case rover criteria after the recorded 056 failures?",
       "outcome": "Planned correction; the completed 056 packet is preserved, and no 057 integrated execution or accepted correction is claimed.",
       "notebook": "research/notebooks/mechanical-interface-corrections-057.md",
@@ -53348,8 +53386,99 @@
       "parts": [],
       "sources": [],
       "artifacts": [],
-      "metadata_notes": "The 3500mAh standard2S selection is unchanged. Native pins in the preregistration are intended versions; actual new-run environment and the complete changed source/input freeze remain required. Component diagnostics are preparation only.",
+      "metadata_notes": "The 3500mAh standard2S selection is unchanged. Native pins in the preregistration are intended versions; actual new-run environment and the complete changed source/input freeze remain required. Component diagnostics are preparation only. The separately preregistered mechanical-interface-probe-058 records the bounded native diagnostic; the integrated 057 execution remains planned.",
       "next_steps": "Discriminate the exact native interface and panel matching mechanisms, implement and review only supported corrections, freeze all committed inputs, then execute the fresh registered six-case study once."
+    },
+    {
+      "id": "mechanical-interface-probe-058",
+      "title": "Bounded native interface and STEP correspondence probe",
+      "stage": "analysis",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-07T06:20:02.082768Z",
+      "updated_at": "2026-12-07T06:20:02.082768Z",
+      "question": "For the failed 056 rover assembly, which of four recorded tack-to-owner interfaces reproduce invalid or measurable Common results in bounded source and STEP replay, and can strict occurrence matching explain the panel correspondence discrepancy?",
+      "outcome": "Planned diagnostic only. No 058 native execution or observations yet. All diagnostic results are ineligible for a final fit verdict.",
+      "next_steps": "Verify the reviewed first-push request and admitted run, retain exact control, interface and panel evidence, and select supported corrections for the separate planned 057 integrated study.",
+      "notebook": "research/notebooks/mechanical-interface-probe-058.md",
+      "software": [],
+      "parts": [],
+      "metadata_notes": "The notebook identifies intended native pins. Actual versions, source, run and artifact receipts remain pending. Historical 056 geometry and vendor identities are reused without a fresh part selection. The single standard 2S GEA352S60X6GT 3500 mAh pack is unchanged. The separate 056 viewer replay belongs to the historical visual record.",
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "experiments/mechanical_r2_interface_probe.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "configs/mechanical-r2/cad-requirements-lock.txt"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "configs/dispatch/README.md"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "configs/dispatch/interface057-probe02-policy.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": ".github/workflows/mechanical-r2-dispatch.yml"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "tools/dispatch-mechanical-r2/select_hosted_python.sh"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "tools/dispatch-mechanical-r2/hosted_dispatch.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+          "path": "configs/mechanical-r2/system-placement-056-freeze.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+          "path": "configs/solar/source-cad/P126_3D.stp"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+          "path": "results/mechanical-r2/056-run-01/runtime.json"
+        }
+      ],
+      "artifacts": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "research/evidence/mechanical-interface-corrections-057/dispatch-preparation/reviewed-preparation.json",
+          "sha256": "96cfc2386a0902ae8b32a3c7ed6339baa5a7c60845040a688106309037545ba4",
+          "description": "Reviewed diagnostic inputs and preparation"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "research/evidence/mechanical-interface-corrections-057/dispatch-preparation/interface-review.md",
+          "sha256": "86e4d165d08d6dbbc209bff6f3a13d421e0b1e6faa281b9859e1a2263a9957f7",
+          "description": "Independent diagnostic method and provenance review"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+          "path": "research/evidence/mechanical-interface-corrections-057/hosted-correction-preparation/reviewed-source.json",
+          "sha256": "cdfdd6286bb635c7266c8a28cc14e5269cd53ecf9d717c3d7cb48aee12821b72",
+          "description": "Reviewed hosted correction file pins"
+        }
+      ]
     }
   ],
   "edges": [
@@ -54192,6 +54321,18 @@
       "to": "mechanical-interface-corrections-057",
       "relation": "informs",
       "rationale": "The completed 056 packet exposes exact physical overlaps, finished-stock and tooling-state defects, steering-proxy interference and unresolved native Common/STEP correspondence; preserve 056 and test a fresh preregistered correction."
+    },
+    {
+      "from": "mechanical-checkpointed-system-056",
+      "to": "mechanical-interface-probe-058",
+      "relation": "informs",
+      "rationale": "The preserved 056 native interface and STEP failures select the exact recorded observations and control for this separate bounded diagnostic."
+    },
+    {
+      "from": "mechanical-interface-corrections-057",
+      "to": "mechanical-interface-probe-058",
+      "relation": "informs",
+      "rationale": "The planned integrated correction defines the preregistered diagnostic method and fixed thresholds; this later probe does not complete that integrated study."
     }
   ]
 }

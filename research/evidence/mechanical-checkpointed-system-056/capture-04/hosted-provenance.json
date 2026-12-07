@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-checkpointed-system-056",
+  "capture_id": "capture-04",
+  "status": "failed",
+  "run_url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47763085927",
+  "job_url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47763085927/job/146441910994",
+  "run_id": 47763085927,
+  "job_id": 146441910994,
+  "run_attempt": 1,
+  "requested_source_commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+  "attempted_viewer_source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "40fe3bfe3f2255e969d383010b59cedfce027995",
+    "path": "web/mechanical-r2/index.html"
+  },
+  "started_at": "2026-12-07T06:21:37.946Z",
+  "finished_at": "2026-12-07T06:21:38.605Z",
+  "nominal_runtime": {
+    "chromium": "161.0.8206.0",
+    "chromium_version_output": "Chromium 161.0.8206.0",
+    "chromium_archive_sha256": "2a540c532358137a668647fb761b718750a604a0f75688f78703e36abd079f42",
+    "chromium_executable_sha256": "6197845a2f5e7de59fe84b9652bf097b729ea980edc9fb78c990e70343b74508",
+    "chromium_snapshot": {
+      "archive_bytes": 264959821,
+      "archive_crc32c_base64": "a/T1kw==",
+      "archive_md5_base64": "msTdlFB4lQgxIau5wDDTHQ==",
+      "bucket": "chromium-browser-snapshots",
+      "created_at": "2026-12-06T21:15:08.010Z",
+      "generation": "1796591707931484",
+      "object": "Linux_x64/1763926/chrome-linux.zip",
+      "position": 1763926,
+      "source_commit": "36f1592288604a916bf174e9b85db2660b819035",
+      "version": "161.0.8206.0"
+    },
+    "playwright": "1.65.2",
+    "node": "26.13.1"
+  },
+  "runtime_evidence": "Installation verified the unbranded Chromium version. Browser launch failed before a browser session became available.",
+  "host": {
+    "runner_image": "ubuntu-22.04",
+    "image_version": "20261129.378.1",
+    "host": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+    "kernel_user_namespaces": {
+      "apparmor_enabled": "Y",
+      "apparmor_restrict_unprivileged_userns": "0",
+      "current_apparmor_label": "unconfined",
+      "max_user_namespaces": "63848",
+      "unprivileged_userns_clone": "1"
+    }
+  },
+  "checkpoints": {
+    "inputs": {
+      "job_id": "capture056-attempt04-47763085927-inputs",
+      "status": "succeeded",
+      "exit_code": 0,
+      "reason": null,
+      "group_rss_bytes": 10461184,
+      "started_at": "2026-12-07T06:21:24.890550+00:00",
+      "finished_at": "2026-12-07T06:21:26.320500+00:00",
+      "summary_member_sha256": "e135b0a7366016c7a5d2b34c7cd099fed3d973540929ddf520417e46a4f35c81"
+    },
+    "install": {
+      "job_id": "capture056-attempt04-47763085927-install",
+      "status": "succeeded",
+      "exit_code": 0,
+      "reason": null,
+      "group_rss_bytes": 27648000,
+      "started_at": "2026-12-07T06:21:26.423024+00:00",
+      "finished_at": "2026-12-07T06:21:37.171187+00:00",
+      "summary_member_sha256": "ffa7217b90c27d240547925e8318fe81eb822c016de47c7e308e8d6fa09fb9be"
+    },
+    "execution": {
+      "job_id": "capture056-attempt04-47763085927-execution",
+      "status": "failed",
+      "exit_code": 1,
+      "reason": null,
+      "group_rss_bytes": 8642560,
+      "started_at": "2026-12-07T06:21:37.275828+00:00",
+      "finished_at": "2026-12-07T06:21:38.649886+00:00",
+      "summary_member_sha256": "ece9ddda70bb7f73513f0053bc24f35b4204b009078e6b7dbf01d97130e987c7"
+    }
+  },
+  "artifacts": {
+    "summary": {
+      "id": 16035366689,
+      "bytes": 16069,
+      "sha256": "87489f2b7b959fb3bc78c99deae14bfa837eeeafb6473a75181f910a2dd7958f"
+    },
+    "stage": {
+      "id": 16035460547,
+      "bytes": 23614,
+      "sha256": "bbcfae5f090516992b8c5866d903e1bfc881497d723becb53ea1aec5b49e5508"
+    }
+  },
+  "summary_member_sha256": {
+    "result-index.json": "1e40afd756e78e9e875dc5bd61097abd2660e05f6f65156e5c201c59712e9d5c",
+    "execution-output.log": "eb1b09bae1008dddd246dd6ef4d56691bd2eda4cca1706521b8804e36f7d6aee",
+    "toolchain.json": "f67ca961d2c6d4b1aeb6097f4e62a4cfb4343a6f906935e6008cbe89a0fd5221"
+  },
+  "retained_stage_files": [
+    {
+      "bytes": 23244,
+      "path": "capture-audit.json",
+      "sha256": "49904659309b3ab32c063013e12a35a454b20e82135d02fab20a646bb32dc75a"
+    }
+  ],
+  "failure": {
+    "operation": "browserType.launch",
+    "diagnostic": "Chromium ProcessSingleton socket path too long",
+    "socket_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/capture056-attempt04-47763085927-execution/scratch-7gg6q7g5/org.chromium.Chromium.LEABKz/SingletonSocket",
+    "socket_path_utf8_bytes": 160
+  },
+  "screenshots": 0,
+  "image_inspection": "No screenshot was produced. Viewer state, controls and browser asset verification were not reached.",
+  "native_execution": "The planned capture was a replay of the retained 056-run-01 packet. It did not run the native model.",
+  "eligible_final_verdict": false
+}

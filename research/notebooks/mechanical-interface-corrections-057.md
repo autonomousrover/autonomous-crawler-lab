@@ -39,6 +39,10 @@ The later `capture056-attempt03` mode replays the failed 056 packet with correct
 
 [Local synthetic test receipts](../evidence/mechanical-interface-corrections-057/dispatch-preparation/local-checks.json) preserve successful and failed preparation checks. The corrected combined dispatch/probe suite ran 33 methods and the final research-CI environment suite ran seven; these are pure fixtures, not native component observations. Independent method/source and quality reviews passed after the documented corrections. Research CI keeps the complete historical checks and full build on an admitted GitHub-hosted process with an explicitly verified Docs checkout. No actual native probe or new integrated execution has occurred at this preparation checkpoint.
 
+### Resumed diagnostic registration
+
+The new bounded native calculation is separately preregistered as [mechanical-interface-probe-058](mechanical-interface-probe-058.md) before its first execution. Its request-only marker retains the independently reviewed source parent `73774f503c4f8165aaf42ee2943b4efde32cb312` and all 30 frozen input pins. The controller records the registration revision separately from that executable source. This integrated 057 study remains planned; a diagnostic result cannot establish its fit or manufacturing gates.
+
 ### First hosted prerequisites and research CI
 
 The first bounded interface request used reviewed parent `ebc2b0c23ecfbdcf391e11123c0f7002f0f15f94` and request-only marker `9c0caea698c5b69a78e477fe35b39b87c76db349`. [Run47707789050](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47707789050) verified preserved first-push history, then stopped because Python3.11.15 was absent from the runner tool cache. No native geometry or component query ran. The [small preserved report](../evidence/mechanical-interface-corrections-057/hosted-probe-01/artifact-acquisition.json) verifies the exact2099-byte summary ZIP, raw API identity and each extracted file. The failed request and branch remain unchanged.
