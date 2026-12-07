@@ -140,6 +140,10 @@ class ResearchHistoryDispatchTest(unittest.TestCase):
                       if "test_mechanical_r2_pair_local_probe.py" in call.args[0]]
         self.assertEqual(len(pair_local), 1)
         self.assertEqual(pair_local[0].kwargs["env"], environment)
+        corpus = [call for call in run.call_args_list
+                  if "test_mechanical_r2_interface_corpus.py" in call.args[0]]
+        self.assertEqual(len(corpus), 1)
+        self.assertEqual(corpus[0].kwargs["env"], environment)
         self.assertLess(run.call_args_list.index(capture[0]),
                         next(i for i, call in enumerate(run.call_args_list)
                              if "scripts/check_research.py" in call.args[0]))

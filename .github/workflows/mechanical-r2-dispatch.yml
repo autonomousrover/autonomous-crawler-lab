@@ -9,6 +9,7 @@ on:
       - dispatch/mechanical-r2/native-owned061-attempt01
       - dispatch/mechanical-r2/native-source062-attempt01
       - dispatch/mechanical-r2/native-pair-local063-attempt01
+      - dispatch/mechanical-r2/native-interface064-attempt01
     paths:
       - 'configs/dispatch/interface057-probe02-request.json'
       - 'configs/dispatch/capture056-attempt06-request.json'
@@ -17,6 +18,7 @@ on:
       - 'configs/dispatch/native-owned061-attempt01-request.json'
       - 'configs/dispatch/native-source062-attempt01-request.json'
       - 'configs/dispatch/native-pair-local063-attempt01-request.json'
+      - 'configs/dispatch/native-interface064-attempt01-request.json'
 permissions:
   contents: read
 concurrency:
@@ -41,7 +43,9 @@ jobs:
        (github.ref_name == 'dispatch/mechanical-r2/native-source062-attempt01' &&
         github.event.head_commit.message == 'Dispatch mechanical R2 native-source062-attempt01') ||
        (github.ref_name == 'dispatch/mechanical-r2/native-pair-local063-attempt01' &&
-        github.event.head_commit.message == 'Dispatch mechanical R2 native-pair-local063-attempt01'))
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-pair-local063-attempt01') ||
+       (github.ref_name == 'dispatch/mechanical-r2/native-interface064-attempt01' &&
+        github.event.head_commit.message == 'Dispatch mechanical R2 native-interface064-attempt01'))
     runs-on: ${{ github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' && 'ubuntu-22.04' || 'ubuntu-24.04' }}
     timeout-minutes: 44
     steps:
@@ -76,6 +80,7 @@ jobs:
             ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-owned061-attempt01/
             ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-source062-attempt01/
             ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-pair-local063-attempt01/
+            ${{ runner.temp }}/mechanical-r2-dispatch/stage/native-interface064-attempt01/
             research/evidence/mechanical-checkpointed-system-056/capture-06/
           if-no-files-found: ignore
           compression-level: 0

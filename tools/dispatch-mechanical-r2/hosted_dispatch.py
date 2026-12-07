@@ -29,18 +29,20 @@ STATE_MODE = "native-state060-attempt01"
 OWNED_MODE = "native-owned061-attempt01"
 SOURCE_MODE = "native-source062-attempt01"
 PAIR_LOCAL_MODE = "native-pair-local063-attempt01"
+CORPUS_MODE = "native-interface064-attempt01"
 MODES = ("interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE, OWNED_MODE,
-         SOURCE_MODE, PAIR_LOCAL_MODE)
+         SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE)
 RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  CONTROLS_MODE: "ubuntu-24.04", STATE_MODE: "ubuntu-24.04",
                  OWNED_MODE: "ubuntu-24.04", SOURCE_MODE: "ubuntu-24.04",
-                 PAIR_LOCAL_MODE: "ubuntu-24.04"}
+                 PAIR_LOCAL_MODE: "ubuntu-24.04", CORPUS_MODE: "ubuntu-24.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
 OWNED_MODULE = "experiments.mechanical_r2_owned_controls"
 SOURCE_MODULE = "experiments.mechanical_r2_source_probe"
 PAIR_LOCAL_MODULE = "experiments.mechanical_r2_pair_local_probe"
+CORPUS_MODULE = "experiments.mechanical_r2_interface_corpus"
 CAD_LOCK = "configs/mechanical-r2/cad-requirements-lock.txt"
 CONTROLS_INPUTS = (
     "experiments/mechanical_r2_interface_probe.py",
@@ -56,6 +58,7 @@ STATE_INPUTS = (
 OWNED_INPUTS = (*STATE_INPUTS, "experiments/mechanical_r2_owned_controls.py")
 SOURCE_INPUTS = (*OWNED_INPUTS, "experiments/mechanical_r2_source_probe.py")
 PAIR_LOCAL_INPUTS = (*SOURCE_INPUTS, "experiments/mechanical_r2_pair_local_probe.py")
+CORPUS_INPUTS = (*PAIR_LOCAL_INPUTS, "experiments/mechanical_r2_interface_corpus.py")
 ARCHIVED_GLOBAL_DIR = "research/evidence/mechanical-source-interface-062/attempt01"
 ARCHIVED_GLOBAL_HASHES = {
     f"{ARCHIVED_GLOBAL_DIR}/persistent-jacket.json":
@@ -65,7 +68,7 @@ ARCHIVED_GLOBAL_HASHES = {
 }
 CURRENT_NATIVE_INPUTS = {CONTROLS_MODE: CONTROLS_INPUTS, STATE_MODE: STATE_INPUTS,
                          OWNED_MODE: OWNED_INPUTS, SOURCE_MODE: SOURCE_INPUTS,
-                         PAIR_LOCAL_MODE: PAIR_LOCAL_INPUTS}
+                         PAIR_LOCAL_MODE: PAIR_LOCAL_INPUTS, CORPUS_MODE: CORPUS_INPUTS}
 PRODUCER = "ec3613b07d71b56f0af1f5e352ff44840919b4ca"
 PACKET = "3c6a9e56c2b2158010849db401d04a96ad3782e5"
 PACKET_DIR = "results/mechanical-r2/056-run-01"
@@ -253,7 +256,7 @@ def fetch_blob_paths(commit, paths):
 
 
 def hydrate(mode, head, summary):
-    if mode in (MODES[0], SOURCE_MODE, PAIR_LOCAL_MODE):
+    if mode in (MODES[0], SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE):
         run("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
             "--no-recurse-submodules", "--filter=blob:none", ORIGIN, PRODUCER, PACKET)
         paths = [f"{PACKET_DIR}/{name}" for name in
@@ -283,7 +286,7 @@ def hydrate(mode, head, summary):
         result = json.loads((summary / "input-verification.json").read_text())
         if len(result["hashes"]) != 30 or result["eligible_final_verdict"] is not False:
             raise ValueError("Expected 30 verified input blobs and diagnostic-only scope")
-        if mode in (SOURCE_MODE, PAIR_LOCAL_MODE):
+        if mode in (SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE):
             json_write(summary / "current-source-inputs.json", {
                 "mode": mode,
                 "head": head,
@@ -580,6 +583,7 @@ def main():
                 OWNED_MODE: "run-owned-native",
                 SOURCE_MODE: "run-source-native",
                 PAIR_LOCAL_MODE: "run-pair-local-native",
+                CORPUS_MODE: "run-interface-corpus-native",
             }.get(mode, "run-native")
             execution = [*cli, action, str(tools), str(summary), str(output)]
         else:
@@ -628,6 +632,8 @@ if __name__ == "__main__":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=SOURCE_MODULE)
         elif action == "run-pair-local-native":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=PAIR_LOCAL_MODULE)
+        elif action == "run-interface-corpus-native":
+            run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=CORPUS_MODULE)
         elif action == "capture":
             capture(args[0], Path(args[1]), Path(args[2]), Path(args[3]))
         else:

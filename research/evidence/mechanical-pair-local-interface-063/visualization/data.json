@@ -1,0 +1,127 @@
+{
+  "stage": "mechanical-pair-local-interface-063",
+  "title": "Persistent interface by coordinate frame",
+  "status": "Diagnostic collected · raw result changed",
+  "native_run": 47801295011,
+  "native_job": 146567751833,
+  "native_source_parent": "18b3810687a88d637bf5ab0200654fcd22ad0b9d",
+  "native_request_marker": "3c502108c62b2f32503f72614447ce0a25d836a0",
+  "eligible_final_verdict": false,
+  "representation_conclusion_eligible": true,
+  "numerical_conclusion_eligible": false,
+  "units": "Translation in mm. Accepted volumes remain null. Pair threshold 1e-6 mm³.",
+  "observation_boundary": "One pair across separate process and call orders. Representation sensitivity is supported. Separation, clearance and physical fit remain unqualified.",
+  "rows": [
+    {
+      "unit": "Global · archived 062",
+      "state": "Invalid 3D Common",
+      "finding": "The archived compound was invalid. Accepted volume is null. Stage 063 did not repeat the global query."
+    },
+    {
+      "unit": "Pair-local · actual 063",
+      "state": "Valid empty Compound",
+      "finding": "Dimension −1 with one compound root. Separation or contact is uncertified, so the accepted volume remains null."
+    },
+    {
+      "unit": "Shared translation",
+      "state": "Placement verified",
+      "finding": "Both operands moved by the same rigid delta. Requested translation, shared topology and exact inverse passed. The tack COM was within 2e-14 mm of the origin."
+    },
+    {
+      "unit": "Operand state",
+      "state": "Stable in both frames",
+      "finding": "Within each coordinate frame, before and after BREP, flags, properties and placements matched. Root Free stayed false for the jacket and true for the tack."
+    },
+    {
+      "unit": "Controls and raw result",
+      "state": "Retained",
+      "finding": "All four analytic controls passed. The 171-byte local Common BREP is retained with its SHA-256."
+    }
+  ],
+  "raw_sources": [
+    {
+      "label": "Archived 062 persistent result",
+      "href": "../../mechanical-source-interface-062/attempt01/persistent-jacket.json",
+      "bytes": 228420,
+      "sha256": "d29b61b10abfa3da4301e74529bdfc27db7d4a41a28fe70abd3bd9c15872e1b9"
+    },
+    {
+      "label": "Archived 062 native manifest",
+      "href": "../../mechanical-source-interface-062/attempt01/manifest.json",
+      "bytes": 8890,
+      "sha256": "0bcb7d06d2cc010ebe91da192c9b6cdebb85eeaf5d99645661f3de1e02cafb6b"
+    },
+    {
+      "label": "063 pair-local raw report",
+      "href": "../attempt01/pair-local.json",
+      "bytes": 258137,
+      "sha256": "c7d08218629c6e314a4d445cba64a1b16bde1c36abcf1a027e0c6604dd33d79e"
+    },
+    {
+      "label": "063 raw Common BREP",
+      "href": "../attempt01/pair-local-common.brep",
+      "bytes": 171,
+      "sha256": "396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0"
+    },
+    {
+      "label": "063 native manifest",
+      "href": "../attempt01/manifest.json",
+      "bytes": 9514,
+      "sha256": "989372279340331ab97614379acaa132db4a42194ca6c4b58040b51c69ea670a"
+    },
+    {
+      "label": "063 findings summary",
+      "href": "../attempt01/findings-summary.json",
+      "bytes": 1525,
+      "sha256": "f38d274f37eb9706f091221ca5cca0581b95c6c074f319f1ae932e473f20314e"
+    },
+    {
+      "label": "063 independent native analysis",
+      "href": "../attempt01/native-analysis.json",
+      "bytes": 23893,
+      "sha256": "b10f7807cf6ee3ed047d2b137650a9015079f420100958f9cad840074eb5fd4f"
+    },
+    {
+      "label": "063 hosted provenance",
+      "href": "../attempt01/hosted-provenance.json",
+      "bytes": 1780,
+      "sha256": "58734172b1ca4240c002bfc2790c0592aed2f5010c4fad41c1f2d8dfd471b463"
+    },
+    {
+      "label": "063 archived input receipt",
+      "href": "../attempt01/archived-global-inputs.json",
+      "bytes": 461,
+      "sha256": "3e2b567b47e591e72d43f8fae89ebd556f0443b7808e880d6945e832a5f7f284"
+    }
+  ],
+  "source_argument_order": [
+    [
+      "harness/cut-118",
+      3
+    ],
+    [
+      "tack/cut-118-2",
+      0
+    ]
+  ],
+  "delta_mm": [
+    -38.809768797349975,
+    -68.76367239161381,
+    -93.70606984354501
+  ],
+  "raw_common": {
+    "path": "pair-local-common.brep",
+    "bytes": 171,
+    "sha256": "396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0"
+  },
+  "archived_global": "Invalid 3D Common; accepted volume null",
+  "local_result": "Valid empty Compound; accepted volume null, uncertified separation/contact",
+  "within_frame_immutability": "Both original and translated endpoints unchanged, including BREP, flags, properties and placement",
+  "limitations": [
+    "Independent process/call-order confounds",
+    "No recovered native status codes or identified failing face",
+    "One pair does not qualify a general method",
+    "No geometry correction, STEP verification or physical fit",
+    "Result figure and actual screenshot audit pending"
+  ]
+}
