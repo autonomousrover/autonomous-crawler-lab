@@ -1,0 +1,58 @@
+{
+  "recorded_at": "2026-12-07T12:00:58.660000+00:00",
+  "run": 47814446241,
+  "job": 146612911005,
+  "marker": "ecfb9c0c18473431eca96aa95f034603ae1d5434",
+  "source_parent": "eaac7dbe6c62b11618a7d510e23716e1b7bafc6b",
+  "request_sha256": "28bb0205c8b6f340723fff042feb6163ce096712adef37085971a79b65ceb11a",
+  "scope": "Later recorded replay capture only; no native-result or final-verdict eligibility",
+  "backend": "GitHub-hosted Ubuntu22.04 x86_64",
+  "tools": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "26.13.1",
+    "playwright": "1.65.2",
+    "browser": "161.0.8206.0"
+  },
+  "capture_started_at": "2026-12-07T11:53:18.265Z",
+  "capture_finished_at": "2026-12-07T11:53:23.400Z",
+  "guard": "Exact v0.8 dispatcher, default shared state, fresh check/locked run for inputs/install/execution; unchanged056capture06 policy",
+  "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+  "isolation": "Fresh headless Chromium contexts with sandbox enabled, service workers blocked and commit-pinned loopback responses only",
+  "execution": {
+    "exit_code": 0,
+    "seconds": 5.862686395645142,
+    "terminal_group_rss_bytes": 1326108672,
+    "peak_rss": "not measured",
+    "resource_stop_reason": null
+  },
+  "artifacts": [
+    {
+      "kind": "summary",
+      "id": 16056947585,
+      "bytes": 25646,
+      "sha256": "ad4e1768dbd9d17f01cca67493672831748b90b0ba8bc38ecca6cd0f8d93c3ef"
+    },
+    {
+      "kind": "stage",
+      "id": 16057631752,
+      "bytes": 1599881,
+      "sha256": "e64c0555d15454f5d8a1c6f423832ed88062e26ead5fdfcfe1b80381d50eb0b1"
+    }
+  ],
+  "all9_stage_files_verified": {
+    "all_members_verified": true,
+    "count": 9,
+    "bytes": 1597553,
+    "stage": ".tools/replay-capture058-064-terminal/stage/_temp/mechanical-r2-dispatch/stage/capture-replay058-064-attempt01"
+  },
+  "served_assets": {
+    "count": 63,
+    "bytes": 5803615,
+    "exact_registration_hydration_and_browser_match": true
+  },
+  "controls": 8,
+  "pngs": 7,
+  "visual_inspection": "All seven primary coordinator view_image inspection PASS",
+  "cleanup": "Reviewed wrapper stops server and releases execution alias; dispatcher return and hosted job are terminal success. No separate post-cleanup filesystem/process inventory was retained."
+}

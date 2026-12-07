@@ -26,9 +26,12 @@ The sole native run [47787829351](https://github.com/pwdel/autonomous-crawler-la
 
 All4owned traces retained exact bytes, fullflags, properties and placement through rawBuild and cast. The unchanged checker on separate fresh pairs measured0,0,4.99999999999575e-7,1.9999999999997797e-6mm³. The other3direct cases agree. Directdisjoint changed only rootFree true→false at the rawBuild interval; cast added no further change. Its old-checker acceptedvolume remainsnull and both immutability flags false. The separate detector isolated right+1mmY translation with unchanged left. No guide/jacket witness was measured.
 
-All62original outputs match recorded size/SHA/CRC. Original provider archives, ordered stageZIPparts, manifest, exact [findings table](../evidence/mechanical-owned-context-controls-061/attempt01/findings-summary.json), [independent audit](../evidence/mechanical-owned-context-controls-061/attempt01/native-analysis.md) and provenance are preserved underattempt01. No provider archive was recompressed. The actual execution is terminal success; the registry remainsrunning solely pending separate result figure/screenshot audit. No new061request is permitted.
+All62original outputs match recorded size/SHA/CRC. Original provider archives, ordered stageZIPparts, manifest, exact [findings table](../evidence/mechanical-owned-context-controls-061/attempt01/findings-summary.json), [independent audit](../evidence/mechanical-owned-context-controls-061/attempt01/native-analysis.md) and provenance are preserved underattempt01. No provider archive was recompressed. The actual execution is terminal success; the figure and actual later screenshot audit are now recorded. No new061request is permitted.
 
 Software preparation receipts remain underpreregistration: actual helperRED47784960574, fixturefailure47785735014, corrected helperGREEN/modeRED47786297800 and full hostedGREEN47786989869. The test-fixture correction changed only which deliberately corrupted case the mock affects, retaining all assertions and production code.
+
+
+A later [actual screenshot](../evidence/mechanical-owned-context-controls-061/visualization/desktop.png) was captured from committed replay bytes in [hosted browser run47814446241](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47814446241) at2026-12-07T11:53:20.706Z. The independent [capture audit](../evidence/mechanical-interface-corpus-064/capture-attempt01/native-analysis.md) and separate [image inspection](../evidence/mechanical-interface-corpus-064/capture-attempt01/visual-inspection.md) passed. All63 served assets matched their frozen hashes, seven desktop screenshots and eight control records passed, and the images were opened and inspected. Capture uses Chromium161.0.8206.0, playwright-core1.65.2 and Node26.13.1 on GitHub Ubuntu22. It reruns no physics and changes no original scientific outcome.
 
 ## Failures and exclusions
 
@@ -43,5 +46,4 @@ The four explicit parent-held analytic contexts are now supported under the exis
 Analytic Compound ownership is not mechanical retention or a hardware measurement. Runtime is single-process with recorded order; process/global and representation-specific effects can remain. Setup and old-checker subpairs are independent and must never support cross-pair mutation claims.
 
 ## Next steps
-
-Complete the pending visual audit and the preregistered [source-only062](mechanical-source-interface-062.md) preparation. Its first historical query must preserve exact source identity and distinguish a valid but uncertified empty/null result from a certified numerical zero. No STEP or integrated-fit progression follows automatically.
+The visual audit is complete. Keep the original execution and its failed or bounded findings immutable. Continue the separately planned exact-source PCB8 qualification and supported placement, material and service corrections. Steering donor geometry, panel transfer, manufacturing, production review, loaded-platform and final publication gates remain open. Do not rerun this stage or treat an uncertified null result as zero.

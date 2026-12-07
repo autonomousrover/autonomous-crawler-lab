@@ -144,6 +144,13 @@ class ResearchHistoryDispatchTest(unittest.TestCase):
                   if "test_mechanical_r2_interface_corpus.py" in call.args[0]]
         self.assertEqual(len(corpus), 1)
         self.assertEqual(corpus[0].kwargs["env"], environment)
+        source_positive = [call for call in run.call_args_list
+                           if "test_mechanical_r2_source_positive_probe.py" in call.args[0]]
+        self.assertEqual(len(source_positive), 1)
+        self.assertEqual(source_positive[0].kwargs["env"], environment)
+        visual_audit = [call for call in run.call_args_list if "visual-audit" in call.args[0]]
+        self.assertEqual(len(visual_audit), 1)
+        self.assertEqual(visual_audit[0].kwargs["env"], environment)
         replay_capture = [call for call in run.call_args_list
                           if "tests/test_mechanical_r2_replay_capture.cjs" in call.args[0]]
         self.assertEqual(len(replay_capture), 1)

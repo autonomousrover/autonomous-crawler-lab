@@ -22,7 +22,10 @@ Freeze reviewed source and controls-only entrypoint after actual RED/GREEN. Use 
 
 Disjoint had a valid empty raw Common, but both operand fingerprints changed and accepted volume remained **null**. All other recorded before/after inspection fields were equal. The missing exact serialized bytes and independent full state flags prevent attributing this to harmless initialization, observer effects or meaningful mutation. The strict check correctly failed the prerequisite and no STEP/assembly work followed. Execution exited1 after2.93seconds without resource stop; retained terminal RSS458223616B is not a peak measurement.
 
-[Complete raw reports and provider archives](../evidence/mechanical-native-controls-059/attempt01/hosted-provenance.json) preserve every output hash. Summary controls.json was omitted by the unchanged1MiBper-file copy cap, then acquired from the complete1,669,522Bstage ZIP under a small-download cap; all four output hashes verified. No final result figure or actual screenshot exists yet. The record remains open solely for failure visual audit; the execution is terminal and must never rerun.
+[Complete raw reports and provider archives](../evidence/mechanical-native-controls-059/attempt01/hosted-provenance.json) preserve every output hash. Summary controls.json was omitted by the unchanged1MiBper-file copy cap, then acquired from the complete1,669,522Bstage ZIP under a small-download cap; all four output hashes verified. The source-backed figure and actual later replay screenshot are now recorded. The failed native outcome remains unchanged and must never rerun.
+
+
+A later [actual screenshot](../evidence/mechanical-native-controls-059/visualization/desktop.png) was captured from committed replay bytes in [hosted browser run47814446241](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47814446241) at2026-12-07T11:53:19.758Z. The independent [capture audit](../evidence/mechanical-interface-corpus-064/capture-attempt01/native-analysis.md) and separate [image inspection](../evidence/mechanical-interface-corpus-064/capture-attempt01/visual-inspection.md) passed. All63 served assets matched their frozen hashes, seven desktop screenshots and eight control records passed, and the images were opened and inspected. Capture uses Chromium161.0.8206.0, playwright-core1.65.2 and Node26.13.1 on GitHub Ubuntu22. It reruns no physics and changes no original scientific outcome.
 
 ## Failures and exclusions
 
@@ -37,5 +40,4 @@ Passing would establish a narrowly verified diagnostic prerequisite. It cannot v
 Analytic geometry is not the full imported assembly. Actual execution capacity and runtime remain unverified until the new hosted handle completes. Visual evidence and independent review remain required before terminal publication.
 
 ## Next steps
-
-Preserve attempt01 and the strict failed disjoint result. The separate [060attribution study](mechanical-operand-state-localization-060.md) must record exact bytes, independent flags and controlled observer/query boundaries on the same operands before any proposed correction. No baseline warm-up or copy substitution is accepted without evidence. STEP/pair/integrated work stays gated.
+The visual audit is complete. Keep the original execution and its failed or bounded findings immutable. Continue the separately planned exact-source PCB8 qualification and supported placement, material and service corrections. Steering donor geometry, panel transfer, manufacturing, production review, loaded-platform and final publication gates remain open. Do not rerun this stage or treat an uncertified null result as zero.

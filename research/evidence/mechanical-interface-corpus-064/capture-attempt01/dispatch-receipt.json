@@ -1,0 +1,479 @@
+{
+  "phase": "create-ref POST succeeded and ref verified; observe the exact run",
+  "source_commit": "eaac7dbe6c62b11618a7d510e23716e1b7bafc6b",
+  "source_tree": "68af2d902b0ba884f00b1fc637c0684e65e500a1",
+  "branch": "dispatch/mechanical-r2/capture-replay058-064-attempt01",
+  "request": {
+    "schema_version": 1,
+    "mode": "capture-replay058-064-attempt01",
+    "event": "push",
+    "source_commit": "eaac7dbe6c62b11618a7d510e23716e1b7bafc6b"
+  },
+  "request_path": "configs/dispatch/capture-replay058-064-attempt01-request.json",
+  "request_sha256": "28bb0205c8b6f340723fff042feb6163ce096712adef37085971a79b65ceb11a",
+  "registration": {
+    "id": "mechanical-interface-corpus-064",
+    "mode": "capture-replay058-064-attempt01",
+    "status": "hosted-validation-passed",
+    "covered_stage_ids": [
+      "mechanical-interface-probe-058",
+      "mechanical-native-controls-059",
+      "mechanical-operand-state-localization-060",
+      "mechanical-owned-context-controls-061",
+      "mechanical-source-interface-062",
+      "mechanical-pair-local-interface-063",
+      "mechanical-interface-corpus-064"
+    ],
+    "frozen_at": "2026-12-07T11:50:48.867310+00:00",
+    "source_commit": "eaac7dbe6c62b11618a7d510e23716e1b7bafc6b",
+    "source_tree": "68af2d902b0ba884f00b1fc637c0684e65e500a1",
+    "local_checkpoint": "6a142187f9195ddbdffe4500b07e9e2004586ae4",
+    "local_tree_equal": true,
+    "ci_run": 47813099427,
+    "tested_merge_sha": "99122a63ea88124eb6c37bdeeae85f2357f4073d",
+    "ci_zip_sha256": "ef16e97d96d43cce250ef2d6ea425653e9e65772c8ee334f47d6ba12b7eb3f7d",
+    "node_count": 102,
+    "edge_count": 149,
+    "driver_tests": 9,
+    "dispatch_tests": 66,
+    "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+    "manifest_sha256": "f92b657e5a3b400ad696620c2dadfecafcced22b1c52a96c79aacc66c379d3dd",
+    "inputs": {
+      "tools/dispatch-mechanical-r2/hosted_dispatch.py": "41f0a09036b37ff61eea1427a72f91794b8bdb3d9bb429e48d4b417ebabe31e8",
+      "tools/dispatch-mechanical-r2/replay_capture.cjs": "568fe0c3571f698644ccf4756604c75bc1aa5b9684e35ef5afa098392528b719",
+      "tools/dispatch-mechanical-r2/serve_committed_tree.py": "0282e070bd96aac9b76f7589aaaa4653ccb3a3f13f8aa34aaba8271e94c0d81f",
+      "tools/dispatch-mechanical-r2/owned_browser_group.cjs": "ee5b3910a3a65bc4180c8a7a5e609bcd676149ef022c51bc3bb564ddb5c3a627",
+      "tools/dispatch-mechanical-r2/select_hosted_python.sh": "9e2e37cd56cf59a8717a7d4cf06630be6b9583dabedcb3f0daa99669a97fed6a",
+      "tools/dispatch-mechanical-r2/install_chromium.py": "acd50b795402d1a0eac3b291e3c7ad95bd4cc318c9f4d915d1ac031d7fc2517c",
+      ".github/workflows/mechanical-r2-dispatch.yml": "db341f9e50facb21d19819fb24ee27132aa7b172b97c5f3dad431d6a69b1cc5c",
+      "configs/dispatch/capture-replay058-064-attempt01-policy.json": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+      "configs/dispatch/capture056-attempt06-chromium.json": "b81a921bf4ccb2ee3a0a91a1833fa80fa51547c05458c0648297a413c696fbb4",
+      "configs/dispatch/capture-replay058-064-attempt01-manifest.json": "f92b657e5a3b400ad696620c2dadfecafcced22b1c52a96c79aacc66c379d3dd",
+      "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+      "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398"
+    },
+    "static_assets": {
+      "research/evidence/mechanical-interface-probe-058/visualization/replay.html": {
+        "path": "research/evidence/mechanical-interface-probe-058/visualization/replay.html",
+        "bytes": 3520,
+        "sha256": "d928224bedf05ac91b7681b21177e67699dddce16be4988451fda46efbf05271"
+      },
+      "research/evidence/mechanical-interface-probe-058/visualization/data.json": {
+        "path": "research/evidence/mechanical-interface-probe-058/visualization/data.json",
+        "bytes": 2873,
+        "sha256": "df73dcdba75831fdca74cc3e0266383d2e2a32d9c0c5b8b0172b68e0a2282891"
+      },
+      "research/evidence/mechanical-interface-probe-058/visualization/summary.svg": {
+        "path": "research/evidence/mechanical-interface-probe-058/visualization/summary.svg",
+        "bytes": 2518,
+        "sha256": "fe2f6536d8cabe1e5d048c61b240a14ceeacfea856c74a5bb9a8df413925b9da"
+      },
+      "research/evidence/mechanical-interface-probe-058/hosted-probe02/execution-checkpoint.json": {
+        "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/execution-checkpoint.json",
+        "bytes": 1689,
+        "sha256": "4433d173c040f6b683aef6e4d8d27706ac761158fee306b40efe54c1044fd760"
+      },
+      "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/controls.json": {
+        "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/controls.json",
+        "bytes": 3759,
+        "sha256": "04152a69fe99e77dd0aaa3f630a91a74e10a1045d86a8ba8a7074d82576a7f5e"
+      },
+      "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/persistent-jacket.json": {
+        "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/persistent-jacket.json",
+        "bytes": 31585,
+        "sha256": "25231a5755178c39b193f26b8d8589afd90dc36863cc00ce2287ca72ff14d482"
+      },
+      "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/units-roof-replay.json": {
+        "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/units-roof-replay.json",
+        "bytes": 241863,
+        "sha256": "6995ba3b039d2bd1e20b02b3f669370f1d6e8bfbc48e625a086bfbb15ea2ef19"
+      },
+      "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/assembly-replay.json": {
+        "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/assembly-replay.json",
+        "bytes": 578035,
+        "sha256": "277063127b26d42d121dfdec6c5a5514663fee61b7a1bdfccf80782cebfe2f4c"
+      },
+      "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/panel-coupons.json": {
+        "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/panel-coupons.json",
+        "bytes": 231436,
+        "sha256": "5d2b0ac2af19dec9196831bc354d036e4a3d8ee120cddee55e47229a5ade6e7f"
+      },
+      "research/evidence/mechanical-interface-probe-058/hosted-probe02/output-preservation.json": {
+        "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/output-preservation.json",
+        "bytes": 5254,
+        "sha256": "2a5920748ccc5d38f7845e6517299312f4fff10653c2e3cc561ede02192f1315"
+      },
+      "research/evidence/mechanical-native-controls-059/visualization/replay.html": {
+        "path": "research/evidence/mechanical-native-controls-059/visualization/replay.html",
+        "bytes": 3518,
+        "sha256": "f87302303aa17b9bce4799e14c7e2991db1d27da80bc47a7f1c2579d5eb1a7b0"
+      },
+      "research/evidence/mechanical-native-controls-059/visualization/data.json": {
+        "path": "research/evidence/mechanical-native-controls-059/visualization/data.json",
+        "bytes": 2112,
+        "sha256": "b685f387e5de91bef65791830c3fed335f9e86910419b94f7fd8ed7416214d25"
+      },
+      "research/evidence/mechanical-native-controls-059/visualization/summary.svg": {
+        "path": "research/evidence/mechanical-native-controls-059/visualization/summary.svg",
+        "bytes": 2325,
+        "sha256": "770a8b3ea104a0e08845b99109615f1b95222ef2f3a8f0597b272b15d3787de3"
+      },
+      "research/evidence/mechanical-native-controls-059/attempt01/box.json": {
+        "path": "research/evidence/mechanical-native-controls-059/attempt01/box.json",
+        "bytes": 63144,
+        "sha256": "26e44640e635855afe7ba370f8fa80a4c568aec4a6460ffb689436cc39f91ce2"
+      },
+      "research/evidence/mechanical-native-controls-059/attempt01/cylinder.json": {
+        "path": "research/evidence/mechanical-native-controls-059/attempt01/cylinder.json",
+        "bytes": 20131,
+        "sha256": "933ff99f3827fb5f4dd2403b75631e8c7375c3713b0d14a04982c478459a9f19"
+      },
+      "research/evidence/mechanical-native-controls-059/attempt01/controls.json": {
+        "path": "research/evidence/mechanical-native-controls-059/attempt01/controls.json",
+        "bytes": 1581579,
+        "sha256": "6f3aff2443b762444f448940807798dae39b6d975c94e82f38b5f5ef46d91ae2"
+      },
+      "research/evidence/mechanical-native-controls-059/attempt01/manifest.json": {
+        "path": "research/evidence/mechanical-native-controls-059/attempt01/manifest.json",
+        "bytes": 3672,
+        "sha256": "6d76fd860f6bec459f0f2eee26a7520c99d5313f01d733579f2f978c0662581e"
+      },
+      "research/evidence/mechanical-operand-state-localization-060/visualization/replay.html": {
+        "path": "research/evidence/mechanical-operand-state-localization-060/visualization/replay.html",
+        "bytes": 3543,
+        "sha256": "953b0cfbec5a3d02bd27f2e020a164a35ebc0aa9fa5deb1a0e6b5b5dcba32772"
+      },
+      "research/evidence/mechanical-operand-state-localization-060/visualization/data.json": {
+        "path": "research/evidence/mechanical-operand-state-localization-060/visualization/data.json",
+        "bytes": 2035,
+        "sha256": "9c4e0f1cdd49d7030e18975896502de83a37ea37f3beb8ea24560ffad47bc8ef"
+      },
+      "research/evidence/mechanical-operand-state-localization-060/visualization/summary.svg": {
+        "path": "research/evidence/mechanical-operand-state-localization-060/visualization/summary.svg",
+        "bytes": 2331,
+        "sha256": "ffc237ab69e8e4a6c7e95291d7ebd1a28e93ba28c63085be3e4ca87fc2116c03"
+      },
+      "research/evidence/mechanical-operand-state-localization-060/attempt01/findings-summary.json": {
+        "path": "research/evidence/mechanical-operand-state-localization-060/attempt01/findings-summary.json",
+        "bytes": 4968,
+        "sha256": "fbf00aa4d03cae42f3cb0a280386759fd18a0be539b37105fe936e3404f7ac5e"
+      },
+      "research/evidence/mechanical-operand-state-localization-060/attempt01/byte-analysis.json": {
+        "path": "research/evidence/mechanical-operand-state-localization-060/attempt01/byte-analysis.json",
+        "bytes": 27991,
+        "sha256": "f22be1b28e768aa7e5abfefb8aa2ec534bfe7392f0723a9e60089aa02c971d1c"
+      },
+      "research/evidence/mechanical-operand-state-localization-060/attempt01/manifest.json": {
+        "path": "research/evidence/mechanical-operand-state-localization-060/attempt01/manifest.json",
+        "bytes": 8398,
+        "sha256": "ea96a87b0d652318779cf60e4d6da30e21613dd697cbb2cac62d269f498bd55f"
+      },
+      "research/evidence/mechanical-operand-state-localization-060/attempt01/archive-parts.json": {
+        "path": "research/evidence/mechanical-operand-state-localization-060/attempt01/archive-parts.json",
+        "bytes": 1259,
+        "sha256": "0ce27262feedc0b3ca29741e361aa20878efd6f61b6cebab3ff171eae388c9b7"
+      },
+      "research/evidence/mechanical-owned-context-controls-061/visualization/replay.html": {
+        "path": "research/evidence/mechanical-owned-context-controls-061/visualization/replay.html",
+        "bytes": 3587,
+        "sha256": "bc9558d88d32c7823281c8e3a497114a4d6dfc1ca3fd29d348c1aa67693e6fca"
+      },
+      "research/evidence/mechanical-owned-context-controls-061/visualization/data.json": {
+        "path": "research/evidence/mechanical-owned-context-controls-061/visualization/data.json",
+        "bytes": 9087,
+        "sha256": "ba0cb639477940e6833a10c257feecfb637d05a29562991f1ebf34a3df18edbd"
+      },
+      "research/evidence/mechanical-owned-context-controls-061/visualization/summary.svg": {
+        "path": "research/evidence/mechanical-owned-context-controls-061/visualization/summary.svg",
+        "bytes": 2439,
+        "sha256": "33c5b911e23940ad67f648d22c9ad0fd9e41316b420650279228a214e6a02a37"
+      },
+      "research/evidence/mechanical-owned-context-controls-061/attempt01/manifest.json": {
+        "path": "research/evidence/mechanical-owned-context-controls-061/attempt01/manifest.json",
+        "bytes": 10919,
+        "sha256": "d8390a843ae00a30a72409e20544041f990e73acdcee6660c19e4554746a6f12"
+      },
+      "research/evidence/mechanical-owned-context-controls-061/attempt01/result-index.json": {
+        "path": "research/evidence/mechanical-owned-context-controls-061/attempt01/result-index.json",
+        "bytes": 12883,
+        "sha256": "97a774afebdf9b5005712fc194d2531391333f857967d891ce666b4c672fee37"
+      },
+      "research/evidence/mechanical-owned-context-controls-061/attempt01/findings-summary.json": {
+        "path": "research/evidence/mechanical-owned-context-controls-061/attempt01/findings-summary.json",
+        "bytes": 4672,
+        "sha256": "1b518cef9ab8b4be8cca9f82bc83ce61213fa716d7ea2d9ac240285428cf0c19"
+      },
+      "research/evidence/mechanical-source-interface-062/visualization/replay.html": {
+        "path": "research/evidence/mechanical-source-interface-062/visualization/replay.html",
+        "bytes": 3569,
+        "sha256": "d6826181131b6e1387fa822bdb2383f715e7722d9615c5b96de00f13fa3eb617"
+      },
+      "research/evidence/mechanical-source-interface-062/visualization/data.json": {
+        "path": "research/evidence/mechanical-source-interface-062/visualization/data.json",
+        "bytes": 5744,
+        "sha256": "336993e80ef40b86a53bd17f5bb214ec2a380861ca4e8ad3b52439770232b5d2"
+      },
+      "research/evidence/mechanical-source-interface-062/visualization/summary.svg": {
+        "path": "research/evidence/mechanical-source-interface-062/visualization/summary.svg",
+        "bytes": 2897,
+        "sha256": "0e3fc400559fe78d2c973e301df2d889fdfbd28b9103b7d6b62e83616cbbcd00"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/manifest.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/manifest.json",
+        "bytes": 8890,
+        "sha256": "0bcb7d06d2cc010ebe91da192c9b6cdebb85eeaf5d99645661f3de1e02cafb6b"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/analytic-controls.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/analytic-controls.json",
+        "bytes": 1493544,
+        "sha256": "874c26ecd2aeb889e778512f04b08274e91f60bdaf658e94a5e474f79eecef41"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/recorded-own-jacket-control.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/recorded-own-jacket-control.json",
+        "bytes": 247700,
+        "sha256": "ba22727f8b1fcf47528853bd27498944c0291bff723ea6ec6fa5f18402a08e69"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/persistent-jacket.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/persistent-jacket.json",
+        "bytes": 228420,
+        "sha256": "d29b61b10abfa3da4301e74529bdfc27db7d4a41a28fe70abd3bd9c15872e1b9"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/findings-summary.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/findings-summary.json",
+        "bytes": 2777,
+        "sha256": "3e6d27b84584c11f021705cc85e06a0f6b1009bd625749a4f99a1434f4ea4603"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/native-analysis.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/native-analysis.json",
+        "bytes": 35498,
+        "sha256": "e17d138e99f68fea25d6ac7b7367077cdc538564588abc5bcea970b5c1d30155"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/hosted-provenance.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/hosted-provenance.json",
+        "bytes": 1827,
+        "sha256": "c7c7a8074d5e319a0f25dc25f32ca0aaf58e26684ccd858c0921d1dd4ade9e40"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/current-source-inputs.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/current-source-inputs.json",
+        "bytes": 1104,
+        "sha256": "c523cffee6a87b501cf3ffad127bf4fb5839e2d3b6db0f50ca23e4fc143b60d9"
+      },
+      "research/evidence/mechanical-source-interface-062/attempt01/input-verification.json": {
+        "path": "research/evidence/mechanical-source-interface-062/attempt01/input-verification.json",
+        "bytes": 4845,
+        "sha256": "b4b56eae6d9b152dba1ceb1a7b7776845e087f97bedeef8e570f4b746cb6b9dc"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/visualization/replay.html": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/visualization/replay.html",
+        "bytes": 4375,
+        "sha256": "7fbe997e76c7a4b70fc5e184c436a87b555bd799ca20c302146ff3d7573d7197"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/visualization/data.json": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/visualization/data.json",
+        "bytes": 4901,
+        "sha256": "9d0bcc28e749171bc74c4a45fb0383a674a0ddda9ced98743a552539194d1ed8"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/visualization/summary.svg": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/visualization/summary.svg",
+        "bytes": 3167,
+        "sha256": "9a615dbb0587aba27dcff99c88ac01153ebe582da36c00bec7b4e06938ac37ef"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/attempt01/pair-local.json": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/attempt01/pair-local.json",
+        "bytes": 258137,
+        "sha256": "c7d08218629c6e314a4d445cba64a1b16bde1c36abcf1a027e0c6604dd33d79e"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/attempt01/pair-local-common.brep": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/attempt01/pair-local-common.brep",
+        "bytes": 171,
+        "sha256": "396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/attempt01/manifest.json": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/attempt01/manifest.json",
+        "bytes": 9514,
+        "sha256": "989372279340331ab97614379acaa132db4a42194ca6c4b58040b51c69ea670a"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/attempt01/findings-summary.json": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/attempt01/findings-summary.json",
+        "bytes": 1525,
+        "sha256": "f38d274f37eb9706f091221ca5cca0581b95c6c074f319f1ae932e473f20314e"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/attempt01/native-analysis.json": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/attempt01/native-analysis.json",
+        "bytes": 23893,
+        "sha256": "b10f7807cf6ee3ed047d2b137650a9015079f420100958f9cad840074eb5fd4f"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/attempt01/hosted-provenance.json": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/attempt01/hosted-provenance.json",
+        "bytes": 1780,
+        "sha256": "58734172b1ca4240c002bfc2790c0592aed2f5010c4fad41c1f2d8dfd471b463"
+      },
+      "research/evidence/mechanical-pair-local-interface-063/attempt01/archived-global-inputs.json": {
+        "path": "research/evidence/mechanical-pair-local-interface-063/attempt01/archived-global-inputs.json",
+        "bytes": 461,
+        "sha256": "3e2b567b47e591e72d43f8fae89ebd556f0443b7808e880d6945e832a5f7f284"
+      },
+      "research/evidence/mechanical-interface-corpus-064/visualization/replay.html": {
+        "path": "research/evidence/mechanical-interface-corpus-064/visualization/replay.html",
+        "bytes": 4363,
+        "sha256": "3f094655426b3ac42497a3b50777d67a7b43b43ac98940921a97f881b13e7f25"
+      },
+      "research/evidence/mechanical-interface-corpus-064/visualization/data.json": {
+        "path": "research/evidence/mechanical-interface-corpus-064/visualization/data.json",
+        "bytes": 4855,
+        "sha256": "8e4fe9b806d3729df600bb07e09e3a629d03bae2a318d50c7788c21a4317ea21"
+      },
+      "research/evidence/mechanical-interface-corpus-064/visualization/summary.svg": {
+        "path": "research/evidence/mechanical-interface-corpus-064/visualization/summary.svg",
+        "bytes": 3158,
+        "sha256": "efb71c75e8688bf6db8d14fd502da7d59b20f7fd74b2bd19fbffb9f2babe4def"
+      },
+      "research/evidence/mechanical-interface-corpus-064/attempt01/analytic-disjoint.json": {
+        "path": "research/evidence/mechanical-interface-corpus-064/attempt01/analytic-disjoint.json",
+        "bytes": 501442,
+        "sha256": "39f878b6e24f135de2afe9b21637bc2382967d0d88fee4415610438e71d8f345"
+      },
+      "research/evidence/mechanical-interface-corpus-064/attempt01/analytic-disjoint-query-ready.json": {
+        "path": "research/evidence/mechanical-interface-corpus-064/attempt01/analytic-disjoint-query-ready.json",
+        "bytes": 36074,
+        "sha256": "75c6f4536cffb2ad7db3590404bbd2731b06233acfbd2dce83e53d4bcb0877f8"
+      },
+      "research/evidence/mechanical-interface-corpus-064/attempt01/analytic-disjoint-common.brep": {
+        "path": "research/evidence/mechanical-interface-corpus-064/attempt01/analytic-disjoint-common.brep",
+        "bytes": 171,
+        "sha256": "396c108ce1871b60b5076fddd4baa0266797a2294b4a401a689a9ed7ca1e2de0"
+      },
+      "research/evidence/mechanical-interface-corpus-064/attempt01/manifest.json": {
+        "path": "research/evidence/mechanical-interface-corpus-064/attempt01/manifest.json",
+        "bytes": 9452,
+        "sha256": "59a67830a9db18c7f5802445c29bcb3ddec78e378d40872007c223c8fb1eeab4"
+      },
+      "research/evidence/mechanical-interface-corpus-064/attempt01/findings-summary.json": {
+        "path": "research/evidence/mechanical-interface-corpus-064/attempt01/findings-summary.json",
+        "bytes": 1816,
+        "sha256": "c4452d66a4f968602022886b580ac61be68a8259713e6fc69e51835d4a814161"
+      },
+      "research/evidence/mechanical-interface-corpus-064/attempt01/native-analysis.json": {
+        "path": "research/evidence/mechanical-interface-corpus-064/attempt01/native-analysis.json",
+        "bytes": 21113,
+        "sha256": "df125f668da58d0fda8ff7b70224a7d84204e4924c11d43e5cbef2b2dc8bbd67"
+      },
+      "research/evidence/mechanical-interface-corpus-064/attempt01/hosted-provenance.json": {
+        "path": "research/evidence/mechanical-interface-corpus-064/attempt01/hosted-provenance.json",
+        "bytes": 1579,
+        "sha256": "c518c67d107a76eaa5bf38c64a4c039deb96e8bf06af4e8db9bbf4ddf55106db"
+      },
+      "research/evidence/mechanical-interface-corpus-064/attempt01/execution-checkpoint.json": {
+        "path": "research/evidence/mechanical-interface-corpus-064/attempt01/execution-checkpoint.json",
+        "bytes": 1728,
+        "sha256": "707e7b581114df270078fdb32fcab5b33d5e7520f738bee405dbab89db9551f4"
+      }
+    },
+    "static_paths": 63,
+    "static_bytes": 5803615,
+    "backend": "GitHub-hosted Ubuntu22.04 x86_64",
+    "planned_runtime": {
+      "Node": "26.13.1",
+      "playwright-core": "1.65.2",
+      "Chromium": "161.0.8206.0",
+      "scope": "Pins verified by executing host before browser; no new browser run yet"
+    },
+    "review": "Exact driver and guarded caller independent source PASS; final private-controller/prelaunch review pending",
+    "resource_scope": "Same056capture06 policy; fresh check and locked run perphase with default shared state; no relaxation",
+    "capture_scope": "Seven actual desktop PNGs, source/body/hash proof and filter/reset perrecord,063mobileoverflow/controls only. NoCAD/mesh/STEP/native/science replay.",
+    "browser_request": "NONE; create sole immutable request only after final prelaunch review",
+    "native064": "Terminal failed first control, never retry. Six later units did not run. Capture is later recorded evidence only.",
+    "next": "Review registration/controller/source/proof and absence/history; invoke python3 .tools/create-replay-capture058-064.py capture-replay058-064-attempt01 exactly once; observe actual run and preserve failure/partial images without retry."
+  },
+  "registration_sha256": "c8aae0b447968b467d3683635b9b67704f55d778dad8970ada683bb899a75374",
+  "gate_proof": "/Users/patrick/.codex/worktrees/paused-status-publication/autonomous-crawler-docs/.tools/progress-replay-20261207/live-after/verification.json",
+  "gate_sha256": "e9dcf6c94479ea1ed656f99a0756dba1c918668b8b2015f5762ba53cafb4a404",
+  "before_preparation": {
+    "observed_at": "2026-12-07T11:52:52.607778+00:00",
+    "branch_absent": true,
+    "prior_run_count": 0
+  },
+  "runner": "github-hosted ubuntu-22.04",
+  "covered_stage_ids": [
+    "mechanical-interface-probe-058",
+    "mechanical-native-controls-059",
+    "mechanical-operand-state-localization-060",
+    "mechanical-owned-context-controls-061",
+    "mechanical-source-interface-062",
+    "mechanical-pair-local-interface-063",
+    "mechanical-interface-corpus-064"
+  ],
+  "policy_path": "configs/dispatch/capture-replay058-064-attempt01-policy.json",
+  "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+  "manifest_path": "configs/dispatch/capture-replay058-064-attempt01-manifest.json",
+  "manifest_sha256": "f92b657e5a3b400ad696620c2dadfecafcced22b1c52a96c79aacc66c379d3dd",
+  "read_only_next": {
+    "ref": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/ref/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01",
+    "runs": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/workflows/mechanical-r2-dispatch.yml/runs?branch=dispatch%2Fmechanical-r2%2Fcapture-replay058-064-attempt01&event=push&per_page=50"
+  },
+  "marker": "ecfb9c0c18473431eca96aa95f034603ae1d5434",
+  "marker_tree": "6f67750d74e925e338703dcc0a380bf7cbccd023",
+  "request_blob": "ec1442508361337e694723fe58e15bb7744d0df3",
+  "marker_response": {
+    "sha": "ecfb9c0c18473431eca96aa95f034603ae1d5434",
+    "node_id": "C_kwDOWCUtfNoAKGVjZmI5YzBjMTg0NzM0MzFlY2E5NmFhOTVmMDM0NjAzYWUxZDU0MzQ",
+    "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/ecfb9c0c18473431eca96aa95f034603ae1d5434",
+    "html_url": "https://github.com/pwdel/autonomous-crawler-lab/commit/ecfb9c0c18473431eca96aa95f034603ae1d5434",
+    "author": {
+      "name": "Patrick Delaney",
+      "email": "patrick.del@gmail.com",
+      "date": "2026-12-07T11:52:54Z"
+    },
+    "committer": {
+      "name": "Patrick Delaney",
+      "email": "patrick.del@gmail.com",
+      "date": "2026-12-07T11:52:54Z"
+    },
+    "tree": {
+      "sha": "6f67750d74e925e338703dcc0a380bf7cbccd023",
+      "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/trees/6f67750d74e925e338703dcc0a380bf7cbccd023"
+    },
+    "message": "Dispatch mechanical R2 capture-replay058-064-attempt01",
+    "parents": [
+      {
+        "sha": "eaac7dbe6c62b11618a7d510e23716e1b7bafc6b",
+        "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/eaac7dbe6c62b11618a7d510e23716e1b7bafc6b",
+        "html_url": "https://github.com/pwdel/autonomous-crawler-lab/commit/eaac7dbe6c62b11618a7d510e23716e1b7bafc6b"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "immediate_before_creation": {
+    "observed_at": "2026-12-07T11:52:55.947152+00:00",
+    "branch_absent": true,
+    "prior_run_count": 0
+  },
+  "post_response_at": "2026-12-07T11:52:56.869920+00:00",
+  "create_ref_response": {
+    "ref": "refs/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01",
+    "node_id": "REF_kwDOWCUtfNoAQXJlZnMvaGVhZHMvZGlzcGF0Y2gvbWVjaGFuaWNhbC1yMi9jYXB0dXJlLXJlcGxheTA1OC0wNjQtYXR0ZW1wdDAx",
+    "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/refs/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01",
+    "object": {
+      "sha": "ecfb9c0c18473431eca96aa95f034603ae1d5434",
+      "type": "commit",
+      "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/ecfb9c0c18473431eca96aa95f034603ae1d5434"
+    }
+  },
+  "ref_observed_at": "2026-12-07T11:52:57.261612+00:00",
+  "ref_observation": {
+    "ref": "refs/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01",
+    "node_id": "REF_kwDOWCUtfNoAQXJlZnMvaGVhZHMvZGlzcGF0Y2gvbWVjaGFuaWNhbC1yMi9jYXB0dXJlLXJlcGxheTA1OC0wNjQtYXR0ZW1wdDAx",
+    "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/refs/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01",
+    "object": {
+      "sha": "ecfb9c0c18473431eca96aa95f034603ae1d5434",
+      "type": "commit",
+      "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/ecfb9c0c18473431eca96aa95f034603ae1d5434"
+    }
+  }
+}
