@@ -100,6 +100,8 @@ def validate(root, evidence, lab_sha):
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
         "-p", "test_dispatch_research_history.py", "-v", env=environment)
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
+        "-p", "test_mechanical_r2_source_positive_probe.py", "-v", env=environment)
+    run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
         "-p", "test_mechanical_r2_interface_corpus.py", "-v", env=environment)
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
         "-p", "test_mechanical_r2_pair_local_probe.py", "-v", env=environment)
@@ -124,6 +126,8 @@ def validate(root, evidence, lab_sha):
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
         "-p", "test_controller_protocol.py", "-v", env=environment)
     run(root, sys.executable, "scripts/check_research.py", "--source-repo", f"{DOCS_URL}={docs}",
+        env=environment)
+    run(root, sys.executable, "tools/research-workflow/scripts/research.py", "--root", ".", "visual-audit",
         env=environment)
     run(root, sys.executable, "tools/research-workflow/scripts/research.py", "--root", ".", "build",
         env=environment)
