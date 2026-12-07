@@ -3951,7 +3951,7 @@
       "created_at": "2026-12-02T02:37:50.597770Z",
       "updated_at": "2026-12-02T03:20:16.562379Z",
       "question": "Can a complete candidate wiring and power design meet declared rail and lifecycle constraints under faults?",
-      "outcome": "Executed nine ngspice 47 circuits, 20 host lifecycle scenarios and six observation checks. All host properties and observation contracts were accepted. The low-tolerance rail, source-sag rail and 6800 µF passive-discharge cases failed their declared criteria. Full 132-reference BOM, 429-pin map and 81 logical buses are preserved. These are generic circuit and host-model results, not assembled hardware validation.",
+      "outcome": "Executed nine ngspice 47 circuits, 20 host lifecycle scenarios and six observation checks. All host properties and observation contracts were accepted. The low-tolerance rail, source-sag rail and 6800 \u00b5F passive-discharge cases failed their declared criteria. Full 132-reference BOM, 429-pin map and 81 logical buses are preserved. These are generic circuit and host-model results, not assembled hardware validation.",
       "notebook": "research/notebooks/integrated-electronics-009.md",
       "software": [
         {
@@ -4641,7 +4641,7 @@
       "created_at": "2026-12-02T02:37:53.404944Z",
       "updated_at": "2026-12-02T03:21:10.159778Z",
       "question": "Can all candidate navigation electronics fit a declared custom carriage, and what payload mass and CG follow?",
-      "outcome": "Executed all three native CAD cases. The 165 × 100 mm legacy carrier failed the compact shell. The original custom carriage passed allocated hard-part clearance but failed two service-zone intersections. Its modeled payload is 413.1757 g, or 516.469625 g with 25% contingency. Actual stock-box fit and mounting remain unmeasured.",
+      "outcome": "Executed all three native CAD cases. The 165 \u00d7 100 mm legacy carrier failed the compact shell. The original custom carriage passed allocated hard-part clearance but failed two service-zone intersections. Its modeled payload is 413.1757 g, or 516.469625 g with 25% contingency. Actual stock-box fit and mounting remain unmeasured.",
       "notebook": "research/notebooks/enclosure-fit-010.md",
       "software": [
         {
@@ -5083,7 +5083,7 @@
       "created_at": "2026-12-02T02:37:53.447858Z",
       "updated_at": "2026-12-02T03:21:10.226846Z",
       "question": "How does the CAD-derived payload change modeled motion across uncertain base mass, terrain and friction?",
-      "outcome": "Executed all 336 cases with the original EXP-010 payload: 234 positive command-progress outcomes, 57 sustained inversions and 45 rollback/reverse outcomes. No execution errors. The highlighted 20° case gained 0.759 m during drive but ended the zero-torque coast at −3.835 m net progress and 4.250 m/s. This does not establish controlled stopping or real carrying capability. The later CAD revision was not rerun.",
+      "outcome": "Executed all 336 cases with the original EXP-010 payload: 234 positive command-progress outcomes, 57 sustained inversions and 45 rollback/reverse outcomes. No execution errors. The highlighted 20\u00b0 case gained 0.759 m during drive but ended the zero-torque coast at \u22123.835 m net progress and 4.250 m/s. This does not establish controlled stopping or real carrying capability. The later CAD revision was not rerun.",
       "notebook": "research/notebooks/loaded-crawler-011.md",
       "software": [
         {
@@ -7608,7 +7608,7 @@
       "created_at": "2026-12-02T20:09:53.041431Z",
       "updated_at": "2026-12-02T20:32:57.060660+00:00",
       "question": "What size, component-level mass and CG result when the full solar and protected compute system is packaged?",
-      "outcome": "Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190×130×100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
+      "outcome": "Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190\u00d7130\u00d7100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
       "notebook": "research/notebooks/solar-assembly-017.md",
       "software": [
         {
@@ -8289,8 +8289,8 @@
         {
           "kind": "figure",
           "artifact": "results/solar-packaging/expanded-solar-custom-P126/dimensions-top.svg",
-          "alt": "Retained result figure with units and model boundaries. Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190×130×100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
-          "caption": "Retained result figure with units and model boundaries. Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190×130×100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
+          "alt": "Retained result figure with units and model boundaries. Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190\u00d7130\u00d7100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
+          "caption": "Retained result figure with units and model boundaries. Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190\u00d7130\u00d7100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
           "raw_artifacts": [
             "results/solar-packaging/run-manifest.json",
             "results/solar-packaging/summary.json"
@@ -10899,8 +10899,8 @@
         {
           "kind": "screenshot",
           "artifact": "results/visual-captures-solar-20261202/full-collision.jpg",
-          "alt": "Actual desktop replay of the full-geometry 20° hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis.",
-          "caption": "Actual desktop replay of the full-geometry 20° hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis.",
+          "alt": "Actual desktop replay of the full-geometry 20\u00b0 hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis.",
+          "caption": "Actual desktop replay of the full-geometry 20\u00b0 hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis.",
           "raw_artifacts": [
             "results/solar-dynamics/run-manifest.json",
             "results/solar-dynamics/summary.json",
@@ -10919,7 +10919,7 @@
               "version": null,
               "unknown_reason": "Capture API does not expose browserengine or screenshotAPIversion"
             },
-            "context": "Actual desktop replay of the full-geometry 20° hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis."
+            "context": "Actual desktop replay of the full-geometry 20\u00b0 hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis."
           }
         }
       ]
@@ -12830,7 +12830,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -15515,7 +15515,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -16711,7 +16711,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -19573,7 +19573,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -24386,7 +24386,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -24625,7 +24625,7 @@
         {
           "path": "results/afton/captures/route-mobile.png",
           "sha256": "231d43d717e8d408c1e0db7c1203da83c601e4fe2cac7db836aa0748a6fc9d85",
-          "description": "Actual390×844 mobile-emulated Chromium viewport. Source frame61; Next and seek operated, photo loaded, no horizontal overflow. Source-image replay, not a mobile field capture."
+          "description": "Actual390\u00d7844 mobile-emulated Chromium viewport. Source frame61; Next and seek operated, photo loaded, no horizontal overflow. Source-image replay, not a mobile field capture."
         },
         {
           "path": "results/afton/captures/capture-manifest.json",
@@ -25394,12 +25394,12 @@
         {
           "path": "results/afton/captures/mission-mobile.png",
           "sha256": "c893d87d122cac57ff4d6ef4c6a5b0cb3f27b7203cca0e056961f4c92b67ee70",
-          "description": "Actual390×844 mobile-emulated Chromium full-page screenshot at frame375, follow view. Both WebGL canvases and source photo loaded; no horizontal overflow. Recorded ideal kinematic replay."
+          "description": "Actual390\u00d7844 mobile-emulated Chromium full-page screenshot at frame375, follow view. Both WebGL canvases and source photo loaded; no horizontal overflow. Recorded ideal kinematic replay."
         },
         {
           "path": "results/afton/captures/mission-mobile-viewport.png",
           "sha256": "10df046babc53aee3bc8dae7f4e8e2c27b7c432c661ecae8a9baddbb7570969b",
-          "description": "Actual scrolled390×844 mobile-emulated viewport at the third-person mission canvas, paused frame375. Native browser screenshot."
+          "description": "Actual scrolled390\u00d7844 mobile-emulated viewport at the third-person mission canvas, paused frame375. Native browser screenshot."
         },
         {
           "path": "results/afton/captures/capture-manifest.json",
@@ -25578,7 +25578,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -25829,7 +25829,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -26114,7 +26114,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -26614,7 +26614,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -27203,7 +27203,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -28001,7 +28001,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -29434,7 +29434,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -33402,7 +33402,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-01",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-01",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -33981,7 +33981,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-02",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-02",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -34629,7 +34629,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-03",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-03",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -35299,7 +35299,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-04",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-04",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -36035,7 +36035,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-05",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-05",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -36771,7 +36771,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-06",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-06",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -37516,7 +37516,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-07",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-07",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -38261,7 +38261,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-08",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-08",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -39020,7 +39020,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-09",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-09",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -39779,7 +39779,7 @@
       ]
     },
     {
-      "title": "Open-source rover breadboard layout and electrical checks — run-01",
+      "title": "Open-source rover breadboard layout and electrical checks \u2014 run-01",
       "question": "Can the entire rover be reviewed in an editable breadboard layout with off-board power boundaries and bounded fault/rail simulations?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -41010,7 +41010,7 @@
         {
           "kind": "figure",
           "artifact": "results/rover-breadboard/run-01/electrical-results.png",
-          "alt": "Open-source rover breadboard layout and electrical checks — run-01 recorded results",
+          "alt": "Open-source rover breadboard layout and electrical checks \u2014 run-01 recorded results",
           "caption": "Recorded desktop evidence; no physical acceptance.",
           "raw_artifacts": [
             "results/rover-breadboard/run-01/manifest.json"
@@ -41044,7 +41044,7 @@
       ]
     },
     {
-      "title": "Open-source rover breadboard layout and electrical checks — run-02",
+      "title": "Open-source rover breadboard layout and electrical checks \u2014 run-02",
       "question": "Can the entire rover be reviewed in an editable breadboard layout with off-board power boundaries and bounded fault/rail simulations?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -42292,7 +42292,7 @@
         {
           "kind": "figure",
           "artifact": "results/rover-breadboard/run-02/electrical-results.png",
-          "alt": "Open-source rover breadboard layout and electrical checks — run-02 recorded results",
+          "alt": "Open-source rover breadboard layout and electrical checks \u2014 run-02 recorded results",
           "caption": "Recorded desktop evidence; no physical acceptance.",
           "raw_artifacts": [
             "results/rover-breadboard/run-02/manifest.json"
@@ -42326,7 +42326,7 @@
       ]
     },
     {
-      "title": "Open-source rover breadboard layout and electrical checks — run-03",
+      "title": "Open-source rover breadboard layout and electrical checks \u2014 run-03",
       "question": "Can the entire rover be reviewed in an editable breadboard layout with off-board power boundaries and bounded fault/rail simulations?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43609,7 +43609,7 @@
         {
           "kind": "figure",
           "artifact": "results/rover-breadboard/run-03/electrical-results.png",
-          "alt": "Open-source rover breadboard layout and electrical checks — run-03 recorded results",
+          "alt": "Open-source rover breadboard layout and electrical checks \u2014 run-03 recorded results",
           "caption": "Recorded desktop evidence; no physical acceptance.",
           "raw_artifacts": [
             "results/rover-breadboard/run-03/manifest.json"
@@ -43643,7 +43643,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — routing-01",
+      "title": "Routed junction carrier and final harness comparison \u2014 routing-01",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43696,7 +43696,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — routing-02",
+      "title": "Routed junction carrier and final harness comparison \u2014 routing-02",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43775,7 +43775,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — routing-03",
+      "title": "Routed junction carrier and final harness comparison \u2014 routing-03",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43854,7 +43854,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-01",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-01",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43891,7 +43891,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-02",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-02",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -44556,7 +44556,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-03",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-03",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -45413,7 +45413,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-04",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-04",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -46275,7 +46275,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-05",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-05",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -47164,7 +47164,7 @@
       "created_at": "2026-12-05T16:15:25.094306Z",
       "updated_at": "2026-12-06T04:27:00.105470Z",
       "question": "Which larger2S pack and exact retention parts define a complete realistic mechanical revision?",
-      "outcome": "Completed baseline source selection and reference accounting documentation: selected one GEA352S60X6GT 3500 mAh 2S pack; retained 520 harness / 509 carrier references, quantities, units and included-parent boundaries. Dated 2026-12-05 price/specification arithmetic only; no CAD fit, load or physical qualification. Later stages 051–055 refine final stock, sheet and retention.",
+      "outcome": "Completed baseline source selection and reference accounting documentation: selected one GEA352S60X6GT 3500 mAh 2S pack; retained 520 harness / 509 carrier references, quantities, units and included-parent boundaries. Dated 2026-12-05 price/specification arithmetic only; no CAD fit, load or physical qualification. Later stages 051\u2013055 refine final stock, sheet and retention.",
       "notebook": "research/notebooks/mechanical-sourcing-047.md",
       "software": [
         {
@@ -47499,8 +47499,8 @@
           "description": "Actual source documentation or separate browser attempt evidence"
         }
       ],
-      "metadata_notes": "Documentation closure verifies retained dated manufacturer inputs, reference accounting and calculations. Source input commit15ca65b... is separate from later committed browser consumer 4e8ea7cada1948bdb45dbc7817c173f33a060e12. Actual capture-04 passed3screenshots/5controls/9served-byte checks and mobile390px; desktop/adverse/mobile images inspected. Captures01–03 preserve stopped-server, mobile-overflow and HTTP-charset failures; no CAD/native/bench/purchase claim. source-record.json remains the original pre-capture verification edition.",
-      "next_steps": "Complete actual source-viewer capture and integrated validation/publication; continue later stages 051–055 final stock, station, routing, fit and load work under separate records. JP201 remains open and research-pack charging inhibited.",
+      "metadata_notes": "Documentation closure verifies retained dated manufacturer inputs, reference accounting and calculations. Source input commit15ca65b... is separate from later committed browser consumer 4e8ea7cada1948bdb45dbc7817c173f33a060e12. Actual capture-04 passed3screenshots/5controls/9served-byte checks and mobile390px; desktop/adverse/mobile images inspected. Captures01\u201303 preserve stopped-server, mobile-overflow and HTTP-charset failures; no CAD/native/bench/purchase claim. source-record.json remains the original pre-capture verification edition.",
+      "next_steps": "Complete actual source-viewer capture and integrated validation/publication; continue later stages 051\u2013055 final stock, station, routing, fit and load work under separate records. JP201 remains open and research-pack charging inhibited.",
       "visuals": [
         {
           "kind": "figure",
@@ -47563,7 +47563,7 @@
         {
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-sourcing-047/capture-04/sourcing-reference-mobile.png",
-          "alt": "Actual historical source record viewer at 390 × 844; tables scroll inside their containers",
+          "alt": "Actual historical source record viewer at 390 \u00d7 844; tables scroll inside their containers",
           "caption": "Actual historical sourcing record replay; selected3500mAh pack and distinct comparison identities. No CAD, load or physical result.",
           "raw_artifacts": [
             "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json",
@@ -48710,7 +48710,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-subassemblies-048/native-screen-summary.svg",
           "alt": "First native screen passed its declared tests but five independent review findings reject retention",
-          "caption": "31 isolated assemblies,1244 solids; 1e-6mm³ intersection and1e-9mm AABB thresholds. Counts derive from the native report. Review failure is separate; no physical acceptance.",
+          "caption": "31 isolated assemblies,1244 solids; 1e-6mm\u00b3 intersection and1e-9mm AABB thresholds. Counts derive from the native report. Review failure is separate; no physical acceptance.",
           "raw_artifacts": [
             "results/mechanical-r2/048-run-01/manifest.json",
             "results/mechanical-r2/048-run-01/subassemblies/report.json",
@@ -52126,7 +52126,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-subassemblies-retention-051/native-screen-summary.svg",
           "alt": "Corrected local native screen passes 384 bearings and 38 motions, with no physical acceptance",
-          "caption": "31 isolated assemblies and 1,524 solids; 1e-6 mm³ intersection and 1e-9 mm AABB thresholds, with ≤0.5 mm motion sampling. Actual counts compared with the retained 048 first screen. Finished fitted local geometry only.",
+          "caption": "31 isolated assemblies and 1,524 solids; 1e-6 mm\u00b3 intersection and 1e-9 mm AABB thresholds, with \u22640.5 mm motion sampling. Actual counts compared with the retained 048 first screen. Finished fitted local geometry only.",
           "raw_artifacts": [
             "results/mechanical-r2/051-run-01/manifest.json",
             "results/mechanical-r2/051-run-01/subassemblies/report.json",
@@ -53232,7 +53232,7 @@
       "status": "running",
       "evidence_kind": "simulation",
       "created_at": "2026-12-06T08:43:17.704487Z",
-      "updated_at": "2026-12-07T06:30:00.998336Z",
+      "updated_at": "2026-12-07T07:11:24.186008Z",
       "question": "Can the unchanged complete rover finish every native fit, wired service, control and manufacturing screen with bounded diagnostic checkpoints and a larger declared runtime?",
       "outcome": "Native execution 056-run-01 completed in hosted run47637684369, but all six case flags were false; selected static, wired, fitted and STEP acceptance failed. Full hashed delivery preserved and independently audited. Record remains in progress pending corrected hosted visual capture and terminal metadata; no physical acceptance or Task5 eligibility.",
       "notebook": "research/notebooks/mechanical-checkpointed-system-056.md",
@@ -53366,9 +53366,29 @@
           "path": "research/evidence/mechanical-checkpointed-system-056/capture-04/provider-summary.zip",
           "sha256": "87489f2b7b959fb3bc78c99deae14bfa837eeeafb6473a75181f910a2dd7958f",
           "description": "Original provider artifact ZIP for failed capture04 with complete small receipts and diagnostics"
+        },
+        {
+          "path": "research/evidence/mechanical-checkpointed-system-056/capture-05/hosted-provenance.json",
+          "sha256": "288350ee9dd649b882351cc05295c09ee3dff69c4068da157a5e41b64173fdb2",
+          "description": "Failedcapture05 memory_limit evidence; viewerloaded but zeroimages and no replayacceptance"
+        },
+        {
+          "path": "research/evidence/mechanical-checkpointed-system-056/capture-05/capture-audit.json",
+          "sha256": "43a39305eec84664793eba5bd838835aa032091f47ec91fdbd5cd150cf089bdf",
+          "description": "Failedcapture05 memory_limit evidence; viewerloaded but zeroimages and no replayacceptance"
+        },
+        {
+          "path": "research/evidence/mechanical-checkpointed-system-056/capture-05/provider-summary.zip",
+          "sha256": "92e192a9f6e6b3d464de93e6263ffef0d8fbc09d76ccd2c27870cdee604ba0ee",
+          "description": "Failedcapture05 memory_limit evidence; viewerloaded but zeroimages and no replayacceptance"
+        },
+        {
+          "path": "research/evidence/mechanical-checkpointed-system-056/capture-05/provider-stage.zip",
+          "sha256": "334193afa8e4cfbeac758e0dd8c560cf25b054ed927e3624254bbd10c903b92a",
+          "description": "Failedcapture05 memory_limit evidence; viewerloaded but zeroimages and no replayacceptance"
         }
       ],
-      "metadata_notes": "Actual GitHub-hosted producer Ubuntu24.04.5/Python3.11.15; original manifest and six-case outputs pinned at raw packet3c6a9e56. Completed execution refuted selected fit/service predictions. Figure prepared and inspected; prior capture01 failed, capture02 machine checks passed but visual inspection caught a stale055 heading. Corrected hosted capture pending. Full823-row inventory3402 native labels/520 released refs and part/manual provenance remain in frozen descriptor/source closure; the parts field highlights the unchanged approved single3500mAh standard2S pack, not a complete physical inventory. No charging or hardware qualification.",
+      "metadata_notes": "Actual GitHub-hosted producer Ubuntu24.04.5/Python3.11.15; original manifest and six-case outputs pinned at raw packet3c6a9e56. Completed execution refuted selected fit/service predictions. Figure prepared and inspected; prior capture01 failed, capture02 machine checks passed but visual inspection caught a stale055 heading. Corrected hosted capture pending. Full823-row inventory3402 native labels/520 released refs and part/manual provenance remain in frozen descriptor/source closure; the parts field highlights the unchanged approved single3500mAh standard2S pack, not a complete physical inventory. No charging or hardware qualification. Capture05/run47768448473 fixed startup but terminated at unchanged2560MiB memorybudget before images; no visualacceptance.",
       "next_steps": "Complete corrected GitHub-hosted replay capture and terminal metadata; continue separately registered057 native interface/panel diagnostic, evidence-supported corrections, reviewed committed freeze and one new full run. Task5 actual calculations remain gated."
     },
     {
@@ -53393,17 +53413,48 @@
       "id": "mechanical-interface-probe-058",
       "title": "Bounded native interface and STEP correspondence probe",
       "stage": "analysis",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "running",
+      "evidence_kind": "simulation",
       "created_at": "2026-12-07T06:20:02.082768Z",
-      "updated_at": "2026-12-07T06:20:02.082768Z",
+      "updated_at": "2026-12-07T07:07:07.705352Z",
       "question": "For the failed 056 rover assembly, which of four recorded tack-to-owner interfaces reproduce invalid or measurable Common results in bounded source and STEP replay, and can strict occurrence matching explain the panel correspondence discrepancy?",
-      "outcome": "Planned diagnostic only. No 058 native execution or observations yet. All diagnostic results are ineligible for a final fit verdict.",
-      "next_steps": "Verify the reviewed first-push request and admitted run, retain exact control, interface and panel evidence, and select supported corrections for the separate planned 057 integrated study.",
+      "outcome": "Native execution47765513127 terminated at the unchanged720second cap. All30inputs and the actual pinned toolchain verified. All four analytic controls failed an OCP8 inspector API; partial STEP/panel evidence retained. No complete diagnostic delivery or final fit verdict. Record remains open for failure-evidence/visual audit only; the execution is terminal and must not be retried.",
+      "next_steps": "Complete preservation and visual audit of this failed execution. Review the minimal OCP8 correction, then use separately preregistered controls-only059; never repeat probe02 or treat partial numerical results as accepted.",
       "notebook": "research/notebooks/mechanical-interface-probe-058.md",
-      "software": [],
+      "software": [
+        {
+          "name": "python",
+          "version": "3.11.15",
+          "role": "Actual failed native diagnostic runtime; not final fit validation",
+          "evidence": "research/evidence/mechanical-interface-probe-058/hosted-probe02/toolchain.json"
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "Actual failed native diagnostic runtime; not final fit validation",
+          "evidence": "research/evidence/mechanical-interface-probe-058/hosted-probe02/toolchain.json"
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "Actual failed native diagnostic runtime; not final fit validation",
+          "evidence": "research/evidence/mechanical-interface-probe-058/hosted-probe02/toolchain.json"
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "role": "Actual failed native diagnostic runtime; not final fit validation",
+          "evidence": "research/evidence/mechanical-interface-probe-058/hosted-probe02/toolchain.json"
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1",
+          "role": "Actual failed native diagnostic runtime; not final fit validation",
+          "evidence": "research/evidence/mechanical-interface-probe-058/hosted-probe02/toolchain.json"
+        }
+      ],
       "parts": [],
-      "metadata_notes": "The notebook identifies intended native pins. Actual versions, source, run and artifact receipts remain pending. Historical 056 geometry and vendor identities are reused without a fresh part selection. The single standard 2S GEA352S60X6GT 3500 mAh pack is unchanged. The separate 056 viewer replay belongs to the historical visual record.",
+      "metadata_notes": "Actual versions below come from hosted toolchain.json. Input verification has30pins; the earlier in-execution inputs.json intentionally predates the two STEP reads. Full stage remains hosted with its provider hash; generated coupon preservation before artifact expiration is pending. No final result figure/screenshot yet; terminal research classification is deferred pending this evidence audit. Single3500mAh standard2S selection unchanged.",
       "sources": [
         {
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
@@ -53477,8 +53528,127 @@
           "path": "research/evidence/mechanical-interface-corrections-057/hosted-correction-preparation/reviewed-source.json",
           "sha256": "cdfdd6286bb635c7266c8a28cc14e5269cd53ecf9d717c3d7cb48aee12821b72",
           "description": "Reviewed hosted correction file pins"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/result-index.json",
+          "sha256": "3aa6d72d65230dfdfdb7751db99c2d4eb634488adae1c0c058362039b9584106",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/toolchain.json",
+          "sha256": "17e22d8f3f84b9ac18c620583fb5907ec8256c7476d14f633d89f87e136cb1d0",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/native-python.json",
+          "sha256": "6372505ddacea931c0d7c5ee9ae1b5a3878e71c24f4bc2e3c89d6629263dc8b5",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/input-verification.json",
+          "sha256": "b4b56eae6d9b152dba1ceb1a7b7776845e087f97bedeef8e570f4b746cb6b9dc",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/execution-status.json",
+          "sha256": "4433d173c040f6b683aef6e4d8d27706ac761158fee306b40efe54c1044fd760",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/execution-checkpoint.json",
+          "sha256": "4433d173c040f6b683aef6e4d8d27706ac761158fee306b40efe54c1044fd760",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/hosted-provenance.json",
+          "sha256": "326fa9875b7476c9a059b0088ed0ecf423042bafb19b9e5ed6c78868c26f4001",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/controls.json",
+          "sha256": "04152a69fe99e77dd0aaa3f630a91a74e10a1045d86a8ba8a7074d82576a7f5e",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/inputs.json",
+          "sha256": "54358812c85399a2fc311dd63d5aeb24b26681f3f7b088d9b38a75d78abfc0ce",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/panel-source.json",
+          "sha256": "3e327164707c67bf0fd2f7963b73e7dcf867aaa162940c79caac26929e8a9b73",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/panel-coupons.json",
+          "sha256": "5d2b0ac2af19dec9196831bc354d036e4a3d8ee120cddee55e47229a5ade6e7f",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/units-roof-replay.json",
+          "sha256": "6995ba3b039d2bd1e20b02b3f669370f1d6e8bfbc48e625a086bfbb15ea2ef19",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/assembly-replay.json",
+          "sha256": "277063127b26d42d121dfdec6c5a5514663fee61b7a1bdfccf80782cebfe2f4c",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/diagnostics/persistent-jacket.json",
+          "sha256": "25231a5755178c39b193f26b8d8589afd90dc36863cc00ce2287ca72ff14d482",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
+        },
+        {
+          "path": "research/evidence/mechanical-interface-probe-058/hosted-probe02/provider-summary.zip",
+          "sha256": "13de7a0c75c53af299dc2e0cbb4d39c92c83fbb08bcde6c4124bba2e77dcbe67",
+          "description": "Preserved partial failed probe02 evidence; execution terminated and analytic controls failed"
         }
       ]
+    },
+    {
+      "id": "mechanical-native-controls-059",
+      "title": "Pinned native shape inspection and analytic controls",
+      "stage": "analysis",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-07T07:07:07.705352Z",
+      "updated_at": "2026-12-07T07:07:07.705352Z",
+      "question": "Does the minimal OCP8 inspector correction evaluate a real box, a periodic-cylinder seam and all four analytic Common controls in the exact pinned runtime before any STEP or assembly reconstruction?",
+      "outcome": "Planned controls-only diagnostic. No native059 execution or numerical result yet.",
+      "next_steps": "Commit and review a fail-fast controls-only entrypoint and its tests, freeze source, pass guarded hosted validation, then submit one fresh create-only request with the unchanged720second resource budget.",
+      "notebook": "research/notebooks/mechanical-native-controls-059.md",
+      "software": [],
+      "parts": [],
+      "metadata_notes": "No component change or physical qualification. Exact native versions remain intended until this separate run reports them. Existing3500mAh standard2S battery selection unchanged. All results remain ineligible for final fit verdict.",
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "3f06b12a2355b1f0e64b9c516a6b30826b43724c",
+          "path": "experiments/mechanical_r2_interface_probe.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "3f06b12a2355b1f0e64b9c516a6b30826b43724c",
+          "path": "tests/test_mechanical_r2_interface_probe.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "3f06b12a2355b1f0e64b9c516a6b30826b43724c",
+          "path": "configs/mechanical-r2/cad-requirements-lock.txt"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "128bdd9cdaf244bd2b9d49868c5fe5a1fe86bf13",
+          "path": "experiments/mechanical_r2_probe_controls.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "128bdd9cdaf244bd2b9d49868c5fe5a1fe86bf13",
+          "path": "tests/test_mechanical_r2_probe_controls.py"
+        }
+      ],
+      "artifacts": []
     }
   ],
   "edges": [
@@ -54333,6 +54503,12 @@
       "to": "mechanical-interface-probe-058",
       "relation": "informs",
       "rationale": "The planned integrated correction defines the preregistered diagnostic method and fixed thresholds; this later probe does not complete that integrated study."
+    },
+    {
+      "from": "mechanical-interface-probe-058",
+      "to": "mechanical-native-controls-059",
+      "relation": "informs",
+      "rationale": "The failed analytic controls exposed unsupported OCP8 downcasts, so the corrected inspector must pass real controlled geometry before further interface or STEP work."
     }
   ]
 }

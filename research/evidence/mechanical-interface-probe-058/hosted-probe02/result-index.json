@@ -1,0 +1,102 @@
+{
+  "diagnostics": {
+    "copied_bytes": 1355483,
+    "omissions": []
+  },
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "error": "RuntimeError: Dispatcher did not complete execution: terminated",
+  "event": "push",
+  "files": [
+    {
+      "bytes": 578035,
+      "path": "assembly-replay.json",
+      "sha256": "277063127b26d42d121dfdec6c5a5514663fee61b7a1bdfccf80782cebfe2f4c",
+      "summary_path": "diagnostics/assembly-replay.json"
+    },
+    {
+      "bytes": 36406401,
+      "path": "assembly.step.gz",
+      "sha256": "934c477b6d8e389f20c53a34e833232520a261c5cc9b72c8fcc90369a52d3599"
+    },
+    {
+      "bytes": 3759,
+      "path": "controls.json",
+      "sha256": "04152a69fe99e77dd0aaa3f630a91a74e10a1045d86a8ba8a7074d82576a7f5e",
+      "summary_path": "diagnostics/controls.json"
+    },
+    {
+      "bytes": 5177,
+      "path": "inputs.json",
+      "sha256": "54358812c85399a2fc311dd63d5aeb24b26681f3f7b088d9b38a75d78abfc0ce",
+      "summary_path": "diagnostics/inputs.json"
+    },
+    {
+      "bytes": 231436,
+      "path": "panel-coupons.json",
+      "sha256": "5d2b0ac2af19dec9196831bc354d036e4a3d8ee120cddee55e47229a5ade6e7f",
+      "summary_path": "diagnostics/panel-coupons.json"
+    },
+    {
+      "bytes": 263628,
+      "path": "panel-source.json",
+      "sha256": "3e327164707c67bf0fd2f7963b73e7dcf867aaa162940c79caac26929e8a9b73",
+      "summary_path": "diagnostics/panel-source.json"
+    },
+    {
+      "bytes": 31585,
+      "path": "persistent-jacket.json",
+      "sha256": "25231a5755178c39b193f26b8d8589afd90dc36863cc00ce2287ca72ff14d482",
+      "summary_path": "diagnostics/persistent-jacket.json"
+    },
+    {
+      "bytes": 292501,
+      "path": "posed-panel.step.gz",
+      "sha256": "cd31ec1c7d4d3ba65a178aa93fc5167360349e3376a4ae02e40dfd33d3252a35"
+    },
+    {
+      "bytes": 241863,
+      "path": "units-roof-replay.json",
+      "sha256": "6995ba3b039d2bd1e20b02b3f669370f1d6e8bfbc48e625a086bfbb15ea2ef19",
+      "summary_path": "diagnostics/units-roof-replay.json"
+    },
+    {
+      "bytes": 853881,
+      "path": "units-roof.step.gz",
+      "sha256": "7b2f542e99228a7e4c8c413fcd9095df897f354637c98cd21a99046a9e0279d9"
+    }
+  ],
+  "head": "96facfa822eff2522355eacf63da7e77c171b26d",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "image_version": "20261129.29.1",
+  "launcher_executable": "/usr/bin/python3",
+  "launcher_python": "3.12.3",
+  "mode": "interface057-probe02",
+  "phase": "execution",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720
+  },
+  "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "ref": "refs/heads/dispatch/mechanical-r2/interface057-probe02",
+  "run_attempt": "1",
+  "run_id": "47765513127",
+  "runner_image": "ubuntu-24.04",
+  "source_commit": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+  "status": "failed"
+}

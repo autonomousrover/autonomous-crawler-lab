@@ -1,4 +1,4 @@
-"""Coordinate the two explicitly requested mechanical R2 jobs on GitHub-hosted Linux."""
+"""Coordinate explicitly requested mechanical R2 jobs on GitHub-hosted Linux."""
 from datetime import datetime, timezone
 import hashlib
 from importlib import metadata
@@ -24,17 +24,27 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CONFIG = ROOT / "configs/dispatch"
 VENDOR = HERE / "vendor"
-MODES = ("interface057-probe02", "capture056-attempt05")
-RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04"}
+CONTROLS_MODE = "native-controls059-attempt01"
+MODES = ("interface057-probe02", "capture056-attempt06", CONTROLS_MODE)
+RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
+                 CONTROLS_MODE: "ubuntu-24.04"}
+PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
+CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
+CAD_LOCK = "configs/mechanical-r2/cad-requirements-lock.txt"
+CONTROLS_INPUTS = (
+    "experiments/mechanical_r2_interface_probe.py",
+    "experiments/mechanical_r2_probe_controls.py",
+    CAD_LOCK,
+)
 PRODUCER = "ec3613b07d71b56f0af1f5e352ff44840919b4ca"
 PACKET = "3c6a9e56c2b2158010849db401d04a96ad3782e5"
 PACKET_DIR = "results/mechanical-r2/056-run-01"
 PACKET_RUNTIME_SHA256 = "f65582e0dcd027c1f98ffd597db8e346323d01063d02659c55f0cfc451fdc033"
-CAPTURE = ROOT / "research/evidence/mechanical-checkpointed-system-056/capture-05"
+CAPTURE = ROOT / "research/evidence/mechanical-checkpointed-system-056/capture-06"
 NODE = "26.13.1"
 PLAYWRIGHT = "1.65.2"
 PLAYWRIGHT_BUNDLE_SHA256 = "874451b4e7acf90cda4330be42db2259c9e5036c22150f18016f04768434234c"
-CHROMIUM_PIN = CONFIG / "capture056-attempt05-chromium.json"
+CHROMIUM_PIN = CONFIG / "capture056-attempt06-chromium.json"
 REPOSITORY = "pwdel/autonomous-crawler-lab"
 ORIGIN = f"https://github.com/{REPOSITORY}.git"
 WORKFLOW_RUNS_API = f"https://api.github.com/repos/{REPOSITORY}/actions/workflows/mechanical-r2-dispatch.yml/runs"
@@ -240,6 +250,16 @@ def hydrate(mode, head, summary):
         result = json.loads((summary / "input-verification.json").read_text())
         if len(result["hashes"]) != 30 or result["eligible_final_verdict"] is not False:
             raise ValueError("Expected 30 verified input blobs and diagnostic-only scope")
+    elif mode == CONTROLS_MODE:
+        sparse = (*BASE_PATHS, "/experiments/", f"/{CAD_LOCK}")
+        subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                       input="\n".join(sparse) + "\n", text=True, cwd=ROOT, check=True)
+        json_write(summary / "input-verification.json", {
+            "mode": mode,
+            "head": head,
+            "eligible_final_verdict": False,
+            "hashes": {path: sha(ROOT / path) for path in CONTROLS_INPUTS},
+        })
     else:
         paths = ["web/mechanical-r2", "web/solar/vendor", f"{PACKET_DIR}/cases"]
         paths.extend(f"{PACKET_DIR}/{name}" for name in (
@@ -252,7 +272,7 @@ def hydrate(mode, head, summary):
 
 
 def install(mode, tools, summary):
-    if mode == MODES[0]:
+    if mode in (MODES[0], CONTROLS_MODE):
         runtime, identity = native_python(os.environ, tools, summary)
         json_write(summary / "native-python.json", {"executable": str(runtime), **identity})
         prefix = Path(identity["expected_prefix"])
@@ -262,7 +282,7 @@ def install(mode, tools, summary):
         python = venv / "bin/python"
         if runtime_identity(python, prefix, child_env, venv=venv)["pip"] is None:
             raise RuntimeError("Native venv lacks pip")
-        lock = ROOT / "configs/mechanical-r2/cad-requirements-lock.txt"
+        lock = ROOT / CAD_LOCK
         run(str(python), "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir",
             "--only-binary=:all:", "--no-deps", "-r", str(lock), env=child_env)
         run(str(python), "-m", "pip", "check", env=child_env)
@@ -323,7 +343,7 @@ def verify_python(lock, summary, venv):
                                                "venv": identity})
 
 
-def run_native(tools, summary, output):
+def run_native(tools, summary, output, *, module=PROBE_MODULE):
     toolchain = json.loads((summary / "toolchain.json").read_text())
     native = toolchain["native_runtime"]
     prefix = Path(native["expected_prefix"])
@@ -333,7 +353,7 @@ def run_native(tools, summary, output):
     identity = runtime_identity(python, prefix, child_env, venv=venv)
     if identity != toolchain["venv"] or identity["mapped_libpython"] != native["mapped_libpython"]:
         raise RuntimeError("Native runtime identity changed after install")
-    run(str(python), "-B", "-m", "experiments.mechanical_r2_interface_probe", "--output", str(output),
+    run(str(python), "-B", "-m", module, "--output", str(output),
         env=child_env)
 
 
@@ -499,14 +519,18 @@ def main():
         read_run_history(env["GITHUB_REF"].removeprefix("refs/heads/"), head,
                          int(env["GITHUB_RUN_ID"]), summary)
         tools.mkdir()
-        copy_diagnostics = mode == MODES[0]
+        copy_diagnostics = mode != MODES[1]
         output = stage / mode if copy_diagnostics else CAPTURE
         cli = [sys.executable, "-B", __file__]
+        if copy_diagnostics:
+            action = "run-controls-native" if mode == CONTROLS_MODE else "run-native"
+            execution = [*cli, action, str(tools), str(summary), str(output)]
+        else:
+            execution = [*cli, "capture", head, str(tools), str(summary)]
         work = {
             "inputs": [*cli, "hydrate", mode, head, str(summary)],
             "install": [*cli, "install", mode, str(tools), str(summary)],
-            "execution": ([*cli, "run-native", str(tools), str(summary), str(output)]
-                          if mode == MODES[0] else [*cli, "capture", head, str(tools), str(summary)]),
+            "execution": execution,
         }
         for phase, command in work.items():
             status["phase"] = phase
@@ -516,7 +540,7 @@ def main():
                     dispatch(policy, phase, [*command, alias_parent], job_id, summary)
             else:
                 dispatch(policy, phase, command, job_id, summary)
-        status["status"] = "diagnostic-completed" if mode == MODES[0] else "capture-completed"
+        status["status"] = "diagnostic-completed" if copy_diagnostics else "capture-completed"
     except Exception as exc:
         status["error"] = f"{type(exc).__name__}: {exc}"
         raise
@@ -537,6 +561,8 @@ if __name__ == "__main__":
             verify_python(Path(args[0]), Path(args[1]), Path(args[2]))
         elif action == "run-native":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]))
+        elif action == "run-controls-native":
+            run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=CONTROLS_MODULE)
         elif action == "capture":
             capture(args[0], Path(args[1]), Path(args[2]), Path(args[3]))
         else:

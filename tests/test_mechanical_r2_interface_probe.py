@@ -407,13 +407,13 @@ def run_native_regressions():
             self.assertTrue(box["valid"])
             self.assertEqual(len(faces), 6)
             for face in faces:
-                self.assertEqual(face["surface"], "GeomAbs_Plane")
+                self.assertIn(face["surface"], ("GeomAbs_Plane", "GeomAbs_SurfaceType.GeomAbs_Plane"))
                 self.assertEqual(face["seam_occurrences"], [])
 
             cylinder = probe.inspect_shape(b.Cylinder(1, 1))
             faces = [row for row in cylinder["subshapes"] if row["shape_type"] == "TopAbs_FACE"]
             self.assertTrue(cylinder["valid"])
-            periodic = [row for row in faces if row["surface"] == "GeomAbs_Cylinder"]
+            periodic = [row for row in faces if row["surface"] in ("GeomAbs_Cylinder", "GeomAbs_SurfaceType.GeomAbs_Cylinder")]
             self.assertEqual(len(periodic), 1)
             self.assertIsInstance(periodic[0]["seam_occurrences"], list)
             self.assertTrue(periodic[0]["seam_occurrences"])

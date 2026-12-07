@@ -24,6 +24,13 @@ SPEC = importlib.util.spec_from_file_location(
 dispatch = importlib.util.module_from_spec(SPEC)
 with patch.object(sys, "path", [str(Path(SPEC.origin).parent), *sys.path]):
     SPEC.loader.exec_module(dispatch)
+CONTROLS_MODE = "native-controls059-attempt01"
+CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
+CONTROLS_INPUTS = (
+    "experiments/mechanical_r2_interface_probe.py",
+    "experiments/mechanical_r2_probe_controls.py",
+    "configs/mechanical-r2/cad-requirements-lock.txt",
+)
 native = sys.modules["install_native_python"]
 chromium = sys.modules["install_chromium"]
 
@@ -51,25 +58,54 @@ class HostedDispatch(unittest.TestCase):
 
     def test_new_refs_bind_specific_runner_images_and_old_refs_are_ineligible(self):
         self.assertEqual(dispatch.RUNNER_IMAGES, {"interface057-probe02": "ubuntu-24.04",
-                                                 "capture056-attempt05": "ubuntu-22.04"})
+                                                 "capture056-attempt06": "ubuntu-22.04",
+                                                 CONTROLS_MODE: "ubuntu-24.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
-        self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt05' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
-        self.assertIn("configs/dispatch/capture056-attempt05-request.json", workflow)
-        self.assertIn(dispatch.marker_subject("capture056-attempt05"), workflow)
-        self.assertIn("research/evidence/mechanical-checkpointed-system-056/capture-05/", workflow)
+        self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
+        self.assertIn("configs/dispatch/capture056-attempt06-request.json", workflow)
+        self.assertIn(dispatch.marker_subject("capture056-attempt06"), workflow)
+        self.assertIn("research/evidence/mechanical-checkpointed-system-056/capture-06/", workflow)
         self.assertEqual(dispatch.CAPTURE.relative_to(dispatch.ROOT).as_posix(),
-                         "research/evidence/mechanical-checkpointed-system-056/capture-05")
-        self.assertNotIn("dispatch/mechanical-r2/capture056-attempt04", workflow)
-        self.assertNotIn("/capture-04/", workflow)
-        pin = json.loads(dispatch.CHROMIUM_PIN.read_text())
+                         "research/evidence/mechanical-checkpointed-system-056/capture-06")
+        pin_path = dispatch.CONFIG / "capture056-attempt06-chromium.json"
+        policy_path = dispatch.CONFIG / "capture056-attempt06-policy.json"
+        self.assertEqual(dispatch.CHROMIUM_PIN, pin_path)
+        self.assertTrue(pin_path.is_file())
+        self.assertTrue(policy_path.is_file())
+        pin = json.loads(pin_path.read_text())
         self.assertEqual(pin["version"], "161.0.8206.0")
         self.assertEqual(pin["generation"], "1796591707931484")
-        self.assertEqual(pin, json.loads(
-            (dispatch.CONFIG / "capture056-attempt04-chromium.json").read_text()))
-        for old in ("interface057-probe01", "capture056-attempt03", "capture056-attempt04"):
+        for attempt in ("04", "05"):
+            self.assertNotIn(f"dispatch/mechanical-r2/capture056-attempt{attempt}", workflow)
+            self.assertNotIn(f"/capture-{attempt}/", workflow)
+            self.assertEqual(pin_path.read_bytes(),
+                             (dispatch.CONFIG / f"capture056-attempt{attempt}-chromium.json").read_bytes())
+            self.assertEqual(policy_path.read_bytes(),
+                             (dispatch.CONFIG / f"capture056-attempt{attempt}-policy.json").read_bytes())
+        for old in ("interface057-probe01", "capture056-attempt03", "capture056-attempt04",
+                    "capture056-attempt05"):
             with self.assertRaisesRegex(ValueError, "Unexpected mode"):
                 dispatch.request_mode({**self.env, "GITHUB_REF": f"refs/heads/dispatch/mechanical-r2/{old}"},
                                       {**self.event, "head_commit": {"message": dispatch.marker_subject(old)}})
+
+    def test_controls_mode_binds_exact_first_creation_push_and_workflow_selector(self):
+        self.assertEqual(dispatch.MODES[2], CONTROLS_MODE)
+        workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
+        branch = f"dispatch/mechanical-r2/{CONTROLS_MODE}"
+        request = f"configs/dispatch/{CONTROLS_MODE}-request.json"
+        self.assertIn(f"- {branch}", workflow)
+        self.assertIn(f"- '{request}'", workflow)
+        self.assertIn(f"github.ref_name == '{branch}'", workflow)
+        self.assertIn(f"github.event.head_commit.message == 'Dispatch mechanical R2 {CONTROLS_MODE}'", workflow)
+        self.assertIn(f"/mechanical-r2-dispatch/stage/{CONTROLS_MODE}/", workflow)
+        env = {**self.env, "GITHUB_REF": f"refs/heads/{branch}"}
+        message = f"Dispatch mechanical R2 {CONTROLS_MODE}"
+        event = {**self.event, "head_commit": {"message": message}}
+        self.assertEqual(dispatch.request_mode(env, event), CONTROLS_MODE)
+        for invalid_env, invalid_event in (({**env, "GITHUB_RUN_ATTEMPT": "2"}, event),
+                                           (env, {**event, "created": False})):
+            with self.assertRaises(ValueError):
+                dispatch.request_mode(invalid_env, invalid_event)
 
     def test_manual_dispatch_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "newly created exact push"):
@@ -164,6 +200,92 @@ class HostedDispatch(unittest.TestCase):
             self.assertNotIn("ignore-this-path", source_paths)
             self.assertEqual(json.loads((summary / "input-verification.json").read_text()), verified)
 
+    def test_controls_inputs_materialize_and_hash_only_current_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            summary = root / "summary"
+            summary.mkdir()
+            expected_hashes = {}
+            for path in CONTROLS_INPUTS:
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(f"fixture for {path}")
+                expected_hashes[path] = hashlib.sha256(file.read_bytes()).hexdigest()
+            with (patch.object(dispatch, "ROOT", root),
+                  patch.object(dispatch, "fetch_blob_paths") as blobs,
+                  patch.object(dispatch, "run") as commanded,
+                  patch.object(dispatch.subprocess, "run") as sparse):
+                dispatch.hydrate(CONTROLS_MODE, self.head, summary)
+
+            sparse.assert_called_once()
+            self.assertEqual(sparse.call_args.args[0],
+                             ["git", "sparse-checkout", "set", "--no-cone", "--stdin"])
+            self.assertEqual(sparse.call_args.kwargs["cwd"], root)
+            self.assertEqual(set(sparse.call_args.kwargs["input"].splitlines()),
+                             {"/experiments/", "/configs/mechanical-r2/cad-requirements-lock.txt",
+                              *dispatch.BASE_PATHS})
+            commanded.assert_not_called()
+            for call in blobs.call_args_list:
+                revision, paths = call.args
+                self.assertEqual(revision, self.head)
+                self.assertTrue(set(paths) <= set(CONTROLS_INPUTS) | {"experiments"}
+                                | {path.strip("/") for path in dispatch.BASE_PATHS})
+            receipt = json.loads((summary / "input-verification.json").read_text())
+            self.assertEqual(receipt["mode"], CONTROLS_MODE)
+            self.assertIs(receipt["eligible_final_verdict"], False)
+            self.assertEqual(receipt["hashes"], expected_hashes)
+
+    def test_controls_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
+        ref = f"refs/heads/dispatch/mechanical-r2/{CONTROLS_MODE}"
+        message = f"Dispatch mechanical R2 {CONTROLS_MODE}"
+        request = dict(schema_version=1, mode=CONTROLS_MODE, event="push",
+                       source_commit=self.parent)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            event = root / "event.json"
+            event.write_text(json.dumps({**self.event, "head_commit": {"message": message}}))
+            evidence = root / "evidence"
+            output = evidence / "stage" / CONTROLS_MODE
+            env = {**self.env, "GITHUB_REF": ref, "DISPATCH_EVIDENCE": str(evidence),
+                   "GITHUB_EVENT_PATH": str(event), "GITHUB_RUN_ID": "20"}
+            observed = []
+
+            def guarded_phase(policy, phase, command, job_id, summary):
+                self.assertEqual(policy.name, f"{CONTROLS_MODE}-policy.json")
+                self.assertEqual(job_id, f"{CONTROLS_MODE}-20-{phase}")
+                self.assertEqual(summary, evidence / "summary")
+                observed.append((phase, command[3:]))
+                if phase == "execution":
+                    output.mkdir()
+                    (output / "manifest.json").write_text(
+                        '{"eligible_final_verdict": false, "status": "controls-passed"}')
+
+            with (patch.dict(os.environ, env, clear=True),
+                  patch.object(dispatch.platform, "system", return_value="Linux"),
+                  patch.object(dispatch.platform, "machine", return_value="x86_64"),
+                  patch.object(dispatch.platform, "freedesktop_os_release",
+                               return_value={"ID": "ubuntu", "VERSION_ID": "24.04"}),
+                  patch.object(dispatch, "git", side_effect=[
+                      f"{self.head} {self.parent}", json.dumps(request), message,
+                      f"A\tconfigs/dispatch/{CONTROLS_MODE}-request.json"]),
+                  patch.object(dispatch, "dispatch", side_effect=guarded_phase),
+                  patch.object(dispatch, "read_run_history") as history):
+                dispatch.main()
+            history.assert_called_once_with(ref.removeprefix("refs/heads/"), self.head, 20,
+                                            evidence / "summary")
+            self.assertEqual(observed, [
+                ("inputs", ["hydrate", CONTROLS_MODE, self.head, str(evidence / "summary")]),
+                ("install", ["install", CONTROLS_MODE, str(evidence / "toolchain"),
+                             str(evidence / "summary")]),
+                ("execution", ["run-controls-native", str(evidence / "toolchain"),
+                               str(evidence / "summary"), str(output)]),
+            ])
+            index = json.loads((evidence / "summary/result-index.json").read_text())
+            self.assertIs(index["eligible_final_verdict"], False)
+            self.assertEqual(index["files"][0]["summary_path"], "diagnostics/manifest.json")
+            self.assertEqual((evidence / "summary/diagnostics/manifest.json").read_bytes(),
+                             (output / "manifest.json").read_bytes())
+
     def test_release_byte_hashes_detect_tampering(self):
         with tempfile.TemporaryDirectory() as directory:
             vendor = Path(directory) / "vendor"
@@ -175,7 +297,7 @@ class HostedDispatch(unittest.TestCase):
                 dispatch.verify_vendor(vendor)
 
     def test_policies_reserve_headroom(self):
-        predecessors = ("interface057-probe01", "capture056-attempt04")
+        predecessors = ("interface057-probe01", "capture056-attempt05", "interface057-probe02")
         for mode, predecessor in zip(dispatch.MODES, predecessors, strict=True):
             current = dispatch.CONFIG / f"{mode}-policy.json"
             self.assertEqual(current.read_bytes(), (dispatch.CONFIG / f"{predecessor}-policy.json").read_bytes())
@@ -543,6 +665,38 @@ print(Path(os.environ["IDENTITY"]).read_text())
             self.assertTrue(all(call.args[2] == expected for call in identify.call_args_list))
             self.assertEqual(child.call_args.args[-1], str(output))
 
+    def test_native_controls_module_uses_verified_venv_and_scoped_loader(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tools, summary, output = (root / name for name in ("tools", "summary", "output"))
+            summary.mkdir()
+            prefix = tools / "Python/3.11.15/x64"
+            library = prefix / "lib/libpython3.11.so.1.0"
+            library.parent.mkdir(parents=True)
+            venv = tools / "venv"
+            python = venv / "bin/python"
+            native_record = {"expected_prefix": str(prefix), "mapped_libpython": str(library)}
+            venv_record = {"prefix": str(venv), "base_prefix": str(prefix),
+                           "mapped_libpython": str(library), "pip": "test"}
+            dispatch.json_write(summary / "toolchain.json",
+                                {"native_runtime": native_record, "venv": venv_record})
+            env = {"LD_LIBRARY_PATH": "/original"}
+            expected = {"LD_LIBRARY_PATH": f"{library.parent.resolve()}:/original"}
+            with (patch.dict(os.environ, env, clear=True),
+                  patch.object(dispatch, "runtime_identity", return_value=venv_record) as identify,
+                  patch.object(dispatch, "run") as child):
+                dispatch.run_native(tools, summary, output, module=CONTROLS_MODULE)
+                identify.assert_called_once_with(python, prefix, expected, venv=venv)
+                child.assert_called_once_with(str(python), "-B", "-m", CONTROLS_MODULE,
+                                              "--output", str(output), env=expected)
+                self.assertEqual(dict(os.environ), env)
+
+                child.reset_mock()
+                identify.return_value = {**venv_record, "mapped_libpython": "/wrong/libpython"}
+                with self.assertRaisesRegex(RuntimeError, "Native runtime identity changed"):
+                    dispatch.run_native(tools, summary, output, module=CONTROLS_MODULE)
+                child.assert_not_called()
+
     def test_verified_chromium_receipt_survives_extraction_and_version_failure(self):
         pin = json.loads(dispatch.CHROMIUM_PIN.read_text())
         observed = "f" * 64
@@ -658,7 +812,7 @@ print(Path(os.environ["IDENTITY"]).read_text())
                           dispatch.marker_subject(self.mode), f"A\t{dispatch.request_path(self.mode)}", ""]),
                       patch.object(dispatch, "read_run_history"),
                       patch.object(dispatch, "dispatch", side_effect=guarded_phase)):
-                    self.assertEqual(self.mode, "capture056-attempt05", "Attempt 05 must have a new one-shot mode")
+                    self.assertEqual(self.mode, "capture056-attempt06", "Attempt 06 must have a new one-shot mode")
                     with self.assertRaisesRegex(RuntimeError, f"execution: {label}"):
                         dispatch.main()
                     self.assertEqual(dict(os.environ), env)
@@ -677,7 +831,7 @@ print(Path(os.environ["IDENTITY"]).read_text())
             scratch.mkdir(mode=0o700)
             summary = root / "summary"
             summary.mkdir()
-            output = root / "capture-05"
+            output = root / "capture-06"
             pins = {"browser": "/reviewed/chromium", "node_path": "/reviewed/node",
                     "chromium": "161.0.8206.0"}
             dispatch.json_write(summary / "toolchain.json", pins)
