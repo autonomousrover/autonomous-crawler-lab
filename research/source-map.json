@@ -3,7 +3,8 @@
   "sources": {
     ".github/workflows/mechanical-r2-dispatch.yml": [
       "mechanical-interface-corrections-057",
-      "mechanical-native-controls-059"
+      "mechanical-native-controls-059",
+      "mechanical-operand-state-localization-060"
     ],
     ".github/workflows/mechanical-r2-probe.yml": [
       "mechanical-system-retention-053",
@@ -22,7 +23,8 @@
     ],
     "configs/dispatch/README.md": [
       "mechanical-interface-corrections-057",
-      "mechanical-native-controls-059"
+      "mechanical-native-controls-059",
+      "mechanical-operand-state-localization-060"
     ],
     "configs/dispatch/capture056-attempt03-policy.json": [
       "mechanical-interface-corrections-057"
@@ -79,7 +81,8 @@
     ],
     "configs/mechanical-r2/cad-requirements-lock.txt": [
       "mechanical-subassemblies-048",
-      "mechanical-native-controls-059"
+      "mechanical-native-controls-059",
+      "mechanical-operand-state-localization-060"
     ],
     "configs/mechanical-r2/comparator-source.json": [
       "mechanical-system-cad-052"
@@ -298,7 +301,8 @@
       "loaded-crawler-011"
     ],
     "experiments/mechanical_r2_boolean.py": [
-      "mechanical-system-retention-053"
+      "mechanical-system-retention-053",
+      "mechanical-operand-state-localization-060"
     ],
     "experiments/mechanical_r2_cad.py": [
       "mechanical-subassemblies-048",
@@ -328,7 +332,8 @@
     "experiments/mechanical_r2_interface_probe.py": [
       "mechanical-interface-corrections-057",
       "mechanical-interface-probe-058",
-      "mechanical-native-controls-059"
+      "mechanical-native-controls-059",
+      "mechanical-operand-state-localization-060"
     ],
     "experiments/mechanical_r2_inventory.py": [
       "mechanical-sourcing-047"
@@ -354,7 +359,8 @@
     "experiments/mechanical_r2_routing_support.py": [
       "mechanical-native-guide-055",
       "mechanical-system-portability-054",
-      "mechanical-system-retention-053"
+      "mechanical-system-retention-053",
+      "mechanical-operand-state-localization-060"
     ],
     "experiments/mechanical_r2_study.py": [
       "mechanical-native-guide-055",
@@ -4159,7 +4165,8 @@
       "mechanical-checkpointed-system-056"
     ],
     "results/mechanical-r2/056-run-01/assembly.step.gz": [
-      "mechanical-checkpointed-system-056"
+      "mechanical-checkpointed-system-056",
+      "mechanical-interface-probe-058"
     ],
     "results/mechanical-r2/056-run-01/cases/commercial-comparator.json": [
       "mechanical-checkpointed-system-056"
@@ -12850,7 +12857,8 @@
       "mechanical-checkpointed-system-056"
     ],
     "results/mechanical-r2/056-run-01/units/roof.step.gz": [
-      "mechanical-checkpointed-system-056"
+      "mechanical-checkpointed-system-056",
+      "mechanical-interface-probe-058"
     ],
     "results/mechanical-r2/056-run-01/wire-loads.json": [
       "mechanical-checkpointed-system-056"
@@ -12935,7 +12943,8 @@
       "mechanical-checkpointed-system-056"
     ],
     "tests/test_mechanical_r2_dispatch.py": [
-      "mechanical-interface-corrections-057"
+      "mechanical-interface-corrections-057",
+      "mechanical-operand-state-localization-060"
     ],
     "tests/test_mechanical_r2_exterior.py": [
       "mechanical-system-cad-052"
@@ -13100,7 +13109,8 @@
     ],
     "tools/dispatch-mechanical-r2/hosted_dispatch.py": [
       "mechanical-interface-corrections-057",
-      "mechanical-native-controls-059"
+      "mechanical-native-controls-059",
+      "mechanical-operand-state-localization-060"
     ],
     "tools/dispatch-mechanical-r2/install_chromium.py": [
       "mechanical-interface-corrections-057"
@@ -13285,7 +13295,8 @@
       "mechanical-native-controls-059"
     ],
     "experiments/mechanical_r2_probe_controls.py": [
-      "mechanical-native-controls-059"
+      "mechanical-native-controls-059",
+      "mechanical-operand-state-localization-060"
     ],
     "configs/dispatch/native-controls059-attempt01-policy.json": [
       "mechanical-native-controls-059"
@@ -13331,6 +13342,72 @@
     ],
     "research/evidence/mechanical-checkpointed-system-056/capture-06/section-desktop.png": [
       "mechanical-checkpointed-system-056"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/box.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/cylinder.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/controls.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/manifest.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/result-index.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/input-verification.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/toolchain.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/execution-status.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/execution-checkpoint.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/provider-summary.zip": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/provider-stage.zip": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-native-controls-059/attempt01/hosted-provenance.json": [
+      "mechanical-native-controls-059"
+    ],
+    "research/evidence/mechanical-operand-state-localization-060/preregistration/method-plan.md": [
+      "mechanical-operand-state-localization-060"
+    ],
+    "tests/test_mechanical_r2_operand_state_probe.py": [
+      "mechanical-operand-state-localization-060"
+    ],
+    "experiments/mechanical_r2_operand_state_probe.py": [
+      "mechanical-operand-state-localization-060"
+    ],
+    "research/evidence/mechanical-interface-probe-058/hosted-probe02/generated-coupons/posed-panel.step.gz": [
+      "mechanical-interface-probe-058"
+    ],
+    "research/evidence/mechanical-interface-probe-058/hosted-probe02/generated-coupons/range-acquisition.json": [
+      "mechanical-interface-probe-058"
+    ],
+    "research/evidence/mechanical-interface-probe-058/hosted-probe02/generated-coupons/range-acquisition.py": [
+      "mechanical-interface-probe-058"
+    ],
+    "research/evidence/mechanical-interface-probe-058/hosted-probe02/output-preservation.json": [
+      "mechanical-interface-probe-058"
+    ],
+    "configs/dispatch/native-state060-attempt01-policy.json": [
+      "mechanical-operand-state-localization-060"
+    ],
+    "research/evidence/mechanical-interface-probe-058/hosted-probe02/generated-coupons/range-acquisition-hardened.py": [
+      "mechanical-interface-probe-058"
+    ],
+    "research/evidence/mechanical-interface-probe-058/hosted-probe02/generated-coupons/range-acquisition-hardened.json": [
+      "mechanical-interface-probe-058"
     ]
   }
 }
