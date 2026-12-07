@@ -1,0 +1,31 @@
+{
+  "scope": "Actual software driver GREEN and missing static route RED; no browser or new native execution",
+  "run": 47811896053,
+  "source": "d942c81a1a77f2a561b0f3626dc008e09cbcc10f",
+  "tested_merge": "81808268840f1af3b7580d45f066b92cabedd039",
+  "artifact": 16054993775,
+  "bytes": 13524,
+  "sha256": "85aa08a16e2f8efca2a411d90213ab31ad854cdf4d03f4dbd8e763911f023732",
+  "driver_tests": {
+    "count": 9,
+    "passed": 9,
+    "failed": 0,
+    "sha256": "a3e5dc2b1627fba460e3aab857c37881815c846be8c8f7a3bd642da58df38113"
+  },
+  "route_tests": {
+    "count": 66,
+    "expected_failures": 7,
+    "failure_names": [
+      "FAIL: test_new_refs_bind_specific_runner_images_and_old_refs_are_ineligible (test_mechanical_r2_dispatch.HostedDispatch.test_new_refs_bind_specific_runner_images_and_old_refs_are_ineligible)",
+      "FAIL: test_replay_dispatch_keeps_three_phases_and_short_alias_around_execution (test_mechanical_r2_dispatch.HostedDispatch.test_replay_dispatch_keeps_three_phases_and_short_alias_around_execution)",
+      "FAIL: test_replay_hydration_only_hashes_current_explicit_static_closure (test_mechanical_r2_dispatch.HostedDispatch.test_replay_hydration_only_hashes_current_explicit_static_closure)",
+      "FAIL: test_replay_manifest_rejects_unsafe_paths_conflicting_hashes_and_incomplete_batch (test_mechanical_r2_dispatch.HostedDispatch.test_replay_manifest_rejects_unsafe_paths_conflicting_hashes_and_incomplete_batch)",
+      "FAIL: test_replay_mode_binds_exact_first_creation_push_and_workflow_selector (test_mechanical_r2_dispatch.HostedDispatch.test_replay_mode_binds_exact_first_creation_push_and_workflow_selector)",
+      "FAIL: test_replay_mode_is_a_browser_mode_with_the_existing_chromium_pin (test_mechanical_r2_dispatch.HostedDispatch.test_replay_mode_is_a_browser_mode_with_the_existing_chromium_pin)",
+      "FAIL: test_replay_policy_and_execution_keep_existing_limits_and_shared_state (test_mechanical_r2_dispatch.HostedDispatch.test_replay_policy_and_execution_keep_existing_limits_and_shared_state)"
+    ],
+    "sha256": "0a5e27f0d50705b8de6d6c684cbe9084218988ed6769725ae1c9607e8167c167"
+  },
+  "result": "Only new mode/selector/image table, static manifest, current-head hydration, alias capture routing and missing policy failed. Existing native paths remain unchanged.",
+  "next": "Review and fully validate narrow static route before source freeze and sole capture request"
+}
