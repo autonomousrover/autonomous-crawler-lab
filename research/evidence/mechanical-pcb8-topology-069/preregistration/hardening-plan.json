@@ -1,0 +1,21 @@
+{
+  "test_sha256": "d027decf4a1b866653a81ea166f43f24065f2b26767bd5a42954b7882635ff8e",
+  "base_sha256": "49f6221522fc7e21f325e576cc9557bc196ecc5254411d96d48f441dd8f19e87",
+  "count": 30,
+  "baseline": ".tools/pcb8-069-hardening-baseline",
+  "frozen_main_sha256": "01ffb755c83b4f306cbcc95a7b1d59e1e982e3d75b2f2e9190628e57ff094568",
+  "frozen_helper_sha256": "b551ebe8594d8b37db0812620ced54afb79380782d1592b64749cf4c6ac97dbb",
+  "expected_red": [
+    "existing explicit orientation drift case",
+    "equal failed endpoint readback",
+    "parent owner/count/census fails before classification",
+    "historical interpretation promoted before late failures",
+    "unverified native namespace/helper spec"
+  ],
+  "execution": "none; Python 3.11 AST and diff only",
+  "fixture_attestations": [
+    "Synthetic endpoint samples set observation_stable=True unless explicitly testing failure.",
+    "Positive synthetic owner resolver returns literal True."
+  ],
+  "fixture_revision": 2
+}

@@ -1,5 +1,6 @@
 """Pure synthetic contracts. No fixture measures OCP geometry."""
 from copy import deepcopy
+from importlib.machinery import ModuleSpec
 from math import dist
 import gzip
 import hashlib
@@ -29,7 +30,7 @@ def body_state(name):
         "root_type": "TopAbs_COMPOUND",
         "placement": {"shape_type": "TopAbs_COMPOUND", "orientation": "TopAbs_Orientation.TopAbs_FORWARD",
                       "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]},
-        "free": True, "valid": True, "closed": True, "solid_count": 1,
+        "free": True, "valid": True, "closed": True, "solid_count": 1, "observation_stable": True,
         "shells_closed": [True],
         "shape_counts": {"TopAbs_COMPOUND": 1, "TopAbs_SOLID": 1,
                          "TopAbs_SHELL": 1, "TopAbs_FACE": 10 if clip else 8,
@@ -147,7 +148,8 @@ class CapSetContract(unittest.TestCase):
         self.adapter = Mock()
         self.adapter.cut_faces.return_value = result()
         self.adapter.common_faces.return_value = result()
-        self.adapter.snapshot.side_effect = lambda h: ({"synthetic": "stable"}, b"synthetic state")
+        self.adapter.snapshot.side_effect = lambda h: (
+            {"synthetic": "stable", "observation_stable": True}, b"synthetic state")
         self.keep = Mock()
 
     def sets(self, label):
@@ -260,9 +262,25 @@ class CapSetContract(unittest.TestCase):
     def test_restored_endpoint_mutation_denies_even_with_empty_results(self):
         self.adapter.snapshot.side_effect = None
         self.adapter.snapshot.side_effect = (
-            lambda h: ({"synthetic": "state"}, str(self.adapter.cut_faces.call_count).encode()))
+            lambda h: ({"synthetic": "state", "observation_stable": True},
+                       str(self.adapter.cut_faces.call_count).encode()))
         self.assertFalse(self.observe()["sets_equal_and_disjoint"])
         self.assertGreater(self.keep.call_count, 0)
+
+    def test_equal_failed_snapshots_are_retained_before_rejecting_native_queries(self):
+        for defect in ({"observation_stable": False}, {"error": "synthetic getter failure"}):
+            with self.subTest(defect=defect):
+                self.keep.reset_mock()
+                self.adapter.cut_faces.reset_mock()
+                bad = {"observation_stable": True, **defect}
+                raw = b"synthetic retained failed snapshot"
+                self.adapter.snapshot.side_effect = lambda _handle: (bad, raw)
+                self.assertFalse(self.observe()["sets_equal_and_disjoint"])
+                self.adapter.cut_faces.assert_not_called()
+                self.adapter.common_faces.assert_not_called()
+                self.assertTrue(any(
+                    endpoint == {"state": bad, "brep": raw}
+                    for call_ in self.keep.call_args_list for endpoint in call_.args[0]["before"]))
 
     def test_short_leaf_cannot_loosen_fixed_cap_area_tolerance(self):
         sets = self.sets("actual")
@@ -401,6 +419,7 @@ class CollectorContract(unittest.TestCase):
         self.records = {name: {"brep": name.encode(), "archived_state": body_state(name)}
                         for name in (CLIP, ORACLE)}
         self.native = Mock()
+        self.native.owns_occurrence.return_value = True
         self.native.decode.side_effect = lambda raw: raw.decode()
         self.native.snapshot.side_effect = lambda name: (body_state(name), name.encode())
         self.native.census.side_effect = lambda name: {
@@ -454,7 +473,7 @@ class CollectorContract(unittest.TestCase):
             for ticket in geometry["tickets"].values():
                 if handle == ticket["handle"]:
                     return deepcopy(ticket["state"]), ticket["brep"]
-            return {"synthetic_face": True}, b"synthetic stable face state"
+            return {"synthetic_face": True, "observation_stable": True}, b"synthetic stable face state"
 
         def build(clip, oracle, profile, intervals, *, emit):
             self.assertEqual((clip, oracle, profile, intervals), (CLIP, ORACLE, PROFILE, INTERVALS))
@@ -556,6 +575,8 @@ class CollectorContract(unittest.TestCase):
                 guard.side_effect = None
 
     def test_classification_sees_durable_both_parent_censuses_before_it_raises(self):
+        self.successful_geometry()
+
         def classify(censuses):
             self.assertEqual(set(censuses), {CLIP, ORACLE})
             for name in (CLIP, ORACLE):
@@ -588,6 +609,64 @@ class CollectorContract(unittest.TestCase):
         self.assertTrue(callable(kwargs["emit"]))
         self.assertTrue((self.out / f"{CLIP}-census.json.gz").is_file())
 
+    def test_bad_parent_count_owner_or_census_stops_before_classification(self):
+        for defect in ("count", "null-owner", "object-owner", "census-error", "unstable-census"):
+            with self.subTest(defect=defect):
+                self.out = self.out.with_name(defect)
+                self.native.owns_occurrence.return_value = True
+
+                def mutate(g, p, _controls):
+                    if defect in ("null-owner", "object-owner"):
+                        self.native.owns_occurrence.return_value = None if defect == "null-owner" else Mock()
+                    elif defect != "count":
+                        endpoint = {"state": {"observation_stable": defect != "unstable-census"},
+                                    "brep": b"synthetic failed census endpoint"}
+                        if defect == "census-error":
+                            endpoint["state"]["error"] = "synthetic native census error"
+                            p[CLIP]["errors"] = ["synthetic native census error"]
+                        p[CLIP].update(before=endpoint, after=deepcopy(endpoint))
+
+                geometry = self.successful_geometry(mutate)
+                archived = self.records[CLIP]["archived_state"]
+                counts = dict(archived["shape_counts"])
+                if defect == "count":
+                    # Both readback states match, but their count disagrees with the unchanged census.
+                    counts["TopAbs_FACE"] += 1
+                    geometry["tickets"]["P"]["state"]["shape_counts"] = counts
+                with (patch.dict(archived, {"shape_counts": counts}),
+                      patch.object(subject, "classify_censuses", wraps=subject.classify_censuses) as classify):
+                    self.assertEqual(subject.run(self.out), 1)
+                    classify.assert_not_called()
+                self.native.build_leaves.assert_not_called()
+                terminal = self.terminal()
+                self.assertEqual(terminal["historical_interpretation"], "inconclusive")
+                self.assertFalse(terminal["continuity_qualified"])
+                persisted = json.loads(gzip.decompress(
+                    (self.out / f"{CLIP}-census.json.gz").read_bytes()))
+                self.assertEqual(persisted["name"], CLIP)
+                if "before" in persisted:
+                    endpoint_raw = persisted["before"]["brep"]
+                    self.assertEqual((self.out / endpoint_raw["path"]).read_bytes(),
+                                     b"synthetic failed census endpoint")
+
+    def test_late_leaf_and_control_failures_do_not_publish_historical_interpretation(self):
+        for defect in ("leaf-after-emit", "missing-control"):
+            with self.subTest(defect=defect):
+                self.out = self.out.with_name(defect)
+                geometry = self.successful_geometry()
+                if defect == "leaf-after-emit":
+                    def fail(_clip, _oracle, _profile, _intervals, *, emit):
+                        emit(geometry["body_events"][0])
+                        raise ValueError("synthetic late leaf failure")
+                    self.native.build_leaves.side_effect = fail
+                else:
+                    self.native.build_face_controls.return_value.pop("negative_overlap")
+                self.assertEqual(subject.run(self.out), 1)
+                terminal = self.terminal()
+                self.assertTrue(terminal["body_operations"])
+                self.assertEqual(terminal["historical_interpretation"], "inconclusive")
+                self.assertFalse(terminal["continuity_qualified"])
+
     def test_existing_destination_is_create_only_before_verification(self):
         self.out.mkdir()
         prior = self.out / "prior"
@@ -596,6 +675,30 @@ class CollectorContract(unittest.TestCase):
             subject.run(self.out)
         self.inputs.assert_not_called()
         self.assertEqual(prior.read_bytes(), b"untouched")
+
+
+class NativeImportContract(unittest.TestCase):
+    def test_helper_resolution_rejects_wrong_namespace_or_spec_before_execution(self):
+        expected = subject.ROOT / "experiments"
+        helper = expected / (subject.MODULE.rsplit(".", 1)[-1] + ".py")
+        for defect in ("namespace-path", "namespace-initializer", "helper-origin"):
+            with self.subTest(defect=defect), TemporaryDirectory() as directory:
+                foreign = Path(directory)
+                namespace = ModuleSpec("experiments", loader=None, is_package=True)
+                namespace.submodule_search_locations = [str(expected)]
+                if defect == "namespace-path":
+                    namespace.submodule_search_locations.append(str(foreign))
+                if defect == "namespace-initializer":
+                    namespace.origin = str(foreign / "__init__.py")
+                spec = ModuleSpec(subject.MODULE, loader=Mock(),
+                                  origin=str(foreign / helper.name if defect == "helper-origin" else helper))
+                with (patch.object(subject, "find_spec", side_effect={
+                    "experiments": namespace, subject.MODULE: spec,
+                }.__getitem__, create=True), patch.object(subject, "import_module") as execute):
+                    with self.assertRaises(ValueError):
+                        subject.load_native()
+                    execute.assert_not_called()
+                    spec.loader.exec_module.assert_not_called()
 
 
 class RetentionContract(unittest.TestCase):
