@@ -638,7 +638,7 @@ print(Path(os.environ["IDENTITY"]).read_text())
                 def guarded_phase(_policy, phase, command, _job_id, _summary):
                     phases.append(phase)
                     if phase != "execution":
-                        self.assertEqual(len(command), 6)
+                        self.assertEqual(len(command), 7)
                         return
                     alias_parent = Path(command[-1])
                     self.assertTrue(alias_parent.is_dir(), "Execution requires a live outer alias parent")
