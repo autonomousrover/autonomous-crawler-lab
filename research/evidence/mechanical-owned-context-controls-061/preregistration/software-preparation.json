@@ -1,0 +1,49 @@
+{
+  "scope": "Test-first software preparation only; native061 remains unexecuted",
+  "prepared_at": "2026-12-07T09:07:50.097575+00:00",
+  "receipts": [
+    {
+      "name": "helper-red",
+      "run_id": 47784960574,
+      "source_commit": "6ead5e4b931da8cc2d94df168937a5edf2541977",
+      "tested_merge": "c2bb765ecf6f373a5a371fb5023a488115db413a",
+      "artifact_id": 16043693151,
+      "path": "research/evidence/mechanical-owned-context-controls-061/preregistration/helper-red-provider.zip",
+      "bytes": 9169,
+      "sha256": "f680f302249e0b5bed2f73e0d1691317715c1363a08c38db90f399dfe3fd8298"
+    },
+    {
+      "name": "helper-first",
+      "run_id": 47785735014,
+      "source_commit": "fd0a4ee76ed84101b18ce01a4a0b68b669d1bd93",
+      "tested_merge": "eb467853d168a9eb5af9fcf2d3fd705c0832e118",
+      "artifact_id": 16045150218,
+      "path": "research/evidence/mechanical-owned-context-controls-061/preregistration/helper-first-provider.zip",
+      "bytes": 9364,
+      "sha256": "fe3e51be233457727219076008251754b6ba4086f981335d10573c43a67c25a3"
+    },
+    {
+      "name": "mode-red",
+      "run_id": 47786297800,
+      "source_commit": "ad11902ce57dc22360eb3f90926a8e8d2818bdba",
+      "tested_merge": "a2024c3aca1cc07e3bd641d68a42f48b1c4d94b3",
+      "artifact_id": 16043997845,
+      "path": "research/evidence/mechanical-owned-context-controls-061/preregistration/mode-red-provider.zip",
+      "bytes": 11430,
+      "sha256": "f1aaac38fe9ebce262c3c2b70b3ce9fdc46a469a602c323184d0a43bc22401b5"
+    }
+  ],
+  "observations": {
+    "helper_red": "7 wrapper tests passed; intended absent owned-controls import failed",
+    "helper_first": "7 of8 helper tests passed; one fixture globally returned zero while expecting unaffected positive2e-6",
+    "fixture_correction": "Only direct-disjoint query is deliberately corrupted now; all other cases call original fixture. Production code and numerical assertions unchanged.",
+    "mode_red": "7 wrapper,8 owned-controls,6 state,8 controls tests passed;44 dispatcher tests ran with exactly7 expected missing061route failures and37passes"
+  },
+  "source_review": {
+    "helper_sha256": "e9c887da293d8a2c10eb2f352e1a3eb4adb73f6de4b6cc3e33b57909e68bae24",
+    "owned_test_sha256": "2ed417c118768b905221746f7cbfdb94e55abe3df4073ac7d55d47f57ce64160",
+    "dispatch_test_sha256": "78e6147884d998018b72caaee4b4d4bdf61e6040b186c289a84ffb5fe2635d1d",
+    "result": "Independent source/method review passed after keeping cast result and native parents alive, eliminating dead helper/branch, and matching seven watched inputs. Full hosted GREEN and actual native observations remain pending."
+  },
+  "excluded": "No STEP/component fit/manufacturing/load/physical acceptance. No normalization, warm-up, manual Free setter, copy or changed numeric/immutability gate."
+}

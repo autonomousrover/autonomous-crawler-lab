@@ -43,6 +43,9 @@ STATE_INPUTS = (
     "experiments/mechanical_r2_boolean.py",
     "configs/mechanical-r2/cad-requirements-lock.txt",
 )
+OWNED_MODE = "native-owned061-attempt01"
+OWNED_MODULE = "experiments.mechanical_r2_owned_controls"
+OWNED_INPUTS = (*STATE_INPUTS, "experiments/mechanical_r2_owned_controls.py")
 
 
 class HostedDispatch(unittest.TestCase):
@@ -70,7 +73,8 @@ class HostedDispatch(unittest.TestCase):
         self.assertEqual(dispatch.RUNNER_IMAGES, {"interface057-probe02": "ubuntu-24.04",
                                                  "capture056-attempt06": "ubuntu-22.04",
                                                  CONTROLS_MODE: "ubuntu-24.04",
-                                                 STATE_MODE: "ubuntu-24.04"})
+                                                 STATE_MODE: "ubuntu-24.04",
+                                                 OWNED_MODE: "ubuntu-24.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
         self.assertIn("configs/dispatch/capture056-attempt06-request.json", workflow)
@@ -104,6 +108,9 @@ class HostedDispatch(unittest.TestCase):
 
     def test_state_mode_binds_exact_first_creation_push_and_workflow_selector(self):
         self.assert_mode_first_push_and_selector(STATE_MODE, 3)
+
+    def test_owned_mode_binds_exact_first_creation_push_and_workflow_selector(self):
+        self.assert_mode_first_push_and_selector(OWNED_MODE, 4)
 
     def assert_mode_first_push_and_selector(self, mode, index):
         self.assertIn(mode, dispatch.MODES, "Missing hosted native mode")
@@ -224,6 +231,9 @@ class HostedDispatch(unittest.TestCase):
     def test_state_inputs_materialize_and_hash_only_current_source(self):
         self.assert_current_native_inputs(STATE_MODE, STATE_INPUTS)
 
+    def test_owned_inputs_materialize_and_hash_only_current_source(self):
+        self.assert_current_native_inputs(OWNED_MODE, OWNED_INPUTS)
+
     def assert_current_native_inputs(self, mode, inputs):
         self.assertIn(mode, dispatch.MODES, "Missing current-source hydration mode")
         with tempfile.TemporaryDirectory() as directory:
@@ -250,7 +260,7 @@ class HostedDispatch(unittest.TestCase):
                              {"/experiments/", "/configs/mechanical-r2/cad-requirements-lock.txt",
                               *dispatch.BASE_PATHS})
             commanded.assert_not_called()
-            if mode == STATE_MODE:
+            if mode in (STATE_MODE, OWNED_MODE):
                 blobs.assert_not_called()
             for call in blobs.call_args_list:
                 revision, paths = call.args
@@ -268,6 +278,9 @@ class HostedDispatch(unittest.TestCase):
 
     def test_state_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
         self.assert_native_dispatch(STATE_MODE, "run-state-native")
+
+    def test_owned_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
+        self.assert_native_dispatch(OWNED_MODE, "run-owned-native")
 
     def assert_native_dispatch(self, mode, action):
         self.assertIn(mode, dispatch.MODES, "Missing native execution mode")
@@ -292,7 +305,7 @@ class HostedDispatch(unittest.TestCase):
                 observed.append((phase, command[3:]))
                 if phase == "execution":
                     output.mkdir()
-                    if mode == STATE_MODE:
+                    if mode in (STATE_MODE, OWNED_MODE):
                         (output / "over-budget.json").write_bytes(
                             b" " * (dispatch.DIAGNOSTIC_FILE_BYTES + 1))
                     (output / "manifest.json").write_text(
@@ -323,7 +336,7 @@ class HostedDispatch(unittest.TestCase):
             self.assertEqual(index["files"][0]["summary_path"], "diagnostics/manifest.json")
             self.assertEqual((evidence / "summary/diagnostics/manifest.json").read_bytes(),
                              (output / "manifest.json").read_bytes())
-            if mode == STATE_MODE:
+            if mode in (STATE_MODE, OWNED_MODE):
                 self.assertFalse((evidence / "summary/diagnostics/over-budget.json").exists())
                 self.assertEqual(index["diagnostics"]["omissions"],
                                  [{"path": "over-budget.json", "reason": "file-limit"}])
@@ -364,6 +377,39 @@ class HostedDispatch(unittest.TestCase):
             self.assertEqual(policy.read_bytes(),
                              (dispatch.CONFIG / f"{existing}-policy.json").read_bytes())
         self.assertEqual(dispatch.check_policy(policy)["max_concurrent_jobs"], 1)
+
+    def test_owned_policy_is_byte_identical_to_existing_native_policy(self):
+        policy = dispatch.CONFIG / f"{OWNED_MODE}-policy.json"
+        self.assertTrue(policy.is_file(), "Missing stage 061 policy")
+        self.assertEqual(hashlib.sha256(policy.read_bytes()).hexdigest(),
+                         "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
+        self.assertEqual(policy.read_bytes(),
+                         (dispatch.CONFIG / f"{STATE_MODE}-policy.json").read_bytes())
+
+    def test_owned_execution_keeps_default_shared_dispatch_and_create_only_receipts(self):
+        policy = dispatch.CONFIG / f"{OWNED_MODE}-policy.json"
+        self.assertTrue(policy.is_file(), "Missing stage 061 policy")
+        cli = [sys.executable, "-B", str(dispatch.VENDOR / "scripts/job_dispatch.py")]
+        args = ["--workspace", str(dispatch.ROOT), "--policy", str(policy)]
+        job = f"{OWNED_MODE}-20-execution"
+        command = ["fixed-native-command"]
+        with tempfile.TemporaryDirectory() as directory:
+            summary = Path(directory)
+
+            def invoke(argv, stdout):
+                stdout.write(b'{"status":"succeeded"}')
+                return subprocess.CompletedProcess(argv, 0)
+
+            with patch.object(dispatch.subprocess, "run", side_effect=invoke) as child:
+                dispatch.dispatch(policy, "execution", command, job, summary)
+                self.assertEqual([call.args[0] for call in child.call_args_list],
+                                 [[*cli, "check", *args],
+                                  [*cli, "run", *args, "--job-id", job, "--", *command]])
+                original = (summary / "execution-status.json").read_bytes()
+                with self.assertRaises(FileExistsError):
+                    dispatch.dispatch(policy, "execution", command, job, summary)
+                self.assertEqual(child.call_count, 2)
+                self.assertEqual((summary / "execution-status.json").read_bytes(), original)
 
     def test_native_cache_miss_reaches_admitted_install_without_a_setup_download(self):
         mode = dispatch.MODES[0]
@@ -725,6 +771,10 @@ print(Path(os.environ["IDENTITY"]).read_text())
     def test_native_state_module_uses_verified_venv_and_scoped_loader(self):
         self.assertEqual(getattr(dispatch, "STATE_MODULE", None), STATE_MODULE)
         self.assert_native_module_uses_verified_loader(STATE_MODULE)
+
+    def test_native_owned_module_uses_verified_venv_and_scoped_loader(self):
+        self.assertEqual(getattr(dispatch, "OWNED_MODULE", None), OWNED_MODULE)
+        self.assert_native_module_uses_verified_loader(OWNED_MODULE)
 
     def assert_native_module_uses_verified_loader(self, module):
         with tempfile.TemporaryDirectory() as directory:
