@@ -1,0 +1,174 @@
+{
+  "stage": "mechanical-source-interface-062",
+  "title": "Recorded source interfaces",
+  "status": "Diagnostic collected · persistent Common invalid",
+  "native_run": 47793662979,
+  "native_job": 146541917370,
+  "native_source_parent": "9d8748563024163bcbe8c87eec4975cddc0b9cc8",
+  "native_request_marker": "1c4ca68129f589d700a11d77c303585fb435838b",
+  "eligible_final_verdict": false,
+  "units": "Accepted Common volumes remain null. Pair threshold 1e-6 mm³; analytic volume tolerance 1e-9 mm³.",
+  "observation_boundary": "Source-only diagnostic. Neither pair supports a numerical overlap or physical fit conclusion.",
+  "rows": [
+    {
+      "unit": "Analytic prerequisite",
+      "state": "Four passed",
+      "finding": "The four owned controls passed the original numeric and operand-state checks."
+    },
+    {
+      "unit": "Source reference",
+      "state": "Raw compatibility passed",
+      "finding": "Valid empty Compound, dimension −1. Operands stable. Separation or contact was uncertified; accepted volume is null."
+    },
+    {
+      "unit": "Persistent jacket",
+      "state": "Invalid raw Common",
+      "finding": "Dimension 3 with one Compound, solid and shell; two faces and wires; eight edges and sixteen vertices."
+    },
+    {
+      "unit": "Persistent operand state",
+      "state": "Stable",
+      "finding": "Source operands retained their exact state. Tack Free stayed true. Accepted volume is null; numerical conclusion ineligible."
+    },
+    {
+      "unit": "Native status access",
+      "state": "Cause unresolved",
+      "finding": "Status-list conversion raised TypeErrors and the root returned no result object. No native cause code or failing face was identified."
+    }
+  ],
+  "raw_sources": [
+    {
+      "label": "manifest.json",
+      "href": "../attempt01/manifest.json",
+      "sha256": "0bcb7d06d2cc010ebe91da192c9b6cdebb85eeaf5d99645661f3de1e02cafb6b"
+    },
+    {
+      "label": "analytic-controls.json",
+      "href": "../attempt01/analytic-controls.json",
+      "sha256": "874c26ecd2aeb889e778512f04b08274e91f60bdaf658e94a5e474f79eecef41"
+    },
+    {
+      "label": "recorded-own-jacket-control.json",
+      "href": "../attempt01/recorded-own-jacket-control.json",
+      "sha256": "ba22727f8b1fcf47528853bd27498944c0291bff723ea6ec6fa5f18402a08e69"
+    },
+    {
+      "label": "persistent-jacket.json",
+      "href": "../attempt01/persistent-jacket.json",
+      "sha256": "d29b61b10abfa3da4301e74529bdfc27db7d4a41a28fe70abd3bd9c15872e1b9"
+    },
+    {
+      "label": "findings-summary.json",
+      "href": "../attempt01/findings-summary.json",
+      "sha256": "3e6d27b84584c11f021705cc85e06a0f6b1009bd625749a4f99a1434f4ea4603"
+    },
+    {
+      "label": "native-analysis.json",
+      "href": "../attempt01/native-analysis.json",
+      "sha256": "e17d138e99f68fea25d6ac7b7367077cdc538564588abc5bcea970b5c1d30155"
+    },
+    {
+      "label": "hosted-provenance.json",
+      "href": "../attempt01/hosted-provenance.json",
+      "sha256": "c7c7a8074d5e319a0f25dc25f32ca0aaf58e26684ccd858c0921d1dd4ade9e40"
+    },
+    {
+      "label": "current-source-inputs.json",
+      "href": "../attempt01/current-source-inputs.json",
+      "sha256": "c523cffee6a87b501cf3ffad127bf4fb5839e2d3b6db0f50ca23e4fc143b60d9"
+    },
+    {
+      "label": "input-verification.json",
+      "href": "../attempt01/input-verification.json",
+      "sha256": "b4b56eae6d9b152dba1ceb1a7b7776845e087f97bedeef8e570f4b746cb6b9dc"
+    }
+  ],
+  "cases": [
+    {
+      "unit": "recorded-own-jacket-control",
+      "status": "raw-control-passed",
+      "source_argument_order": [
+        [
+          "harness/cut-023",
+          6
+        ],
+        [
+          "tack/cut-023-2",
+          0
+        ]
+      ],
+      "source_owners_verified": true,
+      "operands_unchanged": true,
+      "root_free_before": [
+        false,
+        false
+      ],
+      "root_free_after": [
+        false,
+        false
+      ],
+      "raw_valid": true,
+      "raw_dimension": -1,
+      "raw_shape_counts": {
+        "TopAbs_COMPOUND": 1
+      },
+      "query_gross_mm3": null,
+      "query_errors": [
+        "Unbounded volume or empty result without certified separation/contact"
+      ],
+      "numerical_conclusion_eligible": false
+    },
+    {
+      "unit": "persistent-jacket",
+      "status": "source-diagnostic-completed",
+      "source_argument_order": [
+        [
+          "harness/cut-118",
+          3
+        ],
+        [
+          "tack/cut-118-2",
+          0
+        ]
+      ],
+      "source_owners_verified": true,
+      "operands_unchanged": true,
+      "root_free_before": [
+        false,
+        true
+      ],
+      "root_free_after": [
+        false,
+        true
+      ],
+      "raw_valid": false,
+      "raw_dimension": 3,
+      "raw_shape_counts": {
+        "TopAbs_COMPOUND": 1,
+        "TopAbs_SOLID": 1,
+        "TopAbs_SHELL": 1,
+        "TopAbs_FACE": 2,
+        "TopAbs_WIRE": 2,
+        "TopAbs_EDGE": 8,
+        "TopAbs_VERTEX": 16
+      },
+      "query_gross_mm3": null,
+      "query_errors": [
+        "ValueError: Invalid raw OCCT Common"
+      ],
+      "numerical_conclusion_eligible": false
+    }
+  ],
+  "status_access_limit": "OCP failed to convert native status lists and returned no result object for compound roots; these errors are not native status codes. Aggregate validity Boolean observations remain available. No failing face or invalidity cause identified.",
+  "runtime": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0",
+    "verified_package_pins": 58,
+    "current_source_hashes": 8,
+    "frozen_input_hashes": 30,
+    "dispatcher_execution_seconds": 5.727312803268433,
+    "terminal_group_rss_bytes": 522891264,
+    "peak_rss_recorded": false
+  }
+}

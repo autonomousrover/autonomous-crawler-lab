@@ -49,6 +49,16 @@ OWNED_INPUTS = (*STATE_INPUTS, "experiments/mechanical_r2_owned_controls.py")
 SOURCE_MODE = "native-source062-attempt01"
 SOURCE_MODULE = "experiments.mechanical_r2_source_probe"
 SOURCE_INPUTS = (*OWNED_INPUTS, "experiments/mechanical_r2_source_probe.py")
+PAIR_LOCAL_MODE = "native-pair-local063-attempt01"
+PAIR_LOCAL_MODULE = "experiments.mechanical_r2_pair_local_probe"
+PAIR_LOCAL_INPUTS = (*SOURCE_INPUTS, "experiments/mechanical_r2_pair_local_probe.py")
+ARCHIVED_GLOBAL_DIRECTORY = "research/evidence/mechanical-source-interface-062/attempt01"
+ARCHIVED_GLOBAL_HASHES = {
+    f"{ARCHIVED_GLOBAL_DIRECTORY}/persistent-jacket.json":
+        "d29b61b10abfa3da4301e74529bdfc27db7d4a41a28fe70abd3bd9c15872e1b9",
+    f"{ARCHIVED_GLOBAL_DIRECTORY}/manifest.json":
+        "0bcb7d06d2cc010ebe91da192c9b6cdebb85eeaf5d99645661f3de1e02cafb6b",
+}
 
 
 class HostedDispatch(unittest.TestCase):
@@ -78,7 +88,8 @@ class HostedDispatch(unittest.TestCase):
                                                  CONTROLS_MODE: "ubuntu-24.04",
                                                  STATE_MODE: "ubuntu-24.04",
                                                  OWNED_MODE: "ubuntu-24.04",
-                                                 SOURCE_MODE: "ubuntu-24.04"})
+                                                 SOURCE_MODE: "ubuntu-24.04",
+                                                 PAIR_LOCAL_MODE: "ubuntu-24.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt06' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
         self.assertIn("configs/dispatch/capture056-attempt06-request.json", workflow)
@@ -118,6 +129,9 @@ class HostedDispatch(unittest.TestCase):
 
     def test_source_mode_binds_exact_first_creation_push_and_workflow_selector(self):
         self.assert_mode_first_push_and_selector(SOURCE_MODE, 5)
+
+    def test_pair_local_mode_binds_exact_first_creation_push_and_workflow_selector(self):
+        self.assert_mode_first_push_and_selector(PAIR_LOCAL_MODE, 6)
 
     def assert_mode_first_push_and_selector(self, mode, index):
         self.assertIn(mode, dispatch.MODES, "Missing hosted native mode")
@@ -233,7 +247,20 @@ class HostedDispatch(unittest.TestCase):
             self.assertEqual(json.loads((summary / "input-verification.json").read_text()), verified)
 
     def test_source_hydration_preserves_frozen_receipt_and_hashes_current_inputs(self):
-        self.assertIn(SOURCE_MODE, dispatch.MODES, "Missing source-only native route")
+        self.assert_frozen_and_current_hydration(SOURCE_MODE, SOURCE_INPUTS)
+
+    def test_pair_local_hydration_binds_only_current_frozen_and_archived_inputs(self):
+        self.assert_frozen_and_current_hydration(PAIR_LOCAL_MODE, PAIR_LOCAL_INPUTS,
+                                                ARCHIVED_GLOBAL_HASHES)
+
+    def test_pair_local_hydration_rejects_modified_archived_global_result(self):
+        self.assert_frozen_and_current_hydration(PAIR_LOCAL_MODE, PAIR_LOCAL_INPUTS,
+                                                ARCHIVED_GLOBAL_HASHES, tamper_archive=True)
+
+    def assert_frozen_and_current_hydration(self, mode, inputs, archived=None,
+                                            *, tamper_archive=False):
+        self.assertIn(mode, dispatch.MODES, "Missing frozen-source native route")
+        archived = archived or {}
         producer_paths = [f"experiments/frozen_{i:02}.py" for i in range(22)]
         ignored = "fixtures/not-an-experiment.step"
         fixture = json.dumps({"inputs": [{"path": path}
@@ -258,11 +285,18 @@ class HostedDispatch(unittest.TestCase):
             summary = root / "summary"
             summary.mkdir()
             current = {}
-            for path in SOURCE_INPUTS:
+            for path in inputs:
                 file = root / path
                 file.parent.mkdir(parents=True, exist_ok=True)
                 file.write_text(f"current marker fixture for {path}")
                 current[path] = hashlib.sha256(file.read_bytes()).hexdigest()
+            for path, digest in archived.items():
+                data = (dispatch.ROOT / path).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(data + b" " if tamper_archive and path.endswith("persistent-jacket.json")
+                                 else data)
 
             with (patch.object(dispatch, "ROOT", root),
                   patch.object(dispatch, "PACKET_RUNTIME_SHA256", hashlib.sha256(fixture).hexdigest()),
@@ -270,11 +304,22 @@ class HostedDispatch(unittest.TestCase):
                   patch.object(dispatch, "run", side_effect=run_phase) as command,
                   patch.object(dispatch.subprocess, "check_output", return_value=fixture) as runtime,
                   patch.object(dispatch.subprocess, "run") as sparse):
-                dispatch.hydrate(SOURCE_MODE, self.head, summary)
+                if tamper_archive:
+                    with self.assertRaises(ValueError):
+                        dispatch.hydrate(mode, self.head, summary)
+                    self.assertFalse((summary / "archived-global-inputs.json").exists())
+                    return
+                dispatch.hydrate(mode, self.head, summary)
 
-            self.assertEqual([call.args for call in blobs.call_args_list],
-                             [(dispatch.PACKET, packet_paths),
-                              (dispatch.PRODUCER, [*producer_paths, freeze, supplier])])
+            fetched = [call.args for call in blobs.call_args_list]
+            self.assertEqual(fetched[:2], [(dispatch.PACKET, packet_paths),
+                                           (dispatch.PRODUCER, [*producer_paths, freeze, supplier])])
+            if archived:
+                self.assertEqual(len(fetched), 3)
+                self.assertEqual(fetched[2][0], self.head)
+                self.assertCountEqual(fetched[2][1], archived)
+            else:
+                self.assertEqual(len(fetched), 2)
             runtime.assert_called_once()
             self.assertEqual(runtime.call_args.args[0],
                              ["git", "cat-file", "blob",
@@ -286,17 +331,26 @@ class HostedDispatch(unittest.TestCase):
             self.assertEqual(sparse.call_args.kwargs["cwd"], root)
             self.assertEqual(set(sparse.call_args.kwargs["input"].splitlines()),
                              {*dispatch.BASE_PATHS, "/experiments/",
-                              "/configs/mechanical-r2/cad-requirements-lock.txt", f"/{supplier}"})
+                              "/configs/mechanical-r2/cad-requirements-lock.txt", f"/{supplier}",
+                              *(f"/{path}" for path in archived)})
             self.assertEqual([call.args for call in command.call_args_list], [
                 ("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
                  "--no-recurse-submodules", "--filter=blob:none", dispatch.ORIGIN,
                  dispatch.PRODUCER, dispatch.PACKET),
                 verify_cmd,
             ])
-            self.assertEqual(json.loads((summary / "input-verification.json").read_text()), receipt)
+            self.assertEqual((summary / "input-verification.json").read_bytes(),
+                             json.dumps(receipt).encode())
             current_receipt = json.loads((summary / "current-source-inputs.json").read_text())
-            self.assertEqual(current_receipt, dict(mode=SOURCE_MODE, head=self.head,
+            self.assertEqual(current_receipt, dict(mode=mode, head=self.head,
                                                   eligible_final_verdict=False, hashes=current))
+            archive_receipt = summary / "archived-global-inputs.json"
+            if archived:
+                self.assertEqual(json.loads(archive_receipt.read_text()),
+                                 dict(mode=mode, head=self.head, eligible_final_verdict=False,
+                                      hashes=archived))
+            else:
+                self.assertFalse(archive_receipt.exists())
 
     def test_controls_inputs_materialize_and_hash_only_current_source(self):
         self.assert_current_native_inputs(CONTROLS_MODE, CONTROLS_INPUTS)
@@ -358,6 +412,9 @@ class HostedDispatch(unittest.TestCase):
     def test_source_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
         self.assert_native_dispatch(SOURCE_MODE, "run-source-native")
 
+    def test_pair_local_dispatch_routes_native_phases_and_retains_stage_diagnostics(self):
+        self.assert_native_dispatch(PAIR_LOCAL_MODE, "run-pair-local-native")
+
     def assert_native_dispatch(self, mode, action):
         self.assertIn(mode, dispatch.MODES, "Missing native execution mode")
         ref = f"refs/heads/dispatch/mechanical-r2/{mode}"
@@ -381,7 +438,7 @@ class HostedDispatch(unittest.TestCase):
                 observed.append((phase, command[3:]))
                 if phase == "execution":
                     output.mkdir()
-                    if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE):
+                    if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE):
                         (output / "over-budget.json").write_bytes(
                             b" " * (dispatch.DIAGNOSTIC_FILE_BYTES + 1))
                     (output / "manifest.json").write_text(
@@ -412,7 +469,7 @@ class HostedDispatch(unittest.TestCase):
             self.assertEqual(index["files"][0]["summary_path"], "diagnostics/manifest.json")
             self.assertEqual((evidence / "summary/diagnostics/manifest.json").read_bytes(),
                              (output / "manifest.json").read_bytes())
-            if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE):
+            if mode in (STATE_MODE, OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE):
                 self.assertFalse((evidence / "summary/diagnostics/over-budget.json").exists())
                 self.assertEqual(index["diagnostics"]["omissions"],
                                  [{"path": "over-budget.json", "reason": "file-limit"}])
@@ -469,6 +526,14 @@ class HostedDispatch(unittest.TestCase):
                          "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
         self.assertEqual(policy.read_bytes(),
                          (dispatch.CONFIG / f"{OWNED_MODE}-policy.json").read_bytes())
+
+    def test_pair_local_policy_is_byte_identical_to_existing_native_policy(self):
+        policy = dispatch.CONFIG / f"{PAIR_LOCAL_MODE}-policy.json"
+        self.assertTrue(policy.is_file(), "Missing stage 063 policy")
+        self.assertEqual(hashlib.sha256(policy.read_bytes()).hexdigest(),
+                         "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
+        self.assertEqual(policy.read_bytes(),
+                         (dispatch.CONFIG / f"{SOURCE_MODE}-policy.json").read_bytes())
 
     def test_owned_execution_keeps_default_shared_dispatch_and_create_only_receipts(self):
         policy = dispatch.CONFIG / f"{OWNED_MODE}-policy.json"
@@ -863,6 +928,10 @@ print(Path(os.environ["IDENTITY"]).read_text())
     def test_native_source_module_uses_verified_venv_and_scoped_loader(self):
         self.assertEqual(getattr(dispatch, "SOURCE_MODULE", None), SOURCE_MODULE)
         self.assert_native_module_uses_verified_loader(SOURCE_MODULE)
+
+    def test_native_pair_local_module_uses_verified_venv_and_scoped_loader(self):
+        self.assertEqual(getattr(dispatch, "PAIR_LOCAL_MODULE", None), PAIR_LOCAL_MODULE)
+        self.assert_native_module_uses_verified_loader(PAIR_LOCAL_MODULE)
 
     def assert_native_module_uses_verified_loader(self, module):
         with tempfile.TemporaryDirectory() as directory:

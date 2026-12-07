@@ -1,0 +1,90 @@
+{
+  "scope": "Source-only raw compatibility diagnostic; not fit or certified overlap",
+  "run": 47793662979,
+  "marker": "1c4ca68129f589d700a11d77c303585fb435838b",
+  "source_parent": "9d8748563024163bcbe8c87eec4975cddc0b9cc8",
+  "started_at": "2026-12-07T09:49:01.417427+00:00",
+  "finished_at": "2026-12-07T09:49:06.450799+00:00",
+  "current_hash_count": 8,
+  "fresh_frozen_hash_count": 30,
+  "analytic_controls": "All four owned controls passed original thresholds; full raw report retained despite its omission from bounded summary",
+  "cases": [
+    {
+      "unit": "recorded-own-jacket-control",
+      "status": "raw-control-passed",
+      "source_argument_order": [
+        [
+          "harness/cut-023",
+          6
+        ],
+        [
+          "tack/cut-023-2",
+          0
+        ]
+      ],
+      "source_owners_verified": true,
+      "operands_unchanged": true,
+      "root_free_before": [
+        false,
+        false
+      ],
+      "root_free_after": [
+        false,
+        false
+      ],
+      "raw_valid": true,
+      "raw_dimension": -1,
+      "raw_shape_counts": {
+        "TopAbs_COMPOUND": 1
+      },
+      "query_gross_mm3": null,
+      "query_errors": [
+        "Unbounded volume or empty result without certified separation/contact"
+      ],
+      "numerical_conclusion_eligible": false
+    },
+    {
+      "unit": "persistent-jacket",
+      "status": "source-diagnostic-completed",
+      "source_argument_order": [
+        [
+          "harness/cut-118",
+          3
+        ],
+        [
+          "tack/cut-118-2",
+          0
+        ]
+      ],
+      "source_owners_verified": true,
+      "operands_unchanged": true,
+      "root_free_before": [
+        false,
+        true
+      ],
+      "root_free_after": [
+        false,
+        true
+      ],
+      "raw_valid": false,
+      "raw_dimension": 3,
+      "raw_shape_counts": {
+        "TopAbs_COMPOUND": 1,
+        "TopAbs_SOLID": 1,
+        "TopAbs_SHELL": 1,
+        "TopAbs_FACE": 2,
+        "TopAbs_WIRE": 2,
+        "TopAbs_EDGE": 8,
+        "TopAbs_VERTEX": 16
+      },
+      "query_gross_mm3": null,
+      "query_errors": [
+        "ValueError: Invalid raw OCCT Common"
+      ],
+      "numerical_conclusion_eligible": false
+    }
+  ],
+  "status_access_limit": "OCP failed to convert native status lists and returned no result object for compound roots; these errors are not native status codes. Aggregate validity Boolean observations remain available. No failing face or invalidity cause identified.",
+  "eligible_final_verdict": false,
+  "next_question": "Separately preregister one verified persistent-pair rigid local translation; compare to archived global result, with no new global query, changed geometry, containment, copy substitution, threshold changes or automatic progression."
+}

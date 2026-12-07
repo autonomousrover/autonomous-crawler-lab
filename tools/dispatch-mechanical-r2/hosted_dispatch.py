@@ -28,16 +28,19 @@ CONTROLS_MODE = "native-controls059-attempt01"
 STATE_MODE = "native-state060-attempt01"
 OWNED_MODE = "native-owned061-attempt01"
 SOURCE_MODE = "native-source062-attempt01"
+PAIR_LOCAL_MODE = "native-pair-local063-attempt01"
 MODES = ("interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE, OWNED_MODE,
-         SOURCE_MODE)
+         SOURCE_MODE, PAIR_LOCAL_MODE)
 RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  CONTROLS_MODE: "ubuntu-24.04", STATE_MODE: "ubuntu-24.04",
-                 OWNED_MODE: "ubuntu-24.04", SOURCE_MODE: "ubuntu-24.04"}
+                 OWNED_MODE: "ubuntu-24.04", SOURCE_MODE: "ubuntu-24.04",
+                 PAIR_LOCAL_MODE: "ubuntu-24.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
 OWNED_MODULE = "experiments.mechanical_r2_owned_controls"
 SOURCE_MODULE = "experiments.mechanical_r2_source_probe"
+PAIR_LOCAL_MODULE = "experiments.mechanical_r2_pair_local_probe"
 CAD_LOCK = "configs/mechanical-r2/cad-requirements-lock.txt"
 CONTROLS_INPUTS = (
     "experiments/mechanical_r2_interface_probe.py",
@@ -52,8 +55,17 @@ STATE_INPUTS = (
 )
 OWNED_INPUTS = (*STATE_INPUTS, "experiments/mechanical_r2_owned_controls.py")
 SOURCE_INPUTS = (*OWNED_INPUTS, "experiments/mechanical_r2_source_probe.py")
+PAIR_LOCAL_INPUTS = (*SOURCE_INPUTS, "experiments/mechanical_r2_pair_local_probe.py")
+ARCHIVED_GLOBAL_DIR = "research/evidence/mechanical-source-interface-062/attempt01"
+ARCHIVED_GLOBAL_HASHES = {
+    f"{ARCHIVED_GLOBAL_DIR}/persistent-jacket.json":
+        "d29b61b10abfa3da4301e74529bdfc27db7d4a41a28fe70abd3bd9c15872e1b9",
+    f"{ARCHIVED_GLOBAL_DIR}/manifest.json":
+        "0bcb7d06d2cc010ebe91da192c9b6cdebb85eeaf5d99645661f3de1e02cafb6b",
+}
 CURRENT_NATIVE_INPUTS = {CONTROLS_MODE: CONTROLS_INPUTS, STATE_MODE: STATE_INPUTS,
-                         OWNED_MODE: OWNED_INPUTS, SOURCE_MODE: SOURCE_INPUTS}
+                         OWNED_MODE: OWNED_INPUTS, SOURCE_MODE: SOURCE_INPUTS,
+                         PAIR_LOCAL_MODE: PAIR_LOCAL_INPUTS}
 PRODUCER = "ec3613b07d71b56f0af1f5e352ff44840919b4ca"
 PACKET = "3c6a9e56c2b2158010849db401d04a96ad3782e5"
 PACKET_DIR = "results/mechanical-r2/056-run-01"
@@ -241,7 +253,7 @@ def fetch_blob_paths(commit, paths):
 
 
 def hydrate(mode, head, summary):
-    if mode in (MODES[0], SOURCE_MODE):
+    if mode in (MODES[0], SOURCE_MODE, PAIR_LOCAL_MODE):
         run("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
             "--no-recurse-submodules", "--filter=blob:none", ORIGIN, PRODUCER, PACKET)
         paths = [f"{PACKET_DIR}/{name}" for name in
@@ -260,6 +272,9 @@ def hydrate(mode, head, summary):
                                     "configs/solar/source-cad/P126_3D.stp"])
         sparse = (*BASE_PATHS, "/experiments/", "/configs/mechanical-r2/cad-requirements-lock.txt",
                   "/configs/solar/source-cad/P126_3D.stp")
+        if mode == PAIR_LOCAL_MODE:
+            fetch_blob_paths(head, list(ARCHIVED_GLOBAL_HASHES))
+            sparse += tuple(f"/{path}" for path in ARCHIVED_GLOBAL_HASHES)
         subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
                        input="\n".join(sparse) + "\n", text=True, cwd=ROOT, check=True)
         with (summary / "input-verification.json").open("xb") as output:
@@ -268,12 +283,22 @@ def hydrate(mode, head, summary):
         result = json.loads((summary / "input-verification.json").read_text())
         if len(result["hashes"]) != 30 or result["eligible_final_verdict"] is not False:
             raise ValueError("Expected 30 verified input blobs and diagnostic-only scope")
-        if mode == SOURCE_MODE:
+        if mode in (SOURCE_MODE, PAIR_LOCAL_MODE):
             json_write(summary / "current-source-inputs.json", {
                 "mode": mode,
                 "head": head,
                 "eligible_final_verdict": False,
-                "hashes": {path: sha(ROOT / path) for path in SOURCE_INPUTS},
+                "hashes": {path: sha(ROOT / path) for path in CURRENT_NATIVE_INPUTS[mode]},
+            })
+        if mode == PAIR_LOCAL_MODE:
+            archived = {path: sha(ROOT / path) for path in ARCHIVED_GLOBAL_HASHES}
+            if archived != ARCHIVED_GLOBAL_HASHES:
+                raise ValueError("Pinned global result hash mismatch")
+            json_write(summary / "archived-global-inputs.json", {
+                "mode": mode,
+                "head": head,
+                "eligible_final_verdict": False,
+                "hashes": archived,
             })
     elif mode in CURRENT_NATIVE_INPUTS:
         inputs = CURRENT_NATIVE_INPUTS[mode]
@@ -554,6 +579,7 @@ def main():
                 STATE_MODE: "run-state-native",
                 OWNED_MODE: "run-owned-native",
                 SOURCE_MODE: "run-source-native",
+                PAIR_LOCAL_MODE: "run-pair-local-native",
             }.get(mode, "run-native")
             execution = [*cli, action, str(tools), str(summary), str(output)]
         else:
@@ -600,6 +626,8 @@ if __name__ == "__main__":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=OWNED_MODULE)
         elif action == "run-source-native":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=SOURCE_MODULE)
+        elif action == "run-pair-local-native":
+            run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=PAIR_LOCAL_MODULE)
         elif action == "capture":
             capture(args[0], Path(args[1]), Path(args[2]), Path(args[3]))
         else:
