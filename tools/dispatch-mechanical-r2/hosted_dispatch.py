@@ -27,14 +27,17 @@ VENDOR = HERE / "vendor"
 CONTROLS_MODE = "native-controls059-attempt01"
 STATE_MODE = "native-state060-attempt01"
 OWNED_MODE = "native-owned061-attempt01"
-MODES = ("interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE, OWNED_MODE)
+SOURCE_MODE = "native-source062-attempt01"
+MODES = ("interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE, OWNED_MODE,
+         SOURCE_MODE)
 RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  CONTROLS_MODE: "ubuntu-24.04", STATE_MODE: "ubuntu-24.04",
-                 OWNED_MODE: "ubuntu-24.04"}
+                 OWNED_MODE: "ubuntu-24.04", SOURCE_MODE: "ubuntu-24.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
 OWNED_MODULE = "experiments.mechanical_r2_owned_controls"
+SOURCE_MODULE = "experiments.mechanical_r2_source_probe"
 CAD_LOCK = "configs/mechanical-r2/cad-requirements-lock.txt"
 CONTROLS_INPUTS = (
     "experiments/mechanical_r2_interface_probe.py",
@@ -48,8 +51,9 @@ STATE_INPUTS = (
     "experiments/mechanical_r2_boolean.py",
 )
 OWNED_INPUTS = (*STATE_INPUTS, "experiments/mechanical_r2_owned_controls.py")
+SOURCE_INPUTS = (*OWNED_INPUTS, "experiments/mechanical_r2_source_probe.py")
 CURRENT_NATIVE_INPUTS = {CONTROLS_MODE: CONTROLS_INPUTS, STATE_MODE: STATE_INPUTS,
-                         OWNED_MODE: OWNED_INPUTS}
+                         OWNED_MODE: OWNED_INPUTS, SOURCE_MODE: SOURCE_INPUTS}
 PRODUCER = "ec3613b07d71b56f0af1f5e352ff44840919b4ca"
 PACKET = "3c6a9e56c2b2158010849db401d04a96ad3782e5"
 PACKET_DIR = "results/mechanical-r2/056-run-01"
@@ -237,7 +241,7 @@ def fetch_blob_paths(commit, paths):
 
 
 def hydrate(mode, head, summary):
-    if mode == MODES[0]:
+    if mode in (MODES[0], SOURCE_MODE):
         run("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
             "--no-recurse-submodules", "--filter=blob:none", ORIGIN, PRODUCER, PACKET)
         paths = [f"{PACKET_DIR}/{name}" for name in
@@ -264,6 +268,13 @@ def hydrate(mode, head, summary):
         result = json.loads((summary / "input-verification.json").read_text())
         if len(result["hashes"]) != 30 or result["eligible_final_verdict"] is not False:
             raise ValueError("Expected 30 verified input blobs and diagnostic-only scope")
+        if mode == SOURCE_MODE:
+            json_write(summary / "current-source-inputs.json", {
+                "mode": mode,
+                "head": head,
+                "eligible_final_verdict": False,
+                "hashes": {path: sha(ROOT / path) for path in SOURCE_INPUTS},
+            })
     elif mode in CURRENT_NATIVE_INPUTS:
         inputs = CURRENT_NATIVE_INPUTS[mode]
         sparse = (*BASE_PATHS, "/experiments/", f"/{CAD_LOCK}")
@@ -542,6 +553,7 @@ def main():
                 CONTROLS_MODE: "run-controls-native",
                 STATE_MODE: "run-state-native",
                 OWNED_MODE: "run-owned-native",
+                SOURCE_MODE: "run-source-native",
             }.get(mode, "run-native")
             execution = [*cli, action, str(tools), str(summary), str(output)]
         else:
@@ -586,6 +598,8 @@ if __name__ == "__main__":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=STATE_MODULE)
         elif action == "run-owned-native":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=OWNED_MODULE)
+        elif action == "run-source-native":
+            run_native(Path(args[0]), Path(args[1]), Path(args[2]), module=SOURCE_MODULE)
         elif action == "capture":
             capture(args[0], Path(args[1]), Path(args[2]), Path(args[3]))
         else:

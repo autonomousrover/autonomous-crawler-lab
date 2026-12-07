@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analytic Common controls · Recorded diagnostic</title>
+<style>
+:root{font:16px/1.5 system-ui;color:#142f38;background:#eef4f3}body{margin:0}main{max-width:980px;margin:auto;padding:2.5rem 1rem}header{border-bottom:1px solid #a9c5c3}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.25rem 0}a{color:#17636b}label{display:block;font-weight:650}select{font:inherit;margin:.2rem 0 .8rem}table{border-collapse:collapse;background:white;width:100%}th,td{border-bottom:1px solid #cadbd9;text-align:left;vertical-align:top;padding:.65rem}code{overflow-wrap:anywhere}li{margin:.55rem 0}
+</style></head><body><main>
+<header><p>Recorded native diagnostic · Stage 059</p><h1>Analytic Common controls</h1>
+<p>Execution failed · disjoint operand state · <a href="https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47772457331">Native run 47772457331</a></p><p>An empty result failed the operand-state check. Analytic controls establish no STEP or assembly fit.</p></header>
+<p id="status" role="status">Checking replay data…</p>
+<section id="results" hidden><h2>Retained observations</h2><p>Volume tolerance 1e-9 mm³. Pair threshold 1e-6 mm³.</p>
+<label for="observation">Show observation</label><select id="observation"><option value="">All observations</option></select>
+<table><thead><tr><th scope="col">Observation</th><th scope="col">Result</th><th scope="col">Recorded detail</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Source receipts</h2><p>Native request <code>24059d20737381e0e4661c0008c2c51d90b8e638</code></p><ul id="sources"></ul>
+<p><a href="summary.svg">Result figure</a> · <a href="data.json">Replay data and hashes</a></p></section>
+</main><script type="module">
+const byId=id=>document.getElementById(id);
+const element=(name,text)=>Object.assign(document.createElement(name),{textContent:text});
+try {
+ const response=await fetch('data.json');
+ if(!response.ok) throw Error('HTTP '+response.status);
+ const bytes=await response.arrayBuffer();
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(digest!=='b685f387e5de91bef65791830c3fed335f9e86910419b94f7fd8ed7416214d25') throw Error('Replay data hash mismatch');
+ const data=JSON.parse(new TextDecoder().decode(bytes));
+ if(data.stage!=='mechanical-native-controls-059'||data.native_run!==47772457331||data.eligible_final_verdict!==false) throw Error('Unexpected replay identity');
+ const select=byId('observation');
+ for(const row of data.rows) select.add(new Option(row.unit,row.unit));
+ for(const source of data.raw_sources) {
+  const li=element('li',''),link=element('a',source.label);link.href=source.href;
+  li.append(link,' · SHA-256 ',element('code',source.sha256));byId('sources').append(li);
+ }
+ function show(){
+  const rows=data.rows.filter(row=>!select.value||row.unit===select.value);
+  byId('rows').replaceChildren(...rows.map(row=>{
+   const tr=element('tr',''),th=element('th',row.unit);th.scope='row';
+   tr.append(th,element('td',row.state),element('td',row.finding));return tr;
+  }));
+  byId('status').textContent='Verified replay data · '+rows.length+' of '+data.rows.length+' observations';
+ }
+ select.addEventListener('change',show);show();byId('results').hidden=false;
+} catch(error) {byId('status').textContent='Unable to display replay: '+error.message;}
+</script></body></html>

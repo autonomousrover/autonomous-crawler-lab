@@ -1,0 +1,213 @@
+{
+  "scope": "Native analytic operand context only; not component fit or physical acceptance",
+  "run_id": 47787829351,
+  "marker": "a69eef3b0dddf71070af0209689a9930d36f616d",
+  "source_parent": "c28a9313e19f657b11be5cbdd7a18c93fd843e51",
+  "status": "controls-passed",
+  "eligible_final_verdict": false,
+  "started_at": "2026-12-07T09:14:40.938124+00:00",
+  "finished_at": "2026-12-07T09:14:43.982485+00:00",
+  "cases": [
+    {
+      "case": "direct-disjoint",
+      "query_gross_mm3": null,
+      "query_unchanged": [
+        false,
+        false
+      ],
+      "query_errors": [
+        "Operand state changed or could not be verified"
+      ],
+      "query_exceeds_pair_threshold": null,
+      "trace_root_free": {
+        "before": [
+          true,
+          true
+        ],
+        "post_build": [
+          false,
+          false
+        ],
+        "post_cast": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "case": "direct-touching",
+      "query_gross_mm3": 0.0,
+      "query_unchanged": [
+        true,
+        true
+      ],
+      "query_errors": [],
+      "query_exceeds_pair_threshold": false,
+      "trace_root_free": {
+        "before": [
+          true,
+          true
+        ],
+        "post_build": [
+          true,
+          true
+        ],
+        "post_cast": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "case": "direct-positive_below_pair_gate",
+      "query_gross_mm3": 4.99999999999575e-07,
+      "query_unchanged": [
+        true,
+        true
+      ],
+      "query_errors": [],
+      "query_exceeds_pair_threshold": false,
+      "trace_root_free": {
+        "before": [
+          true,
+          true
+        ],
+        "post_build": [
+          true,
+          true
+        ],
+        "post_cast": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "case": "direct-positive_above_pair_gate",
+      "query_gross_mm3": 1.9999999999997797e-06,
+      "query_unchanged": [
+        true,
+        true
+      ],
+      "query_errors": [],
+      "query_exceeds_pair_threshold": true,
+      "trace_root_free": {
+        "before": [
+          true,
+          true
+        ],
+        "post_build": [
+          true,
+          true
+        ],
+        "post_cast": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "case": "owned-disjoint",
+      "query_gross_mm3": 0.0,
+      "query_unchanged": [
+        true,
+        true
+      ],
+      "query_errors": [],
+      "query_exceeds_pair_threshold": false,
+      "trace_root_free": {
+        "before": [
+          false,
+          false
+        ],
+        "post_build": [
+          false,
+          false
+        ],
+        "post_cast": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "case": "owned-touching",
+      "query_gross_mm3": 0.0,
+      "query_unchanged": [
+        true,
+        true
+      ],
+      "query_errors": [],
+      "query_exceeds_pair_threshold": false,
+      "trace_root_free": {
+        "before": [
+          false,
+          false
+        ],
+        "post_build": [
+          false,
+          false
+        ],
+        "post_cast": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "case": "owned-positive_below_pair_gate",
+      "query_gross_mm3": 4.99999999999575e-07,
+      "query_unchanged": [
+        true,
+        true
+      ],
+      "query_errors": [],
+      "query_exceeds_pair_threshold": false,
+      "trace_root_free": {
+        "before": [
+          false,
+          false
+        ],
+        "post_build": [
+          false,
+          false
+        ],
+        "post_cast": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "case": "owned-positive_above_pair_gate",
+      "query_gross_mm3": 1.9999999999997797e-06,
+      "query_unchanged": [
+        true,
+        true
+      ],
+      "query_errors": [],
+      "query_exceeds_pair_threshold": true,
+      "trace_root_free": {
+        "before": [
+          false,
+          false
+        ],
+        "post_build": [
+          false,
+          false
+        ],
+        "post_cast": [
+          false,
+          false
+        ]
+      }
+    }
+  ],
+  "detector": "Only deliberate right+1mm Y semantic translation changed; left stable",
+  "observations": "Direct disjoint rootFree true->false during rawBuildhelper interval; cast adds no change. Other3direct and all4owned cases stable. InternalOCCT call path not instrumented.",
+  "limits": [
+    "Single process/order leaves global effects unresolved",
+    "Witness threshold unchanged but no actual guide/jacket witness tested",
+    "No actual component, STEP, full fit, manufacturing or loaded-platform acceptance"
+  ]
+}
