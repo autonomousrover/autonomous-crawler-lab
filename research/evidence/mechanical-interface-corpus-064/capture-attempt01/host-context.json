@@ -1,0 +1,44 @@
+{
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "event": "push",
+  "head": "ecfb9c0c18473431eca96aa95f034603ae1d5434",
+  "host": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+  "image_version": "20261129.378.1",
+  "kernel_user_namespaces": {
+    "apparmor_enabled": "Y",
+    "apparmor_restrict_unprivileged_userns": "0",
+    "current_apparmor_label": "unconfined",
+    "max_user_namespaces": "63848",
+    "unprivileged_userns_clone": "1"
+  },
+  "launcher_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+  "launcher_python": "3.11.18",
+  "mode": "capture-replay058-064-attempt01",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 2560,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 360
+  },
+  "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+  "ref": "refs/heads/dispatch/mechanical-r2/capture-replay058-064-attempt01",
+  "run_attempt": "1",
+  "run_id": "47814446241",
+  "runner_image": "ubuntu-22.04",
+  "source_commit": "eaac7dbe6c62b11618a7d510e23716e1b7bafc6b",
+  "status": "failed"
+}
