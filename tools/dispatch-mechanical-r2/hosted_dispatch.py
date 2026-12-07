@@ -73,8 +73,16 @@ PCB8_TOPOLOGY_REPLAY_PROOF = {
     "bytes": 7202,
     "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
 }
+PCB8_LOCAL_TRIM_MODE = "native-pcb8-local-trim070-attempt01"
+PCB8_LOCAL_TRIM_MODULE = "experiments.mechanical_r2_pcb8_local_trim_070"
+PCB8_LOCAL_TRIM_PINSET = CONFIG / f"{PCB8_LOCAL_TRIM_MODE}-inputs.json"
+PCB8_LOCAL_TRIM_PINSET_SHA256 = "1a9bfba15cd7269491c02976fd23c8dad7ed9d426321217209da620faea5d40a"
+PCB8_LOCAL_TRIM_PREREG = "research/evidence/mechanical-pcb8-local-trim-070/preregistration"
+PCB8_LOCAL_TRIM_SCOPE = f"{PCB8_LOCAL_TRIM_PREREG}/scope-v3.json"
+PCB8_LOCAL_TRIM_PROTOCOL = f"{PCB8_LOCAL_TRIM_PREREG}/protocol-v3.json"
 AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE, GNSS_REPLAY_MODE,
-                      PCB8_RELIEF_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_MODE, PCB8_TOPOLOGY_REPLAY_MODE)
+                      PCB8_RELIEF_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_MODE, PCB8_TOPOLOGY_REPLAY_MODE,
+                      PCB8_LOCAL_TRIM_MODE)
 HISTORY_TOKEN_ENV = "MECHANICAL_R2_HISTORY_TOKEN"
 SINGLE_REPLAY_MODES = (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE,
                        SOURCE_POSITIVE_REPLAY_THIRD_MODE)
@@ -101,7 +109,7 @@ RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_THIRD_MODE: "ubuntu-22.04", GNSS_MODE: "ubuntu-24.04",
                  GNSS_REPLAY_MODE: "ubuntu-22.04", PCB8_RELIEF_MODE: "ubuntu-24.04",
                  PCB8_REPLAY_MODE: "ubuntu-22.04", PCB8_TOPOLOGY_MODE: "ubuntu-24.04",
-                 PCB8_TOPOLOGY_REPLAY_MODE: "ubuntu-22.04"}
+                 PCB8_TOPOLOGY_REPLAY_MODE: "ubuntu-22.04", PCB8_LOCAL_TRIM_MODE: "ubuntu-24.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
@@ -658,6 +666,56 @@ def hydrate_pcb8_topology069(head, parent, summary):
         raise ValueError("PCB8 topology verification receipt differs from the exact input closure")
 
 
+def hydrate_pcb8_local_trim070(head, parent, summary):
+    if not all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (head, parent)):
+        raise ValueError("PCB8 local trim hydration requires exact marker and parent SHAs")
+    pinset = PCB8_LOCAL_TRIM_PINSET
+    body = pinset.read_bytes()
+    if hashlib.sha256(body).hexdigest() != PCB8_LOCAL_TRIM_PINSET_SHA256 or pinset.resolve() != pinset:
+        raise ValueError("PCB8 local trim input pinset differs from the reviewed digest")
+    pins = json.loads(body)
+    current = pins["executing_source_hashes"]
+    # The literal pinset hash fixes the allowed path names before any fetch.
+    if (set(pins) != {"schema_version", "mode", "executing_source_hashes"}
+            or pins["schema_version"] != 1 or pins["mode"] != PCB8_LOCAL_TRIM_MODE
+            or len(current) != 21
+            or not {PCB8_LOCAL_TRIM_SCOPE, PCB8_LOCAL_TRIM_PROTOCOL}.issubset(current)):
+        raise ValueError("Unexpected PCB8 local trim input closure")
+    pin_path = pinset.relative_to(ROOT).as_posix()
+    fetch_blob_paths(head, sorted(current.keys() | {pin_path}))
+    sparse = (*BASE_PATHS, f"/{pin_path}", *(f"/{path}" for path in sorted(current)))
+    env = gnss_environment()
+    subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                   input="\n".join(sparse) + "\n", text=True, cwd=ROOT, check=True, env=env)
+    for path, expected in current.items():
+        file = ROOT / path
+        if file.resolve() != file or not file.is_file() or sha(file) != expected:
+            raise ValueError(f"PCB8 local trim input differs from its reviewed digest: {path}")
+    prior = json.loads((ROOT / PCB8_LOCAL_TRIM_PROTOCOL).read_bytes())["comparison_069"]
+    archived = prior["closure"]
+    basename = Path(prior["input_member"]).name
+    archived_member = f"research/evidence/mechanical-pcb8-topology-069/attempt01/{basename}"
+    if (len(archived) != 17 or archived_member not in archived
+            or any(current.get(path) != digest for path, digest in archived.items())):
+        raise ValueError("Unexpected PCB8 local trim archival closure")
+    receipt = summary / "input-verification.json"
+    with receipt.open("xb") as output:
+        run(sys.executable, "-s", "-B", "-m", PCB8_LOCAL_TRIM_MODULE, "--verify-inputs-only",
+            "--pinset-sha256", PCB8_LOCAL_TRIM_PINSET_SHA256, "--source-commit", parent, env=env, stdout=output)
+    result = json.loads(receipt.read_bytes())
+    expected = {
+        "status": "inputs-verified", "mode": PCB8_LOCAL_TRIM_MODE, "head_commit": head,
+        "source_commit": parent, "pinset_sha256": PCB8_LOCAL_TRIM_PINSET_SHA256,
+        "executing_source_hashes": current, "archived_source_hashes": archived,
+        "member_hashes": {basename: archived[archived_member]},
+        "comparison_069": [str(prior["run"]), prior["marker"], prior["source"]],
+        "scope_sha256": current[PCB8_LOCAL_TRIM_SCOPE], "protocol_sha256": current[PCB8_LOCAL_TRIM_PROTOCOL],
+    }
+    if (not isinstance(result, dict) or result.get("eligible_final_verdict") is not False
+            or any(result.get(key) != value for key, value in expected.items())):
+        raise ValueError("PCB8 local trim verification receipt differs from the exact input closure")
+
+
 def hydrate(mode, head, summary):
     if mode in REPLAY_MODES:
         assets = replay_asset_index(load_replay_manifest(mode))
@@ -745,7 +803,7 @@ def hydrate(mode, head, summary):
 
 
 def install(mode, tools, summary):
-    clean_native = mode in (GNSS_MODE, PCB8_RELIEF_MODE, PCB8_TOPOLOGY_MODE)
+    clean_native = mode in (GNSS_MODE, PCB8_RELIEF_MODE, PCB8_TOPOLOGY_MODE, PCB8_LOCAL_TRIM_MODE)
     if mode == MODES[0] or clean_native or mode in CURRENT_NATIVE_INPUTS:
         env = gnss_environment() if clean_native else os.environ
         runtime, identity = native_python(env, tools, summary)
@@ -834,6 +892,12 @@ def run_pcb8_topology_native(tools, summary, output, parent):
     python, env = verified_native_child(tools, summary, gnss_environment())
     run(str(python), "-s", "-B", "-m", PCB8_TOPOLOGY_MODULE, "--output", str(output),
         "--pinset-sha256", PCB8_TOPOLOGY_PINSET_SHA256, "--source-commit", parent, env=env, timeout=240)
+
+
+def run_pcb8_local_trim_native(tools, summary, output, parent):
+    python, env = verified_native_child(tools, summary, gnss_environment())
+    run(str(python), "-s", "-B", "-m", PCB8_LOCAL_TRIM_MODULE, "--out", str(output),
+        "--pinset-sha256", PCB8_LOCAL_TRIM_PINSET_SHA256, "--source-commit", parent, env=env, timeout=240)
 
 
 def verified_native_child(tools, summary, env):
@@ -1133,7 +1197,7 @@ def main():
         policy = CONFIG / f"{mode}-policy.json"
         if mode in AUTH_HISTORY_MODES:
             reference_mode = {GNSS_MODE: SOURCE_POSITIVE_MODE, PCB8_RELIEF_MODE: SOURCE_POSITIVE_MODE,
-                              PCB8_TOPOLOGY_MODE: PCB8_RELIEF_MODE,
+                              PCB8_TOPOLOGY_MODE: PCB8_RELIEF_MODE, PCB8_LOCAL_TRIM_MODE: PCB8_TOPOLOGY_MODE,
                               GNSS_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE,
                               PCB8_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE,
                               PCB8_TOPOLOGY_REPLAY_MODE: PCB8_REPLAY_MODE}.get(mode, MODES[1])
@@ -1162,6 +1226,8 @@ def main():
         cli = [sys.executable, "-B", __file__]
         if mode == PCB8_TOPOLOGY_MODE:
             execution = [*cli, "run-pcb8-topology-native", str(tools), str(summary), str(output), parents[0]]
+        elif mode == PCB8_LOCAL_TRIM_MODE:
+            execution = [*cli, "run-pcb8-local-trim-native", str(tools), str(summary), str(output), parents[0]]
         elif mode == PCB8_RELIEF_MODE:
             execution = [*cli, "run-pcb8-relief-native", str(tools), str(summary), str(output), parents[0]]
         elif mode == GNSS_MODE:
@@ -1182,7 +1248,8 @@ def main():
         else:
             execution = [*cli, "capture", head, str(tools), str(summary)]
         successor_hydrator = {GNSS_MODE: "hydrate-gnss067", PCB8_RELIEF_MODE: "hydrate-pcb8-relief068",
-                              PCB8_TOPOLOGY_MODE: "hydrate-pcb8-topology069"}.get(mode)
+                              PCB8_TOPOLOGY_MODE: "hydrate-pcb8-topology069",
+                              PCB8_LOCAL_TRIM_MODE: "hydrate-pcb8-local-trim070"}.get(mode)
         inputs = ([*cli, successor_hydrator, head, parents[0], str(summary)] if successor_hydrator
                   else [*cli, "hydrate", mode, head, str(summary)])
         work = {
@@ -1223,8 +1290,12 @@ if __name__ == "__main__":
             hydrate_pcb8_topology069(args[0], args[1], Path(args[2]))
         elif action == "run-pcb8-topology-native" and len(args) == 4:
             run_pcb8_topology_native(*(Path(arg) for arg in args[:3]), args[3])
+        elif action == "hydrate-pcb8-local-trim070" and len(args) == 3:
+            hydrate_pcb8_local_trim070(args[0], args[1], Path(args[2]))
+        elif action == "run-pcb8-local-trim-native" and len(args) == 4:
+            run_pcb8_local_trim_native(*(Path(arg) for arg in args[:3]), args[3])
         elif (action == "hydrate" and args[0] in MODES
-              and args[0] not in (GNSS_MODE, PCB8_RELIEF_MODE, PCB8_TOPOLOGY_MODE)):
+              and args[0] not in (GNSS_MODE, PCB8_RELIEF_MODE, PCB8_TOPOLOGY_MODE, PCB8_LOCAL_TRIM_MODE)):
             hydrate(args[0], args[1], Path(args[2]))
         elif action == "install" and args[0] in MODES:
             install(args[0], Path(args[1]), Path(args[2]))
