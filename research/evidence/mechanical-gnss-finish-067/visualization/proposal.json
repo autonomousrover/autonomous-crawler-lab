@@ -1,0 +1,80 @@
+{
+  "stage": "mechanical-gnss-finish-067",
+  "native_run": 47842641817,
+  "native_job": 146710049136,
+  "native_request_marker": "8c92da8e594730f776b382852f675c21aa7d8c4c",
+  "native_source_parent": "27b38ee8a1456da8cb742b44c612114dcbf34c65",
+  "native_capture": null,
+  "native_software": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "figure": {
+    "kind": "figure",
+    "artifact": "research/evidence/mechanical-gnss-finish-067/visualization/summary.svg",
+    "alt": "Table of independent GNSS finish target, measured native solid extent and original starting stock dimensions.",
+    "caption": "Native GNSS strip extent in millimeters. One valid solid met the 0.002 mm Euclidean extent criterion. The starting FR4 stock allocation was unchanged. Nominal CAD only. No native bore, seat, web, fit or manufacturing result.",
+    "raw_artifacts": [
+      "research/evidence/mechanical-gnss-finish-067/attempt01/manifest.json",
+      "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.json",
+      "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.brep"
+    ]
+  },
+  "viewer_inputs": [
+    {
+      "path": "research/evidence/mechanical-gnss-finish-067/visualization/replay.html",
+      "bytes": 4568,
+      "sha256": "a0e0155499dac80bac6c04d6ffd938c5be39a344437641586ed1d9564949bcc5"
+    },
+    {
+      "path": "research/evidence/mechanical-gnss-finish-067/visualization/data.json",
+      "bytes": 2836,
+      "sha256": "d661db961421c3fc2be5e4eb4b4ffa6d45e80f487cd0b64281c6d5e07449140a"
+    },
+    {
+      "path": "research/evidence/mechanical-gnss-finish-067/visualization/summary.svg",
+      "bytes": 2668,
+      "sha256": "a0d56126c33896b88ca2f9f91d8a09ec57c2a7558244ac538279d611414c933a"
+    }
+  ],
+  "raw_fetch_inputs": [
+    {
+      "path": "research/evidence/mechanical-gnss-finish-067/attempt01/manifest.json",
+      "bytes": 10896,
+      "sha256": "346135f1658ad19bce0a3cc1d62817f1a0436ec21a4bf2ef847ff998adeff336"
+    },
+    {
+      "path": "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.json",
+      "bytes": 1316,
+      "sha256": "b4fb79d974ad89be0b89d74632eb9a4a862b691ec27703b26d9816db9c77cde5"
+    },
+    {
+      "path": "research/evidence/mechanical-gnss-finish-067/attempt01/gnss-finish.brep",
+      "bytes": 16155,
+      "sha256": "d67ae6656d66eda3188a78fc3a434f3d95711e9538c7097a754d394db3061439"
+    }
+  ],
+  "future_capture": {
+    "status": "actual screenshot pending",
+    "desktop_png": "067-desktop.png",
+    "desktop_viewport": {
+      "width": 1440,
+      "height": 1040
+    },
+    "mobile_overflow_only": {
+      "stage_suffix": "067",
+      "width": 390,
+      "height": 844
+    },
+    "expected_rows": 5,
+    "representative_filter": "Euclidean extent error",
+    "distinct_paths": 6,
+    "distinct_bytes": 38439,
+    "requirements": "Freeze the reviewed source and six static asset digests, use separately admitted hosted unbranded Chromium, inspect the actual image and retain observed tool, source, time and control provenance."
+  },
+  "verification": "Static XML, HTML and JavaScript syntax and replay data identity checks. No browser capture or rendering.",
+  "terminal_visual_qualification": false
+}
