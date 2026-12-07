@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import socket
 import stat
 import subprocess
 import sys
@@ -29,7 +30,7 @@ chromium = sys.modules["install_chromium"]
 
 class HostedDispatch(unittest.TestCase):
     def setUp(self):
-        self.mode = "capture056-attempt04"
+        self.mode = "capture056-attempt05"
         self.head, self.parent = "1" * 40, "2" * 40
         self.event = dict(created=True, deleted=False, after=self.head,
                           head_commit={"message": dispatch.marker_subject(self.mode)})
@@ -50,10 +51,22 @@ class HostedDispatch(unittest.TestCase):
 
     def test_new_refs_bind_specific_runner_images_and_old_refs_are_ineligible(self):
         self.assertEqual(dispatch.RUNNER_IMAGES, {"interface057-probe02": "ubuntu-24.04",
-                                                 "capture056-attempt04": "ubuntu-22.04"})
+                                                 "capture056-attempt05": "ubuntu-22.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
-        self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt04' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
-        for old in ("interface057-probe01", "capture056-attempt03"):
+        self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt05' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
+        self.assertIn(f"configs/dispatch/{self.mode}-request.json", workflow)
+        self.assertIn(dispatch.marker_subject(self.mode), workflow)
+        self.assertIn("research/evidence/mechanical-checkpointed-system-056/capture-05/", workflow)
+        self.assertEqual(dispatch.CAPTURE.relative_to(dispatch.ROOT).as_posix(),
+                         "research/evidence/mechanical-checkpointed-system-056/capture-05")
+        self.assertNotIn("dispatch/mechanical-r2/capture056-attempt04", workflow)
+        self.assertNotIn("/capture-04/", workflow)
+        pin = json.loads(dispatch.CHROMIUM_PIN.read_text())
+        self.assertEqual(pin["version"], "161.0.8206.0")
+        self.assertEqual(pin["generation"], "1796591707931484")
+        self.assertEqual(pin, json.loads(
+            (dispatch.CONFIG / "capture056-attempt04-chromium.json").read_text()))
+        for old in ("interface057-probe01", "capture056-attempt03", "capture056-attempt04"):
             with self.assertRaisesRegex(ValueError, "Unexpected mode"):
                 dispatch.request_mode({**self.env, "GITHUB_REF": f"refs/heads/dispatch/mechanical-r2/{old}"},
                                       {**self.event, "head_commit": {"message": dispatch.marker_subject(old)}})
@@ -162,7 +175,7 @@ class HostedDispatch(unittest.TestCase):
                 dispatch.verify_vendor(vendor)
 
     def test_policies_reserve_headroom(self):
-        predecessors = ("interface057-probe01", "capture056-attempt03")
+        predecessors = ("interface057-probe01", "capture056-attempt04")
         for mode, predecessor in zip(dispatch.MODES, predecessors, strict=True):
             current = dispatch.CONFIG / f"{mode}-policy.json"
             self.assertEqual(current.read_bytes(), (dispatch.CONFIG / f"{predecessor}-policy.json").read_bytes())
@@ -558,6 +571,149 @@ print(Path(os.environ["IDENTITY"]).read_text())
                         "expected": "Chromium 161.0.8206.0", "observed": "Google Chrome for Testing", "exit_code": 0})
                 else:
                     self.assertFalse(version.exists())
+
+    @unittest.skipUnless(sys.platform == "linux", "Linux Chromium uses sockaddr_un.sun_path")
+    def test_capture_socket_alias_fits_and_writes_into_admitted_scratch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scratch = Path(directory) / ("scratch-" + "x" * 96)
+            chrome_dir = Path("org.chromium.Chromium.fixture")
+            (scratch / chrome_dir).mkdir(mode=0o700, parents=True)
+            scratch.chmod(0o700)
+            real_socket = scratch / chrome_dir / "SingletonSocket"
+            self.assertGreaterEqual(len(os.fsencode(real_socket)), 108)
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
+                with self.assertRaisesRegex(OSError, "AF_UNIX path too long"):
+                    listener.bind(str(real_socket))
+                alias_context = getattr(dispatch, "capture_temp_alias", None)
+                browser_environment = getattr(dispatch, "capture_browser_environment", None)
+                self.assertTrue(callable(alias_context), "Missing outer capture alias ownership")
+                self.assertTrue(callable(browser_environment), "Missing capture child alias mapping")
+                original = {"TMPDIR": str(scratch), "TMP": "old-tmp", "TEMP": "old-temp"}
+                with alias_context() as alias_parent:
+                    alias_parent = Path(alias_parent)
+                    self.assertEqual(stat.S_IMODE(alias_parent.stat().st_mode), 0o700)
+                    env = browser_environment(original, alias_parent)
+                    alias = Path(env["TMPDIR"])
+                    self.assertEqual(alias.parent, alias_parent)
+                    self.assertEqual(alias.readlink(), scratch)
+                    with self.assertRaises(FileExistsError):
+                        browser_environment(original, alias_parent)
+                    self.assertEqual({env[key] for key in ("TMPDIR", "TMP", "TEMP")}, {str(alias)})
+                    self.assertEqual(original, {"TMPDIR": str(scratch), "TMP": "old-tmp", "TEMP": "old-temp"})
+                    short_socket = alias / chrome_dir / "SingletonSocket"
+                    self.assertLess(len(os.fsencode(short_socket)), 108)
+                    listener.settimeout(2)
+                    listener.bind(str(short_socket))
+                    listener.listen()
+                    self.assertTrue(stat.S_ISSOCK(real_socket.lstat().st_mode))
+                    self.assertEqual(real_socket.stat().st_ino, short_socket.stat().st_ino)
+                    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+                        client.settimeout(2)
+                        client.connect(str(short_socket))
+                        with listener.accept()[0] as connection:
+                            connection.settimeout(2)
+                            client.sendall(b"r2")
+                            self.assertEqual(connection.recv(2, socket.MSG_WAITALL), b"r2")
+                self.assertFalse(alias_parent.exists())
+                self.assertTrue(real_socket.exists())
+
+    def test_capture_alias_lifetime_wraps_failed_or_terminated_execution_only(self):
+        for label in ("failed", "terminated"):
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                scratch = root / "scratch"
+                scratch.mkdir(mode=0o700)
+                canary = root / "unrelated"
+                canary.write_text("retain")
+                event = root / "event.json"
+                event.write_text(json.dumps(self.event))
+                request = dict(schema_version=1, mode=self.mode, event="push",
+                               source_commit=self.parent)
+                env = {**self.env, "GITHUB_RUN_ID": "20", "GITHUB_EVENT_PATH": str(event),
+                       "DISPATCH_EVIDENCE": str(root / "evidence")}
+                phases, owners = [], []
+
+                def guarded_phase(_policy, phase, command, _job_id, _summary):
+                    phases.append(phase)
+                    if phase != "execution":
+                        self.assertEqual(len(command), 6)
+                        return
+                    alias_parent = Path(command[-1])
+                    self.assertTrue(alias_parent.is_dir(), "Execution requires a live outer alias parent")
+                    owners.append(alias_parent)
+                    child_env = dispatch.capture_browser_environment({"TMPDIR": str(scratch)}, alias_parent)
+                    (Path(child_env["TMPDIR"]) / "checkpoint").write_text("owned payload")
+                    raise RuntimeError(f"Dispatcher did not complete execution: {label}")
+
+                with (patch.dict(os.environ, env, clear=True),
+                      patch.object(dispatch, "CAPTURE", dispatch.ROOT / "synthetic-not-created"),
+                      patch.object(dispatch.platform, "freedesktop_os_release",
+                                   return_value={"ID": "ubuntu", "VERSION_ID": "22.04"}),
+                      patch.object(dispatch.platform, "system", return_value="Linux"),
+                      patch.object(dispatch.platform, "machine", return_value="x86_64"),
+                      patch.object(dispatch, "git", side_effect=[
+                          f"{self.head} {self.parent}", json.dumps(request),
+                          dispatch.marker_subject(self.mode), f"A\t{dispatch.request_path(self.mode)}", ""]),
+                      patch.object(dispatch, "read_run_history"),
+                      patch.object(dispatch, "dispatch", side_effect=guarded_phase)):
+                    self.assertIn(self.mode, dispatch.MODES, "Attempt 05 must have a new one-shot mode")
+                    with self.assertRaisesRegex(RuntimeError, f"execution: {label}"):
+                        dispatch.main()
+                    self.assertEqual(dict(os.environ), env)
+                self.assertEqual(phases, ["inputs", "install", "execution"])
+                self.assertEqual(len(owners), 1)
+                self.assertFalse(owners[0].exists())
+                self.assertEqual((scratch / "checkpoint").read_text(), "owned payload")
+                self.assertEqual(canary.read_text(), "retain")
+
+    def test_only_capture_browser_child_gets_the_short_temp_environment(self):
+        alias_context = getattr(dispatch, "capture_temp_alias", None)
+        self.assertTrue(callable(alias_context), "Missing outer capture alias ownership")
+        with tempfile.TemporaryDirectory() as directory, alias_context() as alias_parent:
+            root = Path(directory)
+            scratch = root / "scratch"
+            scratch.mkdir(mode=0o700)
+            summary = root / "summary"
+            summary.mkdir()
+            output = root / "capture-05"
+            pins = {"browser": "/reviewed/chromium", "node_path": "/reviewed/node",
+                    "chromium": "161.0.8206.0"}
+            dispatch.json_write(summary / "toolchain.json", pins)
+            env = {"TMPDIR": str(scratch), "TMP": "original-tmp", "TEMP": "original-temp"}
+            server = Mock()
+            server.poll.return_value = None
+            response = Mock()
+            response.__enter__ = Mock(return_value=response)
+            response.__exit__ = Mock(return_value=False)
+            response.headers = {"X-Source-Commit": self.head}
+            with (patch.dict(os.environ, env, clear=True),
+                  patch.object(dispatch, "ROOT", root),
+                  patch.object(dispatch, "CAPTURE", output),
+                  patch.object(dispatch, "git", return_value=""),
+                  patch.object(dispatch.subprocess, "Popen", return_value=server) as launch_server,
+                  patch.object(dispatch.urllib.request, "build_opener") as opener,
+                  patch.object(dispatch, "run", side_effect=RuntimeError("browser child fixture")) as browser):
+                opener.return_value.open.return_value = response
+                with self.assertRaisesRegex(RuntimeError, "browser child fixture"):
+                    dispatch.capture(self.head, root / "tools", summary, Path(alias_parent))
+                self.assertEqual(dict(os.environ), env)
+            server_env = launch_server.call_args.kwargs["env"]
+            self.assertEqual({key: server_env[key] for key in env}, env)
+            child_env = browser.call_args.kwargs["env"]
+            alias = Path(child_env["TMPDIR"])
+            self.assertEqual(alias.parent, Path(alias_parent))
+            self.assertEqual(alias.readlink(), scratch)
+            self.assertEqual({child_env[key] for key in env}, {str(alias)})
+            self.assertEqual(child_env["MECHANICAL_R2_OWNED_BROWSER"], pins["browser"])
+            self.assertEqual(browser.call_args.args[:4],
+                             (pins["node_path"], "--require", str(dispatch.HERE / "owned_browser_group.cjs"),
+                              "tools/capture_mechanical_r2_system.cjs"))
+            self.assertEqual(browser.call_args.args[-2:], (str(output), pins["browser"]))
+            server.terminate.assert_called_once()
+        script = (dispatch.ROOT / "tools/capture_mechanical_r2_system.cjs").read_text()
+        self.assertRegex(script, r"chromiumSandbox:\s*true")
+        self.assertNotIn("--no-sandbox", script)
+        self.assertNotIn("--disable-setuid-sandbox", script)
 
     def test_cleanup_reaps_server(self):
         server = Mock()
