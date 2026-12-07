@@ -112,6 +112,16 @@ class ControlsOnlyTests(unittest.TestCase):
         self.assertEqual(read_report(self.output, "controls.json"), self.controls_report)
         self.assert_no_expensive_geometry()
 
+    def test_qualified_surface_labels_are_accepted_and_preserved_verbatim(self):
+        for report in (self.box_report, self.cylinder_report):
+            for row in report["subshapes"]:
+                row["surface"] = "GeomAbs_SurfaceType." + row["surface"]
+        self.assertEqual(successor.run(self.output), 0)
+        self.assertEqual(read_report(self.output, "box.json"), self.box_report)
+        self.assertEqual(read_report(self.output, "cylinder.json"), self.cylinder_report)
+        self.assertEqual(read_report(self.output, "manifest.json")["status"], "controls-passed")
+        self.assert_no_expensive_geometry()
+
     def test_wrong_locked_package_fails_before_any_geometry(self):
         name = next(reversed(self.pins))
         self.pins[name] = "0.invalid"
