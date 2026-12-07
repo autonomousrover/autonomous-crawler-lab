@@ -1,0 +1,813 @@
+{
+  "status": "Private pre-registration proposal, analytic expectations derived from frozen bytes; no native observations",
+  "units": "world XYZ mm; areas mm²; volumes mm³",
+  "provenance": {
+    "input_hashes": {
+      ".tools/pcb8-relief-native-plan.md": "57812088b6c86212e493b215900e12301c8331c37cf607573b2949b93b48c7e5",
+      ".tools/pcb8-relief-native-plan.json": "41a368f4d32455e13cf8f247dc91586242da6f6c509a1b6b4d40b0cb8e038358",
+      "experiments/mechanical_r2_cad.py": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d",
+      "experiments/mechanical_r2_study.py": "a7f35426a7fbbed4a4884e2a4b4597e9e994a39c733ed149f1f63483844b9816",
+      "experiments/mechanical_r2_docking.py": "21f34b772f6856ce6ff0702e3ef495ef18b2655667562578e2146d9f614a0987",
+      "experiments/mechanical_r2_system_cad.py": "449753f98e930d96d2990e71280525e4e12278bdc9d803402c8fbfca9781df83",
+      "configs/mechanical-r2/system-placement-056-freeze.json": "639919f1a41ae89abcbb000d000f21ed815f01c41d20ba7abfe77813c0c4e4e0",
+      "research/evidence/mechanical-source-positive-065/attempt01/manifest.json": "dd5a6a7e8b75ee5dcc292fb77c7656c9644047532ce83e072fd031318d1f49fd",
+      "research/evidence/mechanical-source-positive-065/attempt01/provenance.json": "f997b31f8789acee9b4419dcb77594334d5d2938b9a7c882a5cc450fa6a3ef92",
+      "configs/dispatch/native-gnss067-attempt01-inputs.json": "9194152160cf530c99e5adbb6a119d4a357ea7c9d8b790677beeeb52b09ab587"
+    },
+    "canonical_instance_hashes": {
+      "PCB8/PCB8-tray": "60db383c668fe8c9c12820963234f1ebe2641745f6932ccfca7ebdfadfe16edd",
+      "PCB8/upper-collar": "b17062d0e1e5dbd56c2a8735cd060caeda3fa05ce18d8a438bef529709e2c424",
+      "PCB8/bank-cap01-screw": "9d30636a6c496a0704bb58c73d352f5588ed9453410109df44af79a302d9e061",
+      "PCB8/bank-cap01-nut": "205480cb73c13354710f2628f521f9b36a735cb9f5e30af6b8d86abbbf32ac8f",
+      "PCB8/PCB8": "7faa05492fc92bb70bc8ef7bc90a83abad5ac1fd17fe8ca78b5a0c213a3112a8",
+      "dock/PCB8-strip": "bf0d76c368da42db3a94acae266f0e2237fb46ede21eb162c3ed2a01c2bd84f5",
+      "dock/PCB8-post0-screw": "61d05b1cb1c3935392143d3ed65dc3b8fede5730705639aabce8d0fa7e42de5a",
+      "dock/PCB8-post0-nut": "f79b05ba8788a90dc80a24e39e620d0c67a89dd283e2302c2a48f05541bb27ca",
+      "dock/PCB8-post1-screw": "77ae0d2149c1dcdbaec89cf131b154ec6dd5df8370480f7a84536fe663718474",
+      "frame/PCB8-0-screw": "25ca3da1e7c675555557060c80aa8dd9e3975d6336167c08c4f7290e964d19f2",
+      "frame/PCB8-1-screw": "30d3a2c5240bc82899f03bc61c51f3c48360c9a219af54b14f721a2bfc2eca64",
+      "frame/deck-2": "331adbede7b3634b8cb2ae598fa3dd8c81199668296be9dea140e5edd34ddb99"
+    },
+    "mounts": [
+      {
+        "station": "PCB8",
+        "layer": 2,
+        "axis_mm": [
+          10,
+          165.25
+        ],
+        "seat_z_mm": 141,
+        "seat": "PCB8/PCB8-tray",
+        "support": "frame/deck-2",
+        "screw": "frame/PCB8-0-screw",
+        "nut": "frame/PCB8-0-nut",
+        "tip_mm": 131,
+        "nut_bottom_mm": 132.6,
+        "engagement_mm": 2.4,
+        "projection_mm": 1.5999999999999943,
+        "pocket_af_mm": 5.7,
+        "finish_af_mm": [
+          5.65,
+          5.75
+        ],
+        "tip_bottom": "through pocket, no opposing screw",
+        "tool_od_mm": 4,
+        "tool_reach": "Head to 5 mm beyond remaining exterior at each release."
+      },
+      {
+        "station": "PCB8",
+        "layer": 2,
+        "axis_mm": [
+          116,
+          165.25
+        ],
+        "seat_z_mm": 141,
+        "seat": "PCB8/PCB8-tray",
+        "support": "frame/deck-2",
+        "screw": "frame/PCB8-1-screw",
+        "nut": "frame/PCB8-1-nut",
+        "tip_mm": 131,
+        "nut_bottom_mm": 132.6,
+        "engagement_mm": 2.4,
+        "projection_mm": 1.5999999999999943,
+        "pocket_af_mm": 5.7,
+        "finish_af_mm": [
+          5.65,
+          5.75
+        ],
+        "tip_bottom": "through pocket, no opposing screw",
+        "tool_od_mm": 4,
+        "tool_reach": "Head to 5 mm beyond remaining exterior at each release."
+      },
+      {
+        "station": "contact strip PCB8",
+        "layer": 2,
+        "axis_mm": [
+          31,
+          190.75
+        ],
+        "seat_z_mm": 140.68200000000002,
+        "seat": "dock/PCB8-strip",
+        "support": "frame/deck-2",
+        "screw": "dock/PCB8-post0-screw",
+        "nut": "dock/PCB8-post0-nut",
+        "tip_mm": 130.68200000000002,
+        "nut_bottom_mm": 133.68200000000002,
+        "engagement_mm": 2.4,
+        "projection_mm": 3,
+        "pocket_af_mm": 5.7,
+        "finish_af_mm": [
+          5.65,
+          5.75
+        ],
+        "tip_bottom": "through pocket, no opposing screw",
+        "tool_od_mm": 4,
+        "tool_reach": "Head to 5 mm beyond remaining exterior at each release."
+      },
+      {
+        "station": "contact strip PCB8",
+        "layer": 2,
+        "axis_mm": [
+          63,
+          190.75
+        ],
+        "seat_z_mm": 140.68200000000002,
+        "seat": "dock/PCB8-strip",
+        "support": "frame/deck-2",
+        "screw": "dock/PCB8-post1-screw",
+        "nut": "dock/PCB8-post1-nut",
+        "tip_mm": 130.68200000000002,
+        "nut_bottom_mm": 133.68200000000002,
+        "engagement_mm": 2.4,
+        "projection_mm": 3,
+        "pocket_af_mm": 5.7,
+        "finish_af_mm": [
+          5.65,
+          5.75
+        ],
+        "tip_bottom": "through pocket, no opposing screw",
+        "tool_od_mm": 4,
+        "tool_reach": "Head to 5 mm beyond remaining exterior at each release."
+      }
+    ],
+    "cap_mount_local": {
+      "axis_mm": [
+        11,
+        59
+      ],
+      "seat_mm": 45.5,
+      "tip_mm": 35.5,
+      "nut_bottom_mm": 36.5,
+      "engagement_mm": 2,
+      "minimum_mm": 2,
+      "pass_engagement": true,
+      "screw": "bank-cap01-screw",
+      "nut": "bank-cap01-nut",
+      "tip_projection_mm": 1
+    },
+    "contact_hash": "c91c1281656b0a6a93286b9eee5610d0b36f403d30d00acb3053ae3c988c9e1b",
+    "private_plan_review": {
+      "initial_hashes": {
+        ".tools/pcb8-relief-native-plan.md": "72bee914975893a874770fc333c8533ed9dab04ebdae740a6f099c80e6dbadd3",
+        ".tools/pcb8-relief-native-plan.json": "68a251ff1db9501435b36f8213aefa7f426505ed51b42cccba20e2ef4c26b41d"
+      },
+      "final_review": "Cross-checked both updated private plan files. Their pinned OCCT distance method and still-open OCP binding/hosted controls change no witness coordinates, tool sizes or native result claims."
+    }
+  },
+  "immutable_original": {
+    "producer": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+    "comparator_run065": 47820536880,
+    "outside_mm3": 0.011918107088027126,
+    "no_original_pair_rerun": true
+  },
+  "tray": {
+    "key": "PCB8/PCB8-tray",
+    "ordinal": 0,
+    "base_xyz": [
+      6,
+      136.25,
+      138
+    ],
+    "base_size": [
+      114,
+      58,
+      3
+    ],
+    "station": [
+      15,
+      138.25,
+      138
+    ],
+    "tower_xy": [
+      [
+        22,
+        193.25
+      ],
+      [
+        30,
+        201.25
+      ]
+    ],
+    "tower_z": [
+      138,
+      180.5
+    ],
+    "U6": "foot z138..141",
+    "U7": "tower z141..180.5",
+    "C12": "Ø3.6 through upper tower from z172.5",
+    "C13": "side-entry nominal x21.9..29.1 y194.65..199.85 z174.2..176.5",
+    "C20": "baseline slot x26.1..67.9 y182.45..195.65 z137.9..141.1",
+    "tool_axis": [
+      31,
+      190.75
+    ],
+    "tool_z": [
+      137.8,
+      143.9
+    ],
+    "case_diameters": [
+      6,
+      5
+    ],
+    "strict_operand_order": [
+      [
+        "PCB8/PCB8-tray",
+        0
+      ],
+      [
+        "dock/PCB8-post0-screw",
+        0
+      ]
+    ],
+    "area_removed_per_nominal_slice": 0.11921479666841028,
+    "nominal_total_loss_mm3": 0.33380143067154877,
+    "adverse_total_loss_mm3": 0,
+    "minimum_tower_horizontal_area": 27.08,
+    "unchanged_slot_east_and_y_side_wall_thickness": [
+      0.9,
+      1.4,
+      1.4
+    ],
+    "bands": [
+      {
+        "z": [
+          138,
+          141.1
+        ],
+        "analytic_region": "foot minus C20 rectangle",
+        "nominal_area_mm2": 54.64,
+        "adverse_area_mm2": 54.64,
+        "nominal_volume_mm3": 169.3839999999997,
+        "adverse_volume_mm3": 169.3839999999997
+      },
+      {
+        "z": [
+          141.1,
+          143.9
+        ],
+        "analytic_region": "8x8 corner minus actual circular segment only on Ø6",
+        "nominal_area_mm2": 63.88078520333159,
+        "adverse_area_mm2": 64,
+        "nominal_volume_mm3": 178.86619856932919,
+        "adverse_volume_mm3": 179.20000000000073
+      },
+      {
+        "z": [
+          143.9,
+          172.5
+        ],
+        "analytic_region": "full square",
+        "nominal_area_mm2": 64,
+        "adverse_area_mm2": 64,
+        "nominal_volume_mm3": 1830.3999999999996,
+        "adverse_volume_mm3": 1830.3999999999996
+      },
+      {
+        "z": [
+          172.5,
+          174.2
+        ],
+        "analytic_region": "square minus Ø3.6 bore",
+        "nominal_area_mm2": 53.82123980236907,
+        "adverse_area_mm2": 53.82123980236907,
+        "nominal_volume_mm3": 91.49610766402681,
+        "adverse_volume_mm3": 91.49610766402681
+      },
+      {
+        "z": [
+          174.2,
+          176.5
+        ],
+        "analytic_region": "square minus clipped C13 rectangle; Ø3.6 void wholly inside",
+        "nominal_area_mm2": 27.08,
+        "adverse_area_mm2": 27.08,
+        "nominal_volume_mm3": 62.284000000000304,
+        "adverse_volume_mm3": 62.284000000000304
+      },
+      {
+        "z": [
+          176.5,
+          180.5
+        ],
+        "analytic_region": "square minus Ø3.6 bore",
+        "nominal_area_mm2": 53.82123980236907,
+        "adverse_area_mm2": 53.82123980236907,
+        "nominal_volume_mm3": 215.28495920947628,
+        "adverse_volume_mm3": 215.28495920947628
+      }
+    ]
+  },
+  "protected_tray_probes": [
+    {
+      "id": "foot-base-complete-overlap",
+      "xyz": [
+        22,
+        193.25,
+        138
+      ],
+      "size": [
+        4.1,
+        1,
+        3
+      ],
+      "volume_mm3": 12.299999999999999,
+      "case_state": "full material in both native trays",
+      "origin": "plate x6..120 y136.25..194.25; U6 pad; C20 clips x>=26.1"
+    },
+    {
+      "id": "continuous-core",
+      "xyz": [
+        23.7,
+        193.75,
+        138.1
+      ],
+      "size": [
+        0.6,
+        0.4,
+        42.3
+      ],
+      "volume_mm3": 10.152,
+      "case_state": "full material in both native trays",
+      "origin": "in foot/main plate overlap and C13-front flange up to near cap face; outside all other cuts"
+    },
+    {
+      "id": "corner-removed-control",
+      "xyz": [
+        29.94,
+        193.255,
+        142
+      ],
+      "size": [
+        0.05,
+        0.025,
+        0.4
+      ],
+      "volume_mm3": 0.0005000000000000001,
+      "case_state": "void Ø6; full material Ø5; full material in actual screw head for both",
+      "origin": "U7 and original C20-top z141.1; XY radius >2.5 and <2.75"
+    },
+    {
+      "id": "corner-preserved-control",
+      "xyz": [
+        29.1,
+        193.26,
+        142
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.5
+      ],
+      "volume_mm3": 0.005000000000000001,
+      "case_state": "full material in both native trays",
+      "origin": "U7; minimal XY radius >3 even at its SE corner"
+    },
+    {
+      "id": "legacy-base-slot",
+      "xyz": [
+        29,
+        193.35,
+        139
+      ],
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "volume_mm3": 0.125,
+      "case_state": "void in both native trays",
+      "origin": "C20 wholly through U6 in this region"
+    },
+    {
+      "id": "shaft-void",
+      "xyz": [
+        25.8,
+        197.05,
+        178
+      ],
+      "size": [
+        0.4,
+        0.4,
+        0.5
+      ],
+      "volume_mm3": 0.08000000000000002,
+      "case_state": "void in both native trays",
+      "origin": "C12; witness only tested against tray, installed screw occupies part of void"
+    },
+    {
+      "id": "side-slot-void",
+      "xyz": [
+        22.2,
+        196.75,
+        175
+      ],
+      "size": [
+        0.5,
+        1,
+        0.5
+      ],
+      "volume_mm3": 0.25,
+      "case_state": "void in both native trays",
+      "origin": "C13 side-entry beyond central shaft"
+    },
+    {
+      "id": "far-cap-foot",
+      "xyz": [
+        72,
+        194.1,
+        140.5
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "volume_mm3": 1,
+      "case_state": "full material in both native trays",
+      "origin": "U10/U11; outside C20 at x>67.9; bridges their z141 boundary"
+    },
+    {
+      "id": "boss-annulus",
+      "xyz": [
+        20.7,
+        188.65,
+        145.7
+      ],
+      "size": [
+        0.2,
+        0.2,
+        0.5
+      ],
+      "volume_mm3": 0.020000000000000004,
+      "case_state": "full material in both native trays",
+      "origin": "U1 center [18.5,188.75]; inside R3 and beyond C2 R1.8"
+    },
+    {
+      "id": "bus-guard-root-U14",
+      "xyz": [
+        21.25,
+        147.5,
+        140.75
+      ],
+      "size": [
+        0.5,
+        30.5,
+        0.5
+      ],
+      "volume_mm3": 7.625,
+      "case_state": "full material in both native trays",
+      "origin": "U14 to tray top z141; half above and half below"
+    },
+    {
+      "id": "bus-guard-root-U15",
+      "xyz": [
+        104.25,
+        147.5,
+        140.75
+      ],
+      "size": [
+        0.5,
+        30.5,
+        0.5
+      ],
+      "volume_mm3": 7.625,
+      "case_state": "full material in both native trays",
+      "origin": "U15 to tray top z141; half above and half below"
+    },
+    {
+      "id": "bus-guard-root-U16",
+      "xyz": [
+        22.25,
+        146.5,
+        140.75
+      ],
+      "size": [
+        81.5,
+        0.5,
+        0.5
+      ],
+      "volume_mm3": 20.375,
+      "case_state": "full material in both native trays",
+      "origin": "U16 to tray top z141; half above and half below"
+    },
+    {
+      "id": "bus-guard-root-U17",
+      "xyz": [
+        22.25,
+        178.5,
+        140.75
+      ],
+      "size": [
+        81.5,
+        0.5,
+        0.5
+      ],
+      "volume_mm3": 20.375,
+      "case_state": "full material in both native trays",
+      "origin": "U17 to tray top z141; half above and half below"
+    }
+  ],
+  "paired_bearing_probes": [
+    {
+      "id": "cap-nut-ceiling",
+      "xy_lower": [
+        27.9,
+        197.15
+      ],
+      "z": 176.5,
+      "lower_mate": "PCB8/bank-cap01-nut",
+      "upper_mate": "PCB8/PCB8-tray",
+      "basis": "Actual hex nut top, tray C13 ceiling; outside C12 R1.8",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        176.44,
+        176.49
+      ],
+      "inset_upper_z": [
+        176.51,
+        176.56
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "tower-tab",
+      "xy_lower": [
+        27.9,
+        197.15
+      ],
+      "z": 180.5,
+      "lower_mate": "PCB8/PCB8-tray",
+      "upper_mate": "PCB8/upper-collar",
+      "basis": "U7 top, actual collar rear-left tab U1 begins at z180.5; both bores Ø3.6",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        180.44,
+        180.49
+      ],
+      "inset_upper_z": [
+        180.51,
+        180.56
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "cap-screw-seat",
+      "xy_lower": [
+        27.9,
+        197.15
+      ],
+      "z": 183.5,
+      "lower_mate": "PCB8/upper-collar",
+      "upper_mate": "PCB8/bank-cap01-screw",
+      "basis": "collar tab top and actual R2.25 head; radial range 1.90..2.103",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        183.44,
+        183.49
+      ],
+      "inset_upper_z": [
+        183.51,
+        183.56
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "board-boss-seat",
+      "xy_lower": [
+        20.7,
+        188.65
+      ],
+      "z": 146.4,
+      "lower_mate": "PCB8/PCB8-tray",
+      "upper_mate": "PCB8/PCB8",
+      "basis": "tray U1 top, actual PCB underside; Ø2.9 PCB / Ø3.6 tray",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        146.34,
+        146.39000000000001
+      ],
+      "inset_upper_z": [
+        146.41,
+        146.46
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "dock-head-seat",
+      "xy_lower": [
+        33,
+        190.65
+      ],
+      "z": 140.682,
+      "lower_mate": "dock/PCB8-strip",
+      "upper_mate": "dock/PCB8-post0-screw",
+      "basis": "Actual strip C0 Ø3.5 and R2.75 head. No seating on tray.",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        140.62199999999999,
+        140.672
+      ],
+      "inset_upper_z": [
+        140.69199999999998,
+        140.742
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "dock-strip-riser",
+      "xy_lower": [
+        33,
+        190.65
+      ],
+      "z": 139.082,
+      "lower_mate": "frame/deck-2",
+      "upper_mate": "dock/PCB8-strip",
+      "basis": "Deck U40 effective top after C49 shaft; local deck-only evidence permitted",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        139.022,
+        139.072
+      ],
+      "inset_upper_z": [
+        139.09199999999998,
+        139.142
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "dock-nut-shoulder",
+      "xy_lower": [
+        33,
+        190.65
+      ],
+      "z": 136.082,
+      "lower_mate": "dock/PCB8-post0-nut",
+      "upper_mate": "frame/deck-2",
+      "basis": "Deck C48 shoulder after C49 bore; nut top at 133.682+2.4; bounded deck only",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        136.022,
+        136.072
+      ],
+      "inset_upper_z": [
+        136.09199999999998,
+        136.142
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "frame-tray-seat-0",
+      "xy_lower": [
+        12.3,
+        165.15
+      ],
+      "z": 141,
+      "lower_mate": "PCB8/PCB8-tray",
+      "upper_mate": "frame/PCB8-0-screw",
+      "basis": "tray C8/C9 R2.1, M3 head R2.75",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        140.94,
+        140.99
+      ],
+      "inset_upper_z": [
+        141.01,
+        141.06
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "frame-riser-support-0",
+      "xy_lower": [
+        12.3,
+        165.15
+      ],
+      "z": 138,
+      "lower_mate": "frame/deck-2",
+      "upper_mate": "PCB8/PCB8-tray",
+      "basis": "deck U26/U27 and rail U17, tray C8/C9, installed underside",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        137.94,
+        137.99
+      ],
+      "inset_upper_z": [
+        138.01,
+        138.06
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "frame-tray-seat-1",
+      "xy_lower": [
+        118.3,
+        165.15
+      ],
+      "z": 141,
+      "lower_mate": "PCB8/PCB8-tray",
+      "upper_mate": "frame/PCB8-1-screw",
+      "basis": "tray C8/C9 R2.1, M3 head R2.75",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        140.94,
+        140.99
+      ],
+      "inset_upper_z": [
+        141.01,
+        141.06
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    },
+    {
+      "id": "frame-riser-support-1",
+      "xy_lower": [
+        118.3,
+        165.15
+      ],
+      "z": 138,
+      "lower_mate": "frame/deck-2",
+      "upper_mate": "PCB8/PCB8-tray",
+      "basis": "deck U26/U27 and rail U17, tray C8/C9, installed underside",
+      "footprint_xy": [
+        0.2,
+        0.2
+      ],
+      "inset_lower_z": [
+        137.94,
+        137.99
+      ],
+      "inset_upper_z": [
+        138.01,
+        138.06
+      ],
+      "each_inset_mm3": 0.002,
+      "downward_upper_probe_mm": 0.02,
+      "expected_local_overlap_mm3": 0.0008
+    }
+  ],
+  "proposed_acceptance": {
+    "witness_positive_above_mm3": 1e-07,
+    "kernel_volume_max_residual_mm3": 1e-06,
+    "seat_plane_gap_max_mm": 1e-06,
+    "solid": "Require full closed-box containment in the actual native owner, expected full common volume within the numeric 1e-6 mm3 limit and a positive volume >1e-7 mm3. Inspect the directed missing material. A measurable missing portion is never a qualified full containment; report status as approximate if a strictly empty difference cannot be supported.",
+    "void": "An interior void probe must produce a valid, coherent topologically empty Common with the actual owner and zero expected volume. Any nonempty topology, null without certified semantics, failed query or wrong owner fails even if reported volume falls under the kernel threshold.",
+    "bearing": "Both material inset boxes, matched planar native patches spanning whole XY square within 1e-6 mm axial gap, fixed-side delta and planar normal. Intersect both actual mates after virtual translation of upper -0.02 mm within XY patch and Z +/-0.03; expected 0.0008 within 1e-6 and >1e-7. Isolate bearing probe from contact allowances and pair clearance.",
+    "full_section": "Require expected tower footprint SET in every open interval, positive contiguous across each shared level; no unaccounted sloping face or Z event. Use two directed missing and added native volumes per complete clipped axial band with max 1e-6 EACH, finite valid results, expected area/volume and analytic vertical-wall proof. Interval area error bounded by epsilon/band height only if prismaticity is established. Otherwise do not infer full minimum from integrals or finite witnesses.",
+    "deck": "No full-deck build for this proposal. For each local witness prove completeness of contributing positives/cuts against frozen conservative bounds, reconstruct exact restricted original expression, document retained indices, identity, local-vs-full scope. If not admissible, retain analytic exclusion only; any required native deck-seat result remains open."
+  },
+  "known_limits": [
+    "No material-strength, torsion, load, print-tolerance or service rating. The full minimum is a tower-horizontal geometric section only.",
+    "Cap screw head seats on upper-collar, cap nut on side-slot ceiling; no historic cap head/tray allowance. Dock head seats on dock strip. Deck/local support claims require independent coverage.",
+    "Budget to be checked by coordinator before registration. No extra arm or original positive rerun. Future operational/full service, tolerance and independent distance certificate remain separate."
+  ]
+}

@@ -46,7 +46,17 @@ GNSS_PINSET_SHA256 = "9194152160cf530c99e5adbb6a119d4a357ea7c9d8b790677beeeb52b0
 GNSS_REPLAY_MODE = "capture-gnss067-attempt01"
 GNSS_REPLAY_MANIFEST = CONFIG / f"{GNSS_REPLAY_MODE}-manifest.json"
 GNSS_REPLAY_MANIFEST_SHA256 = "4d758c1d5bfde9b3744bf4380b4fcde24db37e6d50029d78193c87ffa7e1e298"
-AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE, GNSS_REPLAY_MODE)
+PCB8_RELIEF_MODE = "native-pcb8-relief068-attempt01"
+PCB8_RELIEF_MODULE = "experiments.mechanical_r2_pcb8_relief_probe"
+PCB8_RELIEF_PINSET = CONFIG / f"{PCB8_RELIEF_MODE}-inputs.json"
+PCB8_RELIEF_PINSET_SHA256 = "bda9eaf613af30c8547bfddedc12ee1c3cd5c39575e780c2e8c08b0d27af97a7"
+PCB8_RELIEF_REPLACEMENTS = {
+    "experiments/mechanical_r2_material_plan.py":
+        "f1ddf6091c9c19138405b55a44715271b1c17a869cba1839d506d2cad01b3e3f",
+    "experiments/mechanical_r2_docking.py":
+        "21f34b772f6856ce6ff0702e3ef495ef18b2655667562578e2146d9f614a0987",
+}
+AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE, GNSS_REPLAY_MODE, PCB8_RELIEF_MODE)
 HISTORY_TOKEN_ENV = "MECHANICAL_R2_HISTORY_TOKEN"
 SINGLE_REPLAY_MODES = (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE,
                        SOURCE_POSITIVE_REPLAY_THIRD_MODE)
@@ -71,7 +81,7 @@ RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_THIRD_MODE: "ubuntu-22.04", GNSS_MODE: "ubuntu-24.04",
-                 GNSS_REPLAY_MODE: "ubuntu-22.04"}
+                 GNSS_REPLAY_MODE: "ubuntu-22.04", PCB8_RELIEF_MODE: "ubuntu-24.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
@@ -481,28 +491,50 @@ def gnss_environment():
 
 
 def hydrate_gnss067(head, parent, summary):
+    hydrate_successor_native(GNSS_MODE, head, parent, summary)
+
+
+def hydrate_pcb8_relief068(head, parent, summary):
+    hydrate_successor_native(PCB8_RELIEF_MODE, head, parent, summary)
+
+
+def hydrate_successor_native(mode, head, parent, summary):
+    if mode == GNSS_MODE:
+        label, pinset, pin_digest, module, current_count = (
+            "GNSS", GNSS_PINSET, GNSS_PINSET_SHA256, GNSS_MODULE, 28)
+    elif mode == PCB8_RELIEF_MODE:
+        label, pinset, pin_digest, module, current_count = (
+            "PCB8", PCB8_RELIEF_PINSET, PCB8_RELIEF_PINSET_SHA256, PCB8_RELIEF_MODULE, 38)
+    else:
+        raise ValueError("Unsupported native successor input closure")
     if not all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (head, parent)):
-        raise ValueError("GNSS hydration requires exact marker and source SHAs")
-    body = GNSS_PINSET.read_bytes()
-    if hashlib.sha256(body).hexdigest() != GNSS_PINSET_SHA256:
-        raise ValueError("GNSS input pinset differs from the reviewed digest")
+        raise ValueError(f"{label} hydration requires exact marker and source SHAs")
+    body = pinset.read_bytes()
+    if hashlib.sha256(body).hexdigest() != pin_digest:
+        raise ValueError(f"{label} input pinset differs from the reviewed digest")
     pins = json.loads(body)
     frozen = pins["frozen_hashes"]
-    current = set(pins["supplemental_current"])
+    supplements = pins["supplemental_current"]
+    inherited = {}
     archived = {PRODUCER: [], PACKET: []}
     for key in frozen:
         revision, path = key.split(":", 1)
         archived[revision].append(path)
         if revision == PRODUCER and (path.startswith("experiments/") or path.endswith("/P126_3D.stp")):
-            current.add(path)
-    if len(frozen) != 30 or len(current) != 28 or pins["mode"] != GNSS_MODE:
-        raise ValueError("GNSS input pinset differs from the 30/28 closure")
+            inherited[path] = frozen[key]
+    if mode == PCB8_RELIEF_MODE and (len(inherited) != 23 or len(supplements) != 15
+                                    or inherited.keys() & supplements.keys()
+                                    or not PCB8_RELIEF_REPLACEMENTS.keys() <= inherited.keys()):
+        raise ValueError("PCB8 inherited and supplemental paths differ from the reviewed closure")
+    current = inherited.keys() | supplements.keys()
+    if len(frozen) != 30 or len(current) != current_count or pins["mode"] != mode:
+        raise ValueError(f"{label} input pinset differs from the 30/{current_count} closure")
     run("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
         "--no-recurse-submodules", "--filter=blob:none", ORIGIN, PRODUCER, PACKET,
         env=gnss_environment())
     for revision, paths in archived.items():
         fetch_blob_paths(revision, paths)
-    manifest_path = GNSS_PINSET.relative_to(ROOT).as_posix()
+    manifest_path = pinset.relative_to(ROOT).as_posix()
     fetch_blob_paths(head, sorted(current | {manifest_path}))
     sparse = (*BASE_PATHS, f"/{manifest_path}", *(f"/{path}" for path in sorted(current)))
     env = gnss_environment()
@@ -510,16 +542,18 @@ def hydrate_gnss067(head, parent, summary):
                    input="\n".join(sparse) + "\n", text=True, cwd=ROOT, check=True, env=env)
     receipt = summary / "input-verification.json"
     with receipt.open("xb") as output:
-        run(sys.executable, "-s", "-B", "-m", GNSS_MODULE, "--verify-inputs-only",
-            "--pinset-sha256", GNSS_PINSET_SHA256, "--source-commit", parent, env=env, stdout=output)
+        run(sys.executable, "-s", "-B", "-m", module, "--verify-inputs-only",
+            "--pinset-sha256", pin_digest, "--source-commit", parent, env=env, stdout=output)
     result = json.loads(receipt.read_text())
     digests = result["executing_source_hashes"]
-    if (result["status"] != "inputs-verified" or result["mode"] != GNSS_MODE
+    if (result["status"] != "inputs-verified" or result["mode"] != mode
             or result["head_commit"] != head or result["source_commit"] != parent
-            or result["pinset_sha256"] != GNSS_PINSET_SHA256 or result["eligible_final_verdict"] is not False
+            or result["pinset_sha256"] != pin_digest or result["eligible_final_verdict"] is not False
             or result["frozen_input_hashes"] != frozen or set(digests) != current
             or any(digests[path] != sha(ROOT / path) for path in current)):
-        raise ValueError("GNSS successor input receipt differs from the exact source closure")
+        raise ValueError(f"{label} successor input receipt differs from the exact source closure")
+    if mode == PCB8_RELIEF_MODE and digests != {**inherited, **supplements, **PCB8_RELIEF_REPLACEMENTS}:
+        raise ValueError("PCB8 successor input receipt differs from the pinned executing digests")
 
 
 def hydrate(mode, head, summary):
@@ -609,8 +643,9 @@ def hydrate(mode, head, summary):
 
 
 def install(mode, tools, summary):
-    if mode in (MODES[0], GNSS_MODE) or mode in CURRENT_NATIVE_INPUTS:
-        env = gnss_environment() if mode == GNSS_MODE else os.environ
+    clean_native = mode in (GNSS_MODE, PCB8_RELIEF_MODE)
+    if mode == MODES[0] or clean_native or mode in CURRENT_NATIVE_INPUTS:
+        env = gnss_environment() if clean_native else os.environ
         runtime, identity = native_python(env, tools, summary)
         json_write(summary / "native-python.json", {"executable": str(runtime), **identity})
         prefix = Path(identity["expected_prefix"])
@@ -685,6 +720,12 @@ def run_gnss_finish_native(tools, summary, output, parent):
     python, env = verified_native_child(tools, summary, gnss_environment())
     run(str(python), "-s", "-B", "-m", GNSS_MODULE, "--output", str(output),
         "--pinset-sha256", GNSS_PINSET_SHA256, "--source-commit", parent, env=env)
+
+
+def run_pcb8_relief_native(tools, summary, output, parent):
+    python, env = verified_native_child(tools, summary, gnss_environment())
+    run(str(python), "-s", "-B", "-m", PCB8_RELIEF_MODULE, "--output", str(output),
+        "--pinset-sha256", PCB8_RELIEF_PINSET_SHA256, "--source-commit", parent, env=env, timeout=240)
 
 
 def verified_native_child(tools, summary, env):
@@ -974,7 +1015,7 @@ def main():
             raise FileExistsError(CAPTURE)
         policy = CONFIG / f"{mode}-policy.json"
         if mode in AUTH_HISTORY_MODES:
-            reference_mode = {GNSS_MODE: SOURCE_POSITIVE_MODE,
+            reference_mode = {GNSS_MODE: SOURCE_POSITIVE_MODE, PCB8_RELIEF_MODE: SOURCE_POSITIVE_MODE,
                               GNSS_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE}.get(mode, MODES[1])
             if policy.read_bytes() != (CONFIG / f"{reference_mode}-policy.json").read_bytes():
                 raise ValueError("Opt-in route policy differs from the existing resource limits")
@@ -999,7 +1040,9 @@ def main():
         copy_diagnostics = mode != MODES[1]
         output = stage / mode if copy_diagnostics else CAPTURE
         cli = [sys.executable, "-B", __file__]
-        if mode == GNSS_MODE:
+        if mode == PCB8_RELIEF_MODE:
+            execution = [*cli, "run-pcb8-relief-native", str(tools), str(summary), str(output), parents[0]]
+        elif mode == GNSS_MODE:
             execution = [*cli, "run-gnss-finish-native", str(tools), str(summary), str(output), parents[0]]
         elif mode in REPLAY_MODES:
             execution = [*cli, "capture-replays", head, str(tools), str(summary), str(output)]
@@ -1016,7 +1059,8 @@ def main():
             execution = [*cli, action, str(tools), str(summary), str(output)]
         else:
             execution = [*cli, "capture", head, str(tools), str(summary)]
-        inputs = ([*cli, "hydrate-gnss067", head, parents[0], str(summary)] if mode == GNSS_MODE
+        successor_hydrator = {GNSS_MODE: "hydrate-gnss067", PCB8_RELIEF_MODE: "hydrate-pcb8-relief068"}.get(mode)
+        inputs = ([*cli, successor_hydrator, head, parents[0], str(summary)] if successor_hydrator
                   else [*cli, "hydrate", mode, head, str(summary)])
         work = {
             "inputs": inputs,
@@ -1048,7 +1092,11 @@ if __name__ == "__main__":
             hydrate_gnss067(args[0], args[1], Path(args[2]))
         elif action == "run-gnss-finish-native" and len(args) == 4:
             run_gnss_finish_native(*(Path(arg) for arg in args[:3]), args[3])
-        elif action == "hydrate" and args[0] in MODES and args[0] != GNSS_MODE:
+        elif action == "hydrate-pcb8-relief068" and len(args) == 3:
+            hydrate_pcb8_relief068(args[0], args[1], Path(args[2]))
+        elif action == "run-pcb8-relief-native" and len(args) == 4:
+            run_pcb8_relief_native(*(Path(arg) for arg in args[:3]), args[3])
+        elif action == "hydrate" and args[0] in MODES and args[0] not in (GNSS_MODE, PCB8_RELIEF_MODE):
             hydrate(args[0], args[1], Path(args[2]))
         elif action == "install" and args[0] in MODES:
             install(args[0], Path(args[1]), Path(args[2]))

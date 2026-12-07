@@ -1,0 +1,133 @@
+{
+  "status": "private proposal only",
+  "current_canonical_prefix": "d264105",
+  "producer": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+  "packet": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+  "historical_identity_count": 30,
+  "historical_exact_map_reference": {
+    "path": "configs/dispatch/native-gnss067-attempt01-inputs.json",
+    "sha256": "9194152160cf530c99e5adbb6a119d4a357ea7c9d8b790677beeeb52b09ab587",
+    "key": "frozen_hashes"
+  },
+  "reviewed_replacements": {
+    "experiments/mechanical_r2_docking.py": {
+      "old": "983c9a32e2932878c2d09d8144019ea539aed08dc99e86ab94e8d5da8d062352",
+      "new": "21f34b772f6856ce6ff0702e3ef495ef18b2655667562578e2146d9f614a0987"
+    },
+    "experiments/mechanical_r2_material_plan.py": {
+      "old": "7d21b289c5eeaa061d98b56016b296423ecb14b91f531a39df1c5c473a6f32d0",
+      "new": "f1ddf6091c9c19138405b55a44715271b1c17a869cba1839d506d2cad01b3e3f"
+    }
+  },
+  "reviewed_source_sha256": {
+    "experiments/mechanical_r2_interface_corpus.py": "5c5757d29d07166ddcd4f0312cc0e014d6b130c6d2d19cdcb5bfc25617923786",
+    "experiments/mechanical_r2_source_positive_probe.py": "78082a2cca03a58ea682841d700891932d9ea094aaad63cf42d3e8b6b80bfd78",
+    "experiments/mechanical_r2_system_cad.py": "449753f98e930d96d2990e71280525e4e12278bdc9d803402c8fbfca9781df83",
+    "experiments/mechanical_r2_interface_probe.py": "142962ea52bbab353fccbbe3e429901307909aeae91d06b9898548121464156f",
+    "experiments/mechanical_r2_routing_support.py": "e642405e831508ee67bc2ad961d85daad109e03d9387236c4644de0eb7c6ce6c",
+    "experiments/mechanical_r2_pair_local_probe.py": "58eb2b0cd8a4e871bddaeda8250041f5beda70516e83cd1a791fa6e7d540c2e0",
+    "research/evidence/mechanical-checkpointed-system-056/geometry-service-diagnosis.md": "a5a48be4bc8797a1dde0b7346e7fe8bccf8dccadb15a745b9c0e95f9dd17be40"
+  },
+  "comparison065": {
+    "run": 47820536880,
+    "marker": "2c6e6bc33f683ac69959654d1b3276fc67df258d",
+    "source_parent": "1f495b1b800eb099cafb0203f6c62540147fbb17",
+    "original_accepted_mm3": 0.011918107088027126,
+    "manifest_sha256": "dd5a6a7e8b75ee5dcc292fb77c7656c9644047532ce83e072fd031318d1f49fd",
+    "provenance_sha256": "f997b31f8789acee9b4419dcb77594334d5d2938b9a7c882a5cc450fa6a3ef92",
+    "brep_sha256": "4a9c47cb462f6f05839372f85b1934c70a331eb3551ec2eb0ed2d8e8a1fd0b52",
+    "rerun": false
+  },
+  "operand_order": [
+    [
+      "PCB8/PCB8-tray",
+      0
+    ],
+    [
+      "dock/PCB8-post0-screw",
+      0
+    ]
+  ],
+  "nominal": {
+    "axis_xy_mm": [
+      31,
+      190.75
+    ],
+    "cut_diameter_mm": 6,
+    "cut_z_mm": [
+      137.8,
+      143.9
+    ],
+    "head_diameter_mm": 5.5,
+    "head_z_mm": [
+      140.682,
+      143.682
+    ],
+    "nominal_radial_reserve_mm": 0.25,
+    "nominal_top_reserve_mm": 0.218,
+    "cap_axis_mm": [
+      26,
+      197.25
+    ]
+  },
+  "adverse": {
+    "diameter_mm": 5,
+    "axis_xy_mm": [
+      31,
+      190.75
+    ],
+    "cut_z_mm": [
+      137.8,
+      143.9
+    ],
+    "expect_above_pair_limit": true
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "ocp": "8.0.1.1.0",
+    "cad_pins": 58,
+    "threads": 1,
+    "lock_sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b"
+  },
+  "policy": {
+    "native_policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "phase_timeout_seconds": 720,
+    "proposed_collector_subbudget_seconds": 240,
+    "proposed_science_cap_bytes": 8388608
+  },
+  "separate_gates": {
+    "pcb8_wired_movers": 98,
+    "full_travel_mm": 120.85000025,
+    "max_sampling_mm": 0.5,
+    "integrated_service_checks": 51,
+    "raw_face_allowance_mm": 0.5
+  },
+  "nominal_acceptance": [
+    "positive 3D solid-set clearance certificate",
+    "completed valid empty native Common and verified raw BREP",
+    "one valid connected tray and actual protected material witnesses",
+    "original/local endpoint state unchanged"
+  ],
+  "preregistration_blockers": [
+    "exact protected native witness coordinates and limits",
+    "actual pinned OCP binding and hosted distance-control results"
+  ],
+  "spawned_execution": false,
+  "eligible_final_verdict": false,
+  "distance_method": {
+    "status": "proposed nominal numerical method, actual binding/runtime/control gate unexecuted",
+    "upstream_commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "contract_sha256": "e042147d256f3cf8f52ed3c23a3c33768868979b3400a9423b11378afac094e8",
+    "solid_classifier_tolerance_mm": 0.001,
+    "deflection_mm": 1e-07,
+    "nominal_min_distance_mm": 0.1,
+    "nominal_point_distance_agreement_mm": 1e-06,
+    "max_retained_solution_pairs": 64,
+    "controls": [
+      "disjoint unit boxes 1 mm gap",
+      "contained unit box inside side-4 box, both argument orders"
+    ],
+    "formal_error_bound_claimed": false
+  }
+}

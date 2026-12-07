@@ -57836,6 +57836,311 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical-pcb8-relief-068",
+      "title": "PCB8 corner relief native coupon",
+      "stage": "design",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-07T15:44:35.012624+00:00",
+      "updated_at": "2026-12-07T16:51:33.258375+00:00",
+      "question": "Can the exact nominal PCB8 corner relief provide positive native solid separation and preserve the complete local tower/guide material while an independent undersized relief retains the original-type collision?",
+      "outcome": "Nativeunexecuted. CollectorfullsoftwareGREEN47867461689 preserved; native-routeRED47869232828 verified47combinedpass/twooldSKIP and110dispatch4expectedFAIL/3ERROR. Minimal additive16throute passedindependentsource review; fullguardedGREEN pending. No originalsystemgatepassed.",
+      "next_steps": "Verify fullguarded110dispatch/47combined/source+visual106pageGREEN onexactreviewedroute; saveequal localtree/mergeonlytestedhead. Thenfreshlive-notice proof/sourcefreeze/one-shotcontrollerreview before native068request.",
+      "notebook": "research/notebooks/mechanical-pcb8-relief-068.md",
+      "metadata_notes": "Planned nominal CAD coupon only. Custom R2 PETGtray and frozen nominal SSCF-M3-10-A2 screw proxy are geometric inputs; no new part/vendor selection. Existing056BOM/manufacturer sources stay authoritative; actual delivered tolerances/print material remain unqualified. Empty parts list is not an inventory. All11externalbearingpatches and every original system/manufacturing/load gate remain open. No native execution, result figure or actual screenshot exists. Nativecontrol failure064 and archivedpositive065 preserved. Root hand edits use Git authority, no fabricated CLIevents. UpstreamOCCT C++ is an immutable URL/hash review reference, not a projectsource checkout compiled by this coupon; actualOCPwheel/runtime and behavior remain separate.",
+      "software": [
+        {
+          "name": "Python",
+          "version": "3.11.15",
+          "role": "Planned pinned native runtime; not yet executed",
+          "evidence": "research/evidence/mechanical-pcb8-relief-068/preregistration/scope.json"
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "Planned pinned native runtime; not yet executed",
+          "evidence": "research/evidence/mechanical-pcb8-relief-068/preregistration/scope.json"
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "Planned pinned native runtime; not yet executed",
+          "evidence": "research/evidence/mechanical-pcb8-relief-068/preregistration/scope.json"
+        },
+        {
+          "name": "Research Workflow",
+          "version": "0.8.0",
+          "role": "Planned pinned native runtime; not yet executed",
+          "evidence": "research/evidence/mechanical-pcb8-relief-068/preregistration/scope.json"
+        }
+      ],
+      "parts": [],
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+          "path": "configs/mechanical-r2/system-placement-056-freeze.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "37e744d961f25e41bb3699c14e76a66b80f16b56",
+          "path": "experiments/mechanical_r2_docking.py"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/clearance-method-review.json",
+          "sha256": "11fea37942360c1eedfc1c8ef2e3039d596b3fda831160f6649c00965c8aa812",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/clearance-method-review.md",
+          "sha256": "0de090024a6b93f687f8f6a2069c5edaf475d64972f546e546b98db83ac5dbb8",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/clearance-method.json",
+          "sha256": "e042147d256f3cf8f52ed3c23a3c33768868979b3400a9423b11378afac094e8",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/clearance-method.md",
+          "sha256": "05ab0054d609e3bf7654db830312a15de48a4343ce77211c86ec546dac83874b",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/pcb8-protected-witness-contract.json",
+          "sha256": "570c4e928b7a68466198a6d64cc0ae0b7673f4328407a02fe94f91ecca25c293",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/pcb8-protected-witness-contract.md",
+          "sha256": "76d281261842a082754d93229ff7bbf03f332fe73ec0d88315969e4e9d827736",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/pcb8-relief-native-plan.json",
+          "sha256": "41a368f4d32455e13cf8f247dc91586242da6f6c509a1b6b4d40b0cb8e038358",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/pcb8-relief-native-plan.md",
+          "sha256": "57812088b6c86212e493b215900e12301c8331c37cf607573b2949b93b48c7e5",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/scope.json",
+          "sha256": "6d75f9b5b70525c813dda3d42028df257212c2a0a24a8b4d98e71360681baf1c",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/upstream-source-receipt.json",
+          "sha256": "f67505b4e68245bc6537228eeb2c79887b7b0d900d84954f8c922b1359d5f0ca",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/witness-review.json",
+          "sha256": "db03a4e08ee5358ec6778471fee29d57dfac4c57c05250d0afade555d28ae7e4",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/witness-review.md",
+          "sha256": "5ff1d293bc01057e9eb639a42c260ec8cd1fff47b9c5ca34b5b2c3f5e6d4c435",
+          "description": "Pre-execution selected scope, analytic witness predictions, exact-version method or independent design review; no native observation"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/tests.patch",
+          "sha256": "f482b60d3c29ad5c84d6327aa1e53d5c84f6cd6b7595cb142771c65ed3ee4b74",
+          "description": "Unexecuted15methodtest-first protocol and independently reviewed planned source; hosted missing-moduleRED pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/test-contract.md",
+          "sha256": "fece6c0f5bdf1333fd75b49fad449d16a547fb5df8ddd5a738488ff510764488",
+          "description": "Unexecuted15methodtest-first protocol and independently reviewed planned source; hosted missing-moduleRED pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/planned-source-review.md",
+          "sha256": "c927ff353e3e55bca9cefeda0c346fadf59c2a370b3f08ff469432ad3efcf58c",
+          "description": "Unexecuted15methodtest-first protocol and independently reviewed planned source; hosted missing-moduleRED pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/planned-source-review.json",
+          "sha256": "fc773eb9e8a7443b4c456b6d36bc01e4ce655cc8e8961540a3b1188a8aa4f4fc",
+          "description": "Unexecuted15methodtest-first protocol and independently reviewed planned source; hosted missing-moduleRED pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/test-preparation.json",
+          "sha256": "d4d240d9416c5c5c520fae369686ef2248c741db67c5f87a07863356dd69c5ac",
+          "description": "Unexecuted15methodtest-first protocol and independently reviewed planned source; hosted missing-moduleRED pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/software-red-provider.zip",
+          "sha256": "b2e4818178dbf6efa8cfe2caf22513c6aad3732e13e09a0a015743057d0a43e1",
+          "description": "Actual hosted missing-module softwareRED and independent test-source review;15proposednewmethods unexecuted/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/software-red.json",
+          "sha256": "ce2a10fc0f0b199388d4afc8d09152f0f5c1cf63cd1039048ec6f6288e48ebf7",
+          "description": "Actual hosted missing-module softwareRED and independent test-source review;15proposednewmethods unexecuted/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/test-contract-review.md",
+          "sha256": "e49fb6db4cede2e03ac5df4462afc68b08105e39488fafc0830da4ce4d4c860d",
+          "description": "Actual hosted missing-module softwareRED and independent test-source review;15proposednewmethods unexecuted/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/test-contract-review.json",
+          "sha256": "60627347894056da6c578bb9a9258fad9427e05535003c8feecbf94c903ccc82",
+          "description": "Actual hosted missing-module softwareRED and independent test-source review;15proposednewmethods unexecuted/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/implementation-review-blocked.md",
+          "sha256": "e8751511e46b020c7ea207f2a1b72309145fa06c7f3b5490f1dd1e1fdb75d031",
+          "description": "Unexecuted sourcecandidate review and focused evidence-retention tests; expectedhostedhardeningRED before fixes/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/implementation-review-blocked.json",
+          "sha256": "cd25323aa7332553e0148ca94eb9a8a60051623987d522cf7a812710005de52d",
+          "description": "Unexecuted sourcecandidate review and focused evidence-retention tests; expectedhostedhardeningRED before fixes/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/hardening-tests.patch",
+          "sha256": "73a1fb9a98e891f320bfa2cfe11bcf1b3944db472931d7f89653161e17a9e877",
+          "description": "Unexecuted sourcecandidate review and focused evidence-retention tests; expectedhostedhardeningRED before fixes/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/hardening-plan.md",
+          "sha256": "6596c32371e9b32f97eabe88a9d65dd9657fab561736cb187591da3b4142c262",
+          "description": "Unexecuted sourcecandidate review and focused evidence-retention tests; expectedhostedhardeningRED before fixes/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/hardening-preparation.json",
+          "sha256": "e99478546f67d9e3467cb32b945b2ccc0e85e0b9dd712130064cd1ad2f180c9d",
+          "description": "Unexecuted sourcecandidate review and focused evidence-retention tests; expectedhostedhardeningRED before fixes/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/hardening-red-provider.zip",
+          "sha256": "6f0133c0c8f66c37a5fb1b41d03d8b0ca9445e59279703d40a7f9d565dd375aa",
+          "description": "Original guarded hardeningRED:exact3verified source/evidence regressions; original15collector tests pass; no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/hardening-red.json",
+          "sha256": "736c238523e7ca86aada0daaa52b13828862b3e011a1371624d913174bb59ee7",
+          "description": "Original guarded hardeningRED:exact3verified source/evidence regressions; original15collector tests pass; no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/hardening-review.md",
+          "sha256": "56a5bb3c40d23cf8e94448c2bf4701b21c50847384b0675af4fe254cc8c84eea",
+          "description": "Independent sourcehardeningPASS and exactcandidate preparation after actualRED; fullhostedGREEN/nativevalidation pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/hardening-review.json",
+          "sha256": "40226aaff2d2f973a8074272fd7789a0de3c5c43984fc0b801697d1fe9b43c97",
+          "description": "Independent sourcehardeningPASS and exactcandidate preparation after actualRED; fullhostedGREEN/nativevalidation pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/software-preparation.json",
+          "sha256": "2ae511a4ed2fa6be407085824ccf4988fd382aec6ba0de3115f4efcfc4b500ae",
+          "description": "Independent sourcehardeningPASS and exactcandidate preparation after actualRED; fullhostedGREEN/nativevalidation pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/software-green-attempt01-provider.zip",
+          "sha256": "0df98aa576391b3d9b1378bb00b603f01c967be0ac7af8b03f16406acb3e3f07",
+          "description": "Original publication-check failure and minimal upstream-reference metadata correction; softwarepassed/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/software-green-attempt01.json",
+          "sha256": "2600663034379a5bc77b6f886d65f0bdbadfb6222d23485a4fbe57188973d87a",
+          "description": "Original publication-check failure and minimal upstream-reference metadata correction; softwarepassed/no nativeCAD"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/upstream-reference-classification.md",
+          "sha256": "2e70b9e896c40e76b9d79459170e0775831a8d4363830cc2d247c90614e1d195",
+          "description": "Original publication-check failure and minimal upstream-reference metadata correction; softwarepassed/no nativeCAD"
+        },
+        {
+          "path": "configs/dispatch/native-pcb8-relief068-attempt01-inputs.json",
+          "sha256": "bda9eaf613af30c8547bfddedc12ee1c3cd5c39575e780c2e8c08b0d27af97a7",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "configs/dispatch/native-pcb8-relief068-attempt01-policy.json",
+          "sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/collector-software-green-provider.zip",
+          "sha256": "e500ecd462a1dd0dadc3afd2557370ebed5edb55e6b3eb7ce861e0bd698091b8",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/implementation-plan.json",
+          "sha256": "cbaaace00d13acdda64794e754f9d58c05a05db6b8ba43378d148efdfd92c62b",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/implementation-plan.md",
+          "sha256": "ecdb5e7d66d0358ef855497413a2740f48ff1a6f7d865da6b45d07c1e6569817",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/reference-fix-review.json",
+          "sha256": "7fa5a6a367073564ee393a3f923fc3d8bd8430d1e913f1bb87aa437827f8d393",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/reference-fix-review.md",
+          "sha256": "294dc408ff9e15b09dda127882516ea97d4cc6ca7d7ba974a1fd4a5239447e68",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/test-preparation.json",
+          "sha256": "27151198ea6783914ae0b28fac24e44b3392831cb2200f717688077fc80749b9",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/tests.patch",
+          "sha256": "6f0efa6931835c4e75af7f7f828eb7d1a0e0ead6069b6fae6bfd4a38e688e926",
+          "description": "Fixedsourceclosure and test-first guardednative068route preparation; no native request/run, softwaregate in receipt"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/implementation-review.md",
+          "sha256": "2820cfb9a1bf2e8645ea8a4a92efd76693d5d7403eb2edcb7b50f41a47aaefe6",
+          "description": "ActualmissingrouteRED and independently reviewed additive native068route; no nativeobservation/fullhostedGREEN pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/implementation-review.json",
+          "sha256": "f154cde8a5836961228ba5d9c6885b2a06c3d2b79ef8b3c6f095298164f15e62",
+          "description": "ActualmissingrouteRED and independently reviewed additive native068route; no nativeobservation/fullhostedGREEN pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/route-red-provider.zip",
+          "sha256": "f1b22959574b86aba37e412e7ca145291519266efdb31630d5ded0d73c3bff0a",
+          "description": "ActualmissingrouteRED and independently reviewed additive native068route; no nativeobservation/fullhostedGREEN pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/route-red.json",
+          "sha256": "87095a7f165393079ec16aa127801a6dfd85534a4007d84a2931c9d9b4db76ea",
+          "description": "ActualmissingrouteRED and independently reviewed additive native068route; no nativeobservation/fullhostedGREEN pending"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-relief-068/dispatch-preparation/software-preparation.json",
+          "sha256": "d14a05cabed66263d49f709416fac834f8914d180faab957607c12e71eb7f444",
+          "description": "ActualmissingrouteRED and independently reviewed additive native068route; no nativeobservation/fullhostedGREEN pending"
+        }
+      ],
+      "links": [
+        {
+          "label": "Pinned upstream OCCT8.0.1 distance implementation reference; filehash in source receipt",
+          "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.cxx"
+        },
+        {
+          "label": "Pinned upstream OCCT8.0.1 distance API header reference; filehash in source receipt",
+          "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.hxx"
+        }
+      ]
     }
   ],
   "edges": [
@@ -58774,6 +59079,24 @@
       "to": "mechanical-gnss-finish-067",
       "relation": "informs",
       "rationale": "Preserved frozen geometry and reviewed finish correction inform the later independent native measurement."
+    },
+    {
+      "from": "mechanical-checkpointed-system-056",
+      "to": "mechanical-pcb8-relief-068",
+      "relation": "informs",
+      "rationale": "Frozen original descriptor, failures and mounted hardware define this later local coupon."
+    },
+    {
+      "from": "mechanical-source-positive-065",
+      "to": "mechanical-pcb8-relief-068",
+      "relation": "informs",
+      "rationale": "Archived exact positive comparator and ownership/preservation protocol inform the later corrected/adverse coupon; no original pair rerun."
+    },
+    {
+      "from": "mechanical-finish-corrections-066",
+      "to": "mechanical-pcb8-relief-068",
+      "relation": "informs",
+      "rationale": "Reviewed explicit nominal PCB8 helper is software input, not prior native fit acceptance."
     }
   ]
 }

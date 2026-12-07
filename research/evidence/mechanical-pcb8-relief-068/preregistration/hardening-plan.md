@@ -1,0 +1,9 @@
+# Evidence-retention and verified-context regressions
+
+The final material adapter already rejects unstable or invalid native snapshots. Main fails to pass its rejected-state report callback, leaving only the BREP. A regression invokes the real main-to-material bridge with explicit synthetic low-level invalid samples and requires both complete state records to reach the scoped retainer. Native eligibility must continue to fail; no duplicate safety gate or invented native observation is added.
+
+The final main manifest write bypasses its128KiB reserve and aggregate8MiB science bound. A second synthetic regression completes the mocked arms with oversized manifest metadata. It requires a failed bounded terminal manifest, all prior Common bytes unchanged, and an exact lossless attempted-manifest gzip when it fits the existing caps. The fallback identifies this as an unfinalized attempted manifest, not qualification; no truncated success. If real overflow evidence cannot fit, record a bounded failure/hash/length and preserve existing artifacts without relaxing limits.
+
+A third isolated regression assembles the verified context from the real frozen scope with explicit synthetic transport/archive seams. The source scope names actual_screw_contains; both runtime arm selections must expose the explicitly translated screw_contains expected by the native witness adapter. The candidate currently leaves the field untranslated. This is a source contract mismatch, not a new geometry or acceptance limit.
+
+The original15tests remain; three new methods bring the proposed suite to18. Production bytes1079aadc/06d63bfb remain unchanged for actual hosted RED. No native source request, pinset or route exists. The optional hard-timeout operation-trace refinement remains a documented partial-evidence limitation, not a new scope or proof gate. Actual per-operation record retention and all full flags/BREP evidence stay mandatory for completed observations.

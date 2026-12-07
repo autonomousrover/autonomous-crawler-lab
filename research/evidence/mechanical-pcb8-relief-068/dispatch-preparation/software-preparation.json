@@ -1,0 +1,31 @@
+{
+  "scope": "Minimaladditive16thnative route afteractualRED; fullhostedGREEN pending/no nativeexecution",
+  "review": {
+    "spec": "PASS for guarded hosted validation",
+    "quality": "PASS for guarded hosted validation",
+    "reviewed_sha256": {
+      "tools/dispatch-mechanical-r2/hosted_dispatch.py": "4d34601978380b952b0edb743f3f17b7601463d41679bd05233d5280de02e565",
+      ".github/workflows/mechanical-r2-dispatch.yml": "14557b94e27bb57674303ff0266cbf2d39351039809871e51f2ef1683b660509",
+      "tests/test_mechanical_r2_dispatch.py": "f421023f31291963631dd3738cb0b7c4c71f79d773add12974f3c51185163643",
+      "configs/dispatch/native-pcb8-relief068-attempt01-inputs.json": "bda9eaf613af30c8547bfddedc12ee1c3cd5c39575e780c2e8c08b0d27af97a7",
+      "configs/dispatch/native-pcb8-relief068-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+      "experiments/mechanical_r2_pcb8_relief_probe.py": "21cb5195f4bf11a5debe2408521bd1ae73582c3e3c39e16ed024cd09e991bf7d",
+      "experiments/mechanical_r2_pcb8_relief_material.py": "06d63bfb0552a9973fc6be4c29d97b5665634e3e68ee64f76ca89390c387f43f",
+      "tests/test_mechanical_r2_pcb8_relief_probe.py": "0574dadd07542febf5a0569e19b80ae8ffc49ec0dc2ab01b46c2f3d25ff370c6"
+    },
+    "preceding_red_run": 47869232828,
+    "preceding_red_zip_sha256": "f1b22959574b86aba37e412e7ca145291519266efdb31630d5ded0d73c3bff0a",
+    "dispatch_methods": 110,
+    "archived_hashes": 30,
+    "executing_hashes": 38,
+    "collector_timeout_seconds": 240,
+    "enclosing_phase_seconds": 720,
+    "blockers": [],
+    "new_route_green": "pending",
+    "native_launch": "not executed"
+  },
+  "policy": "Byte-identical native65/67policy19eb; old15modeorder/authscope/runner/commands/driver/shell/launcher unchanged",
+  "sourceclosure": "30archived +38executing (23inherited+15supplemental, onlytwo reviewedreplacements), fixedpin bda9eaf613af30c8547bfddedc12ee1c3cd5c39575e780c2e8c08b0d27af97a7",
+  "runtime": "Fresh cleanprivate3.11.15env verifiedidentity/58pins before native; newcollector subprocess timeout240 underunchanged720sharedphaseguard; no detach/retry",
+  "native068": "No controller/request/run yet; actualOCP/kernel/materialbehavior unexecuted"
+}
