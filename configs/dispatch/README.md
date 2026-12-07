@@ -98,3 +98,9 @@ The index records omitted diagnostics and their hashes. The
 `mechanical-r2-stage-<run id>` artifact holds the corresponding raw output.
 An exit zero for any native mode records diagnostic completion with final
 verdict eligibility false.
+
+## Bounded interface corpus 064
+
+`native-interface064-attempt01` uses the same GitHub Ubuntu 24.04 native runtime and byte-identical 720-second, 4096 MiB RSS policy. Its three phases retain fresh admission and locked execution in the default shared state. It freshly verifies the same 30 producer/packet identities and hashes ten current collector/lock inputs. It does not hydrate the archived global comparison files used by 063.
+
+The fixed module runs genuine Solid-root analytic controls, checks preservation of the known modeled PCB8 overlap, checks the successful own-jacket reference, then records one fresh J1524 full-parent query. The stage preserves original/local state, exact rigid placement and actual raw Common BREP. An uncertified empty result stays null, and an invalid parent observation can complete diagnostic collection without a numerical verdict. No clipping, STEP processing, complete assembly replay or automatic follow-on is included. The one-shot source/ref/history and private loader safeguards are unchanged. All previous request refs and evidence remain preserved.
