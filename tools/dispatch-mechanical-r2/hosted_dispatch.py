@@ -43,11 +43,14 @@ GNSS_MODE = "native-gnss067-attempt01"
 GNSS_MODULE = "experiments.mechanical_r2_gnss_finish_probe"
 GNSS_PINSET = CONFIG / f"{GNSS_MODE}-inputs.json"
 GNSS_PINSET_SHA256 = "9194152160cf530c99e5adbb6a119d4a357ea7c9d8b790677beeeb52b09ab587"
-AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE)
+GNSS_REPLAY_MODE = "capture-gnss067-attempt01"
+GNSS_REPLAY_MANIFEST = CONFIG / f"{GNSS_REPLAY_MODE}-manifest.json"
+GNSS_REPLAY_MANIFEST_SHA256 = "4d758c1d5bfde9b3744bf4380b4fcde24db37e6d50029d78193c87ffa7e1e298"
+AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE, GNSS_REPLAY_MODE)
 HISTORY_TOKEN_ENV = "MECHANICAL_R2_HISTORY_TOKEN"
 SINGLE_REPLAY_MODES = (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE,
                        SOURCE_POSITIVE_REPLAY_THIRD_MODE)
-REPLAY_MODES = (REPLAY_MODE, *SINGLE_REPLAY_MODES)
+REPLAY_MODES = (REPLAY_MODE, *SINGLE_REPLAY_MODES, GNSS_REPLAY_MODE)
 REPLAY_STAGES = (
     "mechanical-interface-probe-058",
     "mechanical-native-controls-059",
@@ -67,7 +70,8 @@ RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  REPLAY_MODE: "ubuntu-22.04", SOURCE_POSITIVE_MODE: "ubuntu-24.04",
                  SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04",
                  SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04",
-                 SOURCE_POSITIVE_REPLAY_THIRD_MODE: "ubuntu-22.04", GNSS_MODE: "ubuntu-24.04"}
+                 SOURCE_POSITIVE_REPLAY_THIRD_MODE: "ubuntu-22.04", GNSS_MODE: "ubuntu-24.04",
+                 GNSS_REPLAY_MODE: "ubuntu-22.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
@@ -369,7 +373,8 @@ def replay_manifest_path(mode):
     paths = {REPLAY_MODE: REPLAY_MANIFEST,
              SOURCE_POSITIVE_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_MANIFEST,
              SOURCE_POSITIVE_REPLAY_SECOND_MODE: SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST,
-             SOURCE_POSITIVE_REPLAY_THIRD_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MANIFEST}
+             SOURCE_POSITIVE_REPLAY_THIRD_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MANIFEST,
+             GNSS_REPLAY_MODE: GNSS_REPLAY_MANIFEST}
     if mode not in paths:
         raise ValueError("Unexpected static replay mode")
     return paths[mode]
@@ -379,9 +384,17 @@ def load_replay_manifest(mode=REPLAY_MODE):
     path = replay_manifest_path(mode)
     if mode == REPLAY_MODE:
         stages, path_count, mobile_suffix = REPLAY_STAGES, 63, "063"
+    elif mode == GNSS_REPLAY_MODE:
+        stages, path_count, mobile_suffix = ("mechanical-gnss-finish-067",), 6, "067"
     else:
         stages, path_count, mobile_suffix = ("mechanical-source-positive-065",), 6, "065"
-    manifest = json.loads(path.read_text())
+    if mode == GNSS_REPLAY_MODE:
+        body = path.read_bytes()
+        if hashlib.sha256(body).hexdigest() != GNSS_REPLAY_MANIFEST_SHA256:
+            raise ValueError("GNSS replay manifest differs from the reviewed digest")
+        manifest = json.loads(body)
+    else:
+        manifest = json.loads(path.read_text())
     if (not isinstance(manifest, dict)
             or manifest.get("mode") != mode
             or manifest.get("branch") != f"dispatch/mechanical-r2/{mode}"
@@ -438,11 +451,19 @@ def load_replay_manifest(mode=REPLAY_MODE):
                     or replay["native_run"] != 47820536880 or replay["expected_rows"] != 5
                     or replay["representative_filter"] != "Positive Common volume"):
                 raise ValueError("Unexpected standalone source065 replay scope")
+        if mode == GNSS_REPLAY_MODE:
+            expected_raw = [f"research/evidence/{stage}/attempt01/{name}" for name in
+                            ("manifest.json", "gnss-finish.json", "gnss-finish.brep")]
+            if ([record["path"] for record in raw] != expected_raw
+                    or replay["native_run"] != 47842641817 or replay["expected_rows"] != 5
+                    or replay["representative_filter"] != "Euclidean extent error"):
+                raise ValueError("Unexpected standalone GNSS067 replay scope")
     sizes = [record["bytes"] for record in assets.values()]
     if (len(sizes) != path_count or manifest.get("distinct_paths") != len(sizes)
             or manifest.get("total_references") != references
             or manifest.get("distinct_bytes") != sum(sizes)
-            or sum(sizes) > (1024**2 if mode in SINGLE_REPLAY_MODES else 8 * 1024**2)
+            or sum(sizes) > (8 * 1024**2 if mode == REPLAY_MODE else 1024**2)
+            or (mode == GNSS_REPLAY_MODE and sum(sizes) != 38439)
             or manifest.get("largest_file_bytes") != max(sizes)):
         raise ValueError("Unexpected static replay byte closure")
     if mode == SOURCE_POSITIVE_REPLAY_THIRD_MODE:
@@ -953,7 +974,8 @@ def main():
             raise FileExistsError(CAPTURE)
         policy = CONFIG / f"{mode}-policy.json"
         if mode in AUTH_HISTORY_MODES:
-            reference_mode = SOURCE_POSITIVE_MODE if mode == GNSS_MODE else MODES[1]
+            reference_mode = {GNSS_MODE: SOURCE_POSITIVE_MODE,
+                              GNSS_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MODE}.get(mode, MODES[1])
             if policy.read_bytes() != (CONFIG / f"{reference_mode}-policy.json").read_bytes():
                 raise ValueError("Opt-in route policy differs from the existing resource limits")
         status.update(mode=mode, source_commit=parents[0], host=platform.platform(),
