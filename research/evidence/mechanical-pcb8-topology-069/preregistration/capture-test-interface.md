@@ -1,0 +1,11 @@
+# Pure test interface for the 069 screenshot capture
+
+The frozen display and manifest describe one seven-row replay and six exact static assets totaling 60,170 bytes. The five new Python tests cover mode index 18 and exact first-push Ubuntu 22.04 selector, scoped authentication and guarded capture routing, static-only hydration, fixed manifest and gzip/proof scope, and desktop/mobile report checking. Earlier exact map and token expectations gain the one new member. Earlier validators retain their rules. Alternate digest fixtures exercise scope guards independently of the literal manifest hash.
+
+The three new Node tests exercise the existing captureReplays API. The synthetic Chromium context uses the exact committed six-file input bytes but simulates all DOM, browser, proof and image behavior. Locator clicks must select the actual reset and proof button. The fixture observes per-context genuine route-handler calls made after proof click, separate from general prefetch. It asserts that the driver rejects failed reset, stale or absent fresh proof, repeated GET, invalid visible state, bytes, digest, visible label and transport body mismatch. A mobile proof failure must retain the earlier synthetic desktop output with a failed audit. The synthetic PNG header never constitutes actual screenshot evidence.
+
+For 069 only, control rows add reset_method=button and interactive_proof with literal path/bytes/sha256, status verified and verified_requests=1. Use the visual source's visible idle and verified texts plus structured data errors. Existing test API and audit schemas are unchanged for earlier routes. No production or manifest edit is made here.
+
+Guarded CI runs the Node replay suite before Python dispatcher tests. A Node RED can leave all 125 dispatcher methods unexecuted. First authorize only driver changes after verified Node RED. A subsequent guarded Node GREEN must reach actual Python missing-route RED before dispatcher/workflow changes.
+
+Revision 2 Node SHA-256: bc84e040717474ab5bae6b89cd92e80ffcb91f33d263a300992059cd475e4af6. Fake prefetch calls pass only the URL, so array indexes cannot masquerade as button clicks. The mobile failure case now matches the retained synthetic desktop PNG against its audit size and digest.
