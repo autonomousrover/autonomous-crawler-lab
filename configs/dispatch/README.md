@@ -1,9 +1,9 @@
 # Mechanical R2 hosted dispatch
 
-The native request modes `interface057-probe02` and
-`native-controls059-attempt01` use GitHub-hosted Ubuntu 24.04 x86_64.
+The native request modes `interface057-probe02`, `native-controls059-attempt01`
+and `native-state060-attempt01` use GitHub-hosted Ubuntu 24.04 x86_64.
 `capture056-attempt06` uses GitHub-hosted Ubuntu 22.04 x86_64.
-Each uses one hosted job. The controls policy matches probe02 byte for byte,
+Each uses one hosted job. The controls and operand-state policies match probe02 byte for byte,
 and the capture policy matches attempts04 and05. These policies
 require 6 GiB free disk and 2 GiB available RAM beyond their declared
 reservations. Capacity stays unknown until the runner measures it. Each
@@ -51,6 +51,14 @@ manifest in the mode's stage directory. This mode does not hydrate the original
 producer, recorded packet or supplier geometry, import STEP or launch another
 research phase.
 
+The operand-state mode materializes the same current-marker paths as controls
+and hashes the six collector inputs, including the operand-state probe,
+routing support, Boolean helper and CAD lock. It reuses the verified private
+native runtime and runs only the fixed operand-state module. The stage
+directory retains its diagnostic outputs. This mode uses synthetic controls
+and does not fetch the historical packet or supplier geometry, import STEP or
+automatically advance to another stage.
+
 There are three guarded phases: fetch and verify bounded inputs, install
 the pinned runtime, then execute the requested native diagnostic or isolated capture.
 The source for capture is the actual marker checkout HEAD. The source parent
@@ -88,5 +96,5 @@ when applicable, and SHA-256/size for each retained stage file. Native JSON
 diagnostics up to 1 MiB per file and 8 MiB total are copied to the summary.
 The index records omitted diagnostics and their hashes. The
 `mechanical-r2-stage-<run id>` artifact holds the corresponding raw output.
-An exit zero for either native mode records diagnostic completion with final
+An exit zero for any native mode records diagnostic completion with final
 verdict eligibility false.
