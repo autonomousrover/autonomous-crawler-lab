@@ -1,0 +1,79 @@
+{
+  "status": "planned recorded browser capture; no execution",
+  "mode": "capture-source065-attempt03",
+  "branch": "dispatch/mechanical-r2/capture-source065-attempt03",
+  "request_path": "configs/dispatch/capture-source065-attempt03-request.json",
+  "parent": "Exact committed parent will be frozen before request; capture audit records marker SHA",
+  "runner": "github-hosted ubuntu-22.04 x86_64",
+  "policy_reference": {
+    "path": "configs/dispatch/capture056-attempt06-policy.json",
+    "bytes": 245,
+    "sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575"
+  },
+  "chromium_reference": {
+    "path": "configs/dispatch/capture056-attempt06-chromium.json",
+    "bytes": 411,
+    "sha256": "b81a921bf4ccb2ee3a0a91a1833fa80fa51547c05458c0648297a413c696fbb4"
+  },
+  "desktop_viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "mobile_overflow_only": {
+    "stage_suffix": "065",
+    "width": 390,
+    "height": 844
+  },
+  "replays": [
+    {
+      "stage": "mechanical-source-positive-065",
+      "native_run": 47820536880,
+      "desktop_png": "065-desktop.png",
+      "representative_filter": "Positive Common volume",
+      "expected_rows": 5,
+      "viewer_inputs": [
+        {
+          "path": "research/evidence/mechanical-source-positive-065/visualization/summary.svg",
+          "bytes": 2227,
+          "sha256": "07608182127bdaf23dccf52f92924a1081ac791c10ef81f93955a339d3cbca07"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/visualization/data.json",
+          "bytes": 4252,
+          "sha256": "abb87411925a311e2a2f012bebdda77184ca3b111ab76474fdfed693acaf1e0a"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/visualization/replay.html",
+          "bytes": 4682,
+          "sha256": "64d2a60a105f2a23197e60b5bf69a7abf325d03b64e84f71e846fde4efb2a2bb"
+        }
+      ],
+      "raw_fetch_inputs": [
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/manifest.json",
+          "bytes": 9466,
+          "sha256": "dd5a6a7e8b75ee5dcc292fb77c7656c9644047532ce83e072fd031318d1f49fd"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-query-ready.json",
+          "bytes": 471016,
+          "sha256": "643745313c203e17134ecd38ea6eeff3d71c2cf92e9a1cefdfea15d200cdcb60"
+        },
+        {
+          "path": "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-common.brep",
+          "bytes": 4938,
+          "sha256": "4a9c47cb462f6f05839372f85b1934c70a331eb3551ec2eb0ed2d8e8a1fd0b52"
+        }
+      ]
+    }
+  ],
+  "input_reference_commits": {
+    "native_marker": "2c6e6bc33f683ac69959654d1b3276fc67df258d",
+    "native_source_parent": "1f495b1b800eb099cafb0203f6c62540147fbb17",
+    "replay_source": "Exact immutable parent is frozen after guarded validation; later capture source is separate from native source"
+  },
+  "distinct_paths": 6,
+  "total_references": 6,
+  "distinct_bytes": 496581,
+  "largest_file_bytes": 471016
+}

@@ -1,0 +1,280 @@
+diff --git a/tests/test_mechanical_r2_dispatch.py b/tests/test_mechanical_r2_dispatch.py
+--- a/tests/test_mechanical_r2_dispatch.py
++++ b/tests/test_mechanical_r2_dispatch.py
+@@ -71,6 +71,10 @@
+ }
+ 
+ 
++CAPTURE_AUTH_MODE = "capture-source065-attempt03"
++GNSS_AUTH_MODE = "native-gnss067-attempt01"
++
++
+ class HostedDispatch(unittest.TestCase):
+     def setUp(self):
+         self.mode = dispatch.MODES[1]
+@@ -104,7 +108,9 @@
+                                                  REPLAY_MODE: "ubuntu-22.04",
+                                                  SOURCE_POSITIVE_MODE: "ubuntu-24.04",
+                                                  SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04",
+-                                                 SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04"})
++                                                 SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04",
++                                                 CAPTURE_AUTH_MODE: "ubuntu-22.04",
++                                                 GNSS_AUTH_MODE: "ubuntu-24.04"})
+         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
+         prefix = "refs/heads/dispatch/mechanical-r2/"
+         self.assertIn(
+@@ -821,6 +827,254 @@
+         self.assertEqual(receipt["status"], "denied")
+         self.assertEqual([item["status"] for item in receipt["observations"]],
+                          ["waiting-valid-empty", "waiting-valid-empty"])
++
++    def test_capture065_authenticated_history_uses_only_exact_self_workflow_get(self):
++        from urllib.parse import parse_qs, urlsplit
++
++        branch = "dispatch/mechanical-r2/capture-source065-attempt03"
++        secret = "fixture-history-bearer"
++        current = {"id": 20, "head_branch": branch, "head_sha": self.head, "event": "push"}
++        body = json.dumps({"total_count": 1, "workflow_runs": [current]}).encode()
++        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        request_stub = Mock(return_value=io.BytesIO(body))
++        with (patch.object(dispatch, "open_authenticated_history", request_stub, create=True),
++              patch.object(dispatch.urllib.request, "urlopen") as legacy):
++            dispatch.read_run_history(branch, self.head, 20, summary, token=secret)
++        legacy.assert_not_called()
++        request_stub.assert_called_once()
++        request = request_stub.call_args.args[0]
++        parts = urlsplit(request.full_url)
++        self.assertEqual((parts.scheme, parts.netloc, parts.path),
++                         ("https", "api.github.com",
++                          "/repos/pwdel/autonomous-crawler-lab/actions/workflows/mechanical-r2-dispatch.yml/runs"))
++        self.assertEqual(parse_qs(parts.query), {"branch": [branch], "event": ["push"],
++                                                "page": ["1"], "per_page": ["50"]})
++        self.assertEqual(request.get_method(), "GET")
++        self.assertIsNone(request.data)
++        self.assertEqual(request.get_header("Authorization"), f"Bearer {secret}")
++        receipt = (summary / "workflow-history.json").read_text()
++        self.assertNotIn(secret, receipt)
++        self.assertEqual(json.loads(receipt)["status"], "accepted-first-push")
++
++    def test_capture065_authenticated_history_never_follows_redirects(self):
++        req = urllib.request.Request(dispatch.WORKFLOW_RUNS_API,
++                                     headers={"Authorization": "Bearer fixture-history-bearer"})
++        opener = Mock()
++        with patch.object(dispatch.urllib.request, "build_opener", return_value=opener) as build:
++            dispatch.open_authenticated_history(req, timeout=1)
++        opener.open.assert_called_once_with(req, timeout=1)
++        redirect, = [handler for handler in build.call_args.args
++                     if isinstance(handler, urllib.request.HTTPRedirectHandler)]
++        for target in ("https://unrelated.example/test", "https://api.github.com/rate_limit", "http://api.github.com/"):
++            with self.subTest(target=target):
++                self.assertIsNone(redirect.redirect_request(req, None, 302, "redirect", {}, target))
++
++    def test_capture065_authenticated_transport_rejects_other_hosts_paths_and_methods(self):
++        invalid = (
++            urllib.request.Request("http://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/workflows/mechanical-r2-dispatch.yml/runs"),
++            urllib.request.Request("https://unrelated.example/"),
++            urllib.request.Request("https://api.github.com/repos/other/project/actions/workflows/mechanical-r2-dispatch.yml/runs"),
++            urllib.request.Request(dispatch.WORKFLOW_RUNS_API, method="POST"),
++        )
++        with patch.object(dispatch.urllib.request, "build_opener") as build:
++            for request in invalid:
++                with self.subTest(url=request.full_url), self.assertRaises(ValueError):
++                    dispatch.open_authenticated_history(request, timeout=1)
++        build.assert_not_called()
++
++    def test_capture065_authenticated_history_denies_auth_http_errors_without_fallback(self):
++        branch = "dispatch/mechanical-r2/capture-source065-attempt03"
++        secret = "fixture-history-bearer"
++        for status in (302, 401, 403, 429):
++            with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:
++                summary = Path(directory)
++                headers = {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "123456789",
++                           "Retry-After": f"malformed {secret}", "Set-Cookie": secret}
++                error = urllib.error.HTTPError(dispatch.WORKFLOW_RUNS_API, status,
++                                               secret, headers, io.BytesIO(secret.encode()))
++                with (patch.object(dispatch, "open_authenticated_history",
++                                   side_effect=error, create=True) as authenticated,
++                      patch.object(dispatch.urllib.request, "urlopen") as legacy,
++                      patch.object(dispatch.time, "sleep") as wait):
++                    with self.assertRaisesRegex(RuntimeError, "eligible first push") as caught:
++                        dispatch.read_run_history(branch, self.head, 20, summary, token=secret)
++                authenticated.assert_called_once()
++                legacy.assert_not_called()
++                wait.assert_not_called()
++                self.assertNotIn(secret, str(caught.exception))
++                receipt = (summary / "workflow-history.json").read_text()
++                self.assertNotIn(secret, receipt)
++                self.assertNotIn("Set-Cookie", receipt)
++                parsed = json.loads(receipt)
++                self.assertEqual(parsed["http_status"], status)
++                self.assertEqual(parsed["status"], "denied")
++
++    def test_opt_in_history_missing_token_never_falls_back(self):
++        for mode in (CAPTURE_AUTH_MODE, GNSS_AUTH_MODE):
++            with self.subTest(mode=mode):
++                self.assert_missing_history_token(mode)
++
++    def assert_missing_history_token(self, mode):
++        branch = f"dispatch/mechanical-r2/{mode}"
++        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        with (patch.object(dispatch, "open_authenticated_history", create=True) as authenticated,
++              patch.object(dispatch.urllib.request, "urlopen") as legacy,
++              patch.object(dispatch.time, "sleep") as wait):
++            with self.assertRaisesRegex(RuntimeError, "eligible first push"):
++                dispatch.read_run_history(branch, self.head, 20, summary)
++        authenticated.assert_not_called()
++        legacy.assert_not_called()
++        wait.assert_not_called()
++        self.assertEqual(json.loads((summary / "workflow-history.json").read_text())["status"], "denied")
++
++    def test_opt_in_routes_bind_exact_first_push_runner_policy_and_manifest(self):
++        self.assert_mode_first_push_and_selector(CAPTURE_AUTH_MODE, 12)
++        self.assert_mode_first_push_and_selector(GNSS_AUTH_MODE, 13)
++        for mode, runner, old in (
++                (CAPTURE_AUTH_MODE, "ubuntu-22.04", SOURCE_POSITIVE_REPLAY_SECOND_MODE),
++                (GNSS_AUTH_MODE, "ubuntu-24.04", SOURCE_POSITIVE_MODE)):
++            with self.subTest(mode=mode):
++                self.assertEqual(dispatch.RUNNER_IMAGES[mode], runner)
++                self.assertEqual((dispatch.CONFIG / f"{mode}-policy.json").read_bytes(),
++                                 (dispatch.CONFIG / f"{old}-policy.json").read_bytes())
++        original = dispatch.load_replay_manifest(SOURCE_POSITIVE_REPLAY_SECOND_MODE)
++        candidate = dispatch.load_replay_manifest(CAPTURE_AUTH_MODE)
++        for key in ("replays", "distinct_paths", "distinct_bytes", "mobile_overflow_only",
++                    "desktop_viewport", "chromium_reference", "policy_reference"):
++            self.assertEqual(candidate[key], original[key])
++
++    def test_gnss_route_pins_checked_in_successor_manifest(self):
++        pin_path = dispatch.CONFIG / f"{GNSS_AUTH_MODE}-inputs.json"
++        self.assertEqual(dispatch.GNSS_PINSET, pin_path)
++        self.assertEqual(dispatch.GNSS_PINSET_SHA256, hashlib.sha256(pin_path.read_bytes()).hexdigest())
++        pins = json.loads(pin_path.read_bytes())
++        self.assertEqual(pins["mode"], GNSS_AUTH_MODE)
++        self.assertEqual(len(pins["frozen_hashes"]), 30)
++        self.assertEqual(len(pins["supplemental_current"]), 5)
++
++    def test_gnss_inputs_use_exact_sparse_projection_and_successor_verifier(self):
++        pins = json.loads(dispatch.GNSS_PINSET.read_bytes())
++        frozen = pins["frozen_hashes"]
++        current = set(pins["supplemental_current"])
++        for key in frozen:
++            revision, name = key.split(":", 1)
++            if revision == dispatch.PRODUCER and (name.startswith("experiments/")
++                                                  or name.endswith("/P126_3D.stp")):
++                current.add(name)
++        self.assertEqual(len(current), 28)
++        manifest_path = dispatch.GNSS_PINSET.relative_to(dispatch.ROOT).as_posix()
++        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        verify_cmd = (sys.executable, "-B", "-m", "experiments.mechanical_r2_gnss_finish_probe",
++                      "--verify-inputs-only", "--pinset-sha256", dispatch.GNSS_PINSET_SHA256,
++                      "--source-commit", self.parent)
++
++        def run_phase(*args, **options):
++            if "--verify-inputs-only" in args:
++                self.assertEqual(args, verify_cmd)
++                options["stdout"].write(json.dumps({
++                    "status": "inputs-verified", "mode": GNSS_AUTH_MODE,
++                    "head_commit": self.head, "source_commit": self.parent,
++                    "pinset_sha256": dispatch.GNSS_PINSET_SHA256, "eligible_final_verdict": False,
++                    "frozen_input_hashes": frozen,
++                    "executing_source_hashes": {name: dispatch.sha(dispatch.ROOT / name)
++                                                for name in sorted(current)},
++                }).encode())
++
++        with (patch.object(dispatch, "run", side_effect=run_phase) as invoked,
++              patch.object(dispatch, "fetch_blob_paths") as blobs,
++              patch.object(dispatch.subprocess, "run") as sparse):
++            dispatch.hydrate_gnss067(self.head, self.parent, summary)
++
++        self.assertEqual([c.args for c in invoked.call_args_list if "--verify-inputs-only" in c.args],
++                         [verify_cmd])
++        sparse.assert_called_once()
++        self.assertEqual(sparse.call_args.args[0],
++                         ["git", "sparse-checkout", "set", "--no-cone", "--stdin"])
++        self.assertEqual(set(sparse.call_args.kwargs["input"].splitlines()),
++                         {*dispatch.BASE_PATHS, f"/{manifest_path}", *(f"/{path}" for path in current)})
++        archived = {f"{rev}:{path}" for call in blobs.call_args_list
++                    for rev, paths in [call.args] if rev != self.head for path in paths}
++        self.assertEqual(archived, set(frozen))
++
++    def test_opt_in_main_hands_token_only_to_history_and_keeps_three_phases(self):
++        for mode, version in ((CAPTURE_AUTH_MODE, "22.04"), (GNSS_AUTH_MODE, "24.04")):
++            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
++                self.assert_opt_in_main(mode, version, Path(directory))
++
++    def assert_opt_in_main(self, mode, version, root):
++        var = "MECHANICAL_R2_HISTORY_TOKEN"
++        secret = "fixture-history-bearer"
++        branch = f"dispatch/mechanical-r2/{mode}"
++        evidence, event_path = root / "evidence", root / "event.json"
++        event = {**self.event, "head_commit": {"message": dispatch.marker_subject(mode)}}
++        event_path.write_text(json.dumps(event))
++        request = dict(schema_version=1, mode=mode, event="push", source_commit=self.parent)
++        git_replies = iter((f"{self.head} {self.parent}", json.dumps(request),
++                            dispatch.marker_subject(mode), f"A\t{dispatch.request_path(mode)}"))
++        phases = []
++
++        def fake_git(*unused):
++            self.assertNotIn(var, os.environ)
++            return next(git_replies)
++
++        def history(observed_branch, head, run_id, summary, *, token):
++            self.assertNotIn(var, os.environ)
++            self.assertEqual((observed_branch, head, run_id, token), (branch, self.head, 20, secret))
++
++        def phase(_policy, phase_name, command, _job, _summary):
++            self.assertNotIn(var, os.environ)
++            self.assertNotIn(secret, command)
++            phases.append((phase_name, command[3:]))
++
++        env = {**self.env, var: secret, "GITHUB_REF": f"refs/heads/{branch}",
++               "GITHUB_EVENT_PATH": str(event_path), "DISPATCH_EVIDENCE": str(evidence),
++               "GITHUB_RUN_ID": "20"}
++        with (patch.dict(os.environ, env, clear=True),
++              patch.object(dispatch.platform, "system", return_value="Linux"),
++              patch.object(dispatch.platform, "machine", return_value="x86_64"),
++              patch.object(dispatch.platform, "freedesktop_os_release",
++                           return_value={"ID": "ubuntu", "VERSION_ID": version}),
++              patch.object(dispatch, "git", side_effect=fake_git),
++              patch.object(dispatch, "read_run_history", side_effect=history) as history_mock,
++              patch.object(dispatch, "dispatch", side_effect=phase)):
++            dispatch.main()
++        history_mock.assert_called_once()
++        self.assertEqual([phase for phase, _ in phases], ["inputs", "install", "execution"])
++        summary, tools, output = map(str, (evidence / "summary", evidence / "toolchain",
++                                          evidence / "stage" / mode))
++        self.assertEqual(phases[1][1], ["install", mode, tools, summary])
++        if mode == GNSS_AUTH_MODE:
++            self.assertEqual(phases[0][1], ["hydrate-gnss067", self.head, self.parent, summary])
++            self.assertEqual(phases[2][1], ["run-gnss-finish-native", tools, summary, output, self.parent])
++        else:
++            self.assertEqual(phases[0][1], ["hydrate", mode, self.head, summary])
++            self.assertEqual(phases[2][1][:-1], ["capture-replays", self.head, tools, summary, output])
++            self.assertFalse(Path(phases[2][1][-1]).exists())
++        for receipt in (evidence / "summary").glob("*.json"):
++            self.assertNotIn(secret, receipt.read_text())
++
++    def test_bootstrap_shields_fake_interpreter_probes_from_history_token(self):
++        selector = dispatch.HERE / "select_hosted_python.sh"
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            probe_log = root / "seen"
++            candidate = root / "fake-python"
++            candidate.write_text(
++                '#!/bin/sh\n'
++                'if [ "$1" = "-I" ]; then\n'
++                '  [ -z "${MECHANICAL_R2_HISTORY_TOKEN+x}" ] || exit 20\n'
++                '  printf "probe\\n" >> "$PROBE_LOG"\n'
++                'else\n'
++                '  [ "$1" = "-B" ] && [ "$MECHANICAL_R2_HISTORY_TOKEN" = "test-only" ] || exit 21\n'
++                '  printf "final\\n" >> "$PROBE_LOG"\n'
++                'fi\n')
++            candidate.chmod(0o700)
++            command = ["bash", "-c", 'source "$1"; shift; run_hosted_python "$@"',
++                       "test", str(selector), str(candidate)]
++            subprocess.run(command, check=True, capture_output=True,
++                           env={**os.environ, "MECHANICAL_R2_HISTORY_TOKEN": "test-only",
++                                "PROBE_LOG": str(probe_log)})
++            self.assertEqual(probe_log.read_text().splitlines(), ["probe", "final"])
+ 
+     def test_marker_binds_event_parent_and_request_only(self):
+         request = dict(schema_version=1, mode=self.mode, event="push", source_commit=self.parent)
