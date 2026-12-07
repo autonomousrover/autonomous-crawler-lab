@@ -22,7 +22,11 @@ After test-first RED/GREEN and independent review, freeze the actual source and 
 
 ## Observations and raw results
 
-Planned only. No060native run, state attribution, result figure or screenshot exists. An automatically rendered planned procedure diagram is not result evidence.
+[Run47779153233](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47779153233), job146493605462, marker2cd2a13d71a7b6e72d500eb1b68c7460a66c9f84 on parentb840d2da35db3cab00e8d3a64afaa1ff12a168db completed all eight units in5.66seconds with exit0 and no resource stop. Actual Python3.11.15, all58package pins and one-thread settings matched the lock. Retained terminal groupRSS372125696B is not a measured peak.
+
+Serialization, inspection and solids-lookup shams were stable. Both operands changed at the composite raw_common helper and retained identical changed hashes in all later query-bearing prefixes. The helper includes **both native Build and Compound.cast**, so060does not separate those operations. Each changed stream differs in exactly one byte:rootCompound Free changes1to0 (leftoffset4583/4609B;right4680/4706B). All other serialized bytes match. [Independent byte analysis](../evidence/mechanical-operand-state-localization-060/attempt01/byte-analysis.md) maps the field using the pinned OCCT8.0.1 writer layout and preserves raw hashes and offsets; no native call trace was recorded. Root mutability-state change remains a failed source-immutability condition, not a benign-cache assumption.
+
+The deliberate right-translation detector changed the right semantic geometry while keeping the left stable. Observer sensitivity was false in the recorded unit order. [All45original outputs](../evidence/mechanical-operand-state-localization-060/attempt01/archive-parts.json) are preserved in the exact provider archive split into three bounded consecutive parts, plus original107285Bsummary, native manifest and receipts. Reassembly SHA256edeac911c909a4a70e2a71f4ae2c38b30ce9264a2cd3d39511d162e1e03caca9 matches the4,360,080Bprovider ZIP; every output member SHA was verified. No geometry, byte or numeric gate was changed. Final figure and actual screenshot remain pending, so the research record stays open for visual audit although execution is complete.
 
 ## Failures and exclusions
 
@@ -38,4 +42,4 @@ The diagnostic is analytic and single-process unless explicitly isolated later. 
 
 ## Next steps
 
-Commit pure regression preparation, observe hosted RED, implement and review the minimal collector, pass full source/registry validation, then freeze and run once. Inspect exact byte/flag differences before choosing any correction or later geometry work.
+Preserve the completed060delivery and original failed059verdict. The separately planned [061comparison](mechanical-owned-context-controls-061.md) must record Build/cast separately, directly observe rootFree, and compare natural parent-held roots using the unchanged checker on fresh independent pairs. No source correction, fit or downstream load work follows until that context is validated.
