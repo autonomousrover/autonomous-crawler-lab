@@ -214,6 +214,7 @@ def _coedge(owner, face_handle, surface, use, nodes, groups, row):
     c3 = BRepAdaptor_Curve(edge)
     bindings = row["native_associations"] = {}
     bindings["installed_edge"] = _association(handle,_ticket(owner,path,c3.Edge()))
+    row["adaptor_3d_edge"] = bindings["installed_edge"]["handle"]
     # Verify the affine representation, rather than inferring its domain from Value samples.
     has3d = bool(c3.Is3DCurve())
     row["curve3d"]["has_native_3d_curve"] = has3d

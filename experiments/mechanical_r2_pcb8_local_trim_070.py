@@ -211,9 +211,13 @@ def certify_coedge(owner, face_row, coedge_row, observer):
     e, f = coedge_row, face_row
     verify_occurrence(observer, owner, f, key="occurrence_path")
     verify_occurrence(observer, owner, e)
-    require(observer.is_equal(e["handle"], e["adaptor_edge"]) is True
+    adaptor_3d_edge = e.get("adaptor_3d_edge")
+    require(adaptor_3d_edge is not None
+            and observer.is_equal(e["handle"], e["adaptor_edge"]) is True
             and observer.is_equal(f["handle"], e["adaptor_face"]) is True
-            and ("adaptor_3d_edge" not in e or observer.is_equal(e["handle"],e["adaptor_3d_edge"]) is True),
+            and observer.is_same(e["handle"], adaptor_3d_edge) is True
+            and observer.is_equal(e["handle"], adaptor_3d_edge) is True
+            and observer.owns_occurrence(owner, adaptor_3d_edge, path_key(e["path"])) is True,
             "Wrong native curve adaptor edge/face association")
     require(e.get("degenerated") is False and f.get("surface_type") == "GeomAbs_Plane",
             "Unsupported degenerate coedge or nonplanar trim")
@@ -260,10 +264,11 @@ def certify_coedge(owner, face_row, coedge_row, observer):
                     continue
                 bound = vertex_limit if "X" in (left, right) else limit
                 pairs.append({"quantities": [left, right], **residual(a, b, bound)})
+        rounded_c = rounded(c[i])
         checks.append({"quantities": quantities, "pairs": pairs, "vertex_tolerance_mm": vertex_tol,
                        "vertex_threshold_mm": vertex_limit,
-                       "v2_native_value_component_exact": [number(x) == y for x, y in zip(c[i], values3d[i])],
-                       "v2_native_value_signed_residual_mm": minus(values3d[i], rounded(c[i])),
+                       "v2_native_value_component_exact": [x == y for x, y in zip(rounded_c, values3d[i])],
+                       "v2_native_value_signed_residual_mm": minus(values3d[i], rounded_c),
                        "v2_analytic_vertex_exact": c[i] == points[i], "v2_uv_vertex_exact": u[i] == points[i]})
     maximum = max(squared(minus(c[i], u[i])) for i in range(2))
     proof = {"threshold_mm": limit, "face_tolerance_mm": face_tol, "edge_tolerance_mm": edge_tol,
@@ -457,9 +462,15 @@ def observe_seed(bundle, observer, face, segments, world, rect, s_axis, label, e
     deadline()
     proof = pack_seed(face["chart"],world)
     owner, handle = bundle["owner"], face["handle"]
-    baseline, face_baseline = observer.snapshot(owner), observer.snapshot(handle)
-    require(same_endpoint(bundle["before"],baseline) and endpoint_ok(face_baseline),
-            "Invalid starting native classifier endpoint")
+    before = {"face_path":face["path"], "seed":proof}
+    try:
+        baseline = before["owner_before"] = observer.snapshot(owner)
+        face_baseline = before["queried_face_before"] = observer.snapshot(handle)
+        require(same_endpoint(bundle["before"],baseline) and endpoint_ok(face_baseline),
+                "Invalid starting native classifier endpoint")
+    except Exception as exc:
+        emit(label, {**before,"error":str(exc),"partial":getattr(exc,"evidence",None)})
+        raise
     point = proof["represented_uv"]
     represented = proof["represented_world"]
     distance = min_distance(point,segments)
@@ -479,8 +490,21 @@ def observe_seed(bundle, observer, face, segments, world, rect, s_axis, label, e
     except Exception as exc:
         emit(label, {**evidence,"error":str(exc),"partial":getattr(exc,"evidence",None)})
         raise
-    after, face_after = observer.snapshot(owner), observer.snapshot(handle)
-    emit(label,{**evidence,"observation":raw,"owner_after":after,"queried_face_after":face_after})
+    measured = {**evidence, "observation":raw}
+    emit(f"{label}-measured", measured)
+    post = {}
+    errors = {}
+    for key, item in (("owner_after", owner), ("queried_face_after", handle)):
+        try:
+            post[key] = observer.snapshot(item)
+        except Exception as exc:
+            errors[key] = {"error":f"{type(exc).__name__}: {exc}",
+                           "partial":getattr(exc,"evidence",None)}
+    if errors:
+        emit(label, {**measured, **post, "post_snapshot_errors":errors})
+        raise ValueError("Independent classifier post-snapshot failed")
+    after, face_after = post["owner_after"], post["queried_face_after"]
+    emit(label, {**measured, **post})
     state = "IN" if winding else "OUT"
     require(raw.get("face_path")==face["path"] and raw.get("packed_uv")==proof["packed_bits"]
             and raw.get("packed_uv_after")==proof["packed_bits"] and raw.get("state")==state
@@ -753,7 +777,7 @@ def git(*args):
 
 def verify_member(zip_path, pin):
     name = pin.get("member")
-    require(isinstance(name,str) and "/" in name and not name.startswith("/") and "\\" not in name
+    require(isinstance(name,str) and not name.startswith("/") and "\\" not in name
             and all(part not in ("",".","..") for part in name.split("/"))
             and PurePosixPath(name).as_posix() == name, "Unsafe archive member path")
     try:
@@ -963,7 +987,7 @@ class EvidenceStore:
         success = manifest["status"]=="diagnostic-completed"
         if len(data)>self.reserve:
             success=False
-            short = {"status":"failed","error":"Terminal manifest exceeds reserve",
+            short = {"status":"failed","error":"Manifest overflow",
                      "attempted_bytes":len(data),"attempted_sha256":sha(data),
                      "eligible_final_verdict":False}
             try:
@@ -974,7 +998,8 @@ class EvidenceStore:
             except ValueError:
                 pass
             data=compact(short)
-        require(len(data)<=self.reserve and self.stored+len(data)<=self.limit,"Terminal evidence exceeds fixed capacity")
+        if len(data)>self.reserve or self.stored+len(data)>self.limit:
+            raise OSError("Terminal evidence exceeds fixed capacity")
         with (self.out/"manifest.json").open("xb") as stream:
             stream.write(data)
         return success
@@ -1017,12 +1042,14 @@ def run(out):
 
             def emit(label,row):
                 proof=store.retain_report(f"{label}.json.gz",evidence(row,store),case=case)
-                manifest["evidence"].append(proof)
+                if proof not in manifest["evidence"]:
+                    manifest["evidence"].append(proof)
                 deadline()
                 return proof
 
             auth=source if case=="P" else None
             bundle=observer.observe_case(case,auth,emit=emit)
+            emit(f"{case}-observed", bundle)
             require(bundle["case"]==case,"Native observer returned the wrong case")
             if case=="P":
                 known_source(bundle,source["archived_census"],source["selected_brep"],observer)
