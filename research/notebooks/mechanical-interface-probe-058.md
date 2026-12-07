@@ -26,7 +26,11 @@ The model uses mm and mm³, no random seed, and historical 056 supplier and moun
 
 ## Observations and raw results
 
-No 058 native probe has run at registration. Actual runtime identity, run IDs, output manifests, topology observations and scientific interpretation are pending. The scaffold will show the clearly labeled planned procedure diagram; no result figure or screenshot exists yet. After execution, attach a figure and a separate actual screenshot with their own source, tool, time and raw-evidence provenance.
+The first and only probe02 execution was [run47765513127](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47765513127), job146449663091, marker96facfa822eff2522355eacf63da7e77c171b26d on frozen73774f5. Input/install phases passed; all30input pins and actual Python3.11.15/build123d0.13.0/OCP8.0.1.1.0/NumPy2.4.6/SciPy1.17.1 verified. Execution was terminated at720seconds, exit-15, terminal groupRSS1,675,563,008B. It did not deliver the complete diagnostic or final manifest.
+
+All four analytic controls retained `TopoDS.Face_s` AttributeError; their measured gross volumes are null. The inspector also used unsupported `TopoDS.Edge_s`. These are tool/API failures, not measured separation or overlap. The persistent-jacket report contains no accepted numerical volume. Three later pair reports are absent. Source/STEP panel tables and both imported inventories survived:107roof solids and4,617assembly solids, but strict panel correspondence remains27/28 with row26 unmatched; reconstructed occurrence identity does not establish historical child identity. Junction-only coupon STEP export failed. All original tolerances remain fixed.
+
+Raw JSON and the original113,055B summary ZIP are preserved in [hosted-probe02](../evidence/mechanical-interface-probe-058/hosted-probe02/hosted-provenance.json), with member hashes. Full38,910,680B stage is still hosted artifact16035974089, SHA256a640d1fddcbbe22712b37fbd18598f7eb7031345657536a6b526283d7255189e; it was not downloaded locally. Original assembly/roof STEP copies are pinned source inputs. Durable preservation of generated coupon STEP before provider expiration remains pending. No final figure or actual screenshot exists; this research record stays open for failure-evidence/visual audit although the execution itself is terminal. No rerun is authorized by that metadata state.
 
 ## Failures and exclusions
 
@@ -42,4 +46,4 @@ These bounded reconstructions and recorded exchanges inherit the 056 model assum
 
 ## Next steps
 
-Inspect the admitted run's retained control, interface and panel evidence and review its provenance. Select only supported corrections before reviewing and freezing the separate 057 integrated source and inputs. If native or resource prerequisites fail, preserve the exact failure and report the gate that stopped the attempt.
+Preserve the failed02handle and all partial evidence. The separate [controls-only059](mechanical-native-controls-059.md) must verify the minimal OCP8 casts with real box/cylinder geometry and all analytic controls before any further STEP or interface reconstruction. Use separately checkpointed timed units after controls pass; do not relax the720second budget or replay02. Integrated057 and Task5 remain gated.
