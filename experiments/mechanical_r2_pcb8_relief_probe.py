@@ -126,13 +126,16 @@ def verify_inputs(manifest):
             or recorded["pair"] != scope["operand_order"]
             or recorded.get("gross_mm3") != .011918107087989722):
         raise ValueError("PCB8 frozen pair or archived positive identity differs")
-    selection = scope["witness_contract"]["selected_for_each_arm"]
+    declared = scope["witness_contract"]["selected_for_each_arm"]
+    selection = {"tray_probes": declared["tray_probes"],
+                 "tower_bands_z_mm": declared["tower_bands_z_mm"],
+                 "screw_contains": declared["actual_screw_contains"]}
     box = scope["whole_tray_delta"]["intended_corner_envelope_mm"]
     return SimpleNamespace(
         design=design, packet_properties=packet_properties, history=history,
         witness_data=contracts[WITNESSES], witness_contract_sha256=WITNESS_SHA,
         scope_data=scope, scope_sha256=SCOPE_SHA, witness_tier="native-local-tray-material",
-        selected_by_arm={name: selection for name in ("nominal", "adverse")},
+        selected_by_arm={name: dict(selection) for name in ("nominal", "adverse")},
         delta_tier="native-whole-tray-delta", expected_loss_mm3=.33380143067154877,
         delta_tolerance_mm3=1e-6, loss_box={"lower_mm": box["lower"], "size_mm": box["size"]},
     )
@@ -154,7 +157,8 @@ def material_module():
 def capture_state(owners, operands):
     active = ACTIVE.get()
     return material_module().capture_state(
-        owners, operands, retain_brep=active.retain_brep if active else None)
+        owners, operands, retain_brep=active.retain_brep if active else None,
+        retain_report=active.retain_report if active else None)
 
 
 def build_pair(context, arm):
@@ -549,6 +553,58 @@ def run_arm(context, arm, nominal=None):
         retain_index(context.output_dir, context.manifest, f"{arm}.json", row)
 
 
+def science_bytes_on_disk(out):
+    return sum(path.stat().st_size for path in out.iterdir() if path.is_file())
+
+
+def finish_manifest(out, manifest):
+    """Make only a bounded terminal receipt authoritative."""
+    manifest["finished_at"] = controls.timestamp()
+    data = bytearray()
+    size = 0
+    digest = hashlib.sha256()
+    for chunk in report_chunks(manifest):
+        size += len(chunk)
+        digest.update(chunk)
+        if size <= MANIFEST_RESERVE:
+            data.extend(chunk)
+    if size <= MANIFEST_RESERVE and science_bytes_on_disk(out) + size <= COMPRESSED_TOTAL:
+        with (out / "manifest.json").open("xb") as stream:
+            stream.write(data)
+        return manifest["status"] == "diagnostic-completed"
+
+    attempted = {"status": "unfinalized", "expanded_bytes": size,
+                 "expanded_sha256": digest.hexdigest()}
+    fallback = {
+        "schema_version": 1, "mode": MODE, "status": "failed",
+        "eligible_final_verdict": False, "stage064_analytic_gate": "failed-not-replaced",
+        "head_commit": manifest["head_commit"], "source_commit": manifest["source_commit"],
+        "run_id": manifest["run_id"], "started_at": manifest["started_at"],
+        "finished_at": manifest["finished_at"],
+        "error": "Terminal manifest exceeds its reserved bytes or aggregate science quota",
+        "attempted_manifest": attempted,
+    }
+    # Keep the attempted payload unchanged. Its archive is indexed only by the failed receipt.
+    ledger = {key: dict(manifest.get(key, {})) for key in
+              ("outputs", "raw_reports", "raw_report_failures")}
+    ledger["output_sizes"] = {"previous_artifacts": science_bytes_on_disk(out)}
+    if remaining_science_bytes(ledger) > 0:
+        try:
+            receipt = retain_raw_report(out, ledger, "attempted-manifest.json.gz", manifest)
+        except (ValueError, OSError):
+            attempted["retention"] = "not retained within the existing evidence budget"
+        else:
+            attempted.update(receipt)
+    else:
+        attempted["retention"] = "not retained within the existing evidence budget"
+    compact = b"".join(report_chunks(fallback))
+    if len(compact) > MANIFEST_RESERVE or science_bytes_on_disk(out) + len(compact) > COMPRESSED_TOTAL:
+        raise ValueError("PCB8 failed terminal manifest cannot fit its reserved evidence budget")
+    with (out / "manifest.json").open("xb") as stream:
+        stream.write(compact)
+    return False
+
+
 def run(out, *, pinset_sha256=None, source_commit=None):
     out.mkdir(exist_ok=False)
     manifest = {**identity(pinset_sha256, source_commit), "schema_version": 1,
@@ -585,15 +641,12 @@ def run(out, *, pinset_sha256=None, source_commit=None):
         require_delta(context, delta)
         check_deadline(context)
         manifest["status"] = "diagnostic-completed"
-        return 0
     except Exception as exc:
         manifest["error"] = historical.error(exc)
-        return 1
     finally:
         if token is not None:
             ACTIVE.reset(token)
-        manifest["finished_at"] = controls.timestamp()
-        controls.write_json(out / "manifest.json", manifest)
+    return 0 if finish_manifest(out, manifest) else 1
 
 
 def main():
