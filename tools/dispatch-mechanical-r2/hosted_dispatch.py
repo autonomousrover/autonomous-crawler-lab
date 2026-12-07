@@ -8,8 +8,10 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import stat
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -22,17 +24,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CONFIG = ROOT / "configs/dispatch"
 VENDOR = HERE / "vendor"
-MODES = ("interface057-probe02", "capture056-attempt04")
+MODES = ("interface057-probe02", "capture056-attempt05")
 RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04"}
 PRODUCER = "ec3613b07d71b56f0af1f5e352ff44840919b4ca"
 PACKET = "3c6a9e56c2b2158010849db401d04a96ad3782e5"
 PACKET_DIR = "results/mechanical-r2/056-run-01"
 PACKET_RUNTIME_SHA256 = "f65582e0dcd027c1f98ffd597db8e346323d01063d02659c55f0cfc451fdc033"
-CAPTURE = ROOT / "research/evidence/mechanical-checkpointed-system-056/capture-04"
+CAPTURE = ROOT / "research/evidence/mechanical-checkpointed-system-056/capture-05"
 NODE = "26.13.1"
 PLAYWRIGHT = "1.65.2"
 PLAYWRIGHT_BUNDLE_SHA256 = "874451b4e7acf90cda4330be42db2259c9e5036c22150f18016f04768434234c"
-CHROMIUM_PIN = CONFIG / "capture056-attempt04-chromium.json"
+CHROMIUM_PIN = CONFIG / "capture056-attempt05-chromium.json"
 REPOSITORY = "pwdel/autonomous-crawler-lab"
 ORIGIN = f"https://github.com/{REPOSITORY}.git"
 WORKFLOW_RUNS_API = f"https://api.github.com/repos/{REPOSITORY}/actions/workflows/mechanical-r2-dispatch.yml/runs"
@@ -345,7 +347,28 @@ def stop_server(server):
             server.wait(timeout=5)
 
 
-def capture(head, tools, summary):
+def capture_temp_alias():
+    # The outer controller survives dispatcher termination of the capture group.
+    return tempfile.TemporaryDirectory(prefix="r2-", dir="/tmp")
+
+
+def capture_browser_environment(env, alias_parent):
+    scratch = Path(env["TMPDIR"])
+    for directory in (scratch, alias_parent):
+        info = directory.lstat()
+        if (not directory.is_absolute() or not stat.S_ISDIR(info.st_mode)
+                or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o700):
+            raise ValueError("Expected an absolute, owned private capture temporary directory")
+    alias = alias_parent / "scratch"
+    singleton = alias / "org.chromium.Chromium.XXXXXX" / "SingletonSocket"
+    if len(os.fsencode(singleton)) >= 108:
+        raise ValueError("Capture temporary alias exceeds Linux socket path capacity")
+    # Only the alias lives in /tmp. The dispatcher owns and measures the target.
+    alias.symlink_to(scratch, target_is_directory=True)
+    return {**env, **dict.fromkeys(("TMPDIR", "TMP", "TEMP"), str(alias))}
+
+
+def capture(head, tools, summary, alias_parent):
     pins = json.loads((summary / "toolchain.json").read_text())
     if CAPTURE.exists() or git("ls-tree", head, "--", CAPTURE.relative_to(ROOT).as_posix()):
         raise FileExistsError(CAPTURE)
@@ -354,6 +377,7 @@ def capture(head, tools, summary):
     env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1",
            "NODE_PATH": str(tools / "node_modules"),
            "MECHANICAL_R2_OWNED_BROWSER": pins["browser"]}
+    browser_env = capture_browser_environment(env, alias_parent)
     server = subprocess.Popen([sys.executable, "-B", str(HERE / "serve_committed_tree.py"),
                                "--repo", str(ROOT), "--commit", head, "--port", str(PORT)],
                               cwd=ROOT, env=env)
@@ -373,7 +397,7 @@ def capture(head, tools, summary):
             raise RuntimeError("Loopback server did not become ready")
         run(pins["node_path"], "--require", str(HERE / "owned_browser_group.cjs"),
             "tools/capture_mechanical_r2_system.cjs", url,
-            str(CAPTURE), pins["browser"], env=env)
+            str(CAPTURE), pins["browser"], env=browser_env)
         result = json.loads((CAPTURE / "capture-audit.json").read_text())
         if (result["status"] != "passed" or result["source"]["commit"] != head
                 or result["tools"]["browser"] != pins["chromium"] or len(result["captures"]) != 7
@@ -486,7 +510,12 @@ def main():
         }
         for phase, command in work.items():
             status["phase"] = phase
-            dispatch(policy, phase, command, f"{mode}-{env['GITHUB_RUN_ID']}-{phase}", summary)
+            job_id = f"{mode}-{env['GITHUB_RUN_ID']}-{phase}"
+            if mode == MODES[1] and phase == "execution":
+                with capture_temp_alias() as alias_parent:
+                    dispatch(policy, phase, [*command, alias_parent], job_id, summary)
+            else:
+                dispatch(policy, phase, command, job_id, summary)
         status["status"] = "diagnostic-completed" if mode == MODES[0] else "capture-completed"
     except Exception as exc:
         status["error"] = f"{type(exc).__name__}: {exc}"
@@ -509,6 +538,6 @@ if __name__ == "__main__":
         elif action == "run-native":
             run_native(Path(args[0]), Path(args[1]), Path(args[2]))
         elif action == "capture":
-            capture(args[0], Path(args[1]), Path(args[2]))
+            capture(args[0], Path(args[1]), Path(args[2]), Path(args[3]))
         else:
             raise SystemExit("Unknown internal dispatcher phase")
