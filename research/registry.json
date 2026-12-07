@@ -58569,39 +58569,45 @@
       "id": "mechanical-pcb8-topology-069",
       "title": "Retained PCB8 first-band topology diagnostic",
       "stage": "analysis",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "running",
+      "evidence_kind": "simulation",
       "created_at": "2026-12-07T17:37:37.277604+00:00",
-      "updated_at": "2026-12-07T19:00:04.768450+00:00",
+      "updated_at": "2026-12-07T19:31:15.479497+00:00",
       "question": "Do actual serialized first-band vertices at z141 have a supported incident-face interpretation, and do two leaf solids split only at the independently frozen foot-to-tower plane meet with complete bidirectional 54.64 mm\u00b2 L-face coverage?",
-      "outcome": "The software diagnostic passed full validation and merged in PR31. Hosted route tests then ran in47895942969:77combined methods passed (two historical native skips);120dispatcher methods produced six missing-route assertion failures and one missing-function error. Original artifact and exact source checkpoint are saved. Route implementation is now bounded to the dispatcher and workflow; native069 remains planned.",
-      "next_steps": "Observe full guarded hosted software validation of the independently reviewed native route. Preserve any failure and exact source tree. Only after GREEN, freeze committed source and prepare a separately reviewed one-shot controller with fresh live-notice proof and resource admission.",
+      "outcome": "Native execution47899067762 has FAILED at the frozen seam-incidence classifier. Both exact readbacks and strict properties passed; full parent censuses were retained. E5 left V5 unmatched because an L-shaped incident face extends down to z138 elsewhere. Body/leaf/cap/native-control/clearance checks were unreached. Analysis and evidence publication remain in progress; no native job is running and no retry is authorized. A distinct actual hosted screenshot is still pending.",
+      "next_steps": "Review and freeze the engineering diagram/replay, then qualify a separate one-shot hosted Chromium capture with actual proof-button, filter/reset and mobile checks. Register the real screenshot before finalizing this failed research stage. Any later scientific execution requires a new preregistered node; all original final engineering gates remain open.",
       "notebook": "research/notebooks/mechanical-pcb8-topology-069.md",
-      "metadata_notes": "This stage uses two retained first-band shapes from failed stage068. No new parts or vendor selection. The future native runtime remains Python3.11.15/build123d0.13.0/OCP8.0.1.1.0 with58package pins. Pure software validation ran under the recorded hosted Python3.12.3; the archived renderer remains Research Workflow0.6.0 and the resource dispatcher is0.8.0. These software checks do not validate native geometry, vehicle fit or hardware. Earlier failures and protocol drafts remain preserved. The Docs-selected Lab import is unchanged.",
+      "metadata_notes": "Stage status running denotes unfinished analysis and required evidence publication only. The sole native run is terminal FAILED, not running or qualified. No screenshot or browser success is fabricated. No visual-policy exemption, resource limit or numerical tolerance is changed. This stage selects no new component or manual; actual donor geometry remains unmeasured. Historical first-vertex XY and Boolean ancestry remain unknown. The Docs-selected Lab import is preserved.",
       "software": [
         {
           "name": "Python",
           "version": "3.11.15",
-          "role": "Selected future native runtime/launcher; unexecuted for069",
-          "evidence": "research/evidence/mechanical-pcb8-topology-069/preregistration/scope.json"
+          "role": "Actual native measurement runtime",
+          "evidence": "research/evidence/mechanical-pcb8-topology-069/attempt01/manifest.json"
         },
         {
           "name": "build123d",
           "version": "0.13.0",
-          "role": "Selected future native runtime/launcher; unexecuted for069",
-          "evidence": "research/evidence/mechanical-pcb8-topology-069/preregistration/scope.json"
+          "role": "Actual retained-shape serialization and native geometry",
+          "evidence": "research/evidence/mechanical-pcb8-topology-069/attempt01/manifest.json"
         },
         {
           "name": "cadquery-ocp-novtk",
           "version": "8.0.1.1.0",
-          "role": "Selected future native runtime/launcher; unexecuted for069",
-          "evidence": "research/evidence/mechanical-pcb8-topology-069/preregistration/scope.json"
+          "role": "Actual Open CASCADE bindings",
+          "evidence": "research/evidence/mechanical-pcb8-topology-069/attempt01/manifest.json"
         },
         {
           "name": "Research Workflow",
           "version": "0.8.0",
-          "role": "Selected future native runtime/launcher; unexecuted for069",
-          "evidence": "research/evidence/mechanical-pcb8-topology-069/preregistration/scope.json"
+          "role": "Actual resource admission and process supervision",
+          "evidence": "research/evidence/mechanical-pcb8-topology-069/attempt01/host-context.json"
+        },
+        {
+          "name": "CPython",
+          "version": "3.15.2",
+          "role": "Lightweight raw-data and SVG text derivation; no native geometry or browser rendering",
+          "evidence": "research/evidence/mechanical-pcb8-topology-069/visualization/provenance.json"
         }
       ],
       "parts": [],
@@ -58615,6 +58621,26 @@
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
           "commit": "c06113e520c1d4e2e47319874c258dc4e822e4c1",
           "path": "experiments/mechanical_r2_pcb8_relief_material.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+          "path": "experiments/mechanical_r2_pcb8_topology_069.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+          "path": "experiments/mechanical_r2_pcb8_topology_native_069.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+          "path": "tools/dispatch-mechanical-r2/hosted_dispatch.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+          "path": ".github/workflows/mechanical-r2-dispatch.yml"
         }
       ],
       "artifacts": [
@@ -59109,12 +59135,236 @@
           "path": "research/evidence/mechanical-pcb8-topology-069/preregistration/route-workflow-source.yml.txt",
           "sha256": "4324a33fb5b4ebb1669c2b98bd104409bbba5d60a994f76cb48df0f2bd7c3d06",
           "description": "Independently reviewed hosted route implementation or exact source snapshot, after authentic missing-route RED. Awaiting full guarded software verification; no native run/controller/request."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-archived-state.json",
+          "sha256": "c6997bdacbeb1aebd88779d7ec28e745dd7772bd799015b9df5f963fe8cec0ff",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-original.brep",
+          "sha256": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-readback.json.gz",
+          "sha256": "f3b7035359f11717d04137cbad4ae65d7b132c2d0405ee2b592c3d38e7abad18",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-oracle-archived-state.json",
+          "sha256": "efbb7caa0242928a916d6872f9795642f54400b6284f4648f3806ce70f21e88c",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-oracle-census.json.gz",
+          "sha256": "39587cfb7e4a9a1cb44049a6eac024f2773bfc14b5a1d30709cd67059e845748",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-oracle-original.brep",
+          "sha256": "33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-oracle-readback.json.gz",
+          "sha256": "cd0207ed04220769431eb28a7a4d518aee5a53a538f5c1991dd737f7791536d4",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/manifest.json",
+          "sha256": "18258a7098f1b8fc811f0d7315d026f5f3ece8fa32ac10f5611feeda9e0dad9b",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/raw-33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34.brep",
+          "sha256": "33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/raw-3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af.brep",
+          "sha256": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/provider-summary.zip",
+          "sha256": "0f859d2995875f7964cedbc4b435c514dbe043044342ed00fed0c4d2e272e044",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/provider-stage.zip",
+          "sha256": "f70a570617c155736c34d0e66769ea5358493019198b6686b800f5077be87187",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/acquisition.json",
+          "sha256": "6d4d47d5a660494705a030b250cf2ce32aa6c8abbf119ce8bf9a42a5bb066c23",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/verified-terminal.json",
+          "sha256": "985d66f346a10c0adf333a6cf0cadae2f31c2b69816f36e33eb57c2f7188ff6c",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/result-index.json",
+          "sha256": "51ec2c312fbcdbcd69d453549692f857d23fbd16641389fd13dfd3707f8a1c9b",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/host-context.json",
+          "sha256": "7ba06b9e5300e7453a270c1b850717e604e236f3d2832e6f360bb87ce617fb19",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/input-verification.json",
+          "sha256": "048e217216fe00a79c328bcfc371086e1445c2a5382fa0579c0a7dda30eee20e",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/toolchain.json",
+          "sha256": "17e22d8f3f84b9ac18c620583fb5907ec8256c7476d14f633d89f87e136cb1d0",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/native-runtime-source.json",
+          "sha256": "8349b571b86b3c255e70215610396fbd9ebad13c1fc389f9c6799f4ad3110e61",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/native-python.json",
+          "sha256": "6372505ddacea931c0d7c5ee9ae1b5a3878e71c24f4bc2e3c89d6629263dc8b5",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/workflow-history.json",
+          "sha256": "f0f255ecda2078643b81820b3af85b89835f02ce78a3a896d492fe7e72928d95",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/execution-checkpoint.json",
+          "sha256": "f5ab6ddc0903bb1f88dde4043df9a0e5b6e8e148606930b1b5b12a912d6f1d61",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/inputs-checkpoint.json",
+          "sha256": "806624c1018a9530d0e1e2099ec98e9072e5c9acd78a0cd398a499f43ea650fb",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/install-checkpoint.json",
+          "sha256": "59241e319c7e210eec3c852006b68044460bc33fff9264188a583e2e6b6acd2b",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/inputs-admission.json",
+          "sha256": "195f46c31b184443b2be91895dd14d3ed8d0451ce63c93d99ee43e115654cc92",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/install-admission.json",
+          "sha256": "c6eb0627cfa04ad79514f67e1fdc0b2bf2b401d8e53119311796e77f37fa954f",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/execution-admission.json",
+          "sha256": "a3b2fca5796254aee0a933d178bb899532b7452ba4f86dfb146676ba4b4c18d5",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/analysis/seam-incidence.md",
+          "sha256": "c47da8e2299f9bca3f5a715b4bccd860d000100bafdca0d24f8c69c11cfe99fb",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/analysis/seam-incidence.json",
+          "sha256": "8d11a5cb3c9204772bf5bf6cfe19b4a2519e54b3f54533aa8b767b81b674562a",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/visualization/provenance.json",
+          "sha256": "1502b2a033c67968334418774f94e229b880ac2cdc8bd33dd1e9185279f8bfc2",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/visualization/derive.py",
+          "sha256": "cc65d6e6cbf6e6d59fb1eafc9a9b515846a4d33a9077a8f42e35bc27e398e4ba",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/visualization/data.json",
+          "sha256": "cf8e7c5bf57905d2e2035ae7b8f8870587e13e8a82caf83af0401c6f39eb87c0",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/visualization/replay.html",
+          "sha256": "d449d1d24f3f72f5216323e683e00cc7a2ece22521eda146ae2645f5d72a2dcd",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/visualization/summary.svg",
+          "sha256": "56f826d782435a97187892f255a47b682b1294779596495ec0545d0817ae1648",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/preregistration/visual-preparation.md",
+          "sha256": "abda833b082c82b4f4f31422b2cd036cdb0d7829fbab2a58b2381759d22009d4",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/preregistration/visual-preparation.json",
+          "sha256": "469dcd301f6c14c72dd68ce44846dc5b78b3a86c4d69fd37840b64d6a9ecfd23",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/preregistration/visual-review.md.txt",
+          "sha256": "1d9ea099c29315d6d6d34b9256f4be5faf910084350b1b4bf6b8b8efd20c08a4",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/preregistration/visual-review.json",
+          "sha256": "f89ea2a8c3532af50d1a3909de7f38b934276918fd84e21e38b7d38166e92c6a",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/preregistration/route-software-green-provider.zip",
+          "sha256": "be42e0d4c35372af0e45cdf4591ea6a46ec8cb2e1ebf9025d7aafe43f2bb47d0",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/preregistration/route-software-green.json",
+          "sha256": "d6f6055ccf16e73acd5287857f1f0ed8eb0101cc7f13ed8dadb209f009e66e0e",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/execution-provenance.json",
+          "sha256": "60df3edf28fd9c8005d339369c7be790e8083a64dbf7027ad3c194fdb22e42d2",
+          "description": "Authentic failed native069 data, runtime/resource/source provenance, evidence-backed analysis or raw-driven engineering display. Native seam classifier failed; leaf/cap/control/clearance gates unreached. Actual screenshot still pending."
         }
       ],
       "links": [
         {
           "label": "Failed native068run",
           "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47874186326"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "figure",
+          "artifact": "research/evidence/mechanical-pcb8-topology-069/visualization/summary.svg",
+          "alt": "Measured x22 wall trims show why E5 failed the whole-face minimum criterion; V5 remains unmatched and E6 is reported separately",
+          "caption": "The sole native run failed seam classification. The measured L-shaped wall face extends to z138 away from E5, yielding a3mm residual in the frozen whole-face test. E6 met its edge-level criterion on a different wall; that does not qualify the whole seam. Leaves, cap coverage, native cap controls and target clearance were not reached. Browser capture remains pending.",
+          "raw_artifacts": [
+            "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "research/evidence/mechanical-pcb8-topology-069/attempt01/manifest.json",
+            "research/evidence/mechanical-pcb8-topology-069/analysis/seam-incidence.json",
+            "research/evidence/mechanical-pcb8-topology-069/attempt01/result-index.json"
+          ]
         }
       ]
     }

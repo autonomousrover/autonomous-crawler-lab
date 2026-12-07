@@ -1,0 +1,103 @@
+{
+  "stage": "mechanical-pcb8-topology-069",
+  "native": {
+    "run": 47899067762,
+    "job": 146909402636,
+    "source": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+    "marker": "f58cc9c0c091f7ac962f5ca289709ba86b14af4f",
+    "result": "failed at retained seam classification; unqualified continuity"
+  },
+  "raw_publication": {
+    "commit": "2954d370abeae7818fa3ea62092cc6dc867d9928",
+    "tree": "48d13f2fcfbe60340a8d64587891c8b431054107"
+  },
+  "assets": {
+    "derive.py": {
+      "bytes": 20951,
+      "sha256": "cc65d6e6cbf6e6d59fb1eafc9a9b515846a4d33a9077a8f42e35bc27e398e4ba"
+    },
+    "data.json": {
+      "bytes": 24395,
+      "sha256": "cf8e7c5bf57905d2e2035ae7b8f8870587e13e8a82caf83af0401c6f39eb87c0"
+    },
+    "summary.svg": {
+      "bytes": 5312,
+      "sha256": "56f826d782435a97187892f255a47b682b1294779596495ec0545d0817ae1648"
+    },
+    "replay.html": {
+      "bytes": 9591,
+      "sha256": "d449d1d24f3f72f5216323e683e00cc7a2ece22521eda146ae2645f5d72a2dcd"
+    },
+    "provenance.json": {
+      "bytes": 4772,
+      "sha256": "1502b2a033c67968334418774f94e229b880ac2cdc8bd33dd1e9185279f8bfc2"
+    }
+  },
+  "asset_total_bytes": 65021,
+  "folder": "research/evidence/mechanical-pcb8-topology-069/visualization",
+  "generator": {
+    "implementation": "CPython",
+    "version": "3.15.2",
+    "command": "python3 -B research/evidence/mechanical-pcb8-topology-069/visualization/derive.py --raw-commit 2954d370abeae7818fa3ea62092cc6dc867d9928",
+    "check": "Two successive final transforms gave identical lengths and SHA-256. Initial draft stopped before outputs when it expected expanded hashes in the collector manifest. Final generator checks the four expanded digests/lengths in verified-terminal.json."
+  },
+  "checks": {
+    "source_files_indexed": 11,
+    "indexed_bytes": 85444,
+    "expanded_gzip_records": 4,
+    "expanded_bytes": 349723,
+    "resolved_JSON_field_references": 77,
+    "rows": 7,
+    "trim_polygons": 2,
+    "SVG_viewBox": "0 0 1140 700",
+    "static_DOM_ids": 14
+  },
+  "capture_contract": {
+    "representative_filter": "Failed E5 criterion",
+    "default_rows": 7,
+    "viewer_inputs": [
+      "replay.html",
+      "data.json",
+      "summary.svg"
+    ],
+    "raw_fetch_inputs": [
+      {
+        "path": "band-0-entire-tray-intersection-census.json.gz",
+        "bytes": 7202,
+        "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a"
+      },
+      {
+        "path": "manifest.json",
+        "bytes": 9982,
+        "sha256": "18258a7098f1b8fc811f0d7315d026f5f3ece8fa32ac10f5611feeda9e0dad9b"
+      },
+      {
+        "path": "result-index.json",
+        "bytes": 3688,
+        "sha256": "51ec2c312fbcdbcd69d453549692f857d23fbd16641389fd13dfd3707f8a1c9b"
+      }
+    ],
+    "served_assets": 6,
+    "served_unique_bytes": 60170,
+    "initial_status": "Verified replay data · 7 of 7 observations · 3 raw files verified",
+    "proof_selector": "#verify-proof",
+    "proof_status_selector": "#proof-status",
+    "states": [
+      "idle",
+      "verifying",
+      "verified",
+      "failed"
+    ],
+    "proof_success_text": "Verified original clip census · 7202 bytes · SHA-256 c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
+    "success_attributes": [
+      "data-bytes",
+      "data-sha256"
+    ],
+    "reset": "Restores all observations, owners, edges and proof idle; clears proof length and digest.",
+    "capture_source_commit": null,
+    "capture_run": null,
+    "screenshot": null
+  },
+  "limits": "No rendering, browser interaction, screenshot, CAD, project tests or jobs here. Source/field/vector checks only. Actual isolated Chromium behavior and visual inspection remain pending.",
+  "next": "Root independently reviews and commits source-bound display files, freezes six literal assets, then qualifies the separate GHA one-shot proof-button capture route."
+}

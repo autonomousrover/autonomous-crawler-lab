@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PCB8 topology 069 · Retained seam diagnosis</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#16353f;background:#faf9f5}
+*{box-sizing:border-box}body{margin:0}main{max-width:1160px;margin:0 auto;padding:1.7rem 1.3rem 2.5rem}
+header{border-top:4px solid #254c57;padding-top:1rem}header p{margin:.3rem 0}
+h1{font-size:clamp(1.72rem,3.3vw,2.65rem);line-height:1.13;margin:.35rem 0}
+h2{font-size:1.27rem;margin:1.25rem 0 .45rem}
+a{color:#145c69;text-underline-offset:.15em}button,select,summary{font:inherit}button,select{max-width:100%;padding:.3rem .55rem}
+button,summary{cursor:pointer}:focus-visible{outline:3px solid #276c92;outline-offset:3px}
+#status{font-size:.92rem;color:#335967}figure{margin:0;border:1px solid #b6c5c7;background:#faf9f5}
+.diagram{display:block;width:100%;height:auto}figcaption{padding:.35rem .8rem .55rem;color:#45616b;font-size:.92rem}
+.filters{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;margin:.7rem 0}
+label{display:grid;font-weight:650;font-size:.9rem;gap:.15rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}th,td{border-bottom:1px solid #c9d3d3;overflow-wrap:anywhere;padding:.5rem .65rem;text-align:left;vertical-align:top}
+thead{background:#e6edef}thead th:first-child{width:21%}thead th:nth-child(2){width:13%}
+tr[data-state=Failed] td:nth-child(2){color:#932f14;font-weight:650}
+tr[data-state=Passed] td:nth-child(2),tr[data-state=Met] td:nth-child(2){color:#17634e;font-weight:650}
+#sources,#pointers{padding-left:1.35rem}code{overflow-wrap:anywhere}details{margin-top:1rem;border-top:1px solid #c0cdce;padding-top:.5rem}
+#proof-status{display:block;margin:.4rem 0;overflow-wrap:anywhere}#status:empty{display:none}
+@media(max-width:600px){main{padding:.8rem .65rem 1.5rem}button,select{font-size:1rem}td,th{padding:.4rem;font-size:.89rem}
+thead th:first-child{width:25%}thead th:nth-child(2){width:23%}.graphic-window{overflow-x:auto}.diagram{min-width:720px}}
+</style>
+</head>
+<body><main>
+<header><p>Mechanical R2 · PCB8 topology 069 · Recorded native failure</p>
+<h1>The retained clip failed the seam classifier at vertex V5</h1>
+<p><a href="https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47899067762">Native run 47899067762</a> · Stage replay in installed-world millimetres</p></header>
+<p id="status" role="status">Verifying the replay and three raw files…</p>
+<section id="results" hidden aria-label="Verified native observations">
+<figure><div class="graphic-window" tabindex="0" aria-label="Measured clip elevation, scroll horizontally on small screens">
+<img class="diagram" alt="Measured Y–Z outlines of two clip faces on X=22 mm. Face 0 descends beyond the unmatched endpoint V5." src="summary.svg" width="1140" height="700"></div>
+<figcaption><a href="summary.svg">Open full-size engineering figure</a> · The E6 finding uses a separate wall at Y = 193.25 mm.</figcaption></figure>
+<h2>Retained observations</h2>
+<div class="filters"><label>Observation<select id="observation"><option value="">All observations</option></select></label>
+<label>Owner<select id="owner"><option value="">All owners</option><option value="P">Clip (P)</option><option value="O">Oracle (O)</option></select></label>
+<label>Shared edge<select id="edge"><option value="">All edges</option><option>E5</option><option>E6</option></select></label>
+<button type="button" id="reset">Reset</button></div>
+<table><thead><tr><th scope="col">Observation</th><th scope="col">Result</th><th scope="col">Finding</th></tr></thead><tbody id="rows"></tbody></table>
+<details id="field-details"><summary>Measured coordinates and field pointers</summary>
+<p id="coordinates"></p><ul id="pointers"></ul></details>
+<h2>Source evidence</h2><p>Both retained shapes passed archive readback under Python 3.11.15, build123d 0.13.0 and OCP 8.0.1.1.0. The execution phase exited 1 after 6.514 s.</p>
+<ul id="sources"></ul>
+<button type="button" id="verify-proof">Verify original clip census bytes</button>
+<output id="proof-status" aria-live="polite" data-state="idle">Ready to re-fetch the original gzip.</output>
+<p><a href="data.json">Derived observations and field pointers</a> · <a id="raw-publication">Immutable native evidence</a></p>
+</section></main>
+<script type="module">
+const DATA_SHA = "cf8e7c5bf57905d2e2035ae7b8f8870587e13e8a82caf83af0401c6f39eb87c0";
+const id = name => document.getElementById(name);
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
+const commit = '2954d370abeae7818fa3ea62092cc6dc867d9928';
+const wanted = ['../attempt01/band-0-entire-tray-intersection-census.json.gz','../attempt01/manifest.json','../attempt01/result-index.json'];
+async function bytes(href) {
+  const url=new URL(href, location.href);
+  if(url.origin!==location.origin) throw Error('Unexpected source origin');
+  const response=await fetch(url, {redirect:'error',cache:'no-store'});
+  if(!response.ok) throw Error('HTTP '+response.status+' for '+href);
+  return response.arrayBuffer();
+}
+async function hash(raw) {
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)), b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function verify(source) {
+  const raw=await bytes(source.href), digest=await hash(raw);
+  if(raw.byteLength!==source.bytes || digest!==source.sha256) throw Error(source.label+' byte or digest mismatch');
+  return {size:raw.byteLength, digest};
+}
+try {
+  const payload=await bytes('data.json');
+  if(await hash(payload)!==DATA_SHA) throw Error('Replay data digest mismatch');
+  const data=JSON.parse(new TextDecoder().decode(payload));
+  if(data.stage!=='mechanical-pcb8-topology-069'||data.native_run!==47899067762||
+     data.eligible_final_verdict!==false||data.raw_commit!==commit||data.raw_sources.length!==3||
+     !data.raw_sources.every((s,i)=>s.href===wanted[i])) throw Error('Unexpected native replay identity');
+  for(const source of data.raw_sources) {
+    await verify(source);
+    const item=el('li',''), link=el('a',source.label);
+    link.href=source.href; item.append(link,' · SHA-256 ',el('code',source.sha256)); id('sources').append(item);
+  }
+  const observation=id('observation'), owner=id('owner'), edge=id('edge');
+  data.rows.forEach(r=>observation.add(new Option(r.unit,r.unit)));
+  id('raw-publication').href=data.raw_base_url+'attempt01/result-index.json';
+  function show(){
+    const rows=data.rows.filter(r=>{
+      const s=data.row_evidence[r.unit];
+      return (!observation.value||r.unit===observation.value)&&(!owner.value||s.owner===owner.value)&&(!edge.value||s.edge===edge.value);
+    });
+    id('rows').replaceChildren(...rows.map(r=>{
+      const tr=el('tr',''), th=el('th',r.unit); th.scope='row'; tr.dataset.state=r.state;
+      tr.append(th,el('td',r.state),el('td',r.finding));return tr;
+    }));
+    id('status').textContent='Verified replay data · '+rows.length+' of '+data.rows.length+' observations · 3 raw files verified';
+    const selectedEdges=new Set(data.edges.filter(e=>rows.some(r=>data.row_evidence[r.unit].edge==='E'+e.id.split('/').at(-1))).flatMap(e=>e.endpoints));
+    const verts=data.vertices.filter(v=>selectedEdges.has(v.id));
+    id('coordinates').textContent=verts.length ? 'Retained clip XYZ (mm) · '+verts.map(v=>'V'+v.id.split('/').at(-1)+' ['+v.xyz_mm.join(', ')+']').join(' · ') : 'Choose an edge observation to inspect its retained vertex coordinates.';
+    id('pointers').replaceChildren(...rows.map(r=>{
+      const li=el('li',r.unit+' · ');
+      data.row_evidence[r.unit].sources.forEach((s,i)=>{
+        const a=el('a',s.path.split('/').at(-1)); a.href=data.raw_base_url+s.path;
+        if(i) li.append(' · '); li.append(a,' ',el('code',s.pointer));
+      }); return li;
+    }));
+  }
+  for (const selector of [observation,owner,edge]) selector.addEventListener('change',()=>{
+    if(selector===observation){ owner.value='';edge.value=''; }
+    if(selector===owner){ observation.value=''; edge.value=''; }
+    if(selector===edge){ observation.value=''; owner.value=edge.value?'P':''; }
+    show();
+  });
+  const proofButton=id('verify-proof'), proofOutput=id('proof-status');
+  let proofAttempt=0;
+  function setProof(state,text,proof){
+    proofOutput.dataset.state=state;
+    delete proofOutput.dataset.bytes;
+    delete proofOutput.dataset.sha256;
+    if(proof){
+      proofOutput.dataset.bytes=String(proof.size);
+      proofOutput.dataset.sha256=proof.digest;
+    }
+    proofOutput.textContent=text;
+  }
+  id('reset').addEventListener('click',()=>{
+    observation.value='';owner.value='';edge.value='';show();observation.focus();
+    proofAttempt++;proofButton.disabled=false;
+    setProof('idle','Ready to re-fetch the original gzip.');
+  });
+  proofButton.addEventListener('click',async()=>{
+    const attempt=++proofAttempt; proofButton.disabled=true;
+    setProof('verifying','Fetching original clip census gzip…');
+    try{
+      const proof=await verify(data.raw_sources[0]);
+      if(attempt===proofAttempt) setProof('verified','Verified original clip census · '+proof.size+' bytes · SHA-256 '+proof.digest,proof);
+    } catch(e){
+      if(attempt===proofAttempt) setProof('failed','Proof failed · '+e.message);
+    } finally{
+      if(attempt===proofAttempt) proofButton.disabled=false;
+    }
+  });
+  show();id('results').hidden=false;
+} catch(e){id('status').textContent='Unable to display replay: '+e.message;}
+</script></body></html>
