@@ -132,18 +132,41 @@ function pngHeader(width, height) {
   return bytes;
 }
 
-function fakeBrowser(fixtures, {badPng, overflow = false, externalNavigation = false, badState} = {}) {
+function fakeBrowser(fixtures, {badPng, overflow = false, externalNavigation = false, badState,
+  proofDefect, proofDefectViewport} = {}) {
   const inputBytes = new Map(fixtures.flatMap(x => [...x.inputs]));
   const seen = {launch: [], contexts: [], interactions: [], screenshots: [], browserClosed: 0};
   function newContext(options) {
-    const record = {options, closed: false, handler: null};
+    const record = {options, closed: false, handler: null, requests: []};
     seen.contexts.push(record);
     let active, current, filter = '';
-    async function request(url) {
+    const viewportName = options.viewport.width === mobile.width ? 'mobile' : 'desktop';
+    const defect = !proofDefectViewport || proofDefectViewport === viewportName ? proofDefect : undefined;
+    const idle = () => ({state: 'idle', bytes: null, sha256: null, visible: true,
+      text: 'Ready to re-fetch the original gzip.'});
+    let proof = idle();
+    async function request(url, fromClick = false) {
       const relative = new URL(url).pathname.slice(1);
-      const response = makeRoute(url, {content: inputBytes.get(relative)});
+      const content = fromClick && defect === 'tampered-response' ? Buffer.from('tampered') : inputBytes.get(relative);
+      const response = makeRoute(url, {content});
       await record.handler(response.route);
-      assert.equal(response.observed.fulfilled.length, 1, url);
+      record.requests.push({path: relative, fromClick});
+      if (!fromClick) assert.equal(response.observed.fulfilled.length, 1, url);
+    }
+    async function clickProof() {
+      seen.interactions.push('#verify-proof');
+      const expected = active.spec.interactive_proof;
+      proof = {state: 'verifying', bytes: null, sha256: null, visible: true, text: 'Fetching'};
+      if (defect !== 'no-request') await request(origin + '/' + expected.path, true);
+      if (defect === 'duplicate-request') await request(origin + '/' + expected.path, true);
+      proof = {
+        state: defect === 'failed-status' ? 'failed' : 'verified',
+        bytes: String(expected.bytes + Number(defect === 'wrong-bytes')),
+        sha256: defect === 'wrong-hash' ? '0'.repeat(64) : expected.sha256,
+        visible: defect !== 'invisible',
+        text: defect === 'forged-text' ? 'Already verified' :
+          'Verified original clip census · ' + expected.bytes + ' bytes · SHA-256 ' + expected.sha256,
+      };
     }
     const page = {
       async goto(url) {
@@ -157,9 +180,23 @@ function fakeBrowser(fixtures, {badPng, overflow = false, externalNavigation = f
       async close() {},
       async waitForFunction() {},
       async evaluate(_fn, {urls}) {
-        await Promise.all(urls.map(request));
+        await Promise.all(urls.map(url => request(url)));
       },
       locator(selector) {
+        if (active?.spec.interactive_proof) {
+          if (selector === '#reset') return {isVisible: async () => true, click: async () => {
+            seen.interactions.push('#reset');
+            if (defect !== 'bad-reset') filter = '';
+            proof = defect === 'uncleared-reset' ? {...idle(), bytes: '7202'} : idle();
+          }};
+          if (selector === '#verify-proof') return {isVisible: async () => true, click: clickProof};
+          if (selector === '#proof-status') return {
+            isVisible: async () => proof.visible,
+            textContent: async () => proof.text,
+            getAttribute: async key => ({'data-state': proof.state, 'data-bytes': proof.bytes,
+              'data-sha256': proof.sha256})[key] ?? null,
+          };
+        }
         assert.equal(selector, '#observation');
         return {selectOption: async value => {filter = value;seen.interactions.push(value);}};
       },
@@ -214,8 +251,9 @@ async function harness(options, callback) {
       origin, sourceCommit, outputDirectory, outputParent: stage, browserEnvironment,
       chromium: fake.chromium, executablePath: '/reviewed/chromium',
       readState: fake.readState,
-      manifest: {desktop_viewport: desktop,
-        mobile_overflow_only: {stage_suffix: '063', ...mobile}, replays: fixtures.map(x => x.spec)},
+      manifest: {...(options.mode ? {mode: options.mode} : {}), desktop_viewport: desktop,
+        mobile_overflow_only: {stage_suffix: options.mobileSuffix || '063', ...mobile},
+        replays: fixtures.map(x => x.spec)},
     };
     await callback(setup, fake.seen);
   } finally {
@@ -365,4 +403,77 @@ Module._load = function(request, ...args) {
   } finally {
     await fsp.rm(directory, {recursive: true, force: true});
   }
+});
+
+const topologyCaptureMode = 'capture-pcb8-topology069-attempt01';
+
+function topologyFixture() {
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(
+    __dirname, '../configs/dispatch/' + topologyCaptureMode + '-manifest.json')));
+  const [spec] = manifest.replays;
+  const inputs = new Map([...spec.viewer_inputs, ...spec.raw_fetch_inputs].map(row => [
+    row.path, fs.readFileSync(path.resolve(__dirname, '..', row.path)),
+  ]));
+  return {spec, inputs, data: JSON.parse(inputs.get(spec.viewer_inputs[1].path))};
+}
+
+test('069 exercises the real reset and proof button contract in each synthetic browser context', async () => {
+  const capture = api('captureReplays');
+  const fixture = topologyFixture();
+  const expected = {...fixture.spec.interactive_proof, status: 'verified', verified_requests: 1};
+  await harness({fixtures: [fixture], mode: topologyCaptureMode, mobileSuffix: '069'}, async (setup, seen) => {
+    const audit = await capture(setup);
+    assert.equal(audit.status, 'passed');
+    assert.deepEqual(seen.interactions, ['Failed E5 criterion', '#reset', '#verify-proof',
+      'Failed E5 criterion', '#reset', '#verify-proof']);
+    assert.deepEqual(seen.contexts.map(x => x.options.viewport), [desktop, mobile]);
+    for (const ctx of seen.contexts) {
+      assert.equal(ctx.requests.filter(x => x.fromClick).length, 1);
+      assert.equal(ctx.requests.find(x => x.fromClick).path, expected.path);
+      assert.ok(ctx.requests.some(x => !x.fromClick && x.path === expected.path));
+      assert.equal(ctx.closed, true);
+    }
+    assert.deepEqual(audit.controls.map(x => [x.mobile, x.reset_method, x.interactive_proof]),
+      [[false, 'button', expected], [true, 'button', expected]]);
+    assert.equal(seen.screenshots.length, 1);
+    assert.equal(audit.captures[0].path, '069-desktop.png');
+    assert.equal(seen.browserClosed, 1);
+  });
+});
+
+test('069 rejects proof control defects and stale or forged verification even after static prefetch', async () => {
+  const capture = api('captureReplays');
+  const fixtures = [topologyFixture()];
+  for (const proofDefect of ['bad-reset', 'uncleared-reset', 'no-request', 'duplicate-request',
+    'wrong-bytes', 'wrong-hash', 'invisible', 'forged-text', 'failed-status', 'tampered-response']) {
+    await harness({fixtures, mode: topologyCaptureMode, mobileSuffix: '069', proofDefect}, async (setup, seen) => {
+      await assert.rejects(capture(setup), /proof|reset|census|replay bytes/i);
+      assert.equal(seen.screenshots.length, 0, proofDefect);
+      const audit = JSON.parse(await fsp.readFile(path.join(setup.outputDirectory, 'capture-audit.json')));
+      assert.equal(audit.status, 'failed', proofDefect);
+      assert.equal(seen.browserClosed, 1);
+      assert.equal(seen.contexts.every(x => x.closed), true);
+    });
+  }
+});
+
+test('069 cannot reuse the desktop proof in the independent mobile context', async () => {
+  const capture = api('captureReplays');
+  const fixtures = [topologyFixture()];
+  await harness({fixtures, mode: topologyCaptureMode, mobileSuffix: '069',
+    proofDefect: 'no-request', proofDefectViewport: 'mobile'}, async (setup, seen) => {
+    await assert.rejects(capture(setup), /proof|census/i);
+    assert.equal(seen.screenshots.length, 1);
+    const audit = JSON.parse(await fsp.readFile(path.join(setup.outputDirectory, 'capture-audit.json')));
+    assert.equal(audit.status, 'failed');
+    assert.deepEqual(audit.controls.map(x => x.mobile), [false]);
+    assert.equal(audit.captures.length, 1);
+    const [retained] = audit.captures;
+    assert.equal(retained.path, '069-desktop.png');
+    const png = await fsp.readFile(path.join(setup.outputDirectory, retained.path));
+    assert.deepEqual(png, pngHeader(desktop.width, desktop.height + 120));
+    assert.equal(retained.bytes, png.length);
+    assert.equal(retained.sha256, sha(png));
+    assert.equal(seen.contexts.every(x => x.closed), true);
+  });
 });

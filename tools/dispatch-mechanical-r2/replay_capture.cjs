@@ -9,6 +9,14 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const runHref = id => 'https://github.com/pwdel/autonomous-crawler-lab/actions/runs/' + id;
 const pngMagic = Buffer.from('89504e470d0a1a0a', 'hex');
 const favicon = '/favicon.ico';
+const topologyMode = 'capture-pcb8-topology069-attempt01';
+const topologyStage = 'mechanical-pcb8-topology-069';
+const topologyProof = {
+  path: 'research/evidence/' + topologyStage + '/attempt01/band-0-entire-tray-intersection-census.json.gz',
+  bytes: 7202,
+  sha256: 'c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a',
+};
+const proofIdle = 'Ready to re-fetch the original gzip.';
 
 function requireLoopback(origin) {
   const url = new URL(origin);
@@ -39,7 +47,7 @@ function assetIndex(assets) {
   return index;
 }
 
-function createVerifiedRoute({origin, sourceCommit, assets, verified, failures = [], bodies = new Map()}) {
+function createVerifiedRoute({origin, sourceCommit, assets, verified, failures = [], bodies = new Map(), proofRequests}) {
   requireLoopback(origin);
   if (!/^[a-f0-9]{40}$/.test(sourceCommit)) throw Error('Invalid replay source commit');
   const index = assetIndex(assets);
@@ -52,6 +60,10 @@ function createVerifiedRoute({origin, sourceCommit, assets, verified, failures =
       await route.abort();
       return;
     }
+    const tracksProof = proofRequests && proofRequests.path === asset.path;
+    let settleProof;
+    const pending = tracksProof ? new Promise(resolve => { settleProof = resolve; }) : null;
+    if (tracksProof) proofRequests.pending.add(pending);
     let response;
     try {
       response = await route.fetch({maxRedirects: 0});
@@ -71,6 +83,8 @@ function createVerifiedRoute({origin, sourceCommit, assets, verified, failures =
       delete headers['content-encoding'];
       delete headers['content-length'];
       delete headers['transfer-encoding'];
+      // The browser can finish its digest before the fulfillment promise settles.
+      if (tracksProof) proofRequests.verified++;
       await route.fulfill({status, headers, body: bytes});
       if (!verified.some(row => row.path === asset.path)) verified.push(asset);
       if (asset.path.endsWith('/visualization/data.json')) bodies.set(asset.path, bytes);
@@ -79,6 +93,10 @@ function createVerifiedRoute({origin, sourceCommit, assets, verified, failures =
       await route.abort().catch(() => {});
     } finally {
       if (response) await response.dispose().catch(error => failures.push(error));
+      if (tracksProof) {
+        proofRequests.pending.delete(pending);
+        settleProof();
+      }
     }
   };
 }
@@ -119,7 +137,7 @@ async function readState(page) {
   });
 }
 
-function replayPlan(replay) {
+function replayPlan(replay, mode) {
   const dir = 'research/evidence/' + replay.stage + '/visualization/';
   const viewer = new Map(replay.viewer_inputs.map(row => [row.path, row]));
   const paths = ['replay.html', 'data.json', 'summary.svg'].map(name => dir + name);
@@ -127,6 +145,17 @@ function replayPlan(replay) {
       !/^\d{3}-desktop\.png$/.test(replay.desktop_png) ||
       !Number.isSafeInteger(replay.native_run) || !Number.isSafeInteger(replay.expected_rows) ||
       replay.expected_rows < 1 || !replay.representative_filter) throw Error('Invalid manifest replay: ' + replay.stage);
+  if (mode === topologyMode) {
+    if (replay.stage !== topologyStage || replay.native_run !== 47899067762 ||
+        replay.desktop_png !== '069-desktop.png' || replay.expected_rows !== 7 ||
+        replay.representative_filter !== 'Failed E5 criterion' ||
+        !isDeepStrictEqual(replay.interactive_proof, topologyProof) ||
+        !isDeepStrictEqual(replay.raw_fetch_inputs[0], topologyProof)) {
+      throw Error('Unexpected 069 interactive proof plan');
+    }
+  } else if (replay.stage === topologyStage || Object.hasOwn(replay, 'interactive_proof')) {
+    throw Error('Interactive proof is only allowed for the exact 069 capture mode');
+  }
   const [page, data, figure] = paths;
   return {page, data, figure, ...replay, assets: assetIndex([...replay.viewer_inputs, ...replay.raw_fetch_inputs])};
 }
@@ -139,7 +168,45 @@ function checkLinks(state, data, replay, pageUrl, origin) {
   return [state.summaryHref, ...expected.map(row => row.href)];
 }
 
-async function verifyReplay({page, replay, origin, observe, bodies, failures, viewport, mobile}) {
+async function requireIdleProof(page) {
+  const status = page.locator('#proof-status');
+  if (!await status.isVisible() || await status.getAttribute('data-state') !== 'idle' ||
+      await status.getAttribute('data-bytes') !== null || await status.getAttribute('data-sha256') !== null ||
+      await status.textContent() !== proofIdle) {
+    throw Error('069 proof status did not start idle with cleared attributes');
+  }
+}
+
+async function settleProofRequests(proofRequests, failures) {
+  await Promise.all(proofRequests.pending);
+  if (failures.length) throw failures[0];
+}
+
+async function verifyInteractiveProof(page, expected, proofRequests, failures) {
+  await settleProofRequests(proofRequests, failures);
+  const before = proofRequests.verified;
+  const button = page.locator('#verify-proof');
+  if (!await button.isVisible()) throw Error('069 proof button is not visible');
+  await button.click({timeout: 10000});
+  await page.waitForFunction(() => {
+    const status = document.querySelector('#proof-status');
+    return status && ['verified', 'failed'].includes(status.dataset.state);
+  }, undefined, {timeout: 10000});
+  await settleProofRequests(proofRequests, failures);
+  const status = page.locator('#proof-status');
+  const label = 'Verified original clip census · ' + expected.bytes + ' bytes · SHA-256 ' + expected.sha256;
+  if (!await status.isVisible() || await status.getAttribute('data-state') !== 'verified' ||
+      await status.getAttribute('data-bytes') !== String(expected.bytes) ||
+      await status.getAttribute('data-sha256') !== expected.sha256 || await status.textContent() !== label) {
+    throw Error('069 proof status differs from verified census bytes');
+  }
+  if (proofRequests.verified - before !== 1) {
+    throw Error('069 proof click did not produce exactly one fresh verified census GET');
+  }
+  return {...expected, status: 'verified', verified_requests: 1};
+}
+
+async function verifyReplay({page, replay, origin, observe, bodies, failures, proofRequests, viewport, mobile}) {
   const pageUrl = origin + '/' + replay.page;
   await page.goto(pageUrl);
   const requireLocation = () => {
@@ -171,6 +238,7 @@ async function verifyReplay({page, replay, origin, observe, bodies, failures, vi
       await response.arrayBuffer();
     }
   }, {urls});
+  if (proofRequests) await requireIdleProof(page);
   const select = page.locator('#observation');
   const filter = replay.representative_filter;
   const expected = data.rows.filter(row => row.unit === filter);
@@ -180,7 +248,14 @@ async function verifyReplay({page, replay, origin, observe, bodies, failures, vi
   if (!filtered.ready || filtered.filter !== filter || !isDeepStrictEqual(filtered.rows, expected)) {
     throw Error('Replay filter yielded an incorrect visible row');
   }
-  await select.selectOption('');
+  if (proofRequests) {
+    const button = page.locator('#reset');
+    if (!await button.isVisible()) throw Error('069 reset button is not visible');
+    await button.click({timeout: 10000});
+    await requireIdleProof(page);
+  } else {
+    await select.selectOption('');
+  }
   const reset = await observe(page);
   if (!reset.ready || reset.filter !== '' || !isDeepStrictEqual(reset.rows, data.rows)) {
     throw Error('Replay reset did not restore all rows');
@@ -189,9 +264,20 @@ async function verifyReplay({page, replay, origin, observe, bodies, failures, vi
     !state.tableVisible || state.width !== viewport.width || state.scrollWidth > state.width)) {
     throw Error('Mobile overflow or hidden replay table');
   }
+  const controls = {ready: true, filter, reset: true, native_run: replay.native_run, rows: data.rows.length};
+  if (proofRequests) {
+    controls.reset_method = 'button';
+    controls.interactive_proof = await verifyInteractiveProof(page, replay.interactive_proof, proofRequests, failures);
+    if (mobile) {
+      const verified = await observe(page);
+      if (!verified.tableVisible || verified.width !== viewport.width || verified.scrollWidth > verified.width) {
+        throw Error('Mobile overflow after 069 interactive proof');
+      }
+    }
+  }
   requireLocation();
   if (failures.length) throw failures[0];
-  return {ready: true, filter, reset: true, native_run: replay.native_run, rows: data.rows.length};
+  return controls;
 }
 
 async function captureReplays({
@@ -205,8 +291,9 @@ async function captureReplays({
   if (!path.join(physicalParent, path.basename(out)).startsWith(parent + path.sep)) {
     throw Error('Replay destination is outside its owned stage');
   }
-  const replays = manifest.replays.map(replayPlan);
-  if (!replays.length || replays.length > 7 ||
+  const replays = manifest.replays.map(replay => replayPlan(replay, manifest.mode));
+  if ((manifest.mode === topologyMode && (replays.length !== 1 ||
+      manifest.mobile_overflow_only.stage_suffix !== '069')) || !replays.length || replays.length > 7 ||
       new Set(replays.map(replay => replay.desktop_png)).size !== replays.length) {
     throw Error('Unexpected capture plan or duplicate screenshot paths');
   }
@@ -224,13 +311,17 @@ async function captureReplays({
   async function inContext(replay, viewport, mobile) {
     const context = await browser.newContext({viewport, serviceWorkers: 'block'});
     const valid = [], failures = [], bodies = new Map();
+    const proofRequests = replay.interactive_proof && {
+      path: replay.interactive_proof.path, verified: 0, pending: new Set(),
+    };
     try {
       await context.route('**/*', createVerifiedRoute({origin, sourceCommit, assets: replay.assets.values(),
-        verified: valid, failures, bodies}));
+        verified: valid, failures, bodies, proofRequests}));
       if (context.routeWebSocket) await context.routeWebSocket('**/*', socket => socket.close());
       const page = await context.newPage();
       page.on?.('pageerror', error => failures.push(error));
-      const controls = await verifyReplay({page, replay, origin, observe, bodies, failures, viewport, mobile});
+      const controls = await verifyReplay({page, replay, origin, observe, bodies, failures,
+        proofRequests, viewport, mobile});
       const paths = new Set(valid.map(row => row.path));
       if ([...replay.assets.keys()].some(name => !paths.has(name))) throw Error('Incomplete verified replay byte closure');
       if (!mobile) {

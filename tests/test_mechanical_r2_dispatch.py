@@ -76,6 +76,8 @@ CAPTURE_AUTH_MODE = "capture-source065-attempt03"
 GNSS_AUTH_MODE = "native-gnss067-attempt01"
 PCB8_REPLAY_MODE = "capture-pcb8-relief068-attempt01"
 PCB8_TOPOLOGY_MODE = "native-pcb8-topology069-attempt01"
+PCB8_TOPOLOGY_REPLAY_MODE = "capture-pcb8-topology069-attempt01"
+PCB8_TOPOLOGY_REPLAY_STAGE = "mechanical-pcb8-topology-069"
 PCB8_REPLAY_STAGE = "mechanical-pcb8-relief-068"
 GNSS_REPLAY_MODE = "capture-gnss067-attempt01"
 GNSS_REPLAY_STAGE = "mechanical-gnss-finish-067"
@@ -120,7 +122,8 @@ class HostedDispatch(unittest.TestCase):
                                                  GNSS_REPLAY_MODE: "ubuntu-22.04",
                                                  PCB8_RELIEF_MODE: "ubuntu-24.04",
                                                  PCB8_REPLAY_MODE: "ubuntu-22.04",
-                                                 PCB8_TOPOLOGY_MODE: "ubuntu-24.04"})
+                                                 PCB8_TOPOLOGY_MODE: "ubuntu-24.04",
+                                                 PCB8_TOPOLOGY_REPLAY_MODE: "ubuntu-22.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         prefix = "refs/heads/dispatch/mechanical-r2/"
         self.assertIn(
@@ -692,6 +695,192 @@ class HostedDispatch(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         dispatch.verify_replay_capture(output, altered, self.head, origin, manifest, pins)
 
+    def test_pcb8_topology_replay_keeps_existing_routes_and_requires_exact_first_push(self):
+        self.assertEqual(dispatch.MODES[:18], (
+            "interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE,
+            OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE, SOURCE_POSITIVE_MODE,
+            SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE, CAPTURE_AUTH_MODE,
+            GNSS_AUTH_MODE, GNSS_REPLAY_MODE, PCB8_RELIEF_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_MODE,
+        ))
+        self.assertEqual(dispatch.PCB8_TOPOLOGY_REPLAY_MODE, PCB8_TOPOLOGY_REPLAY_MODE)
+        self.assert_mode_first_push_and_selector(PCB8_TOPOLOGY_REPLAY_MODE, 18)
+        self.assertEqual(dispatch.RUNNER_IMAGES[PCB8_TOPOLOGY_REPLAY_MODE], "ubuntu-22.04")
+        self.assertNotIn(PCB8_TOPOLOGY_REPLAY_MODE, dispatch.CURRENT_NATIVE_INPUTS)
+        self.assertNotIn(PCB8_TOPOLOGY_REPLAY_MODE, dispatch.SINGLE_REPLAY_MODES)
+        self.assertIn(PCB8_TOPOLOGY_REPLAY_MODE, dispatch.REPLAY_MODES)
+        self.assertEqual(dispatch.sha(dispatch.CHROMIUM_PIN),
+                         "b81a921bf4ccb2ee3a0a91a1833fa80fa51547c05458c0648297a413c696fbb4")
+        policy = dispatch.CONFIG / f"{PCB8_TOPOLOGY_REPLAY_MODE}-policy.json"
+        self.assertEqual(policy.read_bytes(),
+                         (dispatch.CONFIG / f"{CAPTURE_AUTH_MODE}-policy.json").read_bytes())
+        self.assertEqual(dispatch.sha(policy),
+                         "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575")
+
+    def test_pcb8_topology_replay_manifest_binds_six_exact_assets_and_rejects_scope_drift(self):
+        manifest = dispatch.load_replay_manifest(PCB8_TOPOLOGY_REPLAY_MODE)
+        self.assertEqual(dispatch.PCB8_TOPOLOGY_REPLAY_MANIFEST,
+                         dispatch.CONFIG / f"{PCB8_TOPOLOGY_REPLAY_MODE}-manifest.json")
+        self.assertEqual(dispatch.PCB8_TOPOLOGY_REPLAY_MANIFEST_SHA256,
+                         "640579b3e967697b0c01ac5449e500eb0d41787521eae8560e234d973548df2a")
+        self.assertEqual(dispatch.sha(dispatch.PCB8_TOPOLOGY_REPLAY_MANIFEST), dispatch.PCB8_TOPOLOGY_REPLAY_MANIFEST_SHA256)
+        self.assertEqual(manifest["mode"], PCB8_TOPOLOGY_REPLAY_MODE)
+        self.assertEqual(manifest["largest_file_bytes"], 24395)
+        self.assertEqual(manifest["distinct_paths"], 6)
+        self.assertEqual(manifest["distinct_bytes"], 60170)
+        self.assertEqual(manifest["mobile_overflow_only"],
+                         {"stage_suffix": "069", "width": 390, "height": 844})
+        replay, = manifest["replays"]
+        self.assertEqual((replay["stage"], replay["native_run"], replay["expected_rows"],
+                          replay["representative_filter"], replay["desktop_png"]),
+                         (PCB8_TOPOLOGY_REPLAY_STAGE, 47899067762, 7, "Failed E5 criterion", "069-desktop.png"))
+        base = f"research/evidence/{PCB8_TOPOLOGY_REPLAY_STAGE}"
+        self.assertCountEqual([row["path"] for row in replay["viewer_inputs"]],
+                              [f"{base}/visualization/{name}"
+                               for name in ("replay.html", "data.json", "summary.svg")])
+        self.assertEqual([row["path"] for row in replay["raw_fetch_inputs"]],
+                         [f"{base}/attempt01/{name}"
+                          for name in ("band-0-entire-tray-intersection-census.json.gz", "manifest.json", "result-index.json")])
+        self.assertEqual(replay["interactive_proof"], replay["raw_fetch_inputs"][0])
+        with tempfile.TemporaryDirectory() as directory:
+            candidate = Path(directory) / "manifest.json"
+            for defect in ("native-run", "raw-source", "size", "digest", "interactive-proof", "legacy-gzip"):
+                with self.subTest(defect=defect):
+                    changed = json.loads(json.dumps(manifest))
+                    case = changed["replays"][0]
+                    raw = case["raw_fetch_inputs"][1]
+                    if defect == "native-run":
+                        case["native_run"] = 47820536880
+                    elif defect == "raw-source":
+                        raw["path"] = f"{base}/attempt01/substitute-report.json"
+                    elif defect == "size":
+                        raw["bytes"] += 1
+                        changed["distinct_bytes"] += 1
+                    elif defect == "digest":
+                        raw["sha256"] = "0" * 64
+                    elif defect == "interactive-proof":
+                        case["interactive_proof"] = case["raw_fetch_inputs"][2]
+                    else:
+                        raw["path"] = f"{base}/attempt01/unrelated.json.gz"
+                        case["interactive_proof"] = raw
+                    candidate.write_text(json.dumps(changed))
+                    with patch.object(dispatch, "PCB8_TOPOLOGY_REPLAY_MANIFEST", candidate):
+                        with self.assertRaises(ValueError):
+                            dispatch.load_replay_manifest(PCB8_TOPOLOGY_REPLAY_MODE)
+                        if defect in ("native-run", "raw-source", "size", "interactive-proof", "legacy-gzip"):
+                            # Exercise scope rules separately from the immutable manifest digest.
+                            changed_digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
+                            with patch.object(dispatch, "PCB8_TOPOLOGY_REPLAY_MANIFEST_SHA256", changed_digest):
+                                with self.assertRaises(ValueError):
+                                    dispatch.load_replay_manifest(PCB8_TOPOLOGY_REPLAY_MODE)
+
+            legacy = dispatch.load_replay_manifest(PCB8_REPLAY_MODE)
+            for defect in ("gzip", "unexpected-proof"):
+                with self.subTest(legacy=defect):
+                    altered = json.loads(json.dumps(legacy))
+                    replay = altered["replays"][0]
+                    if defect == "gzip":
+                        replay["raw_fetch_inputs"][0]["path"] += ".gz"
+                    else:
+                        replay["interactive_proof"] = replay["raw_fetch_inputs"][0]
+                    candidate.write_text(json.dumps(altered))
+                    with (patch.object(dispatch, "PCB8_REPLAY_MANIFEST", candidate),
+                          patch.object(dispatch, "PCB8_REPLAY_MANIFEST_SHA256",
+                                       hashlib.sha256(candidate.read_bytes()).hexdigest())):
+                        with self.assertRaises(ValueError):
+                            dispatch.load_replay_manifest(PCB8_REPLAY_MODE)
+
+    def test_pcb8_topology_replay_hydrates_only_the_explicit_static_closure(self):
+        mode = PCB8_TOPOLOGY_REPLAY_MODE
+        manifest = dispatch.load_replay_manifest(mode)
+        paths = {name: row["sha256"] for name, row in dispatch.replay_asset_index(manifest).items()}
+        with (tempfile.TemporaryDirectory() as directory,
+              patch.object(dispatch, "fetch_blob_paths") as fetched,
+              patch.object(dispatch, "run") as execute,
+              patch.object(dispatch.subprocess, "run") as sparse):
+            summary = Path(directory)
+            dispatch.hydrate(mode, self.head, summary)
+            execute.assert_not_called()
+            fetched.assert_called_once_with(self.head, sorted(paths))
+            sparse.assert_called_once()
+            self.assertEqual(set(sparse.call_args.kwargs["input"].splitlines()),
+                             {*dispatch.BASE_PATHS, *(f"/{path}" for path in paths)})
+            self.assertEqual(json.loads((summary / "input-verification.json").read_text()),
+                             {"mode": mode, "head": self.head,
+                              "eligible_final_verdict": False, "hashes": paths})
+
+    def test_pcb8_topology_replay_uses_authenticated_history_and_three_guarded_capture_phases(self):
+        self.assert_missing_history_token(PCB8_TOPOLOGY_REPLAY_MODE)
+        receipt_dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        branch = f"dispatch/mechanical-r2/{PCB8_TOPOLOGY_REPLAY_MODE}"
+        current = dict(id=20, head_branch=branch, head_sha=self.head, event="push")
+        response = io.BytesIO(json.dumps({"total_count": 1, "workflow_runs": [current]}).encode())
+        with (patch.object(dispatch, "open_authenticated_history", return_value=response) as opener,
+              patch.object(dispatch.urllib.request, "urlopen") as anonymous):
+            dispatch.read_run_history(branch, self.head, 20, receipt_dir, token="fixture-history")
+        anonymous.assert_not_called()
+        opener.assert_called_once()
+        request = opener.call_args.args[0]
+        self.assertEqual(request.get_method(), "GET")
+        self.assertEqual(request.get_header("Authorization"), "Bearer fixture-history")
+        self.assertIn(branch.replace("/", "%2F"), request.full_url)
+        self.assertNotIn("fixture-history", (receipt_dir / "workflow-history.json").read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            self.assert_opt_in_main(PCB8_TOPOLOGY_REPLAY_MODE, "22.04", Path(directory))
+
+    def test_pcb8_topology_replay_capture_proof_rejects_wrong_run_controls_and_image(self):
+        manifest = dispatch.load_replay_manifest(PCB8_TOPOLOGY_REPLAY_MODE)
+        replay, = manifest["replays"]
+        viewport = manifest["desktop_viewport"]
+        origin = f"http://127.0.0.1:{dispatch.PORT}"
+        source_path = f"research/evidence/{PCB8_TOPOLOGY_REPLAY_STAGE}/visualization/replay.html"
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            image = output / replay["desktop_png"]
+            original = (bytes.fromhex("89504e470d0a1a0a0000000d49484452")
+                        + viewport["width"].to_bytes(4, "big")
+                        + viewport["height"].to_bytes(4, "big") + bytes(9))
+            image.write_bytes(original)
+            control = dict(stage=PCB8_TOPOLOGY_REPLAY_STAGE, viewport=viewport, mobile=False, ready=True,
+                           filter="Failed E5 criterion", reset=True, native_run=47899067762, rows=7)
+            control.update(reset_method="button", interactive_proof={
+                **replay["interactive_proof"], "status": "verified", "verified_requests": 1,
+            })
+            report = dict(
+                status="passed", source={"commit": self.head},
+                verifiedAssets=list(dispatch.replay_asset_index(manifest).values()),
+                tools=dict(platform="linux", arch="x64", node=dispatch.NODE,
+                           playwright=dispatch.PLAYWRIGHT, browser="161.0.8206.0"),
+                captures=[dict(path=image.name, dimensions=viewport, viewport=viewport,
+                               stage=PCB8_TOPOLOGY_REPLAY_STAGE, native_run=47899067762,
+                               source_path=source_path, url=f"{origin}/{source_path}",
+                               bytes=len(original), sha256=hashlib.sha256(original).hexdigest())],
+                controls=[control, {**control, "mobile": True, "viewport": {"width": 390, "height": 844}}],
+            )
+            pins = {"chromium": "161.0.8206.0"}
+            dispatch.verify_replay_capture(output, report, self.head, origin, manifest, pins)
+            for defect in ("source", "run", "control", "asset", "png", "proof-count", "proof-sha", "button-reset"):
+                with self.subTest(defect=defect):
+                    image.write_bytes(original)
+                    altered = json.loads(json.dumps(report))
+                    if defect == "source":
+                        altered["source"]["commit"] = self.parent
+                    elif defect == "run":
+                        altered["captures"][0]["native_run"] = 47820536880
+                    elif defect == "control":
+                        altered["controls"].pop()
+                    elif defect == "asset":
+                        altered["verifiedAssets"][0]["sha256"] = "0" * 64
+                    elif defect == "proof-count":
+                        altered["controls"][1]["interactive_proof"]["verified_requests"] = 0
+                    elif defect == "proof-sha":
+                        altered["controls"][0]["interactive_proof"]["sha256"] = "0" * 64
+                    elif defect == "button-reset":
+                        altered["controls"][0]["reset_method"] = "programmatic-select"
+                    else:
+                        image.write_bytes(original[:-1] + b"x")
+                    with self.assertRaises(ValueError):
+                        dispatch.verify_replay_capture(output, altered, self.head, origin, manifest, pins)
+
     def test_replay_mode_is_a_browser_mode_with_the_existing_chromium_pin(self):
         self.assertEqual(getattr(dispatch, "REPLAY_MODE", None), REPLAY_MODE)
         self.assertNotIn(REPLAY_MODE, dispatch.CURRENT_NATIVE_INPUTS)
@@ -1247,7 +1436,7 @@ class HostedDispatch(unittest.TestCase):
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         token_line, = [line for line in workflow.splitlines() if "MECHANICAL_R2_HISTORY_TOKEN:" in line]
         expected = {CAPTURE_AUTH_MODE, GNSS_AUTH_MODE, GNSS_REPLAY_MODE,
-                    PCB8_RELIEF_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_MODE}
+                    PCB8_RELIEF_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_MODE, PCB8_TOPOLOGY_REPLAY_MODE}
         actual = {line.split("'")[1].rsplit("/", 1)[1] for line in token_line.split("github.ref ==")[1:]}
         self.assertEqual(actual, expected)
         self.assertIn("&& github.token || ''", token_line)
