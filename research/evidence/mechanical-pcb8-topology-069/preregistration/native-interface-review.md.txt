@@ -1,0 +1,27 @@
+# 069 native interface review, fixture revision 3
+
+**PASS for freezing the tests and proceeding to the first hosted missing-module RED.** The revised synthetic success path resolves both discrepancies in the v2 review. This decision covers the test contract. Actual native readback and continuity require separate evidence.
+
+## Clip occurrence closure
+
+Walls 0 and 2 are split at z141. Wall 1 carries both adjacent corner junctions, walls 3 and 5 carry one each, and wall 4 carries none. The six wall totals are 8, 6, 8, 5, 4 and 5 coedges. The bottom and top caps supply 6 each. The result has **10 faces, 10 wires, 48 coedges and 96 endpoint occurrences**.
+
+The 24 distinct edges consist of six bottom edges, six top edges, ten vertical segments and two horizontal seams. Each vertical segment shares exact endpoint identifiers with the adjacent wall and traverses them in the opposite order. On each split wall the lower patch traverses the seam in reverse relative to the upper patch. The reversed bottom loop and forward top loop pair with the corresponding wall edges. There are six bottom vertices, six top vertices and four split corner vertices. These counts arise from the closed loops without padding. The new missing-coedge negative removes one boundary use while preserving the stored counts.
+
+## Leaf centers and cap control
+
+The synthetic window, expected extrusion and actual result now receive their own interval midpoint, z139.5 mm in the lower interval and z141.05 mm in the upper interval. Both archived parent COM fixtures retain their original values. The off-plane negative moves a planar upper cap to z140 mm while retaining the expected normal.
+
+## Native boundary
+
+The interface diff corrects a word and records the revised fixture hashes. It retains the approved eight-operation stream, synchronous raw result and before/after state retention, four owned censuses, six owned cap sets, independent reference and four native controls. The main collector checks the underlying measurements and owner lineage. The revised tests add the targeted mutations under existing methods. The registered geometry, tolerances, limits and scientific acceptance criteria remain those of protocol v2.
+
+The review used source inspection, diff and arithmetic. No tests or native operations ran. Both earlier HOLD reviews are preserved.
+
+## Reviewed hashes
+
+- `tests/test_mechanical_r2_pcb8_topology_069.py` — `49f6221522fc7e21f325e576cc9557bc196ecc5254411d96d48f441dd8f19e87`
+- `.tools/pcb8-069-test-interface.md` — `904b56e19b5f29f55b99f015bf6d22b5eed8687ffbcd18967994a798ed341204`
+- `.tools/pcb8-069-test-interface.json` — `ddd71237a21d74dd9a23899005f242af4fc0a755d00caef1f81545bf943a7b09`
+- `research/evidence/mechanical-pcb8-topology-069/preregistration/scope.json` — `da0da2a10386af34c7a4d58a8245c009b68ef7c1591c9b6b983836bebc7b0dde`
+- `research/evidence/mechanical-pcb8-topology-069/preregistration/protocol-v2.json` — `581cee822482c60481e426cbd092fda8f6d11910a0d1eef1789e6749d5003118`

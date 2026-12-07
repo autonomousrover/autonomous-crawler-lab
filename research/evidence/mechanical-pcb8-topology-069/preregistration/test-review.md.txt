@@ -1,0 +1,13 @@
+# PCB8 topology 069 final test fixture review
+
+**Spec PASS. Quality PASS for test-only hosted missing-module RED.**
+
+Fixture revision 3 resolves the prior hold. Non-parent tickets now use each interval’s midpoint for the COM z. The two parents retain the original synthetic archived states. The split-parent census has 48 directed coedges and 96 endpoint occurrences. The two nonadjacent split walls contribute 16 coedges, the remaining walls contribute 20, and the end caps contribute 12. Neighbor walls include shared junctions on both sides where applicable. The negative case drops a coedge. The off-plane case changes only the reported plane of a planar cap and requires rejection.
+
+Compared against the retained v2 draft, these changes preserve the other contract cases and add no science or resource criteria. The 26 methods remain synthetic. The planned 069 registration, hosted RED and future native proof have distinct roles. No tests ran in this review.
+
+| Reviewed source | SHA-256 |
+| --- | --- |
+| test | `49f6221522fc7e21f325e576cc9557bc196ecc5254411d96d48f441dd8f19e87` |
+| interface_md | `904b56e19b5f29f55b99f015bf6d22b5eed8687ffbcd18967994a798ed341204` |
+| interface_json | `ddd71237a21d74dd9a23899005f242af4fc0a755d00caef1f81545bf943a7b09` |
