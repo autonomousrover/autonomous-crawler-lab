@@ -1,0 +1,37 @@
+{
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "event": "push",
+  "head": "3c502108c62b2f32503f72614447ce0a25d836a0",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "image_version": "20261129.29.1",
+  "launcher_executable": "/usr/bin/python3",
+  "launcher_python": "3.12.3",
+  "mode": "native-pair-local063-attempt01",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720
+  },
+  "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "ref": "refs/heads/dispatch/mechanical-r2/native-pair-local063-attempt01",
+  "run_attempt": "1",
+  "run_id": "47801295011",
+  "runner_image": "ubuntu-24.04",
+  "source_commit": "18b3810687a88d637bf5ab0200654fcd22ad0b9d",
+  "status": "failed"
+}

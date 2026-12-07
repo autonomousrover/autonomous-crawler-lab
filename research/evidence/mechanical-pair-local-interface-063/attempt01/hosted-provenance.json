@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-12-07T10:46:06.269405+00:00",
+  "run": 47801295011,
+  "job": 146567751833,
+  "marker": "3c502108c62b2f32503f72614447ce0a25d836a0",
+  "source_parent": "18b3810687a88d637bf5ab0200654fcd22ad0b9d",
+  "request_sha256": "bc7f034521a0d855b19e9c9e5af4aef49a8130215f999d52ce105be45c793cf5",
+  "backend": "GitHub-hosted Ubuntu24.04",
+  "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "dispatcher_release": "0.8.0",
+  "shared_state": "Default executing-host state; fresh check and locked run for each phase",
+  "execution": {
+    "status": "succeeded",
+    "exit_code": 0,
+    "reason": null,
+    "seconds": 4.615948677062988,
+    "terminal_group_rss_bytes": 535625728,
+    "peak_rss": "not measured"
+  },
+  "artifacts": [
+    {
+      "kind": "summary",
+      "id": 16049674079,
+      "bytes": 31267,
+      "sha256": "5ac3d282efce17d81b10520b87324719c9d361550e04b39c230ce0f99a9921cd"
+    },
+    {
+      "kind": "stage",
+      "id": 16050288645,
+      "bytes": 1762428,
+      "sha256": "d7829b68816f60947f1db9ba5111a2e92147140cd10e0b602c8ccb1959188321"
+    }
+  ],
+  "stage_verification": {
+    "all_members_verified": true,
+    "count": 4,
+    "bytes": 1761366,
+    "stage": ".tools/pair-local063-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pair-local063-attempt01"
+  },
+  "runtime": "Actual 58 CAD pins, single-thread settings, nine current hashes, thirty freshly verified frozen and two archived inputs independently audited",
+  "observation_failure": "Successful create-ref followed by immediate GET 404; read-only reconciliation verified the same sole request and terminal run. No rerun or ref update.",
+  "scope": "Native execution terminal; visual audit pending. No numerical overlap or final fit verdict."
+}
