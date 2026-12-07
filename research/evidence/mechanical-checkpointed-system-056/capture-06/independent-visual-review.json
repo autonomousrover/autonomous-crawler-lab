@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "method": "Opened each of seven original PNGs with view_image and compared PNG dimensions and hashes with the capture audit.",
+  "outcome": "All seven screenshots render geometry and controls. There are no blank viewports or visible browser errors. Individual component identity requires the viewer or linked raw evidence.",
+  "scope": "Recorded CAD replay of 056-run-01. All six recorded modeled case verdicts failed. Physical fit and service acceptance remain open.",
+  "images": [
+    {
+      "path": "assembled-desktop.png",
+      "sha256": "cd11cdb4acdd250dd3fd1bd59d8eda4579360c54d7c03c257bbf7762b9651df3",
+      "captured_at": "2026-12-07T07:33:00.810Z",
+      "url": "http://127.0.0.1:8878/web/mechanical-r2/index.html?run=056-run-01",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "description": "Actual recorded complete rover; modeled results and physical limits shown in the viewer",
+      "observation": "Closed enclosure, solar roof, mast and wheel pair render clearly. The Selected assembly panel displays Modeled check failed, 3 unintended overlaps and 245 native pair-query errors."
+    },
+    {
+      "path": "inside-desktop.png",
+      "sha256": "a661597c6856b0ad0c814b65ef49ee23b89dda787abd04d7e921b49c5c0c1784",
+      "captured_at": "2026-12-07T07:33:03.700Z",
+      "url": "http://127.0.0.1:8878/web/mechanical-r2/index.html?run=056-run-01",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "description": "Actual recorded equipment decks with roof hidden by display controls",
+      "observation": "The Inside control is active. The roof is hidden, exposing boards and harness wiring inside the enclosure. Individual connectors are difficult to identify at this scale."
+    },
+    {
+      "path": "exploded-desktop.png",
+      "sha256": "8c7378067a267206fb71d0fa7c30d592d84e8a9b2ab4020032a27e30b92c2fee",
+      "captured_at": "2026-12-07T07:33:09.022Z",
+      "url": "http://127.0.0.1:8878/web/mechanical-r2/index.html?run=056-run-01",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "description": "Display spread of actual geometry; cross-deck wires hidden; not a physical removal animation",
+      "observation": "The spread slider is at maximum. The roof and equipment decks are visibly separated. The assembled preset button remains active because the spread slider produced this state."
+    },
+    {
+      "path": "section-desktop.png",
+      "sha256": "6f0cb9a7eb957538085064ea7a82222a0f0a2f6b104b32888b85c6bf856659a2",
+      "captured_at": "2026-12-07T07:33:16.495Z",
+      "url": "http://127.0.0.1:8878/web/mechanical-r2/index.html?run=056-run-01",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "description": "Actual recorded rover at the50percent viewing plane",
+      "observation": "The horizontal section slider is centered. Clipping exposes the harness below the top opening. Individual wire identities are unavailable in this frame."
+    },
+    {
+      "path": "pack-access-desktop.png",
+      "sha256": "b4f4059d1510d80530c998eed24ff0610aa5b49f2f4f91024a11e893a807fcc4",
+      "captured_at": "2026-12-07T07:33:18.399Z",
+      "url": "http://127.0.0.1:8878/web/mechanical-r2/index.html?run=056-run-01",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "description": "Actual recorded larger single battery and underside access starting geometry",
+      "observation": "The Pack access control is active. The underside shows the highlighted pack, boards and harness. The inspector and pack MPN are below the screenshot viewport. The capture audit checks the MPN separately."
+    },
+    {
+      "path": "comparator-desktop.png",
+      "sha256": "db940d1ceff57446a886f3326fcbde4a801a3c2bfcfc9119c6ca406fef81ab73",
+      "captured_at": "2026-12-07T07:33:28.825Z",
+      "url": "http://127.0.0.1:8878/web/mechanical-r2/index.html?run=056-run-01",
+      "viewport": {
+        "width": 1440,
+        "height": 1040
+      },
+      "description": "Actual recorded unchanged population and drawing-based Hammond obstructions; not a factory STEP or optimized packing",
+      "observation": "The selected Hammond 1554VB2GY and Modeled check failed text are legible. Orange drawing-based enclosure obstructions remain among the decks and harness. The panel says the factory STEP was unavailable."
+    },
+    {
+      "path": "assembled-mobile.png",
+      "sha256": "52e0f745090da502cfbd0b1dc7f2aa0738ad6f748a48bfdec3705bf3723a375e",
+      "captured_at": "2026-12-07T07:33:38.949Z",
+      "url": "http://127.0.0.1:8878/web/mechanical-r2/index.html?run=056-run-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "description": "Actual complete recorded rover at390x844",
+      "observation": "The assembled rover renders in the narrow viewport. The controls wrap and the open visibility list continues down the frame. The result panel is outside the screenshot. The audit reports no horizontal overflow or lost WebGL context."
+    }
+  ]
+}
