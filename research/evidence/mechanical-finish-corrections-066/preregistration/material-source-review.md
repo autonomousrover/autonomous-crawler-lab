@@ -1,0 +1,7 @@
+# GNSS finished material plan review
+
+**Spec and quality PASS.** I matched the implementation SHA-256 `f1ddf6091c9c19138405b55a44715271b1c17a869cba1839d506d2cad01b3e3f`, released stock SHA-256 `6a5de2136b7039025594f0541700bc26366a93cb8ac584159b47dca7053285e0`, test SHA-256 `37f08014478b00835b92d38e08bc20e1d5961f2f7fea7db567b603551ccece6b` and the retained RED artifact SHA-256 `9e923605f2f94a4234be5872a935e4e6c9b7ed0dc4f063762695ecccae8a7803`.
+
+The deepcopy sets the GNSS installed target to 29 × 7.75 × 1.6 mm. It leaves the 29 × 9 × 1.6 mm sheet assignment and [43, 45.8] mm location intact, with the existing bare FR4 stock and physical qualification state. The audit compares both the declared sheet size and effective workpiece to the independent full-blank expectation. It compares the supplied installed dimensions to the independent finish. Existing nesting, edge, gap, process and quantity enforcement and fabrication-ready false remain in force.
+
+The reviewed negative tests cover wrong installed size, both smaller and larger reservations, and edge and overlap enforcement. A separate descriptor fixture checks the 1.25 mm trim, six socket bores and existing fastener axes. Its explicit installed-width fixture is a stand-in for future native evidence. The correction does not derive the target from descriptor AABB. The diff leaves the existing non-GNSS part transformations intact and updates only copied revision/layout text beyond the GNSS row and audit. Actual finish and fabrication are pending. No tests or jobs ran during this review.

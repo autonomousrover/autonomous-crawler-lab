@@ -67,6 +67,18 @@ def barrier_bridge(tray,slot):
     tray['barrier_bridge']=dict(span_mm=span,root_mm=3.,width_mm=2.,height_mm=4.,
         source='053 bridge parallel to insulating fin, feet on intact floor. Confirm print strength and electrical spacing after finishing.')
 
+def apply_pcb8_head_relief(design: dict) -> None:
+    """Add the nominal corner relief to an explicit PCB8 successor descriptor."""
+    screw_key = "dock/PCB8-post0-screw"
+    mounts = [mount for mount in design["mounts"] if mount["screw"] == screw_key]
+    if len(mounts) != 1:
+        raise ValueError(f"Expected one mount for {screw_key}, found {len(mounts)}")
+    tray = design["instances"]["PCB8/PCB8-tray"]
+    x, y = mounts[0]["axis_mm"]
+    bottom_z, top_z = 137.8, 143.9
+    st.cut(tray, cad.round_at(x, y, bottom_z, 6.0, top_z - bottom_z))
+
+
 def carrier(d,station,ends,frame,pin):
     layer=d['layers'][station]
     xyz=d['placements'][station]

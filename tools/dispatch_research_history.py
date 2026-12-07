@@ -99,6 +99,14 @@ def validate(root, evidence, lab_sha):
     environment = dict(os.environ, CRAWLER_DOCS_REPO=str(docs))
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
         "-p", "test_dispatch_research_history.py", "-v", env=environment)
+    correction_tests = """import unittest
+suite = unittest.TestSuite()
+for pattern in ('test_mechanical_r2_material_plan.py', 'test_mechanical_r2_system_docking.py'):
+    suite.addTests(unittest.defaultTestLoader.discover('tests', pattern=pattern))
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(not result.wasSuccessful())
+"""
+    run(root, sys.executable, "-c", correction_tests, env=environment)
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",
         "-p", "test_mechanical_r2_source_positive_probe.py", "-v", env=environment)
     run(root, sys.executable, "-m", "unittest", "discover", "-s", "tests",

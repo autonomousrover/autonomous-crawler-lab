@@ -148,6 +148,13 @@ class ResearchHistoryDispatchTest(unittest.TestCase):
                            if "test_mechanical_r2_source_positive_probe.py" in call.args[0]]
         self.assertEqual(len(source_positive), 1)
         self.assertEqual(source_positive[0].kwargs["env"], environment)
+        correction = [call for call in run.call_args_list
+                      if any("test_mechanical_r2_material_plan.py" in str(arg)
+                             and "test_mechanical_r2_system_docking.py" in str(arg)
+                             for arg in call.args[0])]
+        self.assertEqual(len(correction), 1, "Both correction suites must run together in guarded CI")
+        self.assertEqual(correction[0].kwargs["env"], environment)
+        self.assertLess(run.call_args_list.index(correction[0]), run.call_args_list.index(source_positive[0]))
         visual_audit = [call for call in run.call_args_list if "visual-audit" in call.args[0]]
         self.assertEqual(len(visual_audit), 1)
         self.assertEqual(visual_audit[0].kwargs["env"], environment)
