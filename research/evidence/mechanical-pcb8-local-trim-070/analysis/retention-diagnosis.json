@@ -1,0 +1,56 @@
+{
+  "run": 47936545214,
+  "stage_archive": {
+    "bytes": 611835,
+    "sha256": "c4f7084af459d18c6c00598eafde0542948def633693f461c3d578581a0a1c4a"
+  },
+  "stage": {
+    "files": 347,
+    "bytes": 509287,
+    "original_payload_files": 345,
+    "original_payload_bytes": 461065
+  },
+  "terminal": {
+    "bytes": 447,
+    "sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc",
+    "error": "Manifest overflow"
+  },
+  "attempted": {
+    "bytes": 47775,
+    "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760",
+    "expanded_bytes": 142170,
+    "expanded_sha256": "d1678614fea32fd90799ed13745e006783b901e75e85562910103c41f2b66d86",
+    "reserve": 131072,
+    "excess": 11098,
+    "evidence_value_bytes": 76758,
+    "files_value_bytes": 56936,
+    "remaining_bytes": 8476
+  },
+  "verified": {
+    "file_receipts": 345,
+    "expanded_report_receipts": 325,
+    "expanded_report_bytes": 7818565,
+    "nested_file_references": 449,
+    "nested_file_reference_targets": 19,
+    "broken_nested_file_references": 0
+  },
+  "science": {
+    "error": "ValueError: Exact UV wire closure failed",
+    "qualified_controls": [
+      "stepped",
+      "notch",
+      "overlap",
+      "off-plane",
+      "reversed"
+    ],
+    "qualified_edges": [],
+    "historical_first_vertex_xyz_mm": null,
+    "historical_boolean_ancestry": null,
+    "eligible_final_verdict": false
+  },
+  "future": {
+    "root": "Bounded authoritative disposition, stage/claim flags, first failing phase and criterion, reached boundaries, essential provenance, aggregate counts and verified journal references.",
+    "journals": "One immutable bounded canonical record per artifact and an ordered observation journal referencing those records. None of the attempted manifest, nested proof fields, raw reports or BREPs are dropped.",
+    "failure": "On journal/cap/write failure keep committed partials and emit explicit incomplete-index failed terminal receipt within the fixed reserve. Never report qualification with unresolved or mismatched receipts."
+  }
+}

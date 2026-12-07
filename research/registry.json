@@ -59719,33 +59719,39 @@
       "id": "mechanical-pcb8-local-trim-070",
       "title": "PCB8 retained seam local trim diagnostic",
       "stage": "analysis",
-      "status": "planned",
-      "evidence_kind": "planned",
+      "status": "running",
+      "evidence_kind": "simulation",
       "created_at": "2026-12-07T20:39:14.266577+00:00",
-      "updated_at": "2026-12-07T22:22:21.016210+00:00",
+      "updated_at": "2026-12-07T22:48:55.572596+00:00",
       "question": "Across the entire relative interior of retained E5 and companion E6, do exactly the two owned incident trims occupy opposite specified finite side strips on their common signed world support?",
-      "outcome": "Native070PLANNED. Actualroute47931064008 130methods6FAIL1ERROR preserved. Mode19dispatcher/workflow nowimplemented/reviewed; fullhostedsoftwareverificationnext. Coree20/native0d79/core36f58d/pins1a9/nativepolicy19eb unchanged. No nativecontroller/request/run.",
-      "next_steps": "Observeactualfullguardedroutersoftwareverification underfrozen130dispatch/36coretests, preservefailures ifany. OnlyfullGREEN+mergedexactsource permitsnewone-shotnative070registration/controller/exactprelaunchreview/freshnotices/executinghostsharedadmission.",
+      "outcome": "Actualnative07047936545214 FAILED exactUVclosure atupperE6join; allfivecontrolsqualified, noqualifiedprojectedges/localtrimfalse. SeparateterminalManifestoverflow preservesfullattemptedmanifest. Evidence/figure/actualscreenshotclosurepending; nofitclaim.",
+      "next_steps": "Finish raw-linkedfigure/replay and separate guardedhostedChromiumcapture, verifyvisuals and terminalfailedrecord. Preserve070errors. Then prioritizemacroscopic056physicalinterferences underseparatelyregisteredprotecteddesigncorrection; no strict070rerun or tolerance/domain/resource relaxation.",
       "notebook": "research/notebooks/mechanical-pcb8-local-trim-070.md",
-      "metadata_notes": "One retainedP/E5E6 only; fixedopenstrips\u00b10.05mm about141mm, complete nativeaffine trim exclusion then identical representedUVseed/nativeclassification+independentwinding. Face-associated storage provenance may be unknown; no fabricated flag. All17oldsource hashes preserved; source/stubs/draftHOLD are not execution. Root serializesgraph viaGit, nofabricatedCLIevent. Single3500mAhstandard2S/JP201open/approvedprovisionalRedcat unchanged. Explicitpre-executionv3scope-v3.json iscurrent; scope.json/protocol-v2 arepreservedunexecutedhistoricalcriteria. FullnativeUVclosure/pcurves stillunknown; bounded3Dcheckdoesnotpass069/fit.",
+      "metadata_notes": "ComputationterminalFAILED; registryrunning tracks unfinishedvisual/publicationclosure only. All345rawfiles/325expandedreports retained inoriginalproviderZIP. ExactUVdifference13/2^50mm is source-representation evidence, notphysicalgap. E5partial; E6strip/seedunreached. No newparts; single3500mAhstandard2S/JP201open and provisionalRedcat unchanged; actualmounts/suspension/payloadunmeasured. Earlierdraft/artifactdescriptionsarehistoricalcheckpoints. RootserialGitmetadataedit; nofabricatedCLIevent.",
       "software": [
+        {
+          "name": "Python",
+          "version": "3.11.15",
+          "role": "Actual hosted native producer",
+          "evidence": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/verified-terminal.json"
+        },
         {
           "name": "build123d",
           "version": "0.13.0",
-          "role": "Planned pinned runtime; unexecuted070",
-          "evidence": "research/evidence/mechanical-pcb8-local-trim-070/preregistration/scope-v3.json"
+          "role": "Actual native geometry runtime",
+          "evidence": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/verified-terminal.json"
         },
         {
           "name": "cadquery-ocp-novtk",
           "version": "8.0.1.1.0",
-          "role": "Planned native runtime; signatures source-reviewed only",
-          "evidence": "research/evidence/mechanical-pcb8-local-trim-070/preregistration/binding-review.json"
+          "role": "Actual OpenCascade geometry bindings",
+          "evidence": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/verified-terminal.json"
         },
         {
           "name": "Research Workflow",
           "version": "0.8.0",
-          "role": "Required resource dispatcher for future executing host",
-          "evidence": "research/evidence/mechanical-pcb8-local-trim-070/preregistration/scope-v3.json"
+          "role": "Actual shared resource dispatcher, three guarded phases",
+          "evidence": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/result-index.json"
         }
       ],
       "parts": [],
@@ -59759,6 +59765,21 @@
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
           "commit": "8d1c6e0c161c6fad41edea2e65a7ef590e06b4dd",
           "path": "research/evidence/mechanical-pcb8-topology-069/analysis/seam-incidence.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "7e5938207ea12d3c9daca1c7dca22583501becae",
+          "path": "experiments/mechanical_r2_pcb8_local_trim_070.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "7e5938207ea12d3c9daca1c7dca22583501becae",
+          "path": "experiments/mechanical_r2_pcb8_local_trim_native_070.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "7e5938207ea12d3c9daca1c7dca22583501becae",
+          "path": "configs/dispatch/native-pcb8-local-trim070-attempt01-inputs.json"
         }
       ],
       "artifacts": [
@@ -60230,12 +60251,151 @@
           "path": ".github/workflows/mechanical-r2-dispatch.yml",
           "sha256": "0ccfcf0a9d62a3bb439b4ff9d792c2524527783cf9447bfa7812c20b8f5925e6",
           "description": "Actual130method missingnative-routeRED or independently reviewed mode19dispatcher/workflow implementation afterthatbaseline. Fullhostedsoftwareverificationpending; no070native execution."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/provider-summary.zip",
+          "sha256": "94ad4464dae52252a8fd8d9d7b559d0f4aaadf95cee798af8fb64a3866bb68d6",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/provider-stage.zip",
+          "sha256": "c4f7084af459d18c6c00598eafde0542948def633693f461c3d578581a0a1c4a",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/acquisition.json",
+          "sha256": "0483db61c6a907ad0450e118cf9ec14bbbee900177ca54828a09d3df19acfc45",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/verified-terminal.json",
+          "sha256": "2d4682867ba0daf6c00f81f21f85d1fcd454529aebd6c14b4ce271c294dc5ede",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/result-index.json",
+          "sha256": "f432dc4b4dae0657a37da89b572fcb10696eefaf200e283cc54f1e695c2d57d4",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/host-context.json",
+          "sha256": "65c2343ee0a42be62892bad450bb9257845146421d4170212c45375a153de782",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/input-verification.json",
+          "sha256": "cefec62fff322012250bda7e9341d5c707fba7507ebc34faf33c7a9803532414",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/toolchain.json",
+          "sha256": "17e22d8f3f84b9ac18c620583fb5907ec8256c7476d14f633d89f87e136cb1d0",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/native-runtime-source.json",
+          "sha256": "8349b571b86b3c255e70215610396fbd9ebad13c1fc389f9c6799f4ad3110e61",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/native-python.json",
+          "sha256": "6372505ddacea931c0d7c5ee9ae1b5a3878e71c24f4bc2e3c89d6629263dc8b5",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/workflow-history.json",
+          "sha256": "30e60fe0ad6ebc95dd4219d117c11e910ebc2df3ee894a74c1c77552fbf35f1b",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/inputs-checkpoint.json",
+          "sha256": "170855e5b51607ffe3faa817278075c2506a2aac8e2ee5ecdfd733e75386f1f2",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/install-checkpoint.json",
+          "sha256": "c970e47eb065bd0bbffb81b4d7af2fa1827d356372fee17e89521104f698df72",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/execution-checkpoint.json",
+          "sha256": "3b7a01e086cd26c4246ee68c4ee589881422a1e838096fab1ce314641b804064",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/inputs-admission.json",
+          "sha256": "f0b8769c8e181013ec92ff2583e719fa6530f4f870a5ab3516abdfb2f30e8912",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/install-admission.json",
+          "sha256": "241c756cd18284689bb5a35fe4be6b0139ab61b28ddc36d44d9e55e64a8e6baa",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/execution-admission.json",
+          "sha256": "7044381b74d64ca12ac61292d2e14a17cafd3a85f6fc9241024d19be95cfa4d3",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/manifest.json",
+          "sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/attempted-manifest.json.gz",
+          "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/analysis/native-terminal-review.md",
+          "sha256": "fbf4ca23e6040dcd2e7611f58ee470992cfeaacf9ae62abc3ffbd451c379d281",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/analysis/native-terminal-review.json",
+          "sha256": "21a224a12ddd0a8d6088f643d9d06d278882714cd63b546152670cd81277acf5",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/analysis/closure-diagnosis.md",
+          "sha256": "e255eea7c38ca693265c42c8070ed79fabc50dc371c28aeaf255c82093b603f0",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/analysis/closure-diagnosis.json",
+          "sha256": "53f2be8b5a3e5ff0c590e665db2eaef24bf72114d372dea9e3acbcec1cf249f4",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/analysis/retention-diagnosis.md",
+          "sha256": "59c1aab53fc4f108be389ff355a63590b7b56cbe546728e6be1a3d8caae5d013",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/analysis/retention-diagnosis.json",
+          "sha256": "383281421f8a25d0e0d13856e5b0e7dc9ed7360afd03518417fea0e4f8c3d3fa",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/README.md",
+          "sha256": "115841f68a1e0c5896767bef538c11722d29002c6c479565ee76cbc042a0dab8",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/prelaunch-provenance.zip",
+          "sha256": "75d98eb9ec22374f3352997aa8312b679104abd28e427f4620e55e5fc39b7690",
+          "description": "Actualfailed070native evidence, exactoriginalarchive/metadata, separatelyverifiedanalysis orprelaunchprovenance. Figure/actualscreenshotpending; no completePqualification orwholevehiclefit."
         }
       ],
       "links": [
         {
           "label": "Failed native069run",
           "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47899067762"
+        },
+        {
+          "label": "Failed native070run",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47936545214"
         }
       ]
     }

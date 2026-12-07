@@ -1,0 +1,11 @@
+# Native 070 terminal evidence review
+
+Hosted run 47936545214, job 147038601642, failed with exit 1. The 447-byte terminal manifest records **Manifest overflow**. It points to the retained failed attempted manifest, 47,775 stored bytes and 142,170 expanded bytes, which records **ValueError: Exact UV wire closure failed**. Both provider ZIP digests and CRCs match. Independently checked 345 attempted-manifest file sizes and digests and 325 gzip evidence references, totaling 7,818,565 verified expanded bytes.
+
+The scientific stop occurred on the E6 upper face `P/face/0.0.1`, between coedges `P/0/0/1/0/1` and `P/0/0/1/0/2`. Exact subtraction of retained affine UV endpoints gives a U difference of `13/1125899906842624` (approximately 1.155 × 10⁻¹⁴ UV units), with identical V. The lower retained ring has no endpoint mismatch. Both E6 affine records were written, and E6 strip and seed outputs are absent. The recorded reached-case list includes P. It does not certify that all P subchecks finished.
+
+Five controls qualified against their preregistered expectations, including the intended negative controls. The partial E5 evidence includes the strip-intersection report and four seed results IN, OUT, OUT, IN, with windings −1, 0, 0, −1 in lower/lower, lower/upper, upper/lower, upper/upper order. The attempted manifest records zero qualified edges and false local-trim and final eligibility. Both historical first-vertex position and Boolean ancestry remain null. The exact endpoint mismatch describes retained representations and the frozen gate. It establishes neither a physical gap nor fit or clearance.
+
+Source `7e5938207ea12d3c9daca1c7dca22583501becae`, marker `1c68f1ca086bceda62255f7249339a01ad04b3ee`. The retained execution reports Python 3.11.15, build123d 0.13.0 and OCP 8.0.1.1.0, 58 locked packages and one-thread environment variables. Three shared-state admissions were ready. Inputs and install succeeded. Execution failed after approximately 5.462 s with launcher reason null. The last sampled process-group RSS was 460,898,304 B. No peak or independent cleanup inventory is available.
+
+The failure is suitable for evidence preservation with those boundaries. The one-shot native controller is spent. A later actual screenshot must carry separate provenance.
