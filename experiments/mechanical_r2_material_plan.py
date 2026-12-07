@@ -5,9 +5,18 @@ import math
 from experiments import mechanical_r2_cad as cad
 
 MODULE='experiments/mechanical_r2_material_plan.py'
+GNSS_STRIP = "wing/GNSS-socket-strip"
+GNSS_FINISHED_MM = (29, 7.75, 1.6)
+GNSS_BLANK_MM = (29, 9, 1.6)
+
+
 def finished_plan(source):
-    """Keep the independent stock source unchanged and revise coupon allocations."""
+    """Keep released stock and record the machined parts' dimensions."""
     plan=deepcopy(source)
+    gnss = plan["parts"][GNSS_STRIP]
+    if tuple(gnss["cut_mm"]) not in (GNSS_BLANK_MM, GNSS_FINISHED_MM):
+        raise ValueError("Unexpected GNSS socket-strip starting or finished dimensions")
+    gnss["cut_mm"] = list(GNSS_FINISHED_MM)
     plan['processes'].update({
         'finish-insert': 'Prepare a 12 × 8 mm copper-clad coupon. Resolve trace/plating requirements on this oversize piece, blank unused copper and drill contact axes relative to the final outline datum. Hold the full coupon on a fixture carrier with the finished outline centered, mill the outline, then release from the carrier. Deburr and gauge 6.2 × 2.9 mm and both mounting holes before swaging. The final 2.9 mm width is below the external vendor minimum. Only the oversize coupon may be quoted as a finished PCB. Workholding, soldering, copper layout and swage retention require trials.',
         'cut-liner': 'Clamp the 2 mm silicone sheet between sacrificial faces. Cut the YZ profile against a guided blade with an adjustable spacer, then trial-fit a set of witness strips against measured housings and pocket walls. Reject torn, bulging or loose strips. A 1.005 mm nominal in-plane dimension records the CAD gap. No five-micron process accuracy, preload, compression or long-term grip has been established.',
@@ -24,7 +33,16 @@ def finished_plan(source):
             coupon+=1
     if coupon!=3:raise ValueError('Missing undersize contact insert')
     stock['layout_used_mm']=[stock['layout_used_mm'][0],261.]
-    plan['revision']='053 process additions for finished inserts, liners, castings and rings'
+    plan['revision']='066 GNSS finish and stock correction, retaining 053 process additions'
+    plan["layout"] = (
+        "In this finished plan, cut_mm gives the target installed XYZ envelope. "
+        "For GNSS, sheet_cut_mm retains the released starting blank dimensions. "
+        "For sheet nesting, sheet_cut_mm lists the two in-plane axes in XYZ order, "
+        "followed by starting sheet thickness. Where defined, workpiece_mm reserves a larger fixture coupon. "
+        "blank_xy_mm gives the lower left corner on sheet 1. Planning assumes 3 mm "
+        "edge and part spacing. Follow the current CAD descriptor for holes, pockets "
+        "and profile. Fixture and actual kerf feasibility remain open."
+    )
     plan['fabrication']['prototype_process']='Machine final undersize inserts from 12 × 8 mm coupons, centered per the provided relative datum. See finish-insert.'
     plan['fabrication_ready']=False
     return plan
@@ -70,6 +88,12 @@ def audit(plan,sizes,tol=.002):
         stock=plan['stocks'][r['stock']]
         cuts=groups[r['stock']]
         unit=stock.get('blank_mm')
+        if label == GNSS_STRIP:
+            if tuple(r["cut_mm"]) != GNSS_FINISHED_MM:
+                errors.append("GNSS finished specification differs")
+            if (tuple(r["sheet_cut_mm"]) != GNSS_BLANK_MM
+                    or tuple(r.get("workpiece_mm", r["sheet_cut_mm"])) != GNSS_BLANK_MM):
+                errors.append("GNSS starting blank differs from its reserved dimensions")
         if label not in sizes or math.dist(sizes[label],r['cut_mm'])>tol:errors.append('installed envelope differs')
         if r['process'] not in plan['processes']:errors.append('unknown process')
         if not stock['manual_url'] or not stock['vendor_url']:errors.append('missing material source')
