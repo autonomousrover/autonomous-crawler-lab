@@ -177,9 +177,13 @@ class OwnedControlTests(unittest.TestCase):
                 self.out = previous
 
     def test_direct_disjoint_cannot_silently_accept_mutated_operands(self):
-        self.query.side_effect = lambda *_args, **_kwargs: {
-            "gross_mm3": 0, "exceeds_pair_threshold": False, "operands_unchanged": [True, True],
-            "errors": []}
+        def silently_accept_disjoint(first, second, *, known_empty):
+            if first.context == "direct" and first.penetration == -.01:
+                return {"gross_mm3": 0, "exceeds_pair_threshold": False,
+                        "operands_unchanged": [True, True], "errors": []}
+            return self.old_query(first, second, known_empty=known_empty)
+
+        self.query.side_effect = silently_accept_disjoint
         self.assertNotEqual(subject.run(self.out), 0)
         self.assertEqual(self.query.call_count, 8)
         self.assertEqual(self.report("owned-positive_above_pair_gate.json")["query"]["gross_mm3"], 2e-6)
