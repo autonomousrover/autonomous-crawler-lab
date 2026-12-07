@@ -24,6 +24,8 @@ All six original scientific files and both original provider archives passed siz
 Fresh admission and locked default-shared reservations passed for inputs, install and execution. Those phases took 3.028, 26.461 and 5.382 seconds. Terminal group RSS samples were 66,793,472, 81,416,192 and 533,712,896 bytes; these are not peaks. The native policy remained 720 seconds, 4096 MiB RSS, 1536 MiB owned scratch, 6 GiB disk floor, 2048 MiB available memory, 4 MiB logs and one job. No local CAD or browser ran.
 
 ## Failures and exclusions
+Separate screenshot attempt01, run47823621890, failed at the first-push history read before any resource admission, dependency install or browser. Its receipt records a valid complete empty listing at12:47:03.913843UTC; the same run appeared on a later read. The upstream cause is unknown. No image or native execution occurred. [Failure evidence](../evidence/mechanical-source-positive-065/capture-attempt01/provenance.json) retains the exact original archive, source and controller. The native065 result remains unchanged. A new capture02 request needs its own tested bounded read-only observation correction, fullGREEN, review and exact source freeze.
+
 Per-subshape status retrieval produced 66 binding conversion errors and one missing-status-object error. They do not provide native status codes; aggregate native validity passed. No separate post-job scratch inventory or peak RSS measurement was retained. The 064 analytic failure remains unchanged. Null, zero, invalid, mutated or incomplete observations would not satisfy this positive check. No automatic retry or follow-on was part of the native request.
 
 ## Interpretation
