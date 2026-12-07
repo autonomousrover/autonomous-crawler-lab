@@ -1,0 +1,57 @@
+{
+  "spec": "PASS",
+  "quality": "PASS for real screenshot and capture provenance",
+  "hashes": {
+    "png": "2bf98ad7bbfbc7c1e1d2823291f7ea14350475eb8d43d54ff0c50fc68ca41579",
+    "audit": "00640be6e45506dfb7c4316b6746071728fef5d3ea2eb6d643420471ffb0aa07",
+    "manifest": "3660057b72436ca67e670afc62100c6c0c5b30cf33988f2fc61bc94a53193527",
+    "provider_summary": "b9c730a47326485b4d45c14b0b734e21a130c090e23501c58bbd9b120b4e9e65",
+    "provider_stage": "24c6d7bb2b2dd5810fb543e28a78c51f02d6e022cdbbe27c818923bf3114c495"
+  },
+  "capture_run": 47910739988,
+  "capture_job": 146947197737,
+  "capture_parent": "364346c338bc952a508b6ed16228f75c83396664",
+  "native_run": 47899067762,
+  "native_source": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+  "native_marker": "f58cc9c0c091f7ac962f5ca289709ba86b14af4f",
+  "native_status": "failed",
+  "viewed_actual_png": true,
+  "png_bytes": 375061,
+  "png_dimensions": [
+    1440,
+    2036
+  ],
+  "verified_assets": 6,
+  "verified_asset_bytes": 60170,
+  "terminal_endpoint_rss_bytes": 1286418432,
+  "execution_seconds": 2.360163688659668,
+  "peak_rss": null,
+  "independent_cleanup_inventory": false,
+  "owner_edge_details_controls_exercised": false,
+  "mobile_screenshot": false,
+  "proposed_visual": {
+    "kind": "screenshot",
+    "artifact": "research/evidence/mechanical-pcb8-topology-069/capture-attempt01/069-desktop.png",
+    "alt": "Desktop replay of the failed PCB8 seam classifier showing V5 unmatched, seven observations and verified clip census bytes.",
+    "caption": "The recorded native run failed at the frozen seam classifier. E5 left V5 unmatched while E6 met its separate edge criterion. The proof footer verifies 7,202 clip census bytes. Parent, leaf and cap checks remained unreached.",
+    "raw_artifacts": [
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-census.json.gz",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/manifest.json",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/result-index.json"
+    ],
+    "capture": {
+      "source": {
+        "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+        "commit": "e34686dc57be0975f0772e0a01a5508a78c80a4f",
+        "path": "research/evidence/mechanical-pcb8-topology-069/visualization/replay.html"
+      },
+      "captured_at": "2026-12-07T20:23:22.512Z",
+      "method": "browser-screenshot",
+      "tool": {
+        "name": "Playwright Core",
+        "version": "1.65.2"
+      },
+      "context": "Hosted capture run 47910739988 used sandboxed unbranded Chromium 161.0.8206.0 and Node 26.13.1 to replay failed native run 47899067762. Separate desktop and mobile contexts each verified one fresh clip census GET. No native geometry was reconstructed."
+    }
+  }
+}
