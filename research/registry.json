@@ -56801,10 +56801,10 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-07T13:22:26.668037+00:00",
-      "updated_at": "2026-12-07T13:39:24.507773+00:00",
+      "updated_at": "2026-12-07T13:45:54.028340+00:00",
       "question": "Can independent finish/stock checks and one successor tray relief correct the two bounded contracts without changing original source or claiming native/physical fit?",
-      "outcome": "Hosted RED47830358936 confirmed the GNSS finish/blank mismatch and missing PCB8 relief helper. Minimal production candidates passed independent source review; full guarded hosted software validation is pending. No native066 result or fit/manufacturing acceptance.",
-      "next_steps": "Verify full hosted software GREEN against unchanged correction tests, preserve actual evidence and review. Separately freeze corrected native descriptor, runtime, extrema and request before admitted geometry validation.",
+      "outcome": "Both minimal source corrections passed independent review and full guarded hosted software validation47832992348, then merged into unfinished design37e744d9. Native dimensional, relief and final fit/manufacturing validation remain open.",
+      "next_steps": "Use later preregistered native067 for nominal GNSS measurement. Define protected material witnesses and tolerance bounds before any PCB8 qualification. Keep full service, manufacturing, production, load and final publication gates open.",
       "notebook": "research/notebooks/mechanical-finish-corrections-066.md",
       "software": [],
       "parts": [],
@@ -56886,12 +56886,67 @@
           "path": "research/evidence/mechanical-finish-corrections-066/preregistration/software-preparation.json",
           "sha256": "acca80bcc5e01a0cb40d65e6ccc7ebcd38c280ae3062e293ce33c78ff1be7694",
           "description": "Reviewed software preparation only; no native066 geometry or acceptance"
+        },
+        {
+          "path": "research/evidence/mechanical-finish-corrections-066/preregistration/software-green-provider.zip",
+          "sha256": "ab72ff345cd14198b1dc967b404198220dc68c3d4b960f3dfdeb7039798c641d",
+          "description": "Verified full guarded hosted software GREEN; two existing native skips; no native066 result"
+        },
+        {
+          "path": "research/evidence/mechanical-finish-corrections-066/preregistration/software-green.json",
+          "sha256": "856af9a1c5f9ac7546658dfd596897ebd24971eb9031173362bdd495cc54638f",
+          "description": "Verified full guarded hosted software GREEN; two existing native skips; no native066 result"
         }
       ],
       "links": [
         {
           "label": "Manufacturer-associated donor assembly manual; exact physical revision unverified",
           "url": "https://drive.google.com/file/d/1JAdic4eCIFJRQ-XWygVB1BTW4FHep1Cx/view"
+        }
+      ]
+    },
+    {
+      "id": "mechanical-gnss-finish-067",
+      "title": "Native GNSS finished-strip measurement",
+      "stage": "design",
+      "status": "planned",
+      "evidence_kind": "planned",
+      "created_at": "2026-12-07T13:45:54.028340+00:00",
+      "updated_at": "2026-12-07T13:45:54.028340+00:00",
+      "question": "Does only the frozen GNSS native strip match the independent finished dimensions while stock stays unchanged?",
+      "outcome": "Registered and prepared10pure test methods before production; hosted missing-moduleRED pending. No native067request or execution.",
+      "next_steps": "Observe pure source/collectorRED, independently review successor implementation and full hostedGREEN; freeze source and admitted native request separately.",
+      "notebook": "research/notebooks/mechanical-gnss-finish-067.md",
+      "software": [],
+      "parts": [],
+      "metadata_notes": "Bounded hand registration; Git is authoritative, no CLI event claimed. One nominal model dimensional check only; physical/manufacturing gates open. Stock and approved single3500mAh standard2S battery unchanged. Prospective capability-mobility association awaits Docs sync; no parallel hierarchy/import changes.",
+      "sources": [
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "37e744d961f25e41bb3699c14e76a66b80f16b56",
+          "path": "experiments/mechanical_r2_material_plan.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+          "path": "configs/mechanical-r2/system-placement-056-freeze.json"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/preregistration/native-plan.md",
+          "sha256": "3a6d3bc56fc5e47bc01be6bba7ef8722baa0809fe4effc0e9169b3d59c869c53",
+          "description": "Planned native and source verification contract; no execution result"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/preregistration/source-verification-plan.md",
+          "sha256": "9d089c51103c06668fa87fd648fb1f8fd2ba71e6ef43d912ef86f25459433fef",
+          "description": "Planned native and source verification contract; no execution result"
+        },
+        {
+          "path": "research/evidence/mechanical-gnss-finish-067/preregistration/source-and-collector-tests.patch",
+          "description": "Pure source-map and nominal collector contracts before hosted missing-module RED; no native execution",
+          "sha256": "5cae7d62aac89950a6c2f7adb5931d2c8c3fb3c2b2605f4cf7c27d203ddd4732"
         }
       ]
     }
@@ -57820,6 +57875,18 @@
       "to": "mechanical-finish-corrections-066",
       "relation": "informs",
       "rationale": "Original exact-source PCB8 positive is the preserved comparator; no rerun"
+    },
+    {
+      "from": "mechanical-finish-corrections-066",
+      "to": "mechanical-gnss-finish-067",
+      "relation": "informs",
+      "rationale": "Preserved frozen geometry and reviewed finish correction inform the later independent native measurement."
+    },
+    {
+      "from": "mechanical-checkpointed-system-056",
+      "to": "mechanical-gnss-finish-067",
+      "relation": "informs",
+      "rationale": "Preserved frozen geometry and reviewed finish correction inform the later independent native measurement."
     }
   ]
 }
