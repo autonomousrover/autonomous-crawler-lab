@@ -1,0 +1,291 @@
+{
+  "proposed_id": "mechanical-pcb8-local-trim-070",
+  "registration": "Private proposal only; independent literal method re-review and merged terminal 069 publication including capture are prerequisites to registering 070.",
+  "stage": "analysis",
+  "prospective_evidence_kind": "simulation",
+  "depends_on": "mechanical-pcb8-topology-069",
+  "owner": "root integration/registration/freezes/dispatch/publication; dedicated versioned collector author, independent geometry/source reviewer, recorder and visual auditor",
+  "gate": "PCB8 tray protected material: local classification of two retained wall seams in nominal foot-C20-window.",
+  "question": "Across the entire relative interior of retained E5 and companion E6, do exactly the two owned incident trims occupy opposite specified finite side strips on their common signed world support?",
+  "hypothesis": "E5 has upper face 0 and lower face 5 on the local strips despite the 3 mm whole-face minimum residual; E6 has upper face 1 and lower face 6. This is prospective.",
+  "comparison_069": {
+    "run": 47899067762,
+    "job": 146909402636,
+    "source": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+    "marker": "f58cc9c0c091f7ac962f5ca289709ba86b14af4f",
+    "raw_commit": "2954d370abeae7818fa3ea62092cc6dc867d9928",
+    "raw_tree": "48d13f2fcfbe60340a8d64587891c8b431054107",
+    "closure": {
+      "experiments/mechanical_r2_pcb8_topology_069.py": "0355c3db8e5c8af250d9a4ab23907a56407487ad92ce4e67412c15d6396849c6",
+      "experiments/mechanical_r2_pcb8_topology_native_069.py": "b551ebe8594d8b37db0812620ced54afb79380782d1592b64749cf4c6ac97dbb",
+      "configs/mechanical-r2/cad-requirements-lock.txt": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+      "configs/dispatch/native-pcb8-topology069-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+      "research/evidence/mechanical-pcb8-topology-069/preregistration/scope.json": "da0da2a10386af34c7a4d58a8245c009b68ef7c1591c9b6b983836bebc7b0dde",
+      "research/evidence/mechanical-pcb8-topology-069/preregistration/protocol-v2.json": "581cee822482c60481e426cbd092fda8f6d11910a0d1eef1789e6749d5003118",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/provider-stage.zip": "f70a570617c155736c34d0e66769ea5358493019198b6686b800f5077be87187",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/provider-summary.zip": "0f859d2995875f7964cedbc4b435c514dbe043044342ed00fed0c4d2e272e044",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/result-index.json": "51ec2c312fbcdbcd69d453549692f857d23fbd16641389fd13dfd3707f8a1c9b",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/acquisition.json": "6d4d47d5a660494705a030b250cf2ce32aa6c8abbf119ce8bf9a42a5bb066c23",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/verified-terminal.json": "985d66f346a10c0adf333a6cf0cadae2f31c2b69816f36e33eb57c2f7188ff6c",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/manifest.json": "18258a7098f1b8fc811f0d7315d026f5f3ece8fa32ac10f5611feeda9e0dad9b",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-original.brep": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-readback.json.gz": "f3b7035359f11717d04137cbad4ae65d7b132c2d0405ee2b592c3d38e7abad18",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-census.json.gz": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
+      "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-archived-state.json": "c6997bdacbeb1aebd88779d7ec28e745dd7772bd799015b9df5f963fe8cec0ff",
+      "research/evidence/mechanical-pcb8-topology-069/analysis/seam-incidence.json": "8d11a5cb3c9204772bf5bf6cfe19b4a2519e54b3f54533aa8b767b81b674562a"
+    },
+    "private_analysis_md_sha256": "c47da8e2299f9bca3f5a715b4bccd860d000100bafdca0d24f8c69c11cfe99fb",
+    "input_member": "_temp/mechanical-r2-dispatch/stage/native-pcb8-topology069-attempt01/band-0-entire-tray-intersection-original.brep",
+    "member_bytes": 11697
+  },
+  "fixed_domain": {
+    "units": "installed world mm",
+    "z0": 141,
+    "h": 0.05,
+    "justification": "0.05 mm is the preregistered nominal half-width based on the 0.10 mm nominal upper layer. Its precise binary64/rational encoding follows the input rule.",
+    "cells": "s0<s<s1 with -h<t<0 or 0<t<h; t=z-141. All open edges/corners excluded. Shared t=0 boundary and its endpoints have separate native identity checks.",
+    "edges": [
+      {
+        "id": "P/TopAbs_EDGE/5",
+        "support": "X=22, outward -X",
+        "s": "world Y",
+        "s_bounds": [
+          193.25,
+          194.25
+        ],
+        "vertices": [
+          0,
+          5
+        ],
+        "lower_face": 5,
+        "upper_face": 0
+      },
+      {
+        "id": "P/TopAbs_EDGE/6",
+        "support": "Y=193.25, outward -Y",
+        "s": "world X",
+        "s_bounds": [
+          22,
+          26.1
+        ],
+        "vertices": [
+          0,
+          6
+        ],
+        "lower_face": 6,
+        "upper_face": 1
+      }
+    ],
+    "fixed_seed": "In exact world coordinates form s_mid=(s0+s1)/2, t=±h/2, z=z0+t. For extra control probes use their predeclared (s,t) and transform once into the intended exact world point. Invert the appropriate measured chart in rational arithmetic, then pack only final u and v once using RN. Construct gp_Pnt2d(packed_u,packed_v), read back X/Y bits and require the same packed bits; pass this same point object to BRepClass_FaceClassifier(actual_face,point,1e-7,False,0.1). Independently compute winding and all distances using precisely Q(point.X()),Q(point.Y()); use exact T of that represented UV to confirm strict membership in the intended open cell, expected wall plane, and squared distance from every certified trim greater than max(Q(RN(1e-6)),Q(RN(1e-7)),measured relevant entity tolerances)^2. Record intended exact world and UV, packed bits, both represented world/UV coordinates, deltas, clearance and observed classifier state. No world-first rounding, seed nudging, reroll or alternate point. ON/UNKNOWN, zero margin, disagreement or packing drift denies. Record the native flags UseBndBox=False and GapCheckTol=0.1 separately from the UV tolerance 1e-7. GapCheckTol is a native classifier algorithm setting; it does not enter the exact trim geometry or exclusion tolerance. An unexpected native classification under these settings fails the control or target.",
+    "axis_support_tolerance_mm": 1e-06,
+    "classifier_tolerance_mm": 1e-07,
+    "integer_arithmetic": "Record every native finite binary64 scalar as its IEEE-754 bits (including signed zero), hexadecimal and exact Fraction.from_float value Q. Define each published decimal literal by round-to-nearest binary64, ties-to-even (RN), once, then Q. Integers are exact. Use z0=Q(RN(141)), h=Q(RN(0.05)) and comparison constants Q(RN(1e-6)), Q(RN(1e-7)); h is not computed by subtracting the two binary64 Z endpoints. Absolute s endpoints use that same literal rule. All chart transforms, midpoint operations, coefficient comparisons, clipping and winding use rationals without intermediate binary64 rounding. For synthetic construction only, form XYZ from the exact registered frame and ring coordinates and round each completed component once before passing gp_Pnt; retain planned rationals, passed bits and observed vertex bits. Discriminator probe coordinates use the same literal rule.",
+    "classifier": {
+      "UVTol": 1e-07,
+      "UseBndBox": false,
+      "GapCheckTol": 0.1
+    }
+  },
+  "proof": {
+    "pair_membership": "Reobserve actual P canonical shape and all occurrence identities; verify both genuine opposite coedges, expected signed supports and complete E5/E6 candidate membership with owner-bound IsSame. Same IDs alone insufficient.",
+    "pcurve": "Require the genuine face-associated trimmed native GeomAbs_Line 2D adaptor and installed-world 3D line adaptor, their exact parameter semantics and occurrence associations. For EACH coedge, capture .Line().Location(), .Line().Direction(), FirstParameter(), LastParameter(), and Value() at both native bounds for both adaptors, including all components, raw input bounds, curve kind and owner/path. Require finite nonzero directions and finite increasing bounds. Model L2(q)=O2+qD2 and L3(r)=O3+rD3 using the observed coefficient/bound binaries as exact rationals, with neither renormalization nor fitting. Only use the line origin/direction as the native parameterization when the pinned adaptor actually delegates those bounds and that parameterization to the line. A mean direction or an arbitrary origin on an infinite geometric line is insufficient. Withdraw qualification on a missing/ambiguous binding. Check native adaptor.Edge()/Face() against the exact intended oriented occurrences; require a loaded nonnull associated representation, a unique parameterized line and verified native trim bounds. Record underlying parameterization evidence; Value(first/last) alone cannot establish it.",
+    "cell_proof": "Use the measured affine interval directly. In (s,t) write a+b*tau from T(L2); intersect 0<=tau<=1 with s0<s(tau)<s1 and either -h<t(tau)<0 or 0<t(tau)<h. Keep exact rational bounds with open/closed bits and the rejection inequality, including constant-coordinate constraints. Even a single included native-segment endpoint in an open strip vetoes that cell. A segment entirely on its border gives no interior intersection. Record every coedge × cell row and reconcile its full ownership roster; never substitute the chord between rounded Value outputs. A connected cell without any actual trim boundary is labeled by a shared native/winding witness.",
+    "sidedness": "For each target E5/E6, lower face lower strip IN and upper strip OUT, upper face lower strip OUT and upper strip IN; entire shared source interval present on both face pcurves.",
+    "scope_restriction": "Assertion is exclusively about the two named incident trims and their owned shared edge. No test of another nonincident coincident face or volume occupancy.",
+    "pcurve_storage": "Accept the native planar pcurve supplied by BRepAdaptor_Curve2d for the exact verified coedge and incident face when the binding, parameterization, owner, support and full affine proof all succeed. Record acquisition API/arguments, package/source provenance, face and edge identity/placement, and storage status as stored/computed only if actually established; otherwise record null/unknown with why. Unknown storage is permissible and carries no statement about historical producer ancestry. Missing native association, parameterization or ambiguous numeric certificate remains inconclusive. No reconstructed line or sampled substitute.",
+    "native_chart": "Each chart is T(u,v)=A+uU+vV from the measured installed GeomAbs_Plane location and parametric X/Y axes; U,V must be mutually orthogonal signed coordinate basis vectors exactly. Keep native geometric and cumulative oriented normal separately. Inverse on that plane is ((X-A)·U,(X-A)·V). Retain all chart coefficients, occurrence transforms and placement semantics and use each actual face’s own chart. Require exact support of the segment for the proof (the earlier 1e-6 historical support gate remains separately reported).",
+    "bounded_affine_correspondence": "Take tau in [0,1] in the actual directed coedge sense. Pair the first and last q and r bounds to the respective ordered start/end occurrences; reject ambiguous assignments, swapped owners, degenerate endpoints or a truncated subrange. Reversals give decreasing directed bounds. Write L2(tau)=a2+tau*b2 with a2=O2+q_start*D2, b2=(q_end-q_start)*D2; similarly a3,b3. Require T(a2)=a3 and U*b2.u+V*b2.v=b3 exactly. This proves pointwise agreement for the entire bounded line, including both ends. Require a3 and a3+b3 equal the exact lifted native start/end vertex coordinates; in face UV consecutive analytic ends must coincide exactly including the closing pair. Prove one simple closed outer ring; reject any nonadjacent intersection/touch, retrace, extra wire, missing segment or hole. For the two E5/E6 face uses, the exact shared interval must match the fixed world endpoints in the appropriate directed sense and reverse on the neighbor. Record every rational residual and corresponding raw fields. If a wire ordering helper is used, match each oriented coedge to the independent full direct-child inventory with multiplicity and signed path; reject omissions or early traversal stops.",
+    "endpoint_reconciliation": "Separately retain native Value(first/last) for both 2D and 3D adaptors; require each observed component equal RN of its exact analytic endpoint, comparing numerical zero equally while retaining its signed bits. As a consistency observation, evaluate surface.Value at those actually returned/packed UVs, compare to componentwise RN of T(Q(observed_UV)). Strictly distinguish rounded reports from exact curve endpoints and exact topology reconciliation. A differently rounded kernel evaluation, a nonzero analytic discrepancy at an adjoining corner or any missing comparison leaves that case inconclusive; no numerical fallback or adjustment. The 1e-6 support allowance cannot stand in for analytic segment identity."
+  },
+  "controls": {
+    "frame": "For the listed CCW (s,t) loops choose explicit construction plane origin (22,193.25,141), normal +X, parameter X axis +Y and derived Y axis +Z (upper offset plane translated only for the off-plane control). Natural forward constructed faces must measure +X and genuine shared edge orientation upper s:0->1, lower s:1->0 before reversal where geometrically possible. Use the same source edge and endpoint vertices on compatible walls. Reverse each whole constructed face occurrence exactly once to make the ordinary pair; do not reverse a wire or trim separately. In the finished test-owned Compound rewalk and prove both outward -X, with physical shared coedge upper 1->0, lower 0->1 and native IsSame endpoints/edge and two different owned faces. Preserve signed native edge sense separately from this physical s direction. Reject fixture construction if the measured signs/ownership disagree. Off-plane upper retains its independent edge and measured X offset. For the orientation control use the default lower and default upper rectangles listed in the JSON for both the ordinary base and comparison pair. No adaptive repair or orientation search.",
+    "default_lower": [
+      [
+        0,
+        -0.1
+      ],
+      [
+        1,
+        -0.1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "default_upper": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0.1
+      ],
+      [
+        0,
+        0.1
+      ]
+    ],
+    "positive_upper_L": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        -0.1
+      ],
+      [
+        1.2,
+        -0.1
+      ],
+      [
+        1.2,
+        0.1
+      ],
+      [
+        0,
+        0.1
+      ]
+    ],
+    "truncated_upper": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0.1
+      ],
+      [
+        0.24,
+        0.1
+      ],
+      [
+        0.24,
+        0.015
+      ],
+      [
+        0.22,
+        0.015
+      ],
+      [
+        0.22,
+        0.1
+      ],
+      [
+        0,
+        0.1
+      ]
+    ],
+    "truncated_witness": {
+      "s": 0.23,
+      "t": 0.03,
+      "expected": [
+        "OUT",
+        "OUT"
+      ]
+    },
+    "overlap_lower": [
+      [
+        0,
+        -0.1
+      ],
+      [
+        1.2,
+        -0.1
+      ],
+      [
+        1.2,
+        0.04
+      ],
+      [
+        0.7,
+        0.04
+      ],
+      [
+        0.7,
+        0.02
+      ],
+      [
+        1,
+        0.02
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "overlap_witness": {
+      "s": 0.85,
+      "t": 0.03,
+      "expected": [
+        "IN",
+        "IN"
+      ]
+    },
+    "off_plane": "valid upper at X=22.01, independent geometrically corresponding edge; reject 0.01 mm offset and absent native shared identity with both facts retained",
+    "wrong_orientation": "Build and retain a dedicated ordinary positive-control pair with the explicit +X construction and one reversal of each face. Verify complete finished -X pair identity, measured supports, trim rings, opposite shared uses and their signed paths before constructing the comparison owner. Construct a separate negative owner with the same lower occurrence and exactly one additional Reversed() occurrence of that verified upper. Record that the base owner is unchanged; upper IsSame but not IsEqual, common edge/endpoints retained, signed normal now +X, upper shared use now 0->1 equal to lower. Qualify the negative only from these observed failures, never silently reorient the faces or reverse repeatedly until a sign works."
+  },
+  "invariants": {
+    "historical_069": "failed; whole-face residual E5 3 mm, E6 zero",
+    "historical_first_vertex_xyz_mm": null,
+    "historical_boolean_ancestry": null,
+    "eligible_final_verdict": false,
+    "source_geometry_changes": 0
+  },
+  "admission": {
+    "backend": "future separately reviewed GitHub-hosted Ubuntu 24.04, private Python 3.11.15, 58 pins, build123d 0.13.0, OCP 8.0.1.1.0, single thread",
+    "outer_seconds": 720,
+    "collector_seconds": 240,
+    "physical_MiB": 8,
+    "per_gzip_MiB": 4,
+    "expanded_case_MiB": 32,
+    "expanded_aggregate_MiB": 96,
+    "terminal_reserve_KiB": 128,
+    "host_min_disk_GiB": 6,
+    "host_min_available_MiB": 2048,
+    "memory_limit_MiB": 4096,
+    "scratch_MiB": 1536,
+    "stdout_MiB": 4,
+    "max_concurrent": 1,
+    "live_run": null
+  },
+  "next": "Independent literal re-review plus merged 069 terminal publication before registration. Separate test freeze, hosted software RED/GREEN, fixed source/route and native-control admission precede any 070 result.",
+  "revision": 2,
+  "review_inputs_sha256": {
+    "method_md": "48a8c2bb9ef155495d8f5e498c835252d23041058219f40eff2bff278908d425",
+    "method_json": "cfa0b09e6c81e5ae6bad3ec9f9ca7b73145489b91795b5a28e1eaeba14108cab",
+    "binding_md": "ed5dd4d19caa14772abf2be03bc3ff48eef3a9a58b9fb94d7c2465e494cf4967",
+    "binding_json": "0247a4af9d1ffbeb6107a0582e0968b6086ae7314afbf7dcebeac1f52113c407",
+    "coordinator": "df5be5af01965776b679349e4750630dd539acc44ae61db2ba935e511971d54b"
+  },
+  "previous_private_plan": {
+    "md_sha256": "b2b9fe11a1daf256b1e08c672cf4949219cb5dba7ef01bcc7ce6e802e94fb8ef",
+    "json_sha256": "4cea29161cdc6bb056dac1b284d23fca04a018b9b6ac4d9540dde20d1fa77fe0",
+    "archive": ".tools/pcb8-070-plan-draft-v1/"
+  },
+  "regressions": "Pure review cases should include matching rounded endpoint samples that mask an exact interior sliver (e.g. 141 plus a representable small UV offset in an exact translated chart), mismatched slope/intercept despite endpoint rounding, different endpoint parameter sense, failed closing join, using intended instead of packed UV at a threshold, wrong packing sequence, and applying a second unqualified orientation reversal. Preserve all error witnesses before refusal. Cover the specific classifier GapCheckTol separately from the UV tolerance, and a mutated native classifier answer at an otherwise valid packed witness.",
+  "binding_evidence": "Exact versioned stubs and OCCT source support the named signatures. Dynamic native loading, associated trim, actual OUT, ownership and affine conditions remain unexecuted. Unknown storage provenance allowed under the recorded decision."
+}

@@ -1,0 +1,85 @@
+{
+  "status": "source-supported signatures; preregistration choices pending; no native qualification",
+  "ocp_release": "https://github.com/CadQuery/OCP/releases/tag/8.0.1.1",
+  "reviewed_plan_md_sha256": "b2b9fe11a1daf256b1e08c672cf4949219cb5dba7ef01bcc7ce6e802e94fb8ef",
+  "reviewed_plan_json_sha256": "4cea29161cdc6bb056dac1b284d23fca04a018b9b6ac4d9540dde20d1fa77fe0",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingData/TKBRep/BRep/BRep_Tool.cxx",
+      "bytes": 61122,
+      "sha256": "09c4bf594e6fef54a96e34cf618245696399772740f3fc54641e59d68197b558"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingData/TKBRep/BRepAdaptor/BRepAdaptor_Curve2d.cxx",
+      "bytes": 2630,
+      "sha256": "986f1d43dedfca75e60261704160494b5861ca3e06f258a86f75a438cff6b101"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingData/TKBRep/BRepAdaptor/BRepAdaptor_Surface.cxx",
+      "bytes": 2955,
+      "sha256": "43b2073428d734b1f5c1f6affe8b1096738b15920144ce68b134eb132464e1d8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepClass/BRepClass_FaceClassifier.hxx",
+      "bytes": 3786,
+      "sha256": "0547a57b7d8b98692be5bb663d4245d060357da60ec18d0e24d3eabdb0977207"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepClass/BRepClass_FClassifier.cxx",
+      "bytes": 2960,
+      "sha256": "633564a79ced75ea5a8436d7cb4bf947a6b0af20317eb7df7befba49737b4e80"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_MakeFace.cxx",
+      "bytes": 12998,
+      "sha256": "f3e40693f1763f076bbea4997a5ab83a854bd31fff0bc5ddb4bbdea55e748e09"
+    }
+  ],
+  "stub_wheel": {
+    "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+    "bytes": 2668105,
+    "provider_sha256": "e04f54e6f286b38422c5ab9240e3de9e5a484fc76b400a399c19df5b670581ed",
+    "scope": "HTTP range reads with selected ZIP CRC verification, no whole archive download",
+    "checked_members": [
+      {
+        "path": "OCP-stubs/BRep/__init__.pyi",
+        "bytes": 150634,
+        "sha256": "6fd1d8453b85381c65e28adaac903fd2a396c012f94a79510a1a62e3a98999b7"
+      },
+      {
+        "path": "OCP-stubs/BRepAdaptor/__init__.pyi",
+        "bytes": 32450,
+        "sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+      },
+      {
+        "path": "OCP-stubs/BRepBuilderAPI/__init__.pyi",
+        "bytes": 108615,
+        "sha256": "150c1534f65df8662a4f208b96c8dea822777ba33b48c89dbfbb81e1a50513c4"
+      },
+      {
+        "path": "OCP-stubs/BRepClass/__init__.pyi",
+        "bytes": 14052,
+        "sha256": "9d2c52dc81de85aacfe52b7d1b0e146f9bb545b5e822e2aff7d7ef17ebd69ae6"
+      },
+      {
+        "path": "OCP-stubs/BRepTools/__init__.pyi",
+        "bytes": 69336,
+        "sha256": "354baff4251f4de69c56282f1e3bcf7e1c04db00071624cb6451351a4ec6bc12"
+      }
+    ]
+  },
+  "bindings": {
+    "curve2d": "SUPPORTED signature; loaded associated trim and exact chart require native gate",
+    "stored_computed": "UNCERTAIN as Python observable; bool pointer not exposed as a return value in stub",
+    "face_classifier_out": "SUPPORTED signature/state; actual OUT and default gap behavior native gate",
+    "shared_edge_builders": "SUPPORTED signatures; preserved identity and sense require actual built controls",
+    "signed_uv_and_fraction": "SUPPORTED conditionally for exact registered affine representation only"
+  },
+  "required_before_test_freeze": [
+    "Explicit storage-provenance policy",
+    "Freeze authoritative native affine and exact precision/seed convention",
+    "Require exact closure/shared trim and complete signed owner/wire census",
+    "Keep native limitations and unchanged source/resource gates"
+  ],
+  "accepted_storage_policy": "Allow native face-associated planar adaptor curve with explicitly unobserved storage when unexposed; require signed exact full affine registration, genuine ownership, all trims, closure, and no observation-state change. No inferred flag or fabricated pcurve."
+}
