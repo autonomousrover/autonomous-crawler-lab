@@ -15,7 +15,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from install_chromium import install_snapshot, snapshot_url
 from install_native_python import VERSION as PYTHON, loader_environment, native_python, runtime_identity
@@ -37,6 +37,17 @@ SOURCE_POSITIVE_REPLAY_MODE = "capture-source065-attempt01"
 SOURCE_POSITIVE_REPLAY_MANIFEST = CONFIG / f"{SOURCE_POSITIVE_REPLAY_MODE}-manifest.json"
 SOURCE_POSITIVE_REPLAY_SECOND_MODE = "capture-source065-attempt02"
 SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST = CONFIG / f"{SOURCE_POSITIVE_REPLAY_SECOND_MODE}-manifest.json"
+SOURCE_POSITIVE_REPLAY_THIRD_MODE = "capture-source065-attempt03"
+SOURCE_POSITIVE_REPLAY_THIRD_MANIFEST = CONFIG / f"{SOURCE_POSITIVE_REPLAY_THIRD_MODE}-manifest.json"
+GNSS_MODE = "native-gnss067-attempt01"
+GNSS_MODULE = "experiments.mechanical_r2_gnss_finish_probe"
+GNSS_PINSET = CONFIG / f"{GNSS_MODE}-inputs.json"
+GNSS_PINSET_SHA256 = "9194152160cf530c99e5adbb6a119d4a357ea7c9d8b790677beeeb52b09ab587"
+AUTH_HISTORY_MODES = (SOURCE_POSITIVE_REPLAY_THIRD_MODE, GNSS_MODE)
+HISTORY_TOKEN_ENV = "MECHANICAL_R2_HISTORY_TOKEN"
+SINGLE_REPLAY_MODES = (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE,
+                       SOURCE_POSITIVE_REPLAY_THIRD_MODE)
+REPLAY_MODES = (REPLAY_MODE, *SINGLE_REPLAY_MODES)
 REPLAY_STAGES = (
     "mechanical-interface-probe-058",
     "mechanical-native-controls-059",
@@ -48,14 +59,15 @@ REPLAY_STAGES = (
 )
 MODES = ("interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE, OWNED_MODE,
          SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE, SOURCE_POSITIVE_MODE,
-         SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE)
+         SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE, *AUTH_HISTORY_MODES)
 RUNNER_IMAGES = {MODES[0]: "ubuntu-24.04", MODES[1]: "ubuntu-22.04",
                  CONTROLS_MODE: "ubuntu-24.04", STATE_MODE: "ubuntu-24.04",
                  OWNED_MODE: "ubuntu-24.04", SOURCE_MODE: "ubuntu-24.04",
                  PAIR_LOCAL_MODE: "ubuntu-24.04", CORPUS_MODE: "ubuntu-24.04",
                  REPLAY_MODE: "ubuntu-22.04", SOURCE_POSITIVE_MODE: "ubuntu-24.04",
                  SOURCE_POSITIVE_REPLAY_MODE: "ubuntu-22.04",
-                 SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04"}
+                 SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04",
+                 SOURCE_POSITIVE_REPLAY_THIRD_MODE: "ubuntu-22.04", GNSS_MODE: "ubuntu-24.04"}
 PROBE_MODULE = "experiments.mechanical_r2_interface_probe"
 CONTROLS_MODULE = "experiments.mechanical_r2_probe_controls"
 STATE_MODULE = "experiments.mechanical_r2_operand_state_probe"
@@ -168,13 +180,32 @@ def validate_marker(mode, event_name, requested_sha, head, parents, message, cha
         raise ValueError("Request must match the exact mode, event, and marker source parent")
 
 
-def read_run_history(branch, head, run_id, summary):
+class RefuseHistoryRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def open_authenticated_history(request, *, timeout):
+    url = urlsplit(request.full_url)
+    expected = urlsplit(WORKFLOW_RUNS_API)
+    if ((url.scheme, url.netloc, url.path) != (expected.scheme, expected.netloc, expected.path)
+            or url.fragment or request.get_method() != "GET" or request.data is not None):
+        raise ValueError("Authenticated history requires the exact HTTPS workflow GET")
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), RefuseHistoryRedirects())
+    return opener.open(request, timeout=timeout)
+
+
+def read_run_history(branch, head, run_id, summary, *, token=None):
     receipt = {"observed_at": datetime.now(timezone.utc).isoformat(), "branch": branch,
                "head": head, "run_id": run_id, "pages": [], "observed_run_ids": [],
                "observations": [], "status": "denied"}
-    wait_for_empty = branch == f"dispatch/mechanical-r2/{SOURCE_POSITIVE_REPLAY_SECOND_MODE}"
+    route = branch.removeprefix("dispatch/mechanical-r2/")
+    authenticated = route in AUTH_HISTORY_MODES and branch == f"dispatch/mechanical-r2/{route}"
+    wait_for_empty = authenticated or branch == f"dispatch/mechanical-r2/{SOURCE_POSITIVE_REPLAY_SECOND_MODE}"
     deadline = time.monotonic() + HISTORY_VISIBILITY_TIMEOUT_SECONDS if wait_for_empty else None
     try:
+        if authenticated and (not isinstance(token, str) or not re.fullmatch(r"[!-~]+", token)):
+            raise ValueError("Opt-in workflow history requires the hosted history token")
         while True:
             if deadline is not None and time.monotonic() >= deadline:
                 raise ValueError("Workflow run history remained empty past its visibility deadline")
@@ -188,15 +219,24 @@ def read_run_history(branch, head, run_id, summary):
             for page in range(1, HISTORY_MAX_PAGES + 1):
                 query = urlencode({"branch": branch, "event": "push", "page": page,
                                    "per_page": HISTORY_PAGE_SIZE})
-                request = urllib.request.Request(
-                    f"{WORKFLOW_RUNS_API}?{query}",
-                    headers={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
-                )
+                headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+                if authenticated:
+                    headers["Authorization"] = f"Bearer {token}"
+                request = urllib.request.Request(f"{WORKFLOW_RUNS_API}?{query}", headers=headers)
                 timeout = 15 if deadline is None else min(15, deadline - time.monotonic())
                 if timeout <= 0:
                     raise ValueError("Workflow run history exceeded its visibility deadline")
-                with urllib.request.urlopen(request, timeout=timeout) as response:
-                    body = response.read(2 * 1024 * 1024 + 1)
+                if authenticated:
+                    try:
+                        with open_authenticated_history(request, timeout=timeout) as response:
+                            body = response.read(2 * 1024 * 1024 + 1)
+                    except urllib.error.HTTPError:
+                        raise
+                    except Exception:
+                        raise ValueError("Authenticated workflow history transport failed") from None
+                else:
+                    with urllib.request.urlopen(request, timeout=timeout) as response:
+                        body = response.read(2 * 1024 * 1024 + 1)
                 if len(body) > 2 * 1024 * 1024:
                     raise ValueError("Workflow run history page exceeds its evidence limit")
                 observation["pages"].append({"number": page, "sha256": hashlib.sha256(body).hexdigest()})
@@ -251,7 +291,8 @@ def read_run_history(branch, head, run_id, summary):
         if receipt["observations"] and receipt["observations"][-1]["status"] == "observing":
             receipt["observations"][-1]["status"] = "denied"
         if isinstance(exc, urllib.error.HTTPError):
-            receipt["http_status"] = exc.code
+            if type(exc.code) is int and 100 <= exc.code <= 599:
+                receipt["http_status"] = exc.code
         elif type(exc) is ValueError:
             receipt["reason"] = str(exc)
         raise RuntimeError("Read-only workflow history did not establish an eligible first push") from None
@@ -324,15 +365,22 @@ def replay_asset_index(manifest):
             for group in ("viewer_inputs", "raw_fetch_inputs") for record in replay[group]}
 
 
-def load_replay_manifest(mode=REPLAY_MODE):
-    if mode == REPLAY_MODE:
-        path, stages, path_count, mobile_suffix = REPLAY_MANIFEST, REPLAY_STAGES, 63, "063"
-    elif mode in (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
-        path = (SOURCE_POSITIVE_REPLAY_MANIFEST if mode == SOURCE_POSITIVE_REPLAY_MODE
-                else SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST)
-        stages, path_count, mobile_suffix = ("mechanical-source-positive-065",), 6, "065"
-    else:
+def replay_manifest_path(mode):
+    paths = {REPLAY_MODE: REPLAY_MANIFEST,
+             SOURCE_POSITIVE_REPLAY_MODE: SOURCE_POSITIVE_REPLAY_MANIFEST,
+             SOURCE_POSITIVE_REPLAY_SECOND_MODE: SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST,
+             SOURCE_POSITIVE_REPLAY_THIRD_MODE: SOURCE_POSITIVE_REPLAY_THIRD_MANIFEST}
+    if mode not in paths:
         raise ValueError("Unexpected static replay mode")
+    return paths[mode]
+
+
+def load_replay_manifest(mode=REPLAY_MODE):
+    path = replay_manifest_path(mode)
+    if mode == REPLAY_MODE:
+        stages, path_count, mobile_suffix = REPLAY_STAGES, 63, "063"
+    else:
+        stages, path_count, mobile_suffix = ("mechanical-source-positive-065",), 6, "065"
     manifest = json.loads(path.read_text())
     if (not isinstance(manifest, dict)
             or manifest.get("mode") != mode
@@ -383,7 +431,7 @@ def load_replay_manifest(mode=REPLAY_MODE):
         if ({record["path"] for record in viewer} != expected_viewer
                 or len({record["path"] for record in viewer + raw}) != len(viewer) + len(raw)):
             raise ValueError(f"Invalid viewer triple or duplicate replay input for {stage}")
-        if mode in (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
+        if mode in SINGLE_REPLAY_MODES:
             expected_raw = {f"research/evidence/{stage}/attempt01/{name}" for name in
                             ("manifest.json", "pcb8-positive-common.brep", "pcb8-positive-query-ready.json")}
             if ({record["path"] for record in raw} != expected_raw
@@ -394,14 +442,67 @@ def load_replay_manifest(mode=REPLAY_MODE):
     if (len(sizes) != path_count or manifest.get("distinct_paths") != len(sizes)
             or manifest.get("total_references") != references
             or manifest.get("distinct_bytes") != sum(sizes)
-            or sum(sizes) > (1024**2 if mode in (SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE) else 8 * 1024**2)
+            or sum(sizes) > (1024**2 if mode in SINGLE_REPLAY_MODES else 8 * 1024**2)
             or manifest.get("largest_file_bytes") != max(sizes)):
         raise ValueError("Unexpected static replay byte closure")
+    if mode == SOURCE_POSITIVE_REPLAY_THIRD_MODE:
+        prior = load_replay_manifest(SOURCE_POSITIVE_REPLAY_SECOND_MODE)
+        if sum(sizes) != 496581 or any(manifest[key] != prior[key] for key in ("replays", "mobile_overflow_only")):
+            raise ValueError("Capture attempt03 must preserve the reviewed 065 static evidence")
     return manifest
 
 
+def gnss_environment():
+    env = {key: value for key, value in os.environ.items()
+           if key != HISTORY_TOKEN_ENV and not key.startswith("PYTHON")}
+    return {**env, "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1",
+            "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"}
+
+
+def hydrate_gnss067(head, parent, summary):
+    if not all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (head, parent)):
+        raise ValueError("GNSS hydration requires exact marker and source SHAs")
+    body = GNSS_PINSET.read_bytes()
+    if hashlib.sha256(body).hexdigest() != GNSS_PINSET_SHA256:
+        raise ValueError("GNSS input pinset differs from the reviewed digest")
+    pins = json.loads(body)
+    frozen = pins["frozen_hashes"]
+    current = set(pins["supplemental_current"])
+    archived = {PRODUCER: [], PACKET: []}
+    for key in frozen:
+        revision, path = key.split(":", 1)
+        archived[revision].append(path)
+        if revision == PRODUCER and (path.startswith("experiments/") or path.endswith("/P126_3D.stp")):
+            current.add(path)
+    if len(frozen) != 30 or len(current) != 28 or pins["mode"] != GNSS_MODE:
+        raise ValueError("GNSS input pinset differs from the 30/28 closure")
+    run("git", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-tags",
+        "--no-recurse-submodules", "--filter=blob:none", ORIGIN, PRODUCER, PACKET,
+        env=gnss_environment())
+    for revision, paths in archived.items():
+        fetch_blob_paths(revision, paths)
+    manifest_path = GNSS_PINSET.relative_to(ROOT).as_posix()
+    fetch_blob_paths(head, sorted(current | {manifest_path}))
+    sparse = (*BASE_PATHS, f"/{manifest_path}", *(f"/{path}" for path in sorted(current)))
+    env = gnss_environment()
+    subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                   input="\n".join(sparse) + "\n", text=True, cwd=ROOT, check=True, env=env)
+    receipt = summary / "input-verification.json"
+    with receipt.open("xb") as output:
+        run(sys.executable, "-s", "-B", "-m", GNSS_MODULE, "--verify-inputs-only",
+            "--pinset-sha256", GNSS_PINSET_SHA256, "--source-commit", parent, env=env, stdout=output)
+    result = json.loads(receipt.read_text())
+    digests = result["executing_source_hashes"]
+    if (result["status"] != "inputs-verified" or result["mode"] != GNSS_MODE
+            or result["head_commit"] != head or result["source_commit"] != parent
+            or result["pinset_sha256"] != GNSS_PINSET_SHA256 or result["eligible_final_verdict"] is not False
+            or result["frozen_input_hashes"] != frozen or set(digests) != current
+            or any(digests[path] != sha(ROOT / path) for path in current)):
+        raise ValueError("GNSS successor input receipt differs from the exact source closure")
+
+
 def hydrate(mode, head, summary):
-    if mode in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
+    if mode in REPLAY_MODES:
         assets = replay_asset_index(load_replay_manifest(mode))
         fetch_blob_paths(head, sorted(assets))
         sparse = (*BASE_PATHS, *(f"/{path}" for path in sorted(assets)))
@@ -487,11 +588,12 @@ def hydrate(mode, head, summary):
 
 
 def install(mode, tools, summary):
-    if mode == MODES[0] or mode in CURRENT_NATIVE_INPUTS:
-        runtime, identity = native_python(os.environ, tools, summary)
+    if mode in (MODES[0], GNSS_MODE) or mode in CURRENT_NATIVE_INPUTS:
+        env = gnss_environment() if mode == GNSS_MODE else os.environ
+        runtime, identity = native_python(env, tools, summary)
         json_write(summary / "native-python.json", {"executable": str(runtime), **identity})
         prefix = Path(identity["expected_prefix"])
-        child_env = loader_environment(prefix, os.environ)
+        child_env = loader_environment(prefix, env)
         venv = tools / "venv"
         run(runtime, "-I", "-m", "venv", str(venv), env=child_env)
         python = venv / "bin/python"
@@ -558,18 +660,28 @@ def verify_python(lock, summary, venv):
                                                "venv": identity})
 
 
-def run_native(tools, summary, output, *, module=PROBE_MODULE):
+def run_gnss_finish_native(tools, summary, output, parent):
+    python, env = verified_native_child(tools, summary, gnss_environment())
+    run(str(python), "-s", "-B", "-m", GNSS_MODULE, "--output", str(output),
+        "--pinset-sha256", GNSS_PINSET_SHA256, "--source-commit", parent, env=env)
+
+
+def verified_native_child(tools, summary, env):
     toolchain = json.loads((summary / "toolchain.json").read_text())
     native = toolchain["native_runtime"]
     prefix = Path(native["expected_prefix"])
-    child_env = loader_environment(prefix, os.environ)
+    child_env = loader_environment(prefix, env)
     venv = tools / "venv"
     python = venv / "bin/python"
     identity = runtime_identity(python, prefix, child_env, venv=venv)
     if identity != toolchain["venv"] or identity["mapped_libpython"] != native["mapped_libpython"]:
         raise RuntimeError("Native runtime identity changed after install")
-    run(str(python), "-B", "-m", module, "--output", str(output),
-        env=child_env)
+    return python, child_env
+
+
+def run_native(tools, summary, output, *, module=PROBE_MODULE):
+    python, env = verified_native_child(tools, summary, os.environ)
+    run(str(python), "-B", "-m", module, "--output", str(output), env=env)
 
 
 def stop_server(server):
@@ -691,11 +803,7 @@ def verify_replay_capture(output, result, head, origin, manifest, pins):
 
 def capture_replays(head, tools, summary, output, alias_parent):
     mode = output.name
-    if mode not in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
-        raise ValueError("Unexpected replay capture mode")
-    manifest_path = (REPLAY_MANIFEST if mode == REPLAY_MODE else
-                     SOURCE_POSITIVE_REPLAY_MANIFEST if mode == SOURCE_POSITIVE_REPLAY_MODE else
-                     SOURCE_POSITIVE_REPLAY_SECOND_MANIFEST)
+    manifest_path = replay_manifest_path(mode)
     evidence = Path(os.environ["DISPATCH_EVIDENCE"])
     stage = evidence / "stage"
     if (not evidence.is_absolute() or evidence.resolve() != evidence
@@ -817,6 +925,7 @@ def summarize(path, summary, status, copy_diagnostics):
 
 def main():
     env = os.environ
+    history_token = env.pop(HISTORY_TOKEN_ENV, None)
     artifacts = Path(env["DISPATCH_EVIDENCE"])
     artifacts.mkdir()
     summary = artifacts / "summary"
@@ -843,23 +952,34 @@ def main():
                 "ls-tree", head, "--", CAPTURE.relative_to(ROOT).as_posix())):
             raise FileExistsError(CAPTURE)
         policy = CONFIG / f"{mode}-policy.json"
+        if mode in AUTH_HISTORY_MODES:
+            reference_mode = SOURCE_POSITIVE_MODE if mode == GNSS_MODE else MODES[1]
+            if policy.read_bytes() != (CONFIG / f"{reference_mode}-policy.json").read_bytes():
+                raise ValueError("Opt-in route policy differs from the existing resource limits")
         status.update(mode=mode, source_commit=parents[0], host=platform.platform(),
                       event=env["GITHUB_EVENT_NAME"], ref=env["GITHUB_REF"],
                       runner_image=runner_image(mode), image_version=env.get("ImageVersion"),
                       launcher_python=platform.python_version(), launcher_executable=sys.executable,
                       policy=check_policy(policy), policy_sha256=sha(policy),
                       dispatcher=verify_vendor())
-        if mode in (MODES[1], REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
+        if mode in (MODES[1], *REPLAY_MODES):
             status["kernel_user_namespaces"] = kernel_namespace_context()
         json_write(summary / "host-context.json", status)
         status["phase"] = "workflow-history"
-        read_run_history(env["GITHUB_REF"].removeprefix("refs/heads/"), head,
-                         int(env["GITHUB_RUN_ID"]), summary)
+        history_args = (env["GITHUB_REF"].removeprefix("refs/heads/"), head,
+                        int(env["GITHUB_RUN_ID"]), summary)
+        if mode in AUTH_HISTORY_MODES:
+            read_run_history(*history_args, token=history_token)
+        else:
+            read_run_history(*history_args)
+        history_token = None
         tools.mkdir()
         copy_diagnostics = mode != MODES[1]
         output = stage / mode if copy_diagnostics else CAPTURE
         cli = [sys.executable, "-B", __file__]
-        if mode in (REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE):
+        if mode == GNSS_MODE:
+            execution = [*cli, "run-gnss-finish-native", str(tools), str(summary), str(output), parents[0]]
+        elif mode in REPLAY_MODES:
             execution = [*cli, "capture-replays", head, str(tools), str(summary), str(output)]
         elif copy_diagnostics:
             action = {
@@ -874,15 +994,17 @@ def main():
             execution = [*cli, action, str(tools), str(summary), str(output)]
         else:
             execution = [*cli, "capture", head, str(tools), str(summary)]
+        inputs = ([*cli, "hydrate-gnss067", head, parents[0], str(summary)] if mode == GNSS_MODE
+                  else [*cli, "hydrate", mode, head, str(summary)])
         work = {
-            "inputs": [*cli, "hydrate", mode, head, str(summary)],
+            "inputs": inputs,
             "install": [*cli, "install", mode, str(tools), str(summary)],
             "execution": execution,
         }
         for phase, command in work.items():
             status["phase"] = phase
             job_id = f"{mode}-{env['GITHUB_RUN_ID']}-{phase}"
-            if mode in (MODES[1], REPLAY_MODE, SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE) and phase == "execution":
+            if mode in (MODES[1], *REPLAY_MODES) and phase == "execution":
                 with capture_temp_alias() as alias_parent:
                     dispatch(policy, phase, [*command, alias_parent], job_id, summary)
             else:
@@ -900,7 +1022,11 @@ if __name__ == "__main__":
         main()
     else:
         action, *args = sys.argv[1:]
-        if action == "hydrate" and args[0] in MODES:
+        if action == "hydrate-gnss067" and len(args) == 3:
+            hydrate_gnss067(args[0], args[1], Path(args[2]))
+        elif action == "run-gnss-finish-native" and len(args) == 4:
+            run_gnss_finish_native(*(Path(arg) for arg in args[:3]), args[3])
+        elif action == "hydrate" and args[0] in MODES and args[0] != GNSS_MODE:
             hydrate(args[0], args[1], Path(args[2]))
         elif action == "install" and args[0] in MODES:
             install(args[0], Path(args[1]), Path(args[2]))
