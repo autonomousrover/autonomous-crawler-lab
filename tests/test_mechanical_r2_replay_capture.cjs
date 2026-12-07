@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const {createHash} = require('node:crypto');
+const {createHash, webcrypto} = require('node:crypto');
+const {runInNewContext} = require('node:vm');
 const {spawnSync} = require('node:child_process');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
@@ -147,7 +148,12 @@ function fakeBrowser(fixtures, {badPng, overflow = false, externalNavigation = f
     let proof = idle();
     async function request(url, fromClick = false) {
       const relative = new URL(url).pathname.slice(1);
-      const content = fromClick && defect === 'tampered-response' ? Buffer.from('tampered') : inputBytes.get(relative);
+      let content = inputBytes.get(relative);
+      if (fromClick && defect === 'tampered-response') content = Buffer.from('tampered');
+      if (fromClick && defect === 'near-eof-tamper') {
+        content = Buffer.from(content);
+        content[content.length - 2] ^= 1;
+      }
       const response = makeRoute(url, {content});
       await record.handler(response.route);
       record.requests.push({path: relative, fromClick});
@@ -165,7 +171,9 @@ function fakeBrowser(fixtures, {badPng, overflow = false, externalNavigation = f
         sha256: defect === 'wrong-hash' ? '0'.repeat(64) : expected.sha256,
         visible: defect !== 'invisible',
         text: defect === 'forged-text' ? 'Already verified' :
-          'Verified original clip census · ' + expected.bytes + ' bytes · SHA-256 ' + expected.sha256,
+          (active.spec.stage === 'mechanical-pcb8-local-trim-070'
+            ? 'Verified original attempted manifest · ' : 'Verified original clip census · ')
+          + expected.bytes + ' bytes · SHA-256 ' + expected.sha256,
       };
     }
     const page = {
@@ -407,9 +415,9 @@ Module._load = function(request, ...args) {
 
 const topologyCaptureMode = 'capture-pcb8-topology069-attempt01';
 
-function topologyFixture() {
+function topologyFixture(mode = topologyCaptureMode) {
   const manifest = JSON.parse(fs.readFileSync(path.resolve(
-    __dirname, '../configs/dispatch/' + topologyCaptureMode + '-manifest.json')));
+    __dirname, '../configs/dispatch/' + mode + '-manifest.json')));
   const [spec] = manifest.replays;
   const inputs = new Map([...spec.viewer_inputs, ...spec.raw_fetch_inputs].map(row => [
     row.path, fs.readFileSync(path.resolve(__dirname, '..', row.path)),
@@ -476,4 +484,125 @@ test('069 cannot reuse the desktop proof in the independent mobile context', asy
     assert.equal(retained.sha256, sha(png));
     assert.equal(seen.contexts.every(x => x.closed), true);
   });
+});
+
+const localTrimCaptureMode = 'capture-pcb8-local-trim070-attempt01';
+
+test('070 exercises the real reset and proof button contract in each synthetic browser context', async () => {
+  const capture = api('captureReplays');
+  const fixture = topologyFixture(localTrimCaptureMode);
+  const expected = {...fixture.spec.interactive_proof, status: 'verified', verified_requests: 1};
+  await harness({fixtures: [fixture], mode: localTrimCaptureMode, mobileSuffix: '070'}, async (setup, seen) => {
+    const audit = await capture(setup);
+    assert.equal(audit.status, 'passed');
+    assert.deepEqual(seen.interactions, ['E6 exact UV closure', '#reset', '#verify-proof',
+      'E6 exact UV closure', '#reset', '#verify-proof']);
+    assert.deepEqual(seen.contexts.map(x => x.options.viewport), [desktop, mobile]);
+    for (const ctx of seen.contexts) {
+      assert.equal(ctx.requests.filter(x => x.fromClick).length, 1);
+      assert.equal(ctx.requests.find(x => x.fromClick).path, expected.path);
+      assert.ok(ctx.requests.some(x => !x.fromClick && x.path === expected.path));
+      assert.equal(ctx.closed, true);
+    }
+    assert.deepEqual(audit.controls.map(x => [x.mobile, x.reset_method, x.interactive_proof]),
+      [[false, 'button', expected], [true, 'button', expected]]);
+    assert.equal(seen.screenshots.length, 1);
+    assert.equal(audit.captures[0].path, '070-desktop.png');
+    assert.equal(seen.browserClosed, 1);
+  });
+});
+
+test('070 rejects proof control defects and stale or forged verification even after static prefetch', async () => {
+  const capture = api('captureReplays');
+  const fixtures = [topologyFixture(localTrimCaptureMode)];
+  for (const proofDefect of ['bad-reset', 'uncleared-reset', 'no-request', 'duplicate-request',
+    'wrong-bytes', 'wrong-hash', 'invisible', 'forged-text', 'failed-status', 'near-eof-tamper']) {
+    await harness({fixtures, mode: localTrimCaptureMode, mobileSuffix: '070', proofDefect}, async (setup, seen) => {
+      await assert.rejects(capture(setup), /proof|reset|census|replay bytes/i);
+      assert.equal(seen.screenshots.length, 0, proofDefect);
+      const audit = JSON.parse(await fsp.readFile(path.join(setup.outputDirectory, 'capture-audit.json')));
+      assert.equal(audit.status, 'failed', proofDefect);
+      assert.equal(seen.browserClosed, 1);
+      assert.equal(seen.contexts.every(x => x.closed), true);
+    });
+  }
+});
+
+test('070 cannot reuse the desktop proof in the independent mobile context', async () => {
+  const capture = api('captureReplays');
+  const fixtures = [topologyFixture(localTrimCaptureMode)];
+  await harness({fixtures, mode: localTrimCaptureMode, mobileSuffix: '070',
+    proofDefect: 'no-request', proofDefectViewport: 'mobile'}, async (setup, seen) => {
+    await assert.rejects(capture(setup), /proof|census/i);
+    assert.equal(seen.screenshots.length, 1);
+    const audit = JSON.parse(await fsp.readFile(path.join(setup.outputDirectory, 'capture-audit.json')));
+    assert.equal(audit.status, 'failed');
+    assert.deepEqual(audit.controls.map(x => x.mobile), [false]);
+    assert.equal(audit.captures.length, 1);
+    const [retained] = audit.captures;
+    assert.equal(retained.path, '070-desktop.png');
+    const png = await fsp.readFile(path.join(setup.outputDirectory, retained.path));
+    assert.deepEqual(png, pngHeader(desktop.width, desktop.height + 120));
+    assert.equal(retained.bytes, png.length);
+    assert.equal(retained.sha256, sha(png));
+    assert.equal(seen.contexts.every(x => x.closed), true);
+  });
+});
+
+test('070 frozen viewer re-fetches and hashes the full attempted manifest from its proof handler', async () => {
+  const fixture = topologyFixture(localTrimCaptureMode);
+  const [page] = fixture.spec.viewer_inputs;
+  const html = fixture.inputs.get(page.path);
+  assert.equal(sha(html), page.sha256);
+  const source = html.toString().match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+  const calls = [], digestLengths = [], elements = new Map();
+  const element = () => ({
+    dataset: {}, listeners: new Map(), value: '', hidden: true,
+    addEventListener(name, callback) { this.listeners.set(name, callback); },
+    append() {}, add() {}, replaceChildren() {}, focus() {},
+  });
+  const getElementById = id => {
+    if (!elements.has(id)) elements.set(id, element());
+    return elements.get(id);
+  };
+  const base = path.posix.dirname(page.path);
+  let corrupt = false;
+  await runInNewContext('(async () => {' + source + '})()', {
+    document: {getElementById, createElement: element},
+    Option: class {}, TextDecoder,
+    fetch: async (url, options) => {
+      calls.push({url, cache: options.cache, redirect: options.redirect});
+      const body = Buffer.from(fixture.inputs.get(path.posix.normalize(path.posix.join(base, url))));
+      if (corrupt) body[body.length - 2] ^= 1;
+      return {ok: true, arrayBuffer: async () =>
+        body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength)};
+    },
+    crypto: {subtle: {digest: (algorithm, bytes) => {
+      assert.equal(algorithm, 'SHA-256');
+      digestLengths.push(bytes.byteLength);
+      return webcrypto.subtle.digest(algorithm, bytes);
+    }}},
+  });
+  assert.match(getElementById('status').textContent, /8 of 8 observations/);
+  const status = getElementById('proof-status');
+  const click = getElementById('verify-proof').listeners.get('click');
+  const reset = getElementById('reset').listeners.get('click');
+  assert.equal(typeof click, 'function');
+  for (const changed of [false, true]) {
+    reset();
+    assert.deepEqual(status.dataset, {state: 'idle'});
+    corrupt = changed;
+    calls.length = digestLengths.length = 0;
+    await click();
+    assert.deepEqual(calls, [{url: '../attempt01/attempted-manifest.json.gz', cache: 'no-store', redirect: 'error'}]);
+    assert.deepEqual(digestLengths, [47775]);
+    if (changed) {
+      assert.deepEqual(status.dataset, {state: 'failed'});
+      assert.match(status.textContent, /^Proof failed · Raw evidence integrity mismatch/);
+    } else {
+      const {sha256} = fixture.spec.interactive_proof;
+      assert.deepEqual(status.dataset, {state: 'verified', bytes: '47775', sha256});
+      assert.equal(status.textContent, 'Verified original attempted manifest · 47775 bytes · SHA-256 ' + sha256);
+    }
+  }
 });
