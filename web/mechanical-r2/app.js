@@ -31,7 +31,7 @@ async function get(name){
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
  return new Response(stream).json();
 }
-let summary,ledger,parts,units,baseMesh,model=[],selected,view='complete',currentCase;
+let summary,ledger,parts,units,baseMesh,renderedRecords,model=[],selected,view='complete',currentCase;
 let renderer,camera,orbit,scene,clip,serial=0,groups={},extents;
 const host=$('viewport');
 function paint(){if(renderer&&!serial)serial=requestAnimationFrame(()=>{serial=0;renderer.render(scene,camera);});}
@@ -190,7 +190,15 @@ async function loadCase(selection){
   const extra=extraMesh.objects;
   records=records.filter(p=>key==='larger-pack-adverse'?p.id!=='battery/BT1':!p.id.startsWith('frame/')&&[0,1,2,5].includes(p.layer)).concat(extra);
  }
- build(records);$('casename').textContent=cases[key][0];$('scope').textContent=cases[key][1];
+ if(records!==renderedRecords){
+  renderedRecords=null;
+  build(records);
+  renderedRecords=records;
+ }else{
+  for(const input of Object.values(groups))input.checked=true;
+  $('item').value='';
+ }
+ $('casename').textContent=cases[key][0];$('scope').textContent=cases[key][1];
  $('outcome').dataset.pass=c.pass;$('outcome').textContent=c.pass?'Modeled check passed':'Modeled check failed';
  $('casefile').href=url(c.report);
  const ext=summary.outside_envelopes;const dim=v=>v?.size_mm.map(x=>+x.toFixed(2)).join(' × ')+' mm';
