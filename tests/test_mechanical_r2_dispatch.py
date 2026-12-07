@@ -30,7 +30,7 @@ chromium = sys.modules["install_chromium"]
 
 class HostedDispatch(unittest.TestCase):
     def setUp(self):
-        self.mode = "capture056-attempt05"
+        self.mode = dispatch.MODES[1]
         self.head, self.parent = "1" * 40, "2" * 40
         self.event = dict(created=True, deleted=False, after=self.head,
                           head_commit={"message": dispatch.marker_subject(self.mode)})
@@ -54,8 +54,8 @@ class HostedDispatch(unittest.TestCase):
                                                  "capture056-attempt05": "ubuntu-22.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         self.assertIn("github.ref == 'refs/heads/dispatch/mechanical-r2/capture056-attempt05' && 'ubuntu-22.04' || 'ubuntu-24.04'", workflow)
-        self.assertIn(f"configs/dispatch/{self.mode}-request.json", workflow)
-        self.assertIn(dispatch.marker_subject(self.mode), workflow)
+        self.assertIn("configs/dispatch/capture056-attempt05-request.json", workflow)
+        self.assertIn(dispatch.marker_subject("capture056-attempt05"), workflow)
         self.assertIn("research/evidence/mechanical-checkpointed-system-056/capture-05/", workflow)
         self.assertEqual(dispatch.CAPTURE.relative_to(dispatch.ROOT).as_posix(),
                          "research/evidence/mechanical-checkpointed-system-056/capture-05")
@@ -618,6 +618,8 @@ print(Path(os.environ["IDENTITY"]).read_text())
                 self.assertTrue(real_socket.exists())
 
     def test_capture_alias_lifetime_wraps_failed_or_terminated_execution_only(self):
+        browser_environment = getattr(dispatch, "capture_browser_environment", None)
+        self.assertTrue(callable(browser_environment), "Missing capture child alias mapping")
         for label in ("failed", "terminated"):
             with self.subTest(label=label), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
@@ -641,7 +643,7 @@ print(Path(os.environ["IDENTITY"]).read_text())
                     alias_parent = Path(command[-1])
                     self.assertTrue(alias_parent.is_dir(), "Execution requires a live outer alias parent")
                     owners.append(alias_parent)
-                    child_env = dispatch.capture_browser_environment({"TMPDIR": str(scratch)}, alias_parent)
+                    child_env = browser_environment({"TMPDIR": str(scratch)}, alias_parent)
                     (Path(child_env["TMPDIR"]) / "checkpoint").write_text("owned payload")
                     raise RuntimeError(f"Dispatcher did not complete execution: {label}")
 
@@ -656,7 +658,7 @@ print(Path(os.environ["IDENTITY"]).read_text())
                           dispatch.marker_subject(self.mode), f"A\t{dispatch.request_path(self.mode)}", ""]),
                       patch.object(dispatch, "read_run_history"),
                       patch.object(dispatch, "dispatch", side_effect=guarded_phase)):
-                    self.assertIn(self.mode, dispatch.MODES, "Attempt 05 must have a new one-shot mode")
+                    self.assertEqual(self.mode, "capture056-attempt05", "Attempt 05 must have a new one-shot mode")
                     with self.assertRaisesRegex(RuntimeError, f"execution: {label}"):
                         dispatch.main()
                     self.assertEqual(dict(os.environ), env)
