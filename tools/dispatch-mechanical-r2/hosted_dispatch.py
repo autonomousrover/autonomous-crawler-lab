@@ -200,8 +200,12 @@ def read_run_history(branch, head, run_id, summary):
                 if len(body) > 2 * 1024 * 1024:
                     raise ValueError("Workflow run history page exceeds its evidence limit")
                 observation["pages"].append({"number": page, "sha256": hashlib.sha256(body).hexdigest()})
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise ValueError("Workflow run history response arrived after its visibility deadline")
                 payload = json.loads(body)
                 count, page_runs = payload["total_count"], payload["workflow_runs"]
+                if not isinstance(page_runs, list):
+                    raise ValueError("Workflow run history rows must be a list")
                 if type(count) is not int or not 0 <= count < HISTORY_MAX_PAGES * HISTORY_PAGE_SIZE:
                     raise ValueError("Workflow run history is outside the readable range")
                 if total is not None and count != total:
@@ -214,7 +218,11 @@ def read_run_history(branch, head, run_id, summary):
                     if (type(seen_id) is not int or seen_id <= 0 or seen_id in runs
                             or run_record["head_branch"] != branch or run_record["event"] != "push"):
                         raise ValueError("Workflow run history returned inconsistent rows")
-                    runs[seen_id] = run_record["head_sha"]
+                    source_sha = run_record["head_sha"]
+                    if wait_for_empty and (not isinstance(source_sha, str)
+                                           or not re.fullmatch(r"[0-9a-f]{40}", source_sha)):
+                        raise ValueError("Workflow run history returned a malformed source revision")
+                    runs[seen_id] = source_sha
                     observation["observed_run_ids"].append(seen_id)
                 if len(runs) == total:
                     break
@@ -234,11 +242,13 @@ def read_run_history(branch, head, run_id, summary):
                 raise ValueError("Workflow run history lacks the exact current run")
             if min(runs) != run_id:
                 raise ValueError("An earlier push run already exists for this branch")
+            if deadline is not None and time.monotonic() >= deadline:
+                raise ValueError("Workflow run history snapshot exceeded its visibility deadline")
             observation["status"] = "accepted-first-push"
             receipt["status"] = "accepted-first-push"
             break
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        if receipt["observations"]:
+        if receipt["observations"] and receipt["observations"][-1]["status"] == "observing":
             receipt["observations"][-1]["status"] = "denied"
         if isinstance(exc, urllib.error.HTTPError):
             receipt["http_status"] = exc.code
