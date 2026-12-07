@@ -75,6 +75,7 @@ PCB8_RELIEF_MODE = "native-pcb8-relief068-attempt01"
 CAPTURE_AUTH_MODE = "capture-source065-attempt03"
 GNSS_AUTH_MODE = "native-gnss067-attempt01"
 PCB8_REPLAY_MODE = "capture-pcb8-relief068-attempt01"
+PCB8_TOPOLOGY_MODE = "native-pcb8-topology069-attempt01"
 PCB8_REPLAY_STAGE = "mechanical-pcb8-relief-068"
 GNSS_REPLAY_MODE = "capture-gnss067-attempt01"
 GNSS_REPLAY_STAGE = "mechanical-gnss-finish-067"
@@ -118,7 +119,8 @@ class HostedDispatch(unittest.TestCase):
                                                  GNSS_AUTH_MODE: "ubuntu-24.04",
                                                  GNSS_REPLAY_MODE: "ubuntu-22.04",
                                                  PCB8_RELIEF_MODE: "ubuntu-24.04",
-                                                 PCB8_REPLAY_MODE: "ubuntu-22.04"})
+                                                 PCB8_REPLAY_MODE: "ubuntu-22.04",
+                                                 PCB8_TOPOLOGY_MODE: "ubuntu-24.04"})
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         prefix = "refs/heads/dispatch/mechanical-r2/"
         self.assertIn(
@@ -1245,7 +1247,7 @@ class HostedDispatch(unittest.TestCase):
         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
         token_line, = [line for line in workflow.splitlines() if "MECHANICAL_R2_HISTORY_TOKEN:" in line]
         expected = {CAPTURE_AUTH_MODE, GNSS_AUTH_MODE, GNSS_REPLAY_MODE,
-                    PCB8_RELIEF_MODE, PCB8_REPLAY_MODE}
+                    PCB8_RELIEF_MODE, PCB8_REPLAY_MODE, PCB8_TOPOLOGY_MODE}
         actual = {line.split("'")[1].rsplit("/", 1)[1] for line in token_line.split("github.ref ==")[1:]}
         self.assertEqual(actual, expected)
         self.assertIn("&& github.token || ''", token_line)
@@ -1370,6 +1372,158 @@ class HostedDispatch(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Native runtime identity changed"):
                 dispatch.run_pcb8_relief_native(tools, summary, root / "other-output", self.parent)
             child.assert_not_called()
+
+    def test_pcb8_topology_keeps_existing_modes_and_requires_first_push_native_policy(self):
+        self.assertEqual(dispatch.MODES[:17], (
+            "interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE,
+            OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE, SOURCE_POSITIVE_MODE,
+            SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE, CAPTURE_AUTH_MODE,
+            GNSS_AUTH_MODE, GNSS_REPLAY_MODE, PCB8_RELIEF_MODE, PCB8_REPLAY_MODE,
+        ))
+        mode = PCB8_TOPOLOGY_MODE
+        self.assert_mode_first_push_and_selector(mode, 17)
+        self.assertEqual(dispatch.PCB8_TOPOLOGY_MODE, mode)
+        self.assertEqual(dispatch.RUNNER_IMAGES[mode], "ubuntu-24.04")
+        self.assertNotIn(mode, dispatch.REPLAY_MODES)
+        policy = dispatch.CONFIG / f"{mode}-policy.json"
+        reference = dispatch.CONFIG / f"{PCB8_RELIEF_MODE}-policy.json"
+        self.assertEqual(policy.read_bytes(), reference.read_bytes())
+        self.assertEqual(dispatch.sha(policy),
+                         "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
+
+    def test_pcb8_topology_history_only_authentication_and_three_guarded_phases(self):
+        self.assert_missing_history_token(PCB8_TOPOLOGY_MODE)
+        with tempfile.TemporaryDirectory() as directory:
+            self.assert_opt_in_main(PCB8_TOPOLOGY_MODE, "24.04", Path(directory))
+
+    def test_pcb8_topology_install_is_clean_verified_native_install(self):
+        self.assertIn(PCB8_TOPOLOGY_MODE, dispatch.MODES)
+        self.assert_clean_native_install(PCB8_TOPOLOGY_MODE)
+
+    def test_pcb8_topology_hydrates_exact_head_and_checks_complete_preflight_receipts(self):
+        mode = PCB8_TOPOLOGY_MODE
+        self.assertIn(mode, dispatch.MODES)
+        pin_path = dispatch.CONFIG / f"{mode}-inputs.json"
+        self.assertEqual(dispatch.PCB8_TOPOLOGY_PINSET, pin_path)
+        pin_digest = hashlib.sha256(pin_path.read_bytes()).hexdigest()
+        self.assertEqual(dispatch.PCB8_TOPOLOGY_PINSET_SHA256, pin_digest)
+        frozen_path = "research/evidence/mechanical-pcb8-topology-069/preregistration"
+        scope = json.loads((dispatch.ROOT / frozen_path / "scope.json").read_text())
+        frozen = scope["inputs"]["hashes"]
+        members = {name: item["brep"]["sha256"] for name, item in
+                   scope["inputs"]["member_inputs"].items()}
+        additions = {f"{frozen_path}/{name}" for name in ("scope.json", "protocol-v2.json")}
+        additions.update({"experiments/mechanical_r2_pcb8_topology_069.py",
+                          "experiments/mechanical_r2_pcb8_topology_native_069.py",
+                          "configs/mechanical-r2/cad-requirements-lock.txt"})
+        self.assertEqual(len(frozen), 16)
+        self.assertEqual(len(members), 2)
+        self.assertFalse(set(frozen) & additions)
+        current = {**frozen, **{p: dispatch.sha(dispatch.ROOT / p) for p in additions}}
+        self.assertEqual(len(current), 21)
+        self.assertEqual(json.loads(pin_path.read_bytes()),
+                         {"schema_version": 1, "mode": mode, "executing_source_hashes": current})
+        manifest_path = pin_path.relative_to(dispatch.ROOT).as_posix()
+        verify_command = (sys.executable, "-s", "-B", "-m", "experiments.mechanical_r2_pcb8_topology_069",
+                          "--verify-inputs-only", "--pinset-sha256", pin_digest,
+                          "--source-commit", self.parent)
+        dirty = self.gnss_child_env_fixture()
+        for defect in (None, "status", "source_commit", "head_commit", "mode", "pinset_sha256",
+                       "eligible_final_verdict", "executing_source_hashes", "archived_source_hashes",
+                       "member_hashes"):
+            with self.subTest(defect=defect), tempfile.TemporaryDirectory() as directory:
+                summary = Path(directory)
+                receipt = {"status": "inputs-verified", "mode": mode, "head_commit": self.head,
+                           "source_commit": self.parent, "pinset_sha256": pin_digest,
+                           "eligible_final_verdict": False, "executing_source_hashes": dict(current),
+                           "archived_source_hashes": dict(frozen), "member_hashes": dict(members)}
+                if defect and isinstance(receipt[defect], dict):
+                    receipt[defect][next(iter(receipt[defect]))] = "0" * 64
+                elif defect:
+                    receipt[defect] = True if defect == "eligible_final_verdict" else "wrong"
+
+                def run_phase(*args, **kwargs):
+                    self.assertEqual(args, verify_command)
+                    self.assert_gnss_child_env(kwargs["env"])
+                    kwargs["stdout"].write(json.dumps(receipt).encode())
+
+                with (patch.dict(os.environ, dirty, clear=True),
+                      patch.object(dispatch, "run", side_effect=run_phase) as invoked,
+                      patch.object(dispatch, "fetch_blob_paths") as blobs,
+                      patch.object(dispatch.subprocess, "run") as sparse):
+                    if defect is None:
+                        dispatch.hydrate_pcb8_topology069(self.head, self.parent, summary)
+                    else:
+                        with self.assertRaises(ValueError):
+                            dispatch.hydrate_pcb8_topology069(self.head, self.parent, summary)
+                invoked.assert_called_once()
+                blobs.assert_called_once()
+                head, paths = blobs.call_args.args
+                self.assertEqual(head, self.head)
+                self.assertCountEqual(paths, [*current, manifest_path])
+                sparse.assert_called_once()
+                self.assertEqual(sparse.call_args.args[0],
+                                 ["git", "sparse-checkout", "set", "--no-cone", "--stdin"])
+                self.assertEqual(set(sparse.call_args.kwargs["input"].splitlines()),
+                                 {*dispatch.BASE_PATHS, f"/{manifest_path}", *(f"/{p}" for p in current)})
+                self.assertEqual((summary / "input-verification.json").read_bytes(),
+                                 json.dumps(receipt).encode())
+
+        with tempfile.TemporaryDirectory() as directory:
+            malformed = Path(directory) / "unreviewed.json"
+            malformed.write_bytes(pin_path.read_bytes() + b" ")
+            with (patch.object(dispatch, "PCB8_TOPOLOGY_PINSET", malformed),
+                  patch.object(dispatch, "fetch_blob_paths") as blobs, patch.object(dispatch, "run") as run):
+                with self.assertRaises(ValueError):
+                    dispatch.hydrate_pcb8_topology069(self.head, self.parent, Path(directory))
+                blobs.assert_not_called()
+                run.assert_not_called()
+
+    def test_pcb8_topology_native_timeout_is_240_seconds_and_keeps_partial_output(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        tools, summary, output = (root / name for name in ("tools", "summary", "output"))
+        summary.mkdir()
+        prefix, venv = tools / "Python/3.11.15/x64", tools / "venv"
+        library = prefix / "lib/libpython3.11.so.1.0"
+        python = venv / "bin/python"
+        native = {"expected_prefix": str(prefix), "mapped_libpython": str(library)}
+        expected = {"prefix": str(venv), "base_prefix": str(prefix),
+                    "mapped_libpython": str(library), "pip": "fixture"}
+        dispatch.json_write(summary / "toolchain.json", {"native_runtime": native, "venv": expected})
+        dirty = self.gnss_child_env_fixture()
+        observed = []
+        raw = b"authentic completed-case fixture"
+
+        def run_child(*args, **options):
+            self.assert_gnss_child_env(options["env"])
+            self.assertEqual(options["timeout"], 240)
+            observed.append(args)
+            output.mkdir()
+            (output / "retained-band.brep").write_bytes(raw)
+            raise subprocess.TimeoutExpired(args, timeout=240)
+
+        with (patch.dict(os.environ, dirty, clear=True),
+              patch.object(dispatch, "loader_environment", side_effect=lambda _prefix, env: dict(env)),
+              patch.object(dispatch, "runtime_identity", return_value=expected) as identity,
+              patch.object(dispatch, "run", side_effect=run_child) as child):
+            with self.assertRaises((RuntimeError, subprocess.TimeoutExpired)):
+                dispatch.run_pcb8_topology_native(tools, summary, output, self.parent)
+            child.assert_called_once()
+            self.assertEqual(observed, [(str(python), "-s", "-B", "-m",
+                                         "experiments.mechanical_r2_pcb8_topology_069", "--output",
+                                         str(output), "--pinset-sha256", dispatch.PCB8_TOPOLOGY_PINSET_SHA256,
+                                         "--source-commit", self.parent)])
+            self.assert_gnss_child_env(identity.call_args.args[2])
+            self.assertEqual((output / "retained-band.brep").read_bytes(), raw)
+            child.reset_mock()
+            identity.return_value = {**expected, "mapped_libpython": "/wrong/libpython"}
+            with self.assertRaisesRegex(RuntimeError, "Native runtime identity changed"):
+                dispatch.run_pcb8_topology_native(tools, summary, root / "other-output", self.parent)
+            child.assert_not_called()
+        dispatch.summarize(output, summary, {"status": "failed"}, copy_diagnostics=True)
+        index = json.loads((summary / "result-index.json").read_text())
+        self.assertEqual(index["files"], [{"path": "retained-band.brep", "bytes": len(raw),
+                                           "sha256": hashlib.sha256(raw).hexdigest()}])
 
     def test_gnss_route_pins_checked_in_successor_manifest(self):
         pin_path = dispatch.CONFIG / f"{GNSS_AUTH_MODE}-inputs.json"
@@ -1602,6 +1756,9 @@ class HostedDispatch(unittest.TestCase):
         if mode == PCB8_RELIEF_MODE:
             self.assertEqual(phases[0][1], ["hydrate-pcb8-relief068", self.head, self.parent, summary])
             self.assertEqual(phases[2][1], ["run-pcb8-relief-native", tools, summary, output, self.parent])
+        elif mode == PCB8_TOPOLOGY_MODE:
+            self.assertEqual(phases[0][1], ["hydrate-pcb8-topology069", self.head, self.parent, summary])
+            self.assertEqual(phases[2][1], ["run-pcb8-topology-native", tools, summary, output, self.parent])
         elif mode == GNSS_AUTH_MODE:
             self.assertEqual(phases[0][1], ["hydrate-gnss067", self.head, self.parent, summary])
             self.assertEqual(phases[2][1], ["run-gnss-finish-native", tools, summary, output, self.parent])
