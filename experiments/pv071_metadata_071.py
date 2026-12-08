@@ -932,7 +932,7 @@ class _Recorder:
             bounds = self.b["Bnd_Box"](); self.b["BRepBndLib"].Add_s(shape, bounds, False)
             result["bounds_void"] = bounds.IsVoid()
             if not result["bounds_void"]:
-                result["bounds_mm_hex"] = [_float(x) for x in bounds.Get()]
+                result["bounds_mm_hex"] = _xyz(bounds.CornerMin()) + _xyz(bounds.CornerMax())
         except Exception as exc:
             result["errors"].append(_error("native-bounds", exc))
         return result

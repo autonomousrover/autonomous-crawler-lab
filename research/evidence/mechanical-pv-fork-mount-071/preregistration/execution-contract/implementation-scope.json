@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "NativeV3partialboundsfailurepreserved; test-onlyboundsregressionreviewed, hostedsemanticREDpending; noadapterimplementation.",
-  "base_source": "a2b1aa1df5c9c71767eec83cf805181a16bad981",
-  "base_tree": "1eac5de356df1e8b59fb2fade50b6b485818f893",
+  "state": "MinimalnativeboundsadapterreviewedafteractualsemanticRED; fullordinaryGREENpending, nativecaptureunqualified.",
+  "base_source": "d9b3ee4761214dbddb0ff5942d2ba6a0c2eaff47",
+  "base_tree": "f9e6fd8af516db69b5d9cd801de73d4414272865",
   "source_sha256": {
     "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
@@ -29,13 +29,12 @@
   "whole_vehicle_qualified": false,
   "scope_boundary": "Native helper CI and pure EvidenceStore/coverage only; C00-C09 observer/collector not implemented or executed. No canonical workflow override. Runtime closure exact reviewed schema; actual A/B refs are external launch receipts, never self-containing scope.",
   "pending": [
-    "Meaningful hosted semanticRED for exact unchanged Get properties body/test-onlyregression.",
-    "Minimal same-box corner-coordinate adapter onlyafterverifiedRED, thenfullordinaryGREEN.",
-    "Freshimmutable native66/6/12 onlyafterfullordinaryandlaunchreview; neverretryB1/B2/B3.",
-    "Native/observer/actualfulltargetC00-C09 andalloriginalfit/manufacturing/production-review/loaded-platform/finalpublication."
+    "ActualfullhostedordinaryGREENforallfrozencontrols/audits/build afteroneexpressionadapter.",
+    "Freshimmutable66/6/12nativecaptureafterindependentGREENandlaunchreview;noB1/B2/B3retry.",
+    "Strictnative readiness/durability/observer/actualfulltargetC00-C09/alloriginalfit/manufacturing/production/loaded/finalpublication."
   ],
-  "assembled_at": "2026-12-08T14:28:09.894795+00:00",
-  "revision": 16,
+  "assembled_at": "2026-12-08T14:40:36.338444+00:00",
+  "revision": 17,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -333,8 +332,8 @@
       },
       "experiments/pv071_metadata_071.py": {
         "path": "experiments/pv071_metadata_071.py",
-        "bytes": 94676,
-        "sha256": "7fa068a04ea502a1ded44a50eabd27698861a0aa0c50201cc6bbccdc45306a4c"
+        "bytes": 94694,
+        "sha256": "ea3d4390b8434720c96fdb11b4a2160f2dc65dc47ce0180407da3cc17184e0e2"
       }
     },
     "ordinary_current_observed": false,
@@ -760,6 +759,53 @@
       "new_native_run": false,
       "engineering_credit": false,
       "next": "Verify expected semantic RED on one guarded hosted ordinary run; preserve outcome. Only then minimal chosen same-box corner-coordinate adapter, full ordinaryGREEN and separate fresh immutable native launchreview."
+    },
+    "native_bounds_adapter": {
+      "schema_version": 1,
+      "state": "REVIEWED_ONE_EXPRESSION_ADAPTER_FULL_ORDINARY_PENDING",
+      "prepared_at": "2026-12-08T14:40:36.338444+00:00",
+      "base_source": "d9b3ee4761214dbddb0ff5942d2ba6a0c2eaff47",
+      "local_base": "ac727865da13769060d7967e402e446145dac53f",
+      "base_tree": "f9e6fd8af516db69b5d9cd801de73d4414272865",
+      "reader": {
+        "path": "experiments/pv071_metadata_071.py",
+        "bytes": 94694,
+        "sha256": "ea3d4390b8434720c96fdb11b4a2160f2dc65dc47ce0180407da3cc17184e0e2"
+      },
+      "reader_before_sha256": "7fa068a04ea502a1ded44a50eabd27698861a0aa0c50201cc6bbccdc45306a4c",
+      "exact_inverse_sha256": "7fa068a04ea502a1ded44a50eabd27698861a0aa0c50201cc6bbccdc45306a4c",
+      "changed_expression": "Same Bnd_Box Add_s/False and IsVoid; replace unsupported Get with existing _xyz(CornerMin)+_xyz(CornerMax)",
+      "testfirst_red": {
+        "run": 48082183941,
+        "job": 147532935034,
+        "source": "d9b3ee4761214dbddb0ff5942d2ba6a0c2eaff47",
+        "tested_merge": "b4cd6a7f3b1017919ad8aa318aea89804979f897",
+        "tree": "f9e6fd8af516db69b5d9cd801de73d4414272865",
+        "pass": 175,
+        "skip": 19,
+        "fail": 1,
+        "error": 0,
+        "reason": "Explicit errors==[] assertion rejects actual function's captured synthetic Get conversion TypeError",
+        "root_receipt": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/adapter/testfirst-red.json",
+        "independent_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/adapter/testfirst-red-review.json",
+        "original": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/adapter/testfirst-red-provider.zip"
+      },
+      "expected_ordinary": {
+        "methods": 195,
+        "pass": 176,
+        "explicit_skip": 19,
+        "fail": 0,
+        "error": 0,
+        "metadata_methods": 10,
+        "wrapper_methods": 7,
+        "full_audits_build_required": true,
+        "observed": false
+      },
+      "unchanged": "Ten test IDs and all frozen assertions,38importcontrols,profile/controller/helper/qualifiedprefix/native10/observer17/scope/geometry/numerics/gap/tolerances/source/readiness/error/finite gates/policies/limits/template unchanged",
+      "no_local_tests_imports_jobs": true,
+      "new_native_run": false,
+      "engineering_credit": false,
+      "next": "Publish reviewed adapter and preserve RED original. Verify full ordinaryGREEN/allcontrols/audits/build then independent audit before any fresh immutable nativeV4 launch; neverretryB1/B2/B3."
     }
   }
 }
