@@ -1068,6 +1068,92 @@ class MetadataCIContractTests(unittest.TestCase):
             else: changed["unexpected_attestation"] = True
             with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.reader._validate_metadata_packet(changed, self.profile)
 
+        # Actual properties() path with SYNTHETIC native binding substitutes.
+        # V3 retained this exact Get() TypeError on32 partial records; no native
+        # binding is imported or qualified by these software-only controls.
+        get_failure = ("Unable to convert function return value to a Python type! The signature was\n"
+                       "\t(self: OCP.OCP.Bnd.Bnd_Box) -> Bnd_Box::Limits")
+        minimum, maximum = (-3.125, -2.25, -1.5), (4.75, 5.625, 6.875)
+        expected_bounds = [value.hex() for value in (*minimum, *maximum)]
+
+        def synthetic_point(values):
+            return SimpleNamespace(X=Mock(return_value=values[0]),
+                                   Y=Mock(return_value=values[1]),
+                                   Z=Mock(return_value=values[2]),
+                                   Coord=Mock(return_value=values))
+
+        def inspect_properties(*, void=False, failure=None, nonfinite=False):
+            lower = synthetic_point((*minimum[:2], float("inf")) if nonfinite else minimum)
+            upper = synthetic_point(maximum)
+            box = SimpleNamespace(IsVoid=Mock(return_value=void),
+                                  Get=Mock(side_effect=TypeError(get_failure)),
+                                  CornerMin=Mock(return_value=lower),
+                                  CornerMax=Mock(return_value=upper))
+            if failure in ("CornerMin", "CornerMax"):
+                getattr(box, failure).side_effect = RuntimeError("synthetic " + failure + " failed")
+            elif failure == "coordinate":
+                # Support either reviewed point getter spelling; force the
+                # same real exception path without replacing properties().
+                lower.Coord.side_effect = RuntimeError("synthetic coordinate failed")
+                lower.X.side_effect = RuntimeError("synthetic coordinate failed")
+            shape = object()
+            node = SimpleNamespace(ShapeType=Mock(return_value=SimpleNamespace(name="TopAbs_SOLID")))
+            tensor = SimpleNamespace(Value=Mock(side_effect=lambda i, j: 1.0 if i == j else 0.0))
+            props = SimpleNamespace(Mass=Mock(return_value=1.0),
+                                    CentreOfMass=Mock(return_value=synthetic_point((0.0, 0.0, 0.0))),
+                                    MatrixOfInertia=Mock(return_value=tensor))
+            box_factory, add = Mock(return_value=box), Mock()
+            recorder = object.__new__(self.reader._Recorder)
+            recorder.profile = self.profile
+            recorder.kernel = SimpleNamespace(_walk=Mock(return_value=[node]))
+            recorder.b = {"Bnd_Box": box_factory, "BRepBndLib": SimpleNamespace(Add_s=add),
+                          "GProp_GProps": Mock(return_value=props),
+                          "BRepGProp": SimpleNamespace(VolumeProperties_s=Mock(),
+                                                     SurfaceProperties_s=Mock(),
+                                                     LinearProperties_s=Mock())}
+            observed = recorder.properties(shape)  # ACTUAL unpatched subject.
+            recorder.kernel._walk.assert_called_once_with(shape)
+            box_factory.assert_called_once_with()
+            add.assert_called_once_with(shape, box, False)
+            box.IsVoid.assert_called_once_with()
+            return observed, box
+
+        measured, box = inspect_properties()
+        # Outside subTest: current unsupported Get returns one explicit method
+        # assertion FAIL, with its retained error visible, never an import ERROR.
+        self.assertEqual(measured["errors"], [])
+        self.assertEqual(measured["bounds_mm_hex"], expected_bounds)
+        self.assertIs(measured["bounds_void"], False)
+        box.Get.assert_not_called()
+        box.CornerMin.assert_called_once_with(); box.CornerMax.assert_called_once_with()
+        for field in ("volume_mm3_hex", "area_mm2_hex", "length_mm_hex"):
+            self.assertEqual(measured[field], 1.0.hex())
+        self.assertFalse(self.reader._nonfinite(measured))
+
+        measured, box = inspect_properties(void=True)
+        self.assertEqual(measured["errors"], [])
+        self.assertIs(measured["bounds_void"], True); self.assertIsNone(measured["bounds_mm_hex"])
+        box.Get.assert_not_called(); box.CornerMin.assert_not_called(); box.CornerMax.assert_not_called()
+
+        for failure in ("CornerMin", "CornerMax", "coordinate"):
+            with self.subTest(synthetic_native_bounds=failure):
+                measured, box = inspect_properties(failure=failure)
+                self.assertEqual(measured["errors"], [{"stage": "native-bounds", "type": "RuntimeError",
+                                                       "message": "synthetic " + failure + " failed"}])
+                self.assertIs(measured["bounds_void"], False); self.assertIsNone(measured["bounds_mm_hex"])
+                box.Get.assert_not_called()
+
+        measured, box = inspect_properties(nonfinite=True)
+        # Preserve lossless nonfinite diagnostics; the existing readiness gate
+        # rejects _nonfinite, rather than fabricating zero or a finite bound.
+        self.assertEqual(measured["errors"], [])
+        self.assertEqual(measured["bounds_mm_hex"][:2], expected_bounds[:2])
+        self.assertEqual(measured["bounds_mm_hex"][2],
+                         {"ieee754_be": "7ff0000000000000", "reason": "nonfinite native binary64"})
+        self.assertEqual(measured["bounds_mm_hex"][3:], expected_bounds[3:])
+        self.assertTrue(self.reader._nonfinite(measured))
+        box.Get.assert_not_called()
+
     def test_owned_status_full_streams_and_flagged_result_are_distinct(self):
         packet = self.packet(); result = self.reader._validate_metadata_packet(packet, self.profile)
         self.assertEqual(result["operation_ids"], [x["operation_id"] for x in self.profile["operations"]])
