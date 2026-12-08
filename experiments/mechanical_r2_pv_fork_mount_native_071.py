@@ -1693,64 +1693,357 @@ def _obs_native_outer_context(producer, receipt_path, source_report, admission_r
     return Path(_obs_native_sys.prefix).resolve() / "lib/python3.11/site-packages"
 
 
+# Closed exact-version public wrapper domain; source recipes are verified at
+# runtime, not inferred from wheel CRCs or a public-name prefix.
+_OBS_NATIVE_PUBLIC071 = tuple("""
+    OCP.AIS OCP.APIHeaderSection OCP.Adaptor2d OCP.Adaptor3d OCP.AdvApp2Var OCP.AdvApprox OCP.AppBlend
+    OCP.AppCont OCP.AppDef OCP.AppParCurves OCP.AppStd OCP.AppStdL OCP.Approx OCP.Aspect OCP.BOPAlgo
+    OCP.BOPDS OCP.BOPTools OCP.BRep OCP.BRepAdaptor OCP.BRepAlgo OCP.BRepAlgoAPI OCP.BRepApprox
+    OCP.BRepBlend OCP.BRepBndLib OCP.BRepBuilderAPI OCP.BRepCheck OCP.BRepClass OCP.BRepClass3d
+    OCP.BRepExtrema OCP.BRepFeat OCP.BRepFill OCP.BRepFilletAPI OCP.BRepGProp OCP.BRepIntCurveSurface
+    OCP.BRepLProp OCP.BRepLib OCP.BRepMAT2d OCP.BRepMesh OCP.BRepOffset OCP.BRepOffsetAPI OCP.BRepPrim
+    OCP.BRepPrimAPI OCP.BRepProj OCP.BRepSweep OCP.BRepToIGES OCP.BRepToIGESBRep OCP.BRepTools
+    OCP.BRepTopAdaptor OCP.BSplCLib OCP.BSplSLib OCP.BVH OCP.BiTgte OCP.BinDrivers OCP.BinLDrivers
+    OCP.BinMDF OCP.BinMDataStd OCP.BinMDataXtd OCP.BinMDocStd OCP.BinMFunction OCP.BinMNaming OCP.BinObjMgt
+    OCP.BinTObjDrivers OCP.BinTools OCP.BinXCAFDrivers OCP.Bisector OCP.Blend OCP.BlendFunc OCP.Bnd
+    OCP.BndLib OCP.CDF OCP.CDM OCP.CPnts OCP.CSLib OCP.ChFi2d OCP.ChFi3d OCP.ChFiDS OCP.Contap OCP.Convert
+    OCP.DE OCP.Draft OCP.DsgPrs OCP.ElCLib OCP.ElSLib OCP.Expr OCP.ExprIntrp OCP.Extrema OCP.FEmTool
+    OCP.FSD OCP.FairCurve OCP.FilletSurf OCP.Font OCP.GC OCP.GCE2d OCP.GCPnts OCP.GProp OCP.GccAna
+    OCP.GccEnt OCP.GccInt OCP.Geom OCP.Geom2d OCP.Geom2dAPI OCP.Geom2dAdaptor OCP.Geom2dConvert
+    OCP.Geom2dEvaluator OCP.Geom2dGcc OCP.Geom2dHatch OCP.Geom2dInt OCP.Geom2dLProp OCP.Geom2dToIGES
+    OCP.GeomAPI OCP.GeomAbs OCP.GeomAdaptor OCP.GeomConvert OCP.GeomEvaluator OCP.GeomFill OCP.GeomInt
+    OCP.GeomLProp OCP.GeomLib OCP.GeomPlate OCP.GeomProjLib OCP.GeomToIGES OCP.GeomToStep OCP.GeomTools
+    OCP.Graphic3d OCP.HLRAlgo OCP.HLRAppli OCP.HLRBRep OCP.HLRTopoBRep OCP.Hatch OCP.HatchGen OCP.Hermit
+    OCP.IFGraph OCP.IFSelect OCP.IGESAppli OCP.IGESBasic OCP.IGESCAFControl OCP.IGESControl
+    OCP.IGESConvGeom OCP.IGESData OCP.IGESDefs OCP.IGESDimen OCP.IGESDraw OCP.IGESFile OCP.IGESGeom
+    OCP.IGESGraph OCP.IGESSelect OCP.IGESSolid OCP.IGESToBRep OCP.IMeshData OCP.IMeshTools OCP.Image
+    OCP.IntAna OCP.IntAna2d OCP.IntCurve OCP.IntCurveSurface OCP.IntCurvesFace OCP.IntImp OCP.IntImpParGen
+    OCP.IntPatch OCP.IntPolyh OCP.IntRes2d OCP.IntStart OCP.IntSurf OCP.IntTools OCP.Interface
+    OCP.InterfaceGraphic OCP.Intf OCP.Intrv OCP.LDOM OCP.LProp OCP.LProp3d OCP.Law OCP.LocOpe
+    OCP.LocalAnalysis OCP.MAT OCP.MAT2d OCP.MMgt OCP.MeshVS OCP.Message OCP.NCollection OCP.NIS OCP.NLPlate
+    OCP.OSD OCP.OpenGl OCP.PCDM OCP.PLib OCP.Plate OCP.Plugin OCP.Poly OCP.Precision OCP.ProjLib OCP.Prs3d
+    OCP.PrsMgr OCP.Quantity OCP.RWGltf OCP.RWMesh OCP.RWStepAP203 OCP.RWStepAP214 OCP.RWStepAP242
+    OCP.RWStepBasic OCP.RWStepDimTol OCP.RWStepElement OCP.RWStepFEA OCP.RWStepGeom OCP.RWStepRepr
+    OCP.RWStepShape OCP.RWStepVisual OCP.RWStl OCP.Resource OCP.STEPCAFControl OCP.STEPConstruct
+    OCP.STEPControl OCP.STEPEdit OCP.STEPSelections OCP.Select3D OCP.SelectBasics OCP.SelectMgr
+    OCP.ShapeAlgo OCP.ShapeAnalysis OCP.ShapeBuild OCP.ShapeConstruct OCP.ShapeCustom OCP.ShapeExtend
+    OCP.ShapeFix OCP.ShapeProcess OCP.ShapeProcessAPI OCP.ShapeUpgrade OCP.Standard OCP.StdDrivers
+    OCP.StdFail OCP.StdLDrivers OCP.StdLPersistent OCP.StdObjMgt OCP.StdObject OCP.StdPersistent OCP.StdPrs
+    OCP.StdSelect OCP.StdStorage OCP.StepAP203 OCP.StepAP209 OCP.StepAP214 OCP.StepAP242 OCP.StepBasic
+    OCP.StepData OCP.StepDimTol OCP.StepElement OCP.StepFEA OCP.StepGeom OCP.StepRepr OCP.StepShape
+    OCP.StepToGeom OCP.StepToTopoDS OCP.StepVisual OCP.StlAPI OCP.Storage OCP.Sweep OCP.TColGeom
+    OCP.TColGeom2d OCP.TColStd OCP.TColgp OCP.TCollection OCP.TDF OCP.TDataStd OCP.TDataXtd OCP.TDocStd
+    OCP.TFunction OCP.TNaming OCP.TObj OCP.TPrsStd OCP.TShort OCP.TopAbs OCP.TopBas OCP.TopClass OCP.TopCnx
+    OCP.TopExp OCP.TopLoc OCP.TopOpeBRep OCP.TopOpeBRepBuild OCP.TopOpeBRepDS OCP.TopOpeBRepTool
+    OCP.TopTools OCP.TopTrans OCP.TopoDS OCP.TopoDSToStep OCP.Transfer OCP.UTL OCP.Units OCP.UnitsAPI
+    OCP.UnitsMethods OCP.V3d OCP.Voxel OCP.Vrml OCP.VrmlAPI OCP.XBRepMesh OCP.XCAFApp OCP.XCAFDimTolObjects
+    OCP.XCAFDoc OCP.XCAFNoteObjects OCP.XCAFPrs OCP.XCAFView OCP.XSControl OCP.XmlDrivers OCP.XmlLDrivers
+    OCP.XmlMDF OCP.XmlMDataStd OCP.XmlMDataXtd OCP.XmlMDocStd OCP.XmlMFunction OCP.XmlMNaming OCP.XmlObjMgt
+    OCP.XmlTObjDrivers OCP.XmlXCAFDrivers OCP.Xw OCP OCP.collections OCP.gce OCP.gp OCP.math
+""".split())
+_OBS_NATIVE_NESTED_HOLD071 = tuple("""
+    OCP.Geom.GeomEval_RepCurveDesc OCP.Geom.GeomEval_RepSurfaceDesc OCP.Geom2d.Geom2dEval_RepCurveDesc
+    OCP.Geom2dAdaptor.Geom2dEval_RepCurveDesc OCP.GeomAdaptor.GeomEval_RepCurveDesc
+    OCP.GeomAdaptor.GeomEval_RepSurfaceDesc OCP.GeomLProp.LProp_SurfaceUtils OCP.LProp.LProp_CurveUtils
+    OCP.NCollection.NCollection_MapAlgo OCP.NCollection.NCollection_PackedMapAlgo
+    OCP.NCollection.NCollection_Primes OCP.OpenGl.OpenGl_Raytrace OCP.Standard.occ OCP.TopoDS.TopoDS
+""".split())
+_OBS_NATIVE_WRAPPER_PIN_SHA071 = "10ee5b69448031a32cc597b04cb86c056f9282da590e0f7b4572bd2b05b84668"
+
+
+def _obs_native_origin_path071(path, site, label):
+    """Ordinary canonical private file with no symlink component."""
+    import stat as _obs_native_stat
+    path = Path(path)
+    if (not path.is_absolute() or ".." in path.parts or path.resolve() != path or
+            not path.is_relative_to(site)):
+        raise ValueError("Observer " + label + " path/origin escapes private runtime")
+    current = Path(path.anchor)
+    for part in path.parts[1:]:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError("Observer " + label + " source/path contains a symlink")
+    if not path.is_file() or not _obs_native_stat.S_ISREG(path.stat().st_mode):
+        raise ValueError("Observer " + label + " source file is absent/nonregular")
+    return path
+
+
+def _obs_native_import_spec071(spec, name, path, package, extension, label):
+    from importlib.machinery import SourceFileLoader, ExtensionFileLoader
+    expected_loader = ExtensionFileLoader if extension else SourceFileLoader
+    if spec is None or getattr(spec, "name", None) != name:
+        raise ValueError("Observer " + label + " spec name changed: " + name[:160])
+    if getattr(spec, "has_location", None) is not True:
+        raise ValueError("Observer " + label + " spec location/loader changed: " + name[:160])
+    if getattr(spec, "origin", None) is None or Path(spec.origin) != path:
+        raise ValueError("Observer " + label + " origin changed: " + name[:160])
+    loader = getattr(spec, "loader", None)
+    if (type(loader) is not expected_loader or getattr(loader, "name", None) != name or
+            Path(getattr(loader, "path", "")) != path):
+        raise ValueError("Observer " + label + " loader changed: " + name[:160])
+    locations = getattr(spec, "submodule_search_locations", None)
+    if package:
+        if locations is None or [Path(p) for p in locations] != [path.parent]:
+            raise ValueError("Observer " + label + " package spec path changed: " + name[:160])
+    elif locations is not None:
+        raise ValueError("Observer " + label + " nonpackage spec changed: " + name[:160])
+
+
+def _obs_native_import_module071(module, name, path, package, extension):
+    from types import ModuleType
+    if type(module) is not ModuleType or getattr(module, "__name__", None) != name:
+        raise ValueError("Observer loaded module name changed: " + name[:160])
+    spec = getattr(module, "__spec__", None)
+    _obs_native_import_spec071(spec, name, path, package, extension, "loaded")
+    if Path(getattr(module, "__file__", "")) != path:
+        raise ValueError("Observer preloaded module is not the pinned runtime module origin: " + name[:160])
+    if getattr(module, "__loader__", None) is not spec.loader:
+        raise ValueError("Observer loaded module loader differs from its spec: " + name[:160])
+    if getattr(module, "__package__", None) != (name if package else name.rpartition(".")[0]):
+        raise ValueError("Observer loaded module package changed: " + name[:160])
+    if package and [Path(p) for p in getattr(module, "__path__", ())] != [path.parent]:
+        raise ValueError("Observer preloaded package search path changed: " + name[:160])
+
+
+def _obs_native_wrapper_ownership071(site, recipes, extension_path):
+    """Count real installed RECORD rows without owner/row deduplication."""
+    sources = {path: (name, raw) for name, (path, raw) in recipes.items()}
+    wanted = {**sources, extension_path: ("OCP.OCP", None)}
+    owners = {path: [] for path in wanted}
+    native_distributions = 0
+    for distribution in metadata.distributions(path=[str(site)]):
+        base = Path(distribution.locate_file("")).resolve()
+        if base != site:
+            raise ValueError("Observer RECORD ownership distribution is outside private site")
+        distribution_name = distribution.metadata.get("Name", "")
+        if type(distribution_name) is not str or not distribution_name:
+            raise ValueError("Observer RECORD ownership distribution has no name")
+        normalized = re.sub(r"[-_.]+", "-", distribution_name).lower()
+        if normalized == "cadquery-ocp-novtk":
+            native_distributions += 1
+        rows = distribution.files
+        if rows is None:
+            raise ValueError("Observer RECORD ownership data is missing")
+        for row in rows:
+            located = Path(distribution.locate_file(row)).resolve()
+            if located in owners:
+                owners[located].append((distribution, normalized, row))
+    if native_distributions != 1:
+        raise ValueError("Observer RECORD ownership has missing/duplicate native distributions")
+    for path, entries in owners.items():
+        if len(entries) != 1:
+            raise ValueError("Observer RECORD ownership missing/duplicate row or owner: " + wanted[path][0][:160])
+        distribution, normalized, row = entries[0]
+        if normalized != "cadquery-ocp-novtk" or distribution.version != "8.0.1.1.0":
+            raise ValueError("Observer RECORD ownership/version changed: " + wanted[path][0][:160])
+        if str(row) != path.relative_to(site).as_posix():
+            raise ValueError("Observer RECORD ownership path is an alternate source alias")
+        row_hash = getattr(row, "hash", None)
+        row_size = getattr(row, "size", None)
+        if (row_hash is None or getattr(row_hash, "mode", None) != "sha256" or
+                type(getattr(row_hash, "value", None)) is not str or
+                type(row_size) is not int or row_size != path.stat().st_size):
+            raise ValueError("Observer RECORD ownership hash/size is incomplete or changed: " + wanted[path][0][:160])
+        digest_text = row_hash.value
+        if re.fullmatch(r"[A-Za-z0-9_-]{43}", digest_text) is None:
+            raise ValueError("Observer RECORD ownership SHA256 is malformed")
+        try:
+            digest = base64.urlsafe_b64decode(digest_text + "=")
+        except (ValueError, TypeError) as exc:
+            raise ValueError("Observer RECORD ownership SHA256 is invalid") from exc
+        if len(digest) != 32 or base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=") != digest_text:
+            raise ValueError("Observer RECORD ownership SHA256 is not canonical")
+        raw = wanted[path][1]
+        if raw is not None and (row_size != len(raw) or digest != hashlib.sha256(raw).digest()):
+            raise ValueError("Observer wrapper source RECORD ownership hash/size changed: " + wanted[path][0][:160])
+
+
+def _obs_native_wrapper_exports071(name, module, target, extension, graph, wrappers):
+    """Validate exact wildcard identities after all public children classify."""
+    target_values = vars(target)
+    if "__all__" in target_values:
+        exports = target_values["__all__"]
+        if (type(exports) not in (list, tuple) or len(exports) > len(target_values) or
+                any(type(key) is not str or not key or key not in target_values for key in exports) or
+                len(set(exports)) != len(exports)):
+            raise ValueError("Observer canonical wildcard export list is invalid: " + name[:160])
+        exports = tuple(exports)
+    else:
+        exports = tuple(key for key in target_values if not key.startswith("_"))
+    values = vars(module)
+    allowed_public = {key for key in exports if not key.startswith("_")}
+    if name == "OCP":
+        if values.get("OCP") is not extension:
+            raise ValueError("Observer root canonical extension child attachment changed")
+        if "OCP" in exports and target_values["OCP"] is not extension:
+            raise ValueError("Observer canonical export conflicts with extension child")
+        allowed_public.add("OCP")
+        if "__version__" not in target_values or values.get("__version__") is not target_values["__version__"]:
+            raise ValueError("Observer root explicit version export identity changed")
+        # Import machinery may attach a checked public child even when the
+        # parent's canonical __all__ did not wildcard-export that name.
+        for child, child_module in graph.items():
+            if child in _OBS_NATIVE_PUBLIC071 and child.count(".") == 1:
+                key = child[len("OCP."):]
+                canonical_child = getattr(extension, key, None)
+                if (values.get(key) is not child_module or canonical_child is None or
+                        not (child_module is canonical_child or wrappers.get(child) is canonical_child)):
+                    raise ValueError("Observer root public child export attachment changed: " + child[:160])
+                allowed_public.add(key)
+    for key in exports:
+        if key not in values:
+            raise ValueError("Observer wrapper export is missing: " + name[:120] + "." + key[:120])
+        expected = target_values[key]
+        if values[key] is expected:
+            continue
+        # Only the authenticated immediate public child may replace its
+        # corresponding canonical namespace on the actual public parent.
+        child = name + "." + key
+        if (name == "OCP" and child in wrappers and graph.get(child) is values[key] and
+                wrappers[child] is expected):
+            continue
+        raise ValueError("Observer wrapper export/child identity changed: " + name[:120] + "." + key[:120])
+    if {key for key in values if not key.startswith("_")} != allowed_public:
+        raise ValueError("Observer wrapper has extra public exports: " + name[:160])
+
+
 def _obs_native_origins(expected_paths, site, native=None):
-    """Check fixed import resolution and preloads without importing native code."""
+    """Verify finite source/ownership/origins and loaded graphs; import no native."""
     import sys as _obs_native_sys
+    import stat as _obs_native_stat
     from importlib.machinery import PathFinder as _obs_native_path_finder
-    from importlib.util import find_spec as _obs_native_find_spec
-    expected_paths = {k: Path(v).resolve() for k, v in expected_paths.items()}
+    from importlib.util import find_spec as _obs_native_find_spec, resolve_name as _obs_native_resolve_name
+    site = Path(site)
+    if not site.is_absolute() or site.resolve() != site or not site.is_dir():
+        raise ValueError("Observer private site package path is not canonical")
+    current = Path(site.anchor)
+    for part in site.parts[1:]:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError("Observer private package path contains a symlink")
+    expected_paths = {k: Path(v) for k, v in expected_paths.items()}
+    if (not {"OCP.OCP", "build123d.persistence"}.issubset(expected_paths) or
+            not set(expected_paths).issubset({"OCP", "OCP.OCP", "build123d.persistence"})):
+        raise ValueError("Observer fixed origin module domain changed")
     package_paths = {"OCP": site / "OCP/__init__.py", "build123d": site / "build123d/__init__.py"}
+    if (expected_paths["build123d.persistence"] != site / "build123d/persistence.py" or
+            ("OCP" in expected_paths and expected_paths["OCP"] != package_paths["OCP"])):
+        raise ValueError("Observer fixed runtime origin path changed")
+    extension_path = expected_paths["OCP.OCP"]
+    if (extension_path.parent != site / "OCP" or
+            re.fullmatch(r"OCP(?:\.[A-Za-z0-9_-]+)*\.so", extension_path.name) is None):
+        raise ValueError("Observer canonical extension origin path changed")
+    _obs_native_origin_path071(extension_path, site, "canonical extension")
+    graph = {name: module for name, module in tuple(_obs_native_sys.modules.items())
+             if type(name) is str and (name == "OCP" or name.startswith("OCP."))}
+    if any(len(name) > 256 for name in graph):
+        raise ValueError("Observer OCP alias name exceeds bounded domain")
+    recipes, manifest = {}, []
+    for name in _OBS_NATIVE_PUBLIC071:
+        raw = (b"from OCP.OCP import *\n\nfrom OCP.OCP import __version__\n" if name == "OCP" else
+               ("from ..OCP." + name[len("OCP."):] + " import *\n").encode("ascii"))
+        path = _obs_native_origin_path071(site / name.replace(".", "/") / "__init__.py", site, "wrapper source")
+        # Exact bounded complete source read; no binary read or partial proof.
+        descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+        with os.fdopen(descriptor, "rb") as source:
+            before = os.fstat(source.fileno())
+            if not _obs_native_stat.S_ISREG(before.st_mode) or before.st_size != len(raw):
+                raise ValueError("Observer wrapper source descriptor size/type changed: " + name[:160])
+            actual = source.read(len(raw) + 1)
+            after = os.fstat(source.fileno())
+        if (before.st_size != len(raw) or after.st_size != len(raw) or actual != raw or
+                not os.path.samestat(before, after) or before.st_mtime_ns != after.st_mtime_ns or
+                before.st_ctime_ns != after.st_ctime_ns or
+                hashlib.sha256(actual).digest() != hashlib.sha256(raw).digest()):
+            raise ValueError("Observer wrapper source bytes/hash changed: " + name[:160])
+        fixed = _obs_native_path_finder.find_spec(name, list(_obs_native_sys.path) if name == "OCP" else [str(site / "OCP")])
+        _obs_native_import_spec071(fixed, name, path, True, False, "fixed wrapper")
+        recipes[name] = (path, raw)
+        manifest.append({"path": path.relative_to(site).as_posix(), "bytes": len(raw),
+                         "sha256": hashlib.sha256(raw).hexdigest()})
+    manifest.sort(key=lambda row: row["path"])
+    manifest_raw = json.dumps(manifest, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    if (len(manifest) != 318 or sum(row["bytes"] for row in manifest) != 9395 or
+            hashlib.sha256(manifest_raw).hexdigest() != _OBS_NATIVE_WRAPPER_PIN_SHA071):
+        raise ValueError("Observer finite wrapper source FilePin domain changed")
+    _obs_native_wrapper_ownership071(site, recipes, extension_path)
     all_paths = {**package_paths, **expected_paths}
     for name, path in all_paths.items():
-        if not path.is_relative_to(site) or path.is_symlink() or not path.is_file():
-            raise ValueError("Observer import origin escapes trusted installed runtime")
+        _obs_native_origin_path071(path, site, "import origin")
         search = list(_obs_native_sys.path) if "." not in name else [str(site / name.rsplit(".", 1)[0].replace(".", "/"))]
+        package, is_extension = name in package_paths, name == "OCP.OCP"
         fixed = _obs_native_path_finder.find_spec(name, search)
-        if fixed is None or fixed.origin is None or Path(fixed.origin).resolve() != path:
-            raise ValueError("Observer fixed PathFinder origin changed: " + name)
-        # Top-level find_spec does not import its parent. For submodules, inspect
-        # it only when the parent is already loaded; otherwise fixed PathFinder
-        # plus the verified parent package path determines the later import.
+        _obs_native_import_spec071(fixed, name, path, package, is_extension, "fixed")
+        # Never ask util.find_spec to import an absent native parent.
         if "." not in name or name.rsplit(".", 1)[0] in _obs_native_sys.modules:
             selected = _obs_native_find_spec(name)
-            if selected is None or selected.origin is None or Path(selected.origin).resolve() != path:
-                raise ValueError("Observer active import loader origin changed: " + name)
+            _obs_native_import_spec071(selected, name, path, package, is_extension, "active")
         module = _obs_native_sys.modules.get(name)
         if module is not None:
-            origin = getattr(getattr(module, "__spec__", None), "origin", None)
-            if origin is None or Path(origin).resolve() != path or Path(getattr(module, "__file__", "")).resolve() != path:
-                raise ValueError("Observer preloaded module is not the pinned runtime module: " + name)
-            if name in package_paths and [Path(p).resolve() for p in getattr(module, "__path__", ())] != [path.parent]:
-                raise ValueError("Observer preloaded package search path changed")
-    extension = _obs_native_sys.modules.get("OCP.OCP")
-    for name, module in tuple(_obs_native_sys.modules.items()):
-        if name.startswith("OCP.") and name != "OCP.OCP":
+            _obs_native_import_module071(module, name, path, package, is_extension)
+    extension = graph.get("OCP.OCP")
+    wrappers = {}
+    if graph:
+        if extension is None or graph.get("OCP") is None:
+            raise ValueError("Observer canonical extension/public parent is missing")
+        wrappers["OCP"] = extension
+        for name, module in graph.items():
+            if name in ("OCP", "OCP.OCP"):
+                continue
             suffix = name[len("OCP."):]
             if suffix.startswith("OCP."):
                 suffix = suffix[len("OCP."):]
             expected = extension
             for part in suffix.split("."):
                 expected = getattr(expected, part, None)
-            if extension is None or module is not expected:
-                raise ValueError("Observer preloaded OCP alias is outside the pinned extension: " + name)
-        elif name.startswith("build123d."):
+            # Preserve the exact canonical-container route, including nested
+            # compiled namespaces without Python wrapper metadata.
+            if expected is not None and module is expected:
+                continue
+            if name in _OBS_NATIVE_NESTED_HOLD071:
+                try:
+                    resolved = _obs_native_resolve_name("..OCP." + name[len("OCP."):], getattr(module, "__package__", ""))
+                except (ValueError, TypeError, ImportError):
+                    resolved = "<unresolved>"
+                raise ValueError("Observer nested wrapper relative target is unsupported: " + name[:100] + " -> " + resolved[:100])
+            if name not in recipes or name.count(".") != 1 or expected is None:
+                raise ValueError("Observer unexplained OCP alias outside canonical extension: " + name[:160])
+            path = recipes[name][0]
+            _obs_native_import_module071(module, name, path, True, False)
+            active = _obs_native_find_spec(name)  # its public parent is loaded
+            _obs_native_import_spec071(active, name, path, True, False, "active wrapper")
+            target = _obs_native_resolve_name("..OCP." + suffix, module.__package__)
+            if target != "OCP.OCP." + suffix:
+                raise ValueError("Observer wrapper relative import target changed: " + name[:160])
+            wrappers[name] = expected
+        # Classify first, compare all wildcard identities second: the root may
+        # contain independently authenticated public-child package attachments.
+        for name, target in wrappers.items():
+            _obs_native_wrapper_exports071(name, graph[name], target, extension, graph, wrappers)
+    for name, module in tuple(_obs_native_sys.modules.items()):
+        if type(name) is str and name.startswith("build123d."):
             path = getattr(module, "__file__", None)
             origin = getattr(getattr(module, "__spec__", None), "origin", None)
             distribution = metadata.distribution("build123d")
-            if (not path or not origin or Path(path).resolve() != Path(origin).resolve() or
-                    not Path(path).resolve().is_relative_to(site / "build123d") or
-                    Path(path).resolve().relative_to(site) not in [Path(p) for p in distribution.files or ()]):
-                raise ValueError("Observer preloaded build123d module origin/ownership changed: " + name)
+            if (not path or not origin or Path(path) != Path(origin) or
+                    not Path(path).is_relative_to(site / "build123d") or
+                    Path(path).relative_to(site) not in [Path(p) for p in distribution.files or ()]):
+                raise ValueError("Observer preloaded build123d module origin/ownership changed: " + name[:160])
+            _obs_native_origin_path071(path, site, "build123d module")
     if native is not None:
         for name, binding in native.items():
             if not callable(binding):
                 continue
             declared_module = getattr(binding, "__module__", "")
             if not (declared_module == "build123d.persistence" or declared_module.startswith("OCP.OCP.")):
-                raise ValueError("Observer imported binding declares an unreviewed module: " + name)
+                raise ValueError("Observer imported binding declares an unreviewed module: " + str(name)[:160])
             module = _obs_native_sys.modules.get(declared_module)
             if module is None or getattr(module, getattr(binding, "__name__", ""), None) is not binding:
-                raise ValueError("Observer imported binding differs from actual checked module: " + name)
+                raise ValueError("Observer imported binding differs from actual checked module: " + str(name)[:160])
+    current_graph = {name: module for name, module in tuple(_obs_native_sys.modules.items())
+                     if type(name) is str and (name == "OCP" or name.startswith("OCP."))}
+    if set(current_graph) != set(graph) or any(current_graph[name] is not module for name, module in graph.items()):
+        raise ValueError("Observer native module graph changed during import validation")
 
 
 def load_comparison_observer(closure_path, *, store, mode, observer_scope,

@@ -27,7 +27,7 @@ import time
 import urllib.request
 
 PROFILE = "configs/mechanical-r2/pv071-metadata-profile.json"
-PROFILE_SHA = "cc5d6bd2d64a02027b1c994195130b072802b7174affe87e231eb8f424294635"
+PROFILE_SHA = "4dc96e8c640f78af1860575d7b0b6d090fc583dde77b14c387fcbe435bbfa44f"
 CONTROLLER = "tools/pv071_metadata_ci.py"
 READER = "experiments/pv071_metadata_071.py"
 WORKFLOW = ".github/workflows/mechanical-r2.yml"
