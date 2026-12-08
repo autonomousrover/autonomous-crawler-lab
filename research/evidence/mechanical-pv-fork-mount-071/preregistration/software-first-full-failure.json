@@ -1,0 +1,85 @@
+{
+  "verified_at": "2026-12-08T00:48:33.650464+00:00",
+  "run_id": 47956344597,
+  "job_id": 147107164826,
+  "head_source": "8e9cb1cbe414de5b10f34ccc3c8f40d2f1951787",
+  "tested_merge": "611c343caed08f6d27532318d024b1fd70cfb2be",
+  "tree": "f9998878b6ae0eb6201270b725b207a6146e3fd3",
+  "artifact": {
+    "id": 16120284667,
+    "bytes": 20310,
+    "sha256": "b51ea400cfcc83dea8a63d7f4d7dd9c4c367e893a57c9fdd458fd3f76cfd6e8a",
+    "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/software-first-full-failure-provider.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "94ee641c2bccf241011d5ee0d21f9274988d489e0587e12133bd4a7b7f8fbf2c"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "88da95c32b75f2e9bb0dfbef2ab1ab0450e83fa926a5d17b7e100a7fb8c094fc"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "6b8d4df1891ac66e5c70af26f33131ef34267d7e14420d4a140aa1f1eaba359e"
+    },
+    "hydrate-output.log": {
+      "bytes": 10249,
+      "sha256": "047385ccda0e84d4821d64c228aabff3b5de368c0cf31eb5058538f5129ab133"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "7e7f30f956f1303a4ede36f66fc42c8b3efeabd89096cf3fa7ce0162965788e7"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "954ff5a16dc03b94510e0dfb87910674bad2101d1c3fb711c908216568bc58e8"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "a738fae3ad2bb8eb6bafbd4aa3ae9d7eba2b637ee0b014f5c29c8576c1467ea9"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "954ff5a16dc03b94510e0dfb87910674bad2101d1c3fb711c908216568bc58e8"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "2311caf71bd8f06ac777eb0fe3f23d6a7a02cf3716d55d0740d902c2fde8591d"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1529,
+      "sha256": "c1a7841ff1697d7b817cfa3b77eb0bb2cae499d6f0467eb0a16f9944cdbc0d65"
+    },
+    "validate-output.log": {
+      "bytes": 77959,
+      "sha256": "98f816358744e8097038018342a19e641d83c6259692b52c023fcc0b7e5bc9c3"
+    },
+    "validate-terminal.json": {
+      "bytes": 1930,
+      "sha256": "a3031dc7cf1221cf6f29462f1863aedb2be32f952e92c343727d0a2eabcf12be"
+    }
+  },
+  "verified_pure": {
+    "new_contracts_pass": 19,
+    "combined_total": 132,
+    "combined_pass": 130,
+    "old_skips": 2,
+    "wrapper_pass": 7,
+    "new_errors": 0
+  },
+  "full_pipeline": "FAILED at historical source-artifact validation. Later audit/build unreached.",
+  "root_cause": "The071 test-suite addition changed tools/dispatch_research_history.py;070 still bound its earlier bytes as a mutable local artifact. Those original bytes remain at canonical9b432. No pureimplementation or test change is needed.",
+  "fix": "Pin only the070 artifact locator to its immutable original snapshot; retain path/hash/description and original native outcome/evidence. Revalidate full pipeline.",
+  "original_source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "9b43244e47c9a54e21bfa90ebb64a8c6ceba9e56",
+    "path": "tools/dispatch_research_history.py",
+    "sha256": "fbdc3ffd60d57b7a5e581c54e2017be716bf0438d512994997fe5098757cc0dc",
+    "bytes": 11077,
+    "git_blob": "3fb47b5f82adc61875f2794cad462c1dc62ccf64"
+  },
+  "actual_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "native_execution": false
+}
