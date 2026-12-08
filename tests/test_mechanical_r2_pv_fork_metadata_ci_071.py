@@ -357,6 +357,17 @@ class MetadataCIContractTests(unittest.TestCase):
                       "mutation": {"changed": False, "reason": None}, "dependency_state": "available",
                       "completion": "flagged" if oid == "QEMPTY" else "clean", "credit": deepcopy(self.profile["credit"])}
             operations.append({"ref": obj(canonical(record)), "record": record})
+            # These are the exact observed SYNTHETIC stream facts, retained in
+            # an existing charged result-metadata slot, not a new unbudgeted blob.
+            result_wrapper = by_id[oid + ".result"]
+            result_record = result_wrapper["record"]
+            old_metadata_path = result_wrapper["ref"]["path"]
+            result_record["source_recipe"]["construction"] = {
+                "method": "synthetic-owning-Shape-fixture", "shape_access_reason": None,
+                "shape_access": {"called": True, "returned_none": False, "exception": None},
+                "stream_records": deepcopy(streams[-2:])}
+            objects.pop(old_metadata_path)
+            result_wrapper["ref"] = obj(canonical(result_record))
         return {"schema_version": 1, "profile_ref": profile_ref, "source_ref": source_ref, "captures": captures,
                 "operations": operations, "streams": streams, "objects": objects, "credit": deepcopy(self.profile["credit"])}
 
@@ -643,6 +654,10 @@ class MetadataCIContractTests(unittest.TestCase):
         unused_brep_path = wrapped["record"]["brep_ref"]["path"]
         wrapped["record"].update(availability="unavailable", unavailable_reason="synthetic actual Shape() exception",
                                  brep_ref=None, topology=None, geometry=None, properties=None, native_validity=None)
+        construction = wrapped["record"]["source_recipe"]["construction"]
+        construction["shape_access_reason"] = "synthetic actual Shape() exception"
+        construction["shape_access"] = {"called": True, "returned_none": None,
+            "exception": {"stage": "Shape", "type": "RuntimeError", "message": "synthetic actual Shape() exception"}}
         self.rebind_record(changed, wrapped)
         readback = next(x for x in changed["captures"] if x["record"]["capture_id"] == "QEMPTY.result.readback")
         readback["record"].update(availability="unavailable", unavailable_reason="parent Shape unavailable",

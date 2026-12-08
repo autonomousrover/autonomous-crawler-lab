@@ -1,0 +1,72 @@
+{
+  "actual_red_applies_only_to_original_bytes": true,
+  "assertion_or_limit_changes": false,
+  "capture_roster": 66,
+  "changed_profile_keys": [
+    "fixture_recipe"
+  ],
+  "executed_tests": false,
+  "first_enrichment_preserved": ".tools/pv071-metadata-stream-first-enrichment-hold",
+  "inverse_profile_sha256": "98c0b3cbdab3dfe10833f710908149d523ee7af18f32c06a91b22b630ee0f4bf",
+  "inverse_test_sha256": "6e714f41dcd3f4a4d0de3bbe09260bb5147605b42638d6e944eefcca4f2a6ba2",
+  "markdown": {
+    "bytes": 2957,
+    "path": ".tools/pv071-metadata-stream-fixture-revision.md",
+    "sha256": "94b0023388eb06e5aba3ec0b55f77b91c660fb1f9c664cdaecb6cddc8ab51e90"
+  },
+  "method_count": 10,
+  "method_ids": [
+    "test_profile_is_created_push_with_one_workflow_delta",
+    "test_legacy_qualification_contract_is_not_impersonated",
+    "test_each_phase_requires_fresh_default_shared_admission",
+    "test_budget_accounts_every_slot_and_one_byte_short",
+    "test_runtime_and_recheck_enforce_exact_pins",
+    "test_roster_lineage_and_duplicate_occurrence_capture",
+    "test_owned_status_full_streams_and_flagged_result_are_distinct",
+    "test_bounds_and_atomic_failure_preserve_partial_evidence",
+    "test_supervisor_observes_completion_by_deadline_and_reaps",
+    "test_artifact_manifest_separates_provider_retention_and_durability"
+  ],
+  "native_method": "actual-owning-Shape",
+  "native_or_target_credit": false,
+  "new_scientific_slots": 0,
+  "next": "Independent pair source and amended fixture review, then root guarded ordinary CI; no native dispatch.",
+  "ownership": [
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+    "configs/mechanical-r2/pv071-metadata-profile.json",
+    ".tools/pv071-metadata-stream-fixture-revision.md",
+    ".tools/pv071-metadata-stream-fixture-revision.json"
+  ],
+  "preserved_before": ".tools/pv071-metadata-tests-stream-provenance-hold/",
+  "profile_after": {
+    "bytes": 26972,
+    "sha256": "e699ff5b93700af4c443e37ce250f2c37b1b555bd1470a3017787ecdfd2584fa"
+  },
+  "profile_before": {
+    "bytes": 26972,
+    "sha256": "98c0b3cbdab3dfe10833f710908149d523ee7af18f32c06a91b22b630ee0f4bf"
+  },
+  "schema_version": 1,
+  "status": "UNEXECUTED_STREAM_PROVENANCE_FIX_REVIEW_REQUIRED",
+  "stream_records": 12,
+  "synthetic_method": "synthetic-owning-Shape-fixture",
+  "test_after": {
+    "bytes": 55515,
+    "sha256": "38ea27b7889b9c3f227d4a70785b72198ab8d0aedd4d6d40f3240df2e1dce5b3"
+  },
+  "test_before": {
+    "bytes": 54420,
+    "sha256": "6e714f41dcd3f4a4d0de3bbe09260bb5147605b42638d6e944eefcca4f2a6ba2"
+  },
+  "unavailable_shape_fact_correction": {
+    "called": true,
+    "exception": {
+      "message": "synthetic actual Shape() exception",
+      "stage": "Shape",
+      "type": "RuntimeError"
+    },
+    "reason": "synthetic actual Shape() exception",
+    "returned_none": null
+  },
+  "unified_source_diff": "--- original54k/test_mechanical_r2_pv_fork_metadata_ci_071.py\n+++ tests/test_mechanical_r2_pv_fork_metadata_ci_071.py\n@@ -357,6 +357,17 @@\n                       \"mutation\": {\"changed\": False, \"reason\": None}, \"dependency_state\": \"available\",\n                       \"completion\": \"flagged\" if oid == \"QEMPTY\" else \"clean\", \"credit\": deepcopy(self.profile[\"credit\"])}\n             operations.append({\"ref\": obj(canonical(record)), \"record\": record})\n+            # These are the exact observed SYNTHETIC stream facts, retained in\n+            # an existing charged result-metadata slot, not a new unbudgeted blob.\n+            result_wrapper = by_id[oid + \".result\"]\n+            result_record = result_wrapper[\"record\"]\n+            old_metadata_path = result_wrapper[\"ref\"][\"path\"]\n+            result_record[\"source_recipe\"][\"construction\"] = {\n+                \"method\": \"synthetic-owning-Shape-fixture\", \"shape_access_reason\": None,\n+                \"shape_access\": {\"called\": True, \"returned_none\": False, \"exception\": None},\n+                \"stream_records\": deepcopy(streams[-2:])}\n+            objects.pop(old_metadata_path)\n+            result_wrapper[\"ref\"] = obj(canonical(result_record))\n         return {\"schema_version\": 1, \"profile_ref\": profile_ref, \"source_ref\": source_ref, \"captures\": captures,\n                 \"operations\": operations, \"streams\": streams, \"objects\": objects, \"credit\": deepcopy(self.profile[\"credit\"])}\n \n@@ -643,6 +654,10 @@\n         unused_brep_path = wrapped[\"record\"][\"brep_ref\"][\"path\"]\n         wrapped[\"record\"].update(availability=\"unavailable\", unavailable_reason=\"synthetic actual Shape() exception\",\n                                  brep_ref=None, topology=None, geometry=None, properties=None, native_validity=None)\n+        construction = wrapped[\"record\"][\"source_recipe\"][\"construction\"]\n+        construction[\"shape_access_reason\"] = \"synthetic actual Shape() exception\"\n+        construction[\"shape_access\"] = {\"called\": True, \"returned_none\": None,\n+            \"exception\": {\"stage\": \"Shape\", \"type\": \"RuntimeError\", \"message\": \"synthetic actual Shape() exception\"}}\n         self.rebind_record(changed, wrapped)\n         readback = next(x for x in changed[\"captures\"] if x[\"record\"][\"capture_id\"] == \"QEMPTY.result.readback\")\n         readback[\"record\"].update(availability=\"unavailable\", unavailable_reason=\"parent Shape unavailable\",\n"
+}

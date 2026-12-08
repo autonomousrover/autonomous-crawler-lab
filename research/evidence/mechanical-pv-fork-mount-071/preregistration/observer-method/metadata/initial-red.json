@@ -1,0 +1,446 @@
+{
+  "saved_at": "2026-12-08T09:53:49.391295+00:00",
+  "run_id": 48033399053,
+  "job_id": 147363912030,
+  "provider_observation": {
+    "status": "completed",
+    "conclusion": "failure",
+    "attempt": 1
+  },
+  "source": "0878296bff86d81ff559e6ba0ee10b49d59a7cf0",
+  "tested_merge": "1ab65de69e82f475bcc1e2a29988e0694baeb996",
+  "tree": "87ee6d81701c1141fa55f27ffec85a9a32316594",
+  "parents": [
+    "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+    "0878296bff86d81ff559e6ba0ee10b49d59a7cf0"
+  ],
+  "artifact": {
+    "id": 16155551017,
+    "bytes": 16813,
+    "sha256": "42f91d61c7e7ff9b07d28191e74f83621f3add0156d2d722178e5a4c1caad740",
+    "original": ".tools/pv071-metadata-test-red-terminal/artifact.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "cb06136788bd316c6b0f0ee4f319add2eae806f7d65435a6162f931c88fe2614"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "5ccd70ce45f78cdac83729819050dec5d958b8ef8d5c6cf8751408d8a5b6d11e"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "4d92ecc6d99f973a50dd71cb2391df18faaf4093ef2bf94008638f5a46315730"
+    },
+    "hydrate-output.log": {
+      "bytes": 11152,
+      "sha256": "72ea5517f3e530d9d5032661e8a8440d19ac93f86f80dad01d37c2e6344641a6"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "99795cf9f7dbf7e84032c78439c98b4529b109c3129220d150665ca9c19b2750"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "65a76a6b8282a027da982cec4a9a9e07b554c12ee583f5b4fe9e010de05a22c9"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "65a76a6b8282a027da982cec4a9a9e07b554c12ee583f5b4fe9e010de05a22c9"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "a55104cb4eb06b97f57bca80a7e291141ccc7cac90428916236a573f63cfccff"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "be1bcb85b66795144229fb62e0f9d579f81a959d1067b658a5253a8b6905cda8"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1532,
+      "sha256": "9d108f1047693e8439c418a9a557053f50496dfe4f7854304c9558017b345485"
+    },
+    "validate-output.log": {
+      "bytes": 52080,
+      "sha256": "cfb218eaada00812ac8ba4dfdff1b5748d66bd40d833a7b5a8164ee4f769b714"
+    },
+    "validate-terminal.json": {
+      "bytes": 1933,
+      "sha256": "bc8d89c9633c142685022a706c472c51da867b1de1ce160e0017e3ae1ea4b81d"
+    }
+  },
+  "provider_cli_evidence": {
+    "run": {
+      "path": ".tools/pv071-metadata-test-red-terminal/provider-run.json",
+      "bytes": 13525,
+      "sha256": "84ebbc99b80455504005157f32f5064724e3249f9b4023e8d7da910a53a23816"
+    },
+    "jobs": {
+      "path": ".tools/pv071-metadata-test-red-terminal/provider-jobs.json",
+      "bytes": 2173,
+      "sha256": "39d86000e95d8acc829a0ca98c701b5f5e07875607aa7a39d94fda9735890794"
+    },
+    "artifacts": {
+      "path": ".tools/pv071-metadata-test-red-terminal/provider-artifacts.json",
+      "bytes": 771,
+      "sha256": "58d352989314c196ead0c64510a1574fabe6c0296776c482bbf413c5ef6b7b48"
+    },
+    "tested-commit": {
+      "path": ".tools/pv071-metadata-test-red-terminal/provider-tested-commit.json",
+      "bytes": 2691,
+      "sha256": "33eb823e805f4a5c6ce31e08ecbbab8744dd7be74e8283e0c0572e325da87757"
+    }
+  },
+  "phases": {
+    "hydrate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 94443597824,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 94443597824,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 94443597824,
+          "errors": [],
+          "memory_available_bytes": 15550636032,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464273408,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48033399053-1-hydrate/checkpoint.json",
+        "checkpoint_sha256": "4d92ecc6d99f973a50dd71cb2391df18faaf4093ef2bf94008638f5a46315730",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "hydrate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "1ab65de69e82f475bcc1e2a29988e0694baeb996"
+        ],
+        "exit_code": 0,
+        "finished_at": 1796723472.152388,
+        "group_rss_bytes": 488890368,
+        "heartbeat_at": 1796723471.3818285,
+        "job_id": "research-48033399053-1-hydrate",
+        "launcher_exit": 0,
+        "log_sha256": "72ea5517f3e530d9d5032661e8a8440d19ac93f86f80dad01d37c2e6344641a6",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2253,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48033399053-1-hydrate/scratch-7n4dg9g6",
+        "started_at": 1796723400.2899628,
+        "status": "succeeded",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 81899130880,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 81899130880,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 81899130880,
+          "errors": [],
+          "memory_available_bytes": 15052460032,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464273408
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    },
+    "validate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 81735548928,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 81735548928,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 81735548928,
+          "errors": [],
+          "memory_available_bytes": 15037956096,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464273408,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48033399053-1-validate/checkpoint.json",
+        "checkpoint_sha256": "9d108f1047693e8439c418a9a557053f50496dfe4f7854304c9558017b345485",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "validate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "1ab65de69e82f475bcc1e2a29988e0694baeb996"
+        ],
+        "exit_code": 1,
+        "finished_at": 1796723501.8547013,
+        "group_rss_bytes": 164081664,
+        "heartbeat_at": 1796723501.2263649,
+        "job_id": "research-48033399053-1-validate",
+        "launcher_exit": 2,
+        "log_sha256": "cfb218eaada00812ac8ba4dfdff1b5748d66bd40d833a7b5a8164ee4f769b714",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2412,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48033399053-1-validate/scratch-mvwbmp6z",
+        "started_at": 1796723472.2785141,
+        "status": "failed",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 81735442432,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 81735442432,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 81735442432,
+          "errors": [],
+          "memory_available_bytes": 15295397888,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464273408
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    }
+  },
+  "combined": {
+    "total": 195,
+    "pass": 166,
+    "explicit_skip": 19,
+    "fail": 10,
+    "error": 0,
+    "new_missing_controller_fail": 10,
+    "all_failure_reasons": "071 metadata controller is unimplemented; explicit hosted RED expected",
+    "failed": [
+      {
+        "name": "test_artifact_manifest_separates_provider_retention_and_durability",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_artifact_manifest_separates_provider_retention_and_durability"
+      },
+      {
+        "name": "test_bounds_and_atomic_failure_preserve_partial_evidence",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_bounds_and_atomic_failure_preserve_partial_evidence"
+      },
+      {
+        "name": "test_budget_accounts_every_slot_and_one_byte_short",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_budget_accounts_every_slot_and_one_byte_short"
+      },
+      {
+        "name": "test_each_phase_requires_fresh_default_shared_admission",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_each_phase_requires_fresh_default_shared_admission"
+      },
+      {
+        "name": "test_legacy_qualification_contract_is_not_impersonated",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_legacy_qualification_contract_is_not_impersonated"
+      },
+      {
+        "name": "test_owned_status_full_streams_and_flagged_result_are_distinct",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_owned_status_full_streams_and_flagged_result_are_distinct"
+      },
+      {
+        "name": "test_profile_is_created_push_with_one_workflow_delta",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_profile_is_created_push_with_one_workflow_delta"
+      },
+      {
+        "name": "test_roster_lineage_and_duplicate_occurrence_capture",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_roster_lineage_and_duplicate_occurrence_capture"
+      },
+      {
+        "name": "test_runtime_and_recheck_enforce_exact_pins",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_runtime_and_recheck_enforce_exact_pins"
+      },
+      {
+        "name": "test_supervisor_observes_completion_by_deadline_and_reaps",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_supervisor_observes_completion_by_deadline_and_reaps"
+      }
+    ],
+    "skips": [
+      {
+        "name": "test_lap_tin_envelope_has_continuity_and_resin_cover",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_lap_tin_envelope_has_continuity_and_resin_cover",
+        "reason": "skipped 'Hosted source-derived splice fixture'"
+      },
+      {
+        "name": "test_sensor_cap_nested_in_socket_recess_without_overlap",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_sensor_cap_nested_in_socket_recess_without_overlap",
+        "reason": "skipped 'Hosted source-derived fixture'"
+      },
+      {
+        "name": "test_axial_and_zero_travel_reduce_to_independent_positive_cylinders",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_axial_and_zero_travel_reduce_to_independent_positive_cylinders",
+        "reason": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "name": "test_driver_fixed_plane_clip_matches_independent_reference_and_end_state",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_fixed_plane_clip_matches_independent_reference_and_end_state",
+        "reason": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "name": "test_driver_rejects_wrong_initial_plane_and_travel_beyond_ending",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_rejects_wrong_initial_plane_and_travel_beyond_ending",
+        "reason": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "name": "test_independent_boundary_parts_have_expected_volume_and_disjoint_interiors",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_independent_boundary_parts_have_expected_volume_and_disjoint_interiors",
+        "reason": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "name": "test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material",
+        "reason": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "name": "test_signed_oblique_sweeps_cover_height_regimes_and_independent_material",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material",
+        "reason": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "name": "test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_direction_and_automatic_readback_lineage_bind_real_proofs",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_direction_and_automatic_readback_lineage_bind_real_proofs",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_postperform_retention_failure_preserves_begin_and_no_eligible_result",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_postperform_retention_failure_preserves_begin_and_no_eligible_result",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "name": "test_three_real_operations_commit_before_readback_children_and_one_summary",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_three_real_operations_commit_before_readback_children_and_one_summary",
+        "reason": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      }
+    ]
+  },
+  "wrapper_pass": 7,
+  "no_resource_stop": true,
+  "later_audits_build_reached": false,
+  "deployment": false,
+  "native_metadata_executed": false,
+  "native_observer_qualified": false,
+  "target_qualified": false,
+  "cleanup_independently_inventoried": false,
+  "interpretation": "Actual expected test-first RED. All ten new methods fail at explicit missing controller assertion before subject/native imports. Prior combined checks unchanged; follow-on suites/audits/build did not run."
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "state": "Reviewed source-only metadata draft; ordinary verification pending; no native execution",
+  "prepared_at": "2026-12-08T11:06:22.495518+00:00",
+  "base": "0878296bff86d81ff559e6ba0ee10b49d59a7cf0",
+  "base_tree": "87ee6d81701c1141fa55f27ffec85a9a32316594",
+  "modules": {
+    "tools/pv071_metadata_ci.py": {
+      "path": "tools/pv071_metadata_ci.py",
+      "bytes": 86453,
+      "sha256": "746aa40ddbbb47b485f83f0c3b8268a7db73e4c136a8613af99c46869d07f482"
+    },
+    "experiments/pv071_metadata_071.py": {
+      "path": "experiments/pv071_metadata_071.py",
+      "bytes": 94676,
+      "sha256": "6feb9798bbe46ed6e809f994dc1a15f10291ca27f73a57bd2612ae9c092b0c16"
+    }
+  },
+  "frozen": {
+    "test": {
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "bytes": 55515,
+      "sha256": "38ea27b7889b9c3f227d4a70785b72198ab8d0aedd4d6d40f3240df2e1dce5b3"
+    },
+    "profile": {
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "bytes": 26972,
+      "sha256": "e699ff5b93700af4c443e37ce250f2c37b1b555bd1470a3017787ecdfd2584fa"
+    },
+    "inert_workflow_template": {
+      "path": "configs/mechanical-r2/pv071-metadata-workflow.yml",
+      "bytes": 3305,
+      "sha256": "62703468305805dd8b1c050186aa06ad9d5bb15932e7e3b26515c8f4f0482923"
+    }
+  },
+  "review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/implementation-review.json",
+  "actual_testfirst": {
+    "run": 48033399053,
+    "job": 147363912030,
+    "source": "0878296bff86d81ff559e6ba0ee10b49d59a7cf0",
+    "tested_merge": "1ab65de69e82f475bcc1e2a29988e0694baeb996",
+    "tree": "87ee6d81701c1141fa55f27ffec85a9a32316594",
+    "combined_total": 195,
+    "pass": 166,
+    "explicit_skip": 19,
+    "missing_controller_fail": 10,
+    "error": 0,
+    "wrapper_pass": 7,
+    "no_resource_stop": true,
+    "later_build_audits_reached": false
+  },
+  "expected_ordinary": {
+    "total": 195,
+    "pass": 176,
+    "explicit_skip": 19,
+    "fail": 0,
+    "error": 0,
+    "observed": false
+  },
+  "native_metadata_executed": false,
+  "observer_or_target_qualified": false,
+  "engineering_credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  },
+  "fixture_amendment": {
+    "revision": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/stream-fixture-revision.json",
+    "current_test": {
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "bytes": 55515,
+      "sha256": "38ea27b7889b9c3f227d4a70785b72198ab8d0aedd4d6d40f3240df2e1dce5b3"
+    },
+    "current_profile": {
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "bytes": 26972,
+      "sha256": "e699ff5b93700af4c443e37ce250f2c37b1b555bd1470a3017787ecdfd2584fa"
+    },
+    "original_red_test_sha256": "6e714f41dcd3f4a4d0de3bbe09260bb5147605b42638d6e944eefcca4f2a6ba2",
+    "original_red_profile_sha256": "98c0b3cbdab3dfe10833f710908149d523ee7af18f32c06a91b22b630ee0f4bf",
+    "current_revision_executed": false
+  },
+  "unchanged": "All ten test identities/assertions, inert template, helper/legacy/constructor prefix/geometry/numerics/resource policies. Only positive fixture retained-provenance facts and its recipe/profile authentication pin amended; no new metadata profile launch."
+}
