@@ -1,0 +1,81 @@
+{
+  "plan_sha256": {
+    "md": "6720d3a29917fbe36d31b30f9313e7bde880df114114434b8a6da52b810c072b",
+    "json": "8c0c8f92c58337b10173c2875558a45563357ea1b18ab52ec6312394f1bff53c"
+  },
+  "conditional_model_registration": "PASS: bounded first fixture only",
+  "full_physical_acceptance": "HOLD",
+  "node_id": null,
+  "run": null,
+  "roi_mm": {
+    "min": [
+      126,
+      138,
+      201
+    ],
+    "max": [
+      160,
+      158,
+      211
+    ]
+  },
+  "source_lid": {
+    "stock_z": [
+      208,
+      210
+    ],
+    "selected_unions": [
+      8,
+      9
+    ],
+    "selected_cuts": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "nearby_cut_index": 14,
+    "nearby_cut_y_max": 137
+  },
+  "masks": {
+    "indices": [
+      1376,
+      1377,
+      1378,
+      1379,
+      1380,
+      1381
+    ],
+    "nominal_z": {
+      "thread": [
+        204.6,
+        207.0
+      ],
+      "nut_shoulder_lower": 206.999,
+      "head_seat_lower": 212.999
+    },
+    "seat_slab_height_mm": 0.002,
+    "scope": "Exact original owner pairs and world support frames, translated once."
+  },
+  "conditional_limits": {
+    "path_mm": [
+      0,
+      47
+    ],
+    "tip_exit_z_mm": 250,
+    "shaft_proxy_od_mm": 4,
+    "upper_drift_mm": 0.75,
+    "nonmating_screen_mm": 2.0,
+    "outside_contact_mm3": 1e-06
+  },
+  "freeze_before_execution": [
+    "exact per-arm source records and roster including ROI proof of omitted geometry",
+    "coupled actual poses, nominal cylindrical hardware and head/nut extrema",
+    "method and source pins for native set operations, swept envelope, immutable raw and guarded dispatch"
+  ],
+  "later_gates": [
+    "finished bore/seat/process capability and measured assembly drift",
+    "physical head/drive/handle/fastener and clamped strength",
+    "whole roof 14 mm slider and 120 mm lift in preserved scene"
+  ]
+}
