@@ -27,7 +27,7 @@ import time
 import urllib.request
 
 PROFILE = "configs/mechanical-r2/pv071-metadata-profile.json"
-PROFILE_SHA = "e699ff5b93700af4c443e37ce250f2c37b1b555bd1470a3017787ecdfd2584fa"
+PROFILE_SHA = "def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648"
 CONTROLLER = "tools/pv071_metadata_ci.py"
 READER = "experiments/pv071_metadata_071.py"
 WORKFLOW = ".github/workflows/mechanical-r2.yml"
@@ -1342,7 +1342,9 @@ def run_metadata_profile(root, out, env, *, invoke=None):
         phase = _metadata_phase(root, out, child_env, "metadata-install", command, invoke=invoke)
         phase_receipts.append(phase)
         if phase["status"] != "succeeded": return finish(phase["status"], phase["reason"], source_ref)
-        try: _runtime(root, out, _json(_read(out / "reports/runtime.json", 65536)))
+        try:
+            runtime_record = _json(_read(out / "reports/runtime.json", 65536))
+            _runtime(root, out, runtime_record)
         except (ValueError, KeyError, OSError): return finish("failed", "RUNTIME_INVALID", source_ref)
         # Complete install evidence stays in place even when this denies capture.
         baseline = _MetadataWriter(out, profile=profile)
@@ -1352,12 +1354,14 @@ def run_metadata_profile(root, out, env, *, invoke=None):
         if not forecast["admitted"]: return finish("denied", "CONTROL_BASELINE_LIMIT", source_ref)
         _store(out, profile, "reports/capture-admission.json", {"schema_version": 1, "baseline_bytes": baseline_bytes,
                "baseline_files": baseline_files, "forecast": forecast}, "capture-control")
+        installer = _load_pinned(root, INSTALLER, profile["fixed_inputs"][INSTALLER])
+        capture_env = installer.loader_environment(Path(runtime_record["runtime_identity"]["base_prefix"]), child_env)
         command = [str(out / "toolchain/venv/bin/python"), "-B", str(root / CONTROLLER), "capture", "--root", str(root), "--out", str(out)]
-        phase = _metadata_phase(root, out, child_env, "metadata-capture", command, invoke=invoke)
+        phase = _metadata_phase(root, out, capture_env, "metadata-capture", command, invoke=invoke)
         phase_receipts.append(phase)
         if phase["status"] != "succeeded": return finish(phase["status"], phase["reason"], source_ref)
         if not synthetic_transport:
-            _require_production_terminals(root, out, child_env, profile, phase_receipts)
+            _require_production_terminals(root, out, capture_env, profile, phase_receipts)
         _validate_capture_result(root, out, profile, source_ref, synthetic_transport=synthetic_transport)
         production_verified = not synthetic_transport
         return finish("diagnostics-recorded", None, source_ref)

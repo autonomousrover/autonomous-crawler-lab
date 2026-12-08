@@ -1,0 +1,18 @@
+# PV071 private capture loader environment fix
+
+SOURCE ONLY / INDEPENDENT REVIEW REQUIRED;2026-12-08. Original A01f9affce60c405e8e4a7a758214c654a35744ad/B7906dd4d935f1eef8a954635202985eb3534264e is permanent observe-only. Actual native metadata run48051590717/job147426394743 failed at private capture bootstrap(exit127); no reader/index/object/capture ran. Keep the complete prior failure evidence, not a retry of thatB.
+
+The retained install report proves privatePython3.11.15/all58pins and exact parser46710a50 were installed/validated; mapped_libpython is below the reported private base_prefix/lib. Both phases admitted, B0=66584 passed, no resource stop and reported cleanupPASS. The actual capture log says libpython3.11.so.1.0 cannot be opened. Source shows loader_environment was applied only inside install, while the parent reused its host child_env for the private capture launch. The effective capture environment was not logged; the causal diagnosis is supported by this actual bootstrap failure and exact source path, rather than an invented environment dump.
+
+Original controller746aa40d/test38ea27b7/profilee699ff5b are create-only preserved under `.tools/pv071-metadata-loader-env-before-fix/`. Regression assertions were written and snapshotted BEFORE the functional fix. The existing synthetic install transport now creates ONLY the expected empty private lib directory so the unchanged real pure loader helper can validate is_dir; it creates no binary/interpreter/package. Capture dispatch asserts full environment equality with pinned installer.loader_environment(validatedbaseprefix,installenv), including an existing hostLD search path, unchanged threadvalues/sharedstate/native-required/private-cache guards. All ten IDs and all previous assertions remain.
+
+Tests/profile froze first, followed by authentication-only controller rebind; the old failing functional path is preserved as controller-profile-only-before-functional.py. New regression has NOT run and no new unitRED is claimed. The ACTUAL nativeRED above is the bootstrap reproduction. Functional code now names and validates the retained runtime record, loads the exact already-pinned installer, obtains a capture-only loader_environment from that validated base_prefix, and passes it to fresh guarded capture and subsequent production receipt validation. Host/global environment is untouched. There is no system-runtime fallback, helper/geometry change or budget/admission/gate relaxation.
+
+Final source pins:
+- Controller86718B SHA168e103ce35343ed1b65babf706c20b2c8871da7d7608faaa68337f894c150d4
+- Test56803B SHAc492121b2e5c440d00aa7d0fd001487a87062774d794a55887cb3c34302dfa13
+- Profile26972B SHAdef99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648
+
+Profile changes only fixture_recipe; controller PROFILE_SHA changes exactly once to match. Reader owner separately rebinds only its profile literal, with exact inverse proof. JSON retains narrow diffs/inverses back to original controller746a/test38ea/profilee699 and the intermediate pre-functional snapshot. Existing template/legacy/helper/policies/runtime versions and original engineering gates remain unchanged.
+
+Only source/AST/hash/JSON checks ran; no tests, subject/native imports, network, installation, jobs, delegation or publication. Local default admission remainsDENIED; no process/reservation/scratch/run handle was created. Next: independent source/regression/auth-pin review, then root's guarded ordinary CI; only after actualGREEN may root prepare a NEWA/NEWB metadata profile. OldB must never be retried. No native or engineering success is claimed.

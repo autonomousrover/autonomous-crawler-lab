@@ -194,7 +194,9 @@ class MetadataCIContractTests(unittest.TestCase):
     def orchestration_fixture(self, *, wrong_runtime=False, over_baseline=False):
         """A synthetic child-process transport; no real interpreter/native execution."""
         guarded, calls = self.phase_fixture()
+        install_env = None
         def invoke(argv, *, cwd, env):
+            nonlocal install_env
             argv = list(map(str, argv))
             if argv[3] == "run":
                 job_id = argv[argv.index("--job-id") + 1]
@@ -202,7 +204,11 @@ class MetadataCIContractTests(unittest.TestCase):
                 source_path = reports / "source.json"
                 self.assertTrue(source_path.is_file(), "public source gate must persist its receipt before installation")
                 if job_id.endswith("-metadata-install"):
+                    install_env = dict(env)
                     record = self.runtime_record()
+                    # Only an empty lib directory for the real pure loader helper;
+                    # no fake interpreter/binary, installation or native import.
+                    (Path(record["runtime_identity"]["base_prefix"]) / "lib").mkdir(parents=True, exist_ok=True)
                     if wrong_runtime:
                         record["pins"]["build123d"] = "0.12.0"
                     (reports / "runtime.json").write_bytes(canonical(record))
@@ -212,6 +218,14 @@ class MetadataCIContractTests(unittest.TestCase):
                     self.assertTrue(job_id.endswith("-metadata-capture"))
                     self.assertFalse(wrong_runtime or over_baseline, "invalid install state must prevent capture")
                     self.assertTrue((reports / "runtime.json").is_file())
+                    runtime = json.loads((reports / "runtime.json").read_bytes())
+                    installer = load_subject("tools/dispatch-mechanical-r2/install_native_python.py", "pv071_metadata_loader_regression_installer")
+                    expected_env = installer.loader_environment(Path(runtime["runtime_identity"]["base_prefix"]), install_env)
+                    self.assertEqual(env, expected_env, "private capture must receive the validated pinned loader environment")
+                    self.assertEqual(env["XDG_STATE_HOME"], install_env["XDG_STATE_HOME"])
+                    self.assertTrue(all(env[name] == "1" for name in self.profile["runtime"]["threads"]))
+                    self.assertEqual(env["PV071_REQUIRE_NATIVE"], "1")
+                    self.assertNotIn("RUNNER_TOOL_CACHE", env)
                     packet = self.packet(source_receipt=source_path.read_bytes())
                     self.assertEqual(packet["objects"][packet["source_ref"]["path"]]["raw"], source_path.read_bytes())
                     validated = self.reader._validate_metadata_packet(packet, self.profile)
@@ -482,7 +496,8 @@ class MetadataCIContractTests(unittest.TestCase):
         for offset, mode in enumerate(("accepted", "wrong-runtime", "over-baseline"), start=100):
             with self.subTest(public_path=mode):
                 self.out = self.work / ("public-" + mode)
-                env = {**self.env, "GITHUB_RUN_ID": str(RUN_ID + offset)}
+                env = {**self.env, "GITHUB_RUN_ID": str(RUN_ID + offset),
+                       "LD_LIBRARY_PATH": str(self.work / "existing-host-library-search")}
                 context, producer_files = self.source_context(run_id=RUN_ID + offset, job_id=JOB_ID + offset)
                 invoke, public_calls = self.orchestration_fixture(wrong_runtime=mode == "wrong-runtime",
                                                                 over_baseline=mode == "over-baseline")
