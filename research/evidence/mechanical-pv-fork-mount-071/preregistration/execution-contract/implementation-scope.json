@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "Nine native methods succeeded; one driver COMMON rejected at diagnostic gate. Diagnostic-only source revision reviewed; new execution pending.",
-  "base_source": "0f81bff217dfdda68fb07e9929941a3ddc8d033f",
-  "base_tree": "a3eef4d2b8d1da476f0656668c633f2998ba8d32",
+  "state": "Reviewed direct-driver source correction; guarded ordinary/native verification pending",
+  "base_source": "4ac0ffc8358188e6e7c160485ff53924c194b5e4",
+  "base_tree": "0055b12e0af5bd797d9ca42ead7972c17743fb3b",
   "source_sha256": {
-    "tools/pv071_native_ci.py": "66a8f65cea77b754c1400d971e1f864331c9b0bd65f345b203c938a5ba5c5f86",
+    "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
-    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "9f9d5d0a288e67cfcb67a84a4ad8c4ad79fe833730dd5d2c7868567d57ebe9d8",
-    "tests/test_mechanical_r2_pv_fork_ci_071.py": "3e83ab47ffc313576532d8368a6744c93db7a225130551da5c638044c75f5459",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "tests/test_mechanical_r2_pv_fork_ci_071.py": "3abcdc92ba528e4fe48d0fbf2280ad13f287ae9c6f0b0ffe9f4e848ff879e898",
     "tests/test_mechanical_r2_pv_fork_native_071.py": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
   },
   "pure_original_prefix": {
@@ -30,13 +30,13 @@
   "whole_vehicle_qualified": false,
   "scope_boundary": "Native helper CI and pure EvidenceStore/coverage only; C00-C09 observer/collector not implemented or executed. No canonical workflow override. Runtime closure exact reviewed schema; actual A/B refs are external launch receipts, never self-containing scope.",
   "pending": [
-    "Guarded full ordinary hosted software validation",
-    "Freeze immutable producer A; branch-only B qualification with all10native methods passing and zero skips",
-    "Native observer/retained C00-C09 collector source freeze and new one-shot research run",
-    "Original fit/manufacturing/production-review/loaded-platform/finalpublication gates"
+    "Guarded full ordinary hosted validation of this source",
+    "Distinct immutable A5/B5 all10native methods passing with zero skips",
+    "Source-bound native observer and retained C00-C09 collector/actual target study",
+    "Original fit/manufacturing/production-review/loaded-platform/final publication gates"
   ],
-  "assembled_at": "2026-12-08T04:27:25.464885+00:00",
-  "revision": 6,
+  "assembled_at": "2026-12-08T05:04:01.454201+00:00",
+  "revision": 7,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -137,5 +137,42 @@
     "bounds": "Two raw streams each at most65536bytes, combined base64 at most174768bytes; existing4MiBstdout policy unchanged",
     "tests": "Native ten assertions/cases/limits unchanged; only one expected helper digest changes in runner/CI fixture",
     "purpose": "Observe exact diagnostic, not bypass it or claim qualification"
+  },
+  "diagnostic_ordinary_green": {
+    "run": 47986747826,
+    "source": "4ac0ffc8358188e6e7c160485ff53924c194b5e4",
+    "pass": 160,
+    "skip": 8,
+    "new_pass": 26,
+    "receipt": "diagnostic-software-green.json"
+  },
+  "fourth_native_qualification": {
+    "run": 47987890025,
+    "producer_A": "4ac0ffc8358188e6e7c160485ff53924c194b5e4",
+    "execution_B": "03929034fc41cab0a9516ac2384cece38f88223e",
+    "success": 9,
+    "errored_methods": 1,
+    "skips": 0,
+    "assertion_failures": 0,
+    "receipt": "native-qualification-v4-failure.json",
+    "owned_report": {
+      "has_errors": false,
+      "has_warnings": true,
+      "kind": "COMMON",
+      "raw_errors_bytes": 0,
+      "raw_warnings_bytes": 36,
+      "warning": "BOPAlgo_AlertFaceBuilderUnusedEdges\n"
+    },
+    "reuse": "FORBIDDEN permanent observe-only"
+  },
+  "direct_driver_revision": {
+    "construction_id": "direct-shrinking-union-v1",
+    "source_only_review": "SPEC/QUALITY PASS",
+    "changed": "Nonzero-dy primary driver exact-set representation and strict3/4corner factoring",
+    "unchanged": "Native10fixture bytes, _driver/reference/axial route, public inputs/dimensions/thresholds/diagnostic rejection",
+    "provenance": "Genuine auxiliary witness and actual clip metadata; no primary COMMON represented as executed",
+    "analytic_volume": "Source proof only; frozen fixtures use independent native material equality",
+    "pin_revision": "native-pin-revision-v5.json",
+    "dynamic_qualification": false
   }
 }

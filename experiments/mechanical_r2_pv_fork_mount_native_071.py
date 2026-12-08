@@ -438,10 +438,35 @@ class _Kernel:
             vertices = [vertices[0], vertices[3], vertices[2], vertices[1]]
         # The declared YZ loop has positive signed area in +Y/+Z coordinates,
         # hence normal+X, for both signs of dy. No postconstruction reversal.
+        return self._yz_prism(spec, vertices, 4, "swept-rectangle")
+
+    def _yz_prism(self, spec, vertices, expected_corner_count, role):
+        x, y, z = spec["origin"]
+        radius = spec["radius"]
+        n = expected_corner_count
+        if (type(n) is not int or n not in (3, 4) or
+                role not in ("swept-rectangle", "driver-web") or
+                type(vertices) not in (list, tuple) or len(vertices) != n or
+                any(type(v) not in (list, tuple) or len(v) != 2 for v in vertices)):
+            raise NativeFailure("YZ prism requires its declared three or four corners")
+        vertices = [tuple(_q(value) for value in vertex) for vertex in vertices]
+        if len(set(vertices)) != n:
+            raise NativeFailure("YZ polygon lost a distinct exact corner")
+        area2 = sum(vertices[i][0] * vertices[(i + 1) % n][1] -
+                    vertices[(i + 1) % n][0] * vertices[i][1] for i in range(n))
+        if area2 <= 0:
+            raise NativeFailure("YZ polygon exact winding is not positive X")
         expected = [(_float(x - radius), _float(yy), _float(zz)) for yy, zz in vertices]
-        if len(set(expected)) != 4:
+        if len(set(expected)) != n:
             raise NativeFailure("YZ polygon native coordinates lost a distinct corner")
-        record = {"kind": "YZ-polygon", "expected_native_corners": expected, "steps": []}
+        native_area2 = sum(Fraction(expected[i][1]) * Fraction(expected[(i + 1) % n][2]) -
+                           Fraction(expected[(i + 1) % n][1]) * Fraction(expected[i][2])
+                           for i in range(n))
+        if native_area2 <= 0:
+            raise NativeFailure("YZ polygon native winding is not positive X")
+        record = {"kind": "YZ-polygon", "role": role, "expected_corner_count": n,
+                  "signed_area_exact": str(area2 / 2),
+                  "expected_native_corners": expected, "steps": []}
         self._observations.append(record)
 
         def point(vertex):
@@ -477,7 +502,7 @@ class _Kernel:
                                     "added_edge": seed_added, "wire_done": seed_done})
             if seeded != expected[0] or seed_added is not False or seed_done is not False:
                 raise NativeFailure("YZ polygon did not seed exactly its first corner")
-            for ordinal in range(1, 4):
+            for ordinal in range(1, n):
                 polygon.Add(self._b["gp_Pnt"](*expected[ordinal]))
                 added, done = polygon.Added(), polygon.IsDone()
                 if added is not True or done is not True:
@@ -492,8 +517,8 @@ class _Kernel:
             closing_added, done = polygon.Added(), polygon.IsDone()
             if closing_added is not True or done is not True:
                 raise NativeFailure("YZ polygon omitted its closing edge")
-            closing, _ = edge_proof(polygon.Edge(), (expected[3], expected[0]))
-            record["steps"].append({"ordinal": 4, "kind": "closing-edge", "added_edge": closing_added,
+            closing, _ = edge_proof(polygon.Edge(), (expected[n - 1], expected[0]))
+            record["steps"].append({"ordinal": n, "kind": "closing-edge", "added_edge": closing_added,
                                     "edge_corners": closing})
             # Close does not have to replace the builder's LastVertex with its
             # FirstVertex. Read the actual closing edge and wire instead.
@@ -522,10 +547,10 @@ class _Kernel:
                 for vertex in native_vertices:
                     if not any(vertex.IsSame(previous) for previous in unique_vertices):
                         unique_vertices.append(vertex)
-            expected_pairs = {frozenset((index, (index + 1) % 4)) for index in range(4)}
-            if len(unique_edges) != 4 or len(unique_vertices) != 4 or set(pairs) != expected_pairs:
-                raise NativeFailure("YZ wire does not contain exactly the four declared edges and corners")
-            adjacent = {index: set() for index in range(4)}
+            expected_pairs = {frozenset((index, (index + 1) % n)) for index in range(n)}
+            if len(unique_edges) != n or len(unique_vertices) != n or set(pairs) != expected_pairs:
+                raise NativeFailure("YZ wire does not contain exactly the declared edges and corners")
+            adjacent = {index: set() for index in range(n)}
             for pair in pairs:
                 first, second = tuple(pair)
                 adjacent[first].add(second)
@@ -536,12 +561,12 @@ class _Kernel:
                 if index not in reached:
                     reached.add(index)
                     pending.extend(adjacent[index] - reached)
-            if len(reached) != 4 or any(len(neighbors) != 2 for neighbors in adjacent.values()):
-                raise NativeFailure("YZ wire is not one connected four-corner cycle")
+            if len(reached) != n or any(len(neighbors) != 2 for neighbors in adjacent.values()):
+                raise NativeFailure("YZ wire is not one connected declared-corner cycle")
             raw = self._b["serialize_shape"](wire)
             if type(raw) is not bytes or not raw:
                 raise NativeFailure("YZ wire has no native BREP readout")
-            record.update(closed=True, edge_count=4, native_vertex_count=4, connected=True,
+            record.update(closed=True, edge_count=n, native_vertex_count=n, connected=True,
                           edge_pairs=[sorted(pair) for pair in pairs],
                           native_corners=[point(vertex) for vertex in unique_vertices],
                           wire_brep=raw, wire_sha256=hashlib.sha256(raw).hexdigest(),
@@ -596,6 +621,146 @@ class _Kernel:
                   "curved_prism": self._prism(curved, spec["delta"])}
         return {"shape": self._fuse(pieces), "pieces": pieces, "construction": "boundary-face"}
 
+    def _driver_clip_metadata(self, spec):
+        x, y, z = spec["origin"]
+        radius = spec["radius"]
+        dy = spec["delta"][1]
+        record = {"kind": "driver-clip-metadata", "top_plane_exact": "250",
+                  "purpose": "enclosure metadata only; not a primary COMMON operand",
+                  "primary_common_executed": False}
+        self._observations.append(record)
+        try:
+            clip_origin = (x - radius - 1, max(y, y + dy) + radius + 1, Fraction(250))
+            clip_builder = self._b["BRepPrimAPI_MakeBox"](
+                self._axis(clip_origin, down=True), _float(2 * radius + 2),
+                _float(abs(dy) + 2 * radius + 2), _float(250 - z + 1))
+            clip_box = clip_builder.Shape()
+            if not clip_builder.IsDone():
+                raise NativeFailure("Driver clipping box did not complete")
+            self._solid(clip_box)
+            corners = {tuple(float(value) for value in self._b["BRep_Tool"].Pnt_s(
+                self._b["TopoDS"].Vertex(node)).Coord()) for node in self._walk(clip_box)
+                if node.ShapeType().name == "TopAbs_VERTEX"}
+            if (len(corners) != 8 or not all(math.isfinite(value) for corner in corners for value in corner) or
+                    max(corner[2] for corner in corners) != 250):
+                raise NativeFailure("Driver clip metadata lacks its actual native top250 plane")
+            record["native_corners"] = sorted(corners)
+            record["state"], record["brep"] = self._snapshot(clip_box)
+            record["complete"] = True
+            return clip_box
+        except Exception as exc:
+            record["failure"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+
+    def _driver_direct(self, spec):
+        spec = _spec(spec)
+        x, y, z = spec["origin"]
+        radius, height = spec["radius"], spec["height"]
+        dy, dz = spec["delta"][1:]
+        if z + height != 250 or dz > height:
+            raise ValueError("Driver requires exact initial top250 and travel no farther than zero height")
+        if dy == 0:
+            raise ValueError("Direct driver requires nonzero signed-Y travel")
+        remaining = height - dz
+        record = {"kind": "driver-construction", "construction_id": "direct-shrinking-union-v1",
+                  "role": "primary", "primary_common_executed": False, "complete": False,
+                  "spec_exact": {"radius": str(radius), "height": str(height),
+                                 "origin": [str(value) for value in spec["origin"]],
+                                 "delta": [str(value) for value in spec["delta"]]},
+                  "top_plane_exact": "250", "closed_endpoint_policy": "closed sweep including final disk",
+                  "branch": "q=H" if remaining == 0 else "q<H",
+                  "omitted_pieces": {"end": "exact zero remaining height; bottom-prism cap supplies final disk"}
+                                    if remaining == 0 else {},
+                  "observation_start": len(self._observations)}
+        self._observations.append(record)
+
+        def capture(shape):
+            state, raw = self._snapshot(shape)
+            return {"state": state, "brep": raw}
+
+        def witness_capture(bundle):
+            return {"shape": capture(bundle["shape"]),
+                    "pieces": {name: capture(shape) for name, shape in bundle["pieces"].items()}}
+
+        try:
+            begin = len(self._observations)
+            unclipped = self.five_piece(spec)
+            witness_before = witness_capture(unclipped)
+            record["unclipped_witness"] = {
+                "construction": unclipped["construction"], "purpose": "genuine constant-height swept witness only",
+                "observation_range": [begin, len(self._observations)], "before": witness_before}
+            begin = len(self._observations)
+            clip_box = self._driver_clip_metadata(spec)
+            clip_before = capture(clip_box)
+            record["clip_box"] = {"purpose": "actual top250 enclosure metadata; no primary COMMON",
+                                  "observation_range": [begin, len(self._observations)], "before": clip_before}
+            end_tool = None
+            end_begin = len(self._observations)
+            if remaining > 0:
+                end = deepcopy(spec)
+                end["height"] = remaining
+                end["origin"] = [a + b for a, b in zip(spec["origin"], spec["delta"])]
+                end_tool = self._cylinder(end)
+                record["end_tool_before"] = capture(end_tool)
+            else:
+                record["end_tool_before"] = None
+            record["end_tool_observation_range"] = [end_begin, len(self._observations)]
+            pieces, piece_ranges, before = {}, {}, {}
+            record["piece_observation_ranges"] = piece_ranges
+            record["positive_pieces_before"] = before
+            begin = len(self._observations)
+            pieces["initial"] = self._cylinder(spec)
+            piece_ranges["initial"] = [begin, len(self._observations)]
+            before["initial"] = capture(pieces["initial"])
+            if end_tool is not None:
+                pieces["end"] = end_tool
+                piece_ranges["end"] = record["end_tool_observation_range"]
+                before["end"] = record["end_tool_before"]
+            begin = len(self._observations)
+            pieces["bottom_prism"] = self._prism(self._disk(spec["origin"], radius), spec["delta"])
+            piece_ranges["bottom_prism"] = [begin, len(self._observations)]
+            before["bottom_prism"] = capture(pieces["bottom_prism"])
+            vertices = [(y, z), (y, Fraction(250)), (y + dy, Fraction(250)), (y + dy, z + dz)]
+            n = 4
+            if remaining == 0:
+                if vertices[2] != vertices[3]:
+                    raise NativeFailure("Full-travel driver web lost its exact duplicate endpoint")
+                vertices = vertices[:3]  # Remove only the prescribed p3=p2 duplicate.
+                n = 3
+            if dy > 0:
+                vertices = [vertices[0], *vertices[:0:-1]]
+            begin = len(self._observations)
+            pieces["web"] = self._yz_prism(spec, vertices, n, "driver-web")
+            piece_ranges["web"] = [begin, len(self._observations)]
+            before["web"] = capture(pieces["web"])
+            record["web_corner_count"] = n
+            record["end_piece_reuses_returned_end_tool"] = end_tool is not None
+            record["fuse_operand_order"] = list(pieces)
+            begin = len(self._observations)
+            result = self._fuse(pieces)
+            record["direct_fuse_observation_range"] = [begin, len(self._observations)]
+            record["direct_result"] = capture(result)
+            after = {name: capture(shape) for name, shape in pieces.items()}
+            record["positive_pieces_after"] = after
+            witness_after = witness_capture(unclipped)
+            record["unclipped_witness"]["after"] = witness_after
+            clip_after = capture(clip_box)
+            record["clip_box"]["after"] = clip_after
+            end_after = capture(end_tool) if end_tool is not None else None
+            record["end_tool_after"] = end_after
+            if (before != after or witness_before != witness_after or clip_before != clip_after or
+                    record["end_tool_before"] != end_after):
+                raise NativeFailure("Direct driver changed a piece or returned witness operand")
+            record["operand_states_unchanged"] = True
+            record["observation_end"] = len(self._observations)
+            record["complete"] = True
+            return {"shape": result, "unclipped": unclipped, "clip_box": clip_box,
+                    "end_tool": end_tool, "zero_height_end": remaining == 0}
+        except Exception as exc:
+            record["observation_end"] = len(self._observations)
+            record["failure"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+
     def _driver(self, spec, builder):
         spec = _spec(spec)
         x, y, z = spec["origin"]
@@ -627,7 +792,10 @@ class _Kernel:
                 "end_tool": end_tool, "zero_height_end": remaining == 0}
 
     def driver_sweep(self, spec):
-        return self._driver(spec, self.five_piece)
+        spec = _spec(spec)
+        if spec["delta"][1] == 0:
+            return self._driver(spec, self.five_piece)
+        return self._driver_direct(spec)
 
     def driver_reference(self, spec):
         return self._driver(spec, self.boundary_reference)
