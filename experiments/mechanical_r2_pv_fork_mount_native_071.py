@@ -190,6 +190,7 @@ def load_native(path):
 def _bindings():
     # This function is reachable only after load_native's complete input/runtime
     # gate. These exact-version APIs were inspected, not executed during authoring.
+    from OCP.BRep import BRep_Tool
     from OCP.BOPAlgo import BOPAlgo_BOP, BOPAlgo_Operation
     from OCP.BRepBndLib import BRepBndLib
     from OCP.BRepBuilderAPI import (BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace,
@@ -199,7 +200,7 @@ def _bindings():
     from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakePrism
     from OCP.Bnd import Bnd_Box
     from OCP.GProp import GProp_GProps
-    from OCP.TopoDS import TopoDS_Iterator
+    from OCP.TopoDS import TopoDS, TopoDS_Iterator
     from OCP.collections import List_TopoDS_Shape
     from OCP.gp import gp_Ax2, gp_Ax3, gp_Circ, gp_Cylinder, gp_Dir, gp_Pln, gp_Pnt, gp_Vec
     from build123d.persistence import serialize_shape
@@ -431,18 +432,121 @@ class _Kernel:
             vertices = [vertices[0], vertices[3], vertices[2], vertices[1]]
         # The declared YZ loop has positive signed area in +Y/+Z coordinates,
         # hence normal+X, for both signs of dy. No postconstruction reversal.
+        expected = [(_float(x - radius), _float(yy), _float(zz)) for yy, zz in vertices]
+        if len(set(expected)) != 4:
+            raise NativeFailure("YZ polygon native coordinates lost a distinct corner")
+        record = {"kind": "YZ-polygon", "expected_native_corners": expected, "steps": []}
+        self._observations.append(record)
+
+        def point(vertex):
+            if vertex.IsNull() or vertex.ShapeType().name != "TopAbs_VERTEX":
+                raise NativeFailure("YZ polygon has a missing native vertex")
+            native = self._b["BRep_Tool"].Pnt_s(self._b["TopoDS"].Vertex_s(vertex))
+            coords = tuple(float(value) for value in native.Coord())
+            if not all(math.isfinite(value) for value in coords):
+                raise NativeFailure("YZ polygon has a nonfinite native corner")
+            return coords
+
+        def edge_proof(edge, endpoints):
+            if edge.IsNull() or edge.ShapeType().name != "TopAbs_EDGE":
+                raise NativeFailure("YZ polygon has a missing native edge")
+            if not self._b["BRepCheck_Analyzer"](edge).IsValid():
+                raise NativeFailure("YZ polygon has an invalid native edge")
+            unique = []
+            for child in self._walk(edge):
+                if child.ShapeType().name == "TopAbs_VERTEX" and not any(child.IsSame(v) for v in unique):
+                    unique.append(child)
+            coords = [point(vertex) for vertex in unique]
+            if len(unique) != 2 or set(coords) != set(endpoints):
+                raise NativeFailure("YZ polygon edge does not join its declared corners")
+            return coords, unique
+
         polygon = self._b["BRepBuilderAPI_MakePolygon"]()
-        for yy, zz in vertices:
-            polygon.Add(self._b["gp_Pnt"](_float(x - radius), _float(yy), _float(zz)))
-            if not polygon.Added():
-                raise NativeFailure("YZ polygon omitted a declared corner")
-        polygon.Close()
-        if not polygon.IsDone():
-            raise NativeFailure("YZ polygon construction did not complete")
+        try:
+            # The first Add seeds a vertex: no last edge or valid wire exists yet.
+            polygon.Add(self._b["gp_Pnt"](*expected[0]))
+            seeded = point(polygon.FirstVertex())
+            seed_added, seed_done = polygon.Added(), polygon.IsDone()
+            record["steps"].append({"ordinal": 0, "kind": "seed", "corner": seeded,
+                                    "added_edge": seed_added, "wire_done": seed_done})
+            if seeded != expected[0] or seed_added is not False or seed_done is not False:
+                raise NativeFailure("YZ polygon did not seed exactly its first corner")
+            for ordinal in range(1, 4):
+                polygon.Add(self._b["gp_Pnt"](*expected[ordinal]))
+                added, done = polygon.Added(), polygon.IsDone()
+                if added is not True or done is not True:
+                    raise NativeFailure("YZ polygon omitted a subsequent declared edge")
+                corner = point(polygon.LastVertex())  # Only before Close.
+                coords, _ = edge_proof(polygon.Edge(), (expected[ordinal - 1], expected[ordinal]))
+                record["steps"].append({"ordinal": ordinal, "kind": "edge", "corner": corner,
+                                        "added_edge": added, "edge_corners": coords})
+                if corner != expected[ordinal]:
+                    raise NativeFailure("YZ polygon changed a declared corner")
+            polygon.Close()
+            closing_added, done = polygon.Added(), polygon.IsDone()
+            if closing_added is not True or done is not True:
+                raise NativeFailure("YZ polygon omitted its closing edge")
+            closing, _ = edge_proof(polygon.Edge(), (expected[3], expected[0]))
+            record["steps"].append({"ordinal": 4, "kind": "closing-edge", "added_edge": closing_added,
+                                    "edge_corners": closing})
+            # Close does not have to replace the builder's LastVertex with its
+            # FirstVertex. Read the actual closing edge and wire instead.
+            wire = polygon.Wire()
+            if (wire.IsNull() or wire.ShapeType().name != "TopAbs_WIRE" or wire.Closed() is not True or
+                    not self._b["BRepCheck_Analyzer"](wire).IsValid()):
+                raise NativeFailure("YZ polygon did not produce a valid closed wire")
+            edges = [child for child in self._walk(wire) if child.ShapeType().name == "TopAbs_EDGE"]
+            unique_edges, unique_vertices, pairs = [], [], []
+            indices = {coords: index for index, coords in enumerate(expected)}
+            for edge in edges:
+                if any(edge.IsSame(previous) for previous in unique_edges):
+                    raise NativeFailure("YZ polygon repeats an edge")
+                unique_edges.append(edge)
+                native_vertices = []
+                for child in self._walk(edge):
+                    if child.ShapeType().name == "TopAbs_VERTEX" and not any(child.IsSame(v) for v in native_vertices):
+                        native_vertices.append(child)
+                coords = [point(vertex) for vertex in native_vertices]
+                if len(coords) != 2 or any(corner not in indices for corner in coords):
+                    raise NativeFailure("YZ wire contains an unexpected edge or corner")
+                pair = frozenset(indices[corner] for corner in coords)
+                if len(pair) != 2:
+                    raise NativeFailure("YZ wire has a self-loop edge")
+                pairs.append(pair)
+                for vertex in native_vertices:
+                    if not any(vertex.IsSame(previous) for previous in unique_vertices):
+                        unique_vertices.append(vertex)
+            expected_pairs = {frozenset((index, (index + 1) % 4)) for index in range(4)}
+            if len(unique_edges) != 4 or len(unique_vertices) != 4 or set(pairs) != expected_pairs:
+                raise NativeFailure("YZ wire does not contain exactly the four declared edges and corners")
+            adjacent = {index: set() for index in range(4)}
+            for pair in pairs:
+                first, second = tuple(pair)
+                adjacent[first].add(second)
+                adjacent[second].add(first)
+            reached, pending = set(), [0]
+            while pending:
+                index = pending.pop()
+                if index not in reached:
+                    reached.add(index)
+                    pending.extend(adjacent[index] - reached)
+            if len(reached) != 4 or any(len(neighbors) != 2 for neighbors in adjacent.values()):
+                raise NativeFailure("YZ wire is not one connected four-corner cycle")
+            raw = self._b["serialize_shape"](wire)
+            if type(raw) is not bytes or not raw:
+                raise NativeFailure("YZ wire has no native BREP readout")
+            record.update(closed=True, edge_count=4, native_vertex_count=4, connected=True,
+                          edge_pairs=[sorted(pair) for pair in pairs],
+                          native_corners=[point(vertex) for vertex in unique_vertices],
+                          wire_brep=raw, wire_sha256=hashlib.sha256(raw).hexdigest(),
+                          wire_topology=self._topology(wire))
+        except Exception as exc:
+            record["failure"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
         plane = self._b["gp_Pln"](self._b["gp_Ax3"](
             self._b["gp_Pnt"](_float(x - radius), _float(y), _float(z)),
             self._b["gp_Dir"](1, 0, 0), self._b["gp_Dir"](0, 1, 0)))
-        face = self._face(self._b["BRepBuilderAPI_MakeFace"](plane, polygon.Wire(), True))
+        face = self._face(self._b["BRepBuilderAPI_MakeFace"](plane, wire, True))
         return self._prism(face, (2 * radius, Fraction(0), Fraction(0)))
 
     def five_piece(self, spec):

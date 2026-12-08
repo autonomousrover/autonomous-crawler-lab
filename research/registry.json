@@ -60741,25 +60741,48 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-08T00:25:03.915929+00:00",
-      "updated_at": "2026-12-08T03:20:36.011342+00:00",
+      "updated_at": "2026-12-08T03:47:59.059403+00:00",
       "question": "Can relocated paired PV fork/lid mounts remove the rigid fastener clash while preserving upper material and both specified continuous bolt service paths?",
-      "outcome": "Second hosted infrastructure execution47977118537 passed159combinedmethods with8skips and1assertionfailure/0errors. All8CI and17evidence methods passed; the remaining fsync observer could not pread write-only descriptors. Original failure preserved. Readable exclusive/append descriptors plus exact bounded same-FD readback passed independent review; guarded revalidation pending. No nativegeometry or targetfit qualification.",
-      "next_steps": "Verify full ordinary guarded software checks after reviewed readback fix. Only fullGREEN permits immutable A-to-B zero-skip native method qualification; C00-C09 observer/collector and originalproduct gates remain open.",
+      "outcome": "Ordinary software validation 47978088062 passed all 26 new infrastructure checks and the full audit/build. First pinned native method run 47979026169 started all ten methods with zero skips: seven succeeded; three errored at the polygon seed/edge status guard. Full evidence is preserved. The corrected four-corner wire validation and digest-only CI revision passed source review; fresh verification remains pending. C00-C09 and vehicle fit are unqualified.",
+      "next_steps": "Verify corrected source in guarded ordinary CI, then freeze a new immutable producer A and create a new one-time native qualification B. Require ten method passes with zero skips. Never reuse the executed first branch. Native observer/collector, C00-C09 and original product gates remain later.",
       "notebook": "research/notebooks/mechanical-pv-fork-mount-071.md",
-      "metadata_notes": "Work package4 remains open. Baseline47971103453 is software precondition evidence only. Original ordinary native-helper softwareGREEN47964937575 had six native geometry skips. Existing PCB models, one3500mAh standard2S battery, all failed evidence and minimum-nut engagement rejection are preserved.",
+      "metadata_notes": "Work package 4 remains open. Existing PCB models, one 3500 mAh standard 2S battery, all prior failed evidence and the minimum-nut engagement rejection remain preserved. Software/CI results are separate from fit, manufacturing and vehicle acceptance. The native ten tests are unchanged; the eight CI tests changed only their expected helper digest.",
       "software": [
         {
-          "name": "Python native target",
-          "version": null,
-          "unknown_reason": "No 071 execution yet; intended3.11.15",
-          "role": "planned native runtime",
-          "evidence": "Protocol target only; actual runtime and full58pins must be recorded after execution."
+          "name": "Python (native method CI)",
+          "version": "3.11.15",
+          "role": "actual pinned native helper checks; first run failed",
+          "evidence": "Run47979026169 source/runtime/child reports in the original provider archive. C00-C09 target study remains unexecuted."
         },
         {
           "name": "Python (pure software validation)",
           "version": "3.12.3",
           "role": "hosted software validation",
           "evidence": "Run47957295152 original provider archive and receipt in native-method/pure-software-full-green files; distinct from unexecuted3.11.15 native target."
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "actual native kernel package",
+          "evidence": "Verified source/runtime/dispatcher reports for run47979026169; target fit not qualified."
+        },
+        {
+          "name": "cadquery-ocp-proxy",
+          "version": "8.0.1.1.0",
+          "role": "pinned native kernel proxy",
+          "evidence": "Verified source/runtime/dispatcher reports for run47979026169; target fit not qualified."
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "installed environment pin; no claim of import by this OCP-only helper",
+          "evidence": "Verified source/runtime/dispatcher reports for run47979026169; target fit not qualified."
+        },
+        {
+          "name": "Research Workflow dispatcher",
+          "version": "0.8.0",
+          "role": "guarded hosted install and native-test phases",
+          "evidence": "Verified source/runtime/dispatcher reports for run47979026169; target fit not qualified."
         }
       ],
       "parts": [
@@ -60781,6 +60804,11 @@
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
           "commit": "9b43244e47c9a54e21bfa90ebb64a8c6ceba9e56",
           "path": "research/registry.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
+          "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py"
         }
       ],
       "artifacts": [
@@ -61026,7 +61054,7 @@
         },
         {
           "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
-          "sha256": "b9801805b9f4afb960518c53733dd4e18517aeb5124ce351077f4b848427a8ce",
+          "sha256": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
           "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
         },
         {
@@ -61151,7 +61179,7 @@
         },
         {
           "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
-          "sha256": "f7a90d1e3c67d0dcbf81191c1aee7c17dbaf27810c6a565fb199453620b60745",
+          "sha256": "51d5cfa2d92ba57716d2898cc8347fa886eab390a43b6492cb064d944cc28fe8",
           "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
         },
         {
@@ -61196,7 +61224,7 @@
         },
         {
           "path": "tools/pv071_native_ci.py",
-          "sha256": "e32257abd12abfef7df916f3365523f2e603a6f45e29aa94d0a5b11be4b6985d",
+          "sha256": "ff7ffdc9112acf1a3cca0df7ca7dfb35fe81b16bec01948a34ee80e0eb32372b",
           "description": "Guarded native-CI runner source, branch-only template or independent source review. No actual native qualification or C00-C09 fit credit."
         },
         {
@@ -61266,7 +61294,7 @@
         },
         {
           "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/implementation-scope.json",
-          "sha256": "7ffc000b41afdfc7f06be60ddc284b191d3f3d730f3f54a5fa88cb70781b3b47",
+          "sha256": "ad39bedbca172e65d918376bfddd39a0513387b11bcabf4708c30f61c05d111e",
           "description": "Reviewed execution infrastructure source/coverage/retention implementation; no hostedGREEN/native/fit credit yet."
         },
         {
@@ -61308,6 +61336,96 @@
           "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/second-implementation-failure.json",
           "sha256": "dd814c7c3caa4c2062d85e6ed97168b4e8e7a9cc4d487cc13d6b3c395de72ec9",
           "description": "Preserved actual hosted assertion failure or independently reviewed bounded same-FD readback fix; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/polygon-source-check.json",
+          "sha256": "537b2dcf70b48a0996b43c9caa9d76aa7224fc498b51c7db2e8a1cff098e20ae",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-diagnosis.md",
+          "sha256": "d7c9b4050d7690fc64a8b2ea8a88547fb76926957bec3233cb4d724a9548b218",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-diagnosis.json",
+          "sha256": "d95ef9d9af2fb18bbcfe9070732d556396b6edf41354d7636d5f0819a7f86def",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-polygon-fix.md",
+          "sha256": "e66b46cbcf3b5483930b6d4e2cb8b21ff9d7923ed2adf15999566092c28f4e6a",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-polygon-fix.json",
+          "sha256": "4885261ebe36d3c1e34d64d3750ab5334df72990fa797d0cefff4f24cda2c6d4",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-polygon-fix-review.md",
+          "sha256": "516d35d6829a2566a7135197da0e0eb0a94d3b4e5e97f45c8a7f7b3052f2a154",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-polygon-fix-review.json",
+          "sha256": "8fb3477c5baeb0406de0a9bcab043701abd65fc2545bb963bc1bd0f13a094053",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-pin-revision.json",
+          "sha256": "130b0125aa908effc007bbf8481b1f2fd1b861d2ed5b1cc6d7d17bace276f46a",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-launch-profile.json",
+          "sha256": "656427670c10e029fa915576d49ec8c8d47ce061e68c5e2df716909a5558c86b",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-launch-review.md",
+          "sha256": "4d5818cee0c2870c9ce77ce60ed84f07640d3c1632b7fdbf061ee590dc4e51ac",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-launch-review.json",
+          "sha256": "73d9987250fb4cc534e4d378fbe80e6ccca10dfd9e446a2223040867d6d0eef2",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-launch-intent.json",
+          "sha256": "d4b1c98bb7dc57585c5e359739c585d27406803e16c2dc81085df6c78922c9f5",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-observed.json",
+          "sha256": "625d51074e6f2edb4015b22822b8a4894d712556ed2b0d3cf1e2db1a8912a0f4",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-published.json",
+          "sha256": "d9300122cdb8885b6bbbec0e8d796b0e16ace865263054e8d6cc194b65d50f59",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/infrastructure-software-green-provider.zip",
+          "sha256": "9c36a7d5674052e473612c6dd560696aa3b5605b682b7209f0ef900e346b6380",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/infrastructure-software-green.json",
+          "sha256": "37e9eb0b46d2e6a45af9aec074d0316e4c7d2192e169f039b6f146a2c69096e7",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-first-failure-provider.zip",
+          "sha256": "a966d719d8b73c587b4146f348e78d1644d973c65aa18e53695a2baf5933551d",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-first-failure.json",
+          "sha256": "a5c69a82923843293f67ef4fd976e54806f9ad6ad8ed792178af03ed74a789a5",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
         }
       ],
       "links": [
@@ -61338,6 +61456,14 @@
         {
           "label": "Second actual infrastructure execution; fsync observer assertion preserved",
           "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47977118537"
+        },
+        {
+          "label": "Full ordinary infrastructure software validation",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47978088062"
+        },
+        {
+          "label": "First actual pinned native qualification; failed and preserved",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47979026169"
         }
       ],
       "visuals": []

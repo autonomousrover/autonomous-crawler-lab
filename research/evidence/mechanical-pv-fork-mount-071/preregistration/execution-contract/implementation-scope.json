@@ -1,12 +1,14 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "Reviewed bounded same-descriptor readback correction after preserved fsync-observer assertion; ordinary revalidation pending",
-  "base_source": "a765555d9af3b732b112f4978e91f4627bb96ab3",
-  "base_tree": "d904c715c0b98b70deb48f5821e46dec4c5c27b1",
+  "state": "First pinned native method execution preserved as failed; corrected polygon helper and versioned authenticity pins reviewed, new verification pending",
+  "base_source": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
+  "base_tree": "27574af96523563f1788158223698f1a20594e45",
   "source_sha256": {
-    "tools/pv071_native_ci.py": "e32257abd12abfef7df916f3365523f2e603a6f45e29aa94d0a5b11be4b6985d",
-    "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d"
+    "tools/pv071_native_ci.py": "ff7ffdc9112acf1a3cca0df7ca7dfb35fe81b16bec01948a34ee80e0eb32372b",
+    "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
+    "tests/test_mechanical_r2_pv_fork_ci_071.py": "51d5cfa2d92ba57716d2898cc8347fa886eab390a43b6492cb064d944cc28fe8"
   },
   "pure_original_prefix": {
     "bytes": 21121,
@@ -32,8 +34,8 @@
     "Native observer/retained C00-C09 collector source freeze and new one-shot research run",
     "Original fit/manufacturing/production-review/loaded-platform/finalpublication gates"
   ],
-  "assembled_at": "2026-12-08T03:20:36.011342+00:00",
-  "revision": 3,
+  "assembled_at": "2026-12-08T03:47:59.059403+00:00",
+  "revision": 4,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -55,5 +57,30 @@
     "fix": "Exclusive readable creation/append with bounded exact same-FD readback after flush before existing fsync",
     "independent_source_review": "SPEC/QUALITYPASS",
     "new_hosted_execution": "pending"
+  },
+  "ordinary_full_green": {
+    "run": 47978088062,
+    "source": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
+    "pass": 160,
+    "skip": 8,
+    "new_checks_pass": 26,
+    "archive": "infrastructure-software-green-provider.zip"
+  },
+  "first_native_qualification": {
+    "run": 47979026169,
+    "producer_A": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
+    "execution_B": "21894565399187bfc46122c0f6973706078756a5",
+    "success": 7,
+    "errored_methods": 3,
+    "error_records": 10,
+    "skips": 0,
+    "receipt": "native-qualification-first-failure.json",
+    "controller": "EXECUTED; permanent observe-only"
+  },
+  "corrective_revision": {
+    "helper": "Seed, real edges and exact four-corner closed-wire validation; same geometry",
+    "authenticity": "One helper digest literal changed in runner and CI fixture; all assertions/control flow unchanged; old source retained at A7423207",
+    "native_ten_tests_sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+    "review": "SPEC/QUALITY PASS for source, not dynamic qualification"
   }
 }

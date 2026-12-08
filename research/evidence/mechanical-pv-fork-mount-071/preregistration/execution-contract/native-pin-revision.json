@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "revision": 2,
+  "state": "Versioned authenticity pins for reviewed polygon correction; current software/native verification pending",
+  "observed_at": "2026-12-08T03:45:10.659925+00:00",
+  "prior_contract": {
+    "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract.json",
+    "sha256": "91e51762518f9c9e82a637abe5b4b6ea57ff5ad4bb5028acea4ca24510bfc227"
+  },
+  "native_helper": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "old_sha256": "b9801805b9f4afb960518c53733dd4e18517aeb5124ce351077f4b848427a8ce",
+    "new_sha256": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
+    "scope": "Seed/edge semantics and exact four-corner closed-wire validation; no input geometry/material threshold/healing change"
+  },
+  "authenticity_only_edits": {
+    "tools/pv071_native_ci.py": {
+      "old_sha256": "e32257abd12abfef7df916f3365523f2e603a6f45e29aa94d0a5b11be4b6985d",
+      "new_sha256": "ff7ffdc9112acf1a3cca0df7ca7dfb35fe81b16bec01948a34ee80e0eb32372b",
+      "bytes": 41032,
+      "delta": "one expected helper digest literal only; exact reverse replacement restores original bytes"
+    },
+    "tests/test_mechanical_r2_pv_fork_ci_071.py": {
+      "old_sha256": "f7a90d1e3c67d0dcbf81191c1aee7c17dbaf27810c6a565fb199453620b60745",
+      "new_sha256": "51d5cfa2d92ba57716d2898cc8347fa886eab390a43b6492cb064d944cc28fe8",
+      "bytes": 21958,
+      "delta": "one expected helper digest literal only; exact reverse replacement restores original bytes"
+    }
+  },
+  "native_test": {
+    "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+    "sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+    "methods": 10,
+    "unchanged": true
+  },
+  "ci_behavior_tests": {
+    "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+    "methods": 8,
+    "assertions_and_control_flow_unchanged": true,
+    "proof": "Exact byte reversal of only the one helper-digest literal restores frozen prior test file"
+  },
+  "fixed_input_sha256": {
+    "experiments/mechanical_r2_cad.py": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d",
+    "experiments/mechanical_r2_boolean.py": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b",
+    "configs/mechanical-r2/cad-requirements-lock.txt": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
+    "tests/test_mechanical_r2_pv_fork_native_071.py": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+    "tools/dispatch-mechanical-r2/install_native_python.py": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+    "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a"
+  },
+  "dynamic_producer_inputs": {
+    "tools/pv071_native_ci.py": "ff7ffdc9112acf1a3cca0df7ca7dfb35fe81b16bec01948a34ee80e0eb32372b",
+    "configs/mechanical-r2/pv071-native-ci-closure.json": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+  },
+  "workflow_sha256": "c57c7ee82b289527366b267385b55d695ba92d067618239a9faf465e049fb317",
+  "resource_policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "source_profile": "Unchanged immutableproducerA \u2192 soleworkflowB, firstcreatedPUSH/attempt1; newA mayfreeze onlyafterfullordinaryGREEN. ActualA/B refs recorded externally, no selfhashcycle.",
+  "preserved_prior_source": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
+  "preserved_native_failure": {
+    "run": 47979026169,
+    "execution_B": "21894565399187bfc46122c0f6973706078756a5",
+    "success": 7,
+    "errored_methods": 3,
+    "error_records": 10,
+    "skips": 0,
+    "reuse": "FORBIDDEN permanentlyobserve-only"
+  },
+  "ordinary_prior_green": 47978088062,
+  "expected_native_methods": [
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_axial_and_zero_travel_reduce_to_independent_positive_cylinders",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_fixed_plane_clip_matches_independent_reference_and_end_state",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_rejects_wrong_initial_plane_and_travel_beyond_ending",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_independent_boundary_parts_have_expected_volume_and_disjoint_interiors",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_known_closure_validates_fixed_sources_without_loading_native",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_missing_unknown_and_partial_closure_fail_before_native_loading",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_segment_preserves_exact_signed_inputs_and_zero_motion",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_segment_rejects_invalid_or_out_of_domain_motion"
+  ],
+  "native_qualified": false,
+  "whole_hardware_qualified": false,
+  "whole_vehicle_qualified": false,
+  "remaining": [
+    "Independent corrected-helper and literal-pin source review",
+    "Full guarded ordinary software validation",
+    "New immutable A/B ten-method native qualification with zero skips",
+    "Source-bound native observer/collector and C00-C09 study",
+    "Original fit/manufacturing/production/loaded-platform/publication gates"
+  ]
+}
