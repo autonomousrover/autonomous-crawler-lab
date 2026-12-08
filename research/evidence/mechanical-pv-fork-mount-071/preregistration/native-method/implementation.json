@@ -1,0 +1,155 @@
+{
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "Native helper source candidate after actual hostedinitialRED; NOsoftwareGREEN/nativeexecution/qualification",
+  "observed_at": "2026-12-08T01:39:00.624609+00:00",
+  "base_local": "36fbc7ef263c9544c0f198bdfed90bb2d505bbe9",
+  "base_canonical": "808f529cba8e5fcc1ea11d0c4286fdf9034c2f37",
+  "ownership": [
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    ".tools/pv071-native-implementation.md",
+    ".tools/pv071-native-implementation.json"
+  ],
+  "candidate": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "bytes": 25724,
+    "sha256": "b9801805b9f4afb960518c53733dd4e18517aeb5124ce351077f4b848427a8ce"
+  },
+  "verified_prior_red": {
+    "run": 47962157864,
+    "job": 147127006126,
+    "source": "25b57b39d97e9d8dff1bb0ad06267a8a4632f574",
+    "tested_merge": "c8874288b699c788e04871c1087a29f19984d5f4",
+    "counts": "7wrapperPASS;142combined=130priorPASS/2oldSKIP/10newmissinghelperFAIL/0ERROR",
+    "receipt_path": ".tools/pv071-native-test-red-terminal/root-verified-red.json",
+    "receipt_sha256": "6845ae69487cbe1295498ec1debe4d4875784585d7f9d67e0938f2d7ce8e2959"
+  },
+  "frozen_inputs": {
+    "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2.json": {
+      "bytes": 12635,
+      "sha256": "da9df6608fcc0d91d7611a4ab7c6f68ac7052dac9b4432a25228da2a43ae580e"
+    },
+    "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/scope.json": {
+      "bytes": 5413,
+      "sha256": "c9eb3c15607d38a4bb6bc75db6033a2186a6006cb67a0e4777347be5e7b4d2b6"
+    },
+    "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2-review.md": {
+      "bytes": 1394,
+      "sha256": "4a1c31da1ec94bf8681982d848e84ff8e37ab575bbee1c8f3f24775dadb5a18b"
+    },
+    "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-construction.md": {
+      "bytes": 5472,
+      "sha256": "1656134debc6f5a91af627c406790f7feef2d163b703949b4a3948e5d6c4b8ad"
+    },
+    "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-review.md": {
+      "bytes": 3090,
+      "sha256": "7e8500b8f6c095fec32a97dd8d236a8ca1e66e79c64459bed0416db5bffb8e27"
+    },
+    "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/boolean-binding-map.md": {
+      "bytes": 7799,
+      "sha256": "6c5c69beef0856c20ce68ba9ab5c48e3f9167507f8b153121d6f0ba3c017dee5"
+    },
+    "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/prism-api-map.md": {
+      "bytes": 7090,
+      "sha256": "359ee4c2b388ed94357ca5f28569b4f09f8d45cfb06e8d8b7cf4cf0dfe77312e"
+    }
+  },
+  "frozen_tests": {
+    "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+    "bytes": 25979,
+    "sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+    "unchanged": true
+  },
+  "frozen_pure_helper": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+    "sha256": "e4b24a8a9813cc6151982889b8245807784af1572db5581b24b11e43611d466d",
+    "unchanged": true
+  },
+  "api": [
+    "segment",
+    "validate_closure",
+    "load_native",
+    "kernel.five_piece",
+    "kernel.boundary_reference",
+    "kernel.driver_sweep",
+    "kernel.driver_reference"
+  ],
+  "authentication": {
+    "closure": "Exactcanonicalschema/boundedstrictJSON,unknown/duplicate/nonfinite/missingfieldsrejected; metadata isfixedlegacyprovenance notGitexecutionauth",
+    "fixed_sources": "cad/boolean/58packagelock hashes, repositoryboundedsymlink-freerelativepaths, <=1MiBreads; nolegacyimports",
+    "runtime": "ActualPython3.11.15/Linux/x86_64,58metadataexactversions,and5threadenvvalues checkedonlyload_native beforelazybindings",
+    "outer_gap": "Executioncommit,helperbytes,closurebytes/hash,admissionandrunhandlesmustbefrozenbyouterdispatcher; no selfhashcycle/jobauthorization provided"
+  },
+  "construction": {
+    "prism_copy": true,
+    "prism_canonize": false,
+    "choice": "CopyTrue protects sourceface; CanonizeFalse disables optionalsurfacecanonicalization. Noheal/unify/cleanup/retry/tolerancechange; sourcebefore/afterstatemustequal",
+    "five_piece": "Source/endcylinders, twoXYdiskprismsalong(0,dy,dz),YZparallelogramXprism; signedwindingchosenbeforeconstruction; onefreshwholeBOPFUSEofpieces",
+    "reference": "Independentgp_Cylinderforwardhalfface (0..pi positiveY,pi..2pi negativeY),topdiskprism,startcylinder; nofallback",
+    "axial_zero": "Independentlybuilt positivecylinders; no degenerateslab/prism",
+    "driver": "Finiteclipbox anchoredattopplanez250,localaxis-Z and+X; analyticXY/lowerZcoverwith1mmartificialmargin; actualCOMMON; nozeroheightendtool; no physicalclearancecreditfromclipboxfaces"
+  },
+  "whole_boolean": {
+    "factory": "BOPAlgo_BOP +collections.List_TopoDS_Shape,explicitCOMMON/CUT/FUSEenum,perinstanceNonDestructiveTrue/RunParallelFalse",
+    "completion": "PerformnormalNonereturn; SAMEwholeoperationOWNboolHasErrors/HasWarnings,Message_ReportandactualBytesIODumpErrors/Warnings; noIsDone/precheck/DSFiller/suppliedfiller/globalmode",
+    "failure": "Warnings/errors/unknownflags/reportexceptions/invalid/null/nonfinite/negativeoroperandmutationraise; neverzero-on-missing",
+    "diagnostics": "Private_boprecordcapturesactualflags,reporttypename/rawdumpbytes,before/afterrawBREP/stateandresult; <=64KiBdumpcheckAFTERcapture, notOSmemorylimit"
+  },
+  "private_seams": {
+    "_face": {
+      "line": 300,
+      "end_line": 311
+    },
+    "_cylinder": {
+      "line": 319,
+      "end_line": 325
+    },
+    "_disk": {
+      "line": 327,
+      "end_line": 340
+    },
+    "_prism": {
+      "line": 342,
+      "end_line": 365
+    },
+    "_bop": {
+      "line": 367,
+      "end_line": 419
+    },
+    "_rectangle": {
+      "line": 425,
+      "end_line": 446
+    },
+    "_driver": {
+      "line": 489,
+      "end_line": 517
+    },
+    "_snapshot": {
+      "line": 252,
+      "end_line": 291
+    }
+  },
+  "adapter_boundary": "Onlyordinaryprivatecreationmethods and private_observations list. No newpublicobserverAPI, recordingadapter, collector, CLI, runner, reservation, scheduling orartifactpromotion. Later separatelytestedadaptermustretainactualargs/results/OWNreports/rawBREPunderprotocolcaps.",
+  "observations": "Dimension-aware snapshots: solidsvolume/volumeinertia,facesarea/areainertia; rawSHA/bytecount/topologyorientationflagsplacement/tolerances/bounds/COM. Sourceobservationalmutationsfail. Privatein-memoryrecordsareNOTdurableevidence.",
+  "verification": {
+    "AST_parsed": true,
+    "exact_schema_matches_frozen_contract": true,
+    "top_imports_stdlib_only": true,
+    "native_imports_only_in": "_bindings, calledafterfullvalidatedload_native",
+    "frozen_tests_and_pure_helper_unchanged": true,
+    "module_imported": false,
+    "tests_executed": false,
+    "native_imports": false,
+    "network_installs_jobs": false,
+    "local_admission": "DENIED defaultshared; nooverrides",
+    "handle": null,
+    "cleanup": "No process/dependency/temporaryjob/scratchcreated"
+  },
+  "remaining_gates": [
+    "Independentsource review andguardedhostedsoftwaretests; expected4purePASS/6nativeSKIPnotnativequalification",
+    "Committedclosure/outerproducerhashfreeze andrequired-native modewithzero skips",
+    "Actual nativebindings,prismorientation/validity/material/roundtrip/observerpositivecontrols/dumpbridgeunobserved",
+    "Bounded durable rawoperator/operand/result/BREP/reportretention andruntimefeasibilityunder240seconds/8MiBremainunimplemented/unverified",
+    "WholeC00-C09coupon/fullscene/stack/manufacturing/service/vehiclegatesstillopen"
+  ],
+  "next": "Root independentreview,source-onlypublicationandguardedhostedsoftwarevalidation. Preserveactualfailureevidencebeforefixes. No localnativeexecution ornewresearchrunisstartedbythiscandidate."
+}

@@ -1,0 +1,94 @@
+{
+  "verified_at": "2026-12-08T01:27:24.653067+00:00",
+  "kind": "Hosted test-only initialRED; no native import or geometry",
+  "run_id": 47962157864,
+  "job_id": 147127006126,
+  "head_source": "25b57b39d97e9d8dff1bb0ad06267a8a4632f574",
+  "tested_merge": "c8874288b699c788e04871c1087a29f19984d5f4",
+  "tree": "ccc3b5c59198d759eb0ab13cf8e14e4644ef1582",
+  "artifact": {
+    "id": 16124676098,
+    "bytes": 14756,
+    "sha256": "3491ffa44d56bcd92f1398e829b312f351c29d9735ec4e266bf161ee330cc1b3",
+    "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/initial-red-provider.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "067568333f5991eaa7cb9f1e0902fd41409c76b0d338e9ecc63a42a023d2a990"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "8a3044a49301cda2e35398c94a5af022bb515cab6d939a49d658792539a7e8de"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "e2a89145c589249a8a364e7102a6e0c2efd14ea152f795c0059735489779ab99"
+    },
+    "hydrate-output.log": {
+      "bytes": 10334,
+      "sha256": "9361cfc9b3248cb28341aaf1fff62b2c94826bf67fcf6527abcba46bf2189a0e"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "1671366a2d9376e43b31a0ac31b169e2d17cd4616f639b80cdfcf8aebae7be23"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "b0728c19e83b6d81ed6fd07889dfa0269a4e57953234c2758fd37d52b278a6b2"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "b0728c19e83b6d81ed6fd07889dfa0269a4e57953234c2758fd37d52b278a6b2"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "6d76745a68f94e72ff951b656f3a0096e7c4dbffd9de93a7040a4d57ab6d59c0"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "da97a45af7fda4ffaeb241855f3e0f50d17e28e51db3b27eb54dc381bd800b9f"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "0bbfc9566ea637feba804d826810615da394d037b3568a1b8ff1a386fbc91f83"
+    },
+    "validate-output.log": {
+      "bytes": 40468,
+      "sha256": "b528e661d8e17f31840909a63e2748d35e9dc54a1dea4a5c084438f1d43db9e5"
+    },
+    "validate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "26d6b40ccf098bda9638e85edb7a07e412b33784276ddebf7bf97718cb0d167c"
+    }
+  },
+  "counts": {
+    "wrapper_pass": 7,
+    "combined_total": 142,
+    "prior_pass": 130,
+    "old_skip": 2,
+    "new_missing_helper_fail": 10,
+    "errors": 0
+  },
+  "failed_methods": [
+    "test_axial_and_zero_travel_reduce_to_independent_positive_cylinders",
+    "test_driver_fixed_plane_clip_matches_independent_reference_and_end_state",
+    "test_driver_rejects_wrong_initial_plane_and_travel_beyond_ending",
+    "test_independent_boundary_parts_have_expected_volume_and_disjoint_interiors",
+    "test_known_closure_validates_fixed_sources_without_loading_native",
+    "test_missing_unknown_and_partial_closure_fail_before_native_loading",
+    "test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material",
+    "test_segment_preserves_exact_signed_inputs_and_zero_motion",
+    "test_segment_rejects_invalid_or_out_of_domain_motion",
+    "test_signed_oblique_sweeps_cover_height_regimes_and_independent_material"
+  ],
+  "actual_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "dispatcher_sha256": {
+    "configs/dispatch/research-history-policy.json": "3f2bf619e9f5d15a329d93e813958444811609b2bce6855b914f3798da411244",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+  },
+  "limits": "Both sharedhost admissions ready; hydration succeeded; validationexit1 withoutresource stop. Later sourceaudit/sitebuild unreached. Cleanup not independentlyinventoried.",
+  "interpretation": "All ten new methods stopped before import at the explicit absent-file assertion. This is the intended software precondition, not observed native geometry failure.",
+  "next": "Implement reviewed nativehelper only underfrozen tests; softwareCI native skips cannot qualify nativegeometry. Future runtime/sourcefreeze/required-nativecontrols and guarded collector remain open."
+}

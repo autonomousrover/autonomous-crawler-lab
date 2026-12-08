@@ -1,0 +1,523 @@
+"""Authenticated, narrow native sweep constructors for PV coupon071.
+
+Importing this module is stdlib-only. Native loading requires the exact reviewed
+closure/runtime. This module launches no jobs and supplies no fit verdict,
+continuous-path acceptance, physical qualification or durable evidence collector.
+"""
+from copy import deepcopy
+from fractions import Fraction
+from importlib import metadata
+from io import BytesIO
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import platform
+import re
+
+_ROOT = Path(__file__).resolve().parents[1]
+_EPS_MM3 = 1e-6
+_CLOSURE_MAX = 16384
+_INPUT_MAX = 1048576
+_DIAGNOSTIC_MAX = 65536
+_PRISM_COPY = True
+_PRISM_CANONIZE = False
+_EXPECTED = {'schema_version': 1,
+ 'stage_id': 'mechanical-pv-fork-mount-071',
+ 'legacy_producer': {'repository': 'https://github.com/pwdel/autonomous-crawler-lab',
+                     'commit': 'ec3613b07d71b56f0af1f5e352ff44840919b4ca'},
+ 'legacy_sources': [{'path': 'experiments/mechanical_r2_cad.py',
+                     'sha256': '4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d'},
+                    {'path': 'experiments/mechanical_r2_boolean.py',
+                     'sha256': 'ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b'}],
+ 'runtime': {'python': '3.11.15',
+             'system': 'Linux',
+             'machine': 'x86_64',
+             'packages': {'build123d': '0.13.0',
+                          'cadquery-ocp-novtk': '8.0.1.1.0',
+                          'cadquery-ocp-proxy': '8.0.1.1.0'},
+             'lock': {'path': 'configs/mechanical-r2/cad-requirements-lock.txt',
+                      'sha256': '94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b'},
+             'threads': 1,
+             'thread_env': {'OMP_NUM_THREADS': '1',
+                            'OPENBLAS_NUM_THREADS': '1',
+                            'MKL_NUM_THREADS': '1',
+                            'NUMEXPR_NUM_THREADS': '1',
+                            'VECLIB_MAXIMUM_THREADS': '1'}},
+ 'native_policy': {'healing': False, 'run_parallel': False, 'material_threshold_mm3': 1e-06}}
+
+
+class NativeFailure(ValueError):
+    """An essential native observation failed; no fallback result is available."""
+
+
+def _q(value):
+    if type(value) is int or isinstance(value, Fraction):
+        return Fraction(value)
+    if type(value) is float and math.isfinite(value):
+        return Fraction(str(value))
+    raise ValueError("Expected a finite numeric input excluding bool")
+
+
+def _vector(value):
+    if type(value) not in (tuple, list) or len(value) != 3:
+        raise ValueError("Expected a three-coordinate vector")
+    return [_q(item) for item in value]
+
+
+def segment(radius, height, origin, delta):
+    """Validate only the reviewed stationary/positive-Z signed-Y segment family."""
+    radius, height = _q(radius), _q(height)
+    origin, delta = _vector(origin), _vector(delta)
+    if radius <= 0 or height <= 0:
+        raise ValueError("Cylinder radius and height must be positive")
+    if delta[0] != 0 or delta[2] < 0 or (delta[2] == 0 and delta[1] != 0):
+        raise ValueError("Only stationary or positive-Z signed-Y travel is supported")
+    return dict(radius=radius, height=height, origin=origin, delta=delta)
+
+
+def _spec(value):
+    if type(value) is not dict or set(value) != {"radius", "height", "origin", "delta"}:
+        raise ValueError("Unknown segment record")
+    return segment(value["radius"], value["height"], value["origin"], value["delta"])
+
+
+def _canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=True, allow_nan=False).encode("utf-8")
+
+
+def _closure_json(raw):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate closure key")
+            result[key] = value
+        return result
+
+    def invalid(value):
+        raise ValueError("Nonfinite closure constant: " + value)
+
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid)
+
+
+def _input(relative, expected_sha):
+    # Paths and hashes are fixed in this source, not supplied import selectors.
+    path = _ROOT
+    for item in Path(relative).parts:
+        if item in ("", ".", "..") or Path(relative).is_absolute():
+            raise ValueError("Closure input path is not repository-relative")
+        path = path / item
+        if path.is_symlink():
+            raise ValueError("Closure input contains a symlink")
+    if not path.is_file() or not 0 < path.stat().st_size <= _INPUT_MAX:
+        raise ValueError("Closure input missing or oversized: " + relative)
+    if not path.resolve().is_relative_to(_ROOT):
+        raise ValueError("Closure input escapes repository")
+    with path.open("rb") as stream:
+        raw = stream.read(_INPUT_MAX + 1)
+    if len(raw) > _INPUT_MAX:
+        raise ValueError("Closure input grew beyond its byte limit")
+    if hashlib.sha256(raw).hexdigest() != expected_sha:
+        raise ValueError("Closure input SHA-256 changed: " + relative)
+    return raw
+
+
+def _lock():
+    fixed = _EXPECTED["runtime"]["lock"]
+    raw = _input(fixed["path"], fixed["sha256"])
+    pins = {}
+    for line in raw.decode("utf-8").splitlines():
+        match = re.fullmatch(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+!-]+)", line)
+        if not match:
+            raise ValueError("Closure lock has an unrecognized requirement")
+        name = re.sub(r"[-_.]+", "-", match[1]).lower()
+        if name in pins:
+            raise ValueError("Closure lock has a duplicate package")
+        pins[name] = match[2]
+    if len(pins) != 58:
+        raise ValueError("Closure lock package roster changed")
+    return pins
+
+
+def validate_closure(path):
+    """Pure schema/fixed-content validation, without native imports or Git claims."""
+    try:
+        path = Path(path)
+        if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= _CLOSURE_MAX:
+            raise ValueError("Closure is missing, symlinked or oversized")
+        with path.open("rb") as stream:
+            raw = stream.read(_CLOSURE_MAX + 1)
+        if len(raw) > _CLOSURE_MAX:
+            raise ValueError("Closure grew beyond its byte limit")
+        payload = _closure_json(raw)
+        # Canonical bytes distinguish bool/int/float as well as unknown fields;
+        # plain Python equality would incorrectly accept True in place of1.
+        if _canonical(payload) != _canonical(_EXPECTED):
+            raise ValueError("Closure schema, identity or fixed pins changed")
+        for source in _EXPECTED["legacy_sources"]:
+            _input(source["path"], source["sha256"])
+        _lock()
+        return deepcopy(payload)
+    except (OSError, UnicodeError, ValueError, TypeError) as exc:
+        raise ValueError("Invalid closure: " + str(exc)) from exc
+
+
+def load_native(path):
+    """Authenticate all fixed inputs and actual runtime before lazy native import."""
+    closure = validate_closure(path)
+    runtime = closure["runtime"]
+    if (platform.python_version() != runtime["python"] or
+            platform.system() != runtime["system"] or platform.machine() != runtime["machine"]):
+        raise NativeFailure("Native runtime does not match the reviewed closure")
+    for name, version in _lock().items():
+        try:
+            actual = metadata.version(name)
+        except metadata.PackageNotFoundError as exc:
+            raise NativeFailure("Required native package missing: " + name) from exc
+        if actual != version:
+            raise NativeFailure("Native package version changed: " + name)
+    for name, value in runtime["thread_env"].items():
+        if os.environ.get(name) != value:
+            raise NativeFailure("Native thread environment changed: " + name)
+    # Legacy sources have been authenticated but are not imported by these
+    # OCP-only constructors. No experiments namespace or alternate loader exists.
+    return _Kernel(_bindings(), closure)
+
+
+def _bindings():
+    # This function is reachable only after load_native's complete input/runtime
+    # gate. These exact-version APIs were inspected, not executed during authoring.
+    from OCP.BOPAlgo import BOPAlgo_BOP, BOPAlgo_Operation
+    from OCP.BRepBndLib import BRepBndLib
+    from OCP.BRepBuilderAPI import (BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace,
+                                   BRepBuilderAPI_MakePolygon, BRepBuilderAPI_MakeWire)
+    from OCP.BRepCheck import BRepCheck_Analyzer
+    from OCP.BRepGProp import BRepGProp
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakePrism
+    from OCP.Bnd import Bnd_Box
+    from OCP.GProp import GProp_GProps
+    from OCP.TopoDS import TopoDS_Iterator
+    from OCP.collections import List_TopoDS_Shape
+    from OCP.gp import gp_Ax2, gp_Ax3, gp_Circ, gp_Cylinder, gp_Dir, gp_Pln, gp_Pnt, gp_Vec
+    from build123d.persistence import serialize_shape
+    return locals()
+
+
+def _float(value):
+    try:
+        converted = float(value)
+    except (ValueError, OverflowError) as exc:
+        raise NativeFailure("Input has no finite native representation") from exc
+    if not math.isfinite(converted):
+        raise NativeFailure("Input has no finite native representation")
+    return converted
+
+
+class _Kernel:
+    """Four reviewed constructors with in-memory observations, no run controller."""
+    def __init__(self, bindings, closure):
+        self._b = bindings
+        self._closure = deepcopy(closure)
+        self._observations = []  # Not a durable archive or a qualification result.
+
+    def _walk(self, shape):
+        yield shape
+        iterator = self._b["TopoDS_Iterator"](shape, True, True)
+        while iterator.More():
+            yield from self._walk(iterator.Value())
+            iterator.Next()
+
+    def _topology(self, shape):
+        result = []
+        for node in self._walk(shape):
+            transform = node.Location().Transformation()
+            matrix = [[float(transform.Value(i, j)) for j in (1, 2, 3, 4)] for i in (1, 2, 3)]
+            if not all(math.isfinite(value) for row in matrix for value in row):
+                raise NativeFailure("Nonfinite native placement")
+            row = {"type": node.ShapeType().name, "orientation": str(node.Orientation()),
+                   "placement": matrix,
+                   "flags": [bool(getattr(node, name)()) for name in
+                             ("Free", "Modified", "Checked", "Orientable", "Closed", "Infinite", "Convex")]}
+            if row["type"] in ("TopAbs_FACE", "TopAbs_EDGE", "TopAbs_VERTEX"):
+                tolerance = float(node.TShape().Tolerance())
+                if not math.isfinite(tolerance) or tolerance < 0:
+                    raise NativeFailure("Invalid native entity tolerance")
+                row["tolerance_mm_hex"] = tolerance.hex()
+            result.append(row)
+        return result
+
+    def _snapshot(self, shape):
+        if shape is None or shape.IsNull():
+            raise NativeFailure("Missing or null native shape is never zero material")
+        raw = self._b["serialize_shape"](shape)
+        if type(raw) is not bytes or not raw:
+            raise NativeFailure("Native serialization returned no BREP bytes")
+        topology = self._topology(shape)
+        if not self._b["BRepCheck_Analyzer"](shape).IsValid():
+            raise NativeFailure("Invalid native shape")
+        props = self._b["GProp_GProps"]()
+        has_solids = any(row["type"] == "TopAbs_SOLID" for row in topology)
+        has_faces = any(row["type"] == "TopAbs_FACE" for row in topology)
+        if has_solids:
+            self._b["BRepGProp"].VolumeProperties_s(shape, props)
+            volume, area, measure_kind = float(props.Mass()), None, "volume"
+        elif has_faces:
+            self._b["BRepGProp"].SurfaceProperties_s(shape, props)
+            volume, area, measure_kind = None, float(props.Mass()), "surface"
+        else:
+            raise NativeFailure("Unqualified empty or lower-dimensional native observation")
+        measure = volume if has_solids else area
+        box = self._b["Bnd_Box"]()
+        self._b["BRepBndLib"].AddOptimal_s(shape, box, False, True)
+        if box.IsVoid():
+            raise NativeFailure("Native shape has undefined bounds")
+        bounds = [list(box.CornerMin().Coord()), list(box.CornerMax().Coord())]
+        centre = list(props.CentreOfMass().Coord())
+        tensor = props.MatrixOfInertia()
+        inertia = [[tensor.Value(i, j) for j in (1, 2, 3)] for i in (1, 2, 3)]
+        scalars = [measure, *centre, *(x for row in bounds for x in row),
+                   *(x for row in inertia for x in row)]
+        if measure < 0 or not all(math.isfinite(float(value)) for value in scalars):
+            raise NativeFailure("Native properties are negative or nonfinite")
+        if raw != self._b["serialize_shape"](shape) or topology != self._topology(shape):
+            raise NativeFailure("Native observation changed its operand")
+        return {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
+                "topology": topology, "volume_mm3": volume, "area_mm2": area,
+                "measure_kind": measure_kind, "bounds_mm": bounds, "com_mm": centre,
+                "central_inertia": inertia,
+                "central_inertia_units": "mm5" if has_solids else "mm4"}, raw
+
+    def _solid(self, shape):
+        state, raw = self._snapshot(shape)
+        if (state["volume_mm3"] is None or state["volume_mm3"] <= _EPS_MM3 or
+                sum(row["type"] == "TopAbs_SOLID" for row in state["topology"]) != 1):
+            raise NativeFailure("Expected one valid positive solid")
+        return shape
+
+    def _face(self, builder):
+        face = builder.Face()
+        if not builder.IsDone() or face.IsNull() or face.ShapeType().name != "TopAbs_FACE":
+            raise NativeFailure("Planar or curved face construction failed")
+        if not self._b["BRepCheck_Analyzer"](face).IsValid():
+            raise NativeFailure("Constructed face is invalid")
+        props = self._b["GProp_GProps"]()
+        self._b["BRepGProp"].SurfaceProperties_s(face, props)
+        area = float(props.Mass())
+        if not math.isfinite(area) or area <= 0:
+            raise NativeFailure("Expected positive face area")
+        return face
+
+    def _axis(self, origin, down=False):
+        x, y, z = map(_float, origin)
+        return self._b["gp_Ax2"](self._b["gp_Pnt"](x, y, z),
+                                  self._b["gp_Dir"](0, 0, -1 if down else 1),
+                                  self._b["gp_Dir"](1, 0, 0))
+
+    def _cylinder(self, spec):
+        constructor = self._b["BRepPrimAPI_MakeCylinder"](
+            self._axis(spec["origin"]), _float(spec["radius"]), _float(spec["height"]))
+        shape = constructor.Shape()
+        if not constructor.IsDone():
+            raise NativeFailure("Cylinder construction did not complete")
+        return self._solid(shape)
+
+    def _disk(self, origin, radius):
+        axis = self._axis(origin)
+        edge_builder = self._b["BRepBuilderAPI_MakeEdge"](self._b["gp_Circ"](axis, _float(radius)))
+        edge = edge_builder.Edge()
+        if not edge_builder.IsDone():
+            raise NativeFailure("Circle edge construction did not complete")
+        wire_builder = self._b["BRepBuilderAPI_MakeWire"](edge)
+        wire = wire_builder.Wire()
+        if not wire_builder.IsDone():
+            raise NativeFailure("Disk wire construction did not complete")
+        plane = self._b["gp_Pln"](self._b["gp_Ax3"](
+            self._b["gp_Pnt"](*(map(_float, origin))), self._b["gp_Dir"](0, 0, 1),
+            self._b["gp_Dir"](1, 0, 0)))
+        return self._face(self._b["BRepBuilderAPI_MakeFace"](plane, wire, True))
+
+    def _prism(self, face, delta):
+        if face.ShapeType().name != "TopAbs_FACE":
+            raise NativeFailure("A prism basis must be a face, never a3Dsolid")
+        before, raw = self._snapshot(face)
+        record = {"kind": "face-prism", "copy": _PRISM_COPY, "canonize": _PRISM_CANONIZE,
+                  "delta_exact": [str(value) for value in delta], "before": before,
+                  "input_brep": raw}
+        self._observations.append(record)
+        try:
+            constructor = self._b["BRepPrimAPI_MakePrism"](
+                face, self._b["gp_Vec"](*(map(_float, delta))), _PRISM_COPY, _PRISM_CANONIZE)
+            shape = constructor.Shape()
+            if not constructor.IsDone():
+                raise NativeFailure("Face prism construction did not complete")
+            self._solid(shape)
+            after, after_raw = self._snapshot(face)
+            record["after"] = after
+            if after != before or after_raw != raw:
+                raise NativeFailure("Face prism changed its source face")
+            record["result"], record["result_brep"] = self._snapshot(shape)
+            return shape
+        except Exception as exc:
+            record["failure"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+
+    def _bop(self, kind, arguments, tools):
+        if not arguments or not tools or kind not in ("COMMON", "CUT", "FUSE"):
+            raise NativeFailure("Invalid whole Boolean operation roster")
+        operands = list(arguments) + list(tools)
+        before = [self._snapshot(shape) for shape in operands]
+        operation = self._b["BOPAlgo_BOP"]()
+        args, tool_list = self._b["List_TopoDS_Shape"](), self._b["List_TopoDS_Shape"]()
+        for shape in arguments:
+            args.Append(shape)
+        for shape in tools:
+            tool_list.Append(shape)
+        selected = getattr(self._b["BOPAlgo_Operation"], "BOPAlgo_" + kind)
+        operation.SetArguments(args)
+        operation.SetTools(tool_list)
+        operation.SetOperation(selected)
+        operation.SetNonDestructive(True)
+        operation.SetRunParallel(False)
+        if operation.NonDestructive() is not True or operation.RunParallel() is not False or operation.Operation() != selected:
+            raise NativeFailure("Whole Boolean configuration was not retained")
+        record = {"kind": kind, "algorithm": "BOPAlgo_BOP", "before": before,
+                  "diagnostics_available": False}
+        self._observations.append(record)
+        try:
+            returned = operation.Perform()  # No IsDone exists in this hierarchy.
+            record["perform_return_is_none"] = returned is None
+            errors, warnings = operation.HasErrors(), operation.HasWarnings()
+            record.update(has_errors=errors, has_warnings=warnings)
+            report = operation.GetReport()
+            record["report_type"] = type(report).__module__ + "." + type(report).__name__
+            error_stream, warning_stream = BytesIO(), BytesIO()
+            error_return = operation.DumpErrors(error_stream)
+            record["raw_errors"] = error_stream.getvalue()
+            warning_return = operation.DumpWarnings(warning_stream)
+            record["raw_warnings"] = warning_stream.getvalue()
+            if (returned is not None or type(errors) is not bool or type(warnings) is not bool or
+                    report is None or type(report).__name__ != "Message_Report" or
+                    error_return is not None or warning_return is not None):
+                raise NativeFailure("Whole Boolean completion or report contract unavailable")
+            if any(len(record[key]) > _DIAGNOSTIC_MAX for key in ("raw_errors", "raw_warnings")):
+                raise NativeFailure("Whole Boolean diagnostic capture exceeded limit")
+            record["diagnostics_available"] = True
+            if errors or warnings:
+                raise NativeFailure("Whole Boolean reported errors or warnings")
+            result = operation.Shape()
+            record["result"], record["result_brep"] = self._snapshot(result)
+            after = [self._snapshot(shape) for shape in operands]
+            record["after"] = after
+            if after != before:
+                raise NativeFailure("Whole Boolean changed an operand")
+            return result
+        except Exception as exc:
+            record["failure"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+
+    def _fuse(self, pieces):
+        operands = list(pieces.values())
+        return self._solid(self._bop("FUSE", operands[:1], operands[1:]))
+
+    def _rectangle(self, spec):
+        x, y, z = spec["origin"]
+        radius, height = spec["radius"], spec["height"]
+        dy, dz = spec["delta"][1:]
+        vertices = [(y, z), (y, z + height), (y + dy, z + height + dz), (y + dy, z + dz)]
+        if dy > 0:
+            vertices = [vertices[0], vertices[3], vertices[2], vertices[1]]
+        # The declared YZ loop has positive signed area in +Y/+Z coordinates,
+        # hence normal+X, for both signs of dy. No postconstruction reversal.
+        polygon = self._b["BRepBuilderAPI_MakePolygon"]()
+        for yy, zz in vertices:
+            polygon.Add(self._b["gp_Pnt"](_float(x - radius), _float(yy), _float(zz)))
+            if not polygon.Added():
+                raise NativeFailure("YZ polygon omitted a declared corner")
+        polygon.Close()
+        if not polygon.IsDone():
+            raise NativeFailure("YZ polygon construction did not complete")
+        plane = self._b["gp_Pln"](self._b["gp_Ax3"](
+            self._b["gp_Pnt"](_float(x - radius), _float(y), _float(z)),
+            self._b["gp_Dir"](1, 0, 0), self._b["gp_Dir"](0, 1, 0)))
+        face = self._face(self._b["BRepBuilderAPI_MakeFace"](plane, polygon.Wire(), True))
+        return self._prism(face, (2 * radius, Fraction(0), Fraction(0)))
+
+    def five_piece(self, spec):
+        spec = _spec(spec)
+        dy, dz = spec["delta"][1:]
+        if dy == 0:
+            label = "stationary" if dz == 0 else "axial"
+            axial = deepcopy(spec)
+            axial["height"] += dz
+            shape = self._cylinder(axial)
+            return {"shape": shape, "pieces": {"source" if dz == 0 else "axial": shape},
+                    "construction": label}
+        x, y, z = spec["origin"]
+        end = deepcopy(spec)
+        end["origin"] = [a + b for a, b in zip(spec["origin"], spec["delta"])]
+        pieces = {"start": self._cylinder(spec), "end": self._cylinder(end),
+                  "bottom_prism": self._prism(self._disk(spec["origin"], spec["radius"]), spec["delta"]),
+                  "top_prism": self._prism(self._disk((x, y, z + spec["height"]), spec["radius"]), spec["delta"]),
+                  "rectangle_prism": self._rectangle(spec)}
+        return {"shape": self._fuse(pieces), "pieces": pieces, "construction": "five-piece"}
+
+    def boundary_reference(self, spec):
+        spec = _spec(spec)
+        dy, dz = spec["delta"][1:]
+        if dy == 0:
+            # Independent known cylinder, never a call/fallback to five_piece.
+            reference = deepcopy(spec)
+            reference["height"] += dz
+            shape = self._cylinder(reference)
+            return {"shape": shape, "pieces": {"source" if dz == 0 else "axial": shape},
+                    "construction": "stationary" if dz == 0 else "axial"}
+        x, y, z = spec["origin"]
+        surface_axes = self._b["gp_Ax3"](self._b["gp_Pnt"](_float(x), _float(y), _float(z)),
+                        self._b["gp_Dir"](0, 0, 1), self._b["gp_Dir"](1, 0, 0))
+        cylinder_surface = self._b["gp_Cylinder"](surface_axes, _float(spec["radius"]))
+        u0, u1 = (0.0, math.pi) if dy > 0 else (math.pi, 2 * math.pi)
+        curved = self._face(self._b["BRepBuilderAPI_MakeFace"](
+            cylinder_surface, u0, u1, 0.0, _float(spec["height"])))
+        pieces = {"start": self._cylinder(spec),
+                  "top_prism": self._prism(self._disk((x, y, z + spec["height"]), spec["radius"]), spec["delta"]),
+                  "curved_prism": self._prism(curved, spec["delta"])}
+        return {"shape": self._fuse(pieces), "pieces": pieces, "construction": "boundary-face"}
+
+    def _driver(self, spec, builder):
+        spec = _spec(spec)
+        x, y, z = spec["origin"]
+        radius, height = spec["radius"], spec["height"]
+        dy, dz = spec["delta"][1:]
+        if z + height != 250 or dz > height:
+            raise ValueError("Driver requires exact initial top250 and travel no farther than zero height")
+        unclipped = builder(spec)
+        # Anchor the clipping box on z250, directed downwards. Its base plane is
+        # the exact native z250 input, not a rounded bottom+height sum. LocalY is
+        # -Y for this axis, so place the origin at the conservative highY bound.
+        clip_origin = (x - radius - 1, max(y, y + dy) + radius + 1, Fraction(250))
+        clip_builder = self._b["BRepPrimAPI_MakeBox"](
+            self._axis(clip_origin, down=True), _float(2 * radius + 2),
+            _float(abs(dy) + 2 * radius + 2), _float(250 - z + 1))
+        clip_box = clip_builder.Shape()
+        if not clip_builder.IsDone():
+            raise NativeFailure("Driver clipping box did not complete")
+        self._solid(clip_box)
+        clipped = self._solid(self._bop("COMMON", [unclipped["shape"]], [clip_box]))
+        remaining = height - dz
+        end_tool = None
+        if remaining > 0:
+            end = deepcopy(spec)
+            end["height"] = remaining
+            end["origin"] = [a + b for a, b in zip(spec["origin"], spec["delta"])]
+            end_tool = self._cylinder(end)
+        return {"shape": clipped, "unclipped": unclipped, "clip_box": clip_box,
+                "end_tool": end_tool, "zero_height_end": remaining == 0}
+
+    def driver_sweep(self, spec):
+        return self._driver(spec, self.five_piece)
+
+    def driver_reference(self, spec):
+        return self._driver(spec, self.boundary_reference)

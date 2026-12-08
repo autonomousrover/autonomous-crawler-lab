@@ -60741,12 +60741,12 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-08T00:25:03.915929+00:00",
-      "updated_at": "2026-12-08T01:18:53.244233+00:00",
+      "updated_at": "2026-12-08T01:42:16.543301+00:00",
       "question": "Can relocated paired PV fork/lid mounts remove the rigid fastener clash while preserving upper material and both specified continuous bolt service paths?",
-      "outcome": "The pure placement helper passed all 19 contracts and full hosted validation; PR38 is merged. Native construction remains planned. The corrected ten-test native contract is frozen for its initial missing-module baseline. No native geometry or fit result.",
-      "next_steps": "Observe ten expected missing-native-helper assertions in guarded hosted CI. Then implement the independently reviewed native API, preserve explicit optional skips and require zero skips for eventual native qualification.",
+      "outcome": "Native construction remains planned and unexecuted. Its initial software baseline produced the ten expected missing-helper failures, with prior tests preserved. The native helper implementation passed source review and awaits guarded software validation; actual geometry and fit remain unqualified.",
+      "next_steps": "Verify four pure native-helper controls and explicit six native skips in ordinary hosted CI. Then complete tested native observer and bounded evidence retention, freeze execution sources and qualify required-native controls before target credit.",
       "notebook": "research/notebooks/mechanical-pv-fork-mount-071.md",
-      "metadata_notes": "Work package 4 remains open. Full pure software run47957295152 and both earlier failed checks are preserved. The earlier unexecuted native test draft is archived with a binding HOLD. Exact-version stubs support the revised whole-operation API; dynamic behavior remains unobserved. Existing PCB models and the single 3500 mAh standard 2S battery remain. Supplier-minimum nut fails inherited engagement; no whole-hardware or vehicle eligibility.",
+      "metadata_notes": "Work package 4 remains open. Pure helper and full research validation passed in PR38. Native-helper initial run47962157864 is preserved: seven wrapper passes; the combined 142 tests had 130 prior passes, two old skips and ten missing-helper assertions, with zero errors. The lazy native helper passed source review only. No actual native construction or source-bound collector/request exists. Existing PCB models, the single 3500 mAh standard 2S battery and supplier-minimum nut rejection remain.",
       "software": [
         {
           "name": "Python native target",
@@ -61023,6 +61023,41 @@
           "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
           "sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
           "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+          "sha256": "b9801805b9f4afb960518c53733dd4e18517aeb5124ce351077f4b848427a8ce",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/initial-red-provider.zip",
+          "sha256": "3491ffa44d56bcd92f1398e829b312f351c29d9735ec4e266bf161ee330cc1b3",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/initial-red.json",
+          "sha256": "6845ae69487cbe1295498ec1debe4d4875784585d7f9d67e0938f2d7ce8e2959",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation.md",
+          "sha256": "22bec041f66942c5c13a5af2a65bd57bc6802627ebf50348cf81d04ba43bb561",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation.json",
+          "sha256": "398fcee37f1a7a04aa472700272ac294af5ff966d6d5026fad9eb519422b514a",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation-review.md",
+          "sha256": "8b029968f75560bc9fe960d700f102b3cea37f08b0e57c75b5b52517caaa182e",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation-review.json",
+          "sha256": "129025c9f05a30d685198b872671e3d1650a5acf6134916a39b410f639fbb556",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
         }
       ],
       "links": [
@@ -61033,6 +61068,10 @@
         {
           "label": "Pure contracts passed; historical reference audit failed",
           "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47956344597"
+        },
+        {
+          "label": "Initial native-helper software baseline",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47962157864"
         }
       ],
       "visuals": []
