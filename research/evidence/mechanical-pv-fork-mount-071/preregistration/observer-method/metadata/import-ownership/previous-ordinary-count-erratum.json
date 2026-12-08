@@ -1,0 +1,25 @@
+{
+  "scope": "Correction of one receipt reporting field only; actual CI/test/build evidence unchanged",
+  "saved_at": "2026-12-08T12:08:00.551481+00:00",
+  "original_receipt": {
+    "path": ".tools/pv071-metadata-loader-fix-ordinary-terminal/root-verified-green.json",
+    "sha256": "18f9720fa162501daebb3790536065a2d6e0285696bb7f6d9482743517dd39f2",
+    "preserved": true
+  },
+  "corrected_receipt": {
+    "path": ".tools/pv071-metadata-loader-fix-ordinary-terminal/root-verified-green-v2.json",
+    "sha256": "e3eac35de5f94faf976575c6add6e2b9a20319e6043b0f9c872f2825f088281a"
+  },
+  "only_changed_json_field": "build.site_manifest.file_count",
+  "old_reported": 4742,
+  "actual_and_corrected": 4761,
+  "basis": {
+    "path": ".tools/pv071-metadata-loader-fix-ordinary-terminal/site-sha256.json",
+    "bytes": 758636,
+    "sha256": "49839272b637a7ebdda93bbc4ee6165a0fa44537a5e71c3c1e9088797705c4a5",
+    "actual_entry_count": 4761
+  },
+  "cause": "Evidence-only verifier correctly asserted len(site)==4761 and printed4761 but copied earlier hardcoded4742 into receipt field.",
+  "tests_or_build_reexecuted": false,
+  "source_or_engineering_result_changed": false
+}

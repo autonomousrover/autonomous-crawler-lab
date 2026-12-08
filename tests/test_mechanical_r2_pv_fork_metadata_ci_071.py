@@ -604,6 +604,431 @@ class MetadataCIContractTests(unittest.TestCase):
         self.assertEqual(self.profile["policy"]["timeout_seconds"], 720)
         self.assertEqual(self.profile["policy"]["memory_limit_mib"], 4096)
 
+        # SYNTHETIC SOURCE/IDENTITY CONTROLS, never native/runtime attestation.
+        # The finite source roster is independent of the implementation. A real
+        # pinned install is still required before a production guard can qualify.
+        import base64
+        import builtins
+        import csv
+        from importlib import metadata as synthetic_metadata
+        from importlib.machinery import ModuleSpec, SourceFileLoader, ExtensionFileLoader
+        from types import ModuleType
+
+        public_names = """
+            OCP OCP.AIS OCP.APIHeaderSection OCP.Adaptor2d OCP.Adaptor3d OCP.AdvApp2Var OCP.AdvApprox
+            OCP.AppBlend OCP.AppCont OCP.AppDef OCP.AppParCurves OCP.AppStd OCP.AppStdL OCP.Approx
+            OCP.Aspect OCP.BOPAlgo OCP.BOPDS OCP.BOPTools OCP.BRep OCP.BRepAdaptor OCP.BRepAlgo
+            OCP.BRepAlgoAPI OCP.BRepApprox OCP.BRepBlend OCP.BRepBndLib OCP.BRepBuilderAPI OCP.BRepCheck
+            OCP.BRepClass OCP.BRepClass3d OCP.BRepExtrema OCP.BRepFeat OCP.BRepFill OCP.BRepFilletAPI
+            OCP.BRepGProp OCP.BRepIntCurveSurface OCP.BRepLProp OCP.BRepLib OCP.BRepMAT2d OCP.BRepMesh
+            OCP.BRepOffset OCP.BRepOffsetAPI OCP.BRepPrim OCP.BRepPrimAPI OCP.BRepProj OCP.BRepSweep
+            OCP.BRepToIGES OCP.BRepToIGESBRep OCP.BRepTools OCP.BRepTopAdaptor OCP.BSplCLib OCP.BSplSLib
+            OCP.BVH OCP.BiTgte OCP.BinDrivers OCP.BinLDrivers OCP.BinMDF OCP.BinMDataStd OCP.BinMDataXtd
+            OCP.BinMDocStd OCP.BinMFunction OCP.BinMNaming OCP.BinObjMgt OCP.BinTObjDrivers OCP.BinTools
+            OCP.BinXCAFDrivers OCP.Bisector OCP.Blend OCP.BlendFunc OCP.Bnd OCP.BndLib OCP.CDF OCP.CDM
+            OCP.CPnts OCP.CSLib OCP.ChFi2d OCP.ChFi3d OCP.ChFiDS OCP.Contap OCP.Convert OCP.DE OCP.Draft
+            OCP.DsgPrs OCP.ElCLib OCP.ElSLib OCP.Expr OCP.ExprIntrp OCP.Extrema OCP.FEmTool OCP.FSD
+            OCP.FairCurve OCP.FilletSurf OCP.Font OCP.GC OCP.GCE2d OCP.GCPnts OCP.GProp OCP.GccAna
+            OCP.GccEnt OCP.GccInt OCP.Geom OCP.Geom2d OCP.Geom2dAPI OCP.Geom2dAdaptor OCP.Geom2dConvert
+            OCP.Geom2dEvaluator OCP.Geom2dGcc OCP.Geom2dHatch OCP.Geom2dInt OCP.Geom2dLProp OCP.Geom2dToIGES
+            OCP.GeomAPI OCP.GeomAbs OCP.GeomAdaptor OCP.GeomConvert OCP.GeomEvaluator OCP.GeomFill
+            OCP.GeomInt OCP.GeomLProp OCP.GeomLib OCP.GeomPlate OCP.GeomProjLib OCP.GeomToIGES
+            OCP.GeomToStep OCP.GeomTools OCP.Graphic3d OCP.HLRAlgo OCP.HLRAppli OCP.HLRBRep OCP.HLRTopoBRep
+            OCP.Hatch OCP.HatchGen OCP.Hermit OCP.IFGraph OCP.IFSelect OCP.IGESAppli OCP.IGESBasic
+            OCP.IGESCAFControl OCP.IGESControl OCP.IGESConvGeom OCP.IGESData OCP.IGESDefs OCP.IGESDimen
+            OCP.IGESDraw OCP.IGESFile OCP.IGESGeom OCP.IGESGraph OCP.IGESSelect OCP.IGESSolid OCP.IGESToBRep
+            OCP.IMeshData OCP.IMeshTools OCP.Image OCP.IntAna OCP.IntAna2d OCP.IntCurve OCP.IntCurveSurface
+            OCP.IntCurvesFace OCP.IntImp OCP.IntImpParGen OCP.IntPatch OCP.IntPolyh OCP.IntRes2d
+            OCP.IntStart OCP.IntSurf OCP.IntTools OCP.Interface OCP.InterfaceGraphic OCP.Intf OCP.Intrv
+            OCP.LDOM OCP.LProp OCP.LProp3d OCP.Law OCP.LocOpe OCP.LocalAnalysis OCP.MAT OCP.MAT2d OCP.MMgt
+            OCP.MeshVS OCP.Message OCP.NCollection OCP.NIS OCP.NLPlate OCP.OSD OCP.OpenGl OCP.PCDM OCP.PLib
+            OCP.Plate OCP.Plugin OCP.Poly OCP.Precision OCP.ProjLib OCP.Prs3d OCP.PrsMgr OCP.Quantity
+            OCP.RWGltf OCP.RWMesh OCP.RWStepAP203 OCP.RWStepAP214 OCP.RWStepAP242 OCP.RWStepBasic
+            OCP.RWStepDimTol OCP.RWStepElement OCP.RWStepFEA OCP.RWStepGeom OCP.RWStepRepr OCP.RWStepShape
+            OCP.RWStepVisual OCP.RWStl OCP.Resource OCP.STEPCAFControl OCP.STEPConstruct OCP.STEPControl
+            OCP.STEPEdit OCP.STEPSelections OCP.Select3D OCP.SelectBasics OCP.SelectMgr OCP.ShapeAlgo
+            OCP.ShapeAnalysis OCP.ShapeBuild OCP.ShapeConstruct OCP.ShapeCustom OCP.ShapeExtend OCP.ShapeFix
+            OCP.ShapeProcess OCP.ShapeProcessAPI OCP.ShapeUpgrade OCP.Standard OCP.StdDrivers OCP.StdFail
+            OCP.StdLDrivers OCP.StdLPersistent OCP.StdObjMgt OCP.StdObject OCP.StdPersistent OCP.StdPrs
+            OCP.StdSelect OCP.StdStorage OCP.StepAP203 OCP.StepAP209 OCP.StepAP214 OCP.StepAP242
+            OCP.StepBasic OCP.StepData OCP.StepDimTol OCP.StepElement OCP.StepFEA OCP.StepGeom OCP.StepRepr
+            OCP.StepShape OCP.StepToGeom OCP.StepToTopoDS OCP.StepVisual OCP.StlAPI OCP.Storage OCP.Sweep
+            OCP.TColGeom OCP.TColGeom2d OCP.TColStd OCP.TColgp OCP.TCollection OCP.TDF OCP.TDataStd
+            OCP.TDataXtd OCP.TDocStd OCP.TFunction OCP.TNaming OCP.TObj OCP.TPrsStd OCP.TShort OCP.TopAbs
+            OCP.TopBas OCP.TopClass OCP.TopCnx OCP.TopExp OCP.TopLoc OCP.TopOpeBRep OCP.TopOpeBRepBuild
+            OCP.TopOpeBRepDS OCP.TopOpeBRepTool OCP.TopTools OCP.TopTrans OCP.TopoDS OCP.TopoDSToStep
+            OCP.Transfer OCP.UTL OCP.Units OCP.UnitsAPI OCP.UnitsMethods OCP.V3d OCP.Voxel OCP.Vrml
+            OCP.VrmlAPI OCP.XBRepMesh OCP.XCAFApp OCP.XCAFDimTolObjects OCP.XCAFDoc OCP.XCAFNoteObjects
+            OCP.XCAFPrs OCP.XCAFView OCP.XSControl OCP.XmlDrivers OCP.XmlLDrivers OCP.XmlMDF OCP.XmlMDataStd
+            OCP.XmlMDataXtd OCP.XmlMDocStd OCP.XmlMFunction OCP.XmlMNaming OCP.XmlObjMgt OCP.XmlTObjDrivers
+            OCP.XmlXCAFDrivers OCP.Xw OCP.collections OCP.gce OCP.gp OCP.math
+        """.split()
+        top_recipe = b"from OCP.OCP import *\n\nfrom OCP.OCP import __version__\n"
+        recipe_files = {}
+        recipe_manifest = []
+        for name in public_names:
+            relative = name.replace(".", "/") + "/__init__.py"
+            raw = top_recipe if name == "OCP" else (
+                "from ..OCP." + name[len("OCP."):] + " import *\n").encode()
+            recipe_files[relative] = raw
+            recipe_manifest.append(file_ref(relative, raw))
+        self.assertEqual(len(public_names), 318)
+        self.assertEqual(public_names, sorted(set(public_names)))
+        self.assertEqual(sum(map(len, recipe_files.values())), 9395)
+        recipe_manifest.sort(key=lambda row: row["path"])
+        self.assertEqual(sha(canonical(recipe_manifest)[:-1]),
+                         "10ee5b69448031a32cc597b04cb86c056f9282da590e0f7b4572bd2b05b84668")
+
+        helper_name = "pv071_import_ownership_synthetic_subject"
+        with patch.dict(sys.modules):
+            helper = load_subject(
+                "experiments/mechanical_r2_pv_fork_mount_native_071.py", helper_name)
+        self.assertTrue(callable(getattr(helper, "_obs_native_origins", None)))
+
+        def graph_fixture(*, canonical_alias=False, empty=False, use_all=False, mutation=None):
+            # All objects/files/metadata are synthetic. Nothing loads the dummy
+            # extension or executes one of these wrapper source files.
+            fixture = self.work / ("import-graph-" + str(graph_fixture.serial))
+            graph_fixture.serial += 1
+            site = fixture / "site-packages"
+            site.mkdir(parents=True)
+            files = dict(recipe_files)
+            extension_relative = "OCP/OCP.cpython-311-x86_64-linux-gnu.so"
+            files[extension_relative] = b"SYNTHETIC extension placeholder; MUST NOT be loaded"
+            files["build123d/__init__.py"] = b"# SYNTHETIC package; MUST NOT be executed\n"
+            files["build123d/persistence.py"] = b"# SYNTHETIC parser; MUST NOT be executed\n"
+            for relative, raw in files.items():
+                path = site / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+
+            def spec_for(name, relative, package=True):
+                path = str(site / relative)
+                loader = SourceFileLoader(name, path) if package else ExtensionFileLoader(name, path)
+                spec = ModuleSpec(name, loader, origin=path, is_package=package)
+                spec.has_location = True
+                if package:
+                    spec.submodule_search_locations = [str(Path(path).parent)]
+                return spec
+
+            specs = {name: spec_for(name, name.replace(".", "/") + "/__init__.py")
+                     for name in public_names}
+            specs["OCP.OCP"] = spec_for("OCP.OCP", extension_relative, False)
+            specs["build123d"] = spec_for("build123d", "build123d/__init__.py")
+            parser_path = str(site / "build123d/persistence.py")
+            specs["build123d.persistence"] = ModuleSpec(
+                "build123d.persistence", SourceFileLoader("build123d.persistence", parser_path),
+                origin=parser_path)
+            specs["build123d.persistence"].has_location = True
+
+            def public_module(name):
+                module = ModuleType(name)
+                module.__spec__ = specs[name]
+                module.__loader__ = specs[name].loader
+                module.__file__ = specs[name].origin
+                module.__package__ = name
+                module.__path__ = [str(Path(module.__file__).parent)]
+                return module
+
+            canonical = ModuleType("OCP.OCP")
+            canonical.__spec__ = specs["OCP.OCP"]
+            canonical.__loader__ = specs["OCP.OCP"].loader
+            canonical.__file__ = specs["OCP.OCP"].origin
+            canonical.__package__ = "OCP"
+            canonical.__version__ = "8.0.1.1.0"
+            brep = ModuleType("OCP.OCP.BRep")
+            brep.BRep_Tool = type("BRep_Tool", (), {"__module__": "OCP.OCP.BRep"})
+            brep.constant = float("1.25")
+            brep._explicit_private = object()
+            brep.not_in_all = object()
+            if use_all:
+                brep.__all__ = ["BRep_Tool", "constant", "_explicit_private"]
+            canonical.BRep = brep
+            topods = ModuleType("OCP.OCP.TopoDS")
+            nested_canonical = ModuleType("OCP.OCP.TopoDS.TopoDS")
+            topods.TopoDS = nested_canonical
+            canonical.TopoDS = topods
+            root_module = public_module("OCP")
+            root_module.__version__ = canonical.__version__
+            root_module.OCP = canonical  # Python attaches the canonical extension.
+            root_module.BRep = brep
+            root_module.TopoDS = topods
+            wrapper = public_module("OCP.BRep")
+            export_names = brep.__all__ if use_all else [
+                key for key in vars(brep) if not key.startswith("_")]
+            for key in export_names:
+                setattr(wrapper, key, getattr(brep, key))
+            graph = {"OCP": root_module, "OCP.OCP": canonical,
+                     "OCP.OCP.BRep": brep, "OCP.OCP.TopoDS": topods,
+                     "OCP.OCP.TopoDS.TopoDS": nested_canonical,
+                     "OCP.TopoDS": topods, "OCP.TopoDS.TopoDS": nested_canonical}
+            graph["OCP.BRep"] = brep if canonical_alias else wrapper
+            root_module.BRep = graph["OCP.BRep"]
+            if empty:
+                graph.clear()
+
+            native = {"BRep_Tool": brep.BRep_Tool}
+            owners = {"cadquery-ocp-novtk": [relative for relative in files if relative.startswith("OCP/")],
+                      "build123d": [relative for relative in files if relative.startswith("build123d/")]}
+            version_overrides, row_overrides, missing_records = {}, {}, set()
+            active_origins = {}
+            if mutation == "missing-source":
+                (site / "OCP/BRep/__init__.py").unlink()
+            elif mutation == "altered-source":
+                raw = files["OCP/BRep/__init__.py"].replace(b"BRep", b"BRex")
+                self.assertEqual(len(raw), len(files["OCP/BRep/__init__.py"]))
+                (site / "OCP/BRep/__init__.py").write_bytes(raw)
+            elif mutation == "symlink-source":
+                source = site / "OCP/BRep/__init__.py"
+                alternative = fixture / "foreign-wrapper.py"
+                alternative.write_bytes(files["OCP/BRep/__init__.py"])
+                source.unlink(); source.symlink_to(alternative)
+            elif mutation == "foreign-wrapper-file":
+                wrapper.__file__ = str(fixture / "foreign-wrapper.py")
+            elif mutation == "wrong-module-name":
+                wrapper.__name__ = "OCP.Unreviewed"
+            elif mutation == "wrong-spec-name":
+                wrapper.__spec__.name = "OCP.Unreviewed"
+            elif mutation == "wrong-package":
+                wrapper.__package__ = "foreign.BRep"
+            elif mutation == "wrong-package-path":
+                wrapper.__path__.append(str(fixture))
+            elif mutation == "wrong-active-resolution":
+                active_origins["OCP.BRep"] = str(fixture / "foreign-wrapper.py")
+            elif mutation == "wrong-canonical-origin":
+                canonical.__file__ = str(fixture / "foreign-extension.so")
+            elif mutation == "wrong-canonical-spec":
+                canonical.__spec__.name = "OCP.Foreign"
+            elif mutation == "wrong-fixed-extension-origin":
+                specs["OCP.OCP"] = ModuleSpec(
+                    "OCP.OCP", canonical.__loader__, origin=str(fixture / "foreign-extension.so"))
+            elif mutation == "missing-canonical":
+                graph.pop("OCP.OCP")
+            elif mutation == "missing-ownership":
+                owners["cadquery-ocp-novtk"].remove("OCP/BRep/__init__.py")
+            elif mutation == "wrong-owner":
+                owners["cadquery-ocp-novtk"].remove("OCP/BRep/__init__.py")
+                owners["cadquery-ocp-proxy"] = ["OCP/BRep/__init__.py"]
+            elif mutation == "extension-wrong-owner":
+                owners["cadquery-ocp-novtk"].remove(extension_relative)
+                owners["cadquery-ocp-proxy"] = [extension_relative]
+            elif mutation == "extension-duplicate-owner":
+                owners["cadquery-ocp-proxy"] = [extension_relative]
+            elif mutation == "unloaded-source-drift":
+                relative = "OCP/AIS/__init__.py"
+                (site / relative).write_bytes(files[relative].replace(b"AIS", b"AIX"))
+            elif mutation == "wrong-owner-version":
+                version_overrides["cadquery-ocp-novtk"] = "8.0.1.0.0"
+            elif mutation == "duplicate-row":
+                owners["cadquery-ocp-novtk"].append("OCP/BRep/__init__.py")
+            elif mutation == "duplicate-owner":
+                owners["cadquery-ocp-proxy"] = ["OCP/BRep/__init__.py"]
+            elif mutation == "missing-record":
+                missing_records.add("cadquery-ocp-novtk")
+            elif mutation == "record-hash-drift":
+                row_overrides["OCP/BRep/__init__.py"] = ("sha256=" + "A" * 43, 25)
+            elif mutation == "record-size-drift":
+                row_overrides["OCP/BRep/__init__.py"] = (None, 26)
+            elif mutation == "extra-export":
+                wrapper.unreviewed_export = object()
+            elif mutation == "missing-export":
+                del wrapper.BRep_Tool
+            elif mutation == "wrong-export":
+                wrapper.constant = float("1.25")
+                self.assertEqual(wrapper.constant, brep.constant)
+                self.assertIsNot(wrapper.constant, brep.constant)
+            elif mutation == "wrong-callable-export":
+                wrapper.BRep_Tool = type("BRep_Tool", (), {"__module__": "OCP.OCP.BRep"})
+            elif mutation == "missing-private-all-export":
+                del wrapper._explicit_private
+            elif mutation == "root-extra-export":
+                root_module.unreviewed_export = object()
+            elif mutation == "wrong-extension-child":
+                root_module.OCP = ModuleType("OCP.OCP")
+            elif mutation == "wrong-version-export":
+                root_module.__version__ = ("x" + canonical.__version__)[1:]
+                self.assertEqual(root_module.__version__, canonical.__version__)
+                self.assertIsNot(root_module.__version__, canonical.__version__)
+            elif mutation == "wrong-parent-child":
+                root_module.BRep = ModuleType("OCP.BRep")
+            elif mutation == "unexplained-alias":
+                graph["OCP.NotInCanonical"] = ModuleType("OCP.NotInCanonical")
+            elif mutation == "nested-relative-target":
+                # The acquired vendor literal is genuine but TWO dots resolve
+                # under this package to OCP.Geom.OCP.Geom.<leaf>, not canonical.
+                leaf = "GeomEval_RepCurveDesc"
+                parent_name, name = "OCP.Geom", "OCP.Geom." + leaf
+                relative = name.replace(".", "/") + "/__init__.py"
+                raw = b"from ..OCP.Geom.GeomEval_RepCurveDesc import *\n"
+                self.assertEqual(sha(raw), "473573ff8733ca0e353c284b45f26b4683e295ad87dd40d1bb967ddd1596ce73")
+                path = site / relative; path.parent.mkdir(parents=True); path.write_bytes(raw)
+                files[relative] = raw; owners["cadquery-ocp-novtk"].append(relative)
+                specs[name] = spec_for(name, relative)
+                geom = ModuleType("OCP.OCP.Geom")
+                compiled_leaf = ModuleType("OCP.OCP.Geom." + leaf)
+                compiled_leaf.symbol = object()
+                setattr(geom, leaf, compiled_leaf); canonical.Geom = geom
+                parent = public_module(parent_name)
+                public_leaf = public_module(name); public_leaf.symbol = compiled_leaf.symbol
+                setattr(parent, leaf, public_leaf); root_module.Geom = parent
+                graph.update({parent_name: parent, name: public_leaf,
+                              "OCP.OCP.Geom": geom, "OCP.OCP.Geom." + leaf: compiled_leaf})
+            elif mutation == "bad-native-declaration":
+                def bad_binding(): pass
+                bad_binding.__module__ = "foreign.native"
+                native = {"BRep_Tool": bad_binding}
+            elif mutation == "bad-native-identity":
+                native = {"BRep_Tool": type("BRep_Tool", (), {"__module__": "OCP.OCP.BRep"})}
+
+            distributions = []
+            def distribution_fixture(name, relatives, *, duplicate=False):
+                suffix = "-duplicate" if duplicate else ""
+                info = site / (name.replace("-", "_") + "-fixture" + suffix + ".dist-info")
+                info.mkdir()
+                version = version_overrides.get(name, "0.13.0" if name == "build123d" else "8.0.1.1.0")
+                (info / "METADATA").write_text("Metadata-Version: 2.1\nName: " + name +
+                                             "\nVersion: " + version + "\n")
+                if name not in missing_records:
+                    with (info / "RECORD").open("w", newline="") as stream:
+                        writer = csv.writer(stream)
+                        for relative in relatives:
+                            raw = files[relative]
+                            digest = "sha256=" + base64.urlsafe_b64encode(
+                                hashlib.sha256(raw).digest()).decode().rstrip("=")
+                            override_hash, size = row_overrides.get(relative, (None, len(raw)))
+                            writer.writerow((relative, override_hash or digest, str(size)))
+                distribution = synthetic_metadata.PathDistribution(info)
+                # Warm the real stdlib metadata parser outside the checked call.
+                list(distribution.files or ())
+                return distribution
+            for name, relatives in owners.items():
+                distributions.append(distribution_fixture(name, relatives))
+            if mutation == "duplicate-same-name-owner":
+                distributions.append(distribution_fixture("cadquery-ocp-novtk",
+                                                          ["OCP/BRep/__init__.py"], duplicate=True))
+            return site, files, specs, graph, distributions, native, active_origins
+        graph_fixture.serial = 0
+
+        def check_graph(**parameters):
+            site, files, specs, graph, distributions, native, active_origins = graph_fixture(**parameters)
+            def distribution(name):
+                matches = [item for item in distributions if
+                           item.metadata["Name"].lower().replace("_", "-") == name.lower().replace("_", "-")]
+                if not matches:
+                    raise synthetic_metadata.PackageNotFoundError(name)
+                return matches[0]
+            def fixed_spec(name, search=None, target=None):
+                expected = ([str(site / name.rsplit(".", 1)[0].replace(".", "/"))]
+                            if "." in name else None)
+                if expected is not None and list(search or ()) != expected:
+                    return None
+                if expected is None and str(site) not in list(search or ()):
+                    return None
+                return specs.get(name)
+            def active_spec(name, package=None):
+                spec = getattr(graph.get(name), "__spec__", None) or specs.get(name)
+                if name in active_origins:
+                    return ModuleSpec(name, spec.loader, origin=active_origins[name], is_package=True)
+                return spec
+            real_import = builtins.__import__
+            def import_without_native(name, *args, **kwargs):
+                if name == "OCP" or name.startswith("OCP.") or name == "build123d" or name.startswith("build123d."):
+                    self.fail("Origin guard attempted a native import: " + name)
+                return real_import(name, *args, **kwargs)
+            def inventory():
+                return {relative: ("symlink", str((site / relative).readlink()))
+                        if (site / relative).is_symlink() else
+                        ("file", (site / relative).read_bytes()) if (site / relative).is_file()
+                        else ("absent", None) for relative in files}
+            before_files = inventory()
+            with patch.dict(sys.modules), patch.object(sys, "path", [str(site), *sys.path]):
+                for name in tuple(sys.modules):
+                    if name == "OCP" or name.startswith("OCP.") or name == "build123d" or name.startswith("build123d."):
+                        sys.modules.pop(name)
+                sys.modules.update(graph)
+                before_graph = {name: module for name, module in sys.modules.items()
+                                if name == "OCP" or name.startswith("OCP.") or name == "build123d" or name.startswith("build123d.")}
+                before_namespace = {name: {key: id(value) for key, value in vars(module).items()}
+                                    for name, module in before_graph.items()}
+                before_path, before_meta = list(sys.path), list(sys.meta_path)
+                with patch("importlib.machinery.PathFinder.find_spec", side_effect=fixed_spec), \
+                     patch("importlib.util.find_spec", side_effect=active_spec), \
+                     patch.object(helper.metadata, "distribution", side_effect=distribution), \
+                     patch.object(helper.metadata, "distributions", return_value=tuple(distributions)), \
+                     patch.object(helper.metadata, "version", side_effect=lambda name: distribution(name).version), \
+                     patch("builtins.__import__", side_effect=import_without_native):
+                    try:
+                        result = helper._obs_native_origins(
+                            {"OCP.OCP": site / "OCP/OCP.cpython-311-x86_64-linux-gnu.so",
+                             "build123d.persistence": site / "build123d/persistence.py"}, site,
+                            None if parameters.get("empty") else native)
+                        self.assertIsNone(result)
+                    finally:
+                        after_graph = {name: module for name, module in sys.modules.items()
+                                       if name == "OCP" or name.startswith("OCP.") or name == "build123d" or name.startswith("build123d.")}
+                        self.assertEqual(after_graph, before_graph, "Guard changed the native module graph")
+                        self.assertEqual({name: {key: id(value) for key, value in vars(module).items()}
+                                          for name, module in after_graph.items()}, before_namespace)
+                        self.assertEqual(sys.path, before_path)
+                        self.assertEqual(sys.meta_path, before_meta)
+                        self.assertEqual(inventory(), before_files, "Guard changed synthetic source files")
+
+        # These legacy positives must remain valid before the new semantic RED.
+        check_graph(empty=True)
+        check_graph(canonical_alias=True)
+        try:
+            check_graph()
+        except ValueError as error:
+            # Outside subTest: exactly ONE parent-method FAIL, never an ERROR,
+            # skip or a collection/import failure on the unchanged implementation.
+            self.fail("RED: source/ownership-valid separate public BRep wrapper rejected: " + str(error))
+        check_graph(use_all=True)
+        with self.subTest(synthetic_import_ownership="pre-import-source-drift"), \
+             self.assertRaisesRegex(ValueError, r"(?i)(wrapper.*source|source.*wrapper)"):
+            check_graph(empty=True, mutation="altered-source")
+        for mutation, expected in (
+            ("missing-source", r"(?i)(wrapper.*source|source.*wrapper)"),
+            ("altered-source", r"(?i)(wrapper.*source|source.*wrapper)"),
+            ("symlink-source", r"(?i)(source|symlink)"),
+            ("foreign-wrapper-file", r"(?i)(origin|path|pinned runtime module)"),
+            ("wrong-module-name", r"(?i)(name|spec)"),
+            ("wrong-spec-name", r"(?i)(name|spec)"),
+            ("wrong-package", r"(?i)package"),
+            ("wrong-package-path", r"(?i)(package|path)"),
+            ("wrong-active-resolution", r"(?i)(active|origin|loader)"),
+            ("wrong-canonical-origin", r"(?i)(origin|pinned runtime module)"),
+            ("wrong-canonical-spec", r"(?i)(name|spec)"),
+            ("wrong-fixed-extension-origin", r"(?i)origin"),
+            ("missing-canonical", r"(?i)(canonical|extension)"),
+            ("missing-ownership", r"(?i)(RECORD|ownership)"),
+            ("wrong-owner", r"(?i)(RECORD|ownership)"),
+            ("extension-wrong-owner", r"(?i)(RECORD|ownership)"),
+            ("extension-duplicate-owner", r"(?i)(RECORD|ownership)"),
+            ("unloaded-source-drift", r"(?i)(wrapper.*source|source.*wrapper)"),
+            ("wrong-owner-version", r"(?i)(ownership|version)"),
+            ("duplicate-row", r"(?i)(RECORD|ownership)"),
+            ("duplicate-owner", r"(?i)(RECORD|ownership)"),
+            ("duplicate-same-name-owner", r"(?i)(RECORD|ownership)"),
+            ("missing-record", r"(?i)(RECORD|ownership)"),
+            ("record-hash-drift", r"(?i)(RECORD|ownership)"),
+            ("record-size-drift", r"(?i)(RECORD|ownership)"),
+            ("extra-export", r"(?i)export"),
+            ("missing-export", r"(?i)export"),
+            ("wrong-export", r"(?i)export"),
+            ("wrong-callable-export", r"(?i)export"),
+            ("missing-private-all-export", r"(?i)export"),
+            ("root-extra-export", r"(?i)export"),
+            ("wrong-extension-child", r"(?i)(extension|export)"),
+            ("wrong-version-export", r"(?i)(version|export)"),
+            ("wrong-parent-child", r"(?i)(child|export)"),
+            ("unexplained-alias", r"(?i)alias"),
+            ("nested-relative-target", r"(?i)(relative.*target|target.*relative)"),
+            ("bad-native-declaration", r"(?i)binding"),
+            ("bad-native-identity", r"(?i)binding"),
+        ):
+            with self.subTest(synthetic_import_ownership=mutation), self.assertRaisesRegex(ValueError, expected):
+                check_graph(mutation=mutation, use_all=mutation == "missing-private-all-export")
+
     def test_roster_lineage_and_duplicate_occurrence_capture(self):
         packet = self.packet()
         result = self.reader._validate_metadata_packet(packet, self.profile)

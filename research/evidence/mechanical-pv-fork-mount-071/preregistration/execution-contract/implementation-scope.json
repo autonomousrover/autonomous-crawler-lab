@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "First native metadata attempt failed before CAD; reviewed private loader environment fix; new ordinary verification pending.",
-  "base_source": "01f9affce60c405e8e4a7a758214c654a35744ad",
-  "base_tree": "e21034a2fbb95c737d1146f2d9cee9f65f35aa67",
+  "state": "Import-ownership regression source frozen/reviewed against unchangedguard; meaningful hostedREDpending; nativeV2failurepreserved.",
+  "base_source": "a86a7a1730d5203d3a9443772814390842b9c91e",
+  "base_tree": "d63c0e53d84e5d77dc706cecd68677417f067fe2",
   "source_sha256": {
     "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
@@ -29,13 +29,13 @@
   "whole_vehicle_qualified": false,
   "scope_boundary": "Native helper CI and pure EvidenceStore/coverage only; C00-C09 observer/collector not implemented or executed. No canonical workflow override. Runtime closure exact reviewed schema; actual A/B refs are external launch receipts, never self-containing scope.",
   "pending": [
-    "Actual guarded ordinary verification of reviewed loader fix; preserve any failure.",
-    "Fresh immutable native metadata A/B review and single capture only after full ordinary PASS; old B7906 never retried.",
-    "Complete native metadata/templates and new zero-skip observer qualification.",
-    "Full actual owner/query/frame/mask target scope/C00-C09 collector and original fit/manufacturing/production-review/loaded-platform/final publication."
+    "ActualmeaningfulhostedREDforthetest-onlyimportownershipregression; preserveoutcome.",
+    "Reviewedsharedguardimplementation+authliteralrebindingsafteractualRED, thenfullordinaryGREEN.",
+    "Freshimmutablenativecaptureonlyafterfullordinaryandlaunchreview; no oldB retry.",
+    "Native metadata/templates, zero-skipobserver, actualfulltargetC00-C09 andalloriginalfit/manufacturing/production-review/loaded-platform/finalpublication."
   ],
-  "assembled_at": "2026-12-08T11:59:43.705605+00:00",
-  "revision": 12,
+  "assembled_at": "2026-12-08T12:53:07.326485+00:00",
+  "revision": 13,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -299,12 +299,12 @@
     "profile": {
       "path": "configs/mechanical-r2/pv071-metadata-profile.json",
       "bytes": 26972,
-      "sha256": "def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648"
+      "sha256": "cc5d6bd2d64a02027b1c994195130b072802b7174affe87e231eb8f424294635"
     },
     "test": {
       "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
-      "bytes": 56803,
-      "sha256": "c492121b2e5c440d00aa7d0fd001487a87062774d794a55887cb3c34302dfa13"
+      "bytes": 84576,
+      "sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7"
     },
     "workflow_template": {
       "path": "configs/mechanical-r2/pv071-metadata-workflow.yml",
@@ -329,17 +329,17 @@
       "tools/pv071_metadata_ci.py": {
         "path": "tools/pv071_metadata_ci.py",
         "bytes": 86718,
-        "sha256": "168e103ce35343ed1b65babf706c20b2c8871da7d7608faaa68337f894c150d4"
+        "sha256": "adb0e54cd2256d7f1a0cacea6bab2e6fe58068bbe48fd3435d0ab5dd8aff707c"
       },
       "experiments/pv071_metadata_071.py": {
         "path": "experiments/pv071_metadata_071.py",
         "bytes": 94676,
-        "sha256": "85da0d99d9c4425c9bf55c593102d1e80d4c635669f89b83e7f66e6405ebb0b7"
+        "sha256": "b20d7391b473ee138a3c15b33524343c2f6fb1438dd550eb086f2419487e2885"
       }
     },
     "ordinary_current_observed": false,
     "native_executed": true,
-    "source_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/loader-env-fix/source-review.json",
+    "source_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/design-review.json",
     "native_completed": false,
     "first_native": {
       "run": 48051590717,
@@ -390,6 +390,112 @@
       "source_audit_version": "0.6.0",
       "installed_dispatch_skill_version": "0.8.0"
     },
-    "loader_fix": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/loader-env-fix/checkpoint.json"
+    "loader_fix": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/loader-env-fix/checkpoint.json",
+    "import_ownership": {
+      "schema_version": 1,
+      "state": "Reviewed test-only import-ownership regression; actual hosted RED pending",
+      "prepared_at": "2026-12-08T12:53:07.326485+00:00",
+      "base_source": "a86a7a1730d5203d3a9443772814390842b9c91e",
+      "local_base": "4a75288535197cf60eea016833e79c1d2bf32204",
+      "base_tree": "d63c0e53d84e5d77dc706cecd68677417f067fe2",
+      "changed_files": {
+        "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py": {
+          "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+          "bytes": 84576,
+          "sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7"
+        },
+        "configs/mechanical-r2/pv071-metadata-profile.json": {
+          "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+          "bytes": 26972,
+          "sha256": "cc5d6bd2d64a02027b1c994195130b072802b7174affe87e231eb8f424294635"
+        },
+        "tools/pv071_metadata_ci.py": {
+          "path": "tools/pv071_metadata_ci.py",
+          "bytes": 86718,
+          "sha256": "adb0e54cd2256d7f1a0cacea6bab2e6fe58068bbe48fd3435d0ab5dd8aff707c"
+        },
+        "experiments/pv071_metadata_071.py": {
+          "path": "experiments/pv071_metadata_071.py",
+          "bytes": 94676,
+          "sha256": "b20d7391b473ee138a3c15b33524343c2f6fb1438dd550eb086f2419487e2885"
+        }
+      },
+      "design": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/design.json",
+      "design_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/design-review.json",
+      "regression": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/regression.json",
+      "authentication_only": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/auth-rebind.json",
+      "unchanged": "Actualhelper4a2/qualified42423Bprefix, legacycontroller+8CItest, native10fixture, observer17/scope, allgeometry/numericlimits/policies/installer/lock/template; no guardimplementationyet.",
+      "previous_ordinary": {
+        "run": 48055482433,
+        "job": 147439760919,
+        "source": "a86a7a1730d5203d3a9443772814390842b9c91e",
+        "tested_merge": "fed569a93f64d8581179b57c6afc8fa28fc01529",
+        "tree": "d63c0e53d84e5d77dc706cecd68677417f067fe2",
+        "total": 195,
+        "pass": 176,
+        "explicit_skip": 19,
+        "fail": 0,
+        "error": 0,
+        "pages": 109,
+        "site_files": 4761,
+        "original_receipt": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/previous-ordinary-original.json",
+        "corrected_receipt": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/previous-ordinary.json",
+        "erratum": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/previous-ordinary-count-erratum.json",
+        "independent_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/previous-ordinary-review.json"
+      },
+      "actual_native_failure": {
+        "run": 48057360502,
+        "job": 147446225019,
+        "A": "a86a7a1730d5203d3a9443772814390842b9c91e",
+        "B": "2a263cfdd8417bf726d9547854752746ed3a1fab",
+        "capture_exit": 1,
+        "child_exit": 2,
+        "error": "Observer preloaded OCP alias is outside the pinned extension: OCP.BRep",
+        "B0": 66585,
+        "reader_entered": true,
+        "retained_metadata_science": false,
+        "cleanup": "BothactualobservationsPASSscratch/groupabsent",
+        "no_resource_stop": true,
+        "permanent_observe_only_never_retry": true,
+        "evidence_directory": "research/evidence/mechanical-pv-fork-mount-071/metadata-first-native/2a263cfdd8417bf726d9547854752746ed3a1fab/run-48057360502-attempt-1/"
+      },
+      "source_proof": {
+        "archive": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/source-proof.zip",
+        "index": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/source-proof.json",
+        "network_bytes": 66105,
+        "source_bytes": 1432,
+        "native_RECORD_not_retrieved": true,
+        "native_whole_wheel_not_downloaded": true,
+        "actual_alias_roster_unobserved": true,
+        "nested_public_wrappers": "HOLD/relative-targetmismatch; exactcanonicalnamespaceidentityremainsseparate"
+      },
+      "expected_ordinary": {
+        "methods": 195,
+        "pass": 175,
+        "explicit_skip": 19,
+        "fail": 1,
+        "error": 0,
+        "new_parent_failure": "test_runtime_and_recheck_enforce_exact_pins",
+        "observed": false,
+        "reason": "CompletevalidnonidenticalpublicBRep wrapper must cause explicitassertionfailure againstunchangedactualguard."
+      },
+      "implementation": false,
+      "new_native_run": false,
+      "engineering_credit": false,
+      "next": "Exactpacketreview, sourcecheckpoint+draftPR40publication, observeactualordinaryRED. OnlyafterverifiedmeaningfulRED implementreviewedsharedguard, rebindpins andfullordinaryGREENbeforefreshnativeA/Breview.",
+      "independent_test_source_review": {
+        "json": {
+          "path": ".tools/pv071-import-regression-source-review.json",
+          "sha256": "03f7533db018d83f0e0ecbbe529262f3e2c56d0f8ccbdc38b8433e7872517074",
+          "raw_utf8": "{\n  \"spec\": \"PASS\",\n  \"quality\": \"PASS\",\n  \"files\": {\n    \"tests/test_mechanical_r2_pv_fork_metadata_ci_071.py\": {\n      \"bytes\": 84576,\n      \"sha256\": \"f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7\"\n    },\n    \"configs/mechanical-r2/pv071-metadata-profile.json\": {\n      \"bytes\": 26972,\n      \"sha256\": \"cc5d6bd2d64a02027b1c994195130b072802b7174affe87e231eb8f424294635\"\n    },\n    \"tools/pv071_metadata_ci.py\": {\n      \"bytes\": 86718,\n      \"sha256\": \"adb0e54cd2256d7f1a0cacea6bab2e6fe58068bbe48fd3435d0ab5dd8aff707c\"\n    },\n    \"experiments/pv071_metadata_071.py\": {\n      \"bytes\": 94676,\n      \"sha256\": \"b20d7391b473ee138a3c15b33524343c2f6fb1438dd550eb086f2419487e2885\"\n    }\n  },\n  \"scope\": \"guarded ordinary test-only RED source preparation\",\n  \"metadata_methods\": 10,\n  \"original_target_method_statements_preserved\": 25,\n  \"tests_executed\": false,\n  \"actual_tests\": false,\n  \"actual_red_observed\": false,\n  \"native_authorized\": false\n}\n"
+        },
+        "markdown": {
+          "path": ".tools/pv071-import-regression-source-review.md",
+          "sha256": "70b108e37baf4f97c4644e95a73b4e2caa6051a92a18a498d7da09254ad7835a",
+          "raw_utf8": "# PV071 import ownership regression source review\n\n**Spec PASS. Quality PASS for publishing the guarded ordinary test-only RED candidate.**\n\nThe revised test adds one block to the existing runtime-pin method. The original 25 statements and the other nine methods are intact. The profile recipe is the only changed profile field. Both controller and reader reverse byte for byte to their prior snapshots when the one profile hash literal is restored. The existing helper and geometry are outside this change.\n\nThe source authors a closed 318-path fixture with synthetic package files, actual stdlib PathDistribution parsing and sentinel identities. It calls the real guard and preserves the absent-graph and canonical-identity positives before invoking the separate-wrapper positive. The new positive checks the top extension attachment, root BRep child, exact source and ownership, and original version identity. A rejection by the original guard becomes an explicit parent-method assertion failure outside subtests. The negative controls perturb origin, ownership, export identity or relative targets after a valid synthetic baseline, and the graph checks guard against unwanted imports or mutation.\n\nThe expected 175 pass, 19 skip, one failure and zero error outcome remains a prediction. No subject imports, tests, native calls, network requests or jobs ran in this audit. Actual RED must be verified before implementation. No native authorization or engineering credit follows.\n"
+        },
+        "scope": "Exact four-source review preserved verbatim here; no extra runtime file/path"
+      }
+    }
   }
 }
