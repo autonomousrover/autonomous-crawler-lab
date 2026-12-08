@@ -1,0 +1,31 @@
+{
+  "scope": "Test-first static screenshot route only; no new native geometry or capture request",
+  "baseline": "642b12463a68c67356e3c896c34be2f3191fdff8",
+  "mode": "capture-gnss067-attempt01",
+  "manifest": {
+    "path": "configs/dispatch/capture-gnss067-attempt01-manifest.json",
+    "sha256": "4d758c1d5bfde9b3744bf4380b4fcde24db37e6d50029d78193c87ffa7e1e298",
+    "paths": 6,
+    "bytes": 38439,
+    "native_run": 47842641817,
+    "rows": 5,
+    "filter": "Euclidean extent error"
+  },
+  "policy": {
+    "path": "configs/dispatch/capture-gnss067-attempt01-policy.json",
+    "sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+    "byte_identical_to": "capture-source065-attempt03-policy.json"
+  },
+  "prior_source_publication": {
+    "run": 47847498646,
+    "source": "93a8a1c8d70fd9f5f458bf655664006d608b5b77",
+    "tested_merge": "31f4ed825fc9962a9d52f496ac477e9036d52b0b",
+    "artifact": 16071209899,
+    "bytes": 164944,
+    "sha256": "155466a1b22b25f4b00395f9a2bbf890b10dc11f92f4bf40e6f05a8919e8a9ba"
+  },
+  "test_methods": 104,
+  "expected_RED": "Missing explicit067capturemode/manifest loader/auth route/selector; prior14modes retained",
+  "native067": "Terminal nominalextentpassed; own actualscreenshotpending",
+  "request": "NONE; fullreview/GREEN/sourcefreeze precedeone-shot"
+}

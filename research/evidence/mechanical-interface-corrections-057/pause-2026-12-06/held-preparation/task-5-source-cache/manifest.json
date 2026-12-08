@@ -1,0 +1,794 @@
+{
+  "schema_version": 1,
+  "method": "Unauthenticated curl GET, HTTPS only, capped body sizes, all response header blocks retained. Hashes are of local bytes. No user browser data.",
+  "curl_version": "curl 8.7.1 (x86_64-apple-darwin25.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.68.1",
+  "per_file_limit_bytes": 5242880,
+  "total_cache_limit_bytes": 15728640,
+  "records": [
+    {
+      "id": "ascent18-oem-product",
+      "source_kind": "oem_product",
+      "mpn_scope": "RER43483 is retailer mapping; owned trim unknown",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler?variant=52649719693679",
+      "attempt_started_utc": "2026-12-06T01:32:07Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent18-oem-product.headers",
+        "bytes": 1723,
+        "sha256": "127b8d17e614129a014b32209952568ac156682a955aef5b3a0ec2158e7b74be"
+      },
+      "retrieval_utc": "2026-12-06T01:32:07Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler?variant=52649719693679",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 429",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "ascent10-oem-product",
+      "source_kind": "oem_product",
+      "mpn_scope": "RER22768 is retailer mapping",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/products/everestascent",
+      "attempt_started_utc": "2026-12-06T01:32:07Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent10-oem-product.headers",
+        "bytes": 1725,
+        "sha256": "6e34ec19d04c2ed4e89a7910ee6efd34160e841a85eccc861b61becb9aa20bfa"
+      },
+      "retrieval_utc": "2026-12-06T01:32:07Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/everestascent",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 429",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "dagu-oem-product",
+      "source_kind": "oem_product",
+      "mpn_scope": "RS003B75",
+      "manual_revision": null,
+      "requested_url": "https://www.dagurobot.com/RS003B75.html",
+      "attempt_started_utc": "2026-12-06T01:32:07Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "dagu-oem-product.html.gz",
+        "bytes": 36004,
+        "sha256": "2d77d17f64a27c43982fecbf1ed77e2f552f546a0130871678ee0be53812ab2b",
+        "content_encoding": "gzip",
+        "decoded_content_sha256": "edf21210c996d1c758d5add264798db1840f3ccbc126c9f73339f842c07f6f9d",
+        "decoded_content_bytes": 207500
+      },
+      "response_headers": {
+        "path": "dagu-oem-product.headers",
+        "bytes": 925,
+        "sha256": "6d531ce0bcd56fa6db6eeec886c4a390b409588a21c686941e13628f446e1ef2"
+      },
+      "retrieval_utc": "2026-12-06T01:32:10Z",
+      "http_status": 200,
+      "effective_url": "https://www.dagurobot.com/RS003B75.html",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 36004,
+      "curl_exit_code": 0,
+      "status": "retained"
+    },
+    {
+      "id": "dagu-pololu-product",
+      "source_kind": "supplier_technical_description",
+      "mpn_scope": "RS003B75 / Pololu 1563",
+      "manual_revision": null,
+      "requested_url": "https://www.pololu.com/product/1563",
+      "attempt_started_utc": "2026-12-06T01:32:10Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "dagu-pololu-product.html",
+        "bytes": 65631,
+        "sha256": "53cd46578e6c88157f4a340e99e24a8ee20e1a5978168f85584ade9a35f93aa2"
+      },
+      "response_headers": {
+        "path": "dagu-pololu-product.headers",
+        "bytes": 969,
+        "sha256": "1e722993d06ed752d14993bd834728c1c56ca677c41ebea0495aef5efecdc5fb"
+      },
+      "retrieval_utc": "2026-12-06T01:32:10Z",
+      "http_status": 200,
+      "effective_url": "https://www.pololu.com/product/1563",
+      "content_type": "text/html; charset=utf-8",
+      "reported_download_bytes": 65631,
+      "curl_exit_code": 0,
+      "status": "retained"
+    },
+    {
+      "id": "dagu-tme-pololu-sheet",
+      "source_kind": "supplier_authored_datasheet_importer_hosted",
+      "mpn_scope": "DAGU-RS003B75 / Pololu 1563",
+      "manual_revision": "Pololu product datasheet; no revision identified",
+      "requested_url": "https://www.tme.com/Document/3042ea29739d84f52c2c511fe0a15337/DAGU-RS003B75.pdf",
+      "attempt_started_utc": "2026-12-06T01:32:10Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "dagu-tme-pololu-sheet.headers",
+        "bytes": 2196,
+        "sha256": "7d9de0f799c3e04cdf2dabf498a4a740acfff78a46dfd6957e7c47d60041495d"
+      },
+      "retrieval_utc": "2026-12-06T01:32:10Z",
+      "http_status": 403,
+      "effective_url": "https://www.tme.com/Document/3042ea29739d84f52c2c511fe0a15337/DAGU-RS003B75.pdf",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 403",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "ascent18-oem-manual",
+      "source_kind": "oem_linked_manual_original",
+      "mpn_scope": "brushed Ascent-18; exact owned SKU unknown",
+      "manual_revision": "Verify from original PDF if retrievable",
+      "requested_url": "https://drive.usercontent.google.com/download?id=1JAdic4eCIFJRQ-XWygVB1BTW4FHep1Cx&export=download&authuser=0",
+      "attempt_started_utc": "2026-12-06T01:32:10Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent18-oem-manual.headers",
+        "bytes": 5688,
+        "sha256": "8a5cc76144e7da0a8c0041a111a952509c758045a0cd4f6ed7273d8865fdb1ed"
+      },
+      "retrieval_utc": "2026-12-06T01:32:14Z",
+      "http_status": 200,
+      "effective_url": "https://drive.usercontent.google.com/download?id=1JAdic4eCIFJRQ-XWygVB1BTW4FHep1Cx&export=download&authuser=0",
+      "content_type": "application/octet-stream",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) Maximum file size exceeded",
+      "status": "body_over_cap",
+      "content_length_advertised_bytes": 14787315
+    },
+    {
+      "id": "ascent10-oem-manual",
+      "source_kind": "oem_linked_manual_original",
+      "mpn_scope": "Everest Ascent 1/10 brushed",
+      "manual_revision": "Verify from original PDF if retrievable",
+      "requested_url": "https://drive.usercontent.google.com/download?id=1XfoeqaipdYG7SeZjO2Yd-8ZdGXo6Tsf-&export=download&authuser=0",
+      "attempt_started_utc": "2026-12-06T01:32:14Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent10-oem-manual.headers",
+        "bytes": 5679,
+        "sha256": "eb52bf00438ba65ffda41715167127a858654273542199a7ffb7c40dca74d089"
+      },
+      "retrieval_utc": "2026-12-06T01:32:16Z",
+      "http_status": 200,
+      "effective_url": "https://drive.usercontent.google.com/download?id=1XfoeqaipdYG7SeZjO2Yd-8ZdGXo6Tsf-&export=download&authuser=0",
+      "content_type": "application/octet-stream",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) Maximum file size exceeded",
+      "status": "body_over_cap",
+      "content_length_advertised_bytes": 10394044
+    },
+    {
+      "id": "ascent18-amain-manual",
+      "source_kind": "oem_authored_manual_retailer_mirror",
+      "mpn_scope": "HS brushed Ascent-18, mirror indexed under RER43481",
+      "manual_revision": "MAN-ASCENT18-2026-1-26",
+      "requested_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf",
+      "attempt_started_utc": "2026-12-06T01:32:16Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent18-amain-manual.headers",
+        "bytes": 709,
+        "sha256": "9445a4f91f513664baa3942fb8350ac52bfc51ebe931febf834fa76d793ac976"
+      },
+      "retrieval_utc": "2026-12-06T01:32:16Z",
+      "http_status": 403,
+      "effective_url": "https://images.amainhobbies.com/images/resources/RER43481/Manuals/1-RER4348_Ascent-18_4WD_RTR_Brushed_Rock_Crawler%20-%20Manual.pdf",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 403",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "ascent10-devicereport-manual",
+      "source_kind": "oem_authored_manual_third_party_mirror",
+      "mpn_scope": "Everest Ascent 1/10 brushed",
+      "manual_revision": "MANQS-ASCENT-2025-1-10",
+      "requested_url": "https://device.report/m/534513bc38f45835ae1dbcd007384fcbf5c3f29822f248424cfbd02e14bb1aa2.pdf",
+      "attempt_started_utc": "2026-12-06T01:32:16Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent10-devicereport-manual.headers",
+        "bytes": 1355,
+        "sha256": "d5b44b0bc6c313747ccb56011dba04ebddcc1cdf1c99dcb4cd029671e448fc85"
+      },
+      "retrieval_utc": "2026-12-06T01:32:16Z",
+      "http_status": 403,
+      "effective_url": "https://device.report/m/534513bc38f45835ae1dbcd007384fcbf5c3f29822f248424cfbd02e14bb1aa2.pdf",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 403",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "ascent10-manualsplus-compressed",
+      "source_kind": "oem_authored_manual_third_party_optimized_mirror",
+      "mpn_scope": "Everest Ascent 1/10 brushed",
+      "manual_revision": "Confirm edition from readable cover",
+      "requested_url": "https://manuals.plus/m/7be70f7c39f25459bf1d44ea3d499557088438893c18e74d254fff28d9284ed2_optim.pdf",
+      "attempt_started_utc": "2026-12-06T01:32:16Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent10-manualsplus-compressed.headers",
+        "bytes": 1747,
+        "sha256": "0bc964e84eef526864de46d0349a8be5410d12ed2d78300d20adb490ccfb14f7"
+      },
+      "retrieval_utc": "2026-12-06T01:32:17Z",
+      "http_status": 403,
+      "effective_url": "https://manuals.plus/m/7be70f7c39f25459bf1d44ea3d499557088438893c18e74d254fff28d9284ed2",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 403",
+      "status": "http_or_transport_failure"
+    },
+    {
+      "id": "ascent18-oem-manual-viewer",
+      "source_kind": "oem_linked_manual_viewer_metadata",
+      "mpn_scope": "brushed Ascent-18",
+      "manual_revision": "Viewer filename MAN_ASCENT18.pdf",
+      "requested_url": "https://drive.google.com/file/d/1JAdic4eCIFJRQ-XWygVB1BTW4FHep1Cx/view?usp=drive_link",
+      "attempt_started_utc": "2026-12-06T01:32:17Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "ascent18-oem-manual-viewer.html",
+        "bytes": 86357,
+        "sha256": "6487089820d3c8dced6d76f7ba42d06b52e9c19a834fdf1e50f718b9eb554eda"
+      },
+      "response_headers": {
+        "path": "ascent18-oem-manual-viewer.headers",
+        "bytes": 5448,
+        "sha256": "429250b2661a60ceb35c5889a36640afe5748465a684657f9774ce68b676eacc"
+      },
+      "retrieval_utc": "2026-12-06T01:32:17Z",
+      "http_status": 200,
+      "effective_url": "https://drive.google.com/file/d/1JAdic4eCIFJRQ-XWygVB1BTW4FHep1Cx/view?usp=drive_link",
+      "content_type": "text/html; charset=utf-8",
+      "reported_download_bytes": 86357,
+      "curl_exit_code": 0,
+      "status": "retained"
+    },
+    {
+      "id": "ascent10-oem-manual-viewer",
+      "source_kind": "oem_linked_manual_viewer_metadata",
+      "mpn_scope": "Everest Ascent 1/10 brushed",
+      "manual_revision": "Viewer filename MAN_ASCENT.pdf",
+      "requested_url": "https://drive.google.com/file/d/1XfoeqaipdYG7SeZjO2Yd-8ZdGXo6Tsf-/view?usp=drive_link",
+      "attempt_started_utc": "2026-12-06T01:32:17Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "ascent10-oem-manual-viewer.html",
+        "bytes": 86467,
+        "sha256": "cd8e99b550e44cead2b55c502d9552a2d361740b002e7b39aa6af1094f4f947d"
+      },
+      "response_headers": {
+        "path": "ascent10-oem-manual-viewer.headers",
+        "bytes": 5461,
+        "sha256": "f3ef86b3d9c087c9d6c00056ac77e7e7e1103c8bc11b448905665bbf3aa58d7e"
+      },
+      "retrieval_utc": "2026-12-06T01:32:17Z",
+      "http_status": 200,
+      "effective_url": "https://drive.google.com/file/d/1XfoeqaipdYG7SeZjO2Yd-8ZdGXo6Tsf-/view?usp=drive_link",
+      "content_type": "text/html; charset=utf-8",
+      "reported_download_bytes": 86467,
+      "curl_exit_code": 0,
+      "status": "retained"
+    },
+    {
+      "id": "redcat-oem-manual-index",
+      "source_kind": "oem_document_index",
+      "mpn_scope": "Ascent and Ascent-18",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/pages/manuals",
+      "attempt_started_utc": "2026-12-06T01:32:17Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "redcat-oem-manual-index.html",
+        "bytes": 303891,
+        "sha256": "906662d9285fc6db24452053ab7c8fb0a489529aebe0822b3418528894d841b6"
+      },
+      "response_headers": {
+        "path": "redcat-oem-manual-index.headers",
+        "bytes": 4771,
+        "sha256": "9ab6df77bf790f6768848052fed4bc24cf79ebfe0cd0696c9d9d7a227a560e37"
+      },
+      "retrieval_utc": "2026-12-06T01:32:18Z",
+      "http_status": 200,
+      "effective_url": "https://www.redcatracing.com/pages/manuals",
+      "content_type": "text/html; charset=utf-8",
+      "reported_download_bytes": 303891,
+      "curl_exit_code": 0,
+      "status": "retained"
+    },
+    {
+      "id": "ascent18-oem-esc",
+      "source_kind": "oem_component",
+      "mpn_scope": "RER28451 R3C-ER",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/products/rer28451?variant=40576418218074",
+      "attempt_started_utc": "2026-12-06T01:32:18Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent18-oem-esc.headers",
+        "bytes": 1719,
+        "sha256": "7ad395bd6fcd22448b6943dc8ffd596a80114861b893d6f552555b9c05572dd0"
+      },
+      "retrieval_utc": "2026-12-06T01:32:18Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/rer28451?variant=40576418218074",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 429",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "ascent18-oem-motor",
+      "source_kind": "oem_component",
+      "mpn_scope": "RER30068",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/products/rer30068",
+      "attempt_started_utc": "2026-12-06T01:32:18Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent18-oem-motor.headers",
+        "bytes": 1723,
+        "sha256": "9416416b7511c09401af527d87a409650782f682b30965a7b57908cb072ed6af"
+      },
+      "retrieval_utc": "2026-12-06T01:32:18Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/rer30068",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 429",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "ascent18-oem-servo",
+      "source_kind": "oem_component",
+      "mpn_scope": "RER21791 HX-M4K",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/products/rer21791",
+      "attempt_started_utc": "2026-12-06T01:32:18Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent18-oem-servo.headers",
+        "bytes": 1719,
+        "sha256": "2e6955aed8538b555378728f20c97ce00f7958cf16e382ff674227f7496ca7ea"
+      },
+      "retrieval_utc": "2026-12-06T01:32:18Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/rer21791",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 429",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "ascent10-oem-esc",
+      "source_kind": "oem_component",
+      "mpn_scope": "RER22355 HX-1040 V4",
+      "manual_revision": "V4",
+      "requested_url": "https://www.redcatracing.com/products/rer22355",
+      "attempt_started_utc": "2026-12-06T01:32:18Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent10-oem-esc.headers",
+        "bytes": 1721,
+        "sha256": "943e0b26c536e7d29b5ae3f441a86def022016b673bda15214596f8003b2fe8b"
+      },
+      "retrieval_utc": "2026-12-06T01:32:18Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/rer22355",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 429",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "ascent10-oem-motor",
+      "source_kind": "oem_component",
+      "mpn_scope": "RER22356",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/products/rer22356",
+      "attempt_started_utc": "2026-12-06T01:32:18Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent10-oem-motor.headers",
+        "bytes": 1721,
+        "sha256": "12716d2a19d9ed569c49a3d84977b5100810bd6ed133f8c10772b80e6f5cdda8"
+      },
+      "retrieval_utc": "2026-12-06T01:32:18Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/rer22356",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 429",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "dagu-tme-product",
+      "source_kind": "importer_product_record",
+      "mpn_scope": "DAGU-RS003B75",
+      "manual_revision": null,
+      "requested_url": "https://www.tme.eu/en/details/dagu-rs003b75/frames-and-chassis/pololu/dagu-wild-thumper-6wd/",
+      "attempt_started_utc": "2026-12-06T01:32:18Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "dagu-tme-product.headers",
+        "bytes": 2195,
+        "sha256": "727486a08103c258768489c571934c0fd611df4a61f752a6f380ab341508afbc"
+      },
+      "retrieval_utc": "2026-12-06T01:32:19Z",
+      "http_status": 403,
+      "effective_url": "https://www.tme.eu/en/details/dagu-rs003b75/frames-and-chassis/pololu/dagu-wild-thumper-6wd/",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 403",
+      "status": "http_or_transport_failure",
+      "indexed_source_view": {
+        "method": "public web index inspected without user browser",
+        "observed_utc_date": "2026-12-06",
+        "facts_path": "fact-table.json",
+        "qualification": "Study facts are transcribed from the indexed source. No HTTP body or headers are attributed to the index view."
+      }
+    },
+    {
+      "id": "dagu-pololu-motor",
+      "source_kind": "supplier_motor_family_not_exact_chassis_revision",
+      "mpn_scope": "Pololu 1575",
+      "manual_revision": null,
+      "requested_url": "https://www.pololu.com/product/1575",
+      "attempt_started_utc": "2026-12-06T01:32:19Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "dagu-pololu-motor.html",
+        "bytes": 110180,
+        "sha256": "200cab499a82e4e61ab4d5d9a48316ecee7c2677754409c0459d37a242cc54b2"
+      },
+      "response_headers": {
+        "path": "dagu-pololu-motor.headers",
+        "bytes": 969,
+        "sha256": "41bab01042d4e536f2c60613d3d78328d5f56810a023867a2c0dd8961364c551"
+      },
+      "retrieval_utc": "2026-12-06T01:32:19Z",
+      "http_status": 200,
+      "effective_url": "https://www.pololu.com/product/1575",
+      "content_type": "text/html; charset=utf-8",
+      "reported_download_bytes": 110180,
+      "curl_exit_code": 0,
+      "status": "retained"
+    },
+    {
+      "id": "ascent18-summit-sku",
+      "source_kind": "retailer_identity_crosswalk",
+      "mpn_scope": "RER43483",
+      "manual_revision": null,
+      "requested_url": "https://www.summitracing.com/part/redcat-racing/rer43483/8778103",
+      "attempt_started_utc": "2026-12-06T01:32:19Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "ascent18-summit-sku-challenge.html",
+        "bytes": 1032,
+        "sha256": "100469318c1773fcd73bc0aae1a9dc610be4f72fc60e547776f8563d95f2d389"
+      },
+      "response_headers": {
+        "path": "ascent18-summit-sku.headers",
+        "bytes": 582,
+        "sha256": "c5d6f11b77c8f6c1bdb911914512291baff9c81c82b3b8dd76e918f8faf8dca2"
+      },
+      "retrieval_utc": "2026-12-06T01:32:19Z",
+      "http_status": 200,
+      "effective_url": "https://www.summitracing.com/part/redcat-racing/rer43483/8778103",
+      "content_type": "text/html",
+      "reported_download_bytes": 1032,
+      "curl_exit_code": 0,
+      "status": "http_200_challenge_body_retained",
+      "qualification": "This is a challenge response, not the retail product content. The SKU mapping is a separate indexed retailer observation."
+    },
+    {
+      "id": "ascent10-island-sku",
+      "source_kind": "retailer_identity_crosswalk",
+      "mpn_scope": "RER22768",
+      "manual_revision": null,
+      "requested_url": "https://islandhobbynut.com/products/redcat-ascent-lcg-rtr-scale-1-10-4x4-rtr-rock-crawler-blue-w-2-4ghz-radio-rer22768",
+      "attempt_started_utc": "2026-12-06T01:32:19Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "ascent10-island-sku.html",
+        "bytes": 605309,
+        "sha256": "58ac68b63387d95f6df80b29b8812a2d0b7be00075f9a0bf44f4f972358d016d"
+      },
+      "response_headers": {
+        "path": "ascent10-island-sku.headers",
+        "bytes": 3615,
+        "sha256": "3cb27f48b609aa83586967b86942a222854d3be56858249f96f56b42f14cacdc"
+      },
+      "retrieval_utc": "2026-12-06T01:32:20Z",
+      "http_status": 200,
+      "effective_url": "https://islandhobbynut.com/products/redcat-ascent-lcg-rtr-scale-1-10-4x4-rtr-rock-crawler-blue-w-2-4ghz-radio-rer22768",
+      "content_type": "text/html; charset=utf-8",
+      "reported_download_bytes": 605309,
+      "curl_exit_code": 0,
+      "status": "retained"
+    },
+    {
+      "id": "ascent18-devicereport-extract",
+      "source_kind": "third_party_text_rendering_of_oem_manual",
+      "mpn_scope": "HS Ascent-18",
+      "manual_revision": "MAN-ASCENT18-2026-1-26",
+      "requested_url": "https://device.report/manual/19992879",
+      "attempt_started_utc": "2026-12-06T01:32:20Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent18-devicereport-extract.headers",
+        "bytes": 1355,
+        "sha256": "021e09cb325b92ea6b41339a7390b7c6cd3243ee8c499889bde58db0fd70e68d"
+      },
+      "retrieval_utc": "2026-12-06T01:32:20Z",
+      "http_status": 403,
+      "effective_url": "https://device.report/manual/19992879",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "error": "curl: (56) The requested URL returned error: 403",
+      "status": "http_or_transport_failure"
+    },
+    {
+      "id": "ascent18-oem-product-retry1",
+      "source_kind": "oem_product",
+      "mpn_scope": "RER43483 is retailer mapping; owned trim unknown",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler?variant=52649719693679",
+      "attempt_started_utc": "2026-12-06T01:33:16Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent18-oem-product-retry1.headers",
+        "bytes": 1721,
+        "sha256": "02270ba031f368edf79f36310d5946fb8aefbf01d1e354c51df7f846ce1b781b"
+      },
+      "retrieval_utc": "2026-12-06T01:33:16Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/redcat-ascent-18-crawler-1-18-rock-crawler?variant=52649719693679",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "status": "http_or_transport_failure",
+      "error": "curl: (56) The requested URL returned error: 429"
+    },
+    {
+      "id": "ascent10-oem-product-retry1",
+      "source_kind": "oem_product",
+      "mpn_scope": "RER22768 is retailer mapping",
+      "manual_revision": null,
+      "requested_url": "https://www.redcatracing.com/products/everestascent",
+      "attempt_started_utc": "2026-12-06T01:33:16Z",
+      "method": "GET",
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "ascent10-oem-product-retry1.headers",
+        "bytes": 1731,
+        "sha256": "f4c927e3636e5e305dfd175898eef12f9fafc633ea7c6cadbfd53c12e00e98cd"
+      },
+      "retrieval_utc": "2026-12-06T01:33:16Z",
+      "http_status": 429,
+      "effective_url": "https://www.redcatracing.com/products/everestascent",
+      "content_type": "text/plain",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "status": "http_or_transport_failure",
+      "error": "curl: (56) The requested URL returned error: 429"
+    },
+    {
+      "id": "ascent18-galli-sku",
+      "source_kind": "retailer_identity_and_compact_dimensions",
+      "mpn_scope": "RER43483",
+      "manual_revision": null,
+      "requested_url": "https://www.gallimods.com/shop/RC-Cars--Trucks--IN-STOCK/REDCAT-RACING-Cars--Trucks--In-stock/p/118-Ascent-18-4WD-RTR-Rock-Crawler-Green-x100185699.htm",
+      "attempt_started_utc": "2026-12-06T01:33:47Z",
+      "retrieval_utc": "2026-12-06T01:33:47Z",
+      "method": "GET",
+      "http_status": 200,
+      "effective_url": "https://www.gallimods.com/shop/RC-Cars--Trucks--IN-STOCK/REDCAT-RACING-Cars--Trucks--In-stock/p/118-Ascent-18-4WD-RTR-Rock-Crawler-Green-x100185699.htm",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 283206,
+      "curl_exit_code": 0,
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "ascent18-galli-sku.html",
+        "bytes": 283206,
+        "sha256": "aca29c3b1c2b6671c32d404896486d66505c6196e028d283a094f988a37e6c0f"
+      },
+      "response_headers": {
+        "path": "ascent18-galli-sku.headers",
+        "bytes": 512,
+        "sha256": "eda5a003b488fd375317e6417492c01c72ffd8044d46e7597cfd38aee9c15e73"
+      },
+      "status": "retained"
+    },
+    {
+      "id": "ascent18-fastrc-sku",
+      "source_kind": "retailer_identity_crosswalk",
+      "mpn_scope": "RER43483",
+      "manual_revision": null,
+      "requested_url": "https://www.fastrcparts.com/part/RER43483",
+      "attempt_started_utc": "2026-12-06T01:33:47Z",
+      "retrieval_utc": "2026-12-06T01:33:48Z",
+      "method": "GET",
+      "http_status": 200,
+      "effective_url": "https://www.fastrcparts.com/part/RER43483",
+      "content_type": "text/html; charset=utf-8",
+      "reported_download_bytes": 40517,
+      "curl_exit_code": 0,
+      "body_limit_bytes": 5242880,
+      "body": {
+        "path": "ascent18-fastrc-sku.html",
+        "bytes": 40517,
+        "sha256": "1eb9e7a1f38426172d265e3a8abc728c276b25b12615370b05b0e0841a8d6a12"
+      },
+      "response_headers": {
+        "path": "ascent18-fastrc-sku.headers",
+        "bytes": 695,
+        "sha256": "ab9c09e3cf48fcbda0ec51e8cf098e8375b152951d50cf93da0ef938f5091a44"
+      },
+      "status": "retained"
+    },
+    {
+      "id": "dagu-tme-eu-pololu-sheet",
+      "source_kind": "supplier_authored_datasheet_importer_hosted",
+      "mpn_scope": "DAGU-RS003B75 / Pololu 1563",
+      "manual_revision": "supplier datasheet; revision unmarked",
+      "requested_url": "https://www.tme.eu/Document/3042ea29739d84f52c2c511fe0a15337/DAGU-RS003B75.pdf",
+      "attempt_started_utc": "2026-12-06T01:33:48Z",
+      "retrieval_utc": "2026-12-06T01:33:48Z",
+      "method": "GET",
+      "http_status": 403,
+      "effective_url": "https://www.tme.eu/Document/3042ea29739d84f52c2c511fe0a15337/DAGU-RS003B75.pdf",
+      "content_type": "text/html; charset=UTF-8",
+      "reported_download_bytes": 0,
+      "curl_exit_code": 56,
+      "body_limit_bytes": 5242880,
+      "body": null,
+      "response_headers": {
+        "path": "dagu-tme-eu-pololu-sheet.headers",
+        "bytes": 2194,
+        "sha256": "530f1dff5ce19f5c1b25334c2ac7125eb7c445eda0e2d06828bb354eacbcf60f"
+      },
+      "error": "curl: (56) The requested URL returned error: 403",
+      "status": "http_or_transport_failure"
+    }
+  ],
+  "generated_utc": "2026-12-06T01:36:33Z",
+  "fact_table": {
+    "path": "fact-table.json",
+    "bytes": 15621,
+    "sha256": "62739a43b2df1cc5d237caa442995317107e023f2ab002c517c13d81f72847e6"
+  },
+  "report": {
+    "path": "report.md",
+    "bytes": 6356,
+    "sha256": "6722a3a4e3dd13a6d3b3e8a0616771f946b039a778ca92ec7883580c6bfc50f2"
+  }
+}

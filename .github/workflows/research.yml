@@ -1,29 +1,46 @@
 name: Validate research history
 on:
   push:
+    branches:
+      - main
   pull_request:
 permissions:
   contents: read
 jobs:
   research:
-    runs-on: ubuntu-latest
+    if: >-
+      github.event_name != 'pull_request' ||
+      !startsWith(github.head_ref, 'dispatch/mechanical-r2/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
     env:
-      CRAWLER_DOCS_REPO: ${{ github.workspace }}/.reference/autonomous-crawler-docs
+      GIT_TERMINAL_PROMPT: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - uses: actions/checkout@v7
+      - name: Initialize run evidence
+        env:
+          RESEARCH_CI_EVIDENCE: ${{ runner.temp }}/research-history-dispatch
+        run: |
+          printf 'RESEARCH_CI_EVIDENCE=%s\n' "$RESEARCH_CI_EVIDENCE" >> "$GITHUB_ENV"
+          mkdir -p "$RESEARCH_CI_EVIDENCE"
+          printf '{"status":"bootstrap","lab_sha":"%s","github_run_id":"%s","attempt":"%s"}\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$RESEARCH_CI_EVIDENCE/bootstrap.json"
+      - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 0
-      - uses: actions/checkout@v7
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/dispatch_research_history.py
+            /tools/dispatch-mechanical-r2/vendor/
+            /configs/dispatch/research-history-policy.json
+      - name: Guard full history hydration, research checks and site build
+        run: python3 -B tools/dispatch_research_history.py
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
         with:
-          repository: pwdel/autonomous-crawler-docs
-          path: .reference/autonomous-crawler-docs
-          fetch-depth: 0
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - run: python -m unittest discover -s tests -p 'test_research*.py' -v
-      - run: node --version
-      - run: node --test tests/test_pi_policy_guide.cjs
-      - run: python -m unittest discover -s tests -p test_controller_protocol.py -v
-      - run: python scripts/check_research.py --source-repo "https://github.com/pwdel/autonomous-crawler-docs=$CRAWLER_DOCS_REPO"
-      - run: python tools/research-workflow/scripts/research.py --root . build
+          name: research-history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/research-history-dispatch/
+          if-no-files-found: error
+          retention-days: 30

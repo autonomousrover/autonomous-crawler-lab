@@ -1,0 +1,22 @@
+# PCB8 topology 069 main and native-helper source review
+
+**Spec HOLD. Quality HOLD.**
+
+1. Main lines 350–361 omit explicit orientation. The frozen orientation-only negative fixture remains historically comparable. Real raw archives carry orientation in placement. Compare that native field and any explicit normalized top-level field used by the test seam.
+2. Main lines 447–474 and 532–536 conflate repeated observations with stable successful measurements. The helper explicitly returns error and observation_stable=False, or an error-only census endpoint. Equal invalid samples can pass. Preserve raw partial states, then require stable and error-free observations for eligibility.
+3. Main lines 794–795 publish positive historical interpretation before archived count and owner reconciliation at lines 718–730. Check both initial raw census rosters and their native ownership against observed roots before qualifying history or starting leaf work. The owner check at line 727 must demand literal True rather than accepting None or arbitrary objects.
+4. Main lines 233–234 hash the checked-out helper then resolve an implicit namespace import without checking its origin. Match the loaded source to the pinned checkout before executing helper imports.
+
+The archive reader binds the sixteen source artifacts to the reviewed parent and the fixed scope. Its field names and selected operation receipts agree with the original retained 068 manifest, index and ZIP state. The main and helper agree on the eight ordered body calls, genuine native ownership lookup, signed cap roles and four fixed controls. Synchronous emitter retention precedes the helper’s post-query rejection. Raw comparison still requires exact archived round-trip bytes. Hosted runtime and actual serialization behavior remain unverified.
+
+The collector reserves a bounded terminal manifest and accounts for stored and expanded report bytes. It checks a cooperative deadline. A future dispatcher still needs to enforce the hard 240-second subprocess bound for a blocked kernel call.
+
+Python 3.11 AST parsing passed for main, helper and tests. No module import, tests or native execution occurred.
+
+| Reviewed source | SHA-256 |
+| --- | --- |
+| main | `01ffb755c83b4f306cbcc95a7b1d59e1e982e3d75b2f2e9190628e57ff094568` |
+| native_helper | `b551ebe8594d8b37db0812620ced54afb79380782d1592b64749cf4c6ac97dbb` |
+| tests | `49f6221522fc7e21f325e576cc9557bc196ecc5254411d96d48f441dd8f19e87` |
+| scope | `da0da2a10386af34c7a4d58a8245c009b68ef7c1591c9b6b983836bebc7b0dde` |
+| protocol | `581cee822482c60481e426cbd092fda8f6d11910a0d1eef1789e6749d5003118` |

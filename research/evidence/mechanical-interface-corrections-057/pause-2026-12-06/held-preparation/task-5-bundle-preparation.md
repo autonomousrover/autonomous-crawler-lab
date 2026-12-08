@@ -1,0 +1,22 @@
+# Task 5 CAD bundle input gate
+
+The reader in `experiments/mechanical_r2_analysis.py` was prepared from the approved Task 5 plan, the exporter and the runner schema at lab HEAD `14e5c858c2ed45fa6778a8fa88001e38fdb3158d`. `tests/test_mechanical_r2_analysis.py` constructs small invented bundles in temporary directories. The reader and tests are held untracked for integration review. The real native run, registration and model calculations remain with the integration owner after Task 4 production review.
+
+## Interface
+
+Call `read_cad_bundle(directory, *, expected_source_commit, expected_stage_id, expected_run_id, expected_manifest_sha256, expected_input_hashes, expected_tools, require_eligible=False)`. Provide the complete independently pinned frozen input digest mapping, including the protocol file. The expected manifest SHA-256 pins the file bytes. Use `require_eligible=True` when a caller requires a passing final CAD input.
+
+The result contains the checked manifest, report, six raw case records, frozen design, inventory and native properties. `eligible` and `blockers` expose the nominal, wired-service and STEP reimport gate. A consistent failed screen returns its diagnostic records with `eligible=False`. Adverse and comparator case outcomes remain in `cases`. The pre-reimport wire-load flag plays no part in eligibility. `accounting_owner_by_ref` resolves inventory inclusion to one root. Raw mass and purchasing fields remain available for the later ledger.
+
+## Review corrections
+
+The [synthetic review](task-5-bundle-preparation-review.md) identified seven reproducible gaps. The revised reader checks every required nominal child, service operation aggregation and summary counts, and the STEP reimport outcome and diagnostics. It requires exactly six raw case JSON paths and exact exporter length, volume and inertia units. Descriptor and native coverage must carry the source-defined successful diagnostics and counts. A component-level BT1 MPN must agree with the selected model. Explicit inventory aliases retain their whole reference set and inclusion roots, and duplicate entries within an inventory row fail.
+
+The re-review found two remaining contradictions in the solid-pair and STEP evidence. The reader now reconciles both per-solid pair verdicts with their decisive diagnostics and counts. The report's selected collision, invalid and pair counts must match the raw case. STEP `matched` must equal the imported pair audit's solid count, and `matched` plus the number missing must equal the original solid count. A consistent failed screen remains diagnostic. Supplementary nested Boolean evidence and allowed supplier overlaps remain available for review.
+
+## Verification and remaining checks
+
+- `python3.11 -B -m unittest tests.test_mechanical_r2_analysis tests.test_mechanical_r2_load_math` passed 61 tests, including 37 gate tests and 24 load-math tests. The first positive fixture failed on the absent reader before implementation. Additional fixtures caught hidden duplicate pack geometry, oversized integers and an overstrict included-child accounting assumption before their corresponding changes. The seven review probes reproduced the previously accepted malformed records and rejected legitimate alias before the review corrections. The residual pair probes reproduced stale verdicts and inconsistent solid counts before the second correction.
+- The tree walk checks every file against the pinned manifest, with hard failure on symlinks, extra or missing paths, inconsistent sizes and SHA-256 mismatches. It checks duplicate keys and finite constants in uncompressed JSON. It hashes compressed artifacts as bytes without opening or reimporting the geometry. The caller supplies an immutable run tree.
+- The reader checks property volume, COM, validity and full central volume-inertia tensors in the exporter’s units. It relies on the held `mechanical_r2_load_math._inertia` tensor validator. Exact installed label coverage uses the frozen design, recorded independent coverage, inventory references, geometry parent chains and native-property export. Geometry parent links and included inventory relationships serve different purposes.
+- Compatibility with the actual reviewed export, supplier mass allocation, load transfer, frame compliance, handling of omitted physical evidence and registration of Task 5 remain pending. No production results, descriptors or CAD geometry were opened for this work.

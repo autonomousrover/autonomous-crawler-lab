@@ -1,0 +1,75 @@
+{
+  "stage": "mechanical-interface-probe-058",
+  "title": "Interface and panel replay",
+  "status": "Execution terminated · 720 s budget",
+  "native_run": 47765513127,
+  "native_source_parent": "73774f503c4f8165aaf42ee2943b4efde32cb312",
+  "native_request_marker": "96facfa822eff2522355eacf63da7e77c171b26d",
+  "eligible_final_verdict": false,
+  "units": "Common volumes in mm³. Occurrence counts are unitless.",
+  "observation_boundary": "The timeout left no final diagnostic manifest. Fit and historical junction identity remain unresolved.",
+  "rows": [
+    {
+      "unit": "Analytic controls",
+      "state": "Failed",
+      "finding": "All four stopped at TopoDS.Face_s. Gross Common volumes are null."
+    },
+    {
+      "unit": "Interface pairs",
+      "state": "Partial",
+      "finding": "One of four reports retained. Persistent-jacket volume was not accepted."
+    },
+    {
+      "unit": "STEP inventories",
+      "state": "Retained",
+      "finding": "Roof replay enumerated 107 solids. Assembly replay enumerated 4,617 solids."
+    },
+    {
+      "unit": "Panel correspondence",
+      "state": "Unresolved",
+      "finding": "27 of 28 strict matches. Junction row 26 was unmatched in both STEP replays."
+    },
+    {
+      "unit": "Coupon evidence",
+      "state": "Partial",
+      "finding": "Posed panel coupon retained. Junction-only STEP export failed."
+    }
+  ],
+  "raw_sources": [
+    {
+      "label": "execution-checkpoint.json",
+      "href": "../hosted-probe02/execution-checkpoint.json",
+      "sha256": "4433d173c040f6b683aef6e4d8d27706ac761158fee306b40efe54c1044fd760"
+    },
+    {
+      "label": "diagnostics/controls.json",
+      "href": "../hosted-probe02/diagnostics/controls.json",
+      "sha256": "04152a69fe99e77dd0aaa3f630a91a74e10a1045d86a8ba8a7074d82576a7f5e"
+    },
+    {
+      "label": "diagnostics/persistent-jacket.json",
+      "href": "../hosted-probe02/diagnostics/persistent-jacket.json",
+      "sha256": "25231a5755178c39b193f26b8d8589afd90dc36863cc00ce2287ca72ff14d482"
+    },
+    {
+      "label": "diagnostics/units-roof-replay.json",
+      "href": "../hosted-probe02/diagnostics/units-roof-replay.json",
+      "sha256": "6995ba3b039d2bd1e20b02b3f669370f1d6e8bfbc48e625a086bfbb15ea2ef19"
+    },
+    {
+      "label": "diagnostics/assembly-replay.json",
+      "href": "../hosted-probe02/diagnostics/assembly-replay.json",
+      "sha256": "277063127b26d42d121dfdec6c5a5514663fee61b7a1bdfccf80782cebfe2f4c"
+    },
+    {
+      "label": "diagnostics/panel-coupons.json",
+      "href": "../hosted-probe02/diagnostics/panel-coupons.json",
+      "sha256": "5d2b0ac2af19dec9196831bc354d036e4a3d8ee120cddee55e47229a5ade6e7f"
+    },
+    {
+      "label": "output-preservation.json",
+      "href": "../hosted-probe02/output-preservation.json",
+      "sha256": "2a5920748ccc5d38f7845e6517299312f4fff10653c2e3cc561ede02192f1315"
+    }
+  ]
+}

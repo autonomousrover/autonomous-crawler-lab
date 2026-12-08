@@ -1,0 +1,7 @@
+# Deferred research MCP publication handoff
+
+Publication did not occur; do not refresh the catalog from this feature-branch checkpoint. The published Docs ref is still `fcbbf05f1bf59898b4d723ec53ba5460af673c90`, with Docs-selected Lab import `df07e5b304a9616502be2444951a8372ab4fdc0e`. No catalog or client connection was changed by this pause.
+
+After the checkpoint notice is actually deployed and verified, hand the new published ref to `/Users/patrick/Documents/ChatGPT/Autonomous Vehicle/.codex/agents/research_mcp_maintainer.toml`, using installed Research Workflow0.8.0 `mcp-catalog`. Preserve the Docs-selected Lab import; compare actual published refs, build/validate from committed inputs, retain rollback, atomically promote, and verify retrieval. Report exported, installed-on-disk and active-in-client payload hashes separately. Keep a working connection until its replacement verifies. Native reload and a parent-owned direct SDK fallback are distinct states.
+
+Installed target: `/Users/patrick/.local/share/research-mcp/research.json`; selections: `refresh-project.json` beside it. Prior observation (not refreshed or reverified at this pause) recorded disk payload `2f6ba813dc4241edadbd744311322b292a7105c3e79f36202edb5773ee594f87` and primary-client payload `0c4dc41330b308965ae254c2ff07cb4e10f6a72ce1129dd9084f7e27893bf513`. These historical observations must not be presented as current active-client freshness. No scheduler is configured or requested.

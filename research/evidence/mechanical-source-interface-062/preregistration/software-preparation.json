@@ -1,0 +1,40 @@
+{
+  "scope": "Test-first software preparation only; native062 unexecuted",
+  "observed_at": "2026-12-07T09:41:53.030667+00:00",
+  "receipts": [
+    {
+      "name": "helper-red",
+      "run": 47790826843,
+      "source": "4cd670a286ad2615f7b37a810992cb9f60e5d4a3",
+      "tested_merge": "2619daa2414e26eaf260216439f21c4fff403ed2",
+      "artifact": 16046443851,
+      "path": "research/evidence/mechanical-source-interface-062/preregistration/helper-red-provider.zip",
+      "bytes": 9203,
+      "sha256": "ac78e3e96856d97dcb7b8dbb98e04c1affb1430091bb6e53501617ad8ee67ede"
+    },
+    {
+      "name": "mode-red",
+      "run": 47791925348,
+      "source": "8a051b0d0885f85c903d31dc8f6215cb1d18ab04",
+      "tested_merge": "a4f9de607598993399becb22415313748896f456",
+      "artifact": 16046739968,
+      "path": "research/evidence/mechanical-source-interface-062/preregistration/mode-red-provider.zip",
+      "bytes": 11857,
+      "sha256": "74e1518203924fe7990e72ffa53a337cd25b8e668cd3c8f254b29ab2bd7804f9"
+    }
+  ],
+  "verified_results": {
+    "helper_red": "7 wrapper tests passed then intended missing module failure",
+    "helper_green_mode_red": "7 wrapper,9 source,8 owned,6 state and8 earlier control tests passed;49 dispatcher tests had6 intended missing062route failures and43passes"
+  },
+  "source_review": "Helper and 49 dispatcher fixtures passed independent method/specification/quality review; new routing/full hosted GREEN pending final verification",
+  "sha256": {
+    "experiments/mechanical_r2_source_probe.py": "5daa38c2f6fb885b226c08d834ac7e428b89b793260f34a5c9029b647fe7a7aa",
+    "tests/test_mechanical_r2_source_probe.py": "86def4e5d0750179d8ac4f053eacfd837fcc2c771ab43ec891e1a50555c1dd7a",
+    "tests/test_mechanical_r2_dispatch.py": "3fa8cebb75297250c9fcf62dcd27dbf06b3be9fe08e1ce9fdfc20ecca7ca6876",
+    "tools/dispatch-mechanical-r2/hosted_dispatch.py": "8ab9ffd584762d31be33c3dcfca886e7c54face3051ad330403bcf80b8f4a79c",
+    ".github/workflows/mechanical-r2-dispatch.yml": "4eeb62d929965496522a8ba5c6fe094396c3381911d947ed01f5d9be73963c7c",
+    "configs/dispatch/native-source062-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a"
+  },
+  "excluded": "No native geometry observations, numerical acceptance, component fit, manufacturing, load or physical result; all original thresholds and shared resource guards unchanged"
+}

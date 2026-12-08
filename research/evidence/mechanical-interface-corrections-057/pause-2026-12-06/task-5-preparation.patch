@@ -1,0 +1,2848 @@
+diff --git a/experiments/mechanical_r2_analysis.py b/experiments/mechanical_r2_analysis.py
+new file mode 100644
+index 0000000..4f30bb9
+--- /dev/null
++++ b/experiments/mechanical_r2_analysis.py
+@@ -0,0 +1,580 @@
++"""Read a pinned final mechanical R2 CAD bundle for Task 5 input screening."""
++
++from collections.abc import Mapping
++from dataclasses import dataclass
++import hashlib
++import json
++import math
++from pathlib import Path, PurePosixPath
++import re
++import stat
++
++from experiments.mechanical_r2_load_math import _inertia
++
++
++_CASES = (
++    'nominal-selected', 'worst-supplier-print-tolerance', 'service-extraction',
++    'old-box-negative-control', 'commercial-comparator', 'larger-pack-adverse',
++)
++_SELECTED_PACK_MPN = 'GEA352S60X6GT'
++_UNITS = {'length': 'mm', 'volume': 'mm3', 'central_volume_inertia': 'mm5'}
++_NOMINAL_CHECKS = {
++    'materials', 'docking', 'local_retention', 'coverage', 'pairs', 'containment',
++    'clearance', 'seating', 'exterior', 'routing', 'printed_ligaments', 'reaction_coverage', 'reimport',
++}
++_COVERAGE_LISTS = (
++    'missing_rows', 'missing_native', 'unplaced', 'unexpected_native', 'parent_errors',
++    'identity_errors', 'bad_labels', 'cut_errors', 'missing_cuts', 'extra_cuts',
++    'hardware_count_errors', 'unexpected_rows', 'functional_errors',
++)
++_CASE_FILES = {case: f'cases/{case}.json' for case in _CASES}
++_JSON_INPUTS = {
++    'design.json', 'inventory.json', 'native-properties.json', 'report.json',
++    'runtime-coverage.json', 'runtime.json', *_CASE_FILES.values(),
++}
++
++
++@dataclass(frozen=True)
++class CadBundle:
++    """Verified snapshots of the JSON records used by the input gate."""
++
++    eligible: bool
++    blockers: tuple[str, ...]
++    manifest: dict
++    report: dict
++    cases: dict
++    design: dict
++    inventory: dict
++    native_properties: dict
++    accounting_owner_by_ref: dict[str, str]
++
++
++def _object(value, field):
++    if not isinstance(value, dict):
++        raise ValueError(f'{field} must be a JSON object')
++    return value
++
++
++def _strings(value, field):
++    if not isinstance(value, list) or any(not isinstance(item, str) or not item for item in value):
++        raise ValueError(f'{field} must be a list of nonempty strings')
++    return value
++
++
++def _hex(value, length, field):
++    if not isinstance(value, str) or not re.fullmatch(f'[0-9a-f]{{{length}}}', value):
++        raise ValueError(f'{field} must be {length} lowercase hexadecimal digits')
++    return value
++
++
++def _path(value):
++    if not isinstance(value, str) or not value or any(
++        part in ('', '.', '..') for part in value.split('/')
++    ) or any(ch in '\\:' or ord(ch) < 32 or ord(ch) == 127 for ch in value):
++        raise ValueError(f'Expected a canonical relative POSIX path, got {value!r}')
++    return value
++
++
++def _canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
++
++
++def _decode(data, path):
++    def pairs(items):
++        result = {}
++        for key, value in items:
++            if key in result:
++                raise ValueError(f'duplicate JSON key {key!r}')
++            result[key] = value
++        return result
++
++    def nonfinite(value):
++        raise ValueError(f'nonfinite JSON number {value!r}')
++
++    def decimal(value):
++        number = float(value)
++        return number if math.isfinite(number) else nonfinite(value)
++
++    try:
++        return json.loads(data.decode('utf-8'), object_pairs_hook=pairs,
++                          parse_float=decimal, parse_constant=nonfinite)
++    except (ValueError, RecursionError) as error:
++        raise ValueError(f'{path}: {error}') from error
++
++
++def _records(rows, kind):
++    if not isinstance(rows, list) or not rows:
++        raise ValueError(f'{kind} records must be a nonempty list')
++    records = {}
++    for item in rows:
++        row = _object(item, f'{kind} row')
++        path = _path(row.get('path'))
++        if path in records:
++            raise ValueError(f'duplicate {kind} path {path}')
++        _hex(row.get('sha256'), 64, f'{kind} {path} SHA-256')
++        records[path] = row
++    return records
++
++
++def _regular(path):
++    mode = path.lstat().st_mode
++    if stat.S_ISLNK(mode):
++        raise ValueError(f'symlink in CAD bundle: {path}')
++    if not stat.S_ISREG(mode):
++        raise ValueError(f'expected a regular file in CAD bundle: {path}')
++
++
++def _outputs(root, manifest):
++    records = _records(manifest.get('outputs'), 'output')
++    if 'manifest.json' in records:
++        raise ValueError('manifest.json must be excluded from its own outputs')
++    directories = {parent.as_posix() for path in records for parent in PurePosixPath(path).parents}
++    files = set()
++    pending = [root]
++    while pending:
++        for child in pending.pop().iterdir():
++            relative = child.relative_to(root).as_posix()
++            if child.is_symlink():
++                raise ValueError(f'symlink in CAD bundle: {relative}')
++            if child.is_dir():
++                if relative not in directories:
++                    raise ValueError(f'extra output directory {relative}')
++                pending.append(child)
++            else:
++                _regular(child)
++                files.add(relative)
++    wanted = set(records) | {'manifest.json'}
++    if files != wanted:
++        raise ValueError(f'output tree mismatch, missing {sorted(wanted - files)}, extra {sorted(files - wanted)}')
++    if missing := (_JSON_INPUTS | {'assembly.step.gz'}) - files:
++        raise ValueError(f'missing required CAD output: {sorted(missing)}')
++    raw_cases = {path for path in files if path.startswith('cases/') and path.endswith('.json')}
++    if extra_cases := raw_cases.difference(_CASE_FILES.values()):
++        raise ValueError(f'unexpected raw case JSON: {sorted(extra_cases)}')
++
++    json_records = {}
++    for path, row in records.items():
++        filename = root / path
++        size = row.get('bytes')
++        if type(size) is not int or size < 0 or filename.stat().st_size != size:
++            raise ValueError(f'output size mismatch: {path}')
++        if path.endswith('.json'):
++            data = filename.read_bytes()
++            digest = hashlib.sha256(data).hexdigest()
++        else:
++            with filename.open('rb') as source:
++                digest = hashlib.file_digest(source, 'sha256').hexdigest()
++        if digest != row['sha256']:
++            raise ValueError(f'output SHA-256 mismatch: {path}')
++        if path.endswith('.json'):
++            value = _decode(data, path)
++            if path in _JSON_INPUTS:
++                json_records[path] = _object(value, path)
++    return json_records
++
++
++def _same_cases(value, field):
++    keys = _strings(value, field)
++    if len(keys) != len(_CASES) or set(keys) != set(_CASES):
++        raise ValueError(f'{field} must contain the exact six CAD case keys')
++
++
++def _pass(value, field):
++    outcome = _object(value, field).get('pass')
++    if type(outcome) is not bool:
++        raise ValueError(f'{field} pass must be boolean')
++    return outcome
++
++
++def _checked_pair_solids(record, field, *, selected=False):
++    passed = _pass(record, field)
++    solid_count = record.get('solid_count')
++    if type(solid_count) is not int or solid_count < 0:
++        raise ValueError(f'{field} solid_count must be a nonnegative integer')
++
++    # Only these producer fields decide the per-solid pair outcome. Accepted
++    # supplier overlaps and auxiliary Boolean diagnostics remain evidence.
++    diagnostics = ('collisions', 'invalid', 'errors')
++    if selected:
++        diagnostics += ('dangling_contacts', 'empty_objects')
++    failures = [] if solid_count else ['solid_count']
++    for key in diagnostics:
++        rows = record.get(key)
++        if not isinstance(rows, list):
++            raise ValueError(f'{field} {key} must be a list')
++        if rows:
++            failures.append(key)
++    if passed is not (not failures):
++        raise ValueError(f'{field} pass disagrees with checked evidence: {failures}')
++
++    pair_rows = record.get('native_pairs')
++    candidates = record.get('candidate_count')
++    if not isinstance(pair_rows, list) or type(candidates) is not int or (
++        candidates != len(pair_rows) + len(record['errors'])
++    ):
++        raise ValueError(f'{field} candidate_count disagrees with native_pairs and errors')
++    return solid_count
++
++
++def _nominal_reimport(nominal, summary):
++    if missing := _NOMINAL_CHECKS - nominal.keys():
++        raise ValueError(f'nominal-selected missing required checks: {sorted(missing)}')
++    failures = [key for key, value in nominal.items()
++                if key != 'pass' and not _pass(value, f'nominal-selected {key}')]
++    if nominal['pass'] is not (not failures):
++        raise ValueError(f'nominal-selected pass disagrees with its checks, failures: {failures}')
++
++    pairs = nominal['pairs']
++    original_count = _checked_pair_solids(pairs, 'nominal-selected pairs', selected=True)
++    for key, expected in dict(collisions=len(pairs['collisions']), invalid=len(pairs['invalid']),
++                              solid_count=original_count, native_pairs=pairs['candidate_count']).items():
++        value = summary.get(key)
++        if type(value) is not int or value != expected:
++            raise ValueError(f'nominal-selected summary {key} disagrees with pairs')
++
++    reimport = nominal['reimport']
++    valid = reimport.get('valid')
++    missing = reimport.get('missing')
++    extra = reimport.get('extra')
++    imported = reimport.get('pair_report')
++    imported_count = _checked_pair_solids(imported, 'STEP reimport pair_report')
++    if type(valid) is not bool or not isinstance(missing, list) or not isinstance(extra, list):
++        raise ValueError('invalid STEP reimport validity or missing/extra diagnostics')
++    matched = reimport.get('matched')
++    if type(matched) is not int or matched != imported_count or matched + len(missing) != original_count:
++        raise ValueError('STEP reimport matched count disagrees with imported pairs or original solids')
++    if reimport['pass'] is not (valid and imported['pass'] and not (missing or extra)):
++        raise ValueError('STEP reimport pass disagrees with its validity, pairs or matching diagnostics')
++    return reimport['pass']
++
++
++def _service_outcome(service, summary):
++    operations = service.get('checks')
++    if not isinstance(operations, list) or not operations:
++        raise ValueError('service-extraction requires its operation checks')
++    failed = sum(not _pass(operation, f'service-extraction operation {index}')
++                 for index, operation in enumerate(operations))
++    if service['pass'] is not (failed == 0):
++        raise ValueError('service-extraction pass disagrees with its operation checks')
++    for field, source_value in (('operation_count', len(operations)), ('obstructions', failed)):
++        if type(summary.get(field)) is not int or summary[field] != source_value:
++            raise ValueError(f'service-extraction {field} disagrees with its operation checks')
++    return service['pass']
++
++
++def _outcomes(manifest, report, records):
++    if report.get('units') != _UNITS['length']:
++        raise ValueError('report units must be mm')
++    if report.get('stage') != manifest['stage_id']:
++        raise ValueError('report stage disagrees with manifest stage_id')
++    summary = _object(report.get('cases'), 'report cases')
++    _same_cases(list(summary), 'report cases')
++    cases = {}
++    for name, filename in _CASE_FILES.items():
++        case = records[filename]
++        row = _object(summary[name], f'{name} case summary')
++        outcome = case.get('pass')
++        if type(outcome) is not bool or row.get('pass') is not outcome or row.get('report') != filename:
++            raise ValueError(f'{name} case outcome or report path disagreement')
++        checks = {key: value['pass'] for key, value in case.items()
++                  if isinstance(value, dict) and 'pass' in value}
++        if any(type(check) is not bool for check in checks.values()) or _canonical(row.get('checks')) != _canonical(checks):
++            raise ValueError(f'{name} case check disagreement')
++        cases[name] = case
++
++    nominal = cases['nominal-selected']
++    reimport = _nominal_reimport(nominal, summary['nominal-selected'])
++    static = nominal['pass']
++    service = _service_outcome(cases['service-extraction'], summary['service-extraction'])
++    for key, value in dict(selected_static_pass=static, wired_service_pass=service,
++                           fitted_screen_pass=static and service).items():
++        if report.get(key) is not value or manifest.get(key) is not value:
++            raise ValueError(f'final {key} disagrees across manifest, report and case files')
++    if report.get('physical_acceptance') is not False or report.get('charging_enabled') is not False or (
++        type(report.get('pack_count')) is not int or report['pack_count'] != 1
++    ):
++        raise ValueError('report disagrees with CAD-only scope or selected BT1 pack count')
++    blockers = tuple(name for name, passed in (
++        ('nominal-selected', static), ('service-extraction', service), ('STEP reimport', reimport),
++    ) if not passed)
++    return cases, blockers
++
++
++def _finite(value):
++    try:
++        return type(value) in (int, float) and math.isfinite(value)
++    except OverflowError:
++        return False
++
++
++def _vector(value, field):
++    if not isinstance(value, list) or len(value) != 3 or not all(_finite(item) for item in value):
++        raise ValueError(f'{field} must be a finite three-vector')
++    return value
++
++
++def _validate_pack(design, instances, inventory):
++    selection = _object(design.get('selection'), 'design selection')
++    chosen = _object(selection.get('battery'), 'selected BT1 battery')
++    primary = inventory.get('BT1', {})
++    solids = [label for label, part in instances.items()
++              if part.get('reference') == 'BT1' and part.get('role') == 'component']
++    if (chosen.get('reference') != 'BT1' or chosen.get('mpn') != _SELECTED_PACK_MPN
++        or type(chosen.get('installed_count_per_vehicle')) is not int or chosen['installed_count_per_vehicle'] != 1
++        or primary.get('mpn') != _SELECTED_PACK_MPN or type(primary.get('quantity')) is not int
++        or primary['quantity'] != 1 or primary.get('disposition') != 'installed'
++        or primary.get('included_in') is not None or len(solids) != 1 or solids[0] not in primary['instances']):
++        raise ValueError('BT1 must be the single selected GEA352S60X6GT 3500 mAh pack')
++    selected_mpn = instances[solids[0]].get('mpn')
++    if selected_mpn is not None and selected_mpn != _SELECTED_PACK_MPN:
++        raise ValueError('BT1 component MPN disagrees with the selected pack and inventory')
++
++    known_mpns = {_SELECTED_PACK_MPN.casefold(), 'rer31100'}
++    for field in ('battery_comparison', 'adverse_battery_comparison'):
++        if field in selection:
++            comparison = _object(selection[field], field)
++            if comparison.get('installed') is not False or not isinstance(comparison.get('mpn'), str):
++                raise ValueError(f'invalid installed status or MPN for {field}')
++            known_mpns.add(comparison['mpn'].casefold())
++    for ref, row in inventory.items():
++        installed = bool(row['instances']) or (row.get('disposition') == 'installed' and row['quantity'] > 0)
++        pack = (re.fullmatch(r'BT[0-9]+', ref, flags=re.IGNORECASE)
++                or row['mpn'].strip().casefold() in known_mpns
++                or (row.get('assembly') == 'shared-pack' and row.get('included_in') is None))
++        if ref != 'BT1' and installed and pack:
++            raise ValueError(f'second installed pack in inventory: {ref}')
++    for label, part in instances.items():
++        mpn = part.get('mpn')
++        pack = part.get('role') == 'component' and isinstance(mpn, str) and mpn.strip().casefold() in known_mpns
++        if label != solids[0] and pack:
++            raise ValueError(f'second installed pack in native geometry: {label}')
++
++
++def _native_record(label, record, part, refs):
++    path = f'native-properties.json instances[{label!r}]'
++    if record.get('valid') is not True:
++        raise ValueError(f'{path}: valid must be true')
++    volume = record.get('volume_mm3')
++    if not _finite(volume) or volume <= 0:
++        raise ValueError(f'{path}: volume_mm3 must be positive and finite')
++    com = _vector(record.get('com_mm'), f'{path} com_mm')
++    bounds = record.get('bounds_mm')
++    if not isinstance(bounds, list) or len(bounds) != 2:
++        raise ValueError(f'{path}: expected two bounds_mm corners')
++    low, high = [_vector(corner, f'{path} bounds_mm') for corner in bounds]
++    if any(lo > hi or center < lo - 1e-8 or center > hi + 1e-8 for lo, center, hi in zip(low, com, high)):
++        raise ValueError(f'{path}: invalid bounds or com_mm beyond bounds')
++    try:
++        inertia = _inertia(record.get('central_inertia_mm5'))
++        if not any(inertia[i][i] > 0 for i in range(3)):
++            raise ValueError('inertia of a positive-volume solid must be nonzero')
++    except (ValueError, OverflowError) as error:
++        raise ValueError(f'{path}: {error}') from error
++    if record.get('references') != sorted(refs):
++        raise ValueError(f'{path}: references disagree with the design')
++    for field in ('group', 'role', 'parent', 'stock_ref'):
++        if record.get(field) != part.get(field):
++            raise ValueError(f'{path}: {field} disagrees with the design')
++
++
++def _geometry_parents(design, instances, inventory, associated_labels):
++    routing = _object(design.get('routing', {}), 'design routing')
++    routes = _object(routing.get('routes', {}), 'design routes')
++    resolved = set(associated_labels)
++    for label in instances.keys() - resolved:
++        chain = set()
++        current = label
++        while current not in resolved:
++            if current in chain:
++                raise ValueError(f'cycle in native parent chain for {label}')
++            chain.add(current)
++            parent = instances[current].get('parent')
++            if not isinstance(parent, str) or not parent:
++                raise ValueError(f'missing inventory or geometry parent for native label {current}')
++            if parent in inventory and inventory[parent]['quantity'] > 0:
++                break
++            if parent in routes:
++                parent = _object(routes[parent], f'route {parent}').get('shape')
++                if not isinstance(parent, str) or parent not in instances:
++                    raise ValueError(f'unknown route shape parent for native label {current}')
++            if parent not in instances:
++                parent = f"{current.split('/')[0]}/{parent}"
++            if parent not in instances:
++                raise ValueError(f'unknown inventory or geometry parent for native label {current}')
++            current = parent
++        resolved.update(chain)
++
++
++def _accounting_owners(inventory):
++    # Included children retain raw source values and share their root
++    # accounting entry for installed mass.
++    owners = {}
++    for ref in inventory:
++        chain = set()
++        current = ref
++        while current not in owners:
++            if current in chain:
++                raise ValueError(f'cycle in included parent chain for {ref}')
++            chain.add(current)
++            parent = inventory[current].get('included_in')
++            if parent is None:
++                owners[current] = current
++                break
++            if not isinstance(parent, str) or parent not in inventory:
++                raise ValueError(f'unknown included parent {parent!r} for {current}')
++            current = parent
++        owners.update(dict.fromkeys(chain, owners[current]))
++    return owners
++
++
++def _ledger(design, inventory, properties):
++    if _canonical(design.get('inventory')) != _canonical(inventory):
++        raise ValueError('exported inventory disagrees with frozen design')
++    instances = _object(design.get('instances'), 'design instances')
++    native = _object(properties.get('instances'), 'native property instances')
++    expected = _strings(design.get('required_native'), 'required native labels')
++    if not instances or len(expected) != len(instances) or set(expected) != instances.keys():
++        raise ValueError('required native labels disagree with the design instances')
++    if native.keys() != instances.keys():
++        raise ValueError('native property labels disagree with the design instances')
++    references = _strings(design.get('required_refs'), 'required inventory references')
++    if len(set(references)) != len(references) or set(references) - inventory.keys():
++        raise ValueError('inventory is missing required references or the design repeats a required reference')
++    origin = _vector(properties.get('chassis_origin_mm'), 'native chassis_origin_mm')
++    if origin != _vector(design.get('chassis_origin_mm'), 'design chassis_origin_mm'):
++        raise ValueError('native chassis_origin_mm disagrees with the design')
++
++    refs_by_label = {}
++    for ref, value in inventory.items():
++        row = _object(value, f'inventory {ref}')
++        mpn = row.get('mpn')
++        if row.get('reference') != ref or not isinstance(mpn, str) or not mpn.strip():
++            raise ValueError(f'invalid inventory reference or MPN for {ref}')
++        quantity = row.get('quantity')
++        if not _finite(quantity) or quantity < 0:
++            raise ValueError(f'invalid inventory quantity for {ref}')
++        labels = _strings(row.get('instances'), f'inventory {ref} labels')
++        if labels and quantity == 0:
++            raise ValueError(f'installed inventory label with zero quantity for {ref}')
++        if len(set(labels)) != len(labels):
++            raise ValueError(f'duplicate inventory label within {ref}')
++        for label in labels:
++            if label not in instances:
++                raise ValueError(f'unknown inventory label {label!r} for {ref}')
++            refs_by_label.setdefault(label, set()).add(ref)
++    accounting_owners = _accounting_owners(inventory)
++    for label, value in instances.items():
++        part = _object(value, f'design instance {label}')
++        if part.get('id') != label:
++            raise ValueError(f'design instance identity disagrees with its label {label!r}')
++        refs = set(_strings(part.get('references', []), f'{label} references'))
++        if (ref := part.get('reference')) is not None:
++            refs.update(_strings([ref], f'{label} reference'))
++        physical = {ref for ref in refs_by_label.get(label, ()) if not ref.startswith(('custom/', 'stock/'))}
++        if refs != physical:
++            raise ValueError(f'inventory references disagree with design for label {label!r}')
++        _native_record(label, _object(native[label], f'native property {label}'), part, refs)
++    _validate_pack(design, instances, inventory)
++    _geometry_parents(design, instances, inventory, refs_by_label)
++    return accounting_owners
++
++
++def _validate_coverage(coverage, design, nominal):
++    routing = design.get('routing', {})
++    cuts = routing.get('cut_schedule', [])
++    if not isinstance(cuts, list):
++        raise ValueError('design cut_schedule must be a list')
++    required_count = len(design['required_native'])
++    counts = dict(required_count=required_count, actual_shapes=len(design['instances']),
++                  baseline_population=len(design['required_refs']), cut_count=len(cuts))
++    expected_fields = {key: [] for key in _COVERAGE_LISTS}
++    expected_fields.update(quantity_errors={}, placement_errors={}, battery_error=False, **counts)
++    for gate in ('descriptor', 'native'):
++        field = f'{gate} coverage'
++        record = _object(coverage.get(gate), field)
++        if record.get('pass') is not True:
++            raise ValueError(f'{field} did not pass')
++        for key, expected in expected_fields.items():
++            value = record.get(key)
++            if type(value) is not type(expected) or value != expected:
++                raise ValueError(f'{field} disagrees with successful coverage: {key}')
++        original_count = record.get('original_native_count')
++        if type(original_count) is not int or not 0 <= original_count <= required_count:
++            raise ValueError(f'{field} invalid original_native_count')
++    if coverage['descriptor']['original_native_count'] != coverage['native']['original_native_count']:
++        raise ValueError('descriptor and native coverage disagree on original_native_count')
++    if _canonical(nominal['coverage']) != _canonical(coverage['native']):
++        raise ValueError('nominal-selected coverage disagrees with independent native coverage')
++
++
++def read_cad_bundle(
++    directory, *, expected_source_commit, expected_stage_id, expected_run_id,
++    expected_manifest_sha256, expected_input_hashes, expected_tools, require_eligible=False,
++):
++    """Verify an immutable run tree against caller-pinned provenance and final gates.
++
++    Input hashes are the complete path-to-SHA-256 mapping, including the frozen
++    protocol itself. A consistent failed final screen returns a diagnostic bundle
++    with ``eligible=False``. Set ``require_eligible=True`` for a qualified input.
++    """
++    _hex(expected_source_commit, 40, 'expected source_commit')
++    _hex(expected_manifest_sha256, 64, 'expected manifest SHA-256')
++    for name, value in (('stage_id', expected_stage_id), ('run_id', expected_run_id)):
++        if not isinstance(value, str) or not value.strip():
++            raise ValueError(f'expected {name} must be a nonempty string')
++    if not isinstance(expected_input_hashes, Mapping) or not expected_input_hashes:
++        raise ValueError('expected frozen input hashes must be a nonempty mapping')
++    for path, digest in expected_input_hashes.items():
++        _path(path)
++        _hex(digest, 64, f'expected frozen input {path} SHA-256')
++    if not isinstance(expected_tools, Mapping) or not expected_tools or any(
++        not isinstance(item, str) or not item.strip() for pair in expected_tools.items() for item in pair
++    ):
++        raise ValueError('expected tools must be a nonempty mapping of tool names to versions')
++
++    root = Path(directory)
++    try:
++        if root.is_symlink():
++            raise ValueError('CAD bundle root may not be a symlink')
++        _regular(root / 'manifest.json')
++        payload = (root / 'manifest.json').read_bytes()
++        if hashlib.sha256(payload).hexdigest() != expected_manifest_sha256:
++            raise ValueError('manifest SHA-256 does not match the caller pin')
++        manifest = _object(_decode(payload, 'manifest.json'), 'manifest')
++        for key, expected in dict(status='executed', source_commit=expected_source_commit,
++                                  stage_id=expected_stage_id, run_id=expected_run_id).items():
++            if manifest.get(key) != expected:
++                raise ValueError(f'manifest {key} must be {expected!r}')
++        if manifest.get('units') != _UNITS:
++            raise ValueError('manifest units must match the mm, mm3 and mm5 exporter convention')
++        if manifest.get('tools') != dict(expected_tools):
++            raise ValueError('manifest tools disagree with caller pins')
++        inputs = _records(manifest.get('inputs'), 'frozen input')
++        if {path: row['sha256'] for path, row in inputs.items()} != dict(expected_input_hashes):
++            raise ValueError('manifest frozen input hashes disagree with caller pins')
++        _same_cases(manifest.get('cases'), 'manifest cases')
++        records = _outputs(root, manifest)
++    except OSError as error:
++        raise ValueError(f'unreadable CAD bundle: {error}') from error
++
++    descriptor = records['design.json']
++    digest = _hex(manifest.get('frozen_descriptor_canonical_sha256'), 64, 'frozen descriptor SHA-256')
++    if hashlib.sha256(_canonical(descriptor)).hexdigest() != digest:
++        raise ValueError('exported design disagrees with the frozen descriptor SHA-256')
++    if descriptor.get('stage') != expected_stage_id:
++        raise ValueError('design stage disagrees with expected stage_id')
++    _same_cases(descriptor.get('cases'), 'design cases')
++    runtime = {key: value for key, value in manifest.items() if key not in ('finished_at', 'outputs')}
++    if _canonical(records['runtime.json']) != _canonical(runtime):
++        raise ValueError('runtime.json disagrees with the final manifest')
++
++    report = records['report.json']
++    cases, blockers = _outcomes(manifest, report, records)
++    inventory = records['inventory.json']
++    properties = records['native-properties.json']
++    accounting_owners = _ledger(descriptor, inventory, properties)
++    _validate_coverage(records['runtime-coverage.json'], descriptor, cases['nominal-selected'])
++    if require_eligible and blockers:
++        raise ValueError(f'CAD bundle is ineligible for Task 5: {", ".join(blockers)}')
++    return CadBundle(not blockers, blockers, manifest, report, cases, descriptor,
++                     inventory, properties, accounting_owners)
+diff --git a/experiments/mechanical_r2_load_math.py b/experiments/mechanical_r2_load_math.py
+new file mode 100644
+index 0000000..dea4b3c
+--- /dev/null
++++ b/experiments/mechanical_r2_load_math.py
+@@ -0,0 +1,305 @@
++"""Static load math with g, mm, N and MPa units and explicit reference frames."""
++
++from dataclasses import dataclass
++import math
++
++from experiments.mechanical_r2_loads import matrix, vector
++from experiments.mechanical_r2_routing import cross, dot, sub
++
++
++Vector = tuple[float, float, float]
++Tensor = tuple[Vector, Vector, Vector]
++ZERO = (0.0, 0.0, 0.0)
++AXES = range(3)
++REL_TOL = 1e-12
++
++
++@dataclass(frozen=True)
++class MassProperties:
++    mass_g: float
++    com_mm: Vector
++    central_inertia_g_mm2: Tensor
++
++
++@dataclass(frozen=True)
++class Wrench:
++    """Applied force and free couple expressed about point_mm in the same axes."""
++
++    point_mm: Vector
++    force_n: Vector
++    moment_n_mm: Vector = ZERO
++
++
++@dataclass(frozen=True)
++class SupportDemand:
++    center_of_pressure_mm: tuple[float, float]
++    x_reactions_n: tuple[float, float]
++    y_reactions_n: tuple[float, float]
++    edge_margins_mm: tuple[float, float, float, float]
++    stable: bool
++
++
++@dataclass(frozen=True)
++class BeamDemand:
++    deflection_mm: float
++    max_bending_moment_n_mm: float
++    max_abs_stress_mpa: float
++
++
++def _finite(value, name):
++    if type(value) not in (int, float) or not math.isfinite(value):
++        raise ValueError(f"{name} must be finite")
++    return value
++
++
++def _positive(value, name):
++    if _finite(value, name) <= 0:
++        raise ValueError(f"{name} must be positive")
++    return value
++
++
++def _vector(values, name):
++    if not vector(values):
++        raise ValueError(f"{name} must be a finite three-vector")
++    return tuple(values)
++
++
++def _finite_sum(values):
++    try:
++        return _finite(math.fsum(values), "sum")
++    except (OverflowError, ValueError) as error:
++        raise ValueError("sum must be finite") from error
++
++
++def _psd(a):
++    # Sylvester's criterion on A + tolerance*identity, with A already scaled.
++    x, y, z = (a[i][i] + REL_TOL for i in AXES)
++    xy, xz, yz = a[0][1], a[0][2], a[1][2]
++    if x <= 0:
++        return False
++    pivot = y - xy * (xy / x)
++    if pivot <= 0:
++        return False
++    coupling = yz - xz * (xy / x)
++    return z - xz * (xz / x) - coupling * (coupling / pivot) > 0
++
++
++def _inertia(tensor):
++    if not matrix(tensor):
++        raise ValueError("inertia must be a finite 3x3 matrix")
++    scale = max(abs(value) for row in tensor for value in row)
++    if scale == 0:
++        return (ZERO, ZERO, ZERO)
++    scaled = tuple(tuple(value / scale for value in row) for row in tensor)
++    if any(abs(scaled[i][j] - scaled[j][i]) > REL_TOL for i in AXES for j in range(i)):
++        raise ValueError("inertia must be symmetric")
++    symmetric = tuple(tuple((scaled[i][j] + scaled[j][i]) / 2 for j in AXES) for i in AXES)
++    if not _psd(symmetric):
++        raise ValueError("inertia must be positive semidefinite")
++    half_trace = math.fsum(symmetric[i][i] for i in AXES) / 2
++    # The second-moment tensor is PSD exactly when the principal moments obey
++    # the physical triangle inequalities.
++    second = tuple(tuple(half_trace * (i == j) - symmetric[i][j] for j in AXES) for i in AXES)
++    if not _psd(second):
++        raise ValueError("inertia must obey principal-moment triangle inequalities")
++    return tuple(tuple(
++        tensor[i][j] if tensor[i][j] == tensor[j][i] else tensor[i][j] / 2 + tensor[j][i] / 2
++        for j in AXES
++    ) for i in AXES)
++
++
++def rotate_inertia(central_inertia_g_mm2, rotation):
++    """Rotate a central tensor by R I Rᵀ, with R mapping local axes to output axes."""
++    inertia = _inertia(central_inertia_g_mm2)
++    if not matrix(rotation) or any(
++        not math.isclose(dot(rotation[i], rotation[j]), int(i == j), abs_tol=REL_TOL, rel_tol=0)
++        for i in AXES for j in range(i + 1)
++    ) or dot(rotation[0], cross(rotation[1], rotation[2])) <= 0:
++        raise ValueError("rotation must be a proper orthogonal 3x3 matrix")
++    left_product = [tuple(dot(axis, row) for row in inertia) for axis in rotation]
++    return _inertia(tuple(tuple(dot(row, axis) for axis in rotation) for row in left_product))
++
++
++def _offset_tensor(offset):
++    """Parallel-axis tensor per unit mass."""
++    squares = [value * value for value in offset]
++    return tuple(tuple(
++        _finite_sum(squares[k] for k in AXES if k != i) if i == j else -offset[i] * offset[j]
++        for j in AXES
++    ) for i in AXES)
++
++
++def aggregate_mass(parts):
++    """Combine mass properties in one frame about the resulting center of mass."""
++    parts = [
++        MassProperties(_positive(p.mass_g, "mass_g"), _vector(p.com_mm, "com_mm"),
++                       _inertia(p.central_inertia_g_mm2))
++        for p in parts
++    ]
++    total = _positive(_finite_sum(p.mass_g for p in parts), "total mass_g")
++    datum = parts[0].com_mm
++    offsets = [sub(p.com_mm, datum) for p in parts]
++    local_center = tuple(
++        _finite_sum((p.mass_g / total) * offset[i] for p, offset in zip(parts, offsets)) for i in AXES
++    )
++    shifts = [(p, _offset_tensor(sub(offset, local_center))) for p, offset in zip(parts, offsets)]
++    center = tuple(_finite_sum((base, shift)) for base, shift in zip(datum, local_center))
++    tensor = tuple(tuple(
++        _finite_sum(p.central_inertia_g_mm2[i][j] + p.mass_g * shift[i][j] for p, shift in shifts)
++        for j in AXES
++    ) for i in AXES)
++    return MassProperties(total, center, _inertia(tensor))
++
++
++def effective_acceleration_m_s2(gravity_m_s2, frame_acceleration_m_s2=ZERO):
++    """Compute the effective acceleration in common axes, including gravity once."""
++    gravity = _vector(gravity_m_s2, "gravity_m_s2")
++    frame = _vector(frame_acceleration_m_s2, "frame_acceleration_m_s2")
++    return _vector(sub(gravity, frame), "effective acceleration")
++
++
++def mass_force_n(mass_g, acceleration_m_s2):
++    mass_kg = _positive(mass_g, "mass_g") / 1000
++    acceleration = _vector(acceleration_m_s2, "acceleration_m_s2")
++    return _vector(tuple(mass_kg * a for a in acceleration), "force_n")
++
++
++def resultant(wrenches, origin_mm=ZERO):
++    """Sum forces and transport couples by (point − origin) × force."""
++    origin = _vector(origin_mm, "origin_mm")
++    rows = []
++    for wrench in wrenches:
++        point = _vector(wrench.point_mm, "point_mm")
++        force = _vector(wrench.force_n, "force_n")
++        couple = _vector(wrench.moment_n_mm, "moment_n_mm")
++        lever_moment = cross(sub(point, origin), force)
++        rows.append((force, couple, lever_moment))
++    summed_force = tuple(_finite_sum(force[i] for force, _, _ in rows) for i in AXES)
++    summed_moment = tuple(_finite_sum(term[i] for _, couple, lever in rows for term in (couple, lever))
++                          for i in AXES)
++    return Wrench(origin, summed_force, summed_moment)
++
++
++def _restoring_margin(distance, normal, lever_moment, couple, span):
++    terms = (normal * distance, lever_moment, couple)
++    restoring_moment = _finite_sum(terms)
++    span_moment = _finite(normal * span, "support span moment")
++    roundoff = 4 * max(math.ulp(value) for value in (*terms, span_moment))
++    if abs(restoring_moment) <= roundoff:
++        return 0.0
++    return _finite(restoring_moment / normal, "edge margin")
++
++
++def support_rectangle(applied, x_bounds_mm, y_bounds_mm, *, plane_z_mm=0.0):
++    """Resolve normal axle/side demands in contact axes (z up, +x front).
++
++    Express grade loads in these axes. Bounds and reactions are low then high.
++    Margins are x-low, x-high, y-low, y-high. Moments within four floating-point
++    spacings of the edge-term or span-moment scale are treated as edge contact.
++    Negative reactions are signed equilibrium demands outside the support region.
++    No corner load sharing or tangential capacity is modeled.
++    """
++    x_low, x_high = (_finite(v, "x bound") for v in x_bounds_mm)
++    y_low, y_high = (_finite(v, "y bound") for v in y_bounds_mm)
++    span_x = _positive(x_high - x_low, "x support span")
++    span_y = _positive(y_high - y_low, "y support span")
++    x, y, z = _vector(applied.point_mm, "point_mm")
++    fx, fy, fz = _vector(applied.force_n, "force_n")
++    cx, cy, _ = _vector(applied.moment_n_mm, "moment_n_mm")
++    normal = _positive(-fz, "compressive normal force")
++    height = _finite(z - _finite(plane_z_mm, "plane_z_mm"), "height above contact plane")
++    lx, ly = -height * fy, height * fx
++    mx, my = _finite_sum((cx, lx)), _finite_sum((cy, ly))
++    center = (_finite_sum((x, my / normal)), _finite_sum((y, -mx / normal)))
++    # Keep the lever and free couple separate when estimating roundoff.
++    margins = (
++        _restoring_margin(x - x_low, normal, ly, cy, span_x),
++        _restoring_margin(x_high - x, normal, -ly, -cy, span_x),
++        _restoring_margin(y - y_low, normal, -lx, -cx, span_y),
++        _restoring_margin(y_high - y, normal, lx, cx, span_y),
++    )
++    x_reactions = tuple(_finite(normal * (v / span_x), "x reaction") for v in (margins[1], margins[0]))
++    y_reactions = tuple(_finite(normal * (v / span_y), "y reaction") for v in (margins[3], margins[2]))
++    return SupportDemand(center, x_reactions, y_reactions, margins, min(margins) > 0)
++
++
++def rectangular_area_second_moment_mm4(width_mm, bending_depth_mm):
++    """Centroidal area second moment for an uncut rectangular section."""
++    width = _positive(width_mm, "width_mm")
++    depth = _positive(bending_depth_mm, "bending_depth_mm")
++    return _positive(width * depth * depth * depth / 12, "area second moment")
++
++
++def beam_point_load(force_n, span_mm, modulus_mpa, *, area_second_moment_mm4, extreme_fiber_mm, case):
++    """Euler–Bernoulli demand for simple_center or cantilever_tip point loads."""
++    force = _finite(force_n, "force_n")
++    span = _positive(span_mm, "span_mm")
++    modulus = _positive(modulus_mpa, "modulus_mpa")
++    inertia = _positive(area_second_moment_mm4, "area_second_moment_mm4")
++    fiber = _positive(extreme_fiber_mm, "extreme_fiber_mm")
++    if case == "simple_center":
++        deflection_divisor, moment_divisor = 48, 4
++    elif case == "cantilever_tip":
++        deflection_divisor, moment_divisor = 3, 1
++    else:
++        raise ValueError(f"Unknown beam case {case!r}")
++    stiffness = _positive(modulus * inertia, "beam EI")
++    deflection = _finite((force / stiffness / deflection_divisor) * span * span * span, "deflection")
++    moment = _finite(abs(force) * (span / moment_divisor), "max bending moment")
++    stress = _finite((moment / inertia) * fiber, "max stress")
++    return BeamDemand(deflection, moment, stress)
++
++
++def _solve_bolt_rotation(stiffness, moment):
++    # Cholesky pivots on the dimensionless stiffness diagnose missing rotational constraints.
++    lower = [[0.0] * 3 for _ in AXES]
++    threshold = REL_TOL * max(stiffness[i][i] for i in AXES)
++    for i in AXES:
++        for j in range(i + 1):
++            residual = stiffness[i][j] - dot(lower[i][:j], lower[j][:j])
++            if i == j:
++                if residual <= threshold:
++                    raise ValueError("bolt group lacks full constraint rank")
++                lower[i][j] = math.sqrt(residual)
++            else:
++                lower[i][j] = residual / lower[j][j]
++    forward = [0.0] * 3
++    result = [0.0] * 3
++    for i in AXES:
++        forward[i] = (moment[i] - dot(lower[i][:i], forward[:i])) / lower[i][i]
++    for i in reversed(AXES):
++        trailing = math.fsum(lower[j][i] * result[j] for j in range(i + 1, 3))
++        result[i] = (forward[i] - trailing) / lower[i][i]
++    return result
++
++
++def bolt_group_demands(points_mm, applied):
++    """Signed force vectors transmitted to equal, three-axis point restraints.
++
++    Uses a rigid group with linear equal stiffness and full constraint rank.
++    Output follows input point order. Contact, prying and preload are outside
++    this demand model.
++    """
++    points = [_vector(point, "bolt point_mm") for point in points_mm]
++    count = len(points)
++    if count < 3:
++        raise ValueError("bolt group lacks full constraint rank")
++    datum = points[0]
++    local_points = [sub(point, datum) for point in points]
++    center = tuple(_finite_sum(point[i] / count for point in local_points) for i in AXES)
++    offsets = [sub(point, center) for point in local_points]
++    scale = _finite(max(math.hypot(*offset) for offset in offsets), "bolt group radius")
++    if scale == 0:
++        raise ValueError("bolt group lacks full constraint rank")
++    relative = [tuple(value / scale for value in offset) for offset in offsets]
++    shift_tensors = [_offset_tensor(offset) for offset in relative]
++    stiffness = tuple(tuple(math.fsum(q[i][j] for q in shift_tensors) for j in AXES) for i in AXES)
++    applied_point = _vector(applied.point_mm, "point_mm")
++    local_load = Wrench(tuple(sub(applied_point, datum)), applied.force_n, applied.moment_n_mm)
++    load = resultant([local_load], center)
++    rotation = _solve_bolt_rotation(stiffness, tuple(m / scale for m in load.moment_n_mm))
++    return tuple(
++        _vector(tuple(force / count + extra for force, extra in zip(load.force_n, cross(rotation, offset))),
++                "bolt force_n")
++        for offset in relative
++    )
+diff --git a/experiments/mechanical_r2_mass_ledger.py b/experiments/mechanical_r2_mass_ledger.py
+new file mode 100644
+index 0000000..fccf974
+--- /dev/null
++++ b/experiments/mechanical_r2_mass_ledger.py
+@@ -0,0 +1,320 @@
++"""Allocate explicit installed mass budgets to native solids in common axes."""
++from collections.abc import Mapping
++from dataclasses import dataclass
++import math
++
++from experiments.mechanical_r2_load_math import MassProperties, aggregate_mass
++
++
++SCENARIO_NAMES = ("low", "nominal", "high")
++SHARE_ABS_TOL = 1e-12
++ROW_TOTAL_REL_TOL = 1e-12
++NATIVE_SECOND_MOMENT_REL_TOL = 1e-12
++MM3_PER_CM3 = 1000
++EXCLUSIONS = ("geometry_only", "raw_stock", "replaced")
++
++
++@dataclass(frozen=True)
++class Scenarios:
++    """Evidence bounds and nominal case, with no statistical interpretation."""
++    low: float
++    nominal: float
++    high: float
++
++
++@dataclass(frozen=True)
++class Owner:
++    budget_id: str
++    reference: str
++    mpn: str
++    source: str
++    evidence: str
++    scope: str
++    row_total_g: Scenarios | None = None
++    density_g_cm3: Scenarios | None = None
++    unique_item: str | None = None
++
++
++@dataclass(frozen=True)
++class Allocation:
++    label: str
++    owner: str
++    share: float | None = None
++
++
++@dataclass(frozen=True)
++class Exclusion:
++    label: str
++    disposition: str
++    reason: str
++
++
++@dataclass(frozen=True)
++class IncludedReference:
++    reference: str
++    parent: str
++
++
++@dataclass(frozen=True)
++class ScenarioMass:
++    by_label: dict[str, MassProperties]
++    by_owner: dict[str, MassProperties]
++    payload: MassProperties | None
++    donor: MassProperties | None
++    whole: MassProperties
++
++
++@dataclass(frozen=True)
++class MassLedger:
++    owners: dict[str, Owner]
++    included: tuple[IncludedReference, ...]
++    allocations: tuple[Allocation, ...]
++    label_owners: dict[str, str]
++    exclusions: tuple[Exclusion, ...]
++    scenarios: dict[str, ScenarioMass]
++
++
++def _nonempty(value, name):
++    if not isinstance(value, str) or not value.strip():
++        raise ValueError(f"{name} must be nonempty")
++
++
++def _positive(value, name):
++    if type(value) not in (float, int) or value <= 0:
++        raise ValueError(f"{name} must be finite and positive")
++    try:
++        if math.isfinite(value):
++            return value
++    except OverflowError:
++        pass
++    raise ValueError(f"{name} must be finite and positive")
++
++
++def _positive_sum(values, name):
++    try:
++        return _positive(math.fsum(values), name)
++    except OverflowError as error:
++        raise ValueError(f"{name} must be finite and positive") from error
++
++
++def _scenarios(bounds, name):
++    if not isinstance(bounds, Scenarios):
++        raise ValueError(f"{name} requires low, nominal, and high scenarios")
++    low, nominal, high = (_positive(getattr(bounds, key), name) for key in SCENARIO_NAMES)
++    if not low <= nominal <= high:
++        raise ValueError(f"{name} must be ordered low through high")
++
++
++def reconcile_row_total(quantity, unit_mass_g, row_total_g):
++    """Validate an explicit installed quantity against a supplied row total."""
++    _positive(quantity, "installed quantity")
++    _scenarios(unit_mass_g, "unit_mass_g")
++    _scenarios(row_total_g, "row_total_g")
++    for name in SCENARIO_NAMES:
++        total = getattr(row_total_g, name)
++        try:
++            expected = quantity * getattr(unit_mass_g, name)
++            matches = math.isclose(total, expected, rel_tol=ROW_TOTAL_REL_TOL)
++        except OverflowError:
++            matches = False
++        if not matches:
++            raise ValueError(f"{name} row total does not match installed quantity times unit mass")
++    return row_total_g
++
++
++def _full_dimensional(tensor):
++    # A positive-volume solid has strictly positive second moment in every
++    # direction. Check Q = trace(I)/2 * identity - I, scaled by the largest
++    # inertia entry. Subtract the tolerance from Q's diagonal before an LDLᵀ
++    # test to reject numerically unresolved thickness in any direction.
++    scale = max(abs(entry) for row in tensor for entry in row)
++    if not math.isfinite(scale) or scale == 0:
++        return False
++    ixx, iyy, izz = (tensor[i][i] / scale for i in range(3))
++    tolerance = NATIVE_SECOND_MOMENT_REL_TOL
++    x = math.fsum((iyy, izz, -ixx)) / 2 - tolerance
++    y = math.fsum((ixx, izz, -iyy)) / 2 - tolerance
++    z = math.fsum((ixx, iyy, -izz)) / 2 - tolerance
++    xy, xz, yz = (-tensor[i][j] / scale for i, j in ((0, 1), (0, 2), (1, 2)))
++    if x <= 0:
++        return False
++    pivot_y = y - xy * (xy / x)
++    if pivot_y <= 0:
++        return False
++    coupling = yz - xz * (xy / x)
++    pivot_z = z - xz * (xz / x) - coupling * (coupling / pivot_y)
++    return pivot_z > 0
++
++
++def _native_properties(label, record):
++    if not isinstance(record, Mapping) or record.get("valid") is not True:
++        raise ValueError(f"{label}: invalid native geometry")
++    volume = _positive(record.get("volume_mm3"), f"{label}: native volume_mm3")
++    try:
++        # Reuse the reviewed tensor and center checks without rescaling first.
++        native_props = aggregate_mass([
++            MassProperties(1, record.get("com_mm"), record.get("central_inertia_mm5")),
++        ])
++    except (ValueError, OverflowError) as error:
++        raise ValueError(f"{label}: invalid native properties: {error}") from error
++    if not _full_dimensional(native_props.central_inertia_g_mm2):
++        raise ValueError(f"{label}: native second moments must resolve full dimensional geometry")
++    return volume, native_props
++
++
++def native_volume_allocations(owner, instances):
++    """Opt in to distributing one row total by the supplied labels' net volumes."""
++    _nonempty(owner, "ownership reference")
++    volumes = {label: _native_properties(label, record)[0] for label, record in instances.items()}
++    total = _positive_sum(volumes.values(), "total native volume")
++    return tuple(Allocation(label, owner, _positive(volume / total, f"{label}: share"))
++                 for label, volume in volumes.items())
++
++
++def _ownership(owners, included, required_unique_items):
++    by_owner = {}
++    reference_to_budget = {}
++    unique_items = set()
++    for owner in owners:
++        for field in ("budget_id", "reference", "mpn", "source", "evidence"):
++            _nonempty(getattr(owner, field), field)
++        if owner.scope not in ("payload", "donor"):
++            raise ValueError(f"{owner.budget_id}: scope must be payload or donor")
++        if (owner.row_total_g is None) == (owner.density_g_cm3 is None):
++            raise ValueError(f"{owner.budget_id}: supply exactly one mass basis")
++        if owner.row_total_g is not None:
++            _scenarios(owner.row_total_g, f"{owner.budget_id}: row_total_g")
++        else:
++            _scenarios(owner.density_g_cm3, f"{owner.budget_id}: density_g_cm3")
++        for reference in dict.fromkeys((owner.budget_id, owner.reference)):
++            if reference in reference_to_budget:
++                raise ValueError(f"duplicate ownership reference: {reference}")
++            reference_to_budget[reference] = owner.budget_id
++        by_owner[owner.budget_id] = owner
++        if owner.unique_item is not None:
++            _nonempty(owner.unique_item, "unique item")
++            if owner.unique_item in unique_items:
++                raise ValueError(f"duplicate unique item: {owner.unique_item}")
++            unique_items.add(owner.unique_item)
++
++    for item in required_unique_items:
++        _nonempty(item, "required unique item")
++        if item not in unique_items:
++            raise ValueError(f"missing required unique item: {item}")
++
++    alias_parents = {}
++    for alias in included:
++        _nonempty(alias.reference, "included reference")
++        _nonempty(alias.parent, "included reference parent")
++        if alias.reference in reference_to_budget or alias.reference in alias_parents:
++            raise ValueError(f"duplicate ownership reference: {alias.reference}")
++        alias_parents[alias.reference] = alias.parent
++
++    for alias in alias_parents:
++        reference = alias
++        visited = set()
++        while reference not in reference_to_budget:
++            if reference in visited:
++                raise ValueError(f"ownership cycle at reference: {reference}")
++            if reference not in alias_parents:
++                raise ValueError(f"unknown ownership reference: {reference}")
++            visited.add(reference)
++            reference = alias_parents[reference]
++        budget = reference_to_budget[reference]
++        reference_to_budget.update(dict.fromkeys(visited, budget))
++    return by_owner, reference_to_budget
++
++
++def allocate_mass(instances, owners, classifications, *, included=(), required_unique_items=()):
++    """Allocate all exact native labels and aggregate each supplied mass scenario.
++
++    Allocation owner strings resolve to budget IDs, primary references or explicit
++    included references. Row-total shares sum to one within SHARE_ABS_TOL and are
++    normalized by their sum. Density allocations use native net volume per label.
++    """
++    included = tuple(included)
++    by_owner, references = _ownership(owners, included, required_unique_items)
++    native = {label: _native_properties(label, record) for label, record in instances.items()}
++    label_owners = {}
++    exclusions = []
++    allocations = []
++    seen = set()
++    grouped = {budget: [] for budget in by_owner}
++    for classification in classifications:
++        if type(classification) not in (Allocation, Exclusion):
++            raise ValueError("classification type must be Allocation or Exclusion")
++        label = classification.label
++        _nonempty(label, "native label")
++        if label not in native:
++            raise ValueError(f"unknown label: {label}")
++        if label in seen:
++            raise ValueError(f"duplicate classification: {label}")
++        seen.add(label)
++        if type(classification) is Exclusion:
++            _nonempty(classification.reason, f"{label}: exclusion reason")
++            if classification.disposition not in EXCLUSIONS:
++                raise ValueError(f"{label}: unknown exclusion disposition")
++            exclusions.append(classification)
++            continue
++        _nonempty(classification.owner, f"{label}: ownership reference")
++        if classification.owner not in references:
++            raise ValueError(f"unknown ownership reference: {classification.owner}")
++        budget = references[classification.owner]
++        label_owners[label] = budget
++        grouped[budget].append(classification)
++        allocations.append(classification)
++    missing = native.keys() - seen
++    if missing:
++        raise ValueError(f"missing classification for labels: {sorted(missing)}")
++    if not allocations:
++        raise ValueError("no allocations for installed mass")
++
++    share_totals = {}
++    for budget, owner in by_owner.items():
++        parts = grouped[budget]
++        if not parts:
++            raise ValueError(f"{budget}: no allocations for owner")
++        if owner.row_total_g is not None:
++            share_total = _positive_sum(
++                (_positive(part.share, f"{part.label}: share") for part in parts), f"{budget}: shares",
++            )
++            if not math.isclose(share_total, 1, rel_tol=0, abs_tol=SHARE_ABS_TOL):
++                raise ValueError(f"{budget}: allocation shares must sum to one")
++            share_totals[budget] = share_total
++        elif any(part.share is not None for part in parts):
++            raise ValueError(f"{budget}: density allocations must omit shares")
++
++    scenarios = {}
++    for name in SCENARIO_NAMES:
++        solid_masses = {}
++        owner_masses = {}
++        scopes = {"payload": [], "donor": []}
++        for budget, owner in by_owner.items():
++            for part in grouped[budget]:
++                volume, properties = native[part.label]
++                if owner.row_total_g is not None:
++                    mass = getattr(owner.row_total_g, name) * (part.share / share_totals[budget])
++                else:
++                    mass = getattr(owner.density_g_cm3, name) * (volume / MM3_PER_CM3)
++                mass = _positive(mass, f"{part.label}: {name} allocated mass_g")
++                factor = _positive(mass / volume, f"{part.label}: mass per native volume")
++                tensor = tuple(tuple(entry * factor for entry in row)
++                               for row in properties.central_inertia_g_mm2)
++                if not _full_dimensional(tensor):
++                    raise ValueError(f"{part.label}: {name} allocated tensor must resolve full dimensional geometry")
++                solid = MassProperties(mass, properties.com_mm, tensor)
++                solid_masses[part.label] = solid
++                scopes[owner.scope].append(solid)
++            owner_mass = aggregate_mass(solid_masses[p.label] for p in grouped[budget])
++            if owner.row_total_g is not None and not math.isclose(
++                owner_mass.mass_g, getattr(owner.row_total_g, name), rel_tol=ROW_TOTAL_REL_TOL,
++            ):
++                raise ValueError(f"{budget}: {name} allocated mass does not match supplied row total")
++            owner_masses[budget] = owner_mass
++        scenarios[name] = ScenarioMass(
++            solid_masses, owner_masses,
++            aggregate_mass(scopes["payload"]) if scopes["payload"] else None,
++            aggregate_mass(scopes["donor"]) if scopes["donor"] else None,
++            aggregate_mass(solid_masses.values()),
++        )
++    return MassLedger(by_owner, included, tuple(allocations), label_owners, tuple(exclusions), scenarios)
+diff --git a/experiments/mechanical_r2_platform_math.py b/experiments/mechanical_r2_platform_math.py
+new file mode 100644
+index 0000000..8666725
+--- /dev/null
++++ b/experiments/mechanical_r2_platform_math.py
+@@ -0,0 +1,254 @@
++"""Static drive and equal vertical spring demands in explicit caller-supplied units."""
++
++from dataclasses import dataclass
++import math
++
++from experiments.mechanical_r2_load_math import Wrench, bolt_group_demands, resultant
++
++
++@dataclass(frozen=True)
++class GradeDriveDemand:
++    normal_load_n: float
++    grade_force_n: float
++    rolling_force_n: float
++    inertial_force_n: float
++    required_force_n: float
++    required_friction_coefficient: float
++
++
++@dataclass(frozen=True)
++class TractionTorqueLimit:
++    friction_force_capacity_n: float
++    motoring_force_capacity_n: float
++    braking_force_capacity_n: float
++    available_force_n: float
++    force_margin_n: float
++    passes: bool
++
++
++@dataclass(frozen=True)
++class VerticalSpringDemand:
++    centroid_mm: tuple[float, float, float]
++    horizontal_force_n: tuple[float, float]
++    yaw_moment_n_mm: float
++    reactions_n: tuple[float, ...]
++    deflections_mm: tuple[float, ...]
++    lift: tuple[bool, ...]
++    bottom: tuple[bool, ...]
++    droop: tuple[bool, ...]
++    normal_force_residual_n: float
++    normal_moment_residual_n_mm: tuple[float, float]
++    passes: bool
++
++
++def _finite(value, name):
++    if type(value) in (int, float):
++        try:
++            value = float(value)
++        except OverflowError:
++            pass
++        else:
++            if math.isfinite(value):
++                return value
++    raise ValueError(f"{name} must be a finite real number")
++
++
++def _nonnegative(value, name):
++    value = _finite(value, name)
++    if value < 0:
++        raise ValueError(f"{name} must be nonnegative")
++    return value
++
++
++def _positive(value, name):
++    value = _finite(value, name)
++    if value <= 0:
++        raise ValueError(f"{name} must be positive")
++    return value
++
++
++def _representable(value, name, *, nonzero):
++    value = _finite(value, name)
++    if nonzero and value == 0:
++        raise ValueError(f"{name} underflows to zero")
++    return value
++
++
++def _product(left, right, name):
++    return _representable(left * right, name, nonzero=left != 0 and right != 0)
++
++
++def _quotient(numerator, denominator, name):
++    return _representable(numerator / denominator, name, nonzero=numerator != 0)
++
++
++def _roundoff(scale):
++    # The group projection uses centering, a scaled 3x3 solve and reconstruction.
++    # Allow sixteen relative machine epsilons without a fixed physical-unit floor.
++    return abs(scale) * (16 * math.ulp(1.0))
++
++
++def _balanced(residual, target, reaction_roundoff):
++    tolerance = max(_roundoff(target), reaction_roundoff)
++    # The reaction terms can nearly cancel. If a nonzero applied component
++    # fits inside that roundoff band, an inexact residual cannot resolve it.
++    return abs(residual) <= tolerance and (
++        residual == 0 or target == 0 or abs(target) > tolerance
++    )
++
++
++def _sum(values, name):
++    try:
++        return _finite(math.fsum(values), name)
++    except OverflowError as error:
++        raise ValueError(f"{name} must be finite") from error
++
++
++def _sequence(values, name):
++    try:
++        return tuple(values)
++    except TypeError as error:
++        raise ValueError(f"{name} must be a sequence") from error
++
++
++def _numbers(values, name, validate):
++    return tuple(validate(value, name) for value in _sequence(values, name))
++
++
++def _travel(values, count, name):
++    if type(values) in (int, float):
++        return (_nonnegative(values, name),) * count
++    travel = _numbers(values, name, _nonnegative)
++    if len(travel) != count:
++        raise ValueError(f"{name} must give one value per support point")
++    return travel
++
++
++def grade_drive_demands(*, mass_kg, grade_rad, rolling_coefficient, uphill_acceleration_m_s2,
++                        gravity_m_s2=9.80665):
++    """Compute signed uphill traction for motion in the +tangent direction.
++
++    Grade and acceleration are signed uphill. The rolling term is the
++    positive traction contribution needed to overcome resistance. Required
++    friction is the magnitude of traction divided by positive normal load.
++    """
++    mass = _positive(mass_kg, "mass_kg")
++    gravity = _positive(gravity_m_s2, "gravity_m_s2")
++    grade = _finite(grade_rad, "grade_rad")
++    rolling = _nonnegative(rolling_coefficient, "rolling_coefficient")
++    acceleration = _finite(uphill_acceleration_m_s2, "uphill_acceleration_m_s2")
++    if not -math.pi / 2 < grade < math.pi / 2:
++        raise ValueError("grade_rad must be strictly between -pi/2 and pi/2")
++
++    weight = _positive(mass * gravity, "weight_n")
++    normal = _positive(weight * math.cos(grade), "normal_load_n")
++    grade_force = _product(weight, math.sin(grade), "grade_force_n")
++    rolling_force = _product(rolling, normal, "rolling_force_n")
++    inertia_force = _product(mass, acceleration, "inertial_force_n")
++    demand = _sum((grade_force, rolling_force, inertia_force), "required_force_n")
++    friction = _quotient(abs(demand), normal, "required_friction_coefficient")
++    return GradeDriveDemand(normal, grade_force, rolling_force, inertia_force, demand, friction)
++
++
++def traction_torque_limits(*, required_force_n, normal_load_n, friction_coefficient,
++                           wheel_radii_m, radius_unit, motoring_torque_limits_nm,
++                           braking_torque_limits_nm):
++    """Compare signed demand with supplied at-wheel torque and friction caps.
++
++    Wheel radii are metres and radius_unit must declare "m". Torque limits
++    are nonnegative magnitudes in N m. Negative force uses braking capacity.
++    Margin is available force magnitude minus required force magnitude.
++    """
++    demand = _finite(required_force_n, "required_force_n")
++    normal = _positive(normal_load_n, "normal_load_n")
++    coefficient = _nonnegative(friction_coefficient, "friction_coefficient")
++    if radius_unit != "m":
++        raise ValueError("wheel_radii_m must be supplied in metres with radius_unit='m'")
++    radii = _numbers(wheel_radii_m, "wheel_radii_m", _positive)
++    motoring = _numbers(motoring_torque_limits_nm, "motoring_torque_limits_nm", _nonnegative)
++    braking = _numbers(braking_torque_limits_nm, "braking_torque_limits_nm", _nonnegative)
++    if not radii or not len(radii) == len(motoring) == len(braking):
++        raise ValueError("supply a radius and both torque limits for each driven wheel")
++
++    friction_capacity = _product(coefficient, normal, "friction_force_capacity_n")
++    motor_capacity = _sum((_quotient(torque, radius, "motoring wheel force_n")
++                           for torque, radius in zip(motoring, radii)), "motoring_force_capacity_n")
++    brake_capacity = _sum((_quotient(torque, radius, "braking wheel force_n")
++                            for torque, radius in zip(braking, radii)), "braking_force_capacity_n")
++    available = min(friction_capacity, brake_capacity if demand < 0 else motor_capacity)
++    margin = available - abs(demand)
++    return TractionTorqueLimit(friction_capacity, motor_capacity, brake_capacity, available,
++                               margin, margin >= 0)
++
++
++def vertical_spring_group(applied: Wrench, *, support_points_mm, spring_rate_n_per_mm,
++                          preload_n, compression_travel_mm, extension_travel_mm):
++    """Resolve reactions and travel in local support-plane axes (+z up).
++
++    All supports share z. Positive reactions act upward, and positive
++    deflections compress springs relative to the declared preload baseline.
++    Array outputs follow support order. Limits flag the linear extrapolation
++    without modifying it. The combined verdict also requires normal equilibrium.
++    Horizontal force and yaw are reported at centroid.
++    """
++    points = tuple(_numbers(point, "support point_mm", _finite)
++                   for point in _sequence(support_points_mm, "support_points_mm"))
++    if len(points) < 3 or any(len(point) != 3 for point in points):
++        raise ValueError("supply at least three support points as finite xyz triples")
++    if any(point[2] != points[0][2] for point in points):
++        raise ValueError("support points must share z in the local support plane frame")
++    rate = _positive(spring_rate_n_per_mm, "spring_rate_n_per_mm")
++    preload = _numbers(preload_n, "preload_n", _nonnegative)
++    count = len(points)
++    if len(preload) != count:
++        raise ValueError("preload_n must give one value per support point")
++    compression = _travel(compression_travel_mm, count, "compression_travel_mm")
++    extension = _travel(extension_travel_mm, count, "extension_travel_mm")
++
++    # Translate before averaging to keep the normal solve local to the supports.
++    datum = points[0]
++    local_points = tuple(tuple(_finite(v - d, "local support point_mm")
++                               for v, d in zip(point, datum)) for point in points)
++    center = tuple(_sum((v / count for v in axis), "local centroid_mm")
++                   for axis in zip(*local_points))
++    centroid = tuple(_sum((d, v), "centroid_mm") for d, v in zip(datum, center))
++    point = _numbers(applied.point_mm, "point_mm", _finite)
++    if len(point) != 3:
++        raise ValueError("point_mm must be a finite xyz triple")
++    local_load = Wrench(tuple(v - d for v, d in zip(point, datum)),
++                        _numbers(applied.force_n, "force_n", _finite),
++                        _numbers(applied.moment_n_mm, "moment_n_mm", _finite))
++    load = resultant((local_load,), center)
++    fx, fy, fz = load.force_n
++    mx, my, mz = load.moment_n_mm
++    normal_load = Wrench(center, (0, 0, fz), (mx, my, 0))
++    preload_wrenches = tuple(Wrench(point, (0, 0, value))
++                             for point, value in zip(local_points, preload))
++    # Subtract the baseline from required support reactions by adding its
++    # positive-z wrench to the applied load before solving and reversing sign.
++    incremental_load = resultant((normal_load, *preload_wrenches), center)
++    transmitted = bolt_group_demands(local_points, incremental_load)
++    incremental = tuple(-force[2] for force in transmitted)
++    reactions = tuple(_finite(base + extra, "reaction_n") for base, extra in zip(preload, incremental))
++    deflections = tuple(_quotient(extra, rate, "deflection_mm") for extra in incremental)
++    # Only the limit comparisons use these allowances. Report the raw solution.
++    force_roundoff = _roundoff(max(map(abs, reactions)))
++    travel_roundoff = _roundoff(max(map(abs, deflections)))
++    lift = tuple(-value > force_roundoff for value in reactions)
++    bottom = tuple(value - limit > travel_roundoff for value, limit in zip(deflections, compression))
++    droop = tuple(-value - limit > travel_roundoff for value, limit in zip(deflections, extension))
++    residual = resultant((normal_load, *(Wrench(point, (0, 0, force))
++                                         for point, force in zip(local_points, reactions))), center)
++    # The reconstructed reaction terms set the cancellation scale in each
++    # component. Scale each moment using its own lever coordinates.
++    force_error = _sum((_roundoff(force) for force in reactions), "normal balance roundoff_n")
++    mx_error = _sum((_roundoff(force) * abs(point[1] - center[1])
++                     for point, force in zip(local_points, reactions)), "Mx balance roundoff_n_mm")
++    my_error = _sum((_roundoff(force) * abs(point[0] - center[0])
++                     for point, force in zip(local_points, reactions)), "My balance roundoff_n_mm")
++    rz = residual.force_n[2]
++    rx, ry = residual.moment_n_mm[:2]
++    balanced = (_balanced(rz, fz, force_error) and _balanced(rx, mx, mx_error)
++                and _balanced(ry, my, my_error))
++    return VerticalSpringDemand(centroid, (fx, fy), mz, reactions, deflections, lift, bottom, droop,
++                                rz, (rx, ry), balanced and not any((*lift, *bottom, *droop)))
+diff --git a/tests/test_mechanical_r2_analysis.py b/tests/test_mechanical_r2_analysis.py
+new file mode 100644
+index 0000000..9a129a1
+--- /dev/null
++++ b/tests/test_mechanical_r2_analysis.py
+@@ -0,0 +1,641 @@
++"""Input-gate contracts exercised on small invented run bundles."""
++
++import hashlib
++import json
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++
++try:
++    import experiments.mechanical_r2_analysis as analysis
++except ModuleNotFoundError as error:
++    if error.name != 'experiments.mechanical_r2_analysis':
++        raise
++    analysis = None
++
++
++CASES = (
++    'nominal-selected', 'worst-supplier-print-tolerance', 'service-extraction',
++    'old-box-negative-control', 'commercial-comparator', 'larger-pack-adverse',
++)
++STAGE = 'synthetic-cad'
++RUN = 'synthetic-run-01'
++PRODUCER = 'a' * 40
++INPUTS = {'draft/protocol.json': '1' * 64, 'draft/freeze.json': '2' * 64}
++TOOLS = {'python': 'fixture-version', 'build123d': 'fixture-version'}
++PACK = 'GEA352S60X6GT'
++UNITS = {'length': 'mm', 'volume': 'mm3', 'central_volume_inertia': 'mm5'}
++
++
++def coverage(design):
++    return dict(pass_=True, missing_rows=[], missing_native=[], unplaced=[], unexpected_native=[],
++                battery_error=False, quantity_errors={}, parent_errors=[], identity_errors=[], placement_errors={},
++                bad_labels=[], cut_errors=[], missing_cuts=[], extra_cuts=[], hardware_count_errors=[],
++                unexpected_rows=[], functional_errors=[], baseline_population=len(design['required_refs']),
++                original_native_count=2, required_count=len(design['instances']),
++                actual_shapes=len(design['instances']), cut_count=0)
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
++
++
++def instance(label, role, reference=None, parent=None):
++    return dict(id=label, group='fixture', role=role, reference=reference, parent=parent)
++
++
++def row(reference, mpn, members, *, parent=None, quantity=1, assembly='fixture'):
++    return dict(reference=reference, mpn=mpn, instances=members, included_in=parent,
++                quantity=quantity, procurement_quantity=0 if parent else quantity,
++                disposition='installed', assembly=assembly)
++
++
++def pair_audit(solid_count):
++    candidates = [{'pair': [['toy-a', 0], ['toy-b', 0]], 'gross_mm3': 0}] if solid_count > 1 else []
++    return {'pass': solid_count > 0, 'solid_count': solid_count, 'invalid': [], 'collisions': [],
++            'errors': [], 'intrinsic_supplier_overlaps': [], 'candidate_count': len(candidates),
++            'native_pairs': candidates, 'windows': {'enabled': False}}
++
++
++class BundleGate(unittest.TestCase):
++    def setUp(self):
++        self.assertIsNotNone(analysis, 'Task 5 bundle reader is absent')
++        temp = TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name) / RUN
++        self.root.mkdir()
++        self.solid = 'pack/BT1'
++        self.instances = {
++            self.solid: instance(self.solid, 'component', 'BT1'),
++            'plug': instance('plug', 'connector', 'J9', self.solid),
++            'wire': instance('wire', 'wire', 'W7'),
++            'wire/stub': instance('wire/stub', 'wire', parent='route-1'),
++            'guard': instance('guard', 'printed', parent='wire/stub'),
++        }
++        self.inventory = {
++            'BT1': row('BT1', PACK, [self.solid], assembly='shared-pack'),
++            'J9': row('J9', 'invented-plug', ['plug'], parent='BT1'),
++            'W7': row('W7', 'invented-wire', ['wire']),
++        }
++        self.design = dict(stage=STAGE, cases=list(CASES), instances=self.instances,
++                           required_refs=list(self.inventory), required_native=sorted(self.instances),
++                           inventory=self.inventory, chassis_origin_mm=[0, 0, 0],
++                           routing={'routes': {'route-1': {'shape': 'wire'}}},
++                           selection={'battery': {'reference': 'BT1', 'mpn': PACK,
++                                                  'installed_count_per_vehicle': 1}})
++        self.properties = {
++            label: dict(volume_mm3=3, com_mm=[0, 0, 0],
++                        central_inertia_mm5=[[3, 1, 0], [1, 3, 0], [0, 0, 3]],
++                        bounds_mm=[[-1, -1, -1], [1, 1, 1]], valid=True,
++                        role=part['role'], group=part['group'], parent=part['parent'], stock_ref=None,
++                        references=[part['reference']] if part['reference'] else [])
++            for label, part in self.instances.items()
++        }
++        self.cases = {name: {'pass': name in ('nominal-selected', 'service-extraction')}
++                      for name in CASES}
++        nominal = self.cases['nominal-selected']
++        nominal.update({key: {'pass': True} for key in (
++            'materials', 'docking', 'local_retention', 'containment', 'clearance', 'seating',
++            'exterior', 'routing', 'printed_ligaments', 'reaction_coverage',
++        )})
++        nominal['pairs'] = dict(pair_audit(len(self.instances)), dangling_contacts=[], empty_objects=[])
++        nominal['reimport'] = {'pass': True, 'valid': True, 'missing': [], 'extra': [],
++                               'matched': len(self.instances), 'pair_report': pair_audit(len(self.instances))}
++        self.cases['service-extraction']['checks'] = [
++            {'name': 'invented first lift', 'pass': True}, {'name': 'invented second lift', 'pass': True},
++        ]
++        self.coverage = {'descriptor': {}, 'native': {}}
++        self.write_bundle()
++
++    def write_json(self, name, data):
++        path = self.root / name
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_text(json.dumps(data, allow_nan=False) + '\n', encoding='utf-8')
++
++    def write_bundle(self):
++        independent = coverage(self.design)
++        independent['pass'] = independent.pop('pass_')
++        self.cases['nominal-selected']['coverage'] = independent
++        for name, case in self.cases.items():
++            self.write_json(f'cases/{name}.json', case)
++        self.write_json('design.json', self.design)
++        self.write_json('inventory.json', self.inventory)
++        self.write_json('native-properties.json', {'instances': self.properties,
++                                                   'chassis_origin_mm': self.design['chassis_origin_mm']})
++        self.write_json('runtime-coverage.json', {name: {**independent, **override}
++                                                  for name, override in self.coverage.items()})
++        self.write_json('wire-loads.json', {'selected_static_pass': True})
++        (self.root / 'assembly.step.gz').write_bytes(b'invented native artifact')
++        static = self.cases['nominal-selected']['pass']
++        service = self.cases['service-extraction']['pass']
++        outcomes = dict(selected_static_pass=static, wired_service_pass=service,
++                        fitted_screen_pass=static and service)
++        self.report = dict(stage=STAGE, units='mm', **outcomes, physical_acceptance=False,
++                           charging_enabled=False, pack_count=1, cases={
++                               name: dict(pass_=case['pass'], report=f'cases/{name}.json',
++                                          checks={k: v['pass'] for k, v in case.items() if isinstance(v, dict)})
++                               for name, case in self.cases.items()
++                           })
++        for summary in self.report['cases'].values():
++            summary['pass'] = summary.pop('pass_')
++        pairs = self.cases['nominal-selected']['pairs']
++        self.report['cases']['nominal-selected'].update(
++            collisions=len(pairs['collisions']), invalid=len(pairs['invalid']),
++            solid_count=pairs['solid_count'], native_pairs=pairs['candidate_count'],
++        )
++        operations = self.cases['service-extraction']['checks']
++        self.report['cases']['service-extraction'].update(
++            operation_count=len(operations), obstructions=sum(not operation['pass'] for operation in operations),
++        )
++        self.write_json('report.json', self.report)
++        self.manifest = dict(status='executed', units=UNITS.copy(), stage_id=STAGE, run_id=RUN,
++                             source_commit=PRODUCER, cases=list(CASES), tools=TOOLS.copy(),
++                             inputs=[dict(path=path, sha256=digest) for path, digest in INPUTS.items()],
++                             frozen_descriptor_canonical_sha256=sha(canonical(self.design).encode()),
++                             **outcomes)
++        self.seal()
++
++    def seal(self):
++        self.write_json('runtime.json', {k: v for k, v in self.manifest.items() if k != 'outputs'})
++        self.manifest['outputs'] = [
++            dict(path=path.relative_to(self.root).as_posix(), bytes=path.stat().st_size,
++                 sha256=sha(path.read_bytes()))
++            for path in sorted(self.root.rglob('*')) if path.is_file() and path.name != 'manifest.json'
++        ]
++        self.write_json('manifest.json', self.manifest)
++        self.manifest_sha = sha((self.root / 'manifest.json').read_bytes())
++
++    def repin_manifest(self):
++        self.write_json('manifest.json', self.manifest)
++        self.manifest_sha = sha((self.root / 'manifest.json').read_bytes())
++
++    def read_bundle(self, **changes):
++        return analysis.read_cad_bundle(self.root, **{
++            **dict(expected_source_commit=PRODUCER, expected_stage_id=STAGE, expected_run_id=RUN,
++                   expected_manifest_sha256=self.manifest_sha, expected_input_hashes=INPUTS,
++                   expected_tools=TOOLS), **changes,
++        })
++
++    def test_verified_bundle_preserves_adverse_case(self):
++        bundle = self.read_bundle(require_eligible=True)
++        self.assertTrue(bundle.eligible)
++        self.assertFalse(bundle.cases['larger-pack-adverse']['pass'])
++        self.assertEqual(bundle.native_properties['instances'][self.solid]['central_inertia_mm5'][0][1], 1)
++        self.assertIn('BT1', bundle.inventory)
++
++    def test_manifest_byte_hash_precedes_json_interpretation(self):
++        (self.root / 'manifest.json').write_text('malformed')
++        with self.assertRaisesRegex(ValueError, 'manifest.*SHA-256'):
++            self.read_bundle()
++
++    def test_artifact_size_and_digest_checked_for_every_output(self):
++        artifact = self.root / 'assembly.step.gz'
++        original = artifact.read_bytes()
++        for content, expected in ((b'!' * len(original), 'SHA-256'), (b'short', 'size')):
++            with self.subTest(expected=expected):
++                artifact.write_bytes(content)
++                with self.assertRaisesRegex(ValueError, expected):
++                    self.read_bundle()
++
++    def test_missing_and_extraneous_outputs_rejected(self):
++        path = self.root / 'assembly.step.gz'
++        original = path.read_bytes()
++        path.unlink()
++        with self.assertRaisesRegex(ValueError, 'missing.*assembly'):
++            self.read_bundle()
++        path.write_bytes(original)
++        (self.root / 'other').write_text('unlisted')
++        with self.assertRaisesRegex(ValueError, 'extra.*other'):
++            self.read_bundle()
++
++    def test_unlisted_empty_directory_rejected(self):
++        (self.root / 'extra-directory').mkdir()
++        with self.assertRaisesRegex(ValueError, 'extra.*extra-directory'):
++            self.read_bundle()
++
++    def test_unsafe_and_duplicate_output_paths_rejected(self):
++        original = self.manifest['outputs'][:]
++        for path in ('../escape', '/absolute', 'case//side', 'case/./side', 'case\\side', 'manifest.json'):
++            with self.subTest(path=path):
++                self.manifest['outputs'] = [*original, {**original[0], 'path': path}]
++                self.repin_manifest()
++                with self.assertRaisesRegex(ValueError, 'canonical|manifest.*excluded'):
++                    self.read_bundle()
++        self.manifest['outputs'] = [*original, original[0]]
++        self.repin_manifest()
++        with self.assertRaisesRegex(ValueError, 'duplicate output'):
++            self.read_bundle()
++
++    def test_symlink_file_directory_and_root_rejected(self):
++        target = self.root / 'assembly.step.gz'
++        elsewhere = self.root.parent / 'elsewhere'
++        target.rename(elsewhere)
++        target.symlink_to(elsewhere)
++        with self.assertRaisesRegex(ValueError, 'symlink'):
++            self.read_bundle()
++        target.unlink()
++        elsewhere.rename(target)
++        link = self.root / 'linked-dir'
++        link.symlink_to(self.root / 'cases', target_is_directory=True)
++        with self.assertRaisesRegex(ValueError, 'symlink'):
++            self.read_bundle()
++        link.unlink()
++        link = self.root.parent / 'bundle-link'
++        link.symlink_to(self.root, target_is_directory=True)
++        self.root = link
++        with self.assertRaisesRegex(ValueError, 'symlink'):
++            self.read_bundle()
++
++    def test_duplicate_json_keys_and_nonfinite_numbers_rejected(self):
++        target = self.root / 'wire-loads.json'
++        for content, pattern in ((b'{"x":1,"x":2}', 'duplicate JSON key'),
++                                 (b'{"x":NaN}', 'nonfinite'), (b'{"x":1e999}', 'nonfinite')):
++            with self.subTest(content=content):
++                target.write_bytes(content)
++                self.seal()
++                with self.assertRaisesRegex(ValueError, pattern):
++                    self.read_bundle()
++
++    def test_caller_pins_exact_producer_run_stage_inputs_and_tools(self):
++        for arguments, expected in (
++            ({'expected_source_commit': 'f' * 40}, 'source_commit'),
++            ({'expected_source_commit': 'old'}, '40 lowercase hex'),
++            ({'expected_stage_id': 'wrong'}, 'stage_id'),
++            ({'expected_run_id': 'wrong'}, 'run_id'),
++            ({'expected_input_hashes': {**INPUTS, 'draft/new.json': '7' * 64}}, 'frozen input'),
++            ({'expected_tools': {'python': 'another'}}, 'tools'),
++        ):
++            with self.subTest(arguments=arguments), self.assertRaisesRegex(ValueError, expected):
++                self.read_bundle(**arguments)
++
++    def test_executed_status_stale_descriptor_and_coverage_required(self):
++        self.manifest['status'] = 'execution_failed'
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'executed'):
++            self.read_bundle()
++        self.manifest['status'] = 'executed'
++        self.design['stale'] = True
++        self.write_json('design.json', self.design)
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'frozen descriptor'):
++            self.read_bundle()
++        self.coverage['native']['pass'] = False
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'native coverage'):
++            self.read_bundle()
++
++    def test_stale_earlier_wire_pass_never_grants_eligibility(self):
++        self.cases['nominal-selected']['pass'] = False
++        self.cases['nominal-selected']['reimport'].update(valid=False, **{'pass': False})
++        self.write_bundle()
++        bundle = self.read_bundle()
++        self.assertFalse(bundle.eligible)
++        self.assertFalse(bundle.cases['nominal-selected']['reimport']['pass'])
++        with self.assertRaisesRegex(ValueError, 'nominal-selected|reimport'):
++            self.read_bundle(require_eligible=True)
++
++    def test_static_pass_cannot_hide_failed_reimport(self):
++        self.cases['nominal-selected']['reimport']['pass'] = False
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'reimport'):
++            self.read_bundle()
++
++    def test_individual_service_failure_is_diagnostic(self):
++        self.cases['service-extraction']['pass'] = False
++        self.cases['service-extraction']['checks'][0]['pass'] = False
++        self.write_bundle()
++        self.assertFalse(self.read_bundle().eligible)
++        with self.assertRaisesRegex(ValueError, 'service-extraction'):
++            self.read_bundle(require_eligible=True)
++
++    def test_manifest_report_and_case_final_pass_types_and_values_must_agree(self):
++        for field, value in (('selected_static_pass', False), ('wired_service_pass', 1),
++                             ('fitted_screen_pass', False)):
++            with self.subTest(field=field):
++                self.write_bundle()
++                self.manifest[field] = value
++                self.seal()
++                with self.assertRaisesRegex(ValueError, field):
++                    self.read_bundle()
++        self.write_bundle()
++        self.report['selected_static_pass'] = False
++        self.write_json('report.json', self.report)
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'selected_static_pass'):
++            self.read_bundle()
++
++    def test_adverse_case_report_key_lies_and_bad_booleans_rejected(self):
++        control = 'old-box-negative-control'
++        for name, value in (('pass', True), ('pass', 0), ('report', '../other.json')):
++            with self.subTest(name=name, value=value):
++                self.write_bundle()
++                self.report['cases'][control][name] = value
++                self.write_json('report.json', self.report)
++                self.seal()
++                with self.assertRaisesRegex(ValueError, control):
++                    self.read_bundle()
++        self.write_bundle()
++        del self.report['cases'][control]
++        self.write_json('report.json', self.report)
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'six.*case'):
++            self.read_bundle()
++
++    def test_exact_required_design_inventory_and_property_labels(self):
++        original = self.properties.pop('guard')
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'native.*labels'):
++            self.read_bundle()
++        self.properties['guard'] = original
++        self.inventory['W7']['instances'].append('unplaced')
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'inventory.*label'):
++            self.read_bundle()
++        self.inventory['W7']['instances'].pop()
++        del self.instances['guard'], self.properties['guard']
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'required.*labels'):
++            self.read_bundle()
++
++    def test_exported_inventory_must_agree_with_frozen_design(self):
++        extra = {**self.inventory, 'other': row('other', 'made-up', [])}
++        self.write_json('inventory.json', extra)
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'inventory.*frozen design'):
++            self.read_bundle()
++
++    def test_stale_or_extra_installed_pack_rejected(self):
++        self.inventory['BT1']['mpn'] = 'stale-pack'
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'BT1'):
++            self.read_bundle()
++        self.inventory['BT1']['mpn'] = PACK
++        for name, mpn, assembly in (('BT2', 'other-battery', 'fixture'),
++                                    ('ALT', PACK, 'fixture'), ('ALT', 'other-battery', 'shared-pack')):
++            with self.subTest(name=name, mpn=mpn, assembly=assembly):
++                self.inventory[name] = row(name, mpn, [], assembly=assembly)
++                self.write_bundle()
++                with self.assertRaisesRegex(ValueError, 'second installed pack'):
++                    self.read_bundle()
++                del self.inventory[name]
++
++    def test_hidden_pack_geometry_rejected_without_second_row(self):
++        label = 'duplicate-pack'
++        self.instances[label] = dict(instance(label, 'component', parent='BT1'), mpn=PACK)
++        self.design['required_native'].append(label)
++        self.properties[label] = dict(self.properties[self.solid], parent='BT1', references=[])
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'second installed pack'):
++            self.read_bundle()
++
++    def test_stock_and_installed_cut_records_remain_distinct(self):
++        label = 'frame'
++        stock = 'stock/toy-sheet'
++        self.instances[label] = dict(instance(label, 'printed'), stock_ref=stock)
++        self.design['required_native'].append(label)
++        self.properties[label] = dict(self.properties[self.solid], role='printed', references=[], stock_ref=stock)
++        self.inventory[stock] = dict(row(stock, 'sheet-size', [], quantity=0),
++                                     procurement_quantity=1, disposition='stock for fabrication', supplies=[label])
++        cut = dict(row('custom/frame', 'frame-cut', [label]), stock_ref=stock, procurement_quantity=0)
++        self.inventory['custom/frame'] = cut
++        self.write_bundle()
++        bundle = self.read_bundle(require_eligible=True)
++        self.assertEqual(bundle.inventory['custom/frame']['procurement_quantity'], 0)
++        self.assertEqual(bundle.inventory[stock]['procurement_quantity'], 1)
++        cut['quantity'] = 0
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'installed.*quantity'):
++            self.read_bundle()
++
++    def test_excluded_spare_kept_off_installed_geometry(self):
++        self.inventory['BT2'] = dict(row('BT2', 'invented-spare', [], quantity=0), disposition='excluded')
++        self.write_bundle()
++        self.assertTrue(self.read_bundle().eligible)
++
++    def test_included_parent_cycle_orphan_and_duplicate_accounting_rejected(self):
++        child = self.inventory['J9']
++        for parent, error in (('absent', 'included parent'), ('J9', 'cycle')):
++            with self.subTest(parent=parent):
++                child['included_in'] = parent
++                self.write_bundle()
++                with self.assertRaisesRegex(ValueError, error):
++                    self.read_bundle()
++        child['included_in'] = 'BT1'
++        self.inventory['W7']['instances'].append(self.solid)
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'inventory references.*label'):
++            self.read_bundle()
++
++    def test_included_mass_provenance_is_preserved_with_one_accounting_owner(self):
++        quote = {'g': 2, 'source': 'invented supplier quote'}
++        self.inventory['J9'].update(mass=quote, procurement_quantity=1)
++        self.inventory['J9-cap'] = row('J9-cap', 'invented inseparable part', [], parent='J9')
++        self.write_bundle()
++        bundle = self.read_bundle(require_eligible=True)
++        self.assertEqual(bundle.inventory['J9']['mass'], quote)
++        self.assertEqual(bundle.inventory['J9']['procurement_quantity'], 1)
++        self.assertEqual(bundle.accounting_owner_by_ref, {
++            'BT1': 'BT1', 'J9': 'BT1', 'J9-cap': 'BT1', 'W7': 'W7',
++        })
++
++    def test_unowned_stubs_and_parent_cycles_rejected(self):
++        del self.design['routing']['routes']['route-1']
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'parent.*wire/stub'):
++            self.read_bundle()
++        self.design['routing']['routes']['route-1'] = {'shape': 'guard'}
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'cycle'):
++            self.read_bundle()
++
++    def test_selected_pass_must_agree_with_required_nominal_checks(self):
++        nominal = self.cases['nominal-selected']
++        nominal['pairs'].update({'pass': False, 'collisions': [{'pair': [['toy-a', 0], ['toy-b', 0]]}]})
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'nominal-selected.*pairs'):
++            self.read_bundle(require_eligible=True)
++        nominal['pass'] = False
++        self.write_bundle()
++        diagnostic = self.read_bundle()
++        self.assertFalse(diagnostic.eligible)
++        self.assertEqual(diagnostic.blockers, ('nominal-selected',))
++        nominal['pass'] = True
++        nominal['pairs'].update({'pass': True, 'collisions': []})
++        del nominal['seating']
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'nominal-selected.*seating'):
++            self.read_bundle(require_eligible=True)
++
++    def test_nominal_pair_pass_must_agree_with_decisive_diagnostics(self):
++        nominal = self.cases['nominal-selected']
++        pairs = nominal['pairs']
++        for field in ('collisions', 'invalid', 'errors', 'dangling_contacts', 'empty_objects'):
++            with self.subTest(field=field):
++                pairs[field] = ['invented pair diagnostic']
++                pairs['candidate_count'] = len(pairs['native_pairs']) + len(pairs['errors'])
++                try:
++                    self.write_bundle()
++                    with self.assertRaisesRegex(ValueError, f'nominal-selected pairs.*{field}'):
++                        self.read_bundle(require_eligible=True)
++                finally:
++                    pairs[field] = []
++        nominal['pairs'] = dict(pair_audit(0), dangling_contacts=[], empty_objects=[])
++        nominal['pairs']['pass'] = True
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'nominal-selected pairs.*solid_count'):
++            self.read_bundle(require_eligible=True)
++
++    def test_nominal_pair_summary_agrees_with_pair_audit(self):
++        for field in ('collisions', 'invalid', 'solid_count', 'native_pairs'):
++            with self.subTest(field=field):
++                self.write_bundle()
++                self.report['cases']['nominal-selected'][field] += 1
++                self.write_json('report.json', self.report)
++                self.seal()
++                with self.assertRaisesRegex(ValueError, f'nominal-selected.*{field}'):
++                    self.read_bundle(require_eligible=True)
++
++    def test_step_reimport_matches_checked_and_original_solid_counts(self):
++        nominal = self.cases['nominal-selected']
++        reimport = nominal['reimport']
++        reimport['matched'] = 0
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'STEP reimport.*matched'):
++            self.read_bundle(require_eligible=True)
++        reimport['matched'] = nominal['pairs']['solid_count'] - 1
++        reimport['pair_report'] = pair_audit(reimport['matched'])
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'STEP reimport.*matched'):
++            self.read_bundle(require_eligible=True)
++        reimport['missing'] = [['toy-a', 0]]
++        nominal['pass'] = reimport['pass'] = False
++        self.write_bundle()
++        self.assertEqual(self.read_bundle().blockers, ('nominal-selected', 'STEP reimport'))
++
++    def test_imported_pair_pass_must_agree_with_decisive_diagnostics(self):
++        nominal = self.cases['nominal-selected']
++        reimport = nominal['reimport']
++        pairs = reimport['pair_report']
++        pairs['errors'].append({'pair': [['toy-a', 0], ['toy-b', 0]], 'error': 'invented Boolean failure'})
++        pairs['candidate_count'] += 1
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'STEP reimport pair_report.*errors'):
++            self.read_bundle(require_eligible=True)
++        nominal['pass'] = reimport['pass'] = pairs['pass'] = False
++        self.write_bundle()
++        self.assertFalse(self.read_bundle().eligible)
++
++    def test_nested_nondecisive_boolean_diagnostics_are_preserved(self):
++        witness = {'pass': False, 'errors': [{'error': 'invented discarded annular Boolean'}]}
++        self.cases['nominal-selected']['routing'].update(
++            old_annular_diagnostic=witness, canonical_resin_proof={'pass': True},
++        )
++        self.write_bundle()
++        bundle = self.read_bundle(require_eligible=True)
++        self.assertEqual(bundle.cases['nominal-selected']['routing']['old_annular_diagnostic'], witness)
++
++    def test_selected_pass_must_agree_with_service_operations(self):
++        service = self.cases['service-extraction']
++        service['checks'][1]['pass'] = False
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'service-extraction.*operation'):
++            self.read_bundle(require_eligible=True)
++        service['checks'][1]['pass'] = True
++        self.write_bundle()
++        self.report['cases']['service-extraction']['obstructions'] = 1
++        self.write_json('report.json', self.report)
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'service-extraction.*obstructions'):
++            self.read_bundle(require_eligible=True)
++
++    def test_only_six_manifest_listed_raw_cases_are_allowed(self):
++        (self.root / 'cases/invented.mesh.json.gz').write_bytes(b'invented opaque artifact')
++        self.seal()
++        self.assertTrue(self.read_bundle(require_eligible=True).eligible)
++        self.write_json('cases/invented-extra.json', {'pass': False})
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'raw case.*invented-extra'):
++            self.read_bundle(require_eligible=True)
++
++    def test_passed_coverage_requires_complete_diagnostics_and_counts(self):
++        for gate, field, value in (
++            ('native', 'missing_rows', ['unaccounted']), ('descriptor', 'unexpected_native', ['spare']),
++            ('native', 'required_count', 99), ('native', 'actual_shapes', 99),
++            ('descriptor', 'baseline_population', 99), ('descriptor', 'cut_count', 99),
++        ):
++            with self.subTest(gate=gate, field=field):
++                self.coverage[gate][field] = value
++                try:
++                    self.write_bundle()
++                    with self.assertRaisesRegex(ValueError, f'{gate} coverage.*{field}'):
++                        self.read_bundle(require_eligible=True)
++                finally:
++                    self.coverage[gate].clear()
++        self.write_bundle()
++        self.write_json('runtime-coverage.json', {'descriptor': {'pass': True}, 'native': {'pass': True}})
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'descriptor coverage.*missing_rows'):
++            self.read_bundle(require_eligible=True)
++
++    def test_bt1_component_explicit_mpn_matches_selection(self):
++        self.instances[self.solid]['mpn'] = PACK
++        self.write_bundle()
++        self.assertTrue(self.read_bundle(require_eligible=True).eligible)
++        self.instances[self.solid]['mpn'] = 'different-pack'
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'BT1.*MPN'):
++            self.read_bundle(require_eligible=True)
++
++    def test_explicit_shared_label_alias_uses_one_accounting_root(self):
++        self.instances[self.solid]['references'] = ['J9']
++        self.inventory['J9']['instances'].append(self.solid)
++        self.properties[self.solid]['references'] = ['BT1', 'J9']
++        self.write_bundle()
++        bundle = self.read_bundle(require_eligible=True)
++        self.assertEqual(bundle.accounting_owner_by_ref['J9'], 'BT1')
++        self.assertEqual(bundle.native_properties['instances'][self.solid]['references'], ['BT1', 'J9'])
++        self.inventory['J9']['instances'].append(self.solid)
++        self.write_bundle()
++        with self.assertRaisesRegex(ValueError, 'duplicate inventory label.*J9'):
++            self.read_bundle(require_eligible=True)
++
++    def test_manifest_and_report_require_producer_units(self):
++        self.manifest['units'] = {'length': 'cm', 'volume': 'cm3', 'central_volume_inertia': 'cm5'}
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'manifest units'):
++            self.read_bundle(require_eligible=True)
++        self.write_bundle()
++        self.report['units'] = 'cm'
++        self.write_json('report.json', self.report)
++        self.seal()
++        with self.assertRaisesRegex(ValueError, 'report units'):
++            self.read_bundle(require_eligible=True)
++
++    def test_invalid_native_geometry_properties_rejected(self):
++        record = self.properties[self.solid]
++        for field, value, error in (
++            ('volume_mm3', 0, 'volume'), ('volume_mm3', True, 'volume'), ('volume_mm3', 10**800, 'volume'),
++            ('valid', False, 'valid'), ('com_mm', [True, 0, 0], 'com_mm'),
++            ('com_mm', [2, 0, 0], 'bounds'), ('bounds_mm', [[0, 0, 0], [-1, 1, 1]], 'bounds'),
++            ('central_inertia_mm5', [[3, 2, 0], [1, 3, 0], [0, 0, 3]], 'symmetric'),
++            ('central_inertia_mm5', [[3, 0, 0], [0, -1, 0], [0, 0, 3]], 'positive'),
++            ('central_inertia_mm5', [[3, 0, 0], [0, 1, 0], [0, 0, 1]], 'triangle'),
++            ('references', ['W7'], 'references'),
++        ):
++            with self.subTest(field=field, error=error):
++                original = record[field]
++                record[field] = value
++                try:
++                    self.write_bundle()
++                    with self.assertRaisesRegex(ValueError, error):
++                        self.read_bundle()
++                finally:
++                    record[field] = original
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_mechanical_r2_load_math.py b/tests/test_mechanical_r2_load_math.py
+new file mode 100644
+index 0000000..398b3ca
+--- /dev/null
++++ b/tests/test_mechanical_r2_load_math.py
+@@ -0,0 +1,243 @@
++"""Closed-form controls with invented geometry and loads."""
++import math
++import unittest
++
++from experiments import mechanical_r2_load_math as loads
++
++
++ZERO_I = ((0, 0, 0),) * 3
++
++
++class LoadMath(unittest.TestCase):
++    def test_equal_point_masses_have_analytic_center_and_central_moments(self):
++        part = loads.MassProperties
++        props = loads.aggregate_mass([
++            part(2, (-3, 0, 0), ZERO_I),
++            part(2, (3, 0, 0), ZERO_I),
++        ])
++        self.assertEqual(props.mass_g, 4)
++        self.assertEqual(props.com_mm, (0, 0, 0))
++        self.assertEqual(props.central_inertia_g_mm2, ((0, 0, 0), (0, 36, 0), (0, 0, 36)))
++
++    def test_unequal_points_preserve_parallel_axis_and_grouping_under_translation(self):
++        part = loads.MassProperties
++        for translation in (0, 1_000_000):
++            first = part(1, (translation, 2, -7), ZERO_I)
++            second = part(3, (translation + 4, 2, -7), ZERO_I)
++            third = part(2, (translation + 1, 4, -7), ZERO_I)
++            pair = loads.aggregate_mass([first, second])
++            self.assertEqual(pair.com_mm, (translation + 3, 2, -7))
++            self.assertEqual(pair.central_inertia_g_mm2, ((0, 0, 0), (0, 12, 0), (0, 0, 12)))
++            direct = loads.aggregate_mass([first, second, third])
++            grouped = loads.aggregate_mass([pair, third])
++            for actual, expected in zip(direct.central_inertia_g_mm2, grouped.central_inertia_g_mm2):
++                for value, target in zip(actual, expected):
++                    self.assertAlmostEqual(value, target)
++
++    def test_rotated_cuboid_keeps_signed_products_and_intrinsic_inertia(self):
++        # A 12 g, 1 x 2 x 3 mm cuboid has principal moments 13, 10, 5 g mm².
++        local = ((13, 0, 0), (0, 10, 0), (0, 0, 5))
++        c = math.sqrt(0.5)
++        rotation = ((c, -c, 0), (c, c, 0), (0, 0, 1))
++        rotated = loads.rotate_inertia(local, rotation)
++        props = loads.aggregate_mass([loads.MassProperties(12, (3, 7, 15), rotated)])
++        expected = ((11.5, 1.5, 0), (1.5, 11.5, 0), (0, 0, 5))
++        for row, target_row in zip(props.central_inertia_g_mm2, expected):
++            for value, target in zip(row, target_row):
++                self.assertAlmostEqual(value, target)
++
++    def test_invalid_tensors_and_mass_fail(self):
++        for tensor, reason in (
++            (((1, 1, 0), (0, 1, 0), (0, 0, 1)), "symmetric"),
++            (((-1, 0, 0), (0, 1, 0), (0, 0, 1)), "positive semidefinite"),
++            (((4, 0, 0), (0, 1, 0), (0, 0, 1)), "triangle"),
++            (((0, 1e-6, 0), (1e-6, 0, 0), (0, 0, 1)), "positive semidefinite"),
++            (((float("nan"), 0, 0), (0, 0, 0), (0, 0, 0)), "finite"),
++        ):
++            with self.subTest(tensor=tensor), self.assertRaisesRegex(ValueError, reason):
++                loads.aggregate_mass([loads.MassProperties(1, (0, 0, 0), tensor)])
++        for mass in (0, -1, float("inf")):
++            with self.subTest(mass=mass), self.assertRaises(ValueError):
++                loads.aggregate_mass([loads.MassProperties(mass, (0, 0, 0), ZERO_I)])
++        with self.assertRaises(ValueError):
++            loads.aggregate_mass([])
++
++    def test_rotation_requires_proper_orthogonal_axes(self):
++        for rotation in (
++            ((-1, 0, 0), (0, 1, 0), (0, 0, 1)),
++            ((1, 1, 0), (0, 1, 0), (0, 0, 1)),
++        ):
++            with self.subTest(rotation=rotation), self.assertRaisesRegex(ValueError, "rotation"):
++                loads.rotate_inertia(ZERO_I, rotation)
++
++    def test_effective_acceleration_and_mass_force_preserve_units_and_sign(self):
++        acceleration = loads.effective_acceleration_m_s2((0, 0, -10), (2, -3, 1))
++        self.assertEqual(acceleration, (-2, 3, -11))
++        self.assertEqual(loads.mass_force_n(500, acceleration), (-1, 1.5, -5.5))
++
++    def test_resultant_transports_forces_and_couples_to_requested_origin(self):
++        wrench = loads.Wrench
++        total = loads.resultant([
++            wrench((3, 1, 0), (0, 4, 0), (2, 1, 0)),
++            wrench((0, 0, 2), (-2, 0, 0), (0, 0, -3)),
++        ], origin_mm=(1, 0, 0))
++        self.assertEqual(total.point_mm, (1, 0, 0))
++        self.assertEqual(total.force_n, (-2, 4, 0))
++        self.assertEqual(total.moment_n_mm, (2, -3, 5))
++
++    def test_support_splits_centered_normal_demand_evenly(self):
++        weight = loads.Wrench((0, 0, 10), (0, 0, -100))
++        support = loads.support_rectangle(weight, (-30, 30), (-20, 20))
++        self.assertEqual(support.center_of_pressure_mm, (0, 0))
++        self.assertEqual(support.x_reactions_n, (50, 50))
++        self.assertEqual(support.y_reactions_n, (50, 50))
++        self.assertTrue(support.stable)
++
++    def test_support_accounts_for_grade_components_cg_offset_and_plane_height(self):
++        # Contact-frame gravity on an uphill slope at angle atan(0.5).
++        weight = loads.Wrench((5, -6, 30), (-40, 0, -80))
++        support = loads.support_rectangle(weight, (-10, 30), (-20, 10), plane_z_mm=10)
++        self.assertEqual(support.center_of_pressure_mm, (-5, -6))
++        self.assertEqual(support.x_reactions_n, (70, 10))
++        self.assertAlmostEqual(support.y_reactions_n[0], 80 * 16 / 30)
++        self.assertAlmostEqual(support.y_reactions_n[1], 80 * 14 / 30)
++        self.assertEqual(support.edge_margins_mm, (5, 35, 14, 16))
++        self.assertTrue(support.stable)
++
++    def test_outside_and_at_support_edge_are_unstable(self):
++        for position in (30, 35):
++            weight = loads.Wrench((position, 0, 4), (0, 0, -12))
++            support = loads.support_rectangle(weight, (-10, 30), (-8, 8))
++            self.assertFalse(support.stable)
++            self.assertLessEqual(support.x_reactions_n[0], 0)
++            self.assertEqual(support.edge_margins_mm[1], 30 - position)
++
++    def test_support_requires_a_compressive_normal_resultant(self):
++        for normal in (0, 1):
++            weight = loads.Wrench((0, 0, 4), (0, 0, normal))
++            with self.assertRaisesRegex(ValueError, "compressive"):
++                loads.support_rectangle(weight, (-10, 30), (-8, 8))
++
++    def test_beam_point_load_cases_match_closed_forms(self):
++        for case, deflection, moment in (
++            ("simple_center", 0.25, 100),
++            ("cantilever_tip", 4, 400),
++        ):
++            with self.subTest(case=case):
++                beam = loads.beam_point_load(
++                    20, 20, 100, area_second_moment_mm4=400 / 3, extreme_fiber_mm=2, case=case
++                )
++                self.assertAlmostEqual(beam.deflection_mm, deflection)
++                self.assertEqual(beam.max_bending_moment_n_mm, moment)
++                self.assertAlmostEqual(beam.max_abs_stress_mpa, moment * 2 / (400 / 3))
++
++    def test_beam_deflection_scales_cubically_with_span_and_section_depth(self):
++        def deflection(span, depth):
++            section = loads.rectangular_area_second_moment_mm4(6, depth)
++            return loads.beam_point_load(
++                20, span, 100, area_second_moment_mm4=section,
++                extreme_fiber_mm=depth / 2, case="simple_center"
++            ).deflection_mm
++
++        reference = deflection(20, 2)
++        self.assertAlmostEqual(deflection(40, 2) / reference, 8)
++        self.assertAlmostEqual(deflection(20, 4) / reference, 1 / 8)
++
++    def test_beam_validates_span_section_and_material(self):
++        for span, modulus, section, fiber in ((0, 100, 1, 1), (1, -1, 1, 1), (1, 100, 0, 1), (1, 100, 1, 0)):
++            with self.subTest(span=span, modulus=modulus, section=section, fiber=fiber):
++                with self.assertRaises(ValueError):
++                    loads.beam_point_load(
++                        20, span, modulus, area_second_moment_mm4=section,
++                        extreme_fiber_mm=fiber, case="simple_center"
++                    )
++
++    def test_symmetric_bolts_share_direct_force(self):
++        points = ((-2, -2, 0), (-2, 2, 0), (2, -2, 0), (2, 2, 0))
++        forces = loads.bolt_group_demands(points, loads.Wrench((0, 0, 0), (4, 8, 12)))
++        self.assertEqual(forces, ((1, 2, 3),) * 4)
++
++    def test_eccentric_bolts_reconstruct_external_wrench(self):
++        points = ((-2, -2, 0), (-2, 2, 0), (2, -2, 0), (2, 2, 0))
++        wrench = loads.Wrench((2, 0, 0), (0, 0, 12), (0, 0, 16))
++        forces = loads.bolt_group_demands(points, wrench)
++        expected = ((1, -1, 0), (-1, -1, 0), (1, 1, 6), (-1, 1, 6))
++        for row, target_row in zip(forces, expected):
++            for value, target in zip(row, target_row):
++                self.assertAlmostEqual(value, target)
++        total = loads.resultant(loads.Wrench(p, f) for p, f in zip(points, forces))
++        for row, target_row in ((total.force_n, (0, 0, 12)), (total.moment_n_mm, (0, -24, 16))):
++            for value, target in zip(row, target_row):
++                self.assertAlmostEqual(value, target)
++
++    def test_bolt_group_rejects_missing_constraint_rank(self):
++        for points in (((-2, 0, 0), (2, 0, 0)), ((-2, -2, 0), (2, 2, 0), (4, 4, 0))):
++            with self.subTest(points=points), self.assertRaisesRegex(ValueError, "rank"):
++                loads.bolt_group_demands(points, loads.Wrench((0, 0, 0), (0, 0, 12)))
++
++    def test_nonfinite_inputs_and_nonfinite_result_fail(self):
++        inf = float("inf")
++        with self.assertRaisesRegex(ValueError, "finite"):
++            loads.resultant([loads.Wrench((0, inf, 0), (1, 2, 3))])
++        with self.assertRaisesRegex(ValueError, "finite"):
++            loads.resultant([loads.Wrench((1e308, 0, 0), (0, 1e308, 0))])
++        with self.assertRaisesRegex(ValueError, "finite"):
++            loads.mass_force_n(3, (0, inf, 0))
++        with self.assertRaisesRegex(ValueError, "finite"):
++            loads.support_rectangle(loads.Wrench((0, 0, 0), (0, 0, -1)), (-inf, 10), (-2, 2))
++
++    def test_mass_inertia_overflow_reports_nonfinite_result(self):
++        parts = [loads.MassProperties(1, (x, 0, 0), ZERO_I) for x in (-1e200, 1e200)]
++        with self.assertRaisesRegex(ValueError, "finite"):
++            loads.aggregate_mass(parts)
++
++    def test_exact_decimal_support_edge_has_zero_margin(self):
++        applied = loads.Wrench((0.7, 0, 0), (0, 0, -3))
++        support = loads.support_rectangle(applied, (-1, 0.7), (-1, 1))
++        self.assertEqual(support.edge_margins_mm[1], 0)
++        self.assertEqual(support.x_reactions_n[0], 0)
++        self.assertFalse(support.stable)
++
++    def test_mass_uses_local_lever_arms_when_world_center_rounds(self):
++        t = 1e16
++        props = loads.aggregate_mass([
++            loads.MassProperties(1, (t, 0, 0), ZERO_I),
++            loads.MassProperties(1, (t + 2, 0, 0), ZERO_I),
++        ])
++        self.assertEqual(props.central_inertia_g_mm2, ((0, 0, 0), (0, 2, 0), (0, 0, 2)))
++
++    def test_large_translation_does_not_supply_missing_bolt_constraint(self):
++        t = 1e16
++        points = tuple((t + d, d, 0) for d in (0, 2, 6))
++        applied = loads.Wrench((t, 0, 0), (0, 0, 0), (1, 1, 0))
++        with self.assertRaisesRegex(ValueError, "rank"):
++            loads.bolt_group_demands(points, applied)
++
++    def test_translated_bolt_group_preserves_individual_loads_and_resultant(self):
++        for t in (0, 1e16):
++            with self.subTest(translation=t):
++                points = ((t, 0, 0), (t, 2, 0), (t + 2, 0, 0))
++                applied = loads.Wrench((t, 0, 0), (0, 0, 6))
++                forces = loads.bolt_group_demands(points, applied)
++                for force, expected_z in zip(forces, (6, 0, 0)):
++                    self.assertAlmostEqual(force[2], expected_z)
++                recovered = loads.resultant(
++                    (loads.Wrench(point, force) for point, force in zip(points, forces)),
++                    applied.point_mm,
++                )
++                for actual, expected in zip(recovered.force_n, applied.force_n):
++                    self.assertAlmostEqual(actual, expected)
++                for actual, expected in zip(recovered.moment_n_mm, applied.moment_n_mm):
++                    self.assertAlmostEqual(actual, expected)
++
++    def test_tipping_edge_fails_closed_when_moment_terms_nearly_cancel(self):
++        a = 2 ** -27
++        cases = (
++            (loads.Wrench((0.2, 0, 0.6), (3, 0, -3)), 0.8),
++            (loads.Wrench((0, 0, 1 + a), (-(1 - a), 0, -1), (0, 1, 0)), a * a),
++        )
++        for applied, edge_x in cases:
++            with self.subTest(edge_x=edge_x):
++                support = loads.support_rectangle(applied, (-1, edge_x), (-1, 1))
++                self.assertFalse(support.stable)
++                self.assertEqual(support.edge_margins_mm[1], 0)
+diff --git a/tests/test_mechanical_r2_mass_ledger.py b/tests/test_mechanical_r2_mass_ledger.py
+new file mode 100644
+index 0000000..285010e
+--- /dev/null
++++ b/tests/test_mechanical_r2_mass_ledger.py
+@@ -0,0 +1,222 @@
++"""Synthetic controls for allocating one installed mass budget per owner."""
++from dataclasses import replace
++import math
++from types import SimpleNamespace
++import unittest
++
++from experiments.mechanical_r2_load_math import aggregate_mass, rotate_inertia
++
++import experiments.mechanical_r2_mass_ledger as ledger
++
++
++def native(volume=1000, center=(0, 0, 0), tensor=((50, 0, 0), (0, 60, 0), (0, 0, 70))):
++    return {"valid": True, "volume_mm3": volume, "com_mm": center,
++            "central_inertia_mm5": tensor}
++
++
++class MassLedger(unittest.TestCase):
++    def row(self, budget="loom", scope="payload", **options):
++        values = dict(budget_id=budget, reference=f"ref-{budget}", mpn="SYNTH-A",
++                      source="invented mass sheet", evidence="bounded estimate",
++                      scope=scope, row_total_g=ledger.Scenarios(6, 10, 14))
++        return ledger.Owner(**(values | options))
++
++    def test_bored_prism_uses_net_volume_and_full_native_tensor(self):
++        # 6 x 4 x 3 prism with a centered through bore of radius 1.
++        volume = 72 - 3 * math.pi
++        bore = 3 * math.pi
++        diagonal = (150 - bore, 270 - bore, 312 - bore / 2)
++        properties = native(volume, tensor=tuple(
++            tuple(diagonal[i] if i == j else 0 for j in range(3)) for i in range(3)
++        ))
++        owner = self.row("block", row_total_g=None, density_g_cm3=ledger.Scenarios(1, 2, 3))
++        result = ledger.allocate_mass({"block": properties}, [owner], [ledger.Allocation("block", "block")])
++        for name, density in (("low", 1), ("nominal", 2), ("high", 3)):
++            block = result.scenarios[name].whole
++            self.assertAlmostEqual(block.mass_g, density * volume / 1000)
++            for i, value in enumerate(diagonal):
++                self.assertAlmostEqual(block.central_inertia_g_mm2[i][i], density * value / 1000)
++
++    def test_fused_parent_is_counted_once_and_stock_is_excluded(self):
++        owner = self.row("molding", row_total_g=None, density_g_cm3=ledger.Scenarios(2, 2, 2))
++        excluded = (
++            ledger.Exclusion("integrated rib", "geometry_only", "included in fused parent geometry"),
++            ledger.Exclusion("blank", "raw_stock", "purchase blank only"),
++            ledger.Exclusion("old cap", "replaced", "superseded"),
++        )
++        result = ledger.allocate_mass(
++            {"parent": native(120), "integrated rib": native(20), "blank": native(900), "old cap": native(30)},
++            [owner], [ledger.Allocation("parent", "molding"), *excluded],
++        )
++        self.assertEqual(result.exclusions, excluded)
++        self.assertAlmostEqual(result.scenarios["nominal"].whole.mass_g, 0.24)
++
++    def test_oem_body_lead_and_plug_share_one_budget_and_preserve_aliases(self):
++        owner = self.row()
++        aliases = (ledger.IncludedReference("ref-lead", "ref-loom"),
++                   ledger.IncludedReference("ref-plug", "ref-lead"))
++        result = ledger.allocate_mass(
++            {label: native() for label in ("body", "lead", "plug")}, [owner],
++            [ledger.Allocation("body", "loom", 0.6), ledger.Allocation("lead", "ref-lead", 0.3),
++             ledger.Allocation("plug", "ref-plug", 0.1)], included=aliases,
++        )
++        nominal = result.scenarios["nominal"]
++        self.assertEqual([nominal.by_label[label].mass_g for label in ("body", "lead", "plug")], [6, 3, 1])
++        self.assertEqual(nominal.by_owner["loom"].mass_g, 10)
++        self.assertEqual(result.included, aliases)
++        self.assertIs(result.owners["loom"], owner)
++        self.assertEqual(result.label_owners, dict.fromkeys(("body", "lead", "plug"), "loom"))
++
++    def test_child_reference_cannot_also_supply_a_budget(self):
++        child = self.row("lead")
++        with self.assertRaisesRegex(ValueError, "duplicate ownership reference"):
++            ledger.allocate_mass({"lead": native()}, [self.row(), child],
++                                 [ledger.Allocation("lead", "lead", 1)],
++                                 included=[ledger.IncludedReference(child.reference, "loom")])
++
++    def test_separate_conductor_and_substrate_have_independent_density(self):
++        dielectric = self.row("substrate", row_total_g=None, density_g_cm3=ledger.Scenarios(1, 1, 1))
++        copper = self.row("trace", row_total_g=None, density_g_cm3=ledger.Scenarios(9, 9, 9))
++        result = ledger.allocate_mass(
++            {"substrate": native(80), "trace": native(10)}, [dielectric, copper],
++            [ledger.Allocation("substrate", "substrate"), ledger.Allocation("trace", "trace")],
++        )
++        nominal = result.scenarios["nominal"]
++        self.assertAlmostEqual(nominal.by_owner["substrate"].mass_g, 0.08)
++        self.assertAlmostEqual(nominal.by_owner["trace"].mass_g, 0.09)
++        self.assertAlmostEqual(nominal.whole.mass_g, 0.17)
++
++    def test_rejects_invalid_or_unresolved_configuration(self):
++        geometry = {"part": native()}
++        owner = self.row()
++        allocation = ledger.Allocation("part", "loom", 1)
++        for owners, classes, included, message in (
++            ([owner], [replace(allocation, share=0.9)], [], "shares"),
++            ([owner], [replace(allocation, share=0)], [], "positive"),
++            ([owner], [replace(allocation, share=None)], [], "positive"),
++            ([replace(owner, row_total_g=None)], [allocation], [], "exactly one mass basis"),
++            ([owner], [], [], "missing classification"),
++            ([owner], [allocation, allocation], [], "duplicate classification"),
++            ([owner], [replace(allocation, label="absent")], [], "unknown label"),
++            ([owner], [replace(allocation, owner="absent")], [], "unknown ownership reference"),
++            ([owner], [allocation], [ledger.IncludedReference("loop", "loop")], "ownership cycle"),
++            ([owner], [allocation], [ledger.IncludedReference("orphan", "absent")], "unknown ownership reference"),
++            ([owner], [ledger.Exclusion("part", "geometry_only", " ")], [], "reason"),
++            ([owner], [ledger.Exclusion("part", "geometry_only", "proxy")], [], "no allocations"),
++        ):
++            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
++                ledger.allocate_mass(geometry, owners, classes, included=included)
++
++    def test_rejects_invalid_native_geometry_and_tensors(self):
++        for properties in (
++            native(0), native(-1), native(math.inf), native(center=(0, 0, math.nan)),
++            native(tensor=((1, 0, 0), (0, 1, 0), (0, 0, 10))),
++            native(tensor=((1, 1, 0), (0, 1, 0), (0, 0, 1))),
++            native(tensor=((1, 0, 0), (0, math.inf, 0), (0, 0, 1))),
++            native(tensor=7), native() | {"valid": False}, {"valid": True},
++        ):
++            with self.subTest(properties=properties), self.assertRaises(ValueError):
++                ledger.allocate_mass({"part": properties}, [self.row()], [ledger.Allocation("part", "loom", 1)])
++
++    def test_positive_volume_requires_full_dimensional_second_moments(self):
++        for tensor in (
++            ((0, 0, 0), (0, 0, 0), (0, 0, 0)),
++            ((0, 0, 0), (0, 1, 0), (0, 0, 1)),
++            ((1, 0, 0), (0, 1, 0), (0, 0, 2)),
++            ((1, 0, 0), (0, 1, 0), (0, 0, 2 - 1e-13)),
++        ):
++            with self.subTest(tensor=tensor), self.assertRaisesRegex(ValueError, "full dimensional"):
++                ledger.allocate_mass({"solid": native(2, tensor=tensor)}, [self.row()],
++                                     [ledger.Allocation("solid", "loom", 1)])
++
++        for scale in (1e-150, 1e150):
++            tensor = ((scale, 0, 0), (0, scale, 0), (0, 0, scale))
++            result = ledger.allocate_mass({"solid": native(2, tensor=tensor)}, [self.row()],
++                                          [ledger.Allocation("solid", "loom", 1)])
++            self.assertTrue(math.isclose(result.scenarios["nominal"].whole.central_inertia_g_mm2[0][0],
++                                         scale * 5))
++
++    def test_allocated_tensor_must_retain_full_dimensionality_after_scaling(self):
++        for volume, diagonal, mass in (
++            (1e-120, (1e-200, 1e-200, 1e-200), 1e-300),
++            (1, (1, 1, 1.8), math.ulp(0.0)),
++        ):
++            tensor = tuple(tuple(diagonal[i] if i == j else 0 for j in range(3)) for i in range(3))
++            owner = self.row(row_total_g=ledger.Scenarios(mass, mass, mass))
++            with self.subTest(diagonal=diagonal), self.assertRaisesRegex(
++                ValueError, "low allocated tensor.*full dimensional",
++            ):
++                ledger.allocate_mass({"solid": native(volume, tensor=tensor)}, [owner],
++                                     [ledger.Allocation("solid", "loom", 1)])
++
++    def test_row_total_rejects_unrepresentable_split_in_any_scenario(self):
++        ulp = math.ulp(0.0)
++        geometry = {"first": native(1), "second": native(1)}
++        parts = tuple(ledger.Allocation(label, "loom", 0.5) for label in geometry)
++        owner = self.row(row_total_g=ledger.Scenarios(2 * ulp, 3 * ulp, 8 * ulp))
++        with self.assertRaisesRegex(ValueError, "nominal allocated mass.*row total"):
++            ledger.allocate_mass(geometry, [owner], parts)
++
++        owner = replace(owner, row_total_g=ledger.Scenarios(2 * ulp, 4 * ulp, 8 * ulp))
++        result = ledger.allocate_mass(geometry, [owner], parts)
++        self.assertEqual(result.scenarios["nominal"].by_owner["loom"].mass_g, 4 * ulp)
++
++    def test_unrecognized_classifications_cannot_install_mass(self):
++        values = dict(label="blank", owner="loom", share=1, disposition="raw_stock")
++        for invalid in (values, SimpleNamespace(**values), None):
++            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "classification type"):
++                ledger.allocate_mass({"blank": native(1)}, [self.row()], [invalid])
++
++    def test_row_total_stays_a_total_under_quantity_reconciliation(self):
++        total = ledger.Scenarios(15, 21, 27)
++        self.assertIs(ledger.reconcile_row_total(3, ledger.Scenarios(5, 7, 9), total), total)
++        with self.assertRaisesRegex(ValueError, "does not match"):
++            ledger.reconcile_row_total(3, total, total)
++        with self.assertRaises(ValueError):
++            ledger.reconcile_row_total(0, ledger.Scenarios(5, 7, 9), total)
++
++    def test_net_volume_share_helper_is_opt_in(self):
++        classes = ledger.native_volume_allocations("loom", {"body": native(30), "plug": native(10)})
++        self.assertEqual([c.share for c in classes], [0.75, 0.25])
++        result = ledger.allocate_mass({"body": native(30), "plug": native(10)}, [self.row()], classes)
++        self.assertEqual(result.scenarios["nominal"].by_label["body"].mass_g, 7.5)
++
++    def test_rotated_tensor_parallel_axis_grouping_and_origin_translation(self):
++        angle = math.pi / 4
++        c, s = math.cos(angle), math.sin(angle)
++        tensor = rotate_inertia(((20, 0, 0), (0, 40, 0), (0, 0, 50)),
++                                ((c, -s, 0), (s, c, 0), (0, 0, 1)))
++        for shift in (0, 1_000_000):
++            result = ledger.allocate_mass(
++                {"a": native(5, (shift, 0, 0), tensor), "b": native(5, (shift + 4, 2, 0), tensor),
++                 "c": native(5, (shift + 2, 1, 0), tensor)},
++                [self.row(row_total_g=ledger.Scenarios(10, 10, 10)),
++                 self.row("carrier", row_total_g=ledger.Scenarios(5, 5, 5))],
++                [ledger.Allocation("a", "loom", 0.5), ledger.Allocation("b", "loom", 0.5),
++                 ledger.Allocation("c", "carrier", 1)],
++            ).scenarios["nominal"]
++            self.assertEqual(result.whole.com_mm, (shift + 2, 1, 0))
++            self.assertAlmostEqual(result.whole.central_inertia_g_mm2[0][1], -50)
++            self.assertAlmostEqual(result.whole.central_inertia_g_mm2[2][2], 3 * 50 + 2 * 5 * 5)
++            grouped = aggregate_mass(result.by_owner.values())
++            for row, expected in zip(grouped.central_inertia_g_mm2, result.whole.central_inertia_g_mm2):
++                for actual, target in zip(row, expected):
++                    self.assertAlmostEqual(actual, target)
++
++    def test_donor_is_excluded_from_payload_and_unique_item_count_is_explicit(self):
++        owners = [self.row(unique_item="shared source"), self.row("base", "donor")]
++        labels = {"source": native(), "base": native()}
++        allocations = [ledger.Allocation("source", "loom", 1), ledger.Allocation("base", "base", 1)]
++        result = ledger.allocate_mass(labels, owners, allocations, required_unique_items=["shared source"])
++        self.assertEqual(result.scenarios["high"].payload.mass_g, 14)
++        self.assertEqual(result.scenarios["high"].donor.mass_g, 14)
++        self.assertEqual(result.scenarios["high"].whole.mass_g, 28)
++        with self.assertRaisesRegex(ValueError, "duplicate unique item"):
++            ledger.allocate_mass(labels, [owners[0], replace(owners[1], unique_item="shared source")],
++                                 allocations, required_unique_items=["shared source"])
++        with self.assertRaisesRegex(ValueError, "missing required unique item"):
++            ledger.allocate_mass(labels, owners, allocations, required_unique_items=["another source"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_mechanical_r2_platform_math.py b/tests/test_mechanical_r2_platform_math.py
+new file mode 100644
+index 0000000..7fa7910
+--- /dev/null
++++ b/tests/test_mechanical_r2_platform_math.py
+@@ -0,0 +1,235 @@
++"""Closed-form controls using invented loads, supports and wheel limits."""
++
++import math
++import unittest
++
++from experiments import mechanical_r2_platform_math as platform
++from experiments.mechanical_r2_load_math import Wrench
++
++
++POINTS = ((13, 18, 4), (17, 18, 4), (13, 24, 4), (17, 24, 4))
++
++
++class GradeDrive(unittest.TestCase):
++    def test_level_rolling_and_default_gravity(self):
++        result = platform.grade_drive_demands(mass_kg=2, grade_rad=0, rolling_coefficient=.1,
++                                              uphill_acceleration_m_s2=0)
++        self.assertAlmostEqual(result.normal_load_n, 19.6133)
++        self.assertAlmostEqual(result.rolling_force_n, 1.96133)
++        self.assertEqual(result.grade_force_n, 0)
++        self.assertEqual(result.inertial_force_n, 0)
++        self.assertAlmostEqual(result.required_force_n, 1.96133)
++        self.assertAlmostEqual(result.required_friction_coefficient, .1)
++
++    def test_grade_and_inertia_keep_their_signs(self):
++        for grade, acceleration, sign in ((math.pi / 6, -1, 1), (-math.pi / 6, 1, -1)):
++            with self.subTest(grade=grade):
++                result = platform.grade_drive_demands(
++                    mass_kg=2, grade_rad=grade, rolling_coefficient=.1,
++                    uphill_acceleration_m_s2=acceleration, gravity_m_s2=8)
++                normal = 8 * math.sqrt(3)
++                demand = sign * 6 + .1 * normal
++                self.assertAlmostEqual(result.grade_force_n, sign * 8)
++                self.assertAlmostEqual(result.inertial_force_n, -sign * 2)
++                self.assertAlmostEqual(result.required_force_n, demand)
++                self.assertAlmostEqual(result.required_friction_coefficient, abs(demand) / normal)
++
++    def test_invalid_or_nonrepresentable_grade_inputs(self):
++        valid = dict(mass_kg=2, grade_rad=0, rolling_coefficient=.1,
++                     uphill_acceleration_m_s2=0)
++        for changes in (dict(mass_kg=0), dict(grade_rad=math.pi / 2),
++                        dict(grade_rad=-math.pi / 2), dict(gravity_m_s2=-1),
++                        dict(rolling_coefficient=-.1), dict(uphill_acceleration_m_s2=math.nan),
++                        dict(mass_kg=1e308), dict(mass_kg=10**1000),
++                        dict(mass_kg=5e-324, gravity_m_s2=.25),
++                        dict(mass_kg=5e-324, uphill_acceleration_m_s2=.25),
++                        dict(mass_kg=1, gravity_m_s2=1e308, rolling_coefficient=0,
++                             uphill_acceleration_m_s2=5e-324)):
++            with self.subTest(changes=changes), self.assertRaises(ValueError):
++                platform.grade_drive_demands(**(valid | changes))
++
++
++class DriveLimits(unittest.TestCase):
++    def limits(self, **changes):
++        valid = dict(required_force_n=-12, normal_load_n=40, friction_coefficient=.5,
++                     wheel_radii_m=(.2, .5), radius_unit="m", motoring_torque_limits_nm=(1, 1),
++                     braking_torque_limits_nm=(2, 3))
++        return platform.traction_torque_limits(**(valid | changes))
++
++    def test_downhill_braking_uses_braking_torque_and_each_radius(self):
++        result = self.limits()
++        self.assertEqual(result.friction_force_capacity_n, 20)
++        self.assertEqual(result.motoring_force_capacity_n, 7)
++        self.assertEqual(result.braking_force_capacity_n, 16)
++        self.assertEqual(result.available_force_n, 16)
++        self.assertEqual(result.force_margin_n, 4)
++        self.assertTrue(result.passes)
++
++    def test_insufficient_motoring_or_friction(self):
++        for changes, margin in ((dict(required_force_n=12), -5),
++                                (dict(friction_coefficient=0), -12),
++                                (dict(braking_torque_limits_nm=(0, 0)), -12)):
++            with self.subTest(changes=changes):
++                result = self.limits(**changes)
++                self.assertEqual(result.force_margin_n, margin)
++                self.assertFalse(result.passes)
++
++    def test_zero_demand_is_feasible_at_zero_capacity(self):
++        result = self.limits(required_force_n=0, friction_coefficient=0,
++                             motoring_torque_limits_nm=(0, 0), braking_torque_limits_nm=(0, 0))
++        self.assertEqual(result.force_margin_n, 0)
++        self.assertTrue(result.passes)
++
++    def test_nonzero_capacity_cannot_underflow_to_zero(self):
++        for changes in (dict(normal_load_n=1e-100, friction_coefficient=1e-300),
++                        dict(wheel_radii_m=(1e300, .5), motoring_torque_limits_nm=(1e-100, 0)),
++                        dict(wheel_radii_m=(1e300, .5), braking_torque_limits_nm=(1e-100, 0))):
++            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, "underflows"):
++                self.limits(**changes)
++
++    def test_invalid_wheel_data_or_nonrepresentable_capacity(self):
++        with self.assertRaisesRegex(ValueError, "metres"):
++            self.limits(wheel_radii_m=(200, 500), radius_unit="mm")
++        for changes in (dict(wheel_radii_m=()), dict(wheel_radii_m=(0, .5)),
++                        dict(wheel_radii_m=(math.inf, .5)), dict(wheel_radii_m=(5e-324, .5)),
++                        dict(normal_load_n=0), dict(required_force_n=math.inf),
++                        dict(braking_torque_limits_nm=(1,)), dict(motoring_torque_limits_nm=(-1, 0)),
++                        dict(normal_load_n=1e308, friction_coefficient=2)):
++            with self.subTest(changes=changes), self.assertRaises(ValueError):
++                self.limits(**changes)
++
++
++class SpringGroup(unittest.TestCase):
++    def springs(self, force, **changes):
++        valid = dict(support_points_mm=POINTS, spring_rate_n_per_mm=2, preload_n=(0,) * 4,
++                     compression_travel_mm=100, extension_travel_mm=100)
++        return platform.vertical_spring_group(force, **(valid | changes))
++
++    def test_center_load_and_stiffness_scaling(self):
++        load = Wrench((15, 21, 9), (0, 0, -40))
++        result = self.springs(load)
++        stiff = self.springs(load, spring_rate_n_per_mm=4)
++        self.assertEqual(result.reactions_n, (10,) * 4)
++        self.assertEqual(result.deflections_mm, (5,) * 4)
++        self.assertEqual(stiff.reactions_n, result.reactions_n)
++        self.assertEqual(stiff.deflections_mm, (2.5,) * 4)
++        self.assertTrue(result.passes)
++
++    def test_eccentric_load_matches_closed_form_and_global_equilibrium(self):
++        # Offset from centroid is (1, 2, 5). Transported Mx = -91 and My = 47.
++        load = Wrench((16, 23, 9), (2, 3, -40), (4, -3, 7))
++        result = self.springs(load)
++        self.assertEqual(result.centroid_mm, (15, 21, 4))
++        self.assertEqual(result.horizontal_force_n, (2, 3))
++        self.assertEqual(result.yaw_moment_n_mm, 6)
++        for reaction, (x, y, _) in zip(result.reactions_n, POINTS):
++            expected = 10 + 47 * (x - 15) / 16 + 91 * (y - 21) / 36
++            self.assertAlmostEqual(reaction, expected)
++        self.assertAlmostEqual(sum(result.reactions_n), 40)
++        self.assertAlmostEqual(sum(y * f for (_, y, _), f in zip(POINTS, result.reactions_n)), 931)
++        self.assertAlmostEqual(sum(-x * f for (x, _, _), f in zip(POINTS, result.reactions_n)), -647)
++        for residual in (result.normal_force_residual_n, *result.normal_moment_residual_n_mm):
++            self.assertAlmostEqual(residual, 0)
++
++    def test_preload_baseline_preserves_nonuniform_self_stress(self):
++        preload = (3, 8, 8, 3)
++        baseline = self.springs(Wrench((15, 21, 4), (0, 0, -22)), preload_n=preload)
++        self.assertEqual(baseline.reactions_n, preload)
++        self.assertEqual(baseline.deflections_mm, (0,) * 4)
++        increased = self.springs(Wrench((15, 21, 4), (0, 0, -26)), preload_n=preload)
++        self.assertEqual(increased.reactions_n, (4, 9, 9, 4))
++        self.assertEqual(increased.deflections_mm, (.5,) * 4)
++
++    def test_asymmetric_preload_own_moment_is_removed(self):
++        preload = (1, 2, 4, 8)
++        load = Wrench((15, 21, 4), (0, 0, -15), (-27, 10, 0))
++        result = self.springs(load, preload_n=preload)
++        for actual, expected in zip(result.reactions_n, preload):
++            self.assertAlmostEqual(actual, expected)
++        for deflection in result.deflections_mm:
++            self.assertAlmostEqual(deflection, 0)
++
++    def test_lift_bottom_and_droop_preserve_extrapolated_reactions(self):
++        load = Wrench((19, 21, 4), (0, 0, -40))
++        result = self.springs(load, compression_travel_mm=(100, 14, 100, 16),
++                              extension_travel_mm=4)
++        for actual, expected in zip(result.reactions_n, (-10, 30, -10, 30)):
++            self.assertAlmostEqual(actual, expected)
++        self.assertEqual(result.lift, (True, False, True, False))
++        self.assertEqual(result.bottom, (False, True, False, False))
++        self.assertEqual(result.droop, (True, False, True, False))
++        self.assertFalse(result.passes)
++
++    def test_exact_contact_and_travel_boundary_with_solver_roundoff(self):
++        points = ((0, 0, 0), (1, 0, 0), (0, 1, 0))
++        inputs = dict(support_points_mm=points, preload_n=(0,) * 3, spring_rate_n_per_mm=1,
++                      compression_travel_mm=12, extension_travel_mm=0)
++        boundary = self.springs(Wrench((0, 0, 0), (0, 0, -12)), **inputs)
++        self.assertAlmostEqual(boundary.reactions_n[1], 0)
++        self.assertEqual(boundary.deflections_mm, boundary.reactions_n)
++        self.assertTrue(boundary.passes)
++        self.assertEqual(boundary.lift, (False,) * 3)
++        self.assertEqual(boundary.bottom, (False,) * 3)
++        self.assertEqual(boundary.droop, (False,) * 3)
++        exceeded = self.springs(Wrench((-1e-10, 0, 0), (0, 0, -12)), **inputs)
++        self.assertEqual(exceeded.lift, (False, True, False))
++        self.assertEqual(exceeded.bottom, (True, False, False))
++        self.assertEqual(exceeded.droop, (False, True, False))
++        self.assertFalse(exceeded.passes)
++
++    def test_small_applied_couple_balances_with_reaction_moment_cancellation(self):
++        points = ((0, 0, 0), (3, 0, 0), (0, 3, 0))
++        for moment in (.01, .1):
++            with self.subTest(moment=moment):
++                load = Wrench((1, 1, 0), (0, 0, -12), (moment, 0, 0))
++                result = self.springs(load, support_points_mm=points, preload_n=(0,) * 3,
++                                      spring_rate_n_per_mm=1, compression_travel_mm=12,
++                                      extension_travel_mm=0)
++                for actual, expected in zip(result.reactions_n, (4 + moment / 3, 4, 4 - moment / 3)):
++                    self.assertAlmostEqual(actual, expected)
++                self.assertTrue(result.passes)
++
++    def test_lost_applied_couple_cannot_pass_with_large_reaction_terms(self):
++        load = Wrench((15, 21, 4), (0, 0, -1e16), (1, 0, 0))
++        result = self.springs(load, preload_n=(1e17,) * 4, compression_travel_mm=1e20,
++                              extension_travel_mm=1e20)
++        self.assertEqual(result.reactions_n, (2.5e15,) * 4)
++        self.assertEqual(result.normal_moment_residual_n_mm, (1, 0))
++        self.assertFalse(result.passes)
++
++    def test_unresolved_equilibrium_fails_closed_after_preload_cancellation(self):
++        points = ((-1, -1, 0), (1, -1, 0), (-1, 1, 0), (1, 1, 0))
++        inputs = dict(support_points_mm=points, preload_n=(1e17,) * 4,
++                      compression_travel_mm=1e20, extension_travel_mm=1e20)
++        force = self.springs(Wrench((0, 0, 0), (0, 0, -1)), **inputs)
++        self.assertAlmostEqual(force.normal_force_residual_n, -1)
++        self.assertFalse(force.passes)
++        moment = self.springs(Wrench((0, 0, 0), (0, 0, 0), (1, -1, 0)), **inputs)
++        self.assertEqual(moment.normal_moment_residual_n_mm, (1, -1))
++        self.assertFalse(moment.passes)
++
++    def test_nonzero_deflection_cannot_underflow_to_zero(self):
++        load = Wrench((15, 21, 4), (0, 0, -1e-100))
++        with self.assertRaisesRegex(ValueError, "deflection_mm underflows"):
++            self.springs(load, spring_rate_n_per_mm=1e300,
++                         compression_travel_mm=0, extension_travel_mm=0)
++
++    def test_unresolved_tiny_force_divided_across_supports_fails_closed(self):
++        load = Wrench((15, 21, 4), (0, 0, -5e-324))
++        result = self.springs(load)
++        self.assertEqual(result.normal_force_residual_n, -5e-324)
++        self.assertFalse(result.passes)
++
++    def test_invalid_spring_data_or_nonrepresentable_outputs(self):
++        load = Wrench((15, 21, 9), (0, 0, -40))
++        for changes in (dict(support_points_mm=None), dict(support_points_mm=((0, 0, 0), (1, 1, 0), (2, 2, 0))),
++                        dict(support_points_mm=((1, 1, 0),) * 4),
++                        dict(support_points_mm=POINTS[:3] + ((17, 24, 5),)),
++                        dict(spring_rate_n_per_mm=0), dict(spring_rate_n_per_mm=5e-324),
++                        dict(compression_travel_mm=-1), dict(extension_travel_mm=(1, 1)),
++                        dict(preload_n=(0, 0, 0, math.nan)), dict(preload_n=(-1, 0, 0, 0)),
++                        dict(preload_n=(1e308,) * 4)):
++            with self.subTest(changes=changes), self.assertRaises(ValueError):
++                self.springs(load, **changes)
++        with self.assertRaises(ValueError):
++            self.springs(Wrench((15, 21, 9), (0, math.nan, -40)))

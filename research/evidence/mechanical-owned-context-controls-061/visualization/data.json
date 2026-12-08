@@ -1,0 +1,324 @@
+{
+  "stage": "mechanical-owned-context-controls-061",
+  "title": "Direct and parent-held controls",
+  "status": "Diagnostic controls passed",
+  "native_run": 47787829351,
+  "native_source_parent": "c28a9313e19f657b11be5cbdd7a18c93fd843e51",
+  "native_request_marker": "a69eef3b0dddf71070af0209689a9930d36f616d",
+  "eligible_final_verdict": false,
+  "units": "Volume tolerance 1e-9 mm³. Pair threshold 1e-6 mm³. Witness threshold 1e-7 mm³.",
+  "observation_boundary": "Split traces and checker results used independent fresh pairs. This finding applies to the analytic context. Physical fit remains open.",
+  "rows": [
+    {
+      "unit": "Direct disjoint",
+      "state": "Rejected",
+      "finding": "Both root Free flags changed 1 to 0 within the raw Build helper interval. Cast added no change. Accepted volume is null."
+    },
+    {
+      "unit": "Other direct cases",
+      "state": "Stable",
+      "finding": "Touching 0. Positive cases 5e-7 and 2e-6 mm³. Both roots remained Free."
+    },
+    {
+      "unit": "Parent-held cases",
+      "state": "Four passed",
+      "finding": "Disjoint and touching 0. Positive cases 5e-7 and 2e-6 mm³. Roots stayed non-Free from baseline."
+    },
+    {
+      "unit": "Geometry detector",
+      "state": "Detected",
+      "finding": "The separate negative control detected the deliberate geometry change."
+    }
+  ],
+  "raw_sources": [
+    {
+      "label": "manifest.json",
+      "href": "../attempt01/manifest.json",
+      "sha256": "d8390a843ae00a30a72409e20544041f990e73acdcee6660c19e4554746a6f12"
+    },
+    {
+      "label": "result-index.json",
+      "href": "../attempt01/result-index.json",
+      "sha256": "97a774afebdf9b5005712fc194d2531391333f857967d891ce666b4c672fee37"
+    },
+    {
+      "label": "findings-summary.json",
+      "href": "../attempt01/findings-summary.json",
+      "sha256": "1b518cef9ab8b4be8cca9f82bc83ce61213fa716d7ea2d9ac240285428cf0c19"
+    }
+  ],
+  "exact_cases": [
+    {
+      "context": "direct",
+      "case": "disjoint",
+      "root_free": [
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "serialization_sha256": [
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "8c4a8e92cd5528ff1f706d928a0782113e378dbfacf3183fb84606184b6fac31"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "7d982119a005e0e72131d6af013ea879e2d440d497e4c38257a4244fe979a303"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "7d982119a005e0e72131d6af013ea879e2d440d497e4c38257a4244fe979a303"
+        ]
+      ],
+      "accepted_mm3": null,
+      "expected_mm3": 0
+    },
+    {
+      "context": "direct",
+      "case": "touching",
+      "root_free": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "serialization_sha256": [
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "be85b97265f89160b63b83abccd760e3e85b5f993cc87f6a5cbfbd8779d3d87a"
+        ],
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "be85b97265f89160b63b83abccd760e3e85b5f993cc87f6a5cbfbd8779d3d87a"
+        ],
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "be85b97265f89160b63b83abccd760e3e85b5f993cc87f6a5cbfbd8779d3d87a"
+        ]
+      ],
+      "accepted_mm3": 0.0,
+      "expected_mm3": 0
+    },
+    {
+      "context": "direct",
+      "case": "positive_below_pair_gate",
+      "root_free": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "serialization_sha256": [
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "dd8a660659c7ca71172a2f6225fbe353aa914ef6fa1e65e5569aba9db5232e18"
+        ],
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "dd8a660659c7ca71172a2f6225fbe353aa914ef6fa1e65e5569aba9db5232e18"
+        ],
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "dd8a660659c7ca71172a2f6225fbe353aa914ef6fa1e65e5569aba9db5232e18"
+        ]
+      ],
+      "accepted_mm3": 4.99999999999575e-07,
+      "expected_mm3": 5e-07
+    },
+    {
+      "context": "direct",
+      "case": "positive_above_pair_gate",
+      "root_free": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "serialization_sha256": [
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "f044b1e9c64d81b7aac62e3e2c7560a46ecb3f0dc0dc3bd5991a30e218d8d2ec"
+        ],
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "f044b1e9c64d81b7aac62e3e2c7560a46ecb3f0dc0dc3bd5991a30e218d8d2ec"
+        ],
+        [
+          "25ea9e5372b529a0938ddaca28eb6089c289953027985823f8e4a1ae7629e387",
+          "f044b1e9c64d81b7aac62e3e2c7560a46ecb3f0dc0dc3bd5991a30e218d8d2ec"
+        ]
+      ],
+      "accepted_mm3": 1.9999999999997797e-06,
+      "expected_mm3": 2e-06
+    },
+    {
+      "context": "owned",
+      "case": "disjoint",
+      "root_free": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "serialization_sha256": [
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "7d982119a005e0e72131d6af013ea879e2d440d497e4c38257a4244fe979a303"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "7d982119a005e0e72131d6af013ea879e2d440d497e4c38257a4244fe979a303"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "7d982119a005e0e72131d6af013ea879e2d440d497e4c38257a4244fe979a303"
+        ]
+      ],
+      "accepted_mm3": 0.0,
+      "expected_mm3": 0
+    },
+    {
+      "context": "owned",
+      "case": "touching",
+      "root_free": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "serialization_sha256": [
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "23bf9eebc4b3999d709eb068cc37e7611d2fcfc9475e563546fd4cb9ab5cbe80"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "23bf9eebc4b3999d709eb068cc37e7611d2fcfc9475e563546fd4cb9ab5cbe80"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "23bf9eebc4b3999d709eb068cc37e7611d2fcfc9475e563546fd4cb9ab5cbe80"
+        ]
+      ],
+      "accepted_mm3": 0.0,
+      "expected_mm3": 0
+    },
+    {
+      "context": "owned",
+      "case": "positive_below_pair_gate",
+      "root_free": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "serialization_sha256": [
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "ef4a872a02766aa44cce114c31cbf37173d812647672cbdbb46cb570ce5f4e6e"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "ef4a872a02766aa44cce114c31cbf37173d812647672cbdbb46cb570ce5f4e6e"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "ef4a872a02766aa44cce114c31cbf37173d812647672cbdbb46cb570ce5f4e6e"
+        ]
+      ],
+      "accepted_mm3": 4.99999999999575e-07,
+      "expected_mm3": 5e-07
+    },
+    {
+      "context": "owned",
+      "case": "positive_above_pair_gate",
+      "root_free": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "serialization_sha256": [
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "dce73333a6582c38bbba7b5419ec607670de4f41f741af2fb987badbda7e96f2"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "dce73333a6582c38bbba7b5419ec607670de4f41f741af2fb987badbda7e96f2"
+        ],
+        [
+          "9254adfe8a3fdba1c667f82f22ab1f20f4200504de5aac63c8014f3905dff5b1",
+          "dce73333a6582c38bbba7b5419ec607670de4f41f741af2fb987badbda7e96f2"
+        ]
+      ],
+      "accepted_mm3": 1.9999999999997797e-06,
+      "expected_mm3": 2e-06
+    }
+  ]
+}

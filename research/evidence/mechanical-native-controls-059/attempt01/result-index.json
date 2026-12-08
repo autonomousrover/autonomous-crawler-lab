@@ -1,0 +1,73 @@
+{
+  "diagnostics": {
+    "copied_bytes": 86947,
+    "omissions": [
+      {
+        "path": "controls.json",
+        "reason": "file-limit"
+      }
+    ]
+  },
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "error": "RuntimeError: Dispatcher did not complete execution: failed",
+  "event": "push",
+  "files": [
+    {
+      "bytes": 63144,
+      "path": "box.json",
+      "sha256": "26e44640e635855afe7ba370f8fa80a4c568aec4a6460ffb689436cc39f91ce2",
+      "summary_path": "diagnostics/box.json"
+    },
+    {
+      "bytes": 1581579,
+      "path": "controls.json",
+      "sha256": "6f3aff2443b762444f448940807798dae39b6d975c94e82f38b5f5ef46d91ae2"
+    },
+    {
+      "bytes": 20131,
+      "path": "cylinder.json",
+      "sha256": "933ff99f3827fb5f4dd2403b75631e8c7375c3713b0d14a04982c478459a9f19",
+      "summary_path": "diagnostics/cylinder.json"
+    },
+    {
+      "bytes": 3672,
+      "path": "manifest.json",
+      "sha256": "6d76fd860f6bec459f0f2eee26a7520c99d5313f01d733579f2f978c0662581e",
+      "summary_path": "diagnostics/manifest.json"
+    }
+  ],
+  "head": "24059d20737381e0e4661c0008c2c51d90b8e638",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "image_version": "20261129.29.1",
+  "launcher_executable": "/usr/bin/python3",
+  "launcher_python": "3.12.3",
+  "mode": "native-controls059-attempt01",
+  "phase": "execution",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720
+  },
+  "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "ref": "refs/heads/dispatch/mechanical-r2/native-controls059-attempt01",
+  "run_attempt": "1",
+  "run_id": "47772457331",
+  "runner_image": "ubuntu-24.04",
+  "source_commit": "33dfa98ec3b55f38603d3b8cf127efaec73ac157",
+  "status": "failed"
+}

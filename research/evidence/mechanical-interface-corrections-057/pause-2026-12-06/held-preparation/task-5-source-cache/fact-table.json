@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "compiled_utc_date": "2026-12-06",
+  "scope": "Source extract only, prior to completed Task 4 production review and Task 5 project execution.",
+  "evidence_method": "Sources reference manifest record IDs. Indexed means reviewed via public web indexing with no raw source body available in this cache. Raw corroboration is explicitly listed. OEM-authored manual mirrors are not proof of byte identity with the OEM Drive original.",
+  "current_approved_r2_context": {
+    "enclosure_lwh_mm": [
+      310,
+      210,
+      210
+    ],
+    "selected_pack_quantity": 1,
+    "selected_pack_sku": "GEA352S60X6GT",
+    "manufacturer_part_number": "GA-A-60C-3500-2S1P-XT60-GT",
+    "capacity_mah": 3500,
+    "chemistry": "standard 2S LiPo",
+    "nominal_pack_v": 7.4,
+    "full_pack_v_family_ceiling": 8.4,
+    "charge_inhibit": "JP201 open",
+    "pack_source": "../../../research/sources/mechanical-r2-2026-12-05/battery-options.json",
+    "frozen_assembly_scope_source": "../../../research/notebooks/mechanical-system-cad-052.md",
+    "earlier_harness_whole_vehicle_estimate_kg_approximate": 1.59,
+    "prior_glider_assumption_kg": 0.6
+  },
+  "platforms": [
+    {
+      "id": "ascent18",
+      "role": "provisional baseline; owned SKU/trim unknown",
+      "manufacturer": "Redcat Racing",
+      "model": "Ascent-18 1/18 brushed RTR, current High Steer listing",
+      "model_id": {
+        "shopify_variant": "52649719693679",
+        "retailer_mpn": "RER43483",
+        "retailer_package": "mint green",
+        "sources": [
+          "ascent18-oem-product",
+          "ascent18-galli-sku",
+          "ascent18-fastrc-sku"
+        ],
+        "source_kinds": [
+          "indexed OEM product",
+          "raw retailer identity"
+        ]
+      },
+      "values": [
+        {
+          "field": "overall_lwh_mm",
+          "value": [
+            218,
+            130,
+            114
+          ],
+          "indexed": [
+            "ascent18-oem-product"
+          ],
+          "raw_corroboration": [
+            "ascent18-galli-sku"
+          ],
+          "scope": "Exterior RTR envelope."
+        },
+        {
+          "field": "wheelbase_mm",
+          "value": 155,
+          "indexed": [
+            "ascent18-oem-product"
+          ],
+          "raw_corroboration": [
+            "ascent18-galli-sku"
+          ]
+        },
+        {
+          "field": "ground_clearance_mm",
+          "value": 42,
+          "indexed": [
+            "ascent18-oem-product"
+          ],
+          "scope": "OEM datum and load unspecified."
+        },
+        {
+          "field": "wheel_and_tire_mm",
+          "value": {
+            "tire_od": 60,
+            "listed_wheel_diameter": 25.5,
+            "listed_wheel_width": 15
+          },
+          "indexed": [
+            "ascent18-oem-product"
+          ],
+          "scope": "Exterior width and wheel/tire dimensions do not establish centerline track."
+        },
+        {
+          "field": "structure",
+          "value": {
+            "rail_thickness_mm": 2,
+            "material": "aluminum",
+            "factory_rail_mpn": "RER29167",
+            "factory_shock_mpn": "RER28868",
+            "drivetrain": "4WD portals, 4-link, oil-filled coilovers",
+            "body_mount": "front hinge, quarter-turn latch"
+          },
+          "indexed": [
+            "ascent18-oem-product",
+            "ascent18-amain-manual"
+          ]
+        },
+        {
+          "field": "factory_motor",
+          "value": {
+            "mpn": "RER30068",
+            "type": "RC180 brushed",
+            "turns": 60
+          },
+          "indexed": [
+            "ascent18-oem-product",
+            "ascent18-oem-motor",
+            "ascent18-amain-manual"
+          ],
+          "scope": "Motor curve, allowable continuous current/temperature and stall current absent."
+        },
+        {
+          "field": "factory_esc",
+          "value": {
+            "mpn": "RER28451",
+            "designation": "R3C-ER",
+            "cell_count_lipo": [
+              2
+            ],
+            "continuous_a": 10,
+            "peak_a": 40,
+            "bec_v": 5,
+            "bec_a": 1,
+            "battery_plug_family": "JST"
+          },
+          "indexed": [
+            "ascent18-oem-esc",
+            "ascent18-amain-manual"
+          ],
+          "scope": "OEM receiver/ESC values only. Peak duration is unspecified and these values do not qualify R2's INJORA MB100-G2."
+        },
+        {
+          "field": "factory_servo",
+          "value": {
+            "mpn": "RER21791",
+            "model": "HX-M4K",
+            "test_voltages_v": [
+              6,
+              7.4,
+              8.4
+            ],
+            "stall_torque_kgf_cm": [
+              3.5,
+              4,
+              5
+            ],
+            "stall_current_a": [
+              0.6,
+              0.8,
+              1
+            ]
+          },
+          "indexed": [
+            "ascent18-oem-servo",
+            "ascent18-amain-manual"
+          ],
+          "scope": "Separate servo ratings, no 5 V torque documented. Torque does not describe payload."
+        },
+        {
+          "field": "oem_manual",
+          "value": {
+            "viewer_filename": "MAN_ASCENT18.pdf",
+            "mirror_cover_revision": "MAN-ASCENT18-2026-1-26",
+            "mirror_indexed_title_date": "2026-01-21"
+          },
+          "indexed": [
+            "ascent18-amain-manual"
+          ],
+          "raw_corroboration": [
+            "redcat-oem-manual-index",
+            "ascent18-oem-manual-viewer"
+          ],
+          "scope": "Original payload exceeds per-file cap. Exact cover identification is from OEM-authored mirror, not verified against original bytes."
+        }
+      ],
+      "unknowns": [
+        "actual owned trim/revision",
+        "front and rear contact centerline track",
+        "dry/RTR/glider mass",
+        "payload rating, axle and per-mount capacity",
+        "dimensioned payload mount coordinates",
+        "spring rate, travel, load-specific clearance and steering",
+        "motor curve and ESC peak duration"
+      ]
+    },
+    {
+      "id": "ascent10",
+      "role": "larger RC option with stock 2S support; no replacement selection",
+      "manufacturer": "Redcat Racing",
+      "model": "Everest Ascent 1/10 brushed RTR, blue two-piece RER22768",
+      "model_id": {
+        "retailer_mpn": "RER22768",
+        "retailer_package": "blue two-piece",
+        "sources": [
+          "ascent10-oem-product",
+          "ascent10-island-sku"
+        ],
+        "source_kinds": [
+          "indexed OEM product",
+          "raw retailer identity"
+        ]
+      },
+      "values": [
+        {
+          "field": "overall_lwh_mm",
+          "value": [
+            444,
+            242,
+            213
+          ],
+          "indexed": [
+            "ascent10-oem-product"
+          ],
+          "raw_corroboration": [
+            "ascent10-island-sku"
+          ],
+          "scope": "Exterior RTR envelope."
+        },
+        {
+          "field": "wheelbase_mm",
+          "value": 313,
+          "indexed": [
+            "ascent10-oem-product"
+          ],
+          "raw_corroboration": [
+            "ascent10-island-sku"
+          ]
+        },
+        {
+          "field": "ground_clearance_mm",
+          "value": {
+            "axle": 54,
+            "center_skid": 70
+          },
+          "indexed": [
+            "ascent10-oem-product"
+          ],
+          "raw_corroboration": [
+            "ascent10-island-sku"
+          ],
+          "scope": "Retailer repeats 70 mm only. Load condition unspecified."
+        },
+        {
+          "field": "structure",
+          "value": {
+            "rail_thickness_mm": 3,
+            "material": "steel",
+            "drivetrain": "4WD portals, oil-filled shocks, forward motor, center transfer case",
+            "pack_mount": "adjustable",
+            "body": "removable bed on blue trim"
+          },
+          "indexed": [
+            "ascent10-oem-product"
+          ],
+          "raw_corroboration": [
+            "ascent10-island-sku"
+          ]
+        },
+        {
+          "field": "factory_motor",
+          "value": {
+            "mpn": "RER22356",
+            "type": "RC550 brushed",
+            "turns": 42,
+            "shaft_length_mm": 14
+          },
+          "indexed": [
+            "ascent10-oem-product",
+            "ascent10-oem-motor",
+            "ascent10-devicereport-manual"
+          ],
+          "scope": "Motor torque/current curve and loaded thermal duty absent."
+        },
+        {
+          "field": "factory_esc",
+          "value": {
+            "mpn": "RER22355",
+            "model": "HX-1040 brushed V4",
+            "manual_designation": "WP-1040-BRUSHED-V4",
+            "lipo_cell_counts": [
+              2,
+              3
+            ],
+            "nimh_cell_counts_range": [
+              5,
+              9
+            ],
+            "continuous_a": 40,
+            "peak_a": 180,
+            "bec_v": 7.4,
+            "bec_a": 5,
+            "connector": "Deans",
+            "motor_on_2s_min_turns": 12
+          },
+          "indexed": [
+            "ascent10-oem-product",
+            "ascent10-oem-esc",
+            "ascent10-devicereport-manual"
+          ],
+          "raw_corroboration": [
+            "ascent10-island-sku"
+          ],
+          "scope": "Peak value and minimum turns from mirrored manual. Stock cell-count support leaves XT60–Deans, overcurrent and stop interface validation open."
+        },
+        {
+          "field": "oem_manual",
+          "value": {
+            "viewer_filename": "MAN_ASCENT.pdf",
+            "mirror_cover_revision": "MANQS-ASCENT-2025-1-10"
+          },
+          "indexed": [
+            "ascent10-devicereport-manual"
+          ],
+          "raw_corroboration": [
+            "redcat-oem-manual-index",
+            "ascent10-oem-manual-viewer"
+          ],
+          "scope": "Original PDF exceeds per-file cap. Manual hash not verified against the OEM-authored mirror."
+        }
+      ],
+      "unknowns": [
+        "exact acquired OEM revision",
+        "dry/RTR/glider mass",
+        "payload rating, axle and per-mount capacity",
+        "mounting deck and wheel travel",
+        "peak duration and motor/load current curve",
+        "loaded stopping and thermal behavior"
+      ]
+    },
+    {
+      "id": "dagu-rs003b75",
+      "role": "larger chassis with supplier max recommended payload; no replacement selection",
+      "manufacturer": "DAGU",
+      "model": "Wild Thumper 6WD black 75:1",
+      "model_id": {
+        "oem_mpn": "RS003B75",
+        "pololu_item": "1563",
+        "importer_symbol": "DAGU-RS003B75",
+        "sources": [
+          "dagu-oem-product",
+          "dagu-pololu-product",
+          "dagu-tme-product"
+        ],
+        "source_kinds": [
+          "raw OEM product",
+          "raw exact supplier description",
+          "indexed importer listing"
+        ]
+      },
+      "values": [
+        {
+          "field": "chassis_dimensions_lwh_mm",
+          "value": [
+            420,
+            300,
+            130
+          ],
+          "raw": [
+            "dagu-pololu-product"
+          ],
+          "indexed": [
+            "dagu-tme-product"
+          ],
+          "scope": "Overall chassis dimensions; mounting-deck area unreported."
+        },
+        {
+          "field": "chassis_mass_kg",
+          "value": 2.7,
+          "raw": [
+            "dagu-pololu-product"
+          ],
+          "scope": "Supplier product weight. Importer separately lists gross 3.9335 kg, not chassis mass."
+        },
+        {
+          "field": "ground_clearance_mm",
+          "value": 60,
+          "raw": [
+            "dagu-pololu-product"
+          ],
+          "scope": "Lightly loaded only."
+        },
+        {
+          "field": "payload_max_recommended_kg",
+          "value": 5,
+          "raw": [
+            "dagu-pololu-product"
+          ],
+          "indexed": [
+            "dagu-tme-pololu-sheet"
+          ],
+          "scope": "Supplier maximum recommendation for fitted electronics, sensors and accessories/cargo; distribution, loaded clearance, battery inclusion, duty/grade/speed and structural proof conditions unspecified."
+        },
+        {
+          "field": "structure",
+          "value": {
+            "plate_mm": 2,
+            "material": "anodized aluminum",
+            "hole_diameter_mm": 4,
+            "hole_pitch_mm": 10,
+            "tire_diameter_mm": 120,
+            "motor_count": 6,
+            "gear_ratio": "75:1",
+            "drive": "two channels, three brushed motors per side wired in parallel",
+            "suspension": "independent"
+          },
+          "raw": [
+            "dagu-oem-product",
+            "dagu-pololu-product"
+          ],
+          "scope": "DAGU copy lists chrome hubs, Pololu metallic-red hubs. Confirm current physical SKU/revision."
+        },
+        {
+          "field": "motor_voltage_v",
+          "value": {
+            "nominal_motor_family": 6,
+            "max_nominal_operating_in_supplier_prose": 7.2,
+            "supplier_recommended_range": [
+              2,
+              7.5
+            ],
+            "importer_range": [
+              2,
+              7.2
+            ]
+          },
+          "raw": [
+            "dagu-pololu-product",
+            "dagu-pololu-motor"
+          ],
+          "indexed": [
+            "dagu-tme-product"
+          ],
+          "scope": "Supplier motor-family part 1575 is a linked description, not an exact serial-level motor identity. Full selected 2S voltage 8.4 V exceeds these chassis endpoints."
+        },
+        {
+          "field": "motor_point_at_7_2_v",
+          "value": {
+            "stall_a_per_motor": 6.6,
+            "no_load_a_per_motor": 0.42,
+            "no_load_rpm_per_75_to_1_output": 160,
+            "approx_stall_torque_kgf_cm_per_motor": 11,
+            "approx_supplier_combined_stall_guidance_a_per_side": 20
+          },
+          "raw": [
+            "dagu-pololu-product"
+          ],
+          "scope": "Stall/no-load data are not safe continuous ratings or vehicle load current."
+        },
+        {
+          "field": "documents",
+          "value": {
+            "oem_product_revision": null,
+            "supplier_listing_revision": null,
+            "datasheet_author": "Pololu",
+            "datasheet_document_revision": null
+          },
+          "raw": [
+            "dagu-oem-product",
+            "dagu-pololu-product"
+          ],
+          "indexed": [
+            "dagu-tme-pololu-sheet"
+          ],
+          "scope": "The OEM exact current page is the maker identity/mount source. Numerical load and electrical claims are from the exact variant supplier."
+        },
+        {
+          "field": "market_status",
+          "value": {
+            "oem_page_offer_usd": 288.99,
+            "pololu_status": "discontinued",
+            "tme_status": "withdrawn",
+            "maker_delivery": "unconfirmed"
+          },
+          "raw": [
+            "dagu-oem-product",
+            "dagu-pololu-product"
+          ],
+          "indexed": [
+            "dagu-tme-product"
+          ],
+          "scope": "Observed source listings only; no stock or delivery confirmation."
+        }
+      ],
+      "unknowns": [
+        "exact stock revision and motor part labeling",
+        "usable deck coordinates and loaded wheel travel",
+        "payload test conditions, load distribution and per-attachment capacity",
+        "duty-specific current and braking",
+        "compatible motor power-conversion and thermal limits with retained 2S input"
+      ]
+    }
+  ]
+}

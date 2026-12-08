@@ -1,0 +1,13 @@
+{
+  "scope": "Actual focused software startup RED; not browser or native execution",
+  "run": 47811342849,
+  "source": "aa1abb3c0b3cc6a106226c9867c78a6922cb354b",
+  "tested_merge": "8b89caa0bf7dc44e5df255d7fc0e11e60d62fa22",
+  "artifact": 16056530535,
+  "bytes": 11824,
+  "sha256": "0f91c7eeee44047bb35e8d72b185b244facd020f471d9ffd49a1b6c1e80f1cfc",
+  "result": "Eight driver fixtures passed. The ninth real CLI fixture failed on unadmitted playwright import before reaching the pinned playwright-core launch sentinel. No actual browser was started.",
+  "original_driver_sha256": "62a64ce8abd76ca18f3d27f0e31c9dbac37319f0a568c83f664a36c5ea564eef",
+  "unchanged_nine_test_sha256": "a3e5dc2b1627fba460e3aab857c37881815c846be8c8f7a3bd642da58df38113",
+  "correction": "Only the two CLI imports now use the installed pinned playwright-core package. Guarded GREEN remains pending."
+}

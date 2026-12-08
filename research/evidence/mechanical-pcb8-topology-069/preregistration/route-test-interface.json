@@ -1,0 +1,35 @@
+{
+  "status": "test-only; hosted route RED pending",
+  "software_green_run": 47893826863,
+  "modes_before": 17,
+  "modes_after": 18,
+  "mode_index": 17,
+  "mode": "native-pcb8-topology069-attempt01",
+  "methods_before": 115,
+  "methods_after": 120,
+  "new_methods": [
+    "test_pcb8_topology_history_only_authentication_and_three_guarded_phases",
+    "test_pcb8_topology_hydrates_exact_head_and_checks_complete_preflight_receipts",
+    "test_pcb8_topology_install_is_clean_verified_native_install",
+    "test_pcb8_topology_keeps_existing_modes_and_requires_first_push_native_policy",
+    "test_pcb8_topology_native_timeout_is_240_seconds_and_keeps_partial_output"
+  ],
+  "test_sha256": "9077f08b0fa67257ce5d3bfe793ed039af4108d80a2f62f39c7f6c547b7857fc",
+  "base_test_sha256": "eaefd28604569d55ceff84857feb56cf1fb15676cc3997cd1fe749e951bf9f13",
+  "hosted_plan_sha256": "7f8b0f5ee2bd6fe5983c2a31a0ba2e4ce8a8df1ce30e4cfbe89d4749224003fe",
+  "pinset": "configs/dispatch/native-pcb8-topology069-attempt01-inputs.json",
+  "policy": "configs/dispatch/native-pcb8-topology069-attempt01-policy.json",
+  "inputs": {
+    "executing_source_hashes": 21,
+    "archived_source_hashes": 16,
+    "member_hashes": 2
+  },
+  "collector_seconds": 240,
+  "phase_seconds": 720,
+  "api": [
+    "hydrate_pcb8_topology069(head, parent, summary)",
+    "run_pcb8_topology_native(tools, summary, output, parent)"
+  ],
+  "revision": 2,
+  "preflight_receipt": "Exact emitted bytes retained for all cases, including rejected status."
+}

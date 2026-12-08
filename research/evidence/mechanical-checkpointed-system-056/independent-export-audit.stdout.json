@@ -1,0 +1,139 @@
+{
+  "audited_at": "2026-12-06T13:18:30.369058+00:00",
+  "audit_python": "3.11.15",
+  "source_commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+  "consumer_commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+  "consumer_sha256": {
+    "tools/audit_mechanical_r2_system_exports.py": "e198d2778814b324c34e898b708dd8e339865dfb9567658dd59dfdc5a1a2b6bd",
+    "pcb/export_glb.py": "7213804efdcc6d8772d985f50358c6638248802731125ca201025a460c66d9e2"
+  },
+  "original_manifest_sha256": "7935f46f80df4a63c5332cd1394efb66ec0131f3b34367f86c5388f9b1f04542",
+  "stage_id": "mechanical-checkpointed-system-056",
+  "run_id": "056-run-01",
+  "status": "executed",
+  "producer_tools": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "started_at": "2026-12-06T10:58:54.117733+00:00",
+  "finished_at": "2026-12-06T13:03:57.417182+00:00",
+  "placement": {
+    "path": "configs/mechanical-r2/system-placement-056-freeze.json",
+    "sha256": "639919f1a41ae89abcbb000d000f21ed815f01c41d20ba7abfe77813c0c4e4e0"
+  },
+  "verified_input_files": 506,
+  "verified_output_files": 2910,
+  "verified_output_bytes": 496927483,
+  "output_source": "committed Git tree",
+  "delivery": {
+    "selected_static_pass": false,
+    "wired_service_pass": false,
+    "fitted_screen_pass": false,
+    "step_reimport_pass": false,
+    "case_outcomes": {
+      "nominal-selected": false,
+      "worst-supplier-print-tolerance": false,
+      "service-extraction": false,
+      "old-box-negative-control": false,
+      "commercial-comparator": false,
+      "larger-pack-adverse": false
+    },
+    "physical_acceptance": false,
+    "charging_enabled": false,
+    "custom_parts": 921,
+    "custom_part_roles": {
+      "printed": 92,
+      "padding": 167,
+      "insulator": 9,
+      "board": 39,
+      "bus": 3,
+      "carbon": 2,
+      "adhesive": 609
+    },
+    "printed_stls": 92,
+    "material_cuts": 211,
+    "material_stocks": 7,
+    "assembly_glb": {
+      "self_contained": true,
+      "mesh_count": 4617,
+      "node_count": 4795,
+      "material_count": 14,
+      "primitive_count": 37838,
+      "triangle_count": 2243904,
+      "position_vertex_count": 1871275,
+      "geometry_bounds_verified_from_binary": true,
+      "world_bounds": {
+        "min_m": [
+          0.0,
+          -0.08299999932944771,
+          -0.2200000001043081
+        ],
+        "max_m": [
+          0.3100000023841858,
+          0.32199999966472387,
+          0.009999999776482627
+        ],
+        "size_m": [
+          0.3100000023841858,
+          0.4049999989941716,
+          0.22999999988079073
+        ],
+        "center_m": [
+          0.1550000011920929,
+          0.11950000016763808,
+          -0.10500000016391273
+        ]
+      }
+    },
+    "comparison_mesh_ids": {
+      "old-box-negative-control": [
+        "comparison/base",
+        "comparison/lid",
+        "comparison/tray"
+      ],
+      "commercial-comparator": [
+        "comparison/cover-column-reservation-0",
+        "comparison/cover-column-reservation-1",
+        "comparison/cover-column-reservation-2",
+        "comparison/cover-column-reservation-3",
+        "comparison/cover-column-reservation-4",
+        "comparison/cover-column-reservation-5",
+        "comparison/floor-boss-envelope",
+        "comparison/lid",
+        "comparison/wall-x0",
+        "comparison/wall-x1",
+        "comparison/wall-y0",
+        "comparison/wall-y1"
+      ],
+      "larger-pack-adverse": [
+        "comparison/GEA402S60DGT"
+      ]
+    },
+    "unit_members": {
+      "receiver": 7,
+      "ESC": 32,
+      "GNSS": 42,
+      "battery": 62,
+      "interconnect": 1858,
+      "PCB1": 88,
+      "PCB10": 23,
+      "chassis": 61,
+      "PCB11": 203,
+      "PCB2": 81,
+      "PCB3": 89,
+      "PCB4": 81,
+      "PCB5": 206,
+      "PCB6": 193,
+      "PCB7": 26,
+      "PCB8": 100,
+      "PCB9": 170,
+      "roof": 80
+    },
+    "native_properties": 3402,
+    "invalid_native_properties": []
+  },
+  "audit_scope": "Committed provenance and exported delivery; no CAD execution or physical qualification"
+}

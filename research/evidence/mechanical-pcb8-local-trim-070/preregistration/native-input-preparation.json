@@ -1,0 +1,33 @@
+{
+  "prepared_at": "2026-12-07T21:57:53.044549+00:00",
+  "id": "mechanical-pcb8-local-trim-070",
+  "mode": "native-pcb8-local-trim070-attempt01",
+  "index": 19,
+  "source": "6b21cd36f477469c56b1baaf322f8d31fe9a1f03",
+  "source_tree": "6f92c712283c100ce2b1f3a63f123a49c18147fd",
+  "input_pinset": "configs/dispatch/native-pcb8-local-trim070-attempt01-inputs.json",
+  "input_pinset_bytes": 3269,
+  "input_pinset_sha256": "1a9bfba15cd7269491c02976fd23c8dad7ed9d426321217209da620faea5d40a",
+  "exact_input_files": 21,
+  "input_bytes": 407386,
+  "largest_input_bytes": 88930,
+  "historical_inputs": 17,
+  "current_code_scope_protocol": 4,
+  "policy": "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json",
+  "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "limits": {
+    "schema_version": 1,
+    "min_free_disk_gib": 6,
+    "min_available_memory_mib": 2048,
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720,
+    "poll_seconds": 2,
+    "output_limit_mib": 4
+  },
+  "runner": "github-hosted ubuntu-24.04",
+  "source_gate": "verify-inputs-only CLI requires source-commit and pinset-sha256; no kernel during source preflight",
+  "execution_gate": "collector --out plussame source/pinset; Python3.11.15/all58exact/thread1; hard240 collector/720phase/8MiBscience/4gzip/32percase96totalexpanded/128KiBterminalreserve",
+  "status": "preparedunpublished; dispatcherroute19ABSENT, puretestextensionreview/actualhostedmissingrouteRED precedeimplementation; no controller/request/native run"
+}

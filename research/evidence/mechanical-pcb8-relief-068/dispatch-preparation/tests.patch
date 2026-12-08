@@ -1,0 +1,204 @@
+diff --git a/tests/test_mechanical_r2_dispatch.py b/tests/test_mechanical_r2_dispatch.py
+--- a/tests/test_mechanical_r2_dispatch.py
++++ b/tests/test_mechanical_r2_dispatch.py
+@@ -71,6 +71,7 @@
+ }
+ 
+ 
++PCB8_RELIEF_MODE = "native-pcb8-relief068-attempt01"
+ CAPTURE_AUTH_MODE = "capture-source065-attempt03"
+ GNSS_AUTH_MODE = "native-gnss067-attempt01"
+ GNSS_REPLAY_MODE = "capture-gnss067-attempt01"
+@@ -113,7 +114,8 @@
+                                                  SOURCE_POSITIVE_REPLAY_SECOND_MODE: "ubuntu-22.04",
+                                                  CAPTURE_AUTH_MODE: "ubuntu-22.04",
+                                                  GNSS_AUTH_MODE: "ubuntu-24.04",
+-                                                 GNSS_REPLAY_MODE: "ubuntu-22.04"})
++                                                 GNSS_REPLAY_MODE: "ubuntu-22.04",
++                                                 PCB8_RELIEF_MODE: "ubuntu-24.04"})
+         workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
+         prefix = "refs/heads/dispatch/mechanical-r2/"
+         self.assertIn(
+@@ -1072,6 +1074,151 @@
+                     "desktop_viewport", "chromium_reference", "policy_reference"):
+             self.assertEqual(candidate[key], original[key])
+ 
++    def test_pcb8_relief_selects_exact_first_push_and_existing_native_policy(self):
++        self.assertEqual(dispatch.MODES[:15], (
++            "interface057-probe02", "capture056-attempt06", CONTROLS_MODE, STATE_MODE,
++            OWNED_MODE, SOURCE_MODE, PAIR_LOCAL_MODE, CORPUS_MODE, REPLAY_MODE, SOURCE_POSITIVE_MODE,
++            SOURCE_POSITIVE_REPLAY_MODE, SOURCE_POSITIVE_REPLAY_SECOND_MODE, CAPTURE_AUTH_MODE,
++            GNSS_AUTH_MODE, GNSS_REPLAY_MODE,
++        ))
++        self.assert_mode_first_push_and_selector(PCB8_RELIEF_MODE, 15)
++        self.assertEqual(dispatch.RUNNER_IMAGES[PCB8_RELIEF_MODE], "ubuntu-24.04")
++        self.assertNotIn(PCB8_RELIEF_MODE, dispatch.REPLAY_MODES)
++        policy = dispatch.CONFIG / f"{PCB8_RELIEF_MODE}-policy.json"
++        old_policy = dispatch.CONFIG / f"{GNSS_AUTH_MODE}-policy.json"
++        self.assertEqual(policy.read_bytes(), old_policy.read_bytes())
++        self.assertEqual(dispatch.sha(policy),
++                         "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a")
++
++    def test_pcb8_relief_history_token_is_exactly_scoped_and_required(self):
++        workflow = (dispatch.ROOT / ".github/workflows/mechanical-r2-dispatch.yml").read_text()
++        token_line, = [line for line in workflow.splitlines() if "MECHANICAL_R2_HISTORY_TOKEN:" in line]
++        expected = {CAPTURE_AUTH_MODE, GNSS_AUTH_MODE, GNSS_REPLAY_MODE, PCB8_RELIEF_MODE}
++        actual = {line.split("'")[1].rsplit("/", 1)[1] for line in token_line.split("github.ref ==")[1:]}
++        self.assertEqual(actual, expected)
++        self.assertIn("&& github.token || ''", token_line)
++        self.assertIn("      actions: read", workflow)
++        self.assertIn("          persist-credentials: false", workflow)
++        self.assert_missing_history_token(PCB8_RELIEF_MODE)
++
++    def test_pcb8_relief_main_uses_authenticated_history_and_three_guarded_phases(self):
++        with tempfile.TemporaryDirectory() as directory:
++            self.assert_opt_in_main(PCB8_RELIEF_MODE, "24.04", Path(directory))
++
++    def test_pcb8_relief_inputs_bind_exact_archive_current_paths_and_receipt(self):
++        pin_path = dispatch.CONFIG / f"{PCB8_RELIEF_MODE}-inputs.json"
++        self.assertEqual(dispatch.PCB8_RELIEF_PINSET, pin_path)
++        pin_digest = hashlib.sha256(pin_path.read_bytes()).hexdigest()
++        self.assertEqual(dispatch.PCB8_RELIEF_PINSET_SHA256, pin_digest)
++        pins = json.loads(pin_path.read_bytes())
++        self.assertEqual(pins["mode"], PCB8_RELIEF_MODE)
++        self.assertEqual(set(pins), {"schema_version", "mode", "frozen_hashes", "supplemental_current"})
++        frozen, supplements = pins["frozen_hashes"], pins["supplemental_current"]
++        self.assertEqual(len(frozen), 30)
++        current = dict(supplements)
++        for key, digest in frozen.items():
++            revision, name = key.split(":", 1)
++            if revision == dispatch.PRODUCER and (name.startswith("experiments/")
++                                                  or name.endswith("/P126_3D.stp")):
++                self.assertNotIn(name, current)
++                current[name] = digest
++        current.update({
++            "experiments/mechanical_r2_material_plan.py":
++                "f1ddf6091c9c19138405b55a44715271b1c17a869cba1839d506d2cad01b3e3f",
++            "experiments/mechanical_r2_docking.py":
++                "21f34b772f6856ce6ff0702e3ef495ef18b2655667562578e2146d9f614a0987",
++        })
++        self.assertEqual(len(current), 23 + len(supplements))
++        self.assertEqual({name: dispatch.sha(dispatch.ROOT / name) for name in current}, current)
++        manifest_path = pin_path.relative_to(dispatch.ROOT).as_posix()
++        verify_cmd = (sys.executable, "-s", "-B", "-m", "experiments.mechanical_r2_pcb8_relief_probe",
++                      "--verify-inputs-only", "--pinset-sha256", pin_digest,
++                      "--source-commit", self.parent)
++
++        for defect in (None, "parent", "frozen", "current"):
++            with self.subTest(defect=defect), tempfile.TemporaryDirectory() as directory:
++                summary = Path(directory)
++                receipt = {"status": "inputs-verified", "mode": PCB8_RELIEF_MODE,
++                           "head_commit": self.head, "source_commit": self.parent,
++                           "pinset_sha256": pin_digest, "eligible_final_verdict": False,
++                           "frozen_input_hashes": dict(frozen), "executing_source_hashes": dict(current)}
++                if defect == "parent":
++                    receipt["source_commit"] = "f" * 40
++                elif defect in ("frozen", "current"):
++                    field = "frozen_input_hashes" if defect == "frozen" else "executing_source_hashes"
++                    receipt[field][next(iter(receipt[field]))] = "0" * 64
++
++                def run_phase(*args, **kwargs):
++                    if "--verify-inputs-only" in args:
++                        self.assertEqual(args, verify_cmd)
++                        self.assert_gnss_child_env(kwargs["env"])
++                        kwargs["stdout"].write(json.dumps(receipt).encode())
++
++                with (patch.dict(os.environ, self.gnss_child_env_fixture(), clear=True),
++                      patch.object(dispatch, "run", side_effect=run_phase) as invoked,
++                      patch.object(dispatch, "fetch_blob_paths") as blobs,
++                      patch.object(dispatch.subprocess, "run") as sparse):
++                    if defect is None:
++                        dispatch.hydrate_pcb8_relief068(self.head, self.parent, summary)
++                    else:
++                        with self.assertRaises(ValueError):
++                            dispatch.hydrate_pcb8_relief068(self.head, self.parent, summary)
++                self.assertEqual([c.args for c in invoked.call_args_list if "--verify-inputs-only" in c.args],
++                                 [verify_cmd])
++                sparse.assert_called_once()
++                self.assertEqual(sparse.call_args.args[0],
++                                 ["git", "sparse-checkout", "set", "--no-cone", "--stdin"])
++                self.assertEqual(set(sparse.call_args.kwargs["input"].splitlines()),
++                                 {*dispatch.BASE_PATHS, f"/{manifest_path}", *(f"/{p}" for p in current)})
++                archived = {f"{rev}:{path}" for call in blobs.call_args_list
++                            for rev, paths in [call.args] if rev != self.head for path in paths}
++                self.assertEqual(archived, set(frozen))
++
++    def test_pcb8_relief_install_uses_verified_native_runtime_and_clean_environment(self):
++        self.assert_clean_native_install(PCB8_RELIEF_MODE)
++
++    def test_pcb8_relief_native_timeout_is_240_seconds_and_keeps_partial_output(self):
++        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        tools, summary, output = (root / name for name in ("tools", "summary", "output"))
++        summary.mkdir()
++        prefix, venv = tools / "Python/3.11.15/x64", tools / "venv"
++        library = prefix / "lib/libpython3.11.so.1.0"
++        python = venv / "bin/python"
++        native = {"expected_prefix": str(prefix), "mapped_libpython": str(library)}
++        expected = {"prefix": str(venv), "base_prefix": str(prefix),
++                    "mapped_libpython": str(library), "pip": "fixture"}
++        dispatch.json_write(summary / "toolchain.json", {"native_runtime": native, "venv": expected})
++        dirty = self.gnss_child_env_fixture()
++        observed = []
++        raw = b"authentic completed-case fixture"
++
++        def run_child(*args, **options):
++            self.assert_gnss_child_env(options["env"])
++            self.assertEqual(options["timeout"], 240)
++            observed.append(args)
++            output.mkdir()
++            (output / "nominal-common.brep").write_bytes(raw)
++            raise subprocess.TimeoutExpired(args, timeout=240)
++
++        with (patch.dict(os.environ, dirty, clear=True),
++              patch.object(dispatch, "loader_environment", side_effect=lambda _prefix, env: dict(env)),
++              patch.object(dispatch, "runtime_identity", return_value=expected) as identity,
++              patch.object(dispatch, "run", side_effect=run_child) as child):
++            with self.assertRaises((RuntimeError, subprocess.TimeoutExpired)):
++                dispatch.run_pcb8_relief_native(tools, summary, output, self.parent)
++            child.assert_called_once()
++            self.assertEqual(observed, [(str(python), "-s", "-B", "-m",
++                                         "experiments.mechanical_r2_pcb8_relief_probe", "--output",
++                                         str(output), "--pinset-sha256", dispatch.PCB8_RELIEF_PINSET_SHA256,
++                                         "--source-commit", self.parent)])
++            self.assert_gnss_child_env(identity.call_args.args[2])
++            self.assertEqual((output / "nominal-common.brep").read_bytes(), raw)
++            child.reset_mock()
++            identity.return_value = {**expected, "mapped_libpython": "/wrong/libpython"}
++            with self.assertRaisesRegex(RuntimeError, "Native runtime identity changed"):
++                dispatch.run_pcb8_relief_native(tools, summary, root / "other-output", self.parent)
++            child.assert_not_called()
++
+     def test_gnss_route_pins_checked_in_successor_manifest(self):
+         pin_path = dispatch.CONFIG / f"{GNSS_AUTH_MODE}-inputs.json"
+         self.assertEqual(dispatch.GNSS_PINSET, pin_path)
+@@ -1141,6 +1288,9 @@
+         self.assertEqual(env["PYTHONDONTWRITEBYTECODE"], "1")
+ 
+     def test_gnss_install_uses_native_runtime_and_cleans_every_child_environment(self):
++        self.assert_clean_native_install(GNSS_AUTH_MODE)
++
++    def assert_clean_native_install(self, mode):
+         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+         tools, summary = root / "tools", root / "summary"
+         summary.mkdir()
+@@ -1167,7 +1317,7 @@
+               patch.object(dispatch, "run") as child,
+               patch.object(dispatch.urllib.request, "urlopen",
+                            side_effect=AssertionError("Unexpected browser installation")) as browser):
+-            dispatch.install(GNSS_AUTH_MODE, tools, summary)
++            dispatch.install(mode, tools, summary)
+             self.assertEqual(dict(os.environ), dirty)
+ 
+         select.assert_called_once()
+@@ -1297,7 +1447,10 @@
+         summary, tools, output = map(str, (evidence / "summary", evidence / "toolchain",
+                                           evidence / "stage" / mode))
+         self.assertEqual(phases[1][1], ["install", mode, tools, summary])
+-        if mode == GNSS_AUTH_MODE:
++        if mode == PCB8_RELIEF_MODE:
++            self.assertEqual(phases[0][1], ["hydrate-pcb8-relief068", self.head, self.parent, summary])
++            self.assertEqual(phases[2][1], ["run-pcb8-relief-native", tools, summary, output, self.parent])
++        elif mode == GNSS_AUTH_MODE:
+             self.assertEqual(phases[0][1], ["hydrate-gnss067", self.head, self.parent, summary])
+             self.assertEqual(phases[2][1], ["run-gnss-finish-native", tools, summary, output, self.parent])
+         else:

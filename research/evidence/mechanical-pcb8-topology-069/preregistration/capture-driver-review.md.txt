@@ -1,0 +1,18 @@
+# PCB8 topology 069 capture driver review
+
+**Spec PASS. Quality PASS for guarded driver-only software verification with the frozen viewer.**
+
+The feature is selected only for the fixed 069 mode, stage, run, filter and output name. The exact 7,202-byte clip gzip must be the first raw item and the proof item. Earlier modes retain their reset path and report schema. Route validation and sandbox defaults are unchanged.
+
+The driver uses both documented buttons and checks the visible idle and success labels, state attributes, exact byte count and digest against the replay source. It counts validated proof responses separately in each context, records the count before clicking and requires one additional verified GET. It waits for tracked proof requests pending at the explicit checkpoints and denies recorded route failures. The pinned viewer performs one immediate fetch per click. The pending-set wait is a snapshot, so this review does not extend that guarantee to a different viewer scheduling later requests. A focused final pending-set recheck would harden that boundary without changing the fixed viewer contract.
+
+The desktop screenshot follows desktop proof. Mobile proof is independent and includes a post-proof overflow check. A mobile failure leaves the prior desktop file and capture row in a failed audit. No changes were made to the Python dispatcher or workflow. Node syntax passed. The observed pre-fix Node failure did not run the Python dispatcher tests. The next hosted run must establish Node GREEN and actual Python missing-route RED independently. No browser or image capture ran here.
+
+| Reviewed source | SHA-256 |
+| --- | --- |
+| driver | `7eb595f6f5bca7930ed179351bc1b4bff02f3d12af78f800fdac112ec23d38c2` |
+| baseline | `568fe0c3571f698644ccf4756604c75bc1aa5b9684e35ef5afa098392528b719` |
+| dispatcher | `d01a4e311d06aeda8667ee68dd188256bdfcd5ea1f45e1b5fd8920287fdecf3d` |
+| workflow | `4324a33fb5b4ebb1669c2b98bd104409bbba5d60a994f76cb48df0f2bd7c3d06` |
+| node_tests | `bc84e040717474ab5bae6b89cd92e80ffcb91f33d263a300992059cd475e4af6` |
+| python_tests | `0fc42930008b1e0c56442ef009fb3931ac6eca79c77314bf782b9b8affede7e0` |

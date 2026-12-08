@@ -1,0 +1,66 @@
+{
+  "stage": "mechanical-native-controls-059",
+  "title": "Analytic Common controls",
+  "status": "Execution failed · disjoint operand state",
+  "native_run": 47772457331,
+  "native_source_parent": "33dfa98ec3b55f38603d3b8cf127efaec73ac157",
+  "native_request_marker": "24059d20737381e0e4661c0008c2c51d90b8e638",
+  "eligible_final_verdict": false,
+  "units": "Volume tolerance 1e-9 mm³. Pair threshold 1e-6 mm³.",
+  "observation_boundary": "An empty result failed the operand-state check. Analytic controls establish no STEP or assembly fit.",
+  "rows": [
+    {
+      "unit": "Inspector",
+      "state": "Passed",
+      "finding": "Six box planes and the cylinder seam prerequisites passed."
+    },
+    {
+      "unit": "Disjoint",
+      "state": "Failed",
+      "finding": "Raw Common was empty. Both operand fingerprints changed. Accepted volume is null."
+    },
+    {
+      "unit": "Touching",
+      "state": "Passed",
+      "finding": "0 mm³. Operands stable."
+    },
+    {
+      "unit": "Positive below gate",
+      "state": "Passed",
+      "finding": "5e-7 mm³. Operands stable."
+    },
+    {
+      "unit": "Positive above gate",
+      "state": "Passed",
+      "finding": "2e-6 mm³. Operands stable."
+    }
+  ],
+  "raw_sources": [
+    {
+      "label": "box.json",
+      "href": "../attempt01/box.json",
+      "sha256": "26e44640e635855afe7ba370f8fa80a4c568aec4a6460ffb689436cc39f91ce2"
+    },
+    {
+      "label": "cylinder.json",
+      "href": "../attempt01/cylinder.json",
+      "sha256": "933ff99f3827fb5f4dd2403b75631e8c7375c3713b0d14a04982c478459a9f19"
+    },
+    {
+      "label": "controls.json",
+      "href": "../attempt01/controls.json",
+      "sha256": "6f3aff2443b762444f448940807798dae39b6d975c94e82f38b5f5ef46d91ae2"
+    },
+    {
+      "label": "manifest.json",
+      "href": "../attempt01/manifest.json",
+      "sha256": "6d76fd860f6bec459f0f2eee26a7520c99d5313f01d733579f2f978c0662581e"
+    }
+  ],
+  "exact_case_volumes_mm3": {
+    "disjoint": null,
+    "touching": 0.0,
+    "positive_below_pair_gate": 4.99999999999575e-07,
+    "positive_above_pair_gate": 1.9999999999997797e-06
+  }
+}

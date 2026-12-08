@@ -1,0 +1,81 @@
+{
+  "status": "Implemented for independent code and hosted software review; native measurements unexecuted.",
+  "module": "experiments/mechanical_r2_pcb8_local_trim_native_070.py",
+  "bytes": 28469,
+  "checks": {
+    "observer": "0420b5697670da632d60c77ed5652d41253fe61c2ad8be5a5160570d2b00ba55",
+    "legacy_native": "b551ebe8594d8b37db0812620ced54afb79380782d1592b64749cf4c6ac97dbb",
+    "scope_v3": "274939c4a4f21d539bc1535f836643e99a3146de5bcb83ae156c51eb28deb4fa",
+    "protocol_v3": "6b3d14f08cb35c31948ddadfce1f9c3b04c2cbbf7edca6131d91804209b1cc40",
+    "protocol_md": "a32bca91d3ab97381ac23cb45b4a20ebd95004ee03cb936345392e249c69aef2",
+    "tests": "3aec94413d73ca750930e168b26d1aed5b7fb88e0b52b0c157823c648c2c3396",
+    "interface_md": "80c528434016cbbcd334cea34d79230ad21532b6038d08e937a0e1dc1a884517",
+    "interface_json": "3cdff5cb7ea73b3cd463319b174dfc718dd5a682ee03735950f754c439eb0138",
+    "red_receipt": "9f2f8b462b6098b43ebb2367ea0bb0527ca4629787f47cb58bdca23b588c4643",
+    "P_brep": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af",
+    "P_census_gzip": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
+    "runtime_lock": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b"
+  },
+  "red": {
+    "run": 47920885288,
+    "artifact": 16105199064,
+    "meaning": "Observed import failure for missing main module. All 33 new tests unexecuted at RED."
+  },
+  "inputs": "The only 070 file read directly is protocol-v3.json (fixed SHA). P is provided by authenticated preflight as selected_brep + archived_census after the controls; verify exact P digest, readback BREP, stable signed native state and registered bounds on mass properties before the four requested target dossiers. Only one P deserialize; no O, tray constructor or 069 collector.",
+  "runtime": "Private verified CPython 3.11.15, 58-pin lock with build123d 0.13.0 and cadquery-ocp-novtk 8.0.1.1.0, one thread. Main loads exact legacy069 then observer by verified absolute pathname and source, placing each in sys.modules. Observer verifies legacy __spec__.origin plus its file SHA.",
+  "closure": {
+    "repo_primitives": [
+      "prior.Handle",
+      "prior.TOLERANCED",
+      "prior._children",
+      "prior._error",
+      "prior._identities",
+      "prior._pose",
+      "prior._signed",
+      "prior._walk",
+      "prior._wire",
+      "prior._xyz",
+      "prior.decode",
+      "prior.owns_occurrence",
+      "prior.snapshot"
+    ],
+    "repo_transitive": "Only prior native 069, with its audited stdlib, build123d.persistence and OCP module imports. _wire reconciles signed direct children; snapshot internally uses 069 topology walks, flags, validity, oriented poses, BREP serialization and geometric properties. Historical module defines additional algorithms and imports BRepAlgoAPI and BRepPrimAPI classes; this observer does not call them. No call to prior.census, prior._face, 069 main, body operations or original vehicle geometry.",
+    "observer_python": [
+      "dataclasses",
+      "fractions",
+      "hashlib",
+      "json",
+      "sys",
+      "math",
+      "pathlib",
+      "struct"
+    ],
+    "observer_native": [
+      "OCP.BRep.BRep_Builder/BRep_Tool",
+      "OCP.BRepAdaptor.BRepAdaptor_Curve/BRepAdaptor_Curve2d/BRepAdaptor_Surface",
+      "OCP.BRepBuilderAPI.BRepBuilderAPI_MakeVertex/MakeEdge/MakeWire/MakeFace",
+      "OCP.BRepClass.BRepClass_FaceClassifier",
+      "OCP.BRepTools.BRepTools",
+      "OCP.TopoDS.TopoDS/TopoDS_Compound",
+      "OCP.gp.gp_Ax3/gp_Dir/gp_Pln/gp_Pnt/gp_Pnt2d/gp_Vec"
+    ]
+  },
+  "public_api": [
+    "observe_case(case, authenticated, *, emit)",
+    "snapshot(handle)",
+    "owns_occurrence(owner, handle, path)",
+    "is_same(left, right)",
+    "is_equal(left, right)",
+    "classify(face, packed_uv, *, uv_tol, use_bbox, gap_check_tol)"
+  ],
+  "observations": [
+    "Fresh control vertices use one componentwise rounding from registered rationals. Reuse native endpoint vertices and edge; build +X natural faces, record real cumulative signed source incidences on separate compound, then build −X ordinary faces by one reversal. Verify natural source after ordinary construction; reversed case uses only one additional upper reversal with the complete ordinary base snapshotted before/after. Off-plane uses independent topology in its shifted plane.",
+    "For P, bind all 167 DFS occurrences and exact native IsSame identity groups to owner/pose/path. Limit full face measurement to 5/0 and 6/1. Use 069 signed wire traversal over independent direct children, actual outer wire, measured TShape tolerance, normal from planar D1, installed plane axes and signed vertices. No trim coefficients are computed from sampled endpoints.",
+    "For signed 3D and 2D adaptors retain actual bound and directed interval, underlying type and measured line parameters, native Value at both ends, signed actual association records, native surface.Value at observed UV, and TShape tolerances. 3D requires native curve and metric transform. Face-associated storage indicator remains unknown. Raw pcurve/3D coefficients go to the independent collector for exact U, bounded C and nine per-end comparisons.",
+    "Every classifier call snapshots owner and face before/after, constructs one gp_Pnt2d, retains its actual packed bits before calling the classifier and reads the same object back after State/NoWires/Rejected. Flags must be actual Python booleans from the binding. Call reads actual options from collector; main independently requires 1e−7/false/0.1."
+  ],
+  "receipts": "Synchronous per-case numbered construction/phase/owner/inventory/3D-curve/coedge/face/query receipts; final <case>-observed bundle. Partial failure preserves the observed fields and snapshot/exception evidence. Collector strips live handles and deduplicates exact BREP bytes; raw signed poses and association evidence remain present. Existing time/storage limits and fail-closed policy apply; actual byte count and timing unmeasured.",
+  "checks_performed": "CPython 3.15.2 ast.parse(source, feature_version=(3,11)) only, 28,469 bytes, zero trailing-whitespace lines. Existing 069 archived JSON confirms the expected forward increasing/reversed decreasing endpoint sense on all 18 selected uses. No test, native import/call, build, publish, job or resource reservation.",
+  "unknowns": "Exact pinned dynamic return signatures, including Is3DCurve, Curve().Curve/Curve2d.Curve, Standard_Type.Name, Trsf/ScaleFactor, Edge/Face, constructor identity, native projection and parameterization, preserved signed normal bits, classifier OUT and flags, representations at the fixed UV seam and exact ring closure. The adapter stops if it cannot establish loaded line basis/metric transform. The old E7 3D exact mismatch is for main to report. Controls, E5/E6 classification, physical fit and final verdict are unmeasured.",
+  "next": "Root and independent reviewer audit the native/collector source, using the frozen tests and binding evidence. Complete hosted software GREEN, exact route/source freeze, budget/admission and prelaunch review before any new 070 native run."
+}

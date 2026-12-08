@@ -1,0 +1,15 @@
+# PCB8 topology 069 canonical handle fixture review
+
+**Spec PASS. Quality PASS for this fixture change.**
+
+The synthetic decoder now returns the same canonical CLIP and ORACLE objects used by the corresponding body tickets. The earlier decoder produced separate string objects with equal values. The production rule requires object identity or a literal successful native identity check. The unconfigured mock could provide neither. The two-entry map preserves distinct parents and rejects unrecognized input bytes.
+
+The complete-path test still requires exit zero. Its assertion now includes the terminal manifest for diagnosis. All 30 methods and their substantive assertions are preserved. The hosted failure’s exact terminal cause was unavailable, so the explanation is based on the static code path.
+
+Python 3.11 AST parsing passed. No subject imports, tests or native execution ran.
+
+| Reviewed source | SHA-256 |
+| --- | --- |
+| test | `b3fd6bf15152bb02d97eac4f905219fc427811d05d7c461893e93e1d45a15060` |
+| baseline | `96d1274bce9ed6959e61d0649139b1563757d9adcbfa01b3f918a31ddb301adc` |
+| plan | `d2da30acc0383ecec09b5d6e9438d3f291520d98058a56771127f42744d3128b` |

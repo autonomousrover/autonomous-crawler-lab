@@ -1,0 +1,29 @@
+{
+  "spec": "HOLD",
+  "quality": "HOLD",
+  "blockers": [
+    {
+      "lines": [
+        976,
+        983,
+        985,
+        993
+      ],
+      "issue": "An empty result_refs list commits an operation and allows dependent credit with no retained result.",
+      "fix": "Reject empty RESULT references before writing and enforce the same invariant in recovery frame validation."
+    },
+    {
+      "lines": [
+        1306,
+        1314,
+        1114,
+        1123
+      ],
+      "issue": "Completed terminal can be published with storage_valid false when recovery reports an unresolved extra file.",
+      "fix": "Fail closed before publishing completed unless storage is valid, and reject completed terminal with storage_valid false on readback."
+    }
+  ],
+  "source_sha256": "4dceb26d2b85c08bb0c2b6e2fa255895a86d61028de47b08a66f1933b82bcdcc",
+  "prior_prefix_sha256": "e4b24a8a9813cc6151982889b8245807784af1572db5581b24b11e43611d466d",
+  "executed": false
+}

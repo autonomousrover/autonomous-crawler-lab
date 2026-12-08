@@ -1,0 +1,1333 @@
+{
+  "archive": {
+    "bytes": 235390016,
+    "sha256": "997e2b485cbd33a994a313d3208e835bc3704b32099f9f40e96e4408cf49b0d8"
+  },
+  "case_outcomes": {
+    "commercial-comparator": {
+      "actual_pass": false,
+      "expected_pass": false
+    },
+    "larger-pack-adverse": {
+      "actual_pass": false,
+      "expected_pass": false
+    },
+    "nominal-selected": {
+      "actual_pass": false,
+      "expected_pass": true
+    },
+    "old-box-negative-control": {
+      "actual_pass": false,
+      "expected_pass": false
+    },
+    "service-extraction": {
+      "actual_pass": false,
+      "expected_pass": true
+    },
+    "worst-supplier-print-tolerance": {
+      "actual_pass": false,
+      "expected_pass": false
+    }
+  },
+  "control_observations": {
+    "bore_failures": 155,
+    "commercial_collisions": 1131,
+    "commercial_containment_failures": 2249,
+    "larger_pack_collisions": 24,
+    "larger_pack_mate_mismatch": true,
+    "larger_pack_withdrawal_pass": false,
+    "old_box_collisions": 372,
+    "old_box_containment_failures": 2642,
+    "pocket_failures": 239,
+    "print_face_allowance_mm": 0.5
+  },
+  "declared_hypothesis": "The selected assembly and wired service should pass the original complete criteria. The raw supplier/print allowance, old housing, unchanged commercial housing layout and 4000 mAh adverse pack are expected to fail their declared screens. These are predictions, not outcomes. No validity, collision, containment, clearance, service, retention or STEP criterion is relaxed.",
+  "delivery": {
+    "assembly_glb_meshes": 4617,
+    "custom_parts": 921,
+    "manifest_inputs": 506,
+    "manifest_output_bytes": 496927483,
+    "manifest_outputs": 2910,
+    "material_cuts": 211,
+    "printed_stls": 92,
+    "stocks": 7,
+    "units": 18
+  },
+  "fitted_screen_pass": false,
+  "journal_elapsed_s": {
+    "build/case/service-extraction": 867.8087392059997,
+    "build/helper/routing": 1302.916542686,
+    "build/native_shapes": 1340.0092281799998,
+    "build/nominal/pairs": 1426.7669110940005,
+    "export/step-reimport": 1689.024543595
+  },
+  "local_retention_failures": {
+    "PCB9": [
+      {
+        "candidate_pairs": 6,
+        "failures": [
+          {
+            "moving": "wing/J1303-power-wing",
+            "obstacle": "USB-service-plug",
+            "offset_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "outside_mm3": 94.52167492252356
+          }
+        ],
+        "fastener_releases": [
+          {
+            "axis_mm": [
+              184.5,
+              141.0
+            ],
+            "axis_sign": 1,
+            "driver": {
+              "name": "complete driver approach",
+              "obstacles": [],
+              "pass": true,
+              "region": {
+                "kind": "cylinder",
+                "size": [
+                  4,
+                  4,
+                  30.460000000000008
+                ],
+                "xyz": [
+                  182.5,
+                  139.0,
+                  152.5300001
+                ]
+              }
+            },
+            "exterior_plane_z_mm": 182.9900001,
+            "name": "wing/J1303-board-lock-0-screw release",
+            "pass": true,
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "screw": "wing/J1303-board-lock-0-screw",
+            "withdrawal": {
+              "axis": "z",
+              "clip_pad_mm": 0.01,
+              "clipped_fixed_count": 0,
+              "max_step_mm": 0.5,
+              "obstacles": [],
+              "pass": true,
+              "samples": 80,
+              "travel_mm": 43.460000199999996
+            }
+          },
+          {
+            "axis_mm": [
+              207.5,
+              141.0
+            ],
+            "axis_sign": 1,
+            "driver": {
+              "name": "complete driver approach",
+              "obstacles": [],
+              "pass": true,
+              "region": {
+                "kind": "cylinder",
+                "size": [
+                  4,
+                  4,
+                  30.460000000000008
+                ],
+                "xyz": [
+                  205.5,
+                  139.0,
+                  152.5300001
+                ]
+              }
+            },
+            "exterior_plane_z_mm": 182.9900001,
+            "name": "wing/J1303-board-lock-1-screw release",
+            "pass": true,
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "screw": "wing/J1303-board-lock-1-screw",
+            "withdrawal": {
+              "axis": "z",
+              "clip_pad_mm": 0.01,
+              "clipped_fixed_count": 0,
+              "max_step_mm": 0.5,
+              "obstacles": [],
+              "pass": true,
+              "samples": 80,
+              "travel_mm": 43.460000199999996
+            }
+          }
+        ],
+        "missing": [],
+        "moving": [
+          "J1303",
+          "wing/J1303-power-wing",
+          "wing/J1303-power-tail-0",
+          "wing/J1303-power-tail-1",
+          "wing/J1303-0-pin",
+          "wing/J1303-1-pin"
+        ],
+        "name": "unplug Pi power",
+        "pass": false,
+        "pose_count": 49,
+        "prerequisites_failed": [],
+        "removed": [
+          "wing/J1303-board-lock-0-screw",
+          "wing/J1303-board-lock-1-screw"
+        ],
+        "step_mm": 0.5,
+        "travel_mm": [
+          0,
+          -24,
+          0
+        ]
+      },
+      {
+        "candidate_pairs": 41,
+        "failures": [],
+        "fastener_releases": [
+          {
+            "axis_mm": [
+              137.0,
+              180.5
+            ],
+            "axis_sign": 1,
+            "driver": {
+              "name": "complete driver approach",
+              "obstacles": [],
+              "pass": true,
+              "region": {
+                "kind": "cylinder",
+                "size": [
+                  4,
+                  4,
+                  14.0
+                ],
+                "xyz": [
+                  135.0,
+                  178.5,
+                  168.9900001
+                ]
+              }
+            },
+            "exterior_plane_z_mm": 182.9900001,
+            "name": "fanout0-screw release",
+            "pass": true,
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "screw": "fanout0-screw",
+            "withdrawal": {
+              "axis": "z",
+              "clip_pad_mm": 0.01,
+              "clipped_fixed_count": 0,
+              "max_step_mm": 0.5,
+              "obstacles": [],
+              "pass": true,
+              "samples": 81,
+              "travel_mm": 26.500000199999988
+            }
+          },
+          {
+            "axis_mm": [
+              212.0,
+              180.5
+            ],
+            "axis_sign": 1,
+            "driver": {
+              "name": "complete driver approach",
+              "obstacles": [],
+              "pass": true,
+              "region": {
+                "kind": "cylinder",
+                "size": [
+                  4,
+                  4,
+                  14.0
+                ],
+                "xyz": [
+                  210.0,
+                  178.5,
+                  168.9900001
+                ]
+              }
+            },
+            "exterior_plane_z_mm": 182.9900001,
+            "name": "fanout1-screw release",
+            "pass": true,
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "screw": "fanout1-screw",
+            "withdrawal": {
+              "axis": "z",
+              "clip_pad_mm": 0.01,
+              "clipped_fixed_count": 0,
+              "max_step_mm": 0.5,
+              "obstacles": [],
+              "pass": true,
+              "samples": 81,
+              "travel_mm": 26.500000199999988
+            }
+          }
+        ],
+        "missing": [],
+        "moving": [
+          "tail-shroud"
+        ],
+        "name": "remove tail guard",
+        "pass": false,
+        "pose_count": 45,
+        "prerequisites_failed": [
+          "unplug Pi power"
+        ],
+        "removed": [
+          "J1303",
+          "fanout0-screw",
+          "fanout1-screw",
+          "wing/J1303-0-pin",
+          "wing/J1303-1-pin",
+          "wing/J1303-board-lock-0-screw",
+          "wing/J1303-board-lock-1-screw",
+          "wing/J1303-power-tail-0",
+          "wing/J1303-power-tail-1",
+          "wing/J1303-power-wing"
+        ],
+        "step_mm": 0.5,
+        "travel_mm": [
+          0,
+          0,
+          22
+        ]
+      },
+      {
+        "candidate_pairs": 83,
+        "failures": [],
+        "fastener_releases": [],
+        "missing": [],
+        "moving": [
+          "J1301",
+          "PCB9",
+          "J1301-tail1",
+          "J1301-tail2",
+          "J1301-tail3",
+          "J1301-tail4",
+          "J1301-tail5",
+          "J1301-tail6",
+          "J1301-tail7",
+          "J1301-tail8",
+          "J1301-tail9",
+          "J1301-tail10",
+          "J1301-tail11",
+          "J1301-tail12",
+          "J1301-tail13",
+          "J1301-tail14",
+          "J1301-tail15",
+          "J1301-tail16",
+          "J1301-tail17",
+          "J1301-tail18",
+          "J1301-tail19",
+          "J1301-tail20",
+          "J1301-tail21",
+          "J1301-tail22",
+          "J1301-tail23",
+          "J1301-tail24",
+          "J1301-tail25",
+          "J1301-tail26",
+          "J1301-tail27",
+          "J1301-tail28",
+          "J1301-tail29",
+          "J1301-tail30",
+          "J1301-tail31",
+          "J1301-tail32",
+          "J1301-tail33",
+          "J1301-tail34",
+          "J1301-tail35",
+          "J1301-tail36",
+          "J1301-tail37",
+          "J1301-tail38",
+          "J1301-tail39",
+          "J1301-tail40",
+          "PCB9-solder-1",
+          "PCB9-solder-2",
+          "PCB9-solder-3",
+          "PCB9-solder-4",
+          "PCB9-solder-5",
+          "PCB9-solder-6",
+          "dock/PCB9-1-pin",
+          "dock/PCB9-2-pin",
+          "dock/PCB9-3-pin",
+          "dock/PCB9-4-pin",
+          "dock/PCB9-5-pin",
+          "dock/PCB9-6-pin"
+        ],
+        "name": "lift Pi fanout",
+        "pass": false,
+        "pose_count": 41,
+        "prerequisites_failed": [
+          "remove tail guard"
+        ],
+        "removed": [
+          "J1303",
+          "fanout0-screw",
+          "fanout1-screw",
+          "tail-shroud",
+          "wing/J1303-0-pin",
+          "wing/J1303-1-pin",
+          "wing/J1303-board-lock-0-screw",
+          "wing/J1303-board-lock-1-screw",
+          "wing/J1303-power-tail-0",
+          "wing/J1303-power-tail-1",
+          "wing/J1303-power-wing"
+        ],
+        "step_mm": 0.5,
+        "travel_mm": [
+          0,
+          0,
+          20
+        ]
+      },
+      {
+        "candidate_pairs": 2,
+        "failures": [],
+        "fastener_releases": [],
+        "missing": [],
+        "moving": [
+          "USB-service-plug"
+        ],
+        "name": "withdraw service plug",
+        "pass": false,
+        "pose_count": 45,
+        "prerequisites_failed": [
+          "lift Pi fanout"
+        ],
+        "removed": [
+          "J1301",
+          "J1301-tail1",
+          "J1301-tail10",
+          "J1301-tail11",
+          "J1301-tail12",
+          "J1301-tail13",
+          "J1301-tail14",
+          "J1301-tail15",
+          "J1301-tail16",
+          "J1301-tail17",
+          "J1301-tail18",
+          "J1301-tail19",
+          "J1301-tail2",
+          "J1301-tail20",
+          "J1301-tail21",
+          "J1301-tail22",
+          "J1301-tail23",
+          "J1301-tail24",
+          "J1301-tail25",
+          "J1301-tail26",
+          "J1301-tail27",
+          "J1301-tail28",
+          "J1301-tail29",
+          "J1301-tail3",
+          "J1301-tail30",
+          "J1301-tail31",
+          "J1301-tail32",
+          "J1301-tail33",
+          "J1301-tail34",
+          "J1301-tail35",
+          "J1301-tail36",
+          "J1301-tail37",
+          "J1301-tail38",
+          "J1301-tail39",
+          "J1301-tail4",
+          "J1301-tail40",
+          "J1301-tail5",
+          "J1301-tail6",
+          "J1301-tail7",
+          "J1301-tail8",
+          "J1301-tail9",
+          "J1303",
+          "PCB9",
+          "PCB9-solder-1",
+          "PCB9-solder-2",
+          "PCB9-solder-3",
+          "PCB9-solder-4",
+          "PCB9-solder-5",
+          "PCB9-solder-6",
+          "dock/PCB9-1-pin",
+          "dock/PCB9-2-pin",
+          "dock/PCB9-3-pin",
+          "dock/PCB9-4-pin",
+          "dock/PCB9-5-pin",
+          "dock/PCB9-6-pin",
+          "fanout0-screw",
+          "fanout1-screw",
+          "tail-shroud",
+          "wing/J1303-0-pin",
+          "wing/J1303-1-pin",
+          "wing/J1303-board-lock-0-screw",
+          "wing/J1303-board-lock-1-screw",
+          "wing/J1303-power-tail-0",
+          "wing/J1303-power-tail-1",
+          "wing/J1303-power-wing"
+        ],
+        "step_mm": 0.5,
+        "travel_mm": [
+          0,
+          -22,
+          0
+        ]
+      }
+    ]
+  },
+  "materials": {
+    "blank_mm": [
+      29.0,
+      9.0,
+      1.6
+    ],
+    "failure": {
+      "errors": [
+        "installed envelope differs"
+      ],
+      "part": "wing/GNSS-socket-strip"
+    },
+    "finished_aabb_mm": [
+      29.0,
+      7.75,
+      1.6
+    ],
+    "part": "wing/GNSS-socket-strip"
+  },
+  "pairs": {
+    "errors_in_both": 72,
+    "nominal": {
+      "candidates": 36766,
+      "collisions": [
+        {
+          "gross_mm3": 0.011918107087989722,
+          "outside_mm3": 0.011918107087989722,
+          "pair": [
+            [
+              "PCB8/PCB8-tray",
+              0
+            ],
+            [
+              "dock/PCB8-post0-screw",
+              0
+            ]
+          ]
+        },
+        {
+          "gross_mm3": 0.22608219617231895,
+          "outside_mm3": 0.22600683544026162,
+          "pair": [
+            [
+              "exterior/pv-plug-fork",
+              0
+            ],
+            [
+              "exterior/fork-1-screw",
+              0
+            ]
+          ]
+        },
+        {
+          "gross_mm3": 6.648890000000097,
+          "outside_mm3": 6.648890000000097,
+          "pair": [
+            [
+              "frame/deck-0",
+              0
+            ],
+            [
+              "PCB10/PCB10-tray",
+              0
+            ]
+          ]
+        }
+      ],
+      "interfaces": {
+        "own_jacket": 139,
+        "own_printed_parent": 106
+      },
+      "invalid_common": 245
+    },
+    "post_step": {
+      "candidates": 36762,
+      "collisions": [
+        {
+          "gross_mm3": 0.011918107087990047,
+          "outside_mm3": 0.011918107087990047,
+          "pair": [
+            [
+              "PCB8/PCB8-tray",
+              0
+            ],
+            [
+              "dock/PCB8-post0-screw",
+              0
+            ]
+          ]
+        },
+        {
+          "gross_mm3": 0.22608219617231895,
+          "outside_mm3": 0.22600683544026162,
+          "pair": [
+            [
+              "exterior/pv-plug-fork",
+              0
+            ],
+            [
+              "exterior/fork-1-screw",
+              0
+            ]
+          ]
+        },
+        {
+          "gross_mm3": 6.64889000000016,
+          "outside_mm3": 6.64889000000016,
+          "pair": [
+            [
+              "frame/deck-0",
+              0
+            ],
+            [
+              "PCB10/PCB10-tray",
+              0
+            ]
+          ]
+        }
+      ],
+      "interfaces": {
+        "own_jacket": 109,
+        "own_printed_parent": 50
+      },
+      "invalid_common": 159
+    }
+  },
+  "physical_acceptance": false,
+  "producer_commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+  "raw_consumer_commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+  "raw_sources": {
+    "experiments/mechanical_r2_material_plan.py": {
+      "bytes": 7251,
+      "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+      "sha256": "7d21b289c5eeaa061d98b56016b296423ecb14b91f531a39df1c5c473a6f32d0"
+    },
+    "experiments/mechanical_r2_routing_support.py": {
+      "bytes": 77290,
+      "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+      "sha256": "e642405e831508ee67bc2ad961d85daad109e03d9387236c4644de0eb7c6ce6c"
+    },
+    "experiments/mechanical_r2_system_cad.py": {
+      "bytes": 48316,
+      "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+      "sha256": "449753f98e930d96d2990e71280525e4e12278bdc9d803402c8fbfca9781df83"
+    },
+    "research/evidence/mechanical-checkpointed-system-056/artifact-acquisition.json": {
+      "bytes": 1969056,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "49afb423a9119733de4992209eaedc9f606dd500ff1f9c5e7f6c4eba8890806c"
+    },
+    "research/evidence/mechanical-checkpointed-system-056/producer-environment/056-run-01-checkpoints/journal-00000001.jsonl": {
+      "bytes": 4194296,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "8fe19736d3d218a4722bbca122df15c552c5d48fc6a29245f8643c50150c4be0"
+    },
+    "research/evidence/mechanical-checkpointed-system-056/producer-environment/056-run-01-checkpoints/journal-00000002.jsonl": {
+      "bytes": 4194192,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "e3fc8c11065cd2dd39ebf79a96e2837aa5de675713825b138c39f47399461fb5"
+    },
+    "research/evidence/mechanical-checkpointed-system-056/producer-environment/056-run-01-checkpoints/journal-00000003.jsonl": {
+      "bytes": 4194226,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "c52921960a5e5f8cd31b85c2a9a0584afe175db2d1c016ecd3c3bdf3387d8b89"
+    },
+    "research/evidence/mechanical-checkpointed-system-056/producer-environment/056-run-01-checkpoints/journal-00000004.jsonl": {
+      "bytes": 4194257,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "756afb961a384f428358e1531c1288e8eba7d8ef4f7d48fd24d915b0ee947f27"
+    },
+    "research/evidence/mechanical-checkpointed-system-056/producer-environment/056-run-01-checkpoints/journal-00000005.jsonl": {
+      "bytes": 4194175,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "e9d14123706531158a26f020800c24dc31d828e4881c6f038372e190f539dd26"
+    },
+    "research/evidence/mechanical-checkpointed-system-056/producer-environment/056-run-01-checkpoints/journal-00000006.jsonl": {
+      "bytes": 4194303,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "b1e6dc7f7ef0bc7aded8f7f49b6e4a147aaf2adaefdd6baa886382a6d18faa34"
+    },
+    "research/evidence/mechanical-checkpointed-system-056/producer-environment/056-run-01-checkpoints/journal-00000007.jsonl": {
+      "bytes": 1821472,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "d7f17935a53ed7df3f8f40f5be3ec2a64a926dc7fb0cdcef0f69a99cf79df04f"
+    },
+    "research/notebooks/mechanical-checkpointed-system-056.md": {
+      "bytes": 9345,
+      "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+      "sha256": "cad9e8f7419a9a02b0b78cffaac30dd036b34bdff52ecda9f22e30b65764ef93"
+    },
+    "results/mechanical-r2/056-run-01/assembly.glb": {
+      "bytes": 94990028,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "195d4a4aa40e8ef1eab9ae2af5f8382c6bcee45f532b48821df68e7603f6c1fa"
+    },
+    "results/mechanical-r2/056-run-01/assembly.step.gz": {
+      "bytes": 36406401,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "934c477b6d8e389f20c53a34e833232520a261c5cc9b72c8fcc90369a52d3599"
+    },
+    "results/mechanical-r2/056-run-01/cases/commercial-comparator.json": {
+      "bytes": 552413,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "5342eeb0c5ad44ceab3799944fb9b3debd5fdcf40bb23e71a9d58ff4b64b0929"
+    },
+    "results/mechanical-r2/056-run-01/cases/larger-pack-adverse.json": {
+      "bytes": 8605,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "9b331d26b04899604c8ca33eb2e7423f7519a26f8384b37c49ff6ee3352bc03d"
+    },
+    "results/mechanical-r2/056-run-01/cases/nominal-selected.json": {
+      "bytes": 9103498,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "c9ba2e5c2bf99d5c521ea6fac005f81ecd91c8cc2c27996963c9a39079e56a0d"
+    },
+    "results/mechanical-r2/056-run-01/cases/old-box-negative-control.json": {
+      "bytes": 524807,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "638648b80caf75d521d0250953ed92a99da567beef7fd825179d25586066aad8"
+    },
+    "results/mechanical-r2/056-run-01/cases/service-extraction.json": {
+      "bytes": 169311,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "fe67a82c6b5064006773e6d2fb6c810f905ed6bdf7d32cda39643a2b4e786ebe"
+    },
+    "results/mechanical-r2/056-run-01/cases/worst-supplier-print-tolerance.json": {
+      "bytes": 97249,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "1ffd321183561f02b7fa81a4f67cf8353ce54a84d276b30e5c18225f91c6479e"
+    },
+    "results/mechanical-r2/056-run-01/cut-schedule.json": {
+      "bytes": 4327122,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "f973a66960d7dc161f2e4f7ff16dea41ea28cba7afb7395764148e928acc23e3"
+    },
+    "results/mechanical-r2/056-run-01/design.json": {
+      "bytes": 8048838,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "9fa98b2ddb1a23d902db9586552d776d8ca4072fb6f6261acdc574f2203a4d31"
+    },
+    "results/mechanical-r2/056-run-01/manifest.json": {
+      "bytes": 586425,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "7935f46f80df4a63c5332cd1394efb66ec0131f3b34367f86c5388f9b1f04542"
+    },
+    "results/mechanical-r2/056-run-01/report.json": {
+      "bytes": 4569,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "bfc8f58d278e0bfda86ef27626a49c577fa5e3249b2b1c67d19f499356308300"
+    },
+    "results/mechanical-r2/056-run-01/unit-schedule.json": {
+      "bytes": 66633,
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "sha256": "00b077c3738cf118e839654295b06e8e37b5e05b56ac8839f9d4eee016621097"
+    }
+  },
+  "run": "056-run-01",
+  "selected_static_pass": false,
+  "source_repository": "https://github.com/pwdel/autonomous-crawler-lab",
+  "status": "executed",
+  "step": {
+    "imported_solids": 4617,
+    "matched": 4616,
+    "original_solids": 4617,
+    "pass": false,
+    "unmatched_import": [
+      {
+        "bounds_mm": [
+          [
+            86.95181057683833,
+            44.916095103039325,
+            215.8965773406597
+          ],
+          [
+            116.95761549368167,
+            74.92190001988267,
+            220.90987924844876
+          ]
+        ],
+        "central_inertia_mm5": [
+          [
+            135379.92928423453,
+            -0.2898405552452516,
+            -70.59051995431673
+          ],
+          [
+            -0.2898405552452516,
+            141705.25123425547,
+            -0.06955498183379727
+          ],
+          [
+            -70.59051995431673,
+            -0.06955498183379727,
+            269772.4232309405
+          ]
+        ],
+        "com_mm": [
+          102.45975179636336,
+          59.91897381561888,
+          218.54167489769372
+        ],
+        "valid": true,
+        "volume_mm3": 1979.6917603180102
+      }
+    ],
+    "unmatched_original": [
+      [
+        "exterior/panel",
+        26
+      ]
+    ],
+    "valid_import": true
+  },
+  "thresholds": {
+    "cassette_clearance_mm": 2,
+    "guide_and_jacket_mm3": 1e-07,
+    "material_envelope_mm": 0.002,
+    "pair_outside_mm3": 1e-06
+  },
+  "wheels": {
+    "collisions": [
+      {
+        "mm3": 0.18677535541699833,
+        "pair": [
+          "exterior/wheel-10",
+          "exterior/chassis"
+        ],
+        "steer_deg": -30,
+        "stroke_mm": 0,
+        "wheel": "exterior/wheel-10"
+      },
+      {
+        "mm3": 2.5295939774778446,
+        "pair": [
+          "exterior/wheel-10",
+          "exterior/chassis"
+        ],
+        "steer_deg": -30,
+        "stroke_mm": 3,
+        "wheel": "exterior/wheel-10"
+      },
+      {
+        "mm3": 7.627659599125508,
+        "pair": [
+          "exterior/wheel-10",
+          "exterior/chassis"
+        ],
+        "steer_deg": -30,
+        "stroke_mm": 6,
+        "wheel": "exterior/wheel-10"
+      },
+      {
+        "mm3": 13.584621522503948,
+        "pair": [
+          "exterior/wheel-10",
+          "exterior/chassis"
+        ],
+        "steer_deg": -30,
+        "stroke_mm": 9,
+        "wheel": "exterior/wheel-10"
+      },
+      {
+        "mm3": 17.89112910894077,
+        "pair": [
+          "exterior/wheel-10",
+          "exterior/chassis"
+        ],
+        "steer_deg": -30,
+        "stroke_mm": 12,
+        "wheel": "exterior/wheel-10"
+      },
+      {
+        "mm3": 0.186775355417062,
+        "pair": [
+          "exterior/wheel-11",
+          "exterior/chassis"
+        ],
+        "steer_deg": 30,
+        "stroke_mm": 0,
+        "wheel": "exterior/wheel-11"
+      },
+      {
+        "mm3": 2.529593977478257,
+        "pair": [
+          "exterior/wheel-11",
+          "exterior/chassis"
+        ],
+        "steer_deg": 30,
+        "stroke_mm": 3,
+        "wheel": "exterior/wheel-11"
+      },
+      {
+        "mm3": 7.627659599123818,
+        "pair": [
+          "exterior/wheel-11",
+          "exterior/chassis"
+        ],
+        "steer_deg": 30,
+        "stroke_mm": 6,
+        "wheel": "exterior/wheel-11"
+      },
+      {
+        "mm3": 13.584621522504266,
+        "pair": [
+          "exterior/wheel-11",
+          "exterior/chassis"
+        ],
+        "steer_deg": 30,
+        "stroke_mm": 9,
+        "wheel": "exterior/wheel-11"
+      },
+      {
+        "mm3": 17.891129108952377,
+        "pair": [
+          "exterior/wheel-11",
+          "exterior/chassis"
+        ],
+        "steer_deg": 30,
+        "stroke_mm": 12,
+        "wheel": "exterior/wheel-11"
+      }
+    ],
+    "poses": 252,
+    "scope": "Proxy front steering about upright axis, sampled every 5 degrees and 3 mm stroke. Envelope needs wheel-well cutbacks in donor. Actual linkage geometry, clearance and travel unknown."
+  },
+  "wired_service": {
+    "checks": 51,
+    "failures": [
+      {
+        "connection_errors": [],
+        "final_offset_mm": [
+          0,
+          0,
+          120.85000025
+        ],
+        "from_side": "roof",
+        "max_step_mm": 0.5,
+        "moving": [
+          "PCB8/C301",
+          "PCB8/C301lead-1",
+          "PCB8/C301lead1",
+          "PCB8/C302",
+          "PCB8/C302lead-1",
+          "PCB8/C302lead1",
+          "PCB8/C303",
+          "PCB8/C303lead-1",
+          "PCB8/C303lead1",
+          "PCB8/C304",
+          "PCB8/C304lead-1",
+          "PCB8/C304lead1",
+          "PCB8/C305",
+          "PCB8/C305lead-1",
+          "PCB8/C305lead1",
+          "PCB8/C306",
+          "PCB8/C306lead-1",
+          "PCB8/C306lead1",
+          "PCB8/C307",
+          "PCB8/C307lead-1",
+          "PCB8/C307lead1",
+          "PCB8/C308",
+          "PCB8/C308lead-1",
+          "PCB8/C308lead1",
+          "PCB8/MECH9",
+          "PCB8/PCB8",
+          "PCB8/PCB8-solder-10",
+          "PCB8/PCB8-solder-11",
+          "PCB8/PCB8-solder-3",
+          "PCB8/PCB8-solder-4",
+          "PCB8/PCB8-solder-5",
+          "PCB8/PCB8-solder-6",
+          "PCB8/PCB8-solder-7",
+          "PCB8/PCB8-solder-8",
+          "PCB8/PCB8-solder-9",
+          "PCB8/PCB8-tray",
+          "PCB8/PCB8-tray0-nut",
+          "PCB8/PCB8-tray0-screw",
+          "PCB8/PCB8-tray1-nut",
+          "PCB8/PCB8-tray1-screw",
+          "PCB8/PCB8-tray2-nut",
+          "PCB8/PCB8-tray2-screw",
+          "PCB8/PCB8-tray3-nut",
+          "PCB8/PCB8-tray3-screw",
+          "PCB8/R310",
+          "PCB8/R311",
+          "PCB8/R312",
+          "PCB8/R501",
+          "PCB8/R503",
+          "PCB8/R506",
+          "PCB8/TH301",
+          "PCB8/TH301-backing",
+          "PCB8/TH301-cap",
+          "PCB8/TH301-joint0",
+          "PCB8/TH301-joint1",
+          "PCB8/TH301-lead0",
+          "PCB8/TH301-lead1",
+          "PCB8/TH301-pod",
+          "PCB8/TH301-pod-lock-nut",
+          "PCB8/TH301-pod-lock-screw",
+          "PCB8/TH301-stem0",
+          "PCB8/TH301-stem1",
+          "PCB8/TH301-tail0",
+          "PCB8/TH301-tail1",
+          "PCB8/bank-cap00-nut",
+          "PCB8/bank-cap00-screw",
+          "PCB8/bank-cap01-nut",
+          "PCB8/bank-cap01-screw",
+          "PCB8/bank-cap10-nut",
+          "PCB8/bank-cap10-screw",
+          "PCB8/bank-cap11-nut",
+          "PCB8/bank-cap11-screw",
+          "PCB8/bus-shield",
+          "PCB8/bus0",
+          "PCB8/bus1",
+          "PCB8/bus2",
+          "PCB8/cell-bed",
+          "PCB8/cell-sleeve0",
+          "PCB8/cell-sleeve1",
+          "PCB8/cell-sleeve2",
+          "PCB8/cell-sleeve3",
+          "PCB8/cell-sleeve4",
+          "PCB8/cell-sleeve5",
+          "PCB8/cell-sleeve6",
+          "PCB8/cell-sleeve7",
+          "PCB8/upper-collar",
+          "dock/PCB8-10-pin",
+          "dock/PCB8-11-pin",
+          "dock/PCB8-3-pin",
+          "dock/PCB8-4-pin",
+          "dock/PCB8-5-pin",
+          "dock/PCB8-6-pin",
+          "dock/PCB8-7-pin",
+          "dock/PCB8-8-pin",
+          "dock/PCB8-9-pin",
+          "wing/TH301-0-pin",
+          "wing/TH301-1-pin",
+          "wing/TH301-pin-insert"
+        ],
+        "name": "PCB8 wired removal",
+        "obstacles": [
+          {
+            "outside_mm3": 0.011918107087989722,
+            "pair": [
+              "PCB8/PCB8-tray",
+              "dock/PCB8-post0-screw"
+            ],
+            "stage": 1,
+            "travel_mm": 0.0
+          }
+        ],
+        "pass": false,
+        "removed": [
+          "frame/PCB8-0-screw",
+          "frame/PCB8-1-screw"
+        ],
+        "samples": 754,
+        "stages": [
+          {
+            "axis": "z",
+            "clip_pad_mm": 0.01,
+            "clipped_fixed_count": 1,
+            "delta_mm": [
+              0,
+              0,
+              120.85000025
+            ],
+            "max_step_mm": 0.5,
+            "obstacles": [
+              {
+                "outside_mm3": 0.011918107087989722,
+                "pair": [
+                  "PCB8/PCB8-tray",
+                  "dock/PCB8-post0-screw"
+                ],
+                "travel_mm": 0.0
+              }
+            ],
+            "pass": false,
+            "samples": 754,
+            "start_offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "travel_mm": 120.85000025
+          }
+        ],
+        "stations": [
+          "PCB8"
+        ],
+        "tools": [
+          {
+            "axis_mm": [
+              10.0,
+              165.25
+            ],
+            "axis_sign": 1,
+            "driver": {
+              "name": "complete driver approach",
+              "obstacles": [],
+              "pass": true,
+              "region": {
+                "kind": "cylinder",
+                "size": [
+                  4,
+                  4,
+                  114.85
+                ],
+                "xyz": [
+                  8.0,
+                  163.25,
+                  144.0000001
+                ]
+              }
+            },
+            "exterior_plane_z_mm": 258.8500001,
+            "name": "frame/PCB8-0-screw release",
+            "pass": true,
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "screw": "frame/PCB8-0-screw",
+            "withdrawal": {
+              "axis": "z",
+              "clip_pad_mm": 0.01,
+              "clipped_fixed_count": 2,
+              "max_step_mm": 0.5,
+              "obstacles": [],
+              "pass": true,
+              "samples": 271,
+              "travel_mm": 127.85000019999998
+            }
+          },
+          {
+            "axis_mm": [
+              116.0,
+              165.25
+            ],
+            "axis_sign": 1,
+            "driver": {
+              "name": "complete driver approach",
+              "obstacles": [],
+              "pass": true,
+              "region": {
+                "kind": "cylinder",
+                "size": [
+                  4,
+                  4,
+                  114.85
+                ],
+                "xyz": [
+                  114.0,
+                  163.25,
+                  144.0000001
+                ]
+              }
+            },
+            "exterior_plane_z_mm": 258.8500001,
+            "name": "frame/PCB8-1-screw release",
+            "pass": true,
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "screw": "frame/PCB8-1-screw",
+            "withdrawal": {
+              "axis": "z",
+              "clip_pad_mm": 0.01,
+              "clipped_fixed_count": 2,
+              "max_step_mm": 0.5,
+              "obstacles": [],
+              "pass": true,
+              "samples": 271,
+              "travel_mm": 127.85000019999998
+            }
+          }
+        ],
+        "travel_mm": 120.85000025
+      },
+      {
+        "connection_errors": [],
+        "final_offset_mm": [
+          0,
+          0,
+          -80
+        ],
+        "from_side": "underside",
+        "max_step_mm": 0.5,
+        "moving": [
+          "PCB10/J1116",
+          "PCB10/J1116-pin-1",
+          "PCB10/J1116-pin-2",
+          "PCB10/J1116-pin-3",
+          "PCB10/PCB10",
+          "PCB10/PCB10-solder-1",
+          "PCB10/PCB10-solder-2",
+          "PCB10/PCB10-tray",
+          "PCB10/PCB10-tray0-nut",
+          "PCB10/PCB10-tray0-screw",
+          "PCB10/PCB10-tray1-nut",
+          "PCB10/PCB10-tray1-screw",
+          "PCB10/PCB10-tray2-nut",
+          "PCB10/PCB10-tray2-screw",
+          "PCB10/PCB10-tray3-nut",
+          "PCB10/PCB10-tray3-screw",
+          "dock/PCB10-1-pin",
+          "dock/PCB10-2-pin",
+          "wing/servo-0-pin",
+          "wing/servo-1-pin",
+          "wing/servo-2-pin"
+        ],
+        "name": "PCB10 wired removal",
+        "obstacles": [
+          {
+            "outside_mm3": 6.648890000000096,
+            "pair": [
+              "PCB10/PCB10-tray",
+              "frame/deck-0"
+            ],
+            "stage": 1,
+            "travel_mm": 0.0
+          }
+        ],
+        "pass": false,
+        "removed": [
+          "frame/PCB10-0-screw",
+          "frame/PCB10-1-screw"
+        ],
+        "samples": 150,
+        "stages": [
+          {
+            "axis": "z",
+            "clip_pad_mm": 0.01,
+            "clipped_fixed_count": 1,
+            "delta_mm": [
+              0,
+              0,
+              -80
+            ],
+            "max_step_mm": 0.5,
+            "obstacles": [
+              {
+                "outside_mm3": 6.648890000000096,
+                "pair": [
+                  "PCB10/PCB10-tray",
+                  "frame/deck-0"
+                ],
+                "travel_mm": 0.0
+              }
+            ],
+            "pass": false,
+            "samples": 150,
+            "start_offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "travel_mm": -80
+          }
+        ],
+        "stations": [
+          "PCB10"
+        ],
+        "tools": [
+          {
+            "axis_mm": [
+              232.0,
+              113.0
+            ],
+            "axis_sign": -1,
+            "driver": {
+              "name": "complete driver approach",
+              "obstacles": [],
+              "pass": true,
+              "region": {
+                "kind": "cylinder",
+                "size": [
+                  4,
+                  4,
+                  60.0
+                ],
+                "xyz": [
+                  230.0,
+                  111.0,
+                  -3.0000001000000003
+                ]
+              }
+            },
+            "exterior_plane_z_mm": -3.0000001000000003,
+            "name": "frame/PCB10-0-screw release",
+            "pass": true,
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "screw": "frame/PCB10-0-screw",
+            "withdrawal": {
+              "axis": "z",
+              "clip_pad_mm": 0.01,
+              "clipped_fixed_count": 2,
+              "max_step_mm": 0.5,
+              "obstacles": [],
+              "pass": true,
+              "samples": 188,
+              "travel_mm": -73.00000019999999
+            }
+          },
+          {
+            "axis_mm": [
+              274.0,
+              113.0
+            ],
+            "axis_sign": -1,
+            "driver": {
+              "name": "complete driver approach",
+              "obstacles": [],
+              "pass": true,
+              "region": {
+                "kind": "cylinder",
+                "size": [
+                  4,
+                  4,
+                  60.0
+                ],
+                "xyz": [
+                  272.0,
+                  111.0,
+                  -3.0000001000000003
+                ]
+              }
+            },
+            "exterior_plane_z_mm": -3.0000001000000003,
+            "name": "frame/PCB10-1-screw release",
+            "pass": true,
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "screw": "frame/PCB10-1-screw",
+            "withdrawal": {
+              "axis": "z",
+              "clip_pad_mm": 0.01,
+              "clipped_fixed_count": 2,
+              "max_step_mm": 0.5,
+              "obstacles": [],
+              "pass": true,
+              "samples": 188,
+              "travel_mm": -73.00000019999999
+            }
+          }
+        ],
+        "travel_mm": -80
+      }
+    ],
+    "local_with_neighbors": 156,
+    "local_with_neighbors_failures": 63
+  },
+  "wired_service_pass": false,
+  "witnesses": {
+    "baseline_references": 520,
+    "cassette_clearance_checks": 41,
+    "guide_features": 465,
+    "harness_cuts": 159,
+    "harness_endpoints": 318,
+    "native_labels": 3402,
+    "retention_scope": "Conditional static 1g model. No physical retention or clearance established.",
+    "tack_bands": 603
+  }
+}

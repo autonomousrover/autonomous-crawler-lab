@@ -1,0 +1,119 @@
+{
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "Minimal native polygon fix candidate after actual failed nativeCI; source review and new qualification PENDING",
+  "observed_at": "2026-12-08T03:43:48.241624+00:00",
+  "actual_red": {
+    "run": 47979026169,
+    "job": 147183532378,
+    "producer": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
+    "execution": "21894565399187bfc46122c0f6973706078756a5",
+    "status": "Permanentlyobserve-only,neverretry/reuse",
+    "evidence": ".tools/pv071-native-qualification-first-terminal"
+  },
+  "before": {
+    "sha256": "b9801805b9f4afb960518c53733dd4e18517aeb5124ce351077f4b848427a8ce",
+    "bytes": 25724
+  },
+  "candidate": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "sha256": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
+    "bytes": 32424
+  },
+  "ownership": [
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    ".tools/pv071-native-polygon-fix.md",
+    ".tools/pv071-native-polygon-fix.json"
+  ],
+  "precise_changes": [
+    "Twoexistingpinnedbindingimports:BRep_ToolandTopoDS foractualnativevertexreadback",
+    "Only_rectangle changed: validatefirstseedvertex/point andexpectednoedge/notdone status; requiretrueAdded/doneandactualendpointsfornext3edges",
+    "Close requiresactualclosingedgeAdded/done/endpoints; noLastVertexqueryafterClose",
+    "ActualWire mustbeClosed/valid with4distinctnativeedges,4distinctnativevertices,exactprescribedcornercoordinates andexpectedconnectedfour-edgecycle",
+    "Privateordinal/seed/edge/wireproofrecords; sameplane,orderedcorners,dimensions,prismvector,EPS,Copy/CanonizeandpublicAPI"
+  ],
+  "ast_changed_functions": [
+    "_bindings",
+    "_Kernel._rectangle"
+  ],
+  "ast_all_other_functions_identical": true,
+  "ast_module_globals_identical": true,
+  "last_vertex_before_close_proof": {
+    "LastVertex_call_lines": [
+      479
+    ],
+    "Close_call_line": 485
+  },
+  "preserved_native_tests": {
+    "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+    "sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+    "unchanged": true
+  },
+  "support": {
+    "source_check": ".tools/pv071-polygon-source-check.json",
+    "source_cpp_commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "cpp_binary_commit_not_independently_established": true,
+    "stub_method_lines": {
+      "Add": [
+        1122,
+        1128
+      ],
+      "Added": [
+        1130
+      ],
+      "Close": [
+        1145
+      ],
+      "Edge": [
+        1150
+      ],
+      "FirstVertex": [
+        1155
+      ],
+      "IsDone": [
+        1167
+      ],
+      "LastVertex": [
+        1172
+      ],
+      "Wire": [
+        1187
+      ]
+    },
+    "binding_caveat": "Newpoint/closedwirechecksnotexecutedhere. Sameexistingruntimeclassesasthefrozennativetests; source/APIevidenceisnotnewnativequalification."
+  },
+  "diagnosis": {
+    "md": ".tools/pv071-native-first-diagnosis.md",
+    "md_sha256": "d7c9b4050d7690fc64a8b2ea8a88547fb76926957bec3233cb4d724a9548b218",
+    "json": ".tools/pv071-native-first-diagnosis.json",
+    "json_sha256": "d95ef9d9af2fb18bbcfe9070732d556396b6edf41354d7636d5f0819a7f86def"
+  },
+  "unified_source_diff": "--- b9801805/native-helper\n+++ candidate/native-helper\n@@ -190,6 +190,7 @@\n def _bindings():\n     # This function is reachable only after load_native's complete input/runtime\n     # gate. These exact-version APIs were inspected, not executed during authoring.\n+    from OCP.BRep import BRep_Tool\n     from OCP.BOPAlgo import BOPAlgo_BOP, BOPAlgo_Operation\n     from OCP.BRepBndLib import BRepBndLib\n     from OCP.BRepBuilderAPI import (BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace,\n@@ -199,7 +200,7 @@\n     from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakePrism\n     from OCP.Bnd import Bnd_Box\n     from OCP.GProp import GProp_GProps\n-    from OCP.TopoDS import TopoDS_Iterator\n+    from OCP.TopoDS import TopoDS, TopoDS_Iterator\n     from OCP.collections import List_TopoDS_Shape\n     from OCP.gp import gp_Ax2, gp_Ax3, gp_Circ, gp_Cylinder, gp_Dir, gp_Pln, gp_Pnt, gp_Vec\n     from build123d.persistence import serialize_shape\n@@ -431,18 +432,121 @@\n             vertices = [vertices[0], vertices[3], vertices[2], vertices[1]]\n         # The declared YZ loop has positive signed area in +Y/+Z coordinates,\n         # hence normal+X, for both signs of dy. No postconstruction reversal.\n+        expected = [(_float(x - radius), _float(yy), _float(zz)) for yy, zz in vertices]\n+        if len(set(expected)) != 4:\n+            raise NativeFailure(\"YZ polygon native coordinates lost a distinct corner\")\n+        record = {\"kind\": \"YZ-polygon\", \"expected_native_corners\": expected, \"steps\": []}\n+        self._observations.append(record)\n+\n+        def point(vertex):\n+            if vertex.IsNull() or vertex.ShapeType().name != \"TopAbs_VERTEX\":\n+                raise NativeFailure(\"YZ polygon has a missing native vertex\")\n+            native = self._b[\"BRep_Tool\"].Pnt_s(self._b[\"TopoDS\"].Vertex_s(vertex))\n+            coords = tuple(float(value) for value in native.Coord())\n+            if not all(math.isfinite(value) for value in coords):\n+                raise NativeFailure(\"YZ polygon has a nonfinite native corner\")\n+            return coords\n+\n+        def edge_proof(edge, endpoints):\n+            if edge.IsNull() or edge.ShapeType().name != \"TopAbs_EDGE\":\n+                raise NativeFailure(\"YZ polygon has a missing native edge\")\n+            if not self._b[\"BRepCheck_Analyzer\"](edge).IsValid():\n+                raise NativeFailure(\"YZ polygon has an invalid native edge\")\n+            unique = []\n+            for child in self._walk(edge):\n+                if child.ShapeType().name == \"TopAbs_VERTEX\" and not any(child.IsSame(v) for v in unique):\n+                    unique.append(child)\n+            coords = [point(vertex) for vertex in unique]\n+            if len(unique) != 2 or set(coords) != set(endpoints):\n+                raise NativeFailure(\"YZ polygon edge does not join its declared corners\")\n+            return coords, unique\n+\n         polygon = self._b[\"BRepBuilderAPI_MakePolygon\"]()\n-        for yy, zz in vertices:\n-            polygon.Add(self._b[\"gp_Pnt\"](_float(x - radius), _float(yy), _float(zz)))\n-            if not polygon.Added():\n-                raise NativeFailure(\"YZ polygon omitted a declared corner\")\n-        polygon.Close()\n-        if not polygon.IsDone():\n-            raise NativeFailure(\"YZ polygon construction did not complete\")\n+        try:\n+            # The first Add seeds a vertex: no last edge or valid wire exists yet.\n+            polygon.Add(self._b[\"gp_Pnt\"](*expected[0]))\n+            seeded = point(polygon.FirstVertex())\n+            seed_added, seed_done = polygon.Added(), polygon.IsDone()\n+            record[\"steps\"].append({\"ordinal\": 0, \"kind\": \"seed\", \"corner\": seeded,\n+                                    \"added_edge\": seed_added, \"wire_done\": seed_done})\n+            if seeded != expected[0] or seed_added is not False or seed_done is not False:\n+                raise NativeFailure(\"YZ polygon did not seed exactly its first corner\")\n+            for ordinal in range(1, 4):\n+                polygon.Add(self._b[\"gp_Pnt\"](*expected[ordinal]))\n+                added, done = polygon.Added(), polygon.IsDone()\n+                if added is not True or done is not True:\n+                    raise NativeFailure(\"YZ polygon omitted a subsequent declared edge\")\n+                corner = point(polygon.LastVertex())  # Only before Close.\n+                coords, _ = edge_proof(polygon.Edge(), (expected[ordinal - 1], expected[ordinal]))\n+                record[\"steps\"].append({\"ordinal\": ordinal, \"kind\": \"edge\", \"corner\": corner,\n+                                        \"added_edge\": added, \"edge_corners\": coords})\n+                if corner != expected[ordinal]:\n+                    raise NativeFailure(\"YZ polygon changed a declared corner\")\n+            polygon.Close()\n+            closing_added, done = polygon.Added(), polygon.IsDone()\n+            if closing_added is not True or done is not True:\n+                raise NativeFailure(\"YZ polygon omitted its closing edge\")\n+            closing, _ = edge_proof(polygon.Edge(), (expected[3], expected[0]))\n+            record[\"steps\"].append({\"ordinal\": 4, \"kind\": \"closing-edge\", \"added_edge\": closing_added,\n+                                    \"edge_corners\": closing})\n+            # Close does not have to replace the builder's LastVertex with its\n+            # FirstVertex. Read the actual closing edge and wire instead.\n+            wire = polygon.Wire()\n+            if (wire.IsNull() or wire.ShapeType().name != \"TopAbs_WIRE\" or wire.Closed() is not True or\n+                    not self._b[\"BRepCheck_Analyzer\"](wire).IsValid()):\n+                raise NativeFailure(\"YZ polygon did not produce a valid closed wire\")\n+            edges = [child for child in self._walk(wire) if child.ShapeType().name == \"TopAbs_EDGE\"]\n+            unique_edges, unique_vertices, pairs = [], [], []\n+            indices = {coords: index for index, coords in enumerate(expected)}\n+            for edge in edges:\n+                if any(edge.IsSame(previous) for previous in unique_edges):\n+                    raise NativeFailure(\"YZ polygon repeats an edge\")\n+                unique_edges.append(edge)\n+                native_vertices = []\n+                for child in self._walk(edge):\n+                    if child.ShapeType().name == \"TopAbs_VERTEX\" and not any(child.IsSame(v) for v in native_vertices):\n+                        native_vertices.append(child)\n+                coords = [point(vertex) for vertex in native_vertices]\n+                if len(coords) != 2 or any(corner not in indices for corner in coords):\n+                    raise NativeFailure(\"YZ wire contains an unexpected edge or corner\")\n+                pair = frozenset(indices[corner] for corner in coords)\n+                if len(pair) != 2:\n+                    raise NativeFailure(\"YZ wire has a self-loop edge\")\n+                pairs.append(pair)\n+                for vertex in native_vertices:\n+                    if not any(vertex.IsSame(previous) for previous in unique_vertices):\n+                        unique_vertices.append(vertex)\n+            expected_pairs = {frozenset((index, (index + 1) % 4)) for index in range(4)}\n+            if len(unique_edges) != 4 or len(unique_vertices) != 4 or set(pairs) != expected_pairs:\n+                raise NativeFailure(\"YZ wire does not contain exactly the four declared edges and corners\")\n+            adjacent = {index: set() for index in range(4)}\n+            for pair in pairs:\n+                first, second = tuple(pair)\n+                adjacent[first].add(second)\n+                adjacent[second].add(first)\n+            reached, pending = set(), [0]\n+            while pending:\n+                index = pending.pop()\n+                if index not in reached:\n+                    reached.add(index)\n+                    pending.extend(adjacent[index] - reached)\n+            if len(reached) != 4 or any(len(neighbors) != 2 for neighbors in adjacent.values()):\n+                raise NativeFailure(\"YZ wire is not one connected four-corner cycle\")\n+            raw = self._b[\"serialize_shape\"](wire)\n+            if type(raw) is not bytes or not raw:\n+                raise NativeFailure(\"YZ wire has no native BREP readout\")\n+            record.update(closed=True, edge_count=4, native_vertex_count=4, connected=True,\n+                          edge_pairs=[sorted(pair) for pair in pairs],\n+                          native_corners=[point(vertex) for vertex in unique_vertices],\n+                          wire_brep=raw, wire_sha256=hashlib.sha256(raw).hexdigest(),\n+                          wire_topology=self._topology(wire))\n+        except Exception as exc:\n+            record[\"failure\"] = {\"type\": type(exc).__name__, \"message\": str(exc)}\n+            raise\n         plane = self._b[\"gp_Pln\"](self._b[\"gp_Ax3\"](\n             self._b[\"gp_Pnt\"](_float(x - radius), _float(y), _float(z)),\n             self._b[\"gp_Dir\"](1, 0, 0), self._b[\"gp_Dir\"](0, 1, 0)))\n-        face = self._face(self._b[\"BRepBuilderAPI_MakeFace\"](plane, polygon.Wire(), True))\n+        face = self._face(self._b[\"BRepBuilderAPI_MakeFace\"](plane, wire, True))\n         return self._prism(face, (2 * radius, Fraction(0), Fraction(0)))\n \n     def five_piece(self, spec):\n",
+  "root_owned_next": [
+    "Independentreviewcandidateadef5c...",
+    "VersionedhelperdigestliteralupdatesinCIrunnerand8CItestfixtureonly; rootprovesASTbehaviorunchangedandpreservesoldsource/contract",
+    "FullordinaryguardedhostedGREEN",
+    "NewsourceproducerA2 andnewimmutableB2methodqualifier,neveroldB218945; unchangedresourcepolicy",
+    "C00-C09/rawretention/modelacceptance andoriginalvehiclegates remainopen"
+  ],
+  "performed": {
+    "source_edit": true,
+    "AST_source_diff_and_hashes": true,
+    "module_imported": false,
+    "tests_native_CAD": false,
+    "network_download_install_jobs_delegation": false,
+    "local_admission": "DENIEDdefaultshared, unchanged",
+    "handle": null,
+    "cleanup": "No process/job/scratch/dependencycreated"
+  },
+  "not_changed_by_worker": [
+    "CIrunner",
+    "CI8tests",
+    "native10tests",
+    "purehelper",
+    "registry",
+    "canonicalworkflow",
+    "closure",
+    "policies",
+    "sourcegeometrymathorcomparisonthresholds"
+  ]
+}

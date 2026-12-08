@@ -1,0 +1,288 @@
+{
+  "disposition": "Conditional digital coupon remains testable. Clarify the pose family before registration; a 0.75 mm upper corridor alone never qualifies engaged shaft fit or operator alignment.",
+  "execution": false,
+  "sources": [
+    {
+      "path": ".tools/pv-fork-successor-plan.md",
+      "sha256": "6720d3a29917fbe36d31b30f9313e7bde880df114114434b8a6da52b810c072b",
+      "fields_or_symbols": [
+        "v2 paired-boss coupon and 2 mm nonmating screen"
+      ]
+    },
+    {
+      "path": ".tools/pv-fork-successor-plan.json",
+      "sha256": "8c0c8f92c58337b10173c2875558a45563357ea1b18ab52ec6312394f1bff53c",
+      "fields_or_symbols": [
+        "/coupon",
+        "/candidate",
+        "/screen"
+      ]
+    },
+    {
+      "path": ".tools/pv-fork-successor-review.md",
+      "sha256": "bb0f2d8a2caa71e5f6e264063758a928227be9fac8ec15463f8abea0d1767c79",
+      "fields_or_symbols": [
+        "independent conditional-only registration disposition"
+      ]
+    },
+    {
+      "path": ".tools/pv-fork-successor-review.json",
+      "sha256": "ef7d57df60f9b11fb8d370436fac9c5a7ecd7214b67eb1be2f9e4ef6fc0694ac",
+      "fields_or_symbols": [
+        "independent conditional-only disposition"
+      ]
+    },
+    {
+      "path": "results/mechanical-r2/056-run-01/design.json",
+      "sha256": "9fa98b2ddb1a23d902db9586552d776d8ca4072fb6f6261acdc574f2203a4d31",
+      "fields_or_symbols": [
+        "/instances/exterior~1pv-plug-fork",
+        "/instances/exterior~1fork-0-nut",
+        "/instances/exterior~1fork-1-nut",
+        "/instances/exterior~1fork-0-screw",
+        "/instances/exterior~1fork-1-screw",
+        "/instances/frame~1lid/union/8",
+        "/instances/frame~1lid/union/9",
+        "/instances/frame~1lid/cuts/15",
+        "/instances/frame~1lid/cuts/16",
+        "/instances/frame~1lid/cuts/17",
+        "/instances/frame~1lid/cuts/18",
+        "/mounts/126",
+        "/mounts/127",
+        "/contacts/1376",
+        "/contacts/1377",
+        "/contacts/1378",
+        "/contacts/1379",
+        "/contacts/1380",
+        "/contacts/1381"
+      ]
+    },
+    {
+      "path": "configs/mechanical-r2/system-placement-056-freeze.json",
+      "sha256": "639919f1a41ae89abcbb000d000f21ed815f01c41d20ba7abfe77813c0c4e4e0",
+      "fields_or_symbols": [
+        "056 source closure"
+      ]
+    },
+    {
+      "path": "configs/mechanical-r2/protocol.json",
+      "sha256": "6655eadbc0c002a0160fb031260094bf447218220e64ae6d79094bcfa96e8668",
+      "fields_or_symbols": [
+        "/design_assumptions",
+        "/fit_acceptance"
+      ]
+    },
+    {
+      "path": "experiments/mechanical_r2_study.py",
+      "sha256": "a7f35426a7fbbed4a4884e2a4b4597e9e994a39c733ed149f1f63483844b9816",
+      "fields_or_symbols": [
+        "fasten"
+      ]
+    },
+    {
+      "path": "experiments/mechanical_r2_exterior.py",
+      "sha256": "917610b911ad547288284109db5a9dbe685a5cbb7882996ea72a2ecd6b5eb70c",
+      "fields_or_symbols": [
+        "mounted",
+        "fork construction"
+      ]
+    },
+    {
+      "path": "experiments/mechanical_r2_system_cad.py",
+      "sha256": "449753f98e930d96d2990e71280525e4e12278bdc9d803402c8fbfca9781df83",
+      "fields_or_symbols": [
+        "release_screw"
+      ]
+    },
+    {
+      "path": "research/sources/mechanical-r2-integration-2026-12-05/integration-observations.json",
+      "sha256": "038a7e947fd171fc4ddf427c46af88f2fd1cb75273cd259add1506a611302762",
+      "fields_or_symbols": [
+        "/hardware/0",
+        "/hardware/1"
+      ]
+    },
+    {
+      "path": "research/evidence/mechanical-checkpointed-system-056/geometry-service-failures.json",
+      "sha256": "6c6564b0d2dbbd6bf7aa417c611f51c664cc764616fbb0f2f06f0e6c8c62b820",
+      "fields_or_symbols": [
+        "/selected_collisions/1"
+      ]
+    }
+  ],
+  "historical_refs": {
+    "producer056": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+    "packet056": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+    "stage070": "Native exact UV closure failed; independent of PV design."
+  },
+  "coordinates": {
+    "units": "mm",
+    "direction": "+Z removal, t on [0,47] for the nominal 10 mm vertical shank",
+    "paired_lid_centers": [
+      [
+        135.5,
+        151
+      ],
+      [
+        150.5,
+        151
+      ]
+    ],
+    "midpoint": [
+      143,
+      151
+    ],
+    "pitch": 15,
+    "nut_upper_plane": 207,
+    "lower_hex_void": [
+      202,
+      207
+    ],
+    "lid_physical_bore": [
+      207,
+      210
+    ],
+    "fork_physical_bore": [
+      210,
+      213
+    ],
+    "head_underside": "213+t",
+    "shank": "[203+t,213+t]",
+    "shaft_radius": 1.5,
+    "nut_proxy_bore_radius": 1.5,
+    "passage_radius": 1.75,
+    "local_tip_plane": 250
+  },
+  "effective_overlap": {
+    "nut": "min(h_nut,max(0,4-t))",
+    "cavity_below_nut": "max(0,4-h_nut-t)",
+    "lid": "min(3,max(0,7-t))",
+    "fork": "min(3,max(0,10-t))",
+    "nut_full_until": [
+      1.6,
+      1.85
+    ],
+    "vertical_exit_events": {
+      "nut": 4,
+      "lid": 7,
+      "fork": 10
+    },
+    "boundary": "Maintain alignment through end tangency; interval formulas are only for vertical ideal cylinders, not tilted caps."
+  },
+  "frame_ownership": {
+    "L": "lid, both circular passages and hex pockets",
+    "F": "fork/foot/upper spine/jaws and both holes with common rigid transform",
+    "N": "one captive nut pose relative to its own lid pocket, held in the fixture for a declared arm",
+    "X": "separate live rigid screw; while modeled thread engages, require coaxial with N. Remaining screw stays seated until its release.",
+    "relative_hole_formula": "f_j = a + (R_psi-I)(L_j-M) + local error_j; use the same rigid pose for both j.",
+    "masks": "seat on F; thread on N; nut shoulder on L; original pair, region and mask sizes preserved. Independent threaded/shaft containment required."
+  },
+  "vertical_math": {
+    "per_active_bore": "norm(X-C) <= R-r",
+    "nominal_radial_limit": 0.25,
+    "floating_two_bore_intersection": "norm(F_j-L_j)<=0.5 is necessary and sufficient for a selectable common vertical center for that bolt alone.",
+    "thread_anchored": "X=N; enforce both applicable 0.25 radial tests against the actual N",
+    "yaw_midpoint_seated_degrees": 1.9099477475698274,
+    "yaw_first_screw_pivot_degrees": 0.9549407113233782,
+    "degeneracies": "Coplanar exit is a tangent endpoint. Centred equal-radius nut is ideal CAD model, not measured thread clearance."
+  },
+  "candidate_case": {
+    "status": "Proposed explicit nonzero computational test, not a process capability",
+    "axes_tilt_degrees": 0,
+    "fork_translation_xy": [
+      0,
+      0.1
+    ],
+    "nut_offsets_from_lid_xy": [
+      [
+        0,
+        -0.05
+      ],
+      [
+        0,
+        -0.05
+      ]
+    ],
+    "screw_center": "N_j+(0,-g(t)); flats aligned; reverse same continuous path; counterpart remains seated for first release. Mandatory coupon fixtures fix F/L and capture nuts even after both screws leave.",
+    "g_segments": [
+      {
+        "closed_t": [
+          0,
+          4
+        ],
+        "g": "0"
+      },
+      {
+        "closed_t": [
+          4,
+          7
+        ],
+        "g": "(t-4)/60"
+      },
+      {
+        "closed_t": [
+          7,
+          10
+        ],
+        "g": "1/20"
+      },
+      {
+        "closed_t": [
+          10,
+          11
+        ],
+        "g": "1/20+11*(t-10)/20"
+      },
+      {
+        "closed_t": [
+          11,
+          47
+        ],
+        "g": "3/5"
+      }
+    ],
+    "max_relative_L_while_active": 0.1,
+    "max_relative_F_while_active": 0.2,
+    "minimum_lid_radial_margin": 0.15,
+    "minimum_fork_radial_margin": 0.05,
+    "max_late_relative_head_F": 0.75,
+    "bounds_status": "One path may be tested directly with continuous oblique segment sweeps; a family claim additionally needs proof across continuous admissible poses. Independent printed material expansion remains unchanged."
+  },
+  "upper_obstacle_screen": {
+    "screw_radius": 2.75,
+    "max_relative_drift": 0.75,
+    "horiz_print_bound": "sqrt(0.5)",
+    "nearest_member_distance": 8,
+    "conditional_lower_bound": 3.7928932188134525,
+    "nonmating_threshold": 2,
+    "source_outside_mask_volume_max_mm3": 1e-06,
+    "meaning": "Superset can bound nonmating clearance under externally established head support. It is not a kinematic or measured guarantee."
+  },
+  "tilt": {
+    "slope": "m=dxy/dz; untruncated slice support in horizontal unit direction u is r*sqrt(1+(u dot m)^2). Bound all support directions on occupied Z, using affine interval endpoints. Truncated caps need finite-solid/interval containment or an explicit conservative superset.",
+    "example": {
+      "slope_x": "2/25",
+      "tip_center_z": 207.5,
+      "axis_x_at_z213": 0.22,
+      "lowest_tip_z": 207.38038216657566,
+      "max_abs_centerline_in_engaged_interval": 0.22956942667394745,
+      "shank_horizontal_semimajor": 1.5047923444781344,
+      "head_top_center_z": 220.4585986209696,
+      "top_center_offset_from_bore_axis": 0.8166878896775688,
+      "conclusion": "Nominal engaged lid/fork contain this finite shank, while head-center drift exceeds 0.75; no pose/strength qualification."
+    }
+  },
+  "negatives": [
+    "0.3 mm relative vertical shank offset at t=8 produces a 0.05 mm nominal radial overrun over 2 mm of fork thickness.",
+    "0.75 mm displaced shaft at t=0 with fixed nut must fail the independent nut-axis check even if mask hides positive material.",
+    "Raw printed Ø2.5 bore fails Ø3 concentric gauge. Raw hex AF4.7 is smaller than selected 5.32…5.50 nut AF. Distinguish raw controls, conditional nominal bores and unmeasured finished surfaces.",
+    "Undersized/short relief controls and original 056 clash retained. Seat-clash controls use original mask."
+  ],
+  "open_gates": [
+    "per-hole min/max as-built radius/profile/axis, two-axis location and actual F/L register during release",
+    "nut displacement, flats, rotation and usable thread; screw shank/length/underhead",
+    "seat plane and actual shaft/handle/tool guidance including lateral drift and tilt through the complete route",
+    "load transfer/torque/creep, physical plug retention, complete roof/donor/vehicle fit and service"
+  ],
+  "next": "Freeze nominal versus specified nonzero coupled poses, coverage of each bounded claim, controls and fixed-owner sequence before future opt-in implementation. No native execution authorized by this audit."
+}

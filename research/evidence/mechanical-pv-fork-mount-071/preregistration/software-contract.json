@@ -1,0 +1,70 @@
+{
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "TEST-ONLY PROPOSED SOFTWARE CONTRACT; no observed RED/GREEN or native result",
+  "ownership": [
+    "tests/test_mechanical_r2_pv_fork_071.py",
+    ".tools/pv071-software-contract.md",
+    ".tools/pv071-software-contract.json"
+  ],
+  "base_commit": "9b43244e47c9a54e21bfa90ebb64a8c6ceba9e56",
+  "base_local": "b778c5015af9c877332bdda6cfae8bc5d7dfaf89",
+  "implementation": "experiments/mechanical_r2_pv_fork_mount_071.py",
+  "implementation_exists": false,
+  "execution": {
+    "backend": "future reviewed GitHub-hosted software CI only",
+    "local_tests": false,
+    "native_imports": false,
+    "reservation": null,
+    "provider_run": null,
+    "local_resource_state": "DENIED; inherited shared default; no override"
+  },
+  "api": {
+    "strict_json(blob)": "Decode UTF-8 JSON bytes; reject duplicate keys at every depth, NaN/infinities and numeric overflow; do not silently coerce ambiguous input.",
+    "verified_source(freeze_blob, emitted_blob)": "Authenticate exact raw SHA-256 values 639919f1a41ae89abcbb000d000f21ed815f01c41d20ba7abfe77813c0c4e4e0 / 9fa98b2ddb1a23d902db9586552d776d8ca4072fb6f6261acdc574f2203a4d31; strict decode; assert equality and canonical baseline 6a734ad39a4118c799b2bcf0a7c9aa6ab534c2aeada9fcefffef0e00c77a836c. Return descriptor; no constructors/imports.",
+    "relocate(design)": "Require full canonical baseline; deep-copy and apply only prospective071 changes. Return (candidate, receipt) with source_sha256/candidate_sha256/whole_vehicle_qualified=false and saved old/new allowlisted subrecords. No whole-design copy in receipt. Strict original source signatures and 19/40 lid-feature rosters are mandatory.",
+    "restore(candidate, receipt)": "Verify candidate and change receipt; restore saved original values, not inverse floating arithmetic. Require canonical baseline restored; reject altered candidate or receipt. Neither argument may be mutated.",
+    "guided_pose(arm, bolt, t)": "Arm N/P, bolt integer0/1 (not bool), travel0..47 inclusive. Return exact Fraction t,g,screw_xy,fork_xy,nut_xy,lid_xy,shank_z; tip_reached_plane iff203+t>=250; continuous_qualified=false. Input int/finite float/Fraction; float is interpreted through decimal string. Coordinates use target axes135.5/150.5,151; P fork+.10Y, nut-.05Y, screw follows nut-g. Piecewise g is protocol-exact, including interior values.",
+    "guidance_check(pose, nut_height_mm=2.4)": "Independent analytic mating check on supplied actual pose coordinates, not blind certification of guided_pose. Return thread_active/lid_active/fork_active inclusive through t4/7/10; thread_axis_coincident; lid/fork_radial_margin_mm; guidance_pass; initial_engagement_mm; initial_engagement_pass; projection_mm; whole_hardware_qualified=false. Guide radial allowance=.25 with exact squared containment, thread coincidence exact while active. Initial engagement=min(h,4)>=2.4-1e-6; projection=4-h>0.01. h2.15 initial failure must remain. Release does not require2.4 engagement after travel starts. No contact mask can excuse eccentric threads. Nonfinite/unknown poses rejected.",
+    "Journal(root, science_limit_bytes=8388608)": "Fixed terminal reservation131072 bytes inside total science cap; requested cap must be >131072 and <=8388608, may only tighten. Methods append(case_id,row), finish(status,reason). append returns immutable-copy blob reference path/sha256/compressed_bytes/expanded_sha256/expanded_bytes. JSON row uses finite canonical JSON, gzip mtime0, content-addressed dedup, C00..C09 only; no absolute/traversal paths. Fixed64KiB expanded row,4MiB gzip,32MiB per-case expanded,96MiB aggregate expanded,48total/8per-case journal-shard caps remain. No native BREP/sweep API introduced here.",
+    "Journal accounting": "Reserve entire128KiB terminal allowance before any blob/index operation. All unique compressed blob bytes plus actual index/journal sidecar bytes and any temporary publication metadata count against science_limit-reserve; preflight addition before writing so overflow never truncates earlier raw. Logical per-case expanded references count each reused payload once per referencing case; the96MiB aggregate expansion cap counts each unique expanded payload once across all cases. Logical-reference byte totals are reported separately and do not substitute for either cap; physical compressed bytes count unique blob once. Index lists case/row refs and physical_blob_count/logical_reference_count/unique_compressed_bytes/logical_expanded_bytes/aggregate_unique_expanded_bytes. It cannot cycle or point outside root. Duplicate case/row identities rejected. Return-path sharing is not proven by software dedup.",
+    "Journal finish": "Re-read actual retained bytes and verify exact compressed/expanded hashes and lengths before final manifest. Preserve originals on any readback failure and raise ValueError; no credited final status on corrupted evidence. Write index.json under unreserved science allowance; manifest.json references index with hash/length, status and whole_hardware_qualified=false. Manifest target<=8192 inside unchanged128KiB reserve. BudgetExceeded is RuntimeError subclass for preflight cap refusal. finish incomplete after refused append preserves earlier evidence; excluded next row is unreached."
+  },
+  "coverage": {
+    "test_count": 19,
+    "tests": [
+      "test_strict_json_rejects_duplicate_keys_and_nonfinite_numbers",
+      "test_source_authentication_accepts_both_historical_serializations",
+      "test_source_authentication_rejects_raw_hash_drift",
+      "test_relocation_conserves_every_unlisted_record_and_source_input",
+      "test_relocation_preserves_upper_world_material_recipe",
+      "test_relocation_moves_only_matching_axes_hardware_and_contact_regions",
+      "test_exact_restoration_recovers_canonical_source_and_rejects_changed_candidate",
+      "test_relocation_rejects_full_source_drift_even_outside_coupon",
+      "test_nominal_pose_and_inclusive_terminal_plane",
+      "test_coupled_path_has_exact_signed_breakpoints_and_fixed_frames",
+      "test_last_tip_tangencies_still_enforce_each_engaged_member",
+      "test_eccentric_thread_is_rejected_independently_of_any_contact_mask",
+      "test_minimum_nut_fails_inherited_initial_engagement_without_rejecting_release",
+      "test_pose_rejects_unknown_frames_axes_ranges_and_nonfinite_travel",
+      "test_bounded_journal_retains_original_bytes_and_compact_terminal_reference",
+      "test_journal_overflow_keeps_prior_raw_and_never_lifts_budgets",
+      "test_journal_rechecks_retained_raw_before_publishing_terminal",
+      "test_journal_counts_reused_blob_once_physically_and_twice_logically",
+      "test_journal_rejects_unknown_case_nonfinite_and_path_escape"
+    ],
+    "test_path": "tests/test_mechanical_r2_pv_fork_071.py",
+    "test_bytes": 16412,
+    "test_sha256": "14f3c52af16c2655f43f1868dfb244211f9eb05577a1e74fb073a40bb173610a",
+    "verification": "AST parsing and source inspection only. Test suite has not run."
+  },
+  "expected_red": "Each behavior fails assertTrue(MODULE.is_file()) with071 pure contract is unimplemented; hosted RED expected. No import error, skipped tests or production stub is acceptable as observed RED.",
+  "not_covered": [
+    "Native primitive/readback/validity/material and planar section proof",
+    "Continuous head/shank/driver swept geometry, masks and distance certificates",
+    "Complete64 corner native stack rows, source control interference and physical manipulation",
+    "Hosted dispatch route/source closure/policy/input loader freeze",
+    "Native collector and actual evidence retention timing/volume",
+    "Physical hardware, all supplier extremes, full assembly or vehicle acceptance"
+  ],
+  "next": "Root reviews and publishes test-only registered candidate through existing guarded hosted software CI; observe exact run ID and intended19 assertion failures before any production implementation. Then independent software implementation/review/GREEN; separate native test-first API/protocol freeze/admission follows."
+}

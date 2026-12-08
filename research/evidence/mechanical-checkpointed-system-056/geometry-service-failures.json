@@ -1,0 +1,3672 @@
+{
+  "source_commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+  "material_failures": [
+    {
+      "part": "wing/GNSS-socket-strip",
+      "errors": [
+        "installed envelope differs"
+      ]
+    }
+  ],
+  "local_retention_failures": {
+    "PCB9": [
+      {
+        "name": "unplug Pi power",
+        "moving": [
+          "J1303",
+          "wing/J1303-power-wing",
+          "wing/J1303-power-tail-0",
+          "wing/J1303-power-tail-1",
+          "wing/J1303-0-pin",
+          "wing/J1303-1-pin"
+        ],
+        "removed": [
+          "wing/J1303-board-lock-0-screw",
+          "wing/J1303-board-lock-1-screw"
+        ],
+        "travel_mm": [
+          0,
+          -24,
+          0
+        ],
+        "pose_count": 49,
+        "step_mm": 0.5,
+        "candidate_pairs": 6,
+        "missing": [],
+        "prerequisites_failed": [],
+        "failures": [
+          {
+            "moving": "wing/J1303-power-wing",
+            "obstacle": "USB-service-plug",
+            "offset_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "outside_mm3": 94.52167492252356
+          }
+        ],
+        "pass": false,
+        "fastener_releases": [
+          {
+            "name": "wing/J1303-board-lock-0-screw release",
+            "screw": "wing/J1303-board-lock-0-screw",
+            "axis_sign": 1,
+            "axis_mm": [
+              184.5,
+              141.0
+            ],
+            "exterior_plane_z_mm": 182.9900001,
+            "driver": {
+              "pass": true,
+              "name": "complete driver approach",
+              "region": {
+                "xyz": [
+                  182.5,
+                  139.0,
+                  152.5300001
+                ],
+                "size": [
+                  4,
+                  4,
+                  30.460000000000008
+                ],
+                "kind": "cylinder"
+              },
+              "obstacles": []
+            },
+            "withdrawal": {
+              "pass": true,
+              "travel_mm": 43.460000199999996,
+              "axis": "z",
+              "obstacles": [],
+              "samples": 80,
+              "max_step_mm": 0.5,
+              "clipped_fixed_count": 0,
+              "clip_pad_mm": 0.01
+            },
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "pass": true
+          },
+          {
+            "name": "wing/J1303-board-lock-1-screw release",
+            "screw": "wing/J1303-board-lock-1-screw",
+            "axis_sign": 1,
+            "axis_mm": [
+              207.5,
+              141.0
+            ],
+            "exterior_plane_z_mm": 182.9900001,
+            "driver": {
+              "pass": true,
+              "name": "complete driver approach",
+              "region": {
+                "xyz": [
+                  205.5,
+                  139.0,
+                  152.5300001
+                ],
+                "size": [
+                  4,
+                  4,
+                  30.460000000000008
+                ],
+                "kind": "cylinder"
+              },
+              "obstacles": []
+            },
+            "withdrawal": {
+              "pass": true,
+              "travel_mm": 43.460000199999996,
+              "axis": "z",
+              "obstacles": [],
+              "samples": 80,
+              "max_step_mm": 0.5,
+              "clipped_fixed_count": 0,
+              "clip_pad_mm": 0.01
+            },
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "name": "remove tail guard",
+        "moving": [
+          "tail-shroud"
+        ],
+        "removed": [
+          "J1303",
+          "fanout0-screw",
+          "fanout1-screw",
+          "wing/J1303-0-pin",
+          "wing/J1303-1-pin",
+          "wing/J1303-board-lock-0-screw",
+          "wing/J1303-board-lock-1-screw",
+          "wing/J1303-power-tail-0",
+          "wing/J1303-power-tail-1",
+          "wing/J1303-power-wing"
+        ],
+        "travel_mm": [
+          0,
+          0,
+          22
+        ],
+        "pose_count": 45,
+        "step_mm": 0.5,
+        "candidate_pairs": 41,
+        "missing": [],
+        "prerequisites_failed": [
+          "unplug Pi power"
+        ],
+        "failures": [],
+        "pass": false,
+        "fastener_releases": [
+          {
+            "name": "fanout0-screw release",
+            "screw": "fanout0-screw",
+            "axis_sign": 1,
+            "axis_mm": [
+              137.0,
+              180.5
+            ],
+            "exterior_plane_z_mm": 182.9900001,
+            "driver": {
+              "pass": true,
+              "name": "complete driver approach",
+              "region": {
+                "xyz": [
+                  135.0,
+                  178.5,
+                  168.9900001
+                ],
+                "size": [
+                  4,
+                  4,
+                  14.0
+                ],
+                "kind": "cylinder"
+              },
+              "obstacles": []
+            },
+            "withdrawal": {
+              "pass": true,
+              "travel_mm": 26.500000199999988,
+              "axis": "z",
+              "obstacles": [],
+              "samples": 81,
+              "max_step_mm": 0.5,
+              "clipped_fixed_count": 0,
+              "clip_pad_mm": 0.01
+            },
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "pass": true
+          },
+          {
+            "name": "fanout1-screw release",
+            "screw": "fanout1-screw",
+            "axis_sign": 1,
+            "axis_mm": [
+              212.0,
+              180.5
+            ],
+            "exterior_plane_z_mm": 182.9900001,
+            "driver": {
+              "pass": true,
+              "name": "complete driver approach",
+              "region": {
+                "xyz": [
+                  210.0,
+                  178.5,
+                  168.9900001
+                ],
+                "size": [
+                  4,
+                  4,
+                  14.0
+                ],
+                "kind": "cylinder"
+              },
+              "obstacles": []
+            },
+            "withdrawal": {
+              "pass": true,
+              "travel_mm": 26.500000199999988,
+              "axis": "z",
+              "obstacles": [],
+              "samples": 81,
+              "max_step_mm": 0.5,
+              "clipped_fixed_count": 0,
+              "clip_pad_mm": 0.01
+            },
+            "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "name": "lift Pi fanout",
+        "moving": [
+          "J1301",
+          "PCB9",
+          "J1301-tail1",
+          "J1301-tail2",
+          "J1301-tail3",
+          "J1301-tail4",
+          "J1301-tail5",
+          "J1301-tail6",
+          "J1301-tail7",
+          "J1301-tail8",
+          "J1301-tail9",
+          "J1301-tail10",
+          "J1301-tail11",
+          "J1301-tail12",
+          "J1301-tail13",
+          "J1301-tail14",
+          "J1301-tail15",
+          "J1301-tail16",
+          "J1301-tail17",
+          "J1301-tail18",
+          "J1301-tail19",
+          "J1301-tail20",
+          "J1301-tail21",
+          "J1301-tail22",
+          "J1301-tail23",
+          "J1301-tail24",
+          "J1301-tail25",
+          "J1301-tail26",
+          "J1301-tail27",
+          "J1301-tail28",
+          "J1301-tail29",
+          "J1301-tail30",
+          "J1301-tail31",
+          "J1301-tail32",
+          "J1301-tail33",
+          "J1301-tail34",
+          "J1301-tail35",
+          "J1301-tail36",
+          "J1301-tail37",
+          "J1301-tail38",
+          "J1301-tail39",
+          "J1301-tail40",
+          "PCB9-solder-1",
+          "PCB9-solder-2",
+          "PCB9-solder-3",
+          "PCB9-solder-4",
+          "PCB9-solder-5",
+          "PCB9-solder-6",
+          "dock/PCB9-1-pin",
+          "dock/PCB9-2-pin",
+          "dock/PCB9-3-pin",
+          "dock/PCB9-4-pin",
+          "dock/PCB9-5-pin",
+          "dock/PCB9-6-pin"
+        ],
+        "removed": [
+          "J1303",
+          "fanout0-screw",
+          "fanout1-screw",
+          "tail-shroud",
+          "wing/J1303-0-pin",
+          "wing/J1303-1-pin",
+          "wing/J1303-board-lock-0-screw",
+          "wing/J1303-board-lock-1-screw",
+          "wing/J1303-power-tail-0",
+          "wing/J1303-power-tail-1",
+          "wing/J1303-power-wing"
+        ],
+        "travel_mm": [
+          0,
+          0,
+          20
+        ],
+        "pose_count": 41,
+        "step_mm": 0.5,
+        "candidate_pairs": 83,
+        "missing": [],
+        "prerequisites_failed": [
+          "remove tail guard"
+        ],
+        "failures": [],
+        "pass": false,
+        "fastener_releases": []
+      },
+      {
+        "name": "withdraw service plug",
+        "moving": [
+          "USB-service-plug"
+        ],
+        "removed": [
+          "J1301",
+          "J1301-tail1",
+          "J1301-tail10",
+          "J1301-tail11",
+          "J1301-tail12",
+          "J1301-tail13",
+          "J1301-tail14",
+          "J1301-tail15",
+          "J1301-tail16",
+          "J1301-tail17",
+          "J1301-tail18",
+          "J1301-tail19",
+          "J1301-tail2",
+          "J1301-tail20",
+          "J1301-tail21",
+          "J1301-tail22",
+          "J1301-tail23",
+          "J1301-tail24",
+          "J1301-tail25",
+          "J1301-tail26",
+          "J1301-tail27",
+          "J1301-tail28",
+          "J1301-tail29",
+          "J1301-tail3",
+          "J1301-tail30",
+          "J1301-tail31",
+          "J1301-tail32",
+          "J1301-tail33",
+          "J1301-tail34",
+          "J1301-tail35",
+          "J1301-tail36",
+          "J1301-tail37",
+          "J1301-tail38",
+          "J1301-tail39",
+          "J1301-tail4",
+          "J1301-tail40",
+          "J1301-tail5",
+          "J1301-tail6",
+          "J1301-tail7",
+          "J1301-tail8",
+          "J1301-tail9",
+          "J1303",
+          "PCB9",
+          "PCB9-solder-1",
+          "PCB9-solder-2",
+          "PCB9-solder-3",
+          "PCB9-solder-4",
+          "PCB9-solder-5",
+          "PCB9-solder-6",
+          "dock/PCB9-1-pin",
+          "dock/PCB9-2-pin",
+          "dock/PCB9-3-pin",
+          "dock/PCB9-4-pin",
+          "dock/PCB9-5-pin",
+          "dock/PCB9-6-pin",
+          "fanout0-screw",
+          "fanout1-screw",
+          "tail-shroud",
+          "wing/J1303-0-pin",
+          "wing/J1303-1-pin",
+          "wing/J1303-board-lock-0-screw",
+          "wing/J1303-board-lock-1-screw",
+          "wing/J1303-power-tail-0",
+          "wing/J1303-power-tail-1",
+          "wing/J1303-power-wing"
+        ],
+        "travel_mm": [
+          0,
+          -22,
+          0
+        ],
+        "pose_count": 45,
+        "step_mm": 0.5,
+        "candidate_pairs": 2,
+        "missing": [],
+        "prerequisites_failed": [
+          "lift Pi fanout"
+        ],
+        "failures": [],
+        "pass": false,
+        "fastener_releases": []
+      }
+    ]
+  },
+  "wheel_hits": [
+    {
+      "wheel": "exterior/wheel-10",
+      "steer_deg": -30,
+      "stroke_mm": 0,
+      "pair": [
+        "exterior/wheel-10",
+        "exterior/chassis"
+      ],
+      "mm3": 0.18677535541699833
+    },
+    {
+      "wheel": "exterior/wheel-10",
+      "steer_deg": -30,
+      "stroke_mm": 3,
+      "pair": [
+        "exterior/wheel-10",
+        "exterior/chassis"
+      ],
+      "mm3": 2.5295939774778446
+    },
+    {
+      "wheel": "exterior/wheel-10",
+      "steer_deg": -30,
+      "stroke_mm": 6,
+      "pair": [
+        "exterior/wheel-10",
+        "exterior/chassis"
+      ],
+      "mm3": 7.627659599125508
+    },
+    {
+      "wheel": "exterior/wheel-10",
+      "steer_deg": -30,
+      "stroke_mm": 9,
+      "pair": [
+        "exterior/wheel-10",
+        "exterior/chassis"
+      ],
+      "mm3": 13.584621522503948
+    },
+    {
+      "wheel": "exterior/wheel-10",
+      "steer_deg": -30,
+      "stroke_mm": 12,
+      "pair": [
+        "exterior/wheel-10",
+        "exterior/chassis"
+      ],
+      "mm3": 17.89112910894077
+    },
+    {
+      "wheel": "exterior/wheel-11",
+      "steer_deg": 30,
+      "stroke_mm": 0,
+      "pair": [
+        "exterior/wheel-11",
+        "exterior/chassis"
+      ],
+      "mm3": 0.186775355417062
+    },
+    {
+      "wheel": "exterior/wheel-11",
+      "steer_deg": 30,
+      "stroke_mm": 3,
+      "pair": [
+        "exterior/wheel-11",
+        "exterior/chassis"
+      ],
+      "mm3": 2.529593977478257
+    },
+    {
+      "wheel": "exterior/wheel-11",
+      "steer_deg": 30,
+      "stroke_mm": 6,
+      "pair": [
+        "exterior/wheel-11",
+        "exterior/chassis"
+      ],
+      "mm3": 7.627659599123818
+    },
+    {
+      "wheel": "exterior/wheel-11",
+      "steer_deg": 30,
+      "stroke_mm": 9,
+      "pair": [
+        "exterior/wheel-11",
+        "exterior/chassis"
+      ],
+      "mm3": 13.584621522504266
+    },
+    {
+      "wheel": "exterior/wheel-11",
+      "steer_deg": 30,
+      "stroke_mm": 12,
+      "pair": [
+        "exterior/wheel-11",
+        "exterior/chassis"
+      ],
+      "mm3": 17.891129108952377
+    }
+  ],
+  "selected_collisions": [
+    {
+      "pair": [
+        [
+          "PCB8/PCB8-tray",
+          0
+        ],
+        [
+          "dock/PCB8-post0-screw",
+          0
+        ]
+      ],
+      "gross_mm3": 0.011918107087989722,
+      "outside_mm3": 0.011918107087989722
+    },
+    {
+      "pair": [
+        [
+          "exterior/pv-plug-fork",
+          0
+        ],
+        [
+          "exterior/fork-1-screw",
+          0
+        ]
+      ],
+      "gross_mm3": 0.22608219617231895,
+      "outside_mm3": 0.22600683544026162
+    },
+    {
+      "pair": [
+        [
+          "frame/deck-0",
+          0
+        ],
+        [
+          "PCB10/PCB10-tray",
+          0
+        ]
+      ],
+      "gross_mm3": 6.648890000000097,
+      "outside_mm3": 6.648890000000097
+    }
+  ],
+  "gating_service_failures": [
+    {
+      "pass": false,
+      "stages": [
+        {
+          "pass": false,
+          "travel_mm": 120.85000025,
+          "axis": "z",
+          "obstacles": [
+            {
+              "pair": [
+                "PCB8/PCB8-tray",
+                "dock/PCB8-post0-screw"
+              ],
+              "travel_mm": 0.0,
+              "outside_mm3": 0.011918107087989722
+            }
+          ],
+          "samples": 754,
+          "max_step_mm": 0.5,
+          "clipped_fixed_count": 1,
+          "clip_pad_mm": 0.01,
+          "start_offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "delta_mm": [
+            0,
+            0,
+            120.85000025
+          ]
+        }
+      ],
+      "travel_mm": 120.85000025,
+      "final_offset_mm": [
+        0,
+        0,
+        120.85000025
+      ],
+      "samples": 754,
+      "obstacles": [
+        {
+          "pair": [
+            "PCB8/PCB8-tray",
+            "dock/PCB8-post0-screw"
+          ],
+          "travel_mm": 0.0,
+          "outside_mm3": 0.011918107087989722,
+          "stage": 1
+        }
+      ],
+      "max_step_mm": 0.5,
+      "name": "PCB8 wired removal",
+      "stations": [
+        "PCB8"
+      ],
+      "tools": [
+        {
+          "name": "frame/PCB8-0-screw release",
+          "screw": "frame/PCB8-0-screw",
+          "axis_sign": 1,
+          "axis_mm": [
+            10.0,
+            165.25
+          ],
+          "exterior_plane_z_mm": 258.8500001,
+          "driver": {
+            "pass": true,
+            "name": "complete driver approach",
+            "region": {
+              "xyz": [
+                8.0,
+                163.25,
+                144.0000001
+              ],
+              "size": [
+                4,
+                4,
+                114.85
+              ],
+              "kind": "cylinder"
+            },
+            "obstacles": []
+          },
+          "withdrawal": {
+            "pass": true,
+            "travel_mm": 127.85000019999998,
+            "axis": "z",
+            "obstacles": [],
+            "samples": 271,
+            "max_step_mm": 0.5,
+            "clipped_fixed_count": 2,
+            "clip_pad_mm": 0.01
+          },
+          "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+          "pass": true
+        },
+        {
+          "name": "frame/PCB8-1-screw release",
+          "screw": "frame/PCB8-1-screw",
+          "axis_sign": 1,
+          "axis_mm": [
+            116.0,
+            165.25
+          ],
+          "exterior_plane_z_mm": 258.8500001,
+          "driver": {
+            "pass": true,
+            "name": "complete driver approach",
+            "region": {
+              "xyz": [
+                114.0,
+                163.25,
+                144.0000001
+              ],
+              "size": [
+                4,
+                4,
+                114.85
+              ],
+              "kind": "cylinder"
+            },
+            "obstacles": []
+          },
+          "withdrawal": {
+            "pass": true,
+            "travel_mm": 127.85000019999998,
+            "axis": "z",
+            "obstacles": [],
+            "samples": 271,
+            "max_step_mm": 0.5,
+            "clipped_fixed_count": 2,
+            "clip_pad_mm": 0.01
+          },
+          "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+          "pass": true
+        }
+      ],
+      "moving": [
+        "PCB8/C301",
+        "PCB8/C301lead-1",
+        "PCB8/C301lead1",
+        "PCB8/C302",
+        "PCB8/C302lead-1",
+        "PCB8/C302lead1",
+        "PCB8/C303",
+        "PCB8/C303lead-1",
+        "PCB8/C303lead1",
+        "PCB8/C304",
+        "PCB8/C304lead-1",
+        "PCB8/C304lead1",
+        "PCB8/C305",
+        "PCB8/C305lead-1",
+        "PCB8/C305lead1",
+        "PCB8/C306",
+        "PCB8/C306lead-1",
+        "PCB8/C306lead1",
+        "PCB8/C307",
+        "PCB8/C307lead-1",
+        "PCB8/C307lead1",
+        "PCB8/C308",
+        "PCB8/C308lead-1",
+        "PCB8/C308lead1",
+        "PCB8/MECH9",
+        "PCB8/PCB8",
+        "PCB8/PCB8-solder-10",
+        "PCB8/PCB8-solder-11",
+        "PCB8/PCB8-solder-3",
+        "PCB8/PCB8-solder-4",
+        "PCB8/PCB8-solder-5",
+        "PCB8/PCB8-solder-6",
+        "PCB8/PCB8-solder-7",
+        "PCB8/PCB8-solder-8",
+        "PCB8/PCB8-solder-9",
+        "PCB8/PCB8-tray",
+        "PCB8/PCB8-tray0-nut",
+        "PCB8/PCB8-tray0-screw",
+        "PCB8/PCB8-tray1-nut",
+        "PCB8/PCB8-tray1-screw",
+        "PCB8/PCB8-tray2-nut",
+        "PCB8/PCB8-tray2-screw",
+        "PCB8/PCB8-tray3-nut",
+        "PCB8/PCB8-tray3-screw",
+        "PCB8/R310",
+        "PCB8/R311",
+        "PCB8/R312",
+        "PCB8/R501",
+        "PCB8/R503",
+        "PCB8/R506",
+        "PCB8/TH301",
+        "PCB8/TH301-backing",
+        "PCB8/TH301-cap",
+        "PCB8/TH301-joint0",
+        "PCB8/TH301-joint1",
+        "PCB8/TH301-lead0",
+        "PCB8/TH301-lead1",
+        "PCB8/TH301-pod",
+        "PCB8/TH301-pod-lock-nut",
+        "PCB8/TH301-pod-lock-screw",
+        "PCB8/TH301-stem0",
+        "PCB8/TH301-stem1",
+        "PCB8/TH301-tail0",
+        "PCB8/TH301-tail1",
+        "PCB8/bank-cap00-nut",
+        "PCB8/bank-cap00-screw",
+        "PCB8/bank-cap01-nut",
+        "PCB8/bank-cap01-screw",
+        "PCB8/bank-cap10-nut",
+        "PCB8/bank-cap10-screw",
+        "PCB8/bank-cap11-nut",
+        "PCB8/bank-cap11-screw",
+        "PCB8/bus-shield",
+        "PCB8/bus0",
+        "PCB8/bus1",
+        "PCB8/bus2",
+        "PCB8/cell-bed",
+        "PCB8/cell-sleeve0",
+        "PCB8/cell-sleeve1",
+        "PCB8/cell-sleeve2",
+        "PCB8/cell-sleeve3",
+        "PCB8/cell-sleeve4",
+        "PCB8/cell-sleeve5",
+        "PCB8/cell-sleeve6",
+        "PCB8/cell-sleeve7",
+        "PCB8/upper-collar",
+        "dock/PCB8-10-pin",
+        "dock/PCB8-11-pin",
+        "dock/PCB8-3-pin",
+        "dock/PCB8-4-pin",
+        "dock/PCB8-5-pin",
+        "dock/PCB8-6-pin",
+        "dock/PCB8-7-pin",
+        "dock/PCB8-8-pin",
+        "dock/PCB8-9-pin",
+        "wing/TH301-0-pin",
+        "wing/TH301-1-pin",
+        "wing/TH301-pin-insert"
+      ],
+      "removed": [
+        "frame/PCB8-0-screw",
+        "frame/PCB8-1-screw"
+      ],
+      "connection_errors": [],
+      "from_side": "roof"
+    },
+    {
+      "pass": false,
+      "stages": [
+        {
+          "pass": false,
+          "travel_mm": -80,
+          "axis": "z",
+          "obstacles": [
+            {
+              "pair": [
+                "PCB10/PCB10-tray",
+                "frame/deck-0"
+              ],
+              "travel_mm": 0.0,
+              "outside_mm3": 6.648890000000096
+            }
+          ],
+          "samples": 150,
+          "max_step_mm": 0.5,
+          "clipped_fixed_count": 1,
+          "clip_pad_mm": 0.01,
+          "start_offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "delta_mm": [
+            0,
+            0,
+            -80
+          ]
+        }
+      ],
+      "travel_mm": -80,
+      "final_offset_mm": [
+        0,
+        0,
+        -80
+      ],
+      "samples": 150,
+      "obstacles": [
+        {
+          "pair": [
+            "PCB10/PCB10-tray",
+            "frame/deck-0"
+          ],
+          "travel_mm": 0.0,
+          "outside_mm3": 6.648890000000096,
+          "stage": 1
+        }
+      ],
+      "max_step_mm": 0.5,
+      "name": "PCB10 wired removal",
+      "stations": [
+        "PCB10"
+      ],
+      "tools": [
+        {
+          "name": "frame/PCB10-0-screw release",
+          "screw": "frame/PCB10-0-screw",
+          "axis_sign": -1,
+          "axis_mm": [
+            232.0,
+            113.0
+          ],
+          "exterior_plane_z_mm": -3.0000001000000003,
+          "driver": {
+            "pass": true,
+            "name": "complete driver approach",
+            "region": {
+              "xyz": [
+                230.0,
+                111.0,
+                -3.0000001000000003
+              ],
+              "size": [
+                4,
+                4,
+                60.0
+              ],
+              "kind": "cylinder"
+            },
+            "obstacles": []
+          },
+          "withdrawal": {
+            "pass": true,
+            "travel_mm": -73.00000019999999,
+            "axis": "z",
+            "obstacles": [],
+            "samples": 188,
+            "max_step_mm": 0.5,
+            "clipped_fixed_count": 2,
+            "clip_pad_mm": 0.01
+          },
+          "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+          "pass": true
+        },
+        {
+          "name": "frame/PCB10-1-screw release",
+          "screw": "frame/PCB10-1-screw",
+          "axis_sign": -1,
+          "axis_mm": [
+            274.0,
+            113.0
+          ],
+          "exterior_plane_z_mm": -3.0000001000000003,
+          "driver": {
+            "pass": true,
+            "name": "complete driver approach",
+            "region": {
+              "xyz": [
+                272.0,
+                111.0,
+                -3.0000001000000003
+              ],
+              "size": [
+                4,
+                4,
+                60.0
+              ],
+              "kind": "cylinder"
+            },
+            "obstacles": []
+          },
+          "withdrawal": {
+            "pass": true,
+            "travel_mm": -73.00000019999999,
+            "axis": "z",
+            "obstacles": [],
+            "samples": 188,
+            "max_step_mm": 0.5,
+            "clipped_fixed_count": 2,
+            "clip_pad_mm": 0.01
+          },
+          "scope": "Continuous cylinder for the driver shaft, sampled travel for head and shank until the tip clears the occupied exterior by 5 mm. Thread motion represented by axial release. Verify tool handle and manipulation separately.",
+          "pass": true
+        }
+      ],
+      "moving": [
+        "PCB10/J1116",
+        "PCB10/J1116-pin-1",
+        "PCB10/J1116-pin-2",
+        "PCB10/J1116-pin-3",
+        "PCB10/PCB10",
+        "PCB10/PCB10-solder-1",
+        "PCB10/PCB10-solder-2",
+        "PCB10/PCB10-tray",
+        "PCB10/PCB10-tray0-nut",
+        "PCB10/PCB10-tray0-screw",
+        "PCB10/PCB10-tray1-nut",
+        "PCB10/PCB10-tray1-screw",
+        "PCB10/PCB10-tray2-nut",
+        "PCB10/PCB10-tray2-screw",
+        "PCB10/PCB10-tray3-nut",
+        "PCB10/PCB10-tray3-screw",
+        "dock/PCB10-1-pin",
+        "dock/PCB10-2-pin",
+        "wing/servo-0-pin",
+        "wing/servo-1-pin",
+        "wing/servo-2-pin"
+      ],
+      "removed": [
+        "frame/PCB10-0-screw",
+        "frame/PCB10-1-screw"
+      ],
+      "connection_errors": [],
+      "from_side": "underside"
+    }
+  ],
+  "neighbor_diagnostics_failures": [
+    {
+      "pass": false,
+      "name": "PCB2/J1105 service",
+      "region": {
+        "xyz": [
+          168,
+          107.35,
+          19
+        ],
+        "size": [
+          10.9,
+          6.75,
+          22
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/pack/balance/0",
+          "volume_mm3": 34.497757719832556
+        },
+        {
+          "id": "harness/pack/balance/1",
+          "volume_mm3": 34.49775771983256
+        },
+        {
+          "id": "harness/pack/balance/2",
+          "volume_mm3": 34.49775771983258
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB8/bank-cap00-screw-driver",
+      "region": {
+        "xyz": [
+          24,
+          131.25,
+          186.0
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/lid",
+          "volume_mm3": 31.999999999999993
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB8/bank-cap01-screw-driver",
+      "region": {
+        "xyz": [
+          24,
+          195.25,
+          186.0
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/lid",
+          "volume_mm3": 31.999999999999993
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB8/bank-cap10-screw-driver",
+      "region": {
+        "xyz": [
+          72,
+          131.25,
+          186.0
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/lid",
+          "volume_mm3": 31.999999999999993
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB8/bank-cap11-screw-driver",
+      "region": {
+        "xyz": [
+          72,
+          195.25,
+          186.0
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/lid",
+          "volume_mm3": 31.999999999999993
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB9/power unplug",
+      "region": {
+        "xyz": [
+          191,
+          117,
+          148
+        ],
+        "size": [
+          10,
+          20,
+          5
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-007",
+          "volume_mm3": 3.572918806870486
+        },
+        {
+          "id": "harness/cut-021",
+          "volume_mm3": 15.811284474493814
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB9/CSI latch",
+      "region": {
+        "xyz": [
+          207,
+          160,
+          148
+        ],
+        "size": [
+          20,
+          15,
+          6
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "exterior/fpc",
+          "volume_mm3": 55.99999999999682
+        },
+        {
+          "id": "exterior/draw-slide",
+          "volume_mm3": 75.0
+        },
+        {
+          "id": "exterior/draw-jaw",
+          "volume_mm3": 57.00000000000017
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB9/J1403 USB service",
+      "region": {
+        "xyz": [
+          178.4,
+          115,
+          148
+        ],
+        "size": [
+          10,
+          38,
+          5
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-007",
+          "volume_mm3": 19.35685175003227
+        },
+        {
+          "id": "harness/cut-021",
+          "volume_mm3": 10.932032285052042
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB10/J1116-mate withdrawal",
+      "region": {
+        "xyz": [
+          244.77,
+          110.2,
+          16
+        ],
+        "size": [
+          4,
+          9,
+          20
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/receiver/0",
+          "volume_mm3": 13.56541830623626
+        },
+        {
+          "id": "harness/receiver/1",
+          "volume_mm3": 14.773474928115238
+        },
+        {
+          "id": "harness/receiver/2",
+          "volume_mm3": 9.083255072688075
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB11/J1401 unplug",
+      "region": {
+        "xyz": [
+          298.3,
+          27,
+          161
+        ],
+        "size": [
+          25,
+          8,
+          5
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 79.99999999999999
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "PCB11/J1402 unplug",
+      "region": {
+        "xyz": [
+          298.3,
+          38,
+          161
+        ],
+        "size": [
+          25,
+          8,
+          5
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 79.99999999999999
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "GNSS/GNSS-tray1-screw-driver",
+      "region": {
+        "xyz": [
+          231.54,
+          165.54,
+          150.5
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "exterior/fpc",
+          "volume_mm3": 4.94230798860329
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "GNSS/SMA withdrawal",
+      "region": {
+        "xyz": [
+          275.196,
+          174.24,
+          142
+        ],
+        "size": [
+          25,
+          12,
+          12
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "exterior/sma-male",
+          "volume_mm3": 997.1415082494002
+        },
+        {
+          "id": "exterior/coax",
+          "volume_mm3": 65.95185919946626
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "ESC/esc-bridge0-screw-driver",
+      "region": {
+        "xyz": [
+          278.5,
+          89,
+          8.5
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/receiver/aux",
+          "volume_mm3": 6.854777863777511
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "ESC/J1112 unplug",
+      "region": {
+        "xyz": [
+          267.9,
+          73.65,
+          19
+        ],
+        "size": [
+          6,
+          5,
+          16
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/receiver/1",
+          "volume_mm3": 0.1403107939983934
+        },
+        {
+          "id": "harness/receiver/2",
+          "volume_mm3": 5.897765068074711
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "ESC/J1115 unplug",
+      "region": {
+        "xyz": [
+          267.9,
+          67.4,
+          19
+        ],
+        "size": [
+          6,
+          5,
+          16
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/receiver/0",
+          "volume_mm3": 11.26041379296142
+        },
+        {
+          "id": "harness/receiver/1",
+          "volume_mm3": 17.17561715960298
+        },
+        {
+          "id": "harness/receiver/2",
+          "volume_mm3": 18.264194621548317
+        },
+        {
+          "id": "harness/receiver/aux",
+          "volume_mm3": 11.668815474771009
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "stop/A22-01-11 terminal driver",
+      "region": {
+        "xyz": [
+          263,
+          96,
+          126.5
+        ],
+        "size": [
+          6,
+          6,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-072",
+          "volume_mm3": 1.6773041392769106
+        },
+        {
+          "id": "harness/cut-093",
+          "volume_mm3": 35.037629697371095
+        },
+        {
+          "id": "harness/servo/1",
+          "volume_mm3": 5.796691007023306
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 50.111447109463995
+        },
+        {
+          "id": "frame/deck-1",
+          "volume_mm3": 55.671632080021126
+        },
+        {
+          "id": "tack/servo/1-0",
+          "volume_mm3": 0.3859802135986423
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "stop/A22-0111 terminal driver",
+      "region": {
+        "xyz": [
+          263,
+          118,
+          126.5
+        ],
+        "size": [
+          6,
+          6,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-019",
+          "volume_mm3": 10.776416280458557
+        },
+        {
+          "id": "harness/cut-094",
+          "volume_mm3": 38.05930720089416
+        },
+        {
+          "id": "harness/cut-158",
+          "volume_mm3": 6.423633961191543
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 9.852470755652073
+        },
+        {
+          "id": "tack/cut-158-2",
+          "volume_mm3": 0.19364722791345923
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "stop/SW704-11 terminal driver",
+      "region": {
+        "xyz": [
+          279,
+          96,
+          126.5
+        ],
+        "size": [
+          6,
+          6,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-053",
+          "volume_mm3": 7.309017081803343
+        },
+        {
+          "id": "harness/cut-084",
+          "volume_mm3": 11.36484277115892
+        },
+        {
+          "id": "harness/cut-122",
+          "volume_mm3": 35.74773822147392
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 53.816800820700074
+        },
+        {
+          "id": "frame/deck-1",
+          "volume_mm3": 62.78181929896494
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "stop/SW70411 terminal driver",
+      "region": {
+        "xyz": [
+          279,
+          118,
+          126.5
+        ],
+        "size": [
+          6,
+          6,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-158",
+          "volume_mm3": 27.728699077532855
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 46.63377261697343
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "battery/battery-bridge00-screw-driver",
+      "region": {
+        "xyz": [
+          48.75,
+          141.5,
+          -3.5
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/base",
+          "volume_mm3": 31.999999999999993
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "battery/battery-bridge01-screw-driver",
+      "region": {
+        "xyz": [
+          48.75,
+          85.5,
+          -3.5
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/base",
+          "volume_mm3": 31.999999999999993
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "battery/battery-bridge10-screw-driver",
+      "region": {
+        "xyz": [
+          104.25,
+          141.5,
+          -3.5
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/base",
+          "volume_mm3": 31.999999999999993
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "battery/battery-bridge11-screw-driver",
+      "region": {
+        "xyz": [
+          104.25,
+          85.5,
+          -3.5
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/base",
+          "volume_mm3": 31.999999999999993
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "battery/pack extraction",
+      "region": {
+        "xyz": [
+          23,
+          97,
+          -15
+        ],
+        "size": [
+          111,
+          37,
+          73
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/base",
+          "volume_mm3": 8194.757744996763
+        },
+        {
+          "id": "exterior/chassis",
+          "volume_mm3": 11343.596036584133
+        },
+        {
+          "id": "exterior/adapter-0",
+          "volume_mm3": 3334.1764599124494
+        },
+        {
+          "id": "exterior/floor-anchor-01-screw",
+          "volume_mm3": 141.96071803408879
+        },
+        {
+          "id": "exterior/floor-anchor-01-nut",
+          "volume_mm3": 45.90884398536535
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1500/J1500-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          51.385,
+          35,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 25.440000000000026
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1500/J1500-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          51.385,
+          67,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-030",
+          "volume_mm3": 2.0737743184088537
+        },
+        {
+          "id": "harness/cut-038",
+          "volume_mm3": 0.08887577440412867
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1500/J1500 unplug",
+      "region": {
+        "xyz": [
+          21,
+          44.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-025",
+          "volume_mm3": 0.01469487869657634
+        },
+        {
+          "id": "harness/cut-028",
+          "volume_mm3": 28.358126792761208
+        },
+        {
+          "id": "harness/cut-032",
+          "volume_mm3": 62.31446791063486
+        },
+        {
+          "id": "harness/cut-048",
+          "volume_mm3": 0.2628249343965702
+        },
+        {
+          "id": "harness/cut-060",
+          "volume_mm3": 7.442699167215638
+        },
+        {
+          "id": "harness/cut-116",
+          "volume_mm3": 103.07214146086892
+        },
+        {
+          "id": "harness/cut-135",
+          "volume_mm3": 2.5720349369091458
+        },
+        {
+          "id": "harness/cut-156",
+          "volume_mm3": 38.761080117828854
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 550.5507534679028
+        },
+        {
+          "id": "tack/cut-116-2",
+          "volume_mm3": 0.5916875603770735
+        },
+        {
+          "id": "tack/cut-135-2",
+          "volume_mm3": 0.1690663958617938
+        },
+        {
+          "id": "tack/cut-156-1",
+          "volume_mm3": 0.5294650245113325
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1503/J1503-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          51.385,
+          78,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-026",
+          "volume_mm3": 0.15504083865966906
+        },
+        {
+          "id": "harness/cut-034",
+          "volume_mm3": 6.698226976351139
+        },
+        {
+          "id": "harness/cut-040",
+          "volume_mm3": 13.616395495975597
+        },
+        {
+          "id": "harness/cut-126",
+          "volume_mm3": 13.272612682716503
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1503/J1503-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          51.385,
+          110,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-106",
+          "volume_mm3": 7.405851699386143
+        },
+        {
+          "id": "harness/cut-152",
+          "volume_mm3": 3.4817071824604233
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1503/J1503 unplug",
+      "region": {
+        "xyz": [
+          21,
+          87.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-005",
+          "volume_mm3": 39.64000911529514
+        },
+        {
+          "id": "harness/cut-007",
+          "volume_mm3": 7.167855417397622
+        },
+        {
+          "id": "harness/cut-021",
+          "volume_mm3": 28.03720291221231
+        },
+        {
+          "id": "harness/cut-034",
+          "volume_mm3": 3.7333247892176185
+        },
+        {
+          "id": "harness/cut-042",
+          "volume_mm3": 16.301044407241115
+        },
+        {
+          "id": "harness/cut-046",
+          "volume_mm3": 3.872288418528985
+        },
+        {
+          "id": "harness/cut-106",
+          "volume_mm3": 53.956260575051516
+        },
+        {
+          "id": "harness/cut-108",
+          "volume_mm3": 56.70358334152944
+        },
+        {
+          "id": "harness/cut-109",
+          "volume_mm3": 46.571137674542825
+        },
+        {
+          "id": "harness/cut-113",
+          "volume_mm3": 110.37753320446933
+        },
+        {
+          "id": "harness/cut-126",
+          "volume_mm3": 28.685552974475176
+        },
+        {
+          "id": "harness/cut-144",
+          "volume_mm3": 17.99164233340648
+        },
+        {
+          "id": "harness/cut-152",
+          "volume_mm3": 0.06509414101265545
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 108.10086642386783
+        },
+        {
+          "id": "tack/cut-106-0",
+          "volume_mm3": 0.5916875603771173
+        },
+        {
+          "id": "tack/cut-005-4",
+          "volume_mm3": 0.5358300429962923
+        },
+        {
+          "id": "tack/cut-108-0",
+          "volume_mm3": 0.5916875603771017
+        },
+        {
+          "id": "tack/cut-109-0",
+          "volume_mm3": 0.5916875603770997
+        },
+        {
+          "id": "tack/cut-144-0",
+          "volume_mm3": 0.5358300429962664
+        },
+        {
+          "id": "tack/cut-042-3",
+          "volume_mm3": 0.12785479912480485
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1506/J1506-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          51.385,
+          121,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-081",
+          "volume_mm3": 0.22072789588794564
+        },
+        {
+          "id": "harness/cut-126",
+          "volume_mm3": 4.039580682890736
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1506/J1506-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          51.385,
+          153,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-023",
+          "volume_mm3": 0.255515540167096
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1506/J1506 unplug",
+      "region": {
+        "xyz": [
+          21,
+          130.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-001",
+          "volume_mm3": 65.52533727731321
+        },
+        {
+          "id": "harness/cut-011",
+          "volume_mm3": 68.16350788154202
+        },
+        {
+          "id": "harness/cut-015",
+          "volume_mm3": 43.91491539408984
+        },
+        {
+          "id": "harness/cut-023",
+          "volume_mm3": 0.0014926504972118662
+        },
+        {
+          "id": "harness/cut-045",
+          "volume_mm3": 17.459007049174808
+        },
+        {
+          "id": "harness/cut-099",
+          "volume_mm3": 35.18658814472385
+        },
+        {
+          "id": "harness/cut-105",
+          "volume_mm3": 56.91558977120338
+        },
+        {
+          "id": "harness/cut-113",
+          "volume_mm3": 41.09908278387216
+        },
+        {
+          "id": "harness/cut-130",
+          "volume_mm3": 6.261312342762916
+        },
+        {
+          "id": "harness/cut-141",
+          "volume_mm3": 38.109470618825355
+        },
+        {
+          "id": "harness/cut-142",
+          "volume_mm3": 39.553125655921704
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 488.22635776148957
+        },
+        {
+          "id": "tack/cut-011-4",
+          "volume_mm3": 0.5358300429963212
+        },
+        {
+          "id": "tack/cut-015-5",
+          "volume_mm3": 0.5358300429963312
+        },
+        {
+          "id": "tack/cut-023-5",
+          "volume_mm3": 0.009330639823395763
+        },
+        {
+          "id": "tack/cut-001-3",
+          "volume_mm3": 0.53583004299631
+        },
+        {
+          "id": "tack/cut-105-1",
+          "volume_mm3": 0.5916875603770775
+        },
+        {
+          "id": "tack/cut-141-1",
+          "volume_mm3": 0.5358300429962444
+        },
+        {
+          "id": "tack/cut-142-0",
+          "volume_mm3": 0.5358300429962775
+        },
+        {
+          "id": "frame/deck-1",
+          "volume_mm3": 13.019084266351298
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1509/J1509-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          51.385,
+          164,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-085",
+          "volume_mm3": 0.18198218981101774
+        },
+        {
+          "id": "harness/cut-130",
+          "volume_mm3": 3.532953018439099
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 111.19314216589596
+        },
+        {
+          "id": "tack/cut-085-0",
+          "volume_mm3": 0.00020722397413199605
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1509/J1509 unplug",
+      "region": {
+        "xyz": [
+          21,
+          173.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-009",
+          "volume_mm3": 16.917420885787344
+        },
+        {
+          "id": "harness/cut-023",
+          "volume_mm3": 15.034552709935872
+        },
+        {
+          "id": "harness/cut-051",
+          "volume_mm3": 0.07614029785513371
+        },
+        {
+          "id": "harness/cut-085",
+          "volume_mm3": 13.455789442112682
+        },
+        {
+          "id": "harness/cut-105",
+          "volume_mm3": 35.6911496232694
+        },
+        {
+          "id": "harness/cut-113",
+          "volume_mm3": 29.034707568949404
+        },
+        {
+          "id": "harness/cut-116",
+          "volume_mm3": 29.393348865413454
+        },
+        {
+          "id": "harness/cut-129",
+          "volume_mm3": 27.316693381516306
+        },
+        {
+          "id": "harness/cut-130",
+          "volume_mm3": 27.566263958983285
+        },
+        {
+          "id": "harness/cut-133",
+          "volume_mm3": 27.966675667867076
+        },
+        {
+          "id": "harness/cut-140",
+          "volume_mm3": 25.70474732541954
+        },
+        {
+          "id": "harness/cut-141",
+          "volume_mm3": 34.508660399231914
+        },
+        {
+          "id": "harness/cut-142",
+          "volume_mm3": 28.074109060246354
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 174.22268168826454
+        },
+        {
+          "id": "tack/cut-133-0",
+          "volume_mm3": 0.5358300429962792
+        },
+        {
+          "id": "tack/cut-141-0",
+          "volume_mm3": 0.5358300429962749
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1512/J1512-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          134.385,
+          35,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-006",
+          "volume_mm3": 8.454475695362865
+        },
+        {
+          "id": "harness/cut-027",
+          "volume_mm3": 8.726606128015117
+        },
+        {
+          "id": "harness/cut-104",
+          "volume_mm3": 0.131616067358054
+        },
+        {
+          "id": "harness/cut-129",
+          "volume_mm3": 1.713067119655908
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 41.36857758153699
+        },
+        {
+          "id": "tack/cut-129-5",
+          "volume_mm3": 0.2382157519491852
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1512/J1512-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          134.385,
+          67,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-026",
+          "volume_mm3": 10.27047357396876
+        },
+        {
+          "id": "harness/cut-032",
+          "volume_mm3": 2.1903890012306677
+        },
+        {
+          "id": "harness/cut-045",
+          "volume_mm3": 0.06444212138705666
+        },
+        {
+          "id": "harness/cut-136",
+          "volume_mm3": 8.527400467181481
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 36.1304697885066
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1512/J1512 unplug",
+      "region": {
+        "xyz": [
+          104,
+          44.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-008",
+          "volume_mm3": 49.107646052129574
+        },
+        {
+          "id": "harness/cut-012",
+          "volume_mm3": 5.1027575109813785
+        },
+        {
+          "id": "harness/cut-025",
+          "volume_mm3": 44.096960001787224
+        },
+        {
+          "id": "harness/cut-039",
+          "volume_mm3": 73.64607929143529
+        },
+        {
+          "id": "harness/cut-045",
+          "volume_mm3": 52.39135587568412
+        },
+        {
+          "id": "harness/cut-066",
+          "volume_mm3": 1.2693232476317582
+        },
+        {
+          "id": "harness/cut-129",
+          "volume_mm3": 35.69892915979932
+        },
+        {
+          "id": "harness/cut-130",
+          "volume_mm3": 8.588347645830703
+        },
+        {
+          "id": "harness/cut-140",
+          "volume_mm3": 47.17421088605002
+        },
+        {
+          "id": "harness/cut-142",
+          "volume_mm3": 85.88055582754049
+        },
+        {
+          "id": "harness/cut-153",
+          "volume_mm3": 107.91295752680493
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 418.12628718133635
+        },
+        {
+          "id": "tack/cut-025-2",
+          "volume_mm3": 0.21698554692004077
+        },
+        {
+          "id": "tack/cut-153-2",
+          "volume_mm3": 0.5358300429962837
+        },
+        {
+          "id": "tack/cut-142-2",
+          "volume_mm3": 0.5358300429962887
+        },
+        {
+          "id": "tack/cut-142-3",
+          "volume_mm3": 0.5358300429962881
+        },
+        {
+          "id": "tack/cut-039-3",
+          "volume_mm3": 0.25522526135316476
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1515/J1515-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          134.385,
+          78,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-010",
+          "volume_mm3": 8.555302615603164
+        },
+        {
+          "id": "harness/cut-024",
+          "volume_mm3": 6.470597498166592
+        },
+        {
+          "id": "harness/cut-030",
+          "volume_mm3": 5.111870662671105
+        },
+        {
+          "id": "harness/cut-141",
+          "volume_mm3": 0.52741242978902
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 84.09485522381024
+        },
+        {
+          "id": "tack/cut-010-1",
+          "volume_mm3": 0.5358300429962781
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1515/J1515-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          134.385,
+          110,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-020",
+          "volume_mm3": 7.633697508681009
+        },
+        {
+          "id": "harness/cut-034",
+          "volume_mm3": 2.3544420575706866
+        },
+        {
+          "id": "harness/cut-108",
+          "volume_mm3": 9.619452598249163
+        },
+        {
+          "id": "harness/cut-113",
+          "volume_mm3": 10.887554578307055
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1515/J1515 unplug",
+      "region": {
+        "xyz": [
+          104,
+          87.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-010",
+          "volume_mm3": 29.454751269063543
+        },
+        {
+          "id": "harness/cut-014",
+          "volume_mm3": 35.19675647778077
+        },
+        {
+          "id": "harness/cut-015",
+          "volume_mm3": 4.323445166264593
+        },
+        {
+          "id": "harness/cut-016",
+          "volume_mm3": 31.997282976251764
+        },
+        {
+          "id": "harness/cut-018",
+          "volume_mm3": 28.640130062047636
+        },
+        {
+          "id": "harness/cut-020",
+          "volume_mm3": 30.853520420786865
+        },
+        {
+          "id": "harness/cut-022",
+          "volume_mm3": 28.183554270596883
+        },
+        {
+          "id": "harness/cut-024",
+          "volume_mm3": 22.91083627173986
+        },
+        {
+          "id": "harness/cut-034",
+          "volume_mm3": 2.514568454621843
+        },
+        {
+          "id": "harness/cut-036",
+          "volume_mm3": 54.64091338494859
+        },
+        {
+          "id": "harness/cut-046",
+          "volume_mm3": 17.918335509628488
+        },
+        {
+          "id": "harness/cut-050",
+          "volume_mm3": 35.29324000948212
+        },
+        {
+          "id": "harness/cut-052",
+          "volume_mm3": 34.2772416228694
+        },
+        {
+          "id": "harness/cut-054",
+          "volume_mm3": 15.795834152986627
+        },
+        {
+          "id": "harness/cut-056",
+          "volume_mm3": 0.15336415334319944
+        },
+        {
+          "id": "harness/cut-113",
+          "volume_mm3": 50.90217890266926
+        },
+        {
+          "id": "harness/cut-115",
+          "volume_mm3": 34.087214657333575
+        },
+        {
+          "id": "harness/cut-117",
+          "volume_mm3": 31.33418034682681
+        },
+        {
+          "id": "harness/cut-125",
+          "volume_mm3": 22.87706954230198
+        },
+        {
+          "id": "harness/cut-127",
+          "volume_mm3": 30.30499217837516
+        },
+        {
+          "id": "harness/cut-128",
+          "volume_mm3": 30.572997654738675
+        },
+        {
+          "id": "harness/cut-137",
+          "volume_mm3": 27.305770340255147
+        },
+        {
+          "id": "harness/cut-138",
+          "volume_mm3": 26.436279165048397
+        },
+        {
+          "id": "harness/cut-139",
+          "volume_mm3": 29.332970825657664
+        },
+        {
+          "id": "harness/cut-141",
+          "volume_mm3": 52.473713852971485
+        },
+        {
+          "id": "harness/cut-148",
+          "volume_mm3": 0.2824349380558762
+        },
+        {
+          "id": "harness/cut-149",
+          "volume_mm3": 24.250894009949924
+        },
+        {
+          "id": "harness/cut-150",
+          "volume_mm3": 26.536294564338647
+        },
+        {
+          "id": "harness/cut-158",
+          "volume_mm3": 40.73374567592124
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 39.362766165499764
+        },
+        {
+          "id": "frame/deck-0",
+          "volume_mm3": 190.070302994629
+        },
+        {
+          "id": "tack/cut-046-3",
+          "volume_mm3": 0.46624356011324264
+        },
+        {
+          "id": "tack/cut-141-2",
+          "volume_mm3": 0.5358300429962485
+        },
+        {
+          "id": "tack/cut-052-2",
+          "volume_mm3": 0.15742735137481073
+        },
+        {
+          "id": "tack/cut-036-2",
+          "volume_mm3": 0.16972518223605385
+        },
+        {
+          "id": "tack/cut-010-0",
+          "volume_mm3": 0.5358300429962719
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1518/J1518-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          134.385,
+          121,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-040",
+          "volume_mm3": 9.838680158610835
+        },
+        {
+          "id": "harness/cut-099",
+          "volume_mm3": 4.000841870037937
+        },
+        {
+          "id": "harness/cut-152",
+          "volume_mm3": 0.5672378368214959
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 9.047331919907712
+        },
+        {
+          "id": "tack/cut-040-2",
+          "volume_mm3": 0.004909597513507461
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1518/J1518-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          134.385,
+          153,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-147",
+          "volume_mm3": 10.30143667627923
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 11.52191972227104
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1518/J1518 unplug",
+      "region": {
+        "xyz": [
+          104,
+          130.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-003",
+          "volume_mm3": 39.668722529374605
+        },
+        {
+          "id": "harness/cut-033",
+          "volume_mm3": 56.41005120747283
+        },
+        {
+          "id": "harness/cut-043",
+          "volume_mm3": 39.90431630052782
+        },
+        {
+          "id": "harness/cut-047",
+          "volume_mm3": 46.812338479566876
+        },
+        {
+          "id": "harness/cut-051",
+          "volume_mm3": 74.77670258890748
+        },
+        {
+          "id": "harness/cut-081",
+          "volume_mm3": 51.98012538482353
+        },
+        {
+          "id": "harness/cut-099",
+          "volume_mm3": 11.099920159368462
+        },
+        {
+          "id": "harness/cut-138",
+          "volume_mm3": 0.02881714736050718
+        },
+        {
+          "id": "harness/cut-144",
+          "volume_mm3": 6.0813803940946345
+        },
+        {
+          "id": "harness/pigtail/return",
+          "volume_mm3": 46.40300479142214
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 233.94913398077247
+        },
+        {
+          "id": "tack/cut-051-2",
+          "volume_mm3": 0.5358300429964534
+        },
+        {
+          "id": "tack/cut-033-2",
+          "volume_mm3": 0.5358300429963121
+        },
+        {
+          "id": "tack/cut-043-4",
+          "volume_mm3": 0.5358300429962526
+        },
+        {
+          "id": "tack/cut-081-1",
+          "volume_mm3": 0.35500827847914423
+        },
+        {
+          "id": "tack/cut-047-2",
+          "volume_mm3": 0.5358300429962817
+        },
+        {
+          "id": "tack/cut-033-1",
+          "volume_mm3": 0.5358300429962758
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1521/J1521-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          134.385,
+          164,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-001",
+          "volume_mm3": 6.416598861974754
+        },
+        {
+          "id": "harness/cut-047",
+          "volume_mm3": 3.046548169590113
+        },
+        {
+          "id": "harness/cut-083",
+          "volume_mm3": 8.881895246483731
+        },
+        {
+          "id": "harness/cut-146",
+          "volume_mm3": 6.3262006908011585
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 66.77704516816341
+        },
+        {
+          "id": "frame/PCB9-0-screw",
+          "volume_mm3": 4.150625987343577
+        },
+        {
+          "id": "frame/PCB9-0-nut",
+          "volume_mm3": 12.748668600344985
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1521/J1521-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          134.385,
+          196,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-009",
+          "volume_mm3": 3.800958546680235
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1521/J1521 unplug",
+      "region": {
+        "xyz": [
+          104,
+          173.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-009",
+          "volume_mm3": 40.93233281687737
+        },
+        {
+          "id": "harness/cut-047",
+          "volume_mm3": 46.803514859587224
+        },
+        {
+          "id": "harness/cut-055",
+          "volume_mm3": 68.73891348596815
+        },
+        {
+          "id": "harness/cut-126",
+          "volume_mm3": 25.75578097355184
+        },
+        {
+          "id": "harness/cut-144",
+          "volume_mm3": 55.70844130178286
+        },
+        {
+          "id": "harness/cut-145",
+          "volume_mm3": 96.568475126819
+        },
+        {
+          "id": "harness/cut-146",
+          "volume_mm3": 32.38748472319314
+        },
+        {
+          "id": "harness/cut-147",
+          "volume_mm3": 2.1188129834578526
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 441.776623676109
+        },
+        {
+          "id": "tack/cut-145-2",
+          "volume_mm3": 0.535830042996404
+        },
+        {
+          "id": "tack/cut-055-3",
+          "volume_mm3": 0.5358300429962433
+        },
+        {
+          "id": "tack/cut-144-2",
+          "volume_mm3": 0.28557599950554263
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1524/J1524-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          225.385,
+          35,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 46.71420000000019
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1524/J1524-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          225.385,
+          67,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-048",
+          "volume_mm3": 3.7086310267447606
+        },
+        {
+          "id": "harness/cut-111",
+          "volume_mm3": 0.007970342658238878
+        },
+        {
+          "id": "harness/cut-115",
+          "volume_mm3": 10.574228330259267
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 99.52762690981731
+        },
+        {
+          "id": "tack/cut-048-3",
+          "volume_mm3": 0.058972933743424244
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1524/J1524 unplug",
+      "region": {
+        "xyz": [
+          195,
+          44.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-002",
+          "volume_mm3": 26.365927653783274
+        },
+        {
+          "id": "harness/cut-004",
+          "volume_mm3": 32.9695436788785
+        },
+        {
+          "id": "harness/cut-006",
+          "volume_mm3": 30.180502994412848
+        },
+        {
+          "id": "harness/cut-008",
+          "volume_mm3": 33.487460041129935
+        },
+        {
+          "id": "harness/cut-010",
+          "volume_mm3": 27.897504845053334
+        },
+        {
+          "id": "harness/cut-012",
+          "volume_mm3": 26.23024570518105
+        },
+        {
+          "id": "harness/cut-017",
+          "volume_mm3": 3.633623778267014
+        },
+        {
+          "id": "harness/cut-025",
+          "volume_mm3": 92.08526415648109
+        },
+        {
+          "id": "harness/cut-029",
+          "volume_mm3": 1.0764255295688787
+        },
+        {
+          "id": "harness/cut-033",
+          "volume_mm3": 22.887361182924774
+        },
+        {
+          "id": "harness/cut-035",
+          "volume_mm3": 30.003125283354343
+        },
+        {
+          "id": "harness/cut-037",
+          "volume_mm3": 25.056655971882165
+        },
+        {
+          "id": "harness/cut-039",
+          "volume_mm3": 32.54259712063594
+        },
+        {
+          "id": "harness/cut-041",
+          "volume_mm3": 22.773738536455333
+        },
+        {
+          "id": "harness/cut-043",
+          "volume_mm3": 19.75419806535677
+        },
+        {
+          "id": "harness/cut-045",
+          "volume_mm3": 41.30877348114639
+        },
+        {
+          "id": "harness/cut-048",
+          "volume_mm3": 23.32784174635014
+        },
+        {
+          "id": "harness/cut-061",
+          "volume_mm3": 81.95778247019328
+        },
+        {
+          "id": "harness/cut-063",
+          "volume_mm3": 10.43886459293529
+        },
+        {
+          "id": "harness/cut-065",
+          "volume_mm3": 11.005398797280108
+        },
+        {
+          "id": "harness/cut-067",
+          "volume_mm3": 27.534656860231834
+        },
+        {
+          "id": "harness/cut-069",
+          "volume_mm3": 18.1763547820679
+        },
+        {
+          "id": "harness/cut-071",
+          "volume_mm3": 16.94312826681575
+        },
+        {
+          "id": "harness/cut-080",
+          "volume_mm3": 44.89099630132415
+        },
+        {
+          "id": "harness/cut-082",
+          "volume_mm3": 44.17248755492263
+        },
+        {
+          "id": "harness/cut-114",
+          "volume_mm3": 22.529817387544696
+        },
+        {
+          "id": "harness/cut-115",
+          "volume_mm3": 27.04432713500959
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 858.7030485943494
+        },
+        {
+          "id": "tack/cut-025-1",
+          "volume_mm3": 0.5082650409016405
+        },
+        {
+          "id": "tack/cut-061-0",
+          "volume_mm3": 0.5358300429962257
+        },
+        {
+          "id": "tack/cut-045-1",
+          "volume_mm3": 0.12562461261683433
+        },
+        {
+          "id": "tack/cut-080-2",
+          "volume_mm3": 0.5358300429962193
+        },
+        {
+          "id": "tack/cut-048-4",
+          "volume_mm3": 0.4812594661308528
+        },
+        {
+          "id": "tack/cut-025-0",
+          "volume_mm3": 0.5358300429962718
+        },
+        {
+          "id": "tack/cut-082-3",
+          "volume_mm3": 0.14655699191848012
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1527/J1527-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          225.385,
+          78,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-033",
+          "volume_mm3": 4.397726737058383
+        },
+        {
+          "id": "harness/cut-048",
+          "volume_mm3": 0.14696252682612665
+        },
+        {
+          "id": "harness/cut-069",
+          "volume_mm3": 14.176517821746064
+        },
+        {
+          "id": "harness/cut-084",
+          "volume_mm3": 9.050525307552794
+        },
+        {
+          "id": "harness/cut-122",
+          "volume_mm3": 1.1806749963524334
+        },
+        {
+          "id": "harness/cut-137",
+          "volume_mm3": 1.0104103056033436
+        },
+        {
+          "id": "harness/servo/1",
+          "volume_mm3": 1.8045457918187677
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 13.46719546820098
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1527/J1527-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          225.385,
+          110,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-047",
+          "volume_mm3": 0.2923064245417566
+        },
+        {
+          "id": "harness/cut-065",
+          "volume_mm3": 8.742598202057419
+        },
+        {
+          "id": "harness/cut-077",
+          "volume_mm3": 3.3007435346362994
+        },
+        {
+          "id": "harness/cut-158",
+          "volume_mm3": 3.160561247608408
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1527/J1527 unplug",
+      "region": {
+        "xyz": [
+          195,
+          87.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-010",
+          "volume_mm3": 28.35421043780063
+        },
+        {
+          "id": "harness/cut-013",
+          "volume_mm3": 94.46305014422322
+        },
+        {
+          "id": "harness/cut-015",
+          "volume_mm3": 54.890241575052286
+        },
+        {
+          "id": "harness/cut-033",
+          "volume_mm3": 31.85237306633201
+        },
+        {
+          "id": "harness/cut-043",
+          "volume_mm3": 34.34283762612767
+        },
+        {
+          "id": "harness/cut-047",
+          "volume_mm3": 60.91444180126107
+        },
+        {
+          "id": "harness/cut-051",
+          "volume_mm3": 0.09583626737460606
+        },
+        {
+          "id": "harness/cut-063",
+          "volume_mm3": 101.13395717073578
+        },
+        {
+          "id": "harness/cut-065",
+          "volume_mm3": 46.39589520156414
+        },
+        {
+          "id": "harness/cut-070",
+          "volume_mm3": 43.352425019157515
+        },
+        {
+          "id": "harness/cut-072",
+          "volume_mm3": 15.51374067203416
+        },
+        {
+          "id": "harness/cut-077",
+          "volume_mm3": 45.57282660736658
+        },
+        {
+          "id": "harness/cut-080",
+          "volume_mm3": 2.3974518335328172e-05
+        },
+        {
+          "id": "harness/cut-094",
+          "volume_mm3": 12.737668235875415
+        },
+        {
+          "id": "harness/cut-114",
+          "volume_mm3": 27.292864479139954
+        },
+        {
+          "id": "harness/cut-122",
+          "volume_mm3": 0.8885076517987258
+        },
+        {
+          "id": "harness/cut-137",
+          "volume_mm3": 31.386805082243455
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 73.44100115113454
+        },
+        {
+          "id": "tack/cut-033-0",
+          "volume_mm3": 0.2594143633670645
+        },
+        {
+          "id": "tack/cut-010-3",
+          "volume_mm3": 0.35022666320187334
+        },
+        {
+          "id": "tack/cut-013-1",
+          "volume_mm3": 0.5358300429962694
+        },
+        {
+          "id": "tack/cut-015-1",
+          "volume_mm3": 0.5358300429962777
+        },
+        {
+          "id": "tack/cut-070-2",
+          "volume_mm3": 0.5358300429962694
+        },
+        {
+          "id": "tack/cut-077-2",
+          "volume_mm3": 0.5358300429962747
+        },
+        {
+          "id": "tack/cut-065-0",
+          "volume_mm3": 0.535830042996274
+        },
+        {
+          "id": "tack/cut-063-0",
+          "volume_mm3": 0.5358300429962763
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1530/J1530-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          225.385,
+          121,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-021",
+          "volume_mm3": 1.4489952551721914
+        },
+        {
+          "id": "harness/cut-055",
+          "volume_mm3": 9.522055270856487
+        },
+        {
+          "id": "harness/cut-097",
+          "volume_mm3": 5.668932657160173
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1530/J1530-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          225.385,
+          153,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-048",
+          "volume_mm3": 2.4331806081002196
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 87.81117958244057
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1530/J1530 unplug",
+      "region": {
+        "xyz": [
+          195,
+          130.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-007",
+          "volume_mm3": 17.582074795312934
+        },
+        {
+          "id": "harness/cut-009",
+          "volume_mm3": 43.63572502656518
+        },
+        {
+          "id": "harness/cut-035",
+          "volume_mm3": 55.64427352711367
+        },
+        {
+          "id": "harness/cut-055",
+          "volume_mm3": 55.32789165533213
+        },
+        {
+          "id": "harness/cut-109",
+          "volume_mm3": 1.3272998569369767
+        },
+        {
+          "id": "harness/cut-138",
+          "volume_mm3": 0.0735887470313443
+        },
+        {
+          "id": "harness/pigtail/positive",
+          "volume_mm3": 66.77627329830688
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 142.28001853094406
+        },
+        {
+          "id": "tack/pigtail/positive-1",
+          "volume_mm3": 0.27680795038836814
+        },
+        {
+          "id": "tack/cut-055-2",
+          "volume_mm3": 0.23783965636235374
+        },
+        {
+          "id": "frame/deck-1",
+          "volume_mm3": 13.180133690828756
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1533/J1533-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          225.385,
+          164,
+          106.36
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-001",
+          "volume_mm3": 2.9555455176981282
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 82.68000000000008
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1533/J1533 unplug",
+      "region": {
+        "xyz": [
+          195,
+          173.0,
+          114
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-001",
+          "volume_mm3": 1.9231788058334118
+        },
+        {
+          "id": "harness/cut-003",
+          "volume_mm3": 25.658488596718282
+        },
+        {
+          "id": "harness/cut-005",
+          "volume_mm3": 54.490706312598576
+        },
+        {
+          "id": "harness/cut-007",
+          "volume_mm3": 17.431325994149596
+        },
+        {
+          "id": "harness/cut-009",
+          "volume_mm3": 28.236056090546352
+        },
+        {
+          "id": "harness/cut-011",
+          "volume_mm3": 22.53964584140313
+        },
+        {
+          "id": "harness/cut-017",
+          "volume_mm3": 116.25683384627192
+        },
+        {
+          "id": "frame/deck-2",
+          "volume_mm3": 124.62449245949875
+        },
+        {
+          "id": "tack/cut-005-0",
+          "volume_mm3": 0.2622528266474744
+        },
+        {
+          "id": "frame/deck-1",
+          "volume_mm3": 105.8624641601009
+        },
+        {
+          "id": "tack/cut-017-3",
+          "volume_mm3": 0.5358300429962792
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1536/J1536 unplug",
+      "region": {
+        "xyz": [
+          21,
+          176.0,
+          17.14
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-019",
+          "volume_mm3": 46.820388193103334
+        },
+        {
+          "id": "frame/deck-0",
+          "volume_mm3": 180.6555755848963
+        },
+        {
+          "id": "tack/cut-019-9",
+          "volume_mm3": 0.535830042996244
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1539/J1539-clip0-screw-driver",
+      "region": {
+        "xyz": [
+          127.385,
+          199,
+          5.640000000000001
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-049",
+          "volume_mm3": 0.038073604235536365
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1539/J1539-clip1-screw-driver",
+      "region": {
+        "xyz": [
+          127.385,
+          167,
+          5.640000000000001
+        ],
+        "size": [
+          4,
+          4,
+          30
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "harness/cut-053",
+          "volume_mm3": 9.125889584506087
+        }
+      ]
+    },
+    {
+      "pass": false,
+      "name": "J1539/J1539 unplug",
+      "region": {
+        "xyz": [
+          97,
+          176.0,
+          17.14
+        ],
+        "size": [
+          64.77,
+          18,
+          10.86
+        ],
+        "kind": "box"
+      },
+      "obstacles": [
+        {
+          "id": "frame/deck-0",
+          "volume_mm3": 211.93224651330917
+        }
+      ]
+    }
+  ]
+}

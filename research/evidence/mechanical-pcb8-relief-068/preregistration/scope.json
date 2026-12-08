@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "id": "mechanical-pcb8-relief-068",
+  "status": "planned; no native execution or one-shot request",
+  "authority": "This selected-scope contract defines068membership. Retained broader private proposals are design notes; deferred checks are not accepted or silently included.",
+  "baseline": {
+    "canonical_design": "d23d0af3083fe3762cd0bef14d8dcd346c4cddf2",
+    "producer056": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+    "packet056": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+    "freeze_sha256": "639919f1a41ae89abcbb000d000f21ed815f01c41d20ba7abfe77813c0c4e4e0",
+    "archived_positive_run": 47820536880,
+    "archived_positive_mm3": 0.011918107088027126,
+    "repeat_original_pair": false,
+    "source_corrections": "Only reviewed066material-plan and docking replacements against frozen23geometry paths; current collector/helper closure requires explicit fixed pinset before launch"
+  },
+  "operand_order": [
+    [
+      "PCB8/PCB8-tray",
+      0
+    ],
+    [
+      "dock/PCB8-post0-screw",
+      0
+    ]
+  ],
+  "arms": [
+    {
+      "id": "nominal",
+      "diameter_mm": 6
+    },
+    {
+      "id": "adverse",
+      "diameter_mm": 5
+    }
+  ],
+  "geometry": {
+    "axis_mm": [
+      31,
+      190.75
+    ],
+    "tool_z_mm": [
+      137.8,
+      143.9
+    ],
+    "nominal_helper": "apply_pcb8_head_relief once on independent deep copy",
+    "adverse": "Same axis/Z on another independent copy, \u00d85; never adopted; complete descriptor recovery by removing only new cut",
+    "unchanged": "Original mounts/contacts/otherinstances/hardware/material/stock and ownership; same installed screw"
+  },
+  "distance_controls": [
+    "disjoint",
+    "contained-forward",
+    "contained-reverse"
+  ],
+  "nominal_numerical_distance_min_mm": 0.1,
+  "distance_protocol": "clearance-method.json",
+  "witness_contract": {
+    "path": "research/evidence/mechanical-pcb8-relief-068/preregistration/pcb8-protected-witness-contract.json",
+    "sha256": "570c4e928b7a68466198a6d64cc0ae0b7673f4328407a02fe94f91ecca25c293",
+    "selected_for_each_arm": {
+      "tray_probes": [
+        "foot-base-complete-overlap",
+        "continuous-core",
+        "corner-removed-control",
+        "corner-preserved-control",
+        "legacy-base-slot",
+        "shaft-void",
+        "side-slot-void",
+        "far-cap-foot",
+        "boss-annulus",
+        "bus-guard-root-U14",
+        "bus-guard-root-U15",
+        "bus-guard-root-U16",
+        "bus-guard-root-U17"
+      ],
+      "tower_bands_z_mm": [
+        [
+          138,
+          141.1
+        ],
+        [
+          141.1,
+          143.9
+        ],
+        [
+          143.9,
+          172.5
+        ],
+        [
+          172.5,
+          174.2
+        ],
+        [
+          174.2,
+          176.5
+        ],
+        [
+          176.5,
+          180.5
+        ]
+      ],
+      "actual_screw_contains": "corner-removed-control"
+    },
+    "tier": "native local tray/body material only; predictions remain unobserved",
+    "deferred_external_bearing_ids": [
+      "cap-nut-ceiling",
+      "tower-tab",
+      "cap-screw-seat",
+      "board-boss-seat",
+      "dock-head-seat",
+      "dock-strip-riser",
+      "dock-nut-shoulder",
+      "frame-tray-seat-0",
+      "frame-riser-support-0",
+      "frame-tray-seat-1",
+      "frame-riser-support-1"
+    ]
+  },
+  "acceptance": {
+    "common_pair_max_mm3": 1e-06,
+    "positive_witness_above_mm3": 1e-07,
+    "nominal": "Supported containment-aware positive solid separation plus separately completed valid topologically empty Common; actual raw fingerprint, full exact state/BREP preservation and true real-owner occurrence. Null alone ineligible; preserve null numerical fields honestly.",
+    "adverse": "Valid finite bounded positive Common above1e-6mm3 with unchanged independent operands, original-type corner material and archived positive comparator; no cached nominal result",
+    "material": "Six complete directed band-set comparisons per arm, correct Z events/vertical topology and transitions; thirteen solid/void/root probes per arm and actual screw contains corner control. Single valid connected native tray; expected full profile/area/loss. Finite points/equal volume alone cannot establish full minimum.",
+    "boundary": "No native external seats, strength, print-tolerance, fullservice, STEP, production or loaded-platform acceptance."
+  },
+  "resources": {
+    "backend": "GitHub-hosted ubuntu-24.04 only",
+    "dispatcher_release": "0.8.0",
+    "dispatcher_sha256": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "shared_state": "default host state; fresh check + lockedrun for eachphase",
+    "policy_reference": "configs/dispatch/native-gnss067-attempt01-policy.json",
+    "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "collector_sub_budget_seconds": 240,
+    "max_compressed_science_bytes": 8388608,
+    "max_gzip_file_bytes": 4194304,
+    "max_expanded_case_bytes": 33554432,
+    "max_total_expanded_bytes": 100663296,
+    "encoding": "Deterministic streaming lossless gzip, expanded length/SHA and compressed SHA; capfailure retains prior valid raw outputs and partial receipt, never truncates to qualify",
+    "estimate_status": "Unmeasured planned bounds. Do not enlarge policy or retry automatically if cap/admission fails."
+  },
+  "planned_runtime": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0",
+    "package_count": 58,
+    "threads": 1,
+    "actual_runtime": "Must verify on executinghost before native call"
+  },
+  "launch_blockers": [
+    "Collector absent; pure hosted missing-moduleRED and reviewed implementation/fullGREEN pending",
+    "Literal fixedpinset/current sourceclosure, marker/router/controller and exact sourcefreeze/prelaunchreview absent",
+    "Actual pinned OCP binding/closedness adapter and named distance controls unexecuted",
+    "All native geometry/witness/area/loss measurements unexecuted"
+  ],
+  "follow_on_required": [
+    "11 actual external bearing patches and fulloriginalbearing/accessgates",
+    "Opposed raw\u00b10.5mm/finished process, true head/seat/register/tolerance validation",
+    "98PCB8movers,120.85000025mm extraction\u22640.5mmsampling and all51servicegates",
+    "PCB9sequence/PCB10/PV/steering/strictSTEP/manufacturing/production/load/finalpublication"
+  ],
+  "eligible_final_verdict": false,
+  "whole_tray_delta": {
+    "reference": "Independently rebuilt adverse tray; require its oneSolid fullvolume/COM/bounds/inertia meet archived strict frozen-property comparator and exact independent recipe. No original pair rerun.",
+    "native_requirements": [
+      "nominal minus adverse is valid topologically empty: no added material",
+      "adverse minus nominal is finite valid retained lost material, volume0.33380143067154877mm3 within1e-6mm3",
+      "lost material minus intended-corner bounding envelope is valid topologically empty",
+      "full six local band profiles and transitions independently verify curved loss and complete local retained material",
+      "all real operands/owners/native flags/BREP remain unchanged; preserve raw difference results and exact source lineage"
+    ],
+    "intended_corner_envelope_mm": {
+      "lower": [
+        29.3,
+        193.2,
+        141.0
+      ],
+      "size": [
+        0.8,
+        0.6,
+        3.0
+      ]
+    },
+    "envelope_interpretation": "Conservative exclusion box surrounds analytic loss x29.3417..30,y193.25..193.5785,z141.1..143.9. It is not an exact removed profile or a new allowed collision/strength region. Complete band comparisons, exact total loss and protected probes remain required.",
+    "api": "verify_arm_delta(context, nominal_pair, adverse_pair) after both independent arms; missing or descriptor-only proof denies final coupon success",
+    "tier": "native whole-tray difference; external bearings remain deferred"
+  }
+}

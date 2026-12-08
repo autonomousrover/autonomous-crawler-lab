@@ -1,0 +1,80 @@
+{
+  "verified_at": "2026-12-08T03:17:19.437983+00:00",
+  "run_id": 47977118537,
+  "job_id": 147177130089,
+  "head_source": "a765555d9af3b732b112f4978e91f4627bb96ab3",
+  "tested_merge": "6c05dffc6366fdfcd1ed5daa3ce5c7a8522bb6cd",
+  "tree": "d904c715c0b98b70deb48f5821e46dec4c5c27b1",
+  "artifact": {
+    "id": 16129808621,
+    "bytes": 15672,
+    "sha256": "2468fecad02eddeca2b3fd5ed7ee80dbba0b56993778d642288a869079eb88c5",
+    "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/second-implementation-failure-provider.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "9574ab4666e9000d93ce7879a0760d04991540dc673f4d1f1d99a6cfea3d5b4b"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "cd9e994ce2735d9d111fcff3dc18e7071203cb16aeb2dad441587c48cf0415f2"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1531,
+      "sha256": "dc832b21131e32ef913a75370f2a6bec98b5f0fcaa678283d511ed48bce1b727"
+    },
+    "hydrate-output.log": {
+      "bytes": 10334,
+      "sha256": "137b5de8cfb500167c0a9d6528e86ad9d8f764841c96cdfb379b64e35b206e92"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1932,
+      "sha256": "816286abef84b68eb2292d4a878f65486963ae50a2f41058271531d13e6550a0"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "669c4af54dc3bbcb83cddf09256e33c8415dfa98dbf12d9a585c858cf5f2ba37"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "669c4af54dc3bbcb83cddf09256e33c8415dfa98dbf12d9a585c858cf5f2ba37"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "9910009ed79279e06247ac5af66e551423d156783fe2eca37e3f82e5fc4c5679"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "c9f06a7a553754de43c9971fd09d3296979c76dc5cc57a5b57a388a9f4eae8a2"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1532,
+      "sha256": "cd749166e81eb1ace6676e4ff1f28a2334d5978eff8f7825ab9ce6a15de4a939"
+    },
+    "validate-output.log": {
+      "bytes": 39777,
+      "sha256": "3d873152959aa4d21ba65dcaa04fb4b67908cef83dc7ca643aab7414d4b13609"
+    },
+    "validate-terminal.json": {
+      "bytes": 1933,
+      "sha256": "d326ffa05a4ca2c6cc0f4ccd9d0e6c5f0885e0848e45cb27bd935823c7db7810"
+    }
+  },
+  "counts": {
+    "wrapper_pass": 7,
+    "combined_total": 168,
+    "combined_pass": 159,
+    "combined_skip": 8,
+    "failures": 1,
+    "errors": 0,
+    "new_ci_pass": 8,
+    "evidence_pass": 17
+  },
+  "failure_method": "test_fsynced_current_receipts_gate_any_dependent_verdict (test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_fsynced_current_receipts_gate_any_dependent_verdict)",
+  "root_cause": "Observer calls pread on fsynced descriptors; write-only xb/ab descriptors yield EBADF and no readable payload observations. Actual fsync calls are present; no claim of missing fsync.",
+  "actual_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "limits": "Fresh shared admissions READY; hydrate succeeded, validateexit1/no resource stop; lateraudit/buildunreached; cleanupnotindependentlyinventoried.",
+  "native_qualified": false,
+  "next": "Inspect readable exclusive/append descriptor plus bounded same-FD readback fix under frozen tests; independently review and rerun guardedordinaryvalidation before anynative qualifier."
+}

@@ -1,0 +1,107 @@
+diff --git a/tests/test_mechanical_r2_dispatch.py b/tests/test_mechanical_r2_dispatch.py
+--- a/tests/test_mechanical_r2_dispatch.py
++++ b/tests/test_mechanical_r2_dispatch.py
+@@ -964,13 +964,14 @@
+         self.assertEqual(len(current), 28)
+         manifest_path = dispatch.GNSS_PINSET.relative_to(dispatch.ROOT).as_posix()
+         summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
+-        verify_cmd = (sys.executable, "-B", "-m", "experiments.mechanical_r2_gnss_finish_probe",
++        verify_cmd = (sys.executable, "-s", "-B", "-m", "experiments.mechanical_r2_gnss_finish_probe",
+                       "--verify-inputs-only", "--pinset-sha256", dispatch.GNSS_PINSET_SHA256,
+                       "--source-commit", self.parent)
+ 
+         def run_phase(*args, **options):
+             if "--verify-inputs-only" in args:
+                 self.assertEqual(args, verify_cmd)
++                self.assert_gnss_child_env(options["env"])
+                 options["stdout"].write(json.dumps({
+                     "status": "inputs-verified", "mode": GNSS_AUTH_MODE,
+                     "head_commit": self.head, "source_commit": self.parent,
+@@ -980,7 +981,8 @@
+                                                 for name in sorted(current)},
+                 }).encode())
+ 
+-        with (patch.object(dispatch, "run", side_effect=run_phase) as invoked,
++        with (patch.dict(os.environ, self.gnss_child_env_fixture(), clear=True),
++              patch.object(dispatch, "run", side_effect=run_phase) as invoked,
+               patch.object(dispatch, "fetch_blob_paths") as blobs,
+               patch.object(dispatch.subprocess, "run") as sparse):
+             dispatch.hydrate_gnss067(self.head, self.parent, summary)
+@@ -995,6 +997,77 @@
+         archived = {f"{rev}:{path}" for call in blobs.call_args_list
+                     for rev, paths in [call.args] if rev != self.head for path in paths}
+         self.assertEqual(archived, set(frozen))
++
++    @staticmethod
++    def gnss_child_env_fixture():
++        return {key: "fixture-alternate-environment" for key in (
++            "MECHANICAL_R2_HISTORY_TOKEN", "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP",
++            "PYTHONUSERBASE", "PYTHONPYCACHEPREFIX", "PYTHONSAFEPATH",
++        )}
++
++    def assert_gnss_child_env(self, env):
++        for key in self.gnss_child_env_fixture():
++            self.assertNotIn(key, env)
++        self.assertEqual(env["PYTHONNOUSERSITE"], "1")
++        self.assertEqual(env["PYTHONDONTWRITEBYTECODE"], "1")
++
++    def test_gnss_native_route_scrubs_environment_and_rechecks_verified_venv(self):
++        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        tools, summary, output = (root / name for name in ("tools", "summary", "output"))
++        summary.mkdir()
++        prefix, venv = tools / "Python/3.11.15/x64", tools / "venv"
++        library = prefix / "lib/libpython3.11.so.1.0"
++        python = venv / "bin/python"
++        native = {"expected_prefix": str(prefix), "mapped_libpython": str(library)}
++        expected = {"prefix": str(venv), "base_prefix": str(prefix),
++                    "mapped_libpython": str(library), "pip": "fixture"}
++        dispatch.json_write(summary / "toolchain.json", {"native_runtime": native, "venv": expected})
++        parent_env = self.gnss_child_env_fixture()
++        with (patch.dict(os.environ, parent_env, clear=True),
++              patch.object(dispatch, "loader_environment",
++                           side_effect=lambda _prefix, env: {**env, "LD_LIBRARY_PATH": str(library.parent)}) as loader,
++              patch.object(dispatch, "runtime_identity", return_value=expected) as identity,
++              patch.object(dispatch, "run") as child):
++            dispatch.run_gnss_finish_native(tools, summary, output, self.parent)
++            loader.assert_called_once()
++            self.assertEqual(loader.call_args.args[0], prefix)
++            identity.assert_called_once()
++            args, options = identity.call_args
++            self.assertEqual(args[:2], (python, prefix))
++            self.assertEqual(options["venv"], venv)
++            self.assert_gnss_child_env(args[2])
++            child.assert_called_once_with(
++                str(python), "-s", "-B", "-m", "experiments.mechanical_r2_gnss_finish_probe",
++                "--output", str(output), "--pinset-sha256", dispatch.GNSS_PINSET_SHA256,
++                "--source-commit", self.parent, env=args[2])
++            self.assertEqual(args[2]["LD_LIBRARY_PATH"], str(library.parent))
++            self.assertEqual(dict(os.environ), parent_env)
++
++            child.reset_mock()
++            identity.return_value = {**expected, "mapped_libpython": "/wrong/libpython"}
++            with self.assertRaisesRegex(RuntimeError, "Native runtime identity changed"):
++                dispatch.run_gnss_finish_native(tools, summary, output, self.parent)
++            child.assert_not_called()
++
++    def test_authenticated_history_redacts_opener_value_error_without_fallback(self):
++        summary = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        secret = "fixture-history-bearer"
++        branch = f"dispatch/mechanical-r2/{CAPTURE_AUTH_MODE}"
++        with (patch.object(dispatch, "open_authenticated_history", create=True,
++                           side_effect=ValueError(f"transport detail {secret}")) as authenticated,
++              patch.object(dispatch.urllib.request, "urlopen") as anonymous,
++              patch.object(dispatch.time, "sleep") as sleep):
++            with self.assertRaisesRegex(RuntimeError, "eligible first push") as caught:
++                dispatch.read_run_history(branch, self.head, 20, summary, token=secret)
++        authenticated.assert_called_once()
++        anonymous.assert_not_called()
++        sleep.assert_not_called()
++        self.assertNotIn(secret, str(caught.exception))
++        self.assertTrue(caught.exception.__suppress_context__)
++        receipt = (summary / "workflow-history.json").read_text()
++        self.assertNotIn(secret, receipt)
++        self.assertNotIn("transport detail", receipt)
++        self.assertEqual(json.loads(receipt)["status"], "denied")
+ 
+     def test_opt_in_main_hands_token_only_to_history_and_keeps_three_phases(self):
+         for mode, version in ((CAPTURE_AUTH_MODE, "22.04"), (GNSS_AUTH_MODE, "24.04")):

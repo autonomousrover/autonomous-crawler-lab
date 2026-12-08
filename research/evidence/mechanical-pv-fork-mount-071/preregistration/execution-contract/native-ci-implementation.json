@@ -1,0 +1,125 @@
+{
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "Independent revised source review SPEC/QUALITYPASS for guarded hosted software validation; NO runner/test/native execution here",
+  "observed_at": "2026-12-08T02:57:55.817516+00:00",
+  "base_at_assignment": {
+    "local": "4c1dcc3d861ece7d2f9a10f598dab686931d6cf8",
+    "canonical": "808f529cba8e5fcc1ea11d0c4286fdf9034c2f37"
+  },
+  "ownership": [
+    "tools/pv071_native_ci.py",
+    ".tools/pv071-native-ci-implementation.md",
+    ".tools/pv071-native-ci-implementation.json",
+    ".tools/pv071-native-qualification-workflow.yml"
+  ],
+  "runner": {
+    "path": "tools/pv071_native_ci.py",
+    "bytes": 41032,
+    "sha256": "e32257abd12abfef7df916f3365523f2e603a6f45e29aa94d0a5b11be4b6985d"
+  },
+  "workflow_template": {
+    "path": ".tools/pv071-native-qualification-workflow.yml",
+    "bytes": 1745,
+    "sha256": "c57c7ee82b289527366b267385b55d695ba92d067618239a9faf465e049fb317",
+    "reviewed_exact_bytes": true,
+    "canonical_workflow_edited": false,
+    "profile": "NewPUSHBonlychangesknownworkflowrelativeA; branchci/pv071-native-<A>; sourceAandobservedB/tree separate; no ownhashcycle"
+  },
+  "prior_red": {
+    "run": 47971103453,
+    "job": 147157126872,
+    "source": "2d46c53391393ad0ad1167845c726a8d775cbafe",
+    "tested_merge": "9172d43958ef127d8c84221ab0c92c713c615214",
+    "counts": "7wrapperPASS;168combined=134priorPASS/8priorSKIP/8missingrunnerFAIL+18missingevidenceFAIL/0ERROR",
+    "receipt": ".tools/pv071-execution-tests-red-terminal/root-verified-red.json",
+    "receipt_sha256": "3bb176542e702d97648be69f3f347210e737d734ec08ba822f1ced39a0a0ed17",
+    "runner_initialRED": "8explicitmissingfileassertions; no nativeexecution"
+  },
+  "source_auth": "ActualGit/eventcontext,exactcreatednonforcedPUSH/attempt1/ref/repo/parent/message/soleworkflowdelta, A/Btrees andall9fixedinputhashes. Runner/closurebytes mustmatchimmutableA Gitinputbytes; exactBtemplate required. Helperonlyprivatelyimportedafterb980hash, pureclosurevalidationbeforeanyinstallation. ProductionCLI constructsactualcontext; injectedunitcontext isnotexecutionproof.",
+  "guarded_phases": {
+    "order": [
+      "install-check",
+      "install-run",
+      "validate-runtime",
+      "tests-check",
+      "tests-run",
+      "validate-results-and-independent-supervisor"
+    ],
+    "launcher_sha256": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "policy": "Unchanged070:720sperphase/4096MiBRSS/1536MiBownedscratch/6GiBfreefilesystemreserve/2048MiBavailableRAM/1job-thread/4MiBstdout",
+    "shared_state": "No--state-rootoverride;XDG_STATE_HOME/cache/TMPDIRpreserved. Guardedchildrenverifyactiverunningcheckpoint/ownprocessgroup/policy/ownedTMPDIR beforeheavywork. Bothphasesfreshcheckandlockedrun, no automaticretry.",
+    "production_checkpoint": "Realdefaultinvocationrequiresactualexactsharedjobcheckpointpathandstoredrecordequalreturnedcheckpoint/command/workspace/policy. Explicitinjectedtestadaptermaynormalizeitsfakecheckpointbelowownedoutput; noCLIoptionexposesinjection."
+  },
+  "runtime_installation": "Exactreviewed7c79...installer,cacheorhash-pinned3.11.15archive; venv+58binary-only/no-deps/no-cache-dirpackages+pipcheck insideinstallguard. Installerunlinksarchiveaftersuccessfulextraction;rawarchiveisnotretained. Sources/digestreceiptsremain. Actualprefix/base/mappedlibpython/pipandall58versionsobserved; retainedtoolchainbytesseparatefromownedTMPDIRscratchaccounting. PrefixlibpathcomposedbeforestartingtestsELFandrecheckedinsidetestphase.",
+  "suite": "Nativevenv -s -B,require-native1,exact10frozenIDs,no failures/errors/skips/xfails/xpasses; progressJSONonstart/success/stop andfullstderr/stdout. Childstaysinsideouterownedprocessgroup;selectorlogtee feedsnativeoutputtolauncher4MiBcapwhilepreservingfullnative-tests.log.",
+  "timeout_review": {
+    "prior_source_sha256": "c1af1d7211d38e9ae0e8e41452c2ca25aa78b24485337219d2d193845ca63eb6",
+    "observation": "Source-onlyHOLD:alreadyexitedlatechildcouldevadetimeoutflag; suiteelapsedexcludeditsbootstrap/auth. Noexecutionoccurred. Rootpreservedpriorcandidate/reviewsinpublicnative-ci-hold-v1.",
+    "correction": "Supervisorclockstartsbeforespawn;firstobservedcompletionmustbe<=independent240sdeadlineevenwhenalreadyreaped. Suiteownelapseddoesnotreplaceobservedcompletion. Productioncoordinatorrechecksdeadline/reaped/EOF/returncode/cleanupreceiptbeforepass.",
+    "retention": "Onlate/incompletechild,separatenative-tests-incomplete.jsonreferences/copiesstablepartialreportwithactualterminationreceipt; originalpartialtests.jsonandvaluable.tmpremainunchanged. Directchildtermination/kill/reapingattemptsruninfinally; unknowncleanupremainsunqualified.",
+    "review_state": "Independent revised SPEC/QUALITYPASS; no execution evidence"
+  },
+  "evidence": "<=8KiBrootmanifestreferencesfullsource/runtime/testsreportsandhashedcompleteevidenceindex. Failuretraces/checkpoints/logs retained; no inline-longtrace truncation. Observationtimeoutissavedasincompletewithsamehandle,neverasproofjobdead. eligible_target_fitandeligible_research_collector remainfalse.",
+  "frozen_files_verified_unchanged": {
+    "tests/test_mechanical_r2_pv_fork_ci_071.py": "f7a90d1e3c67d0dcbf81191c1aee7c17dbaf27810c6a565fb199453620b60745",
+    "tests/test_mechanical_r2_pv_fork_native_071.py": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "b9801805b9f4afb960518c53733dd4e18517aeb5124ce351077f4b848427a8ce",
+    ".github/workflows/mechanical-r2.yml": "04845d5cb4c21858a9696c2ab8b66ee59c6294615c2b128eda6301217e391cfd"
+  },
+  "source_checks": {
+    "AST_parsed_only": true,
+    "fixed9and10IDsandtemplate_match_contract": true,
+    "top_imports": [
+      "import argparse",
+      "from copy import deepcopy",
+      "import hashlib",
+      "import importlib.util",
+      "from importlib import metadata",
+      "import json",
+      "import math",
+      "import os",
+      "from pathlib import Path",
+      "import platform",
+      "import re",
+      "import selectors",
+      "import shutil",
+      "import signal",
+      "import subprocess",
+      "import sys",
+      "import time",
+      "import traceback",
+      "import unittest"
+    ]
+  },
+  "execution": {
+    "runner_imported": false,
+    "tests_run": false,
+    "native_imports": false,
+    "installation": false,
+    "network_calls": false,
+    "jobs_submitted": false,
+    "recursive_delegation": false,
+    "local_admission": "DENIEDdefaultshared; nooverride",
+    "handle": null,
+    "cleanup": "Noprocess/job/dependency/scratchcreated"
+  },
+  "remaining": [
+    "Root integrates reviewed source/template/reports, then guarded hosted software validation; preserve actual GREEN/RED before further action",
+    "GuardedhostedsoftwareGREEN ofbatched8CI+18evidence tests/fullpipeline",
+    "FreezeactualproducerA/closure/actualrunreadinessbeforeimmutableBpush; no launchhere",
+    "ActualGitHubnative10method/zeroskip/runtimedeadline/cleanup evidence",
+    "CIresultsdonotfinishC00-C09rawretention,targetfit/manufacturing/platform/originalgoal"
+  ],
+  "next": "Root integration and guarded hosted software validation of reviewed e32257... source/exacttemplate; no launch by this worker. Actual immutable A/B native CI qualification remains separate.",
+  "source_review": {
+    ".tools/pv071-native-ci-implementation-review.md": {
+      "bytes": 1422,
+      "sha256": "ad91e2100fa162393f825e2fdfc4ca24107dd053edd2f91e83e57b8a728769d0"
+    },
+    ".tools/pv071-native-ci-implementation-review.json": {
+      "bytes": 413,
+      "sha256": "638fe2d9a3b05325a966b60088ee8b5e5d00386d2259ac239d8a56f59bc34c03"
+    }
+  }
+}

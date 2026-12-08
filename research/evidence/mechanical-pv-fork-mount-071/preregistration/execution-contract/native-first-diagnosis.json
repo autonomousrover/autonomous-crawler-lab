@@ -1,0 +1,535 @@
+{
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "kind": "Source-only diagnosis of first actual native method CI failure",
+  "observed_at": "2026-12-08T03:39:05.800898+00:00",
+  "run_id": 47979026169,
+  "job_id": 147183532378,
+  "producer": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
+  "execution": "21894565399187bfc46122c0f6973706078756a5",
+  "producer_tree": "27574af96523563f1788158223698f1a20594e45",
+  "execution_tree": "161f221d4b3d8ec7fa16079dc6f0d20a0753497f",
+  "artifact": {
+    "id": 16131292663,
+    "bytes": 23307,
+    "sha256": "a966d719d8b73c587b4146f348e78d1644d973c65aa18e53695a2baf5933551d"
+  },
+  "counts": {
+    "started_methods": 10,
+    "successful_methods": 7,
+    "errored_methods": 3,
+    "subcase_error_records": 10,
+    "failures": 0,
+    "skips": 0,
+    "suite_elapsed_seconds": 4.939321888999984
+  },
+  "diagnosis": "The unconditional Added()==True after every Add conflates seeding the first vertex with creating an edge. A one-point polygon has no last edge. That success predicate is invalid before a second distinct point; no input-geometry correction is supported by the present error.",
+  "evidence_strength": "Every actual error reaches helper line438 via _rectangle; the log does not record add ordinal. PrimaryV8_0_1 source+exactversionstub+allnoncoincidentexactinputcorners support first-seed status as cause, not a separately logged per-add observation. The exact underlying OCCT binary commit remains unestablished.",
+  "native_error": {
+    "helper_sha256": "b9801805b9f4afb960518c53733dd4e18517aeb5124ce351077f4b848427a8ce",
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "lines": [
+      435,
+      438
+    ],
+    "exception": "NativeFailure: YZ polygon omitted a declared corner",
+    "all_subcases_same_guard": true
+  },
+  "error_ids": [
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_fixed_plane_clip_matches_independent_reference_and_end_state (height=6, dy=3, dz=2)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_fixed_plane_clip_matches_independent_reference_and_end_state (height=3, dy=-3, dz=3)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material (dy=-4)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material (dy=4)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material (dy=-4, dz=1)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material (dy=-4, dz=3)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material (dy=-4, dz=5)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material (dy=4, dz=1)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material (dy=4, dz=3)",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material (dy=4, dz=5)"
+  ],
+  "successful_ids": [
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_axial_and_zero_travel_reduce_to_independent_positive_cylinders",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_rejects_wrong_initial_plane_and_travel_beyond_ending",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_independent_boundary_parts_have_expected_volume_and_disjoint_interiors",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_known_closure_validates_fixed_sources_without_loading_native",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_missing_unknown_and_partial_closure_fail_before_native_loading",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_segment_preserves_exact_signed_inputs_and_zero_motion",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_segment_rejects_invalid_or_out_of_domain_motion"
+  ],
+  "runtime": {
+    "python": "3.11.15",
+    "system": "Linux",
+    "machine": "x86_64",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0",
+    "package_count": 58,
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "toolchain_bytes": 1310111784,
+    "resource_boundary": "Bothphasesadmitted;install succeeded/tests exit1 withnoresourcestopreason. Retainedtoolchainbytes are separatefromownedTMPDIRscratch accounting."
+  },
+  "supervisor": {
+    "child_timeout_seconds": 240,
+    "cleanup_error": null,
+    "completion_observed_elapsed_seconds": 5.542335226000034,
+    "deadline_met": true,
+    "elapsed_seconds": 5.542911960000026,
+    "kill_sent": false,
+    "output_eof": true,
+    "pid": 2513,
+    "reaped": true,
+    "returncode": 1,
+    "termination_sent": false,
+    "timed_out": false
+  },
+  "primary_source": {
+    "observed_at": "2026-12-08T03:35:46.512312+00:00",
+    "repository": "https://github.com/Open-Cascade-SAS/OCCT",
+    "tag": "V8_0_1",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "path": "src/ModelingAlgorithms/TKTopAlgo/BRepLib/BRepLib_MakePolygon.cxx",
+    "blob_sha": "9fcd1a963b8b2d139838df7b2589b77ad7e7fe17",
+    "bytes": 6553,
+    "sha256": "9fba783676e9408cfc7cd0b55f0de19d9d795e8db3f6b0542ddf00be6332a6ed",
+    "immutable_url": "https://github.com/Open-Cascade-SAS/OCCT/blob/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepLib/BRepLib_MakePolygon.cxx",
+    "behavior": "First Add seeds myFirstVertex without creating an edge; Added reports whether the most-recent edge exists. Later Adds and Close build edges.",
+    "evidence_lines": {
+      "seed": [
+        120,
+        125
+      ],
+      "subsequent_edge": [
+        153,
+        158
+      ],
+      "Added": [
+        177,
+        180
+      ],
+      "Close": [
+        183,
+        205
+      ]
+    },
+    "runtime_boundary": "Pinned cadquery-ocp-novtk8.0.1.1.0 and exactstub/actualnativefailure provide runtime evidence; its precise underlying OCCT commit is not independently established by this source reference.",
+    "full_source_copied": false,
+    "local_native_execution": false
+  },
+  "stub_semantics": {
+    "class_line": 1117,
+    "method_lines": {
+      "Add": [
+        1122,
+        1128
+      ],
+      "Added": [
+        1130
+      ],
+      "Close": [
+        1145
+      ],
+      "Edge": [
+        1150
+      ],
+      "FirstVertex": [
+        1155
+      ],
+      "IsDone": [
+        1167
+      ],
+      "LastVertex": [
+        1172
+      ],
+      "Wire": [
+        1187
+      ]
+    },
+    "meaning": "Onevertex hasnullEdge/fewerthan2chainedverticesnotIsDone. Added concerns newlybuiltlastedge. Closingproof usesactualWire andclosingedge, neverassumedbuilderLastVertex reset."
+  },
+  "geometry_arithmetic": [
+    {
+      "H": 3,
+      "z0": 10,
+      "dy": -4,
+      "dz": 1,
+      "r": "5/4",
+      "corners_xyz": [
+        [
+          "3/4",
+          "4",
+          "10"
+        ],
+        [
+          "3/4",
+          "4",
+          "13"
+        ],
+        [
+          "3/4",
+          "0",
+          "14"
+        ],
+        [
+          "3/4",
+          "0",
+          "11"
+        ]
+      ],
+      "signed_area_mm2": "12",
+      "consecutive_lengths_squared_mm2": [
+        "9",
+        "17",
+        "9",
+        "17"
+      ],
+      "all_native_inputs_exactly_representable": true
+    },
+    {
+      "H": 3,
+      "z0": 10,
+      "dy": -4,
+      "dz": 3,
+      "r": "5/4",
+      "corners_xyz": [
+        [
+          "3/4",
+          "4",
+          "10"
+        ],
+        [
+          "3/4",
+          "4",
+          "13"
+        ],
+        [
+          "3/4",
+          "0",
+          "16"
+        ],
+        [
+          "3/4",
+          "0",
+          "13"
+        ]
+      ],
+      "signed_area_mm2": "12",
+      "consecutive_lengths_squared_mm2": [
+        "9",
+        "25",
+        "9",
+        "25"
+      ],
+      "all_native_inputs_exactly_representable": true
+    },
+    {
+      "H": 3,
+      "z0": 10,
+      "dy": -4,
+      "dz": 5,
+      "r": "5/4",
+      "corners_xyz": [
+        [
+          "3/4",
+          "4",
+          "10"
+        ],
+        [
+          "3/4",
+          "4",
+          "13"
+        ],
+        [
+          "3/4",
+          "0",
+          "18"
+        ],
+        [
+          "3/4",
+          "0",
+          "15"
+        ]
+      ],
+      "signed_area_mm2": "12",
+      "consecutive_lengths_squared_mm2": [
+        "9",
+        "41",
+        "9",
+        "41"
+      ],
+      "all_native_inputs_exactly_representable": true
+    },
+    {
+      "H": 3,
+      "z0": 10,
+      "dy": 4,
+      "dz": 1,
+      "r": "5/4",
+      "corners_xyz": [
+        [
+          "3/4",
+          "4",
+          "10"
+        ],
+        [
+          "3/4",
+          "8",
+          "11"
+        ],
+        [
+          "3/4",
+          "8",
+          "14"
+        ],
+        [
+          "3/4",
+          "4",
+          "13"
+        ]
+      ],
+      "signed_area_mm2": "12",
+      "consecutive_lengths_squared_mm2": [
+        "17",
+        "9",
+        "17",
+        "9"
+      ],
+      "all_native_inputs_exactly_representable": true
+    },
+    {
+      "H": 3,
+      "z0": 10,
+      "dy": 4,
+      "dz": 3,
+      "r": "5/4",
+      "corners_xyz": [
+        [
+          "3/4",
+          "4",
+          "10"
+        ],
+        [
+          "3/4",
+          "8",
+          "13"
+        ],
+        [
+          "3/4",
+          "8",
+          "16"
+        ],
+        [
+          "3/4",
+          "4",
+          "13"
+        ]
+      ],
+      "signed_area_mm2": "12",
+      "consecutive_lengths_squared_mm2": [
+        "25",
+        "9",
+        "25",
+        "9"
+      ],
+      "all_native_inputs_exactly_representable": true
+    },
+    {
+      "H": 3,
+      "z0": 10,
+      "dy": 4,
+      "dz": 5,
+      "r": "5/4",
+      "corners_xyz": [
+        [
+          "3/4",
+          "4",
+          "10"
+        ],
+        [
+          "3/4",
+          "8",
+          "15"
+        ],
+        [
+          "3/4",
+          "8",
+          "18"
+        ],
+        [
+          "3/4",
+          "4",
+          "13"
+        ]
+      ],
+      "signed_area_mm2": "12",
+      "consecutive_lengths_squared_mm2": [
+        "41",
+        "9",
+        "41",
+        "9"
+      ],
+      "all_native_inputs_exactly_representable": true
+    },
+    {
+      "H": 6,
+      "z0": 244,
+      "dy": 3,
+      "dz": 2,
+      "r": "1",
+      "corners_xyz": [
+        [
+          "1",
+          "4",
+          "244"
+        ],
+        [
+          "1",
+          "7",
+          "246"
+        ],
+        [
+          "1",
+          "7",
+          "252"
+        ],
+        [
+          "1",
+          "4",
+          "250"
+        ]
+      ],
+      "signed_area_mm2": "18",
+      "consecutive_lengths_squared_mm2": [
+        "13",
+        "36",
+        "13",
+        "36"
+      ],
+      "all_native_inputs_exactly_representable": true
+    },
+    {
+      "H": 3,
+      "z0": 247,
+      "dy": -3,
+      "dz": 3,
+      "r": "1",
+      "corners_xyz": [
+        [
+          "1",
+          "4",
+          "247"
+        ],
+        [
+          "1",
+          "4",
+          "250"
+        ],
+        [
+          "1",
+          "1",
+          "253"
+        ],
+        [
+          "1",
+          "1",
+          "250"
+        ]
+      ],
+      "signed_area_mm2": "9",
+      "consecutive_lengths_squared_mm2": [
+        "9",
+        "18",
+        "9",
+        "18"
+      ],
+      "all_native_inputs_exactly_representable": true
+    }
+  ],
+  "model_boundary": "Eightuniqueerroredfixturepolygons have4distinct sourcecorners, signedarea9/12/18mm2, minimumconsecutiveedge3mm and exactlyrepresentable integer/quartercoordinates. No EPS/bend/wire/material/shapehealing alteration is indicated. This does NOT prove fivepieceunion/driverfit willpass once reached.",
+  "verified_progress": [
+    "Actualpinnedruntime andzero-skip execution path worked; all10methodsstarted",
+    "NativepositiveCommonandbothCut1mm3 controls, axial/zero nativecylinders/material/readback passed",
+    "Independentcurvedboundary referencepiecevolumes/disjointinteriors passed forbothsignedcontrols",
+    "Fourpure source/input controls and invaliddriver-input rejection passed"
+  ],
+  "unreached": [
+    "Alloblique fivepiecefusions/materialequivalence/fullreadbacks",
+    "Rectanglepoint/cap/tangent nativewitnesses",
+    "Actualdriverclip/endpoint/aboveplane materialchecks",
+    "C00-C09researchcollector/rawretention/fullvehicle/hardwarequalification"
+  ],
+  "minimal_proposal": [
+    "Keep samefourorderedcorners/plane/vector and allpublicAPI/dimensions. Validate native firstseed vertex/point explicitly; do not require edgeAddedTrue for this step.",
+    "For theremainingthreeAdd operations, require actualAddedTrue, IsDone andnonnullnewedge; verify actualnewcornerandedgeendpoints against prescribednativepoints.",
+    "Close mustcreate thelast-to-firstedge: require AddedTrue/nonnullEdge andverify actualclosingedgeendpoints. DoNOTassume builderLastVertex equalsFirstVertex afterClose; V8_0_1Close setswireClosedbutdoesnotupdatebuilderlastvertex.",
+    "Read actualWire: valid/Closed, exactly4distinctedges/4distinctnativevertices, exactcornercoordinates, expectedfouradjacencyedges formingoneconnectedcycle. No EPS, repair, tolerancescaling or skippedstatus failures.",
+    "Retain perordinalseed/edge/cornerproof asboundedprivateobservations. Existingnative10tests9525... remain unchanged."
+  ],
+  "next": "Root authorizes/reviews minimal implementation and versionedauthenticity-pin updates only; archiveoldsourceA7423207/B218945/helperb980/CItestf7 andallfirstfailureevidence. NewproducerA2/newB2and fullordinarysoftwareGREEN precede any freshguardedqualifier; neverretry/reusetheoldbranch/run.",
+  "ownership": [
+    ".tools/pv071-native-first-diagnosis.md",
+    ".tools/pv071-native-first-diagnosis.json"
+  ],
+  "inputs": {
+    ".tools/pv071-native-qualification-first-terminal/artifact.zip": {
+      "bytes": 23307,
+      "sha256": "a966d719d8b73c587b4146f348e78d1644d973c65aa18e53695a2baf5933551d"
+    },
+    ".tools/pv071-native-qualification-first-terminal/reports/tests.json": {
+      "bytes": 15765,
+      "sha256": "a8fed0357196ef98ee84ee8d1212282d6334aec1daa23145daa5cb730f1d62a2"
+    },
+    ".tools/pv071-native-qualification-first-terminal/reports/runtime.json": {
+      "bytes": 2738,
+      "sha256": "a73edbf0b1bec429994e9fa7208d8ee77898a8fdd32379bb698a23fd160ae4fd"
+    },
+    ".tools/pv071-native-qualification-first-terminal/reports/source-verification.json": {
+      "bytes": 2246,
+      "sha256": "35666415c22f62fb98a846c326a6e9b7d1d4cfc0a71a481b0d5ee04b2dc35d49"
+    },
+    ".tools/pv071-native-qualification-first-terminal/reports/native-child-terminal.json": {
+      "bytes": 331,
+      "sha256": "b29adcf8a4d48ec4356ce139e8413b0e47ffd969dcf5d89d7f0d7da1daaff4af"
+    },
+    ".tools/pv071-native-qualification-first-terminal/logs/native-tests.log": {
+      "bytes": 18772,
+      "sha256": "56e147e23cb30a7d4f1f41065f375ec2afa04a997fbfee9535abbc94a35a0a78"
+    },
+    ".tools/pv071-native-qualification-first-terminal/reports/install-check.json": {
+      "bytes": 993,
+      "sha256": "0098658ece1ba9a21ce5383e89c2df3b2aee820ed2fb4ad6ae4f98ad00485cf9"
+    },
+    ".tools/pv071-native-qualification-first-terminal/reports/tests-check.json": {
+      "bytes": 993,
+      "sha256": "7052bd4f53c4779b843991ec6cdf538a890a5ba07caf7632fc888c4d834de11b"
+    },
+    ".tools/pv071-native-qualification-first-terminal/reports/install-checkpoint.json": {
+      "bytes": 1547,
+      "sha256": "35159b1b5381247963c1ed41a8bd0e9ce4892a4e908cfcacfd6caf4c4f449af5"
+    },
+    ".tools/pv071-native-qualification-first-terminal/reports/tests-checkpoint.json": {
+      "bytes": 1671,
+      "sha256": "3c8528df1ce9f34d50956a5e0ff1ac5e3b73893105cc5ef13f9e892e96e8782f"
+    },
+    ".tools/pv071-polygon-source-check.json": {
+      "bytes": 1243,
+      "sha256": "537b2dcf70b48a0996b43c9caa9d76aa7224fc498b51c7db2e8a1cff098e20ae"
+    },
+    ".tools/pv071-boolean-binding-source/BRepBuilderAPI.pyi": {
+      "bytes": 108615,
+      "sha256": "150c1534f65df8662a4f208b96c8dea822777ba33b48c89dbfbb81e1a50513c4"
+    }
+  },
+  "performed_here": {
+    "source_reads_hashes_arithmetic": true,
+    "source_edits": false,
+    "tests_native_imports_CAD": false,
+    "install_network_download_jobs_delegation": false,
+    "local_admission": "DENIEDdefaultshared",
+    "handle": null,
+    "old_run": "permanentobserve-only; neverretry/reuse"
+  }
+}

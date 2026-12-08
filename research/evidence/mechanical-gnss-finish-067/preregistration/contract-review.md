@@ -1,0 +1,11 @@
+# GNSS 067 test-first contract review
+
+**Ready for missing-module RED.** The 30 archived identities comprise 23 producer geometry/source files, the frozen descriptor and six packet blobs. The 28 executing identities comprise those 23 paths with exactly two digest substitutions and five fixed supplemental paths. The docking replacement is included for source identity only. The strip-only collector does not invoke it. All archived STEP or STP evidence remains hash-only. Local inspection confirmed the production module was absent.
+
+Before accepting production GREEN, add a test for combined-axis error. For example, deviations of 0.0015 mm on two axes individually fit the tolerance but exceed the existing 0.002 mm Euclidean limit. Also require true native validity, exactly one connected solid, finite positive volume, finite CoM and full inertia, and coherent finite bounds and extent. Current fixtures cover an invalid shape, disconnected count and nonfinite extent, but leave full native properties unasserted.
+
+Bind the proposed pinset by digest to the exact committed source and dispatch contract. Observe archive and executing bytes independently. The pure comparison seam may take synthetic expectations for tests. Production must never accept a caller-supplied set in place of the reviewed pins. Reject symlink components and ensure the actual checkout imports match the pinned regular files before geometry. The experiments directory is a namespace package, so do not allow alternate import roots to supply missing modules. The explicit closure is of participating inputs.
+
+Shared historical verification should preserve its archived checks, old same-digest worktree comparison and relative validation order. Verify the old path still rejects the successor digests. The collector uses only the decoded frozen strip and independently supplied material plan. Keep the fixture dimensions separate from any observed native property. The broader native plan mentions native bores while the new source-verification plan defers them. Keep the isolated 067 gate scoped to native extent and integrity, with native bore and mating evidence pending.
+
+No tests, native tasks or jobs ran in this review. No production or test file changed.

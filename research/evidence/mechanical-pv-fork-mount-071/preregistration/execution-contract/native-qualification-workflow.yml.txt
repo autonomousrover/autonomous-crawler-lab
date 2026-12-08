@@ -1,0 +1,43 @@
+name: Qualify PV071 native software
+on:
+  push:
+    branches: ['ci/pv071-native-*']
+permissions:
+  contents: read
+jobs:
+  native-method:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/workflows/mechanical-r2.yml
+            tools/pv071_native_ci.py
+            tools/dispatch-mechanical-r2/install_native_python.py
+            tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py
+            tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json
+            configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json
+            configs/mechanical-r2/cad-requirements-lock.txt
+            configs/mechanical-r2/pv071-native-ci-closure.json
+            experiments/mechanical_r2_cad.py
+            experiments/mechanical_r2_boolean.py
+            experiments/mechanical_r2_pv_fork_mount_native_071.py
+            tests/test_mechanical_r2_pv_fork_native_071.py
+      - name: Run the guarded native method validation
+        run: python3 -B tools/pv071_native_ci.py orchestrate --out .tools/pv071-native-ci-evidence
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: pv071-native-ci-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .tools/pv071-native-ci-evidence/summary/
+            .tools/pv071-native-ci-evidence/reports/
+            .tools/pv071-native-ci-evidence/logs/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

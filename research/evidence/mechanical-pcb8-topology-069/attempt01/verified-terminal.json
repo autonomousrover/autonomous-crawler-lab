@@ -1,0 +1,105 @@
+{
+  "observed_at": "2026-12-07T19:14:48.117774+00:00",
+  "run": 47899067762,
+  "job": 146909402636,
+  "source": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+  "marker": "f58cc9c0c091f7ac962f5ca289709ba86b14af4f",
+  "stage_dir": ".tools/native069-terminal/stage/_temp/mechanical-r2-dispatch/stage/native-pcb8-topology069-attempt01",
+  "all_index_files_verified": 11,
+  "stage_bytes": 85444,
+  "expanded_reports": [
+    {
+      "path": "band-0-oracle-census.json.gz",
+      "bytes": 4983,
+      "sha256": "39587cfb7e4a9a1cb44049a6eac024f2773bfc14b5a1d30709cd67059e845748",
+      "expanded_bytes": 120377,
+      "expanded_sha256": "93e6747f858a8607dda1d483a7dda336418972ebfaced00ac9b2980d03c2c0e5"
+    },
+    {
+      "path": "band-0-entire-tray-intersection-readback.json.gz",
+      "bytes": 1721,
+      "sha256": "f3b7035359f11717d04137cbad4ae65d7b132c2d0405ee2b592c3d38e7abad18",
+      "expanded_bytes": 41375,
+      "expanded_sha256": "42fb58f340d132e49ebef1ce3695597c5766c0447b47485a643640807d15f1ef"
+    },
+    {
+      "path": "band-0-entire-tray-intersection-census.json.gz",
+      "bytes": 7202,
+      "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
+      "expanded_bytes": 156025,
+      "expanded_sha256": "07489d92b455e3438038166fa2d9392cce8d34cc0a84ab4838fe18663ea6f96d"
+    },
+    {
+      "path": "band-0-oracle-readback.json.gz",
+      "bytes": 1499,
+      "sha256": "cd0207ed04220769431eb28a7a4d518aee5a53a538f5c1991dd737f7791536d4",
+      "expanded_bytes": 31946,
+      "expanded_sha256": "861a45b56532bec3a958ceddf80a4d5238da04d544c7db801e274fa940d3ae3b"
+    }
+  ],
+  "expanded_total_bytes": 349723,
+  "runtime": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0",
+    "verified_locked_packages": 58,
+    "threads": 1
+  },
+  "phases": {
+    "inputs": {
+      "admission": "ready",
+      "job_id": "native-pcb8-topology069-attempt01-47899067762-inputs",
+      "status": "succeeded",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6866037845611572,
+      "endpoint_group_rss_bytes": 8691712,
+      "peak_rss": "not independently recorded",
+      "cleanup_inventory": "not independently recorded"
+    },
+    "install": {
+      "admission": "ready",
+      "job_id": "native-pcb8-topology069-attempt01-47899067762-install",
+      "status": "succeeded",
+      "exit_code": 0,
+      "elapsed_seconds": 28.789366245269775,
+      "endpoint_group_rss_bytes": 92479488,
+      "peak_rss": "not independently recorded",
+      "cleanup_inventory": "not independently recorded"
+    },
+    "execution": {
+      "admission": "ready",
+      "job_id": "native-pcb8-topology069-attempt01-47899067762-execution",
+      "status": "failed",
+      "exit_code": 1,
+      "elapsed_seconds": 6.5137693881988525,
+      "endpoint_group_rss_bytes": 456646656,
+      "peak_rss": "not independently recorded",
+      "cleanup_inventory": "not independently recorded"
+    }
+  },
+  "collector_result": {
+    "status": "failed",
+    "error": "ValueError: Unqualified or ambiguous retained seam incidence",
+    "readback": {
+      "band-0-entire-tray-intersection": {
+        "changed": [],
+        "historically_comparable": true,
+        "strict_properties": true
+      },
+      "band-0-oracle": {
+        "changed": [],
+        "historically_comparable": true,
+        "strict_properties": true
+      }
+    },
+    "historical_interpretation": "inconclusive",
+    "historical_first_vertex_xyz_mm": null,
+    "historical_boolean_ancestry": null,
+    "body_operations": [],
+    "qualified_controls": [],
+    "continuity_qualified": false,
+    "eligible_final_verdict": false
+  },
+  "interpretation": "Both parents pass exact archived readback and strict properties. Both raw censuses survive; classifier rejects seam incidence. Body operations, leaf/cap proof and four native method controls are unreached. No target clearance or original vehicle/system gate qualified.",
+  "next": "Analyze retained actual census without CAD rerun; preserve immutable failed run. Prepare evidence figure/replay and distinct hosted actual screenshot before terminal research publication. New scientific execution requires a later registered stage, no retry."
+}

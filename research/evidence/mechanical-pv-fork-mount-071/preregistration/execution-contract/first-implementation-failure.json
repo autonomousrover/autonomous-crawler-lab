@@ -1,0 +1,98 @@
+{
+  "verified_at": "2026-12-08T03:10:40.181507+00:00",
+  "run_id": 47976119685,
+  "job_id": 147173781725,
+  "head_source": "8b4ca8af353702f9968d9208559dbea3363613b1",
+  "tested_merge": "c9b2ac0e2bcc727ea4e0fbf4fcc4ee9cf4d2a0cd",
+  "tree": "13c0c8ba4e0e2dd37a5a8853ecda7f289e4d456f",
+  "artifact": {
+    "id": 16130436406,
+    "bytes": 16387,
+    "sha256": "b6cde7129200a1e9ab384080204d625bddfe38c168126e208b913e96da6c7d16",
+    "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/first-implementation-failure-provider.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "ca01fde0a5a0ac11b7ef7e01dfa4fc2c2800fdd9381e8e6819b74a173b852a0e"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "2aa02fed0f436a9944b6fe1dac56a07410182b0ca64041e5460dd732f00f1dd1"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "59ba71d65d8d2868aef7c9e28d6bbe30055b94c524d279de1f0870dad4e8c768"
+    },
+    "hydrate-output.log": {
+      "bytes": 10334,
+      "sha256": "613c36f2ee054e352907f29f171bc399f6d74d26418e93ce4dfbe61ba0ebe90c"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "5be5d8fe89197965e0ff407d0b9fcadee5d49533b58788c2337485db71b6cd59"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "67b85b8def906dff0b086c78fc4dca2b7a311826eb9d1865372fb3b08eefddbe"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "67b85b8def906dff0b086c78fc4dca2b7a311826eb9d1865372fb3b08eefddbe"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "623e688e7081179246ef14aa1fcacd6edfa1128faa5287990f666cc21727f0f4"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "fa1d7ca15364152efc5cf42811b32d24d7adf2136ecc34c69320a11a1c4bf6e7"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1531,
+      "sha256": "4d7517933a92369cf9a604e1f6b438f9273a4526e7f9762a55fcfa3192ed2917"
+    },
+    "validate-output.log": {
+      "bytes": 67246,
+      "sha256": "7cf44dff1399b6ab923b6a2dc8d8ef436ee1a3c2552059e2c964982d5a4b3890"
+    },
+    "validate-terminal.json": {
+      "bytes": 1932,
+      "sha256": "cbb7f92c6f04fcf8e8c6f3ebc1d3559af88604916a534fb547936cfaf73e9e1d"
+    }
+  },
+  "counts": {
+    "wrapper_pass": 7,
+    "combined_total": 168,
+    "combined_pass": 144,
+    "combined_skips": 8,
+    "failed_assertions": 0,
+    "error_records": 18,
+    "errored_methods": 16,
+    "new_ci_pass": 8,
+    "evidence_pass": 2
+  },
+  "error_methods": [
+    "test_32_committed_operations_are_64_frames_in_one_detail_slot",
+    "test_active_sealed_summary_and_external_details_share_8_and_48_limits",
+    "test_corrupt_raw_and_escaping_or_unknown_blob_references_are_rejected",
+    "test_cycles_unknown_source_and_operation_blob_relabeling_write_nothing",
+    "test_fsynced_current_receipts_gate_any_dependent_verdict",
+    "test_interrupted_index_promotion_preserves_raw_prefix_and_prior_blobs",
+    "test_operation_replay_unknown_case_and_missing_result_cannot_gain_credit",
+    "test_oversize_refusal_happens_before_any_write_and_keeps_prior_evidence",
+    "test_recovery_rejects_corrupt_committed_prefix_and_foreign_current_generation",
+    "test_reserved_terminal_survives_fsync_fault_without_claiming_native_success",
+    "test_rotation_charges_real_raw_gzip_index_and_current_overlap",
+    "test_seal_retains_exact_raw_framed_bytes_and_the_same_logical_slot",
+    "test_shared_blob_counts_physical_per_case_aggregate_and_logical_bytes",
+    "test_storage_completion_does_not_qualify_native_geometry_or_vehicle",
+    "test_tighter_expansion_caps_charge_shared_payload_once_per_case",
+    "test_torn_and_valid_unadvertised_result_tails_are_preserved_not_promoted"
+  ],
+  "root_cause": "EvidenceStore._verify shadows terminal JSON payload with integer terminal byte count; later terminal['status'] raises TypeError before storage operations.",
+  "actual_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "limits": "Both fresh shared admissions ready; hydration success, validationexit1/no resource stop. Lateraudit/buildunreached. Cleanupnotindependentlyinventoried.",
+  "native_qualified": false,
+  "next": "Narrow terminal bytecount variable fix under frozen tests, independent review, publish preserved failure and newsource, then guarded full ordinary validation before native qualifier."
+}

@@ -1,0 +1,126 @@
+{
+  "status": "Proposed containment-aware numerical separation method; no native execution, OCP binding/runtime proof still required",
+  "upstream": {
+    "observed_at": "2026-12-07T15:33:26.155939+00:00",
+    "tag": "V8_0_1",
+    "tag_object": "c5605924864829ce8c1e1477f976ffb3880538a8",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "files": [
+      {
+        "repository": "https://github.com/Open-Cascade-SAS/OCCT",
+        "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+        "path": "src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.cxx",
+        "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.cxx",
+        "bytes": 38774,
+        "sha256": "fcb7f45b08681256c3d49ba7b6e6291c905d3ef7d36ef4a5e2b3376beaf6d1c3",
+        "license": "LGPL2.1 with OCCT exception; original header retained"
+      },
+      {
+        "repository": "https://github.com/Open-Cascade-SAS/OCCT",
+        "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+        "path": "src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.hxx",
+        "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.hxx",
+        "bytes": 10533,
+        "sha256": "145389dba7cf81b6f5316b8de23e27745de43c87577dee3cf8a46e586e9e6255",
+        "license": "LGPL2.1 with OCCT exception; original header retained"
+      }
+    ],
+    "scope": "Read-only upstream source review, no packages/native code executed",
+    "moving_docs": "Current public reference served8.0.2; not treated as8.0.1 byte proof. OCP8.0.1.1.0 binding/runtime remains to be verified on hosted host."
+  },
+  "method": {
+    "type": "BRepExtrema_DistShapeShape on exact checked TopoDS_Solid operands with retained realowners, never shell/Compound proxies",
+    "calls": [
+      "empty constructor",
+      "SetMultiThread(False)",
+      "SetDeflection(1e-7)",
+      "LoadS1(actual tray Solid)",
+      "LoadS2(actual screw Solid)",
+      "Perform()",
+      "IsDone()",
+      "NbSolution()",
+      "InnerSolution()",
+      "Value()",
+      "PointOnShape1/2 for bounded solutions"
+    ],
+    "require": [
+      "Perform and IsDone true; actual single closed valid Solid each; actual supported API, no silent fallback",
+      "1..64 finite solutions; InnerSolution false for nominal; finite distance at least0.10mm",
+      "solution point separation agrees with Value within1e-6mm",
+      "before/after exact full states+BREP and owner occurrence/topology unchanged, including distance query itself",
+      "separately completed valid empty pair-local Common with rawfingerprint; never null alone or Value cached from another shape"
+    ]
+  },
+  "algorithm_review": {
+    "source_lines": "cxx TreatmentFunctor and SolidTreatment, Perform lines827 onward; header methods",
+    "solid_dispatch": "Only SOLID/COMPSOLID triggers explicit interior classification; Compound/shell input may omit it and is rejected",
+    "containment": "Both solid directions are checked before boundary extrema; contained vertex yields zero distance and InnerSolution true",
+    "hardcoded_classifier_tolerance_mm": 0.001,
+    "distance_deflection_mm": 1e-07,
+    "qualification": "0.10mm is a proposed nominal numerical separation screening criterion, much larger than source tolerances; not manufacturing clearance or mathematical exactness. Existing strict Common/witness thresholds unchanged. Actual58pin runtime source/binding behavior still must be verified."
+  },
+  "prospective_named_controls": [
+    {
+      "id": "distance-disjoint-boxes",
+      "a": {
+        "xyz": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      "b": {
+        "xyz": [
+          2,
+          0,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": "Value1\u00b11e-6mm, InnerSolutionfalse; unchanged operands"
+    },
+    {
+      "id": "distance-contained-box",
+      "a": {
+        "xyz": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          4,
+          4,
+          4
+        ]
+      },
+      "b": {
+        "xyz": [
+          1,
+          1,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": "Value0 within1e-7mm, InnerSolutiontrue, IsDone true; both argument orders. A boundary-only calculation would incorrectly give1mm; reject it."
+    }
+  ],
+  "limitations": [
+    "These are newly proposed control units that require planned registration before execution; no historical064gate change",
+    "Source review is upstream8.0.1, current reference site8.0.2 not used as exact runtime proof",
+    "A failed/unsupported binding, mutating distance call, absent containment control or invalidCommon prevents nominal acceptance",
+    "No clearance claim for raw print/mount tolerance or actual vehicle"
+  ]
+}

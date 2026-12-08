@@ -1,0 +1,31 @@
+{
+  "status": "Single-field correction implemented; runtime behavior awaits hosted verification.",
+  "module": "experiments/mechanical_r2_pcb8_local_trim_native_070.py",
+  "bytes": 28535,
+  "sha256": "0d79afa93def9537e34f701e53222c0c5a9d181b045e31cd63f6df21ea8c0494",
+  "previous_sha256": "0420b5697670da632d60c77ed5652d41253fe61c2ad8be5a5160570d2b00ba55",
+  "added_line": 217,
+  "diff": "+    row[\"adaptor_3d_edge\"] = bindings[\"installed_edge\"][\"handle\"]",
+  "meaning": "The field exposes the existing live ticket acquired from BRepAdaptor_Curve.Edge() with the actual owner, signed coedge path and returned native shape. The nested association continues to supply both poses and IsSame/IsEqual observations. Main can independently validate the ticket against the intended signed occurrence and owner. There is no second native query.",
+  "unchanged_source_dependency": {
+    "path": "experiments/mechanical_r2_pcb8_topology_native_069.py",
+    "sha256": "b551ebe8594d8b37db0812620ced54afb79380782d1592b64749cf4c6ac97dbb"
+  },
+  "source_closure": "All imports, protocol-v3 input, authenticated P BREP/census, native methods and storage callbacks match the archived 0420 observer. Full exact closure and native caveats are recorded in pcb8-070-native-implementation.json.",
+  "verification": "Removed exactly the one new line in memory; resulting bytes equal the archived pre-fix module. Parsed candidate with ast.parse(feature_version=(3,11)). Source/data checks only.",
+  "focused_software_red": {
+    "run": 47925200583,
+    "job": 146998556329,
+    "artifact": 16105848334,
+    "bytes": 15532,
+    "sha256": "7098aea68feec26fd8cf1b0f34d23cf8f644605938f2ff06896f2323d1f91064",
+    "remote_source": "506c375ed5498a3880be0d3913303cdfc5987e6f",
+    "local_commit": "9795ab21cbbdd0b6fcbba9f0b340e5ef152f7a7b",
+    "tree": "8d7542f835779581b2d52a09e3632fd5326d7ca2",
+    "tested_merge": "20c19f45773581c098e6e2c6350e1ced8fe9134c"
+  },
+  "red_receipt_path": ".tools/pcb8-070-initial-implementation-actual-red.json",
+  "red_receipt_sha256": "805a925ceb46596b67b7663a4918818a0c6ae1450340349e64ee19d95c7b911e",
+  "interpretation": "The coordinator preserved 7 failures and 14 errors across 113 combined tests. Earlier diagnostic errors mask some later checks. This software RED did not isolate the missing native 3D field or execute the native observer. No tests, native imports or jobs were run for this change.",
+  "handoff": "Independent review and fresh hosted software verification precede any native request."
+}

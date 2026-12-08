@@ -1,0 +1,1204 @@
+{
+  "scope": "Proposed 064 method only; no execution or fit conclusion",
+  "baseline_063": {
+    "run_id": 47801295011,
+    "marker": "3c502108c62b2f32503f72614447ce0a25d836a0",
+    "prior_global_run": 47793662979,
+    "outcome": "Valid translated empty result with null accepted volume and unchanged operands"
+  },
+  "sources": [
+    {
+      "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+      "path": "configs/mechanical-r2/system-placement-056-freeze.json",
+      "sha256": "639919f1a41ae89abcbb000d000f21ed815f01c41d20ba7abfe77813c0c4e4e0",
+      "bytes": 15029673
+    },
+    {
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "path": "results/mechanical-r2/056-run-01/cases/nominal-selected.json",
+      "sha256": "c9ba2e5c2bf99d5c521ea6fac005f81ecd91c8cc2c27996963c9a39079e56a0d",
+      "bytes": 9103498
+    },
+    {
+      "commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+      "path": "results/mechanical-r2/056-run-01/native-properties.json",
+      "sha256": "d0bcf0543f92a4d415f8960fc6a01fef0f9e0a1a791f815ae230b0f693ccb402",
+      "bytes": 1787544
+    }
+  ],
+  "recorded_native_window_aggregate": {
+    "enabled": true,
+    "built": 1009,
+    "reused": 8769,
+    "fallback": 43,
+    "pad_mm": 0.01,
+    "max_per_parent": 64
+  },
+  "recorded_STEP_window_aggregate": {
+    "enabled": true,
+    "built": 1010,
+    "reused": 8768,
+    "fallback": 43,
+    "pad_mm": 0.01,
+    "max_per_parent": 64
+  },
+  "thresholds": {
+    "analytic_agreement_mm3": 1e-09,
+    "pair_mm3": 1e-06,
+    "witness_mm3": 1e-07
+  },
+  "existing_dispatch_policy": {
+    "schema_version": 1,
+    "min_free_disk_gib": 6,
+    "min_available_memory_mib": 2048,
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720,
+    "poll_seconds": 2,
+    "output_limit_mib": 4
+  },
+  "workflow_timeout_minutes": 44,
+  "cases": [
+    {
+      "name": "smallest-known-positive",
+      "scheduling": "first",
+      "owners": [
+        {
+          "label": "PCB8/PCB8-tray",
+          "solid_index": 0,
+          "datum_mm": [
+            6,
+            136.25,
+            138
+          ],
+          "kind": "box",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 21,
+          "primitive_unions": 18,
+          "path_segments": 0,
+          "frozen_owner_properties": {
+            "volume_mm3": 30651.749341847593,
+            "com_mm": [
+              58.9130108159932,
+              162.29740536775154,
+              146.35796556711819
+            ],
+            "central_inertia_mm5": [
+              [
+                21103124.883218218,
+                -819092.4704993814,
+                1805876.2958751451
+              ],
+              [
+                -819092.4704993814,
+                32644293.418908894,
+                -133674.95299746376
+              ],
+              [
+                1805876.2958751451,
+                -133674.95299746376,
+                45982546.19559991
+              ]
+            ],
+            "bounds_mm": [
+              [
+                5.99999985,
+                123.99999985,
+                137.99999985
+              ],
+              [
+                120.00000015,
+                201.25000015,
+                180.50000015
+              ]
+            ],
+            "valid": true,
+            "group": "PCB8",
+            "role": "printed",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          }
+        },
+        {
+          "label": "dock/PCB8-post0-screw",
+          "solid_index": 0,
+          "datum_mm": [
+            29.5,
+            189.25,
+            130.68200000000002
+          ],
+          "kind": "cylinder",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 0,
+          "primitive_unions": 1,
+          "path_segments": 0,
+          "frozen_owner_properties": {
+            "volume_mm3": 141.96071803408887,
+            "com_mm": [
+              31.0,
+              190.75,
+              138.94548547717844
+            ],
+            "central_inertia_mm5": [
+              [
+                2316.4539108882673,
+                -5.115907697472721e-13,
+                2.5011104298755527e-12
+              ],
+              [
+                -5.115907697472721e-13,
+                2316.4539108882636,
+                6.821210263296962e-13
+              ],
+              [
+                2.5011104298755527e-12,
+                6.821210263296962e-13,
+                349.02971662919947
+              ]
+            ],
+            "bounds_mm": [
+              [
+                28.2499999,
+                187.9999999,
+                130.68199990000002
+              ],
+              [
+                33.7500001,
+                193.5000001,
+                143.6820001
+              ]
+            ],
+            "valid": true,
+            "group": "frame hardware",
+            "role": "fastener",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          }
+        }
+      ],
+      "native": {
+        "pair": {
+          "pair": [
+            [
+              "PCB8/PCB8-tray",
+              0
+            ],
+            [
+              "dock/PCB8-post0-screw",
+              0
+            ]
+          ],
+          "gross_mm3": 0.011918107087989722
+        },
+        "collision": {
+          "pair": [
+            [
+              "PCB8/PCB8-tray",
+              0
+            ],
+            [
+              "dock/PCB8-post0-screw",
+              0
+            ]
+          ],
+          "gross_mm3": 0.011918107087989722,
+          "outside_mm3": 0.011918107087989722
+        }
+      },
+      "historical_STEP": {
+        "pair": {
+          "pair": [
+            [
+              "PCB8/PCB8-tray",
+              0
+            ],
+            [
+              "dock/PCB8-post0-screw",
+              0
+            ]
+          ],
+          "gross_mm3": 0.011918107087990047
+        },
+        "collision": {
+          "pair": [
+            [
+              "PCB8/PCB8-tray",
+              0
+            ],
+            [
+              "dock/PCB8-post0-screw",
+              0
+            ]
+          ],
+          "gross_mm3": 0.011918107087990047,
+          "outside_mm3": 0.011918107087990047
+        }
+      },
+      "historical_clip_candidates": [],
+      "contacts": []
+    },
+    {
+      "name": "same-tack-jacket-reference",
+      "scheduling": "first",
+      "owners": [
+        {
+          "label": "harness/cut-023",
+          "solid_index": 6,
+          "datum_mm": [
+            5.926252236463576,
+            16.825281028631096,
+            82.37358542355723
+          ],
+          "kind": "routing",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 0,
+          "primitive_unions": 0,
+          "path_segments": 19,
+          "frozen_owner_properties": {
+            "volume_mm3": 960.4686997731446,
+            "com_mm": [
+              131.12515264179717,
+              97.87060833843084,
+              110.47988867223376
+            ],
+            "central_inertia_mm5": [
+              [
+                3393179.0352363028,
+                4507567.581493013,
+                443144.3461516816
+              ],
+              [
+                4507567.581493013,
+                7273806.37306558,
+                -213546.75895849615
+              ],
+              [
+                443144.3461516816,
+                -213546.75895849615,
+                10299511.872903686
+              ]
+            ],
+            "bounds_mm": [
+              [
+                6.926252026893789,
+                17.81678114567255,
+                83.37310143824675
+              ],
+              [
+                271.4519945886873,
+                185.56832375622838,
+                133.84222388442063
+              ]
+            ],
+            "valid": true,
+            "group": "harness",
+            "role": "wire",
+            "references": [
+              "W1503"
+            ],
+            "parent": null,
+            "stock_ref": null
+          }
+        },
+        {
+          "label": "tack/cut-023-2",
+          "solid_index": 0,
+          "datum_mm": [
+            210.3150185899596,
+            38.21688927205428,
+            93.36836008805568
+          ],
+          "kind": "tack",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 0,
+          "primitive_unions": 0,
+          "path_segments": 2,
+          "frozen_owner_properties": {
+            "volume_mm3": 0.5358300429962752,
+            "com_mm": [
+              212.6588753748526,
+              40.50221382913428,
+              95.47531974052822
+            ],
+            "central_inertia_mm5": [
+              [
+                0.32925024076624254,
+                -0.054322852890688944,
+                -0.03131512840496953
+              ],
+              [
+                -0.054322852890688944,
+                0.31106327995073,
+                0.026494805890694195
+              ],
+              [
+                -0.03131512840496953,
+                0.026494805890694195,
+                0.2803070852913976
+              ]
+            ],
+            "bounds_mm": [
+              [
+                211.59004056802655,
+                39.40939649193848,
+                94.42309556739995
+              ],
+              [
+                213.72933533820535,
+                41.59189940025536,
+                96.53073882564522
+              ]
+            ],
+            "valid": true,
+            "group": "harness",
+            "role": "adhesive",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          },
+          "wire": "harness/cut-023",
+          "retainer": "retainer/1112",
+          "parent": "J1524/J1524-tray",
+          "parent_datum_mm": [
+            206,
+            40,
+            79
+          ],
+          "seat": {
+            "wire": "harness/cut-023",
+            "at": 113.23282313465634,
+            "bond": "tack/cut-023-2",
+            "branch": "retainer/1112"
+          }
+        }
+      ],
+      "native": {
+        "pair": {
+          "pair": [
+            [
+              "harness/cut-023",
+              6
+            ],
+            [
+              "tack/cut-023-2",
+              0
+            ]
+          ],
+          "gross_mm3": 0.0
+        },
+        "collision": null
+      },
+      "historical_STEP": {
+        "pair": {
+          "pair": [
+            [
+              "harness/cut-023",
+              6
+            ],
+            [
+              "tack/cut-023-2",
+              0
+            ]
+          ],
+          "gross_mm3": 0.0
+        },
+        "collision": null
+      },
+      "historical_clip_candidates": [],
+      "contacts": []
+    },
+    {
+      "name": "two-sector-printed-parent",
+      "scheduling": "first",
+      "owners": [
+        {
+          "label": "J1524/J1524-tray",
+          "solid_index": 0,
+          "datum_mm": [
+            206,
+            40,
+            79
+          ],
+          "kind": "box",
+          "guide_count": 17,
+          "bore_count": 59,
+          "primitive_cuts": 22,
+          "primitive_unions": 16,
+          "path_segments": 0,
+          "frozen_owner_properties": {
+            "volume_mm3": 10144.239492256938,
+            "com_mm": [
+              226.8434967512335,
+              52.9963088118063,
+              86.62049882456145
+            ],
+            "central_inertia_mm5": [
+              [
+                1785327.401815887,
+                -216967.3865124504,
+                -32145.78833380295
+              ],
+              [
+                -216967.3865124504,
+                2773643.077662845,
+                19895.696836635354
+              ],
+              [
+                -32145.78833380295,
+                19895.696836635354,
+                3583787.074985192
+              ]
+            ],
+            "bounds_mm": [
+              [
+                179.7862152515489,
+                20.05166067012219,
+                71.03014705958864
+              ],
+              [
+                256.5571173191432,
+                73.07723121294713,
+                110.995638529522
+              ]
+            ],
+            "valid": true,
+            "group": "J1524",
+            "role": "printed",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          }
+        },
+        {
+          "label": "tack/cut-023-2",
+          "solid_index": 0,
+          "datum_mm": [
+            210.3150185899596,
+            38.21688927205428,
+            93.36836008805568
+          ],
+          "kind": "tack",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 0,
+          "primitive_unions": 0,
+          "path_segments": 2,
+          "frozen_owner_properties": {
+            "volume_mm3": 0.5358300429962752,
+            "com_mm": [
+              212.6588753748526,
+              40.50221382913428,
+              95.47531974052822
+            ],
+            "central_inertia_mm5": [
+              [
+                0.32925024076624254,
+                -0.054322852890688944,
+                -0.03131512840496953
+              ],
+              [
+                -0.054322852890688944,
+                0.31106327995073,
+                0.026494805890694195
+              ],
+              [
+                -0.03131512840496953,
+                0.026494805890694195,
+                0.2803070852913976
+              ]
+            ],
+            "bounds_mm": [
+              [
+                211.59004056802655,
+                39.40939649193848,
+                94.42309556739995
+              ],
+              [
+                213.72933533820535,
+                41.59189940025536,
+                96.53073882564522
+              ]
+            ],
+            "valid": true,
+            "group": "harness",
+            "role": "adhesive",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          },
+          "wire": "harness/cut-023",
+          "retainer": "retainer/1112",
+          "parent": "J1524/J1524-tray",
+          "parent_datum_mm": [
+            206,
+            40,
+            79
+          ],
+          "seat": {
+            "wire": "harness/cut-023",
+            "at": 113.23282313465634,
+            "bond": "tack/cut-023-2",
+            "branch": "retainer/1112"
+          }
+        }
+      ],
+      "native": {
+        "pair": {
+          "pair": [
+            [
+              "J1524/J1524-tray",
+              0
+            ],
+            [
+              "tack/cut-023-2",
+              0
+            ]
+          ],
+          "error": "Invalid OCCT common result"
+        },
+        "collision": null
+      },
+      "historical_STEP": {
+        "pair": {
+          "pair": [
+            [
+              "J1524/J1524-tray",
+              0
+            ],
+            [
+              "tack/cut-023-2",
+              0
+            ]
+          ],
+          "gross_mm3": 0.0
+        },
+        "collision": null
+      },
+      "historical_clip_candidates": [
+        {
+          "operand": "J1524/J1524-tray",
+          "bounds_mm": [
+            [
+              176.0,
+              16.0,
+              48.0
+            ],
+            [
+              240.0,
+              80.0,
+              112.0
+            ]
+          ],
+          "width_mm": 64.0,
+          "pad_mm": 0.01,
+          "basis": "Derived candidate from packet other-owner bounds; actual clip/fallback unrecorded"
+        }
+      ],
+      "contacts": []
+    },
+    {
+      "name": "large-persistent-printed-parent",
+      "scheduling": "later-separate",
+      "owners": [
+        {
+          "label": "frame/deck-2",
+          "solid_index": 0,
+          "datum_mm": [
+            0,
+            0,
+            130
+          ],
+          "kind": "box",
+          "guide_count": 114,
+          "bore_count": 478,
+          "primitive_cuts": 102,
+          "primitive_unions": 74,
+          "path_segments": 0,
+          "frozen_owner_properties": {
+            "volume_mm3": 292051.346390513,
+            "com_mm": [
+              159.2344295947398,
+              109.08541947621015,
+              159.06112208258978
+            ],
+            "central_inertia_mm5": [
+              [
+                1858281370.1977754,
+                -14744810.325855255,
+                -81030269.78632641
+              ],
+              [
+                -14744810.325855255,
+                3505521724.504031,
+                -1564354.5266183615
+              ],
+              [
+                -81030269.78632641,
+                -1564354.5266183615,
+                4900821245.901464
+              ]
+            ],
+            "bounds_mm": [
+              [
+                -1.5e-07,
+                -10.00000015,
+                94.81851809422974
+              ],
+              [
+                310.00000015,
+                220.00000015,
+                210.00000015
+              ]
+            ],
+            "valid": true,
+            "group": "enclosure",
+            "role": "printed",
+            "references": [
+              "MECH2"
+            ],
+            "parent": null,
+            "stock_ref": null
+          }
+        },
+        {
+          "label": "tack/cut-156-0",
+          "solid_index": 0,
+          "datum_mm": [
+            42.3305778111016,
+            37.787161594614844,
+            117.42190346593011
+          ],
+          "kind": "tack",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 0,
+          "primitive_unions": 0,
+          "path_segments": 1,
+          "frozen_owner_properties": {
+            "volume_mm3": 0.5358300429962757,
+            "com_mm": [
+              44.464155401571695,
+              40.245920077628796,
+              119.42686635939708
+            ],
+            "central_inertia_mm5": [
+              [
+                0.28379180343586086,
+                0.04413634052801285,
+                0.007371270607819724
+              ],
+              [
+                0.04413634052801285,
+                0.36875917419661164,
+                0.01732650087149068
+              ],
+              [
+                0.007371270607819724,
+                0.01732650087149068,
+                0.2680277764453649
+              ]
+            ],
+            "bounds_mm": [
+              [
+                43.39959519155261,
+                39.30245024674997,
+                118.43547000770204
+              ],
+              [
+                45.52980343048429,
+                41.18227948640554,
+                120.38992196526101
+              ]
+            ],
+            "valid": true,
+            "group": "harness",
+            "role": "adhesive",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          },
+          "wire": "harness/cut-156",
+          "retainer": "retainer/550",
+          "parent": "frame/deck-2",
+          "parent_datum_mm": [
+            0,
+            0,
+            130
+          ],
+          "seat": {
+            "wire": "harness/cut-156",
+            "at": 60.67066015232648,
+            "bond": "tack/cut-156-0",
+            "branch": "retainer/550"
+          }
+        }
+      ],
+      "native": {
+        "pair": {
+          "pair": [
+            [
+              "frame/deck-2",
+              0
+            ],
+            [
+              "tack/cut-156-0",
+              0
+            ]
+          ],
+          "error": "Invalid OCCT common result"
+        },
+        "collision": null
+      },
+      "historical_STEP": {
+        "pair": {
+          "pair": [
+            [
+              "frame/deck-2",
+              0
+            ],
+            [
+              "tack/cut-156-0",
+              0
+            ]
+          ],
+          "error": "Invalid OCCT common result"
+        },
+        "collision": null
+      },
+      "historical_clip_candidates": [
+        {
+          "operand": "frame/deck-2",
+          "bounds_mm": [
+            [
+              16.0,
+              16.0,
+              80.0
+            ],
+            [
+              80.0,
+              80.0,
+              144.0
+            ]
+          ],
+          "width_mm": 64.0,
+          "pad_mm": 0.01,
+          "basis": "Derived candidate from packet other-owner bounds; actual clip/fallback unrecorded"
+        }
+      ],
+      "contacts": []
+    },
+    {
+      "name": "fork-positive-with-head-seat",
+      "scheduling": "later-separate",
+      "owners": [
+        {
+          "label": "exterior/pv-plug-fork",
+          "solid_index": 0,
+          "datum_mm": [
+            135,
+            139,
+            210
+          ],
+          "kind": "box",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 6,
+          "primitive_unions": 3,
+          "path_segments": 0,
+          "frozen_owner_properties": {
+            "volume_mm3": 2057.891931665945,
+            "com_mm": [
+              147.7131660677087,
+              139.3650270757318,
+              224.40823885913244
+            ],
+            "central_inertia_mm5": [
+              [
+                360735.20950025506,
+                2440.763844605438,
+                -7619.387909408484
+              ],
+              [
+                2440.763844605438,
+                328908.4728786786,
+                53943.13410572246
+              ],
+              [
+                -7619.387909408484,
+                53943.13410572246,
+                103382.48069754266
+              ]
+            ],
+            "bounds_mm": [
+              [
+                134.99999985,
+                118.99999985,
+                209.99999985
+              ],
+              [
+                159.00000015,
+                148.0000001,
+                244.50000015
+              ]
+            ],
+            "valid": true,
+            "group": "exterior",
+            "role": "printed",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          }
+        },
+        {
+          "label": "exterior/fork-1-screw",
+          "solid_index": 0,
+          "datum_mm": [
+            153.0,
+            142.0,
+            203
+          ],
+          "kind": "cylinder",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 0,
+          "primitive_unions": 1,
+          "path_segments": 0,
+          "frozen_owner_properties": {
+            "volume_mm3": 141.96071803408884,
+            "com_mm": [
+              154.5,
+              143.5,
+              211.26348547717842
+            ],
+            "central_inertia_mm5": [
+              [
+                2316.45391088828,
+                -6.252776074688882e-13,
+                -6.821210263296962e-13
+              ],
+              [
+                -6.252776074688882e-13,
+                2316.453910888278,
+                -2.2737367544323206e-13
+              ],
+              [
+                -6.821210263296962e-13,
+                -2.2737367544323206e-13,
+                349.02971662920015
+              ]
+            ],
+            "bounds_mm": [
+              [
+                151.7499999,
+                140.7499999,
+                202.9999999
+              ],
+              [
+                157.2500001,
+                146.2500001,
+                216.0000001
+              ]
+            ],
+            "valid": true,
+            "group": "frame hardware",
+            "role": "fastener",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          }
+        }
+      ],
+      "native": {
+        "pair": {
+          "pair": [
+            [
+              "exterior/pv-plug-fork",
+              0
+            ],
+            [
+              "exterior/fork-1-screw",
+              0
+            ]
+          ],
+          "gross_mm3": 0.22608219617231895
+        },
+        "collision": {
+          "pair": [
+            [
+              "exterior/pv-plug-fork",
+              0
+            ],
+            [
+              "exterior/fork-1-screw",
+              0
+            ]
+          ],
+          "gross_mm3": 0.22608219617231895,
+          "outside_mm3": 0.22600683544026162
+        }
+      },
+      "historical_STEP": {
+        "pair": {
+          "pair": [
+            [
+              "exterior/pv-plug-fork",
+              0
+            ],
+            [
+              "exterior/fork-1-screw",
+              0
+            ]
+          ],
+          "gross_mm3": 0.22608219617231895
+        },
+        "collision": {
+          "pair": [
+            [
+              "exterior/pv-plug-fork",
+              0
+            ],
+            [
+              "exterior/fork-1-screw",
+              0
+            ]
+          ],
+          "gross_mm3": 0.22608219617231895,
+          "outside_mm3": 0.22600683544026162
+        }
+      },
+      "historical_clip_candidates": [],
+      "contacts": [
+        {
+          "pair": [
+            "exterior/fork-1-screw",
+            "exterior/pv-plug-fork"
+          ],
+          "region": {
+            "xyz": [
+              151.3,
+              140.3,
+              212.999
+            ],
+            "size": [
+              6.4,
+              6.4,
+              0.002
+            ],
+            "kind": "box"
+          },
+          "reason": "head seating"
+        }
+      ]
+    },
+    {
+      "name": "deck-positive",
+      "scheduling": "later-separate",
+      "owners": [
+        {
+          "label": "frame/deck-0",
+          "solid_index": 0,
+          "datum_mm": [
+            0,
+            208,
+            2
+          ],
+          "kind": "box",
+          "guide_count": 88,
+          "bore_count": 301,
+          "primitive_cuts": 122,
+          "primitive_unions": 86,
+          "path_segments": 0,
+          "frozen_owner_properties": {
+            "volume_mm3": 276954.55582014524,
+            "com_mm": [
+              153.9440085910357,
+              102.58599806161583,
+              51.06125179963911
+            ],
+            "central_inertia_mm5": [
+              [
+                1625931270.287764,
+                30229858.521778107,
+                8671419.205738783
+              ],
+              [
+                30229858.521778107,
+                3110020232.220502,
+                14379339.439012527
+              ],
+              [
+                8671419.205738783,
+                14379339.439012527,
+                4413127266.693029
+              ]
+            ],
+            "bounds_mm": [
+              [
+                -1e-06,
+                -10.000001,
+                1.9999999
+              ],
+              [
+                310.000001,
+                220.000001,
+                122.7042819082463
+              ]
+            ],
+            "valid": true,
+            "group": "enclosure",
+            "role": "printed",
+            "references": [
+              "MECH2"
+            ],
+            "parent": null,
+            "stock_ref": null
+          }
+        },
+        {
+          "label": "PCB10/PCB10-tray",
+          "solid_index": 0,
+          "datum_mm": [
+            228,
+            98,
+            60
+          ],
+          "kind": "box",
+          "guide_count": 0,
+          "bore_count": 0,
+          "primitive_cuts": 13,
+          "primitive_unions": 5,
+          "path_segments": 0,
+          "frozen_owner_properties": {
+            "volume_mm3": 4122.375880540052,
+            "com_mm": [
+              254.38303663569067,
+              114.02148984400438,
+              60.681756434518896
+            ],
+            "central_inertia_mm5": [
+              [
+                376469.5988236936,
+                -46020.50702425279,
+                29202.757515267527
+              ],
+              [
+                -46020.50702425279,
+                1029857.294464719,
+                11796.103917620974
+              ],
+              [
+                29202.757515267527,
+                11796.103917620974,
+                1366806.6264933227
+              ]
+            ],
+            "bounds_mm": [
+              [
+                227.99999985,
+                97.99999985,
+                50.99999985
+              ],
+              [
+                278.00000015,
+                128.00000015,
+                63.00000015
+              ]
+            ],
+            "valid": true,
+            "group": "PCB10",
+            "role": "printed",
+            "references": [],
+            "parent": null,
+            "stock_ref": null
+          }
+        }
+      ],
+      "native": {
+        "pair": {
+          "pair": [
+            [
+              "frame/deck-0",
+              0
+            ],
+            [
+              "PCB10/PCB10-tray",
+              0
+            ]
+          ],
+          "gross_mm3": 6.648890000000097
+        },
+        "collision": {
+          "pair": [
+            [
+              "frame/deck-0",
+              0
+            ],
+            [
+              "PCB10/PCB10-tray",
+              0
+            ]
+          ],
+          "gross_mm3": 6.648890000000097,
+          "outside_mm3": 6.648890000000097
+        }
+      },
+      "historical_STEP": {
+        "pair": {
+          "pair": [
+            [
+              "frame/deck-0",
+              0
+            ],
+            [
+              "PCB10/PCB10-tray",
+              0
+            ]
+          ],
+          "gross_mm3": 6.64889000000016
+        },
+        "collision": {
+          "pair": [
+            [
+              "frame/deck-0",
+              0
+            ],
+            [
+              "PCB10/PCB10-tray",
+              0
+            ]
+          ],
+          "gross_mm3": 6.64889000000016,
+          "outside_mm3": 6.64889000000016
+        }
+      },
+      "historical_clip_candidates": [
+        {
+          "operand": "frame/deck-0",
+          "bounds_mm": [
+            [
+              160.0,
+              32.0,
+              -32.0
+            ],
+            [
+              288.0,
+              160.0,
+              96.0
+            ]
+          ],
+          "width_mm": 128.0,
+          "pad_mm": 0.01,
+          "basis": "Derived candidate from packet other-owner bounds; actual clip/fallback unrecorded"
+        }
+      ],
+      "contacts": []
+    }
+  ]
+}

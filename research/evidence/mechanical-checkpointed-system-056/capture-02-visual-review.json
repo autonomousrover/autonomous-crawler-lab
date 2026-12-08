@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "scope": "Separate human visual review; original capture audit and PNG bytes preserved.",
+  "source": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "504054daad65451eb0f0a5e6329e05de4c7d6514",
+    "path": "web/mechanical-r2/index.html"
+  },
+  "capture_started_at": "2026-12-06T13:58:21.922Z",
+  "capture_finished_at": "2026-12-06T13:59:05.495Z",
+  "machine_audit_status": "passed",
+  "visual_review_status": "correction_required",
+  "findings": [
+    "All seven actual screenshots inspected; original roof/mast/antenna and full enclosure geometry visible.",
+    "Viewer header hardcodes Engineering record / 055 while raw dataset and manifest identify 056-run-01.",
+    "Sidebar omits 245 nominal invalid native Common results; future corrected viewer must disclose the raw count."
+  ],
+  "files": [
+    {
+      "path": "capture-02/assembled-desktop.png",
+      "sha256": "26010c663058fb42eb88d6480e35c0ee997fa86f6e1a209c7224bf8f45425f23",
+      "bytes": 315366,
+      "inspection": "Inspected in full by integration owner before v0.8.0 resumption; recorded CAD visible; obsolete 055 heading present."
+    },
+    {
+      "path": "capture-02/inside-desktop.png",
+      "sha256": "8c04ffd0daa90c6abe70b2d0455183ca17febfdd5bc8debef5acd36c8c7512e3",
+      "bytes": 354041,
+      "inspection": "Inspected in full by integration owner before v0.8.0 resumption; recorded CAD visible; obsolete 055 heading present."
+    },
+    {
+      "path": "capture-02/exploded-desktop.png",
+      "sha256": "6148ab90cc88e27e2457255115c51e101700d120b631ecddbb021f37cf08c4cf",
+      "bytes": 348482,
+      "inspection": "Inspected in full by integration owner before v0.8.0 resumption; recorded CAD visible; obsolete 055 heading present."
+    },
+    {
+      "path": "capture-02/section-desktop.png",
+      "sha256": "7723ce4fd8f072438dca19783f090ec331b812d216889befa7024171ae6b86b9",
+      "bytes": 352025,
+      "inspection": "Inspected in full by integration owner before v0.8.0 resumption; recorded CAD visible; obsolete 055 heading present."
+    },
+    {
+      "path": "capture-02/pack-access-desktop.png",
+      "sha256": "3c1e1a7ea59187a592db6d6b8a323a8b16ce6ccda3e6ec0d1bace4a6a2932c83",
+      "bytes": 386616,
+      "inspection": "Inspected in full by integration owner before v0.8.0 resumption; recorded CAD visible; obsolete 055 heading present."
+    },
+    {
+      "path": "capture-02/comparator-desktop.png",
+      "sha256": "d12757d7be0f9b93a589bda4a2952414ecc2524b57eaa4620d2bba63a55b784e",
+      "bytes": 378486,
+      "inspection": "Inspected in full by integration owner before v0.8.0 resumption; recorded CAD visible; obsolete 055 heading present."
+    },
+    {
+      "path": "capture-02/assembled-mobile.png",
+      "sha256": "f58e275c85ca0f62d3b07a7d3e84e65d13193520080cd9bf37e407b5175591d4",
+      "bytes": 83614,
+      "inspection": "Inspected in full by integration owner before v0.8.0 resumption; recorded CAD visible; obsolete 055 heading present."
+    }
+  ],
+  "next_step": "Review corrected viewer and capture again as a new GitHub-hosted, dispatcher-admitted attempt. Do not overwrite capture-01 or capture-02.",
+  "physical_acceptance": false
+}

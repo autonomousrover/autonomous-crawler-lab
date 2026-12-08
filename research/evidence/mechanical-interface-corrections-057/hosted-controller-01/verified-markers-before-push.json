@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "reviewed_source": "ebc2b0c23ecfbdcf391e11123c0f7002f0f15f94",
+  "observed_at": "2026-12-06T22:03:55.619173+00:00",
+  "modes": [
+    {
+      "mode": "interface057-probe01",
+      "branch": "dispatch/mechanical-r2/interface057-probe01",
+      "marker_commit": "9c0caea698c5b69a78e477fe35b39b87c76db349",
+      "source_parent": "ebc2b0c23ecfbdcf391e11123c0f7002f0f15f94",
+      "request": {
+        "schema_version": 1,
+        "mode": "interface057-probe01",
+        "event": "push",
+        "source_commit": "ebc2b0c23ecfbdcf391e11123c0f7002f0f15f94"
+      },
+      "request_sha256": "c040748acfd2c9ff8ab48f22d8c8382d960070657493db7fe224396aed6c6f1f",
+      "remote_ref_before_push": "",
+      "prior_runs_response_sha256": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+      "prior_run_total_count": 0,
+      "verified_request_only": true,
+      "status": "verified_not_pushed"
+    },
+    {
+      "mode": "capture056-attempt03",
+      "branch": "dispatch/mechanical-r2/capture056-attempt03",
+      "marker_commit": "a3b173b8f6b5afabdd6a1f4f9b0bafea281173de",
+      "source_parent": "ebc2b0c23ecfbdcf391e11123c0f7002f0f15f94",
+      "request": {
+        "schema_version": 1,
+        "mode": "capture056-attempt03",
+        "event": "push",
+        "source_commit": "ebc2b0c23ecfbdcf391e11123c0f7002f0f15f94"
+      },
+      "request_sha256": "c2d603ef3204bb969d2e2e44305aa5dbcf6684617707b8ed09e5a67d009eac3d",
+      "remote_ref_before_push": "",
+      "prior_runs_response_sha256": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+      "prior_run_total_count": 0,
+      "verified_request_only": true,
+      "status": "verified_not_pushed"
+    }
+  ],
+  "contract": "Controller verifies reviewed source parent, exact request-only marker, absent remote ref and no prior branch run before one push; preserve refs and run history; no branch deletion or workflow rerun.",
+  "local_partial_clone_note": "write-tree --missing-ok preserves unchanged promisor references from the verified published parent; lazy fetch disabled. Exact diff independently proves only one new request blob. No historical blobs downloaded."
+}

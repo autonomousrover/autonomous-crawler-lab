@@ -1,0 +1,173 @@
+{
+  "status": "Five immutable-candidate visualization files authored and statically inspected. Actual browser capture and visual inspection remain pending.",
+  "source": {
+    "native_run": 47936545214,
+    "native_job": 147038601642,
+    "native_source": "7e5938207ea12d3c9daca1c7dca22583501becae",
+    "marker": "1c68f1ca086bceda62255f7249339a01ad04b3ee",
+    "raw_commit": "9e58ecc18aa3e9343e44ec21579bdc3746e5b613",
+    "raw_tree": "470f06ab0bffa9138c1bda5a6e3e5122b4b3052b",
+    "raw_base_url": "https://github.com/pwdel/autonomous-crawler-lab/blob/9e58ecc18aa3e9343e44ec21579bdc3746e5b613/research/evidence/mechanical-pcb8-local-trim-070/",
+    "zip_source": {
+      "bytes": 611835,
+      "id": 16109824977,
+      "indexed_members": 347,
+      "path": "attempt01/provider-stage.zip",
+      "sha256": "c4f7084af459d18c6c00598eafde0542948def633693f461c3d578581a0a1c4a"
+    }
+  },
+  "executed": {
+    "command": "python3 research/evidence/mechanical-pcb8-local-trim-070/visualization/derive.py",
+    "language": "CPython 3.15.2",
+    "execution_count": 1,
+    "exit": 0,
+    "unrendered": true
+  },
+  "files": {
+    "data.json": {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/data.json",
+      "bytes": 21106,
+      "sha256": "4c03b8c6923d17afc4e2b137f79f7ff5dd0af22e967139db24e24f0607d26f96"
+    },
+    "derive.py": {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/derive.py",
+      "bytes": 26865,
+      "sha256": "227f9b851dccf8daf773e3a954a0e253fb12bf83a2e1bbc89e7b18db7d743ccf"
+    },
+    "provenance.json": {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/provenance.json",
+      "bytes": 3031,
+      "sha256": "651a0a051665398fcc52abc30e9107d482b17bdc813ef309f413cea150c0e0c1"
+    },
+    "replay.html": {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/replay.html",
+      "bytes": 7000,
+      "sha256": "8226e71955641c1da688adce215d2052cba23353f15c48e6853da5ee422887d0"
+    },
+    "summary.svg": {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/visualization/summary.svg",
+      "bytes": 4400,
+      "sha256": "6356d22622c29d419ef22881235536122e3ecb1ebf44797e21994ca321ef360a"
+    }
+  },
+  "raw_sources": [
+    {
+      "bytes": 47775,
+      "href": "../attempt01/attempted-manifest.json.gz",
+      "label": "Attempted scientific manifest (gzip)",
+      "sha256": "4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760"
+    },
+    {
+      "bytes": 447,
+      "href": "../attempt01/manifest.json",
+      "label": "Final terminal manifest",
+      "sha256": "9f37eeaaf3b206f5272cd7d63a954c581c8d13d64f2bc427de10e632b91a51fc"
+    },
+    {
+      "bytes": 58890,
+      "href": "../attempt01/result-index.json",
+      "label": "Hosted result index",
+      "sha256": "f432dc4b4dae0657a37da89b572fcb10696eefaf200e283cc54f1e695c2d57d4"
+    }
+  ],
+  "row_evidence": {
+    "Stepped control": {
+      "state": "Qualified",
+      "finding": "Both local strips qualified on the stepped control; four native seed classifications.",
+      "sources": [
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/stepped-outcome.json.gz#/qualified",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/stepped-outcome.json.gz#/strip_qualified",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/stepped-outcome.json.gz#/native_query_count",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/stepped-outcome.json.gz#/crossing_segments"
+      ]
+    },
+    "Notch control": {
+      "state": "Qualified",
+      "finding": "The off-center notch produced OUT/OUT at the discriminator. 3 crossing records.",
+      "sources": [
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/notch-outcome.json.gz#/qualified",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/notch-outcome.json.gz#/substrip_witness_states",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/notch-outcome.json.gz#/native_query_count",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/notch-outcome.json.gz#/crossing_segments"
+      ]
+    },
+    "Overlap control": {
+      "state": "Qualified",
+      "finding": "The wraparound arm produced IN/IN at the discriminator. 3 crossing records.",
+      "sources": [
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/overlap-outcome.json.gz#/qualified",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/overlap-outcome.json.gz#/substrip_witness_states",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/overlap-outcome.json.gz#/native_query_count",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/overlap-outcome.json.gz#/crossing_segments"
+      ]
+    },
+    "Off-plane control": {
+      "state": "Qualified",
+      "finding": "Offset support and distinct edges were detected.",
+      "sources": [
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/off-plane-outcome.json.gz#/qualified",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/off-plane-outcome.json.gz#/rejection_codes",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/off-plane-outcome.json.gz#/native_query_count"
+      ]
+    },
+    "Reversed control": {
+      "state": "Qualified",
+      "finding": "The flipped upper face had the opposite normal and the same directed edge use.",
+      "sources": [
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/reversed-outcome.json.gz#/qualified",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/reversed-outcome.json.gz#/rejection_codes",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/reversed-outcome.json.gz#/native_query_count"
+      ]
+    },
+    "E5 local strips": {
+      "state": "Partial",
+      "finding": "20 segment/strip checks, zero crossings. Lower-face seeds IN/OUT; upper-face seeds OUT/IN. No project-edge verdict.",
+      "sources": [
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-strip-intersections.json.gz#/checks",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-strip-intersections.json.gz#/crossings",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-lower-lower-seed.json.gz#/observation/state",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-lower-upper-seed.json.gz#/observation/state",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-upper-lower-seed.json.gz#/observation/state",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E5-upper-upper-seed.json.gz#/observation/state",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/attempted-manifest.json.gz#/qualified_edges"
+      ]
+    },
+    "E6 exact UV closure": {
+      "state": "Failed",
+      "finding": "At V7, E7 ends 13/2⁵⁰ mm above the start of E8 in the face chart. E6 strip and seed checks were unreached.",
+      "sources": [
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E6.upper-affine.json.gz#/coedges/P~10~10~11~10~11/end_uv",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/E6.upper-affine.json.gz#/coedges/P~10~10~11~10~12/start_uv",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/P-038-coedge.json.gz#/coedge/curve2d/values/0",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/P-040-coedge.json.gz#/coedge/curve2d/values/1",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/P-043-face.json.gz#/face/chart",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/attempted-manifest.json.gz#/error",
+        "attempt01/result-index.json#/files"
+      ]
+    },
+    "Terminal manifest": {
+      "state": "Overflow",
+      "finding": "The 142,170-byte scientific manifest exceeded the 131,072-byte reserve. The 447-byte final manifest points to the retained attempt.",
+      "sources": [
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/manifest.json#/attempted_bytes",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/manifest.json#/attempted_manifest",
+        "_temp/mechanical-r2-dispatch/stage/native-pcb8-local-trim070-attempt01/attempted-manifest.json.gz#/error",
+        "preregistration/protocol-v3.json#/admission/terminal_reserve_KiB"
+      ]
+    }
+  },
+  "capture_contract": {
+    "filter": "E6 exact UV closure",
+    "header_native_run": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47936545214",
+    "ready": "Verified replay data · 8 of 8 observations",
+    "idle": "Ready to re-fetch the original gzip.",
+    "verifying": "Fetching original attempted-manifest gzip…",
+    "verified": "Verified original attempted manifest · 47775 bytes · SHA-256 4aab7a1d26886ce8cb11a9528a702addddf0a178a1510e2c9f751b1511ef4760",
+    "failure_prefix": "Proof failed · ",
+    "served_asset_count": 6,
+    "served_bytes": 139618,
+    "browser": "unexecuted; later hosted sandboxed Chromium"
+  },
+  "verification": "Pinned stage ZIP bytes/SHA; 347 distinct stage/index/acquisition paths and matching compressed-member lengths; consumed members read with CRC, SHA/size and bounded gzip expansion; both loose manifest mirrors match the native ZIP. Direct exact UV data cross-checks world chart, all four affine segments, actual E7/E8 values and shared vertex. SVG XML parsed. Eight table rows, qualified_edges empty and three requested raw source paths validated by output inspection. No screenshots, browser layout claims, native calls, tests, installations or jobs.",
+  "next": "Fix immutable display source after independent source review. Test/admit a dedicated hosted capture route and inspect its actual original PNG and desktop/mobile control proof; record distinct raw publication, display source and capture run/time/version."
+}

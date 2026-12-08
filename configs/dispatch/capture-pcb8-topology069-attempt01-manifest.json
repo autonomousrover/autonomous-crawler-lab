@@ -1,0 +1,85 @@
+{
+  "status": "planned separate later capture of verified failed native069 result; no execution",
+  "mode": "capture-pcb8-topology069-attempt01",
+  "branch": "dispatch/mechanical-r2/capture-pcb8-topology069-attempt01",
+  "request_path": "configs/dispatch/capture-pcb8-topology069-attempt01-request.json",
+  "parent": "Exact committed capture parent will be frozen before request; capture audit records marker SHA",
+  "runner": "github-hosted ubuntu-22.04 x86_64",
+  "policy_reference": {
+    "path": "configs/dispatch/capture056-attempt06-policy.json",
+    "bytes": 245,
+    "sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575"
+  },
+  "chromium_reference": {
+    "path": "configs/dispatch/capture056-attempt06-chromium.json",
+    "bytes": 411,
+    "sha256": "b81a921bf4ccb2ee3a0a91a1833fa80fa51547c05458c0648297a413c696fbb4"
+  },
+  "desktop_viewport": {
+    "width": 1440,
+    "height": 1040
+  },
+  "mobile_overflow_only": {
+    "stage_suffix": "069",
+    "width": 390,
+    "height": 844
+  },
+  "replays": [
+    {
+      "stage": "mechanical-pcb8-topology-069",
+      "native_run": 47899067762,
+      "desktop_png": "069-desktop.png",
+      "representative_filter": "Failed E5 criterion",
+      "expected_rows": 7,
+      "viewer_inputs": [
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/visualization/replay.html",
+          "bytes": 9591,
+          "sha256": "d449d1d24f3f72f5216323e683e00cc7a2ece22521eda146ae2645f5d72a2dcd"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/visualization/data.json",
+          "bytes": 24395,
+          "sha256": "cf8e7c5bf57905d2e2035ae7b8f8870587e13e8a82caf83af0401c6f39eb87c0"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/visualization/summary.svg",
+          "bytes": 5312,
+          "sha256": "56f826d782435a97187892f255a47b682b1294779596495ec0545d0817ae1648"
+        }
+      ],
+      "raw_fetch_inputs": [
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "bytes": 7202,
+          "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/manifest.json",
+          "bytes": 9982,
+          "sha256": "18258a7098f1b8fc811f0d7315d026f5f3ece8fa32ac10f5611feeda9e0dad9b"
+        },
+        {
+          "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/result-index.json",
+          "bytes": 3688,
+          "sha256": "51ec2c312fbcdbcd69d453549692f857d23fbd16641389fd13dfd3707f8a1c9b"
+        }
+      ],
+      "interactive_proof": {
+        "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/band-0-entire-tray-intersection-census.json.gz",
+        "bytes": 7202,
+        "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a"
+      }
+    }
+  ],
+  "input_reference_commits": {
+    "native_marker": "f58cc9c0c091f7ac962f5ca289709ba86b14af4f",
+    "native_source_parent": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+    "raw_evidence_source": "2954d370abeae7818fa3ea62092cc6dc867d9928",
+    "display_source": "efbde146f6f4c305ae22b4979358a96285b4cdc1"
+  },
+  "distinct_paths": 6,
+  "total_references": 6,
+  "distinct_bytes": 60170,
+  "largest_file_bytes": 24395
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "Actual software helper GREEN and missing-route RED; no native064 execution",
+  "run": 47806403517,
+  "source": "2d2b72ef75bb79a4346c78ea4caaadd553a56498",
+  "tested_merge": "52cf26040cbe466748588d0202897c8a4a203337",
+  "artifact": 16053757926,
+  "zip_bytes": 12728,
+  "zip_sha256": "a074ae6da8a565f772cb4278622c7d8767c88c0324a86d5934f4d1b15aea70f5",
+  "helper_tests": {
+    "count": 13,
+    "status": "passed",
+    "sha256": "07e3b5c29aa837092c09cd97efca561eedf44221ac5e0a32eaa163e44510ea4a"
+  },
+  "route_tests": {
+    "count": 60,
+    "expected_failures": 6,
+    "failure_names": [
+      "FAIL: test_corpus_dispatch_routes_native_phases_and_retains_stage_diagnostics (test_mechanical_r2_dispatch.HostedDispatch.test_corpus_dispatch_routes_native_phases_and_retains_stage_diagnostics)",
+      "FAIL: test_corpus_hydration_preserves_frozen_and_ten_current_inputs_without_archived_query (test_mechanical_r2_dispatch.HostedDispatch.test_corpus_hydration_preserves_frozen_and_ten_current_inputs_without_archived_query)",
+      "FAIL: test_corpus_mode_binds_exact_first_creation_push_and_workflow_selector (test_mechanical_r2_dispatch.HostedDispatch.test_corpus_mode_binds_exact_first_creation_push_and_workflow_selector)",
+      "FAIL: test_corpus_policy_is_byte_identical_to_existing_native_policy (test_mechanical_r2_dispatch.HostedDispatch.test_corpus_policy_is_byte_identical_to_existing_native_policy)",
+      "FAIL: test_native_corpus_module_uses_verified_venv_and_scoped_loader (test_mechanical_r2_dispatch.HostedDispatch.test_native_corpus_module_uses_verified_venv_and_scoped_loader)",
+      "FAIL: test_new_refs_bind_specific_runner_images_and_old_refs_are_ineligible (test_mechanical_r2_dispatch.HostedDispatch.test_new_refs_bind_specific_runner_images_and_old_refs_are_ineligible)"
+    ],
+    "sha256": "6ecdba02d338e6ccd12bd66618044c0588c39e750f173505311c0eeb9db6a9fd"
+  },
+  "result": "Only missing eighth mode, selector, current/frozen hydration, policy and native module route failed. Earlier inspectors and helper suites passed.",
+  "native_request": "None"
+}

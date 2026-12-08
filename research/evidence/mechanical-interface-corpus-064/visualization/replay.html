@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interface corpus stopped at its first control · Recorded diagnostic</title>
+<style>
+:root{font:16px/1.5 system-ui;color:#142f38;background:#eef4f3}body{margin:0}main{max-width:980px;margin:auto;padding:2.5rem 1rem}header{border-bottom:1px solid #a9c5c3}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.25rem 0}a{color:#17636b}label{display:block;font-weight:650}select{font:inherit;margin:.2rem 0 .8rem}table{border-collapse:collapse;background:white;width:100%}th,td{border-bottom:1px solid #cadbd9;text-align:left;vertical-align:top;padding:.65rem}code{overflow-wrap:anywhere}li{margin:.55rem 0}
+</style></head><body><main>
+<header><p>Recorded native diagnostic · Stage 064</p><h1>Interface corpus stopped at its first control</h1>
+<p>Failed · direct Solid-root immutability · <a href="https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47808415690">Native run 47808415690</a></p><p>Only the direct Solid-root disjoint prerequisite ran. No representation, numerical or fit verdict is eligible. Stage 063 retains its separate one-pair scope.</p></header>
+<p id="status" role="status">Checking replay data…</p>
+<section id="results" hidden><h2>Retained observations</h2><p>Translation in mm. Accepted Common volume is null.</p>
+<label for="observation">Show observation</label><select id="observation"><option value="">All observations</option></select> <button id="reset" type="button">Reset observations</button>
+<table><thead><tr><th scope="col">Observation</th><th scope="col">Result</th><th scope="col">Recorded detail</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Source receipts</h2><p>Native request <code>46afdfe2ac99c35bceccff21c63034f80f7629a1</code></p><ul id="sources"></ul>
+<p><a href="summary.svg">Result figure</a> · <a href="data.json">Replay data and hashes</a></p></section>
+</main><script type="module">
+const byId=id=>document.getElementById(id);
+const element=(name,text)=>Object.assign(document.createElement(name),{textContent:text});
+async function sha256(bytes){
+ const digest=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+}
+try {
+ const response=await fetch('data.json');
+ if(!response.ok) throw Error('HTTP '+response.status);
+ const bytes=await response.arrayBuffer();
+ const digest=await sha256(bytes);
+ if(digest!=='8e4fe9b806d3729df600bb07e09e3a629d03bae2a318d50c7788c21a4317ea21') throw Error('Replay data hash mismatch');
+ const data=JSON.parse(new TextDecoder().decode(bytes));
+ if(data.stage!=='mechanical-interface-corpus-064'||data.native_run!==47808415690||data.eligible_final_verdict!==false) throw Error('Unexpected replay identity');
+ for(const source of data.raw_sources){
+  const url=new URL(source.href,location.href);
+  if(url.origin!==location.origin) throw Error('Off-origin raw evidence');
+  const response=await fetch(url,{redirect:'error'});
+  if(!response.ok) throw Error(source.label+' · HTTP '+response.status);
+  const raw=await response.arrayBuffer();
+  if(raw.byteLength!==source.bytes||await sha256(raw)!==source.sha256) throw Error(source.label+' · raw evidence hash mismatch');
+ }
+ const select=byId('observation');
+ for(const row of data.rows) select.add(new Option(row.unit,row.unit));
+ for(const source of data.raw_sources) {
+  const li=element('li',''),link=element('a',source.label);link.href=source.href;
+  li.append(link,' · SHA-256 ',element('code',source.sha256));byId('sources').append(li);
+ }
+ function show(){
+  const rows=data.rows.filter(row=>!select.value||row.unit===select.value);
+  byId('rows').replaceChildren(...rows.map(row=>{
+   const tr=element('tr',''),th=element('th',row.unit);th.scope='row';
+   tr.append(th,element('td',row.state),element('td',row.finding));return tr;
+  }));
+  byId('status').textContent='Verified replay data · '+rows.length+' of '+data.rows.length+' observations · '+data.raw_sources.length+' raw files verified';
+ }
+ select.addEventListener('change',show);
+ byId('reset').addEventListener('click',()=>{select.value='';show();select.focus();});
+ show();byId('results').hidden=false;
+} catch(error) {byId('status').textContent='Unable to display replay: '+error.message;}
+</script></body></html>

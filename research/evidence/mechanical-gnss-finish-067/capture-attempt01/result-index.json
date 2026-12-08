@@ -1,0 +1,68 @@
+{
+  "diagnostics": {
+    "copied_bytes": 6008,
+    "omissions": []
+  },
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "event": "push",
+  "files": [
+    {
+      "bytes": 190304,
+      "path": "067-desktop.png",
+      "sha256": "0cec34e6b88d22ffac509cd42cabaf60e83cfded0747246521f55943ef481064"
+    },
+    {
+      "bytes": 3113,
+      "path": "capture-audit.json",
+      "sha256": "aff6b2565a0d8d54ed68aa2166444bc71661df8104c7fef3afaebb5ad8b99b48",
+      "summary_path": "diagnostics/capture-audit.json"
+    },
+    {
+      "bytes": 2895,
+      "path": "manifest.json",
+      "sha256": "cbbb2ddb4f5c1b943900aed88e9a3c3d98f7fbbc032770534dc4c69ddf5fbbf5",
+      "summary_path": "diagnostics/manifest.json"
+    }
+  ],
+  "head": "74e4c465ea1d6b64baf77bf21c64854a2447198d",
+  "host": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+  "image_version": "20261129.378.1",
+  "kernel_user_namespaces": {
+    "apparmor_enabled": "Y",
+    "apparmor_restrict_unprivileged_userns": "0",
+    "current_apparmor_label": "unconfined",
+    "max_user_namespaces": "63848",
+    "unprivileged_userns_clone": "1"
+  },
+  "launcher_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+  "launcher_python": "3.11.18",
+  "mode": "capture-gnss067-attempt01",
+  "phase": "execution",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 2560,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 360
+  },
+  "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+  "ref": "refs/heads/dispatch/mechanical-r2/capture-gnss067-attempt01",
+  "run_attempt": "1",
+  "run_id": "47853626206",
+  "runner_image": "ubuntu-22.04",
+  "source_commit": "d264105287142a265a4bdac721a33ead90e22274",
+  "status": "diagnostic-completed"
+}

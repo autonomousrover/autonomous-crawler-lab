@@ -1,0 +1,110 @@
+{
+  "verified_at": "2026-12-08T00:34:49.865647+00:00",
+  "kind": "hosted pure-software initialRED; no native execution",
+  "run_id": 47954521431,
+  "job_id": 147100947256,
+  "head_source": "2463ea19c08f347c3fb24388b6e240f35e72f291",
+  "tested_merge": "4c5cb440e3b5c814de2c6c019441348eff14c412",
+  "tested_tree": "1e063c40911f036a3a1f4b538f11c9969a383f19",
+  "tree_equal": true,
+  "docs_source": "9dad7e7b019543994313461eb296a08590bf6bbe",
+  "artifact": {
+    "id": 16119113864,
+    "bytes": 14489,
+    "sha256": "77ae1712816f259cf927498b1677f0e8b934cf010c30c16670eb92fc97e7372a",
+    "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/software-red-provider.zip"
+  },
+  "counts": {
+    "wrapper_pass": 7,
+    "combined_total": 132,
+    "prior_pass": 111,
+    "prior_skip": 2,
+    "new_precondition_fail": 19,
+    "errors": 0
+  },
+  "failure": "All19new tests stop in setUp at explicit missing-module assertion before import; this proves the intendedREDprecondition, not nineteen nativefitbehaviors.",
+  "failed_methods": [
+    "test_bounded_journal_retains_original_bytes_and_compact_terminal_reference",
+    "test_coupled_path_has_exact_signed_breakpoints_and_fixed_frames",
+    "test_eccentric_thread_is_rejected_independently_of_any_contact_mask",
+    "test_exact_restoration_recovers_canonical_source_and_rejects_changed_candidate",
+    "test_journal_counts_reused_blob_once_physically_and_twice_logically",
+    "test_journal_overflow_keeps_prior_raw_and_never_lifts_budgets",
+    "test_journal_rechecks_retained_raw_before_publishing_terminal",
+    "test_journal_rejects_unknown_case_nonfinite_and_path_escape",
+    "test_last_tip_tangencies_still_enforce_each_engaged_member",
+    "test_minimum_nut_fails_inherited_initial_engagement_without_rejecting_release",
+    "test_nominal_pose_and_inclusive_terminal_plane",
+    "test_pose_rejects_unknown_frames_axes_ranges_and_nonfinite_travel",
+    "test_relocation_conserves_every_unlisted_record_and_source_input",
+    "test_relocation_moves_only_matching_axes_hardware_and_contact_regions",
+    "test_relocation_preserves_upper_world_material_recipe",
+    "test_relocation_rejects_full_source_drift_even_outside_coupon",
+    "test_source_authentication_accepts_both_historical_serializations",
+    "test_source_authentication_rejects_raw_hash_drift",
+    "test_strict_json_rejects_duplicate_keys_and_nonfinite_numbers"
+  ],
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "836654d36684b7f38505585001dd66ac410a6f18f31016d7164b123eb11cad97"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "9245ab65a12ff992cb4d4b7c84c5f1f9c3ea7973f81914adebbeee575f8141da"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "a3e23b36db75e6a848e12e3f4c01274615b3ef1da05c874ca11f149952ed5ffc"
+    },
+    "hydrate-output.log": {
+      "bytes": 10249,
+      "sha256": "cb42f38c99db50234e102f7f86fafce8a8f1a209d08d346c78de9260eab56c43"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "0e2b6646989157180646862d41ffd7dee5a16d83b9ee10aabcf4bb2c432fcbe1"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "a46b26edfadfe571d628e45459978b5d8f50283ce05d0cea09bf00421b8e420c"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "a46b26edfadfe571d628e45459978b5d8f50283ce05d0cea09bf00421b8e420c"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "13fed7c63bc4b06a5a7fb115d170703f2f98d52ab4812db68bdc89dc33796f9e"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "a558d936cf9575bed6119aa35814ad4fe6fbe0ff6af5729cb59c218b36f34d10"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1529,
+      "sha256": "61c638e5964287f16ceaf7cb0392df52d62c5bb9c797e32dfe6e3b120753f2ac"
+    },
+    "validate-output.log": {
+      "bytes": 42508,
+      "sha256": "6164d783a76575fcb3b6737d48abb1d1440fef137ccb7e532c1a21e6109797e7"
+    },
+    "validate-terminal.json": {
+      "bytes": 1930,
+      "sha256": "3fc7b86a11f3b09e3ff5547d3b0b3c0e6525e4fd8565f8281e1b3f6fe800e689"
+    }
+  },
+  "actual_software": {
+    "Python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "OS": "Linux",
+    "arch": "X64",
+    "dispatcher_sha256": {
+      "configs/dispatch/research-history-policy.json": "3f2bf619e9f5d15a329d93e813958444811609b2bce6855b914f3798da411244",
+      "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "resources": "Bothphases freshshared admissionready andlocked checkpoints; hydration succeeded, validationexit1, noresource stop. Cleanup not independentlyinventoried.",
+  "unreached": "Remaining tests, researchvalidation, visualaudit andsitebuild after combinedsuite; no native material/sweep or wholehardware qualification.",
+  "next": "Minimal puremoduleimplementationonly, tests frozen; independent sourcereview then guardedhostedGREEN. Nativeprelaunch gates remainclosed."
+}

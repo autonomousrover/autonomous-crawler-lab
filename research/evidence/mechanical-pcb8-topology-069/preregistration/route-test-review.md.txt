@@ -1,0 +1,15 @@
+# PCB8 topology 069 hosted-route receipt test follow-up
+
+**Spec PASS. Quality PASS for test-only missing-route RED.**
+
+From the reviewed 62ff draft, the only test changes are a status mutation expecting denial and a byte-for-byte comparison of the saved receipt with the child’s emitted JSON. The byte assertion runs for the valid receipt and every rejected receipt. Python 3.11 syntax parsing still finds 120 test methods. The interface wording distinguishes mocked phase routing and partial indexing from end-to-end runner verification.
+
+Pinset and policy are unchanged. The original draft review is preserved byte for byte. The transient HOLD was a coordination clarification, superseded by the decision to preserve the original PASS while requiring the two targeted prepublication refinements. No imports or tests ran.
+
+| Reviewed source | SHA-256 |
+| --- | --- |
+| tests | `9077f08b0fa67257ce5d3bfe793ed039af4108d80a2f62f39c7f6c547b7857fc` |
+| interface_md | `adbdc629972cdd34d9752acdf3936c18444ed422a1961d3be06bc3d47d00eb94` |
+| interface_json | `f152357d896eb4e66de0189f9cf587a16c4e657aca9e9dd4837a7e4f587213d0` |
+| pinset | `ad6ac50a506f6c59ec99169e5b6f955cbf530059dcbe4a8c1cb4a15a2a86638d` |
+| policy | `19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a` |

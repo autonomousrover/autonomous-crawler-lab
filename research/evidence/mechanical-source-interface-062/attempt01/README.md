@@ -1,0 +1,5 @@
+# Source062 original evidence
+
+Both original provider ZIPs are preserved without recompression. All four stage files match result-index.json by size and SHA256 and passed full ZIP CRC checks. Their original JSON bytes are also copied here for direct inspection. The bounded summary omitted analytic-controls.json under its per-file limit; its complete original bytes are preserved here and in provider-stage.zip, so no scientific output is missing.
+
+native-analysis.md/json are verbatim copies of the independently prepared source062-native-analysis.md/json. The prose may use that original acquisition filename for its companion; the published companion is native-analysis.json. Original status-list binding errors are retained and are not native defect codes. Neither source result certifies an overlap volume or vehicle fit. The reference's valid empty result keeps a null accepted volume, and the persistent invalid result also remains null. Execution completed; separate visual audit is pending.

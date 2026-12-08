@@ -1,0 +1,54 @@
+{
+  "verdict": "PASS",
+  "decision": "The exact revised fixture and helper boundary are ready for test freeze and the first hosted missing-module RED.",
+  "method": "Static review of source and saved v2 diff, direct hashing and arithmetic. No test or native execution.",
+  "test_method_count": 26,
+  "inputs": {
+    "tests/test_mechanical_r2_pcb8_topology_069.py": "49f6221522fc7e21f325e576cc9557bc196ecc5254411d96d48f441dd8f19e87",
+    ".tools/pcb8-069-test-interface.md": "904b56e19b5f29f55b99f015bf6d22b5eed8687ffbcd18967994a798ed341204",
+    ".tools/pcb8-069-test-interface.json": "ddd71237a21d74dd9a23899005f242af4fc0a755d00caef1f81545bf943a7b09",
+    "research/evidence/mechanical-pcb8-topology-069/preregistration/scope.json": "da0da2a10386af34c7a4d58a8245c009b68ef7c1591c9b6b983836bebc7b0dde",
+    "research/evidence/mechanical-pcb8-topology-069/preregistration/protocol-v2.json": "581cee822482c60481e426cbd092fda8f6d11910a0d1eef1789e6749d5003118"
+  },
+  "positive_clip": {
+    "wall_ids_split": [
+      0,
+      2
+    ],
+    "wall_coedge_counts": [
+      8,
+      6,
+      8,
+      5,
+      4,
+      5
+    ],
+    "cap_coedge_counts": [
+      6,
+      6
+    ],
+    "unique_vertices": 16,
+    "unique_edges": {
+      "bottom": 6,
+      "top": 6,
+      "vertical": 10,
+      "internal_horizontal_seams": 2
+    },
+    "faces": 10,
+    "wires": 10,
+    "ordered_edge_occurrences": 48,
+    "ordered_endpoint_occurrences": 96,
+    "coedge_pairing": "Each edge has two incident oppositely oriented boundary uses. All four split corners have matching neighbor junctions."
+  },
+  "other_fixes": {
+    "nonparent_lower_com_z_mm": 139.5,
+    "nonparent_upper_com_z_mm": 141.05,
+    "parents": "Parent snapshots receive no COM change.",
+    "mutations": [
+      "A single P coedge is removed with original body counts preserved.",
+      "The actual-cap upper member remains planar and oppositely oriented but moves to z140."
+    ]
+  },
+  "retained_boundary": "Eight ordered, synchronously retained native body observations; four owned censuses; six owned end-cap sets; independent planar reference; six directed transition families plus pairwise overlaps; four native method controls. Main checks the raw source-linked measurements, state and receipt admissibility before verdict.",
+  "limits": "Software contract review only. Executability on the pinned native stack, historical readback, scientific continuity and physical fit remain unmeasured."
+}

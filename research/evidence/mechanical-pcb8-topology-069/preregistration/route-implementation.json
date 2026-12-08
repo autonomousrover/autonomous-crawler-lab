@@ -1,0 +1,30 @@
+{
+  "status": "implemented; independent review and full hosted software validation pending",
+  "changed": [
+    "tools/dispatch-mechanical-r2/hosted_dispatch.py",
+    ".github/workflows/mechanical-r2-dispatch.yml"
+  ],
+  "sha256": {
+    "tools/dispatch-mechanical-r2/hosted_dispatch.py": "d01a4e311d06aeda8667ee68dd188256bdfcd5ea1f45e1b5fd8920287fdecf3d",
+    ".github/workflows/mechanical-r2-dispatch.yml": "4324a33fb5b4ebb1669c2b98bd104409bbba5d60a994f76cb48df0f2bd7c3d06",
+    "tests/test_mechanical_r2_dispatch.py": "9077f08b0fa67257ce5d3bfe793ed039af4108d80a2f62f39c7f6c547b7857fc",
+    "configs/dispatch/native-pcb8-topology069-attempt01-inputs.json": "ad6ac50a506f6c59ec99169e5b6f955cbf530059dcbe4a8c1cb4a15a2a86638d",
+    "configs/dispatch/native-pcb8-topology069-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "experiments/mechanical_r2_pcb8_topology_069.py": "0355c3db8e5c8af250d9a4ab23907a56407487ad92ce4e67412c15d6396849c6",
+    "experiments/mechanical_r2_pcb8_topology_native_069.py": "b551ebe8594d8b37db0812620ced54afb79380782d1592b64749cf4c6ac97dbb"
+  },
+  "verified_route_red": 47895942969,
+  "red_artifact_sha256": "ed155ead99f83b1aac40a90522c3c83c0a9951f9a1e6452fd7e562eb4a3f7104",
+  "mode": "native-pcb8-topology069-attempt01",
+  "index": 17,
+  "runner": "ubuntu-24.04",
+  "collector_timeout_seconds": 240,
+  "phase_seconds": 720,
+  "closure": {
+    "executing": 21,
+    "archived_source_receipt": 16,
+    "retained_brep_member_receipt": 2
+  },
+  "invasive_operations": "none; no tests, native, jobs, remote mutation or downloads",
+  "next": "Independent route source review then full hosted CI, followed by a separate prelaunch decision."
+}

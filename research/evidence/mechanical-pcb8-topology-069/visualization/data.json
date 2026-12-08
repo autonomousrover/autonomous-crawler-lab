@@ -1,0 +1,867 @@
+{
+  "run": 47899067762,
+  "job": 146909402636,
+  "native_source": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+  "marker": "f58cc9c0c091f7ac962f5ca289709ba86b14af4f",
+  "raw_commit": "2954d370abeae7818fa3ea62092cc6dc867d9928",
+  "status": "failed",
+  "error": "ValueError: Unqualified or ambiguous retained seam incidence",
+  "owners": {
+    "P": {
+      "census": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+      "readback": "attempt01/band-0-entire-tray-intersection-readback.json.gz",
+      "proof": {
+        "changed": [],
+        "historically_comparable": true,
+        "strict_properties": true
+      },
+      "stable": true,
+      "counts": {
+        "TopAbs_COMPOUND": 1,
+        "TopAbs_SOLID": 1,
+        "TopAbs_SHELL": 1,
+        "TopAbs_FACE": 10,
+        "TopAbs_WIRE": 10,
+        "TopAbs_EDGE": 48,
+        "TopAbs_VERTEX": 96
+      },
+      "edge_groups": 24,
+      "vertex_groups": 16,
+      "interior_vertex_groups": [
+        "P/TopAbs_VERTEX/0",
+        "P/TopAbs_VERTEX/5",
+        "P/TopAbs_VERTEX/6"
+      ],
+      "sources": [
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/occurrences"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/edges"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/vertices"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/errors"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/before"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/after"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-readback.json.gz",
+          "pointer": "/proof"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-readback.json.gz",
+          "pointer": "/readback/state/shape_counts"
+        }
+      ]
+    },
+    "O": {
+      "census": "attempt01/band-0-oracle-census.json.gz",
+      "readback": "attempt01/band-0-oracle-readback.json.gz",
+      "proof": {
+        "changed": [],
+        "historically_comparable": true,
+        "strict_properties": true
+      },
+      "stable": true,
+      "counts": {
+        "TopAbs_COMPOUND": 1,
+        "TopAbs_SOLID": 1,
+        "TopAbs_SHELL": 1,
+        "TopAbs_FACE": 8,
+        "TopAbs_WIRE": 8,
+        "TopAbs_EDGE": 36,
+        "TopAbs_VERTEX": 72
+      },
+      "edge_groups": 18,
+      "vertex_groups": 12,
+      "interior_vertex_groups": [],
+      "sources": [
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/occurrences"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/edges"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/vertices"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/errors"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/before"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/after"
+        },
+        {
+          "path": "attempt01/band-0-oracle-readback.json.gz",
+          "pointer": "/proof"
+        },
+        {
+          "path": "attempt01/band-0-oracle-readback.json.gz",
+          "pointer": "/readback/state/shape_counts"
+        }
+      ]
+    }
+  },
+  "vertices": [
+    {
+      "id": "P/TopAbs_VERTEX/0",
+      "xyz_mm": [
+        22.0,
+        193.25,
+        141.0
+      ],
+      "matched": true,
+      "source": {
+        "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+        "pointer": "/vertices/P~1TopAbs_VERTEX~10"
+      }
+    },
+    {
+      "id": "P/TopAbs_VERTEX/5",
+      "xyz_mm": [
+        22.0,
+        194.25,
+        141.0
+      ],
+      "matched": false,
+      "source": {
+        "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+        "pointer": "/vertices/P~1TopAbs_VERTEX~15"
+      }
+    },
+    {
+      "id": "P/TopAbs_VERTEX/6",
+      "xyz_mm": [
+        26.1,
+        193.25,
+        141.0
+      ],
+      "matched": true,
+      "source": {
+        "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+        "pointer": "/vertices/P~1TopAbs_VERTEX~16"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "P/TopAbs_EDGE/5",
+      "owner": "P",
+      "endpoints": [
+        "P/TopAbs_VERTEX/0",
+        "P/TopAbs_VERTEX/5"
+      ],
+      "xyz_mm": [
+        [
+          22.0,
+          193.25,
+          141.0
+        ],
+        [
+          22.0,
+          194.25,
+          141.0
+        ]
+      ],
+      "length_mm": 1.0,
+      "faces": [
+        {
+          "id": "P/face/0.0.0",
+          "path": [
+            "P",
+            0,
+            0,
+            0
+          ],
+          "outward_normal": [
+            -1.0,
+            -0.0,
+            0.0
+          ],
+          "plane_offset_mm": -22.0,
+          "z_span_mm": [
+            138.0,
+            141.1
+          ],
+          "outer_loop_xyz_mm": [
+            [
+              22.0,
+              193.25,
+              141.0
+            ],
+            [
+              22.0,
+              193.25,
+              141.1
+            ],
+            [
+              22.0,
+              201.25,
+              141.1
+            ],
+            [
+              22.0,
+              201.25,
+              138.0
+            ],
+            [
+              22.0,
+              194.25,
+              138.0
+            ],
+            [
+              22.0,
+              194.25,
+              141.0
+            ]
+          ],
+          "inner_loops_xyz_mm": [],
+          "surface_type": "GeomAbs_Plane",
+          "direction": -1,
+          "use": {
+            "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "pointer": "/faces/0/edge_uses/5"
+          },
+          "source": {
+            "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "pointer": "/faces/0"
+          }
+        },
+        {
+          "id": "P/face/0.0.5",
+          "path": [
+            "P",
+            0,
+            0,
+            5
+          ],
+          "outward_normal": [
+            -1.0,
+            -0.0,
+            0.0
+          ],
+          "plane_offset_mm": -22.0,
+          "z_span_mm": [
+            138.0,
+            141.0
+          ],
+          "outer_loop_xyz_mm": [
+            [
+              22.0,
+              193.25,
+              138.0
+            ],
+            [
+              22.0,
+              193.25,
+              141.0
+            ],
+            [
+              22.0,
+              194.25,
+              141.0
+            ],
+            [
+              22.0,
+              194.25,
+              138.0
+            ]
+          ],
+          "inner_loops_xyz_mm": [],
+          "surface_type": "GeomAbs_Plane",
+          "direction": 1,
+          "use": {
+            "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "pointer": "/faces/5/edge_uses/1"
+          },
+          "source": {
+            "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "pointer": "/faces/5"
+          }
+        }
+      ],
+      "conditions": {
+        "distinct_faces": true,
+        "shared_signed_edge": true,
+        "same_signed_plane": true,
+        "positive_line": true,
+        "starts_below": true,
+        "lower_ends_at_datum": true,
+        "upper_starts_at_datum": false,
+        "upper_ends_above": true
+      },
+      "matches": false,
+      "upper_start_residual_mm": 3.0,
+      "source": {
+        "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+        "pointer": "/edges/P~1TopAbs_EDGE~15"
+      },
+      "predicate_source": {
+        "path": "analysis/seam-incidence.json",
+        "pointer": "/edge_candidates/P~1TopAbs_EDGE~15"
+      }
+    },
+    {
+      "id": "P/TopAbs_EDGE/6",
+      "owner": "P",
+      "endpoints": [
+        "P/TopAbs_VERTEX/0",
+        "P/TopAbs_VERTEX/6"
+      ],
+      "xyz_mm": [
+        [
+          22.0,
+          193.25,
+          141.0
+        ],
+        [
+          26.1,
+          193.25,
+          141.0
+        ]
+      ],
+      "length_mm": 4.100000000000001,
+      "faces": [
+        {
+          "id": "P/face/0.0.1",
+          "path": [
+            "P",
+            0,
+            0,
+            1
+          ],
+          "outward_normal": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "plane_offset_mm": -193.25,
+          "z_span_mm": [
+            141.0,
+            141.1
+          ],
+          "outer_loop_xyz_mm": [
+            [
+              22.0,
+              193.25,
+              141.0
+            ],
+            [
+              26.1,
+              193.25,
+              141.0
+            ],
+            [
+              26.1,
+              193.25,
+              141.1
+            ],
+            [
+              22.0,
+              193.25,
+              141.1
+            ]
+          ],
+          "inner_loops_xyz_mm": [],
+          "surface_type": "GeomAbs_Plane",
+          "direction": 1,
+          "use": {
+            "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "pointer": "/faces/1/edge_uses/0"
+          },
+          "source": {
+            "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "pointer": "/faces/1"
+          }
+        },
+        {
+          "id": "P/face/0.0.6",
+          "path": [
+            "P",
+            0,
+            0,
+            6
+          ],
+          "outward_normal": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "plane_offset_mm": -193.25,
+          "z_span_mm": [
+            138.0,
+            141.0
+          ],
+          "outer_loop_xyz_mm": [
+            [
+              22.0,
+              193.25,
+              138.0
+            ],
+            [
+              26.1,
+              193.25,
+              138.0
+            ],
+            [
+              26.1,
+              193.25,
+              141.0
+            ],
+            [
+              22.0,
+              193.25,
+              141.0
+            ]
+          ],
+          "inner_loops_xyz_mm": [],
+          "surface_type": "GeomAbs_Plane",
+          "direction": -1,
+          "use": {
+            "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "pointer": "/faces/6/edge_uses/2"
+          },
+          "source": {
+            "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+            "pointer": "/faces/6"
+          }
+        }
+      ],
+      "conditions": {
+        "distinct_faces": true,
+        "shared_signed_edge": true,
+        "same_signed_plane": true,
+        "positive_line": true,
+        "starts_below": true,
+        "lower_ends_at_datum": true,
+        "upper_starts_at_datum": true,
+        "upper_ends_above": true
+      },
+      "matches": true,
+      "upper_start_residual_mm": 0.0,
+      "source": {
+        "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+        "pointer": "/edges/P~1TopAbs_EDGE~16"
+      },
+      "predicate_source": {
+        "path": "analysis/seam-incidence.json",
+        "pointer": "/edge_candidates/P~1TopAbs_EDGE~16"
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.11.15",
+    "build123d": "0.13.0",
+    "cadquery-ocp-novtk": "8.0.1.1.0",
+    "verified_locked_packages": 58,
+    "threads": 1
+  },
+  "execution": {
+    "admission": "ready",
+    "job_id": "native-pcb8-topology069-attempt01-47899067762-execution",
+    "status": "failed",
+    "exit_code": 1,
+    "elapsed_seconds": 6.5137693881988525,
+    "endpoint_group_rss_bytes": 456646656,
+    "peak_rss": "not independently recorded",
+    "cleanup_inventory": "not independently recorded"
+  },
+  "continuity_qualified": false,
+  "historical_interpretation": "inconclusive",
+  "historical_first_vertex_xyz_mm": null,
+  "historical_boolean_ancestry": null,
+  "body_operations": [],
+  "qualified_controls": [],
+  "eligible_final_verdict": false,
+  "sources": {
+    "attempt01/result-index.json": {
+      "bytes": 3688,
+      "sha256": "51ec2c312fbcdbcd69d453549692f857d23fbd16641389fd13dfd3707f8a1c9b"
+    },
+    "attempt01/manifest.json": {
+      "bytes": 9982,
+      "sha256": "18258a7098f1b8fc811f0d7315d026f5f3ece8fa32ac10f5611feeda9e0dad9b"
+    },
+    "attempt01/verified-terminal.json": {
+      "bytes": 4191,
+      "sha256": "985d66f346a10c0adf333a6cf0cadae2f31c2b69816f36e33eb57c2f7188ff6c"
+    },
+    "preregistration/protocol-v2.json": {
+      "bytes": 30284,
+      "sha256": "581cee822482c60481e426cbd092fda8f6d11910a0d1eef1789e6749d5003118"
+    },
+    "analysis/seam-incidence.json": {
+      "bytes": 8593,
+      "sha256": "8d11a5cb3c9204772bf5bf6cfe19b4a2519e54b3f54533aa8b767b81b674562a"
+    },
+    "attempt01/band-0-entire-tray-intersection-archived-state.json": {
+      "bytes": 12789,
+      "sha256": "c6997bdacbeb1aebd88779d7ec28e745dd7772bd799015b9df5f963fe8cec0ff"
+    },
+    "attempt01/band-0-entire-tray-intersection-census.json.gz": {
+      "bytes": 7202,
+      "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
+      "expanded_sha256": "07489d92b455e3438038166fa2d9392cce8d34cc0a84ab4838fe18663ea6f96d",
+      "expanded_bytes": 156025
+    },
+    "attempt01/band-0-entire-tray-intersection-original.brep": {
+      "bytes": 11697,
+      "sha256": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af"
+    },
+    "attempt01/band-0-entire-tray-intersection-readback.json.gz": {
+      "bytes": 1721,
+      "sha256": "f3b7035359f11717d04137cbad4ae65d7b132c2d0405ee2b592c3d38e7abad18",
+      "expanded_sha256": "42fb58f340d132e49ebef1ce3695597c5766c0447b47485a643640807d15f1ef",
+      "expanded_bytes": 41375
+    },
+    "attempt01/band-0-oracle-archived-state.json": {
+      "bytes": 10002,
+      "sha256": "efbb7caa0242928a916d6872f9795642f54400b6284f4648f3806ce70f21e88c"
+    },
+    "attempt01/band-0-oracle-census.json.gz": {
+      "bytes": 4983,
+      "sha256": "39587cfb7e4a9a1cb44049a6eac024f2773bfc14b5a1d30709cd67059e845748",
+      "expanded_sha256": "93e6747f858a8607dda1d483a7dda336418972ebfaced00ac9b2980d03c2c0e5",
+      "expanded_bytes": 120377
+    },
+    "attempt01/band-0-oracle-original.brep": {
+      "bytes": 6936,
+      "sha256": "33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34"
+    },
+    "attempt01/band-0-oracle-readback.json.gz": {
+      "bytes": 1499,
+      "sha256": "cd0207ed04220769431eb28a7a4d518aee5a53a538f5c1991dd737f7791536d4",
+      "expanded_sha256": "861a45b56532bec3a958ceddf80a4d5238da04d544c7db801e274fa940d3ae3b",
+      "expanded_bytes": 31946
+    },
+    "attempt01/raw-33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34.brep": {
+      "bytes": 6936,
+      "sha256": "33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34"
+    },
+    "attempt01/raw-3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af.brep": {
+      "bytes": 11697,
+      "sha256": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af"
+    }
+  },
+  "terminal_sources": [
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/error"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/status"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/readback"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/body_operations"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/qualified_controls"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/historical_first_vertex_xyz_mm"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/historical_boolean_ancestry"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/historical_interpretation"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/continuity_qualified"
+    },
+    {
+      "path": "attempt01/manifest.json",
+      "pointer": "/eligible_final_verdict"
+    }
+  ],
+  "runtime_source": {
+    "path": "attempt01/verified-terminal.json",
+    "pointer": "/runtime"
+  },
+  "execution_source": {
+    "path": "attempt01/verified-terminal.json",
+    "pointer": "/phases/execution"
+  },
+  "run_source": {
+    "path": "attempt01/manifest.json",
+    "pointer": "/provenance"
+  },
+  "job_source": {
+    "path": "attempt01/verified-terminal.json",
+    "pointer": "/job"
+  },
+  "raw_proof": {
+    "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+    "bytes": 7202,
+    "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a",
+    "expanded_sha256": "07489d92b455e3438038166fa2d9392cce8d34cc0a84ab4838fe18663ea6f96d",
+    "expanded_bytes": 156025
+  },
+  "stage": "mechanical-pcb8-topology-069",
+  "native_run": 47899067762,
+  "native_job": 146909402636,
+  "raw_base_url": "https://github.com/pwdel/autonomous-crawler-lab/blob/2954d370abeae7818fa3ea62092cc6dc867d9928/research/evidence/mechanical-pcb8-topology-069/",
+  "threshold_source": {
+    "path": "preregistration/protocol-v2.json",
+    "pointer": "/reviewed_protocol_v2/numerics/axial_distance_max_mm"
+  },
+  "predicate_code_url": "https://github.com/pwdel/autonomous-crawler-lab/blob/b194bdd6373294b37d7e50dd21f618494fe625e7/experiments/mechanical_r2_pcb8_topology_069.py#L646-L655",
+  "raw_sources": [
+    {
+      "label": "Clip occurrence census (gzip)",
+      "href": "../attempt01/band-0-entire-tray-intersection-census.json.gz",
+      "bytes": 7202,
+      "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a"
+    },
+    {
+      "label": "Original native manifest",
+      "href": "../attempt01/manifest.json",
+      "bytes": 9982,
+      "sha256": "18258a7098f1b8fc811f0d7315d026f5f3ece8fa32ac10f5611feeda9e0dad9b"
+    },
+    {
+      "label": "Hosted result index",
+      "href": "../attempt01/result-index.json",
+      "bytes": 3688,
+      "sha256": "51ec2c312fbcdbcd69d453549692f857d23fbd16641389fd13dfd3707f8a1c9b"
+    }
+  ],
+  "rows": [
+    {
+      "unit": "Clip readback",
+      "state": "Passed",
+      "finding": "Exact archive readback and strict properties passed. Stable census: 10 faces, 48 coedge uses, 96 vertex occurrences; 3 interior vertex groups."
+    },
+    {
+      "unit": "Oracle readback",
+      "state": "Passed",
+      "finding": "Exact archive readback and strict properties passed. Stable census: 8 faces, 36 coedge uses, 72 vertex occurrences; 0 interior vertex groups."
+    },
+    {
+      "unit": "Failed E5 criterion",
+      "state": "Failed",
+      "finding": "Face 0 reaches Z = 138 mm elsewhere on the X = 22 mm wall. Whole-face start residual 3 mm exceeds 0.000001 mm. V5 remained unmatched."
+    },
+    {
+      "unit": "E6 edge criterion",
+      "state": "Met",
+      "finding": "On Y = 193.25 mm, faces 6 and 1 meet at Z = 141 mm. E6 matched V0 and V6. Whole-face start residual 0 mm."
+    },
+    {
+      "unit": "Seam classifier",
+      "state": "Failed",
+      "finding": "The clip has three interior vertex groups. V0 and V6 matched; V5 did not. The native run stopped here."
+    },
+    {
+      "unit": "Parent, leaf and cap checks",
+      "state": "Unreached",
+      "finding": "No body operations or qualified native cap controls were recorded. The fixed leaves, cap coverage and continuity remain unverified."
+    },
+    {
+      "unit": "Historical origin",
+      "state": "Inconclusive",
+      "finding": "The retained 069 XYZ observations do not identify the first historical vertex or its originating Boolean operation."
+    }
+  ],
+  "row_evidence": {
+    "Clip readback": {
+      "owner": "P",
+      "edge": null,
+      "sources": [
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/occurrences"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/edges"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/vertices"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/errors"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/before"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/after"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-readback.json.gz",
+          "pointer": "/proof"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-readback.json.gz",
+          "pointer": "/readback/state/shape_counts"
+        }
+      ]
+    },
+    "Oracle readback": {
+      "owner": "O",
+      "edge": null,
+      "sources": [
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/occurrences"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/edges"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/vertices"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/errors"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/before"
+        },
+        {
+          "path": "attempt01/band-0-oracle-census.json.gz",
+          "pointer": "/after"
+        },
+        {
+          "path": "attempt01/band-0-oracle-readback.json.gz",
+          "pointer": "/proof"
+        },
+        {
+          "path": "attempt01/band-0-oracle-readback.json.gz",
+          "pointer": "/readback/state/shape_counts"
+        }
+      ]
+    },
+    "Failed E5 criterion": {
+      "owner": "P",
+      "edge": "E5",
+      "sources": [
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/edges/P~1TopAbs_EDGE~15"
+        },
+        {
+          "path": "analysis/seam-incidence.json",
+          "pointer": "/edge_candidates/P~1TopAbs_EDGE~15"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/faces/0"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/faces/5"
+        }
+      ]
+    },
+    "E6 edge criterion": {
+      "owner": "P",
+      "edge": "E6",
+      "sources": [
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/edges/P~1TopAbs_EDGE~16"
+        },
+        {
+          "path": "analysis/seam-incidence.json",
+          "pointer": "/edge_candidates/P~1TopAbs_EDGE~16"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/faces/1"
+        },
+        {
+          "path": "attempt01/band-0-entire-tray-intersection-census.json.gz",
+          "pointer": "/faces/6"
+        }
+      ]
+    },
+    "Seam classifier": {
+      "owner": "P",
+      "edge": null,
+      "sources": [
+        {
+          "path": "attempt01/manifest.json",
+          "pointer": "/error"
+        },
+        {
+          "path": "analysis/seam-incidence.json",
+          "pointer": "/unmatched"
+        }
+      ]
+    },
+    "Parent, leaf and cap checks": {
+      "owner": null,
+      "edge": null,
+      "sources": [
+        {
+          "path": "attempt01/manifest.json",
+          "pointer": "/body_operations"
+        },
+        {
+          "path": "attempt01/manifest.json",
+          "pointer": "/qualified_controls"
+        },
+        {
+          "path": "attempt01/manifest.json",
+          "pointer": "/continuity_qualified"
+        }
+      ]
+    },
+    "Historical origin": {
+      "owner": null,
+      "edge": null,
+      "sources": [
+        {
+          "path": "attempt01/manifest.json",
+          "pointer": "/historical_first_vertex_xyz_mm"
+        },
+        {
+          "path": "attempt01/manifest.json",
+          "pointer": "/historical_boolean_ancestry"
+        }
+      ]
+    }
+  }
+}

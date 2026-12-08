@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/private/tmp/electrical-audit-venv/bin/python",
+    "-B",
+    "tools/audit_mechanical_r2_system_exports.py",
+    "results/mechanical-r2/056-run-01",
+    "--git-tree",
+    "--repo",
+    "/Users/patrick/.codex/worktrees/mechanical-r2-lab",
+    "--producer-commit",
+    "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+    "--consumer-commit",
+    "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+    "--manifest-sha256",
+    "7935f46f80df4a63c5332cd1394efb66ec0131f3b34367f86c5388f9b1f04542"
+  ],
+  "exit_code": 0,
+  "producer_commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca",
+  "consumer_commit": "3c6a9e56c2b2158010849db401d04a96ad3782e5",
+  "manifest_sha256": "7935f46f80df4a63c5332cd1394efb66ec0131f3b34367f86c5388f9b1f04542",
+  "stdout_sha256": "b531c8d08348b834a724abc26fae4caa7c56231ecc725dee02e2d1452a25ccef",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Independent committed-byte delivery audit; failed fit/service/reimport verdicts do not qualify Task5."
+}

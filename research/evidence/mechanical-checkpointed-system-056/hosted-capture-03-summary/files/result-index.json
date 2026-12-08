@@ -1,0 +1,43 @@
+{
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "error": "RuntimeError: Dispatcher did not complete execution: failed",
+  "event": "push",
+  "files": [
+    {
+      "bytes": 3973,
+      "path": "capture-audit.json",
+      "sha256": "7475a241a962adc2fb47fbd0b8fc6d695d152dbddf3e129c7b0f4fc94ccff6fa"
+    }
+  ],
+  "head": "a3b173b8f6b5afabdd6a1f4f9b0bafea281173de",
+  "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "launcher_python": "3.12.3",
+  "mode": "capture056-attempt03",
+  "phase": "execution",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 2560,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 360
+  },
+  "policy_sha256": "43e6b1478994a507a45138fdde36b5dc81ce26ce89f5456be7d2e0a7b6df8575",
+  "ref": "refs/heads/dispatch/mechanical-r2/capture056-attempt03",
+  "run_attempt": "1",
+  "run_id": "47707789148",
+  "source_commit": "ebc2b0c23ecfbdcf391e11123c0f7002f0f15f94",
+  "status": "failed"
+}

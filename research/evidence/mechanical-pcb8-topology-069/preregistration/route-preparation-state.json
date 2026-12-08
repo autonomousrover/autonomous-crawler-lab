@@ -1,0 +1,59 @@
+{
+  "observed_at": "2026-12-07T18:51:21.719893+00:00",
+  "stage": "mechanical-pcb8-topology-069",
+  "status": "native planned; software milestone verified; route preparation only",
+  "verified_software": {
+    "pr": 31,
+    "merged_at": "2026-12-07T18:46:22Z",
+    "canonical_source": "20ea81c2f4e65ae0bb4924827a6e809ed9bd3662",
+    "tree": "96d11b8059d3e7340dda86102734f221855658de",
+    "local_equivalent": "89bf1c120f75cff12e9834958c6131999f676baf",
+    "equal_tree": true,
+    "full_ci": 47893826863,
+    "ci_artifact": 16092767577,
+    "ci_bytes": 176337,
+    "ci_sha256": "034aee6133923d67a35230dc337f640279afc6d0d8f5673f1ff17da67c1cb70e",
+    "native": "planned/unexecuted; no request/controller/route/pinset",
+    "goal": "active, all original final gates open",
+    "observed_at": "2026-12-07T18:47:07.191727+00:00"
+  },
+  "pinset": {
+    "mode": "native-pcb8-topology069-attempt01",
+    "source_basis": "20ea81c2f4e65ae0bb4924827a6e809ed9bd3662",
+    "basis_tree": "96d11b8059d3e7340dda86102734f221855658de",
+    "pinset": "configs/dispatch/native-pcb8-topology069-attempt01-inputs.json",
+    "pinset_bytes": 3182,
+    "pinset_sha256": "ad6ac50a506f6c59ec99169e5b6f955cbf530059dcbe4a8c1cb4a15a2a86638d",
+    "policy": "configs/dispatch/native-pcb8-topology069-attempt01-policy.json",
+    "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "paths": 21,
+    "raw_input_bytes": 15555796,
+    "old_archived_hashes": 16,
+    "native_selected_members": 2,
+    "old_inputs_verified": true,
+    "native_execution": "NONE; pinset preparation only",
+    "route": "ABSENT; tests under preparation beforeactualmissingrouteRED",
+    "controller": "ABSENT",
+    "request": "ABSENT",
+    "observed_at": "2026-12-07T18:48:19.633596+00:00"
+  },
+  "route_tests": {
+    "path": "tests/test_mechanical_r2_dispatch.py",
+    "sha256": "9077f08b0fa67257ce5d3bfe793ed039af4108d80a2f62f39c7f6c547b7857fc",
+    "methods": 120,
+    "added": 5,
+    "status": "Independent SPEC/QUALITY PASS for actual hosted missing-route RED; UNEXECUTED",
+    "review_sha256": "f5635a6be9f7d5a9bd10c90824b45ef61bb4440b44be1c453762ee55dedabb2b"
+  },
+  "historical_hosted_plan": {
+    "path": "research/evidence/mechanical-pcb8-topology-069/preregistration/hosted-route-plan.json",
+    "sha256": "7f8b0f5ee2bd6fe5983c2a31a0ba2e4ce8a8df1ce30e4cfbe89d4749224003fe",
+    "interpretation": "Prospective plan retained exactly from before coverage correction. Its reference to candidate47893060996 and absent pinset is superseded by this current preparation receipt. Verified full GREEN is47893826863; pinset is now prepared."
+  },
+  "acceptance_limits": "Mocked phase routing does not prove actual admission or cleanup. Shared launcher check/run and failure-finally wiring require production review and actual hosted evidence. A direct mocked TimeoutExpired plus summarize proves the preservation primitive only. No native geometry or binding acceptance.",
+  "route": "ABSENT",
+  "controller": "ABSENT",
+  "request": "ABSENT",
+  "native_run": "NONE",
+  "next": "Independent test/pinset review; publish new test-only draft branch; preserve actual missing-route RED and equal-source local checkpoint before route implementation."
+}

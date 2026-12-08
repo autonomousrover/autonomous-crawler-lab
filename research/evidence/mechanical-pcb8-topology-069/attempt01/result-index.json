@@ -1,0 +1,103 @@
+{
+  "diagnostics": {
+    "copied_bytes": 32773,
+    "omissions": []
+  },
+  "dispatcher": {
+    "package": "research-workflow",
+    "release": "v0.8.0",
+    "repository": "https://github.com/autonomousrover/vehicle-research-plugins",
+    "sha256": {
+      "references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+      "scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    }
+  },
+  "eligible_final_verdict": false,
+  "error": "RuntimeError: Dispatcher did not complete execution: failed",
+  "event": "push",
+  "files": [
+    {
+      "bytes": 12789,
+      "path": "band-0-entire-tray-intersection-archived-state.json",
+      "sha256": "c6997bdacbeb1aebd88779d7ec28e745dd7772bd799015b9df5f963fe8cec0ff",
+      "summary_path": "diagnostics/band-0-entire-tray-intersection-archived-state.json"
+    },
+    {
+      "bytes": 7202,
+      "path": "band-0-entire-tray-intersection-census.json.gz",
+      "sha256": "c0511ee90f3d5ff74b77cfba2abfb6b1cbfaa892f8e22b0dcc7943b94d8edb9a"
+    },
+    {
+      "bytes": 11697,
+      "path": "band-0-entire-tray-intersection-original.brep",
+      "sha256": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af"
+    },
+    {
+      "bytes": 1721,
+      "path": "band-0-entire-tray-intersection-readback.json.gz",
+      "sha256": "f3b7035359f11717d04137cbad4ae65d7b132c2d0405ee2b592c3d38e7abad18"
+    },
+    {
+      "bytes": 10002,
+      "path": "band-0-oracle-archived-state.json",
+      "sha256": "efbb7caa0242928a916d6872f9795642f54400b6284f4648f3806ce70f21e88c",
+      "summary_path": "diagnostics/band-0-oracle-archived-state.json"
+    },
+    {
+      "bytes": 4983,
+      "path": "band-0-oracle-census.json.gz",
+      "sha256": "39587cfb7e4a9a1cb44049a6eac024f2773bfc14b5a1d30709cd67059e845748"
+    },
+    {
+      "bytes": 6936,
+      "path": "band-0-oracle-original.brep",
+      "sha256": "33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34"
+    },
+    {
+      "bytes": 1499,
+      "path": "band-0-oracle-readback.json.gz",
+      "sha256": "cd0207ed04220769431eb28a7a4d518aee5a53a538f5c1991dd737f7791536d4"
+    },
+    {
+      "bytes": 9982,
+      "path": "manifest.json",
+      "sha256": "18258a7098f1b8fc811f0d7315d026f5f3ece8fa32ac10f5611feeda9e0dad9b",
+      "summary_path": "diagnostics/manifest.json"
+    },
+    {
+      "bytes": 6936,
+      "path": "raw-33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34.brep",
+      "sha256": "33c04f46eb24169e72a038d07d7985f711db082071ca2167f9dce98b9ad7ef34"
+    },
+    {
+      "bytes": 11697,
+      "path": "raw-3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af.brep",
+      "sha256": "3ee83cee32f3dc9b19154035d57d5680ca0bf1c0b681e97bf4f6508d6eb880af"
+    }
+  ],
+  "head": "f58cc9c0c091f7ac962f5ca289709ba86b14af4f",
+  "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "image_version": "20261129.29.1",
+  "launcher_executable": "/usr/bin/python3",
+  "launcher_python": "3.12.3",
+  "mode": "native-pcb8-topology069-attempt01",
+  "phase": "execution",
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720
+  },
+  "policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "ref": "refs/heads/dispatch/mechanical-r2/native-pcb8-topology069-attempt01",
+  "run_attempt": "1",
+  "run_id": "47899067762",
+  "runner_image": "ubuntu-24.04",
+  "source_commit": "b194bdd6373294b37d7e50dd21f618494fe625e7",
+  "status": "failed"
+}

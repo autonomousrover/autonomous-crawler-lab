@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCB8 local trim · experiment 070</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;color:#192d3b;background:#f3f6f6}*{box-sizing:border-box}body{max-width:1080px;margin:0 auto;padding:24px clamp(12px,4vw,50px) 48px}header{border-top:5px solid #155b58;padding-top:12px}a{color:#07586b;text-underline-offset:3px}h1{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.14;margin:.4em 0 .18em}h2{margin:1.25em 0 .35em;font-size:1.25rem}header p{margin:.35em 0}.frame{background:white;border:1px solid #b6c7c9}figure{margin:.65em 0}img{display:block;width:100%;height:auto}figcaption{padding:.45rem .8rem;font-size:.9rem}.controls{display:flex;align-items:end;gap:.6em;flex-wrap:wrap;margin:.65em 0}label{display:grid;gap:.2em}select,button{font:inherit;background:white;color:#153d48;border:1px solid #66878a;border-radius:4px;padding:.36em .55em}button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #96712a}table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.92rem}td,th{padding:.45em .55em;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #d5dfe0}thead{background:#193b48;color:white}table th:first-child{width:24%}table th:nth-child(2){width:18%}tbody th{font-weight:650}details{padding:.55em 0}summary{cursor:pointer;font-weight:600}code,#proof-status,#pointers{overflow-wrap:anywhere;white-space:normal}li{margin:.35em 0}#sources code{font-size:.78em}#status{font-weight:650;color:#235b49;margin:.45em 0}#proof-status{display:block;margin:.5em 0}@media(max-width:550px){body{padding:12px}table{font-size:.82rem}td,th{padding:.35em .25em}table th:first-child{width:25%}#sources,#pointers{padding-left:1.25rem}}
+</style></head><body>
+<header><a href="https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47936545214">Native run 47936545214</a>
+<h1>PCB8 local trim at the retained wall seam</h1><p>Experiment 070 · Recorded native geometry in millimetres · Failed exact closure</p></header>
+<p id="status" role="status">Checking replay data and source bytes…</p>
+<section id="results" hidden aria-label="Verified native observations"><figure class="frame"><img src="summary.svg" width="1000" height="500" alt="E6 upper trim in wall coordinates and a magnified comparison of two distinct UV endpoint values at shared vertex V7."><figcaption><a href="summary.svg">Open the full-size figure</a> · Derived from the native E6 face and coedge receipts.</figcaption></figure>
+<h2>Recorded observations</h2><div class="controls"><label>Observation<select id="observation"><option value="">All observations</option></select></label><button type="button" id="reset">Reset</button></div>
+<table><thead><tr><th scope="col">Observation</th><th scope="col">State</th><th scope="col">Finding</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>Evidence for the displayed rows</summary><p>Paths following the ZIP link identify members inside the original provider archive. JSON pointers refer to the expanded record.</p><ul id="pointers"></ul></details>
+<h2>Source bytes</h2><ul id="sources"></ul><button type="button" id="verify-proof">Verify original attempted-manifest gzip</button><output id="proof-status" data-state="idle" aria-live="polite">Ready to re-fetch the original gzip.</output>
+<p><a id="analysis">Published closure diagnosis</a> · The earlier 069 classifier failed its whole-face predicate. Vehicle fit and physical clearance remain unqualified.</p></section>
+<script type="module">
+const id=k=>document.getElementById(k), el=(tag,s)=>{const n=document.createElement(tag);n.textContent=s;return n;};
+async function get(url){const r=await fetch(url,{cache:'no-store',redirect:'error'});if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();}
+async function hash(b){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),c=>c.toString(16).padStart(2,'0')).join('');}
+async function verify(s){const bytes=await get(s.href),digest=await hash(bytes);if(bytes.byteLength!==s.bytes||digest!==s.sha256)throw Error('Raw evidence integrity mismatch');return {size:bytes.byteLength,digest};}
+try{
+ const payload=await get('data.json');if(await hash(payload)!=='4c03b8c6923d17afc4e2b137f79f7ff5dd0af22e967139db24e24f0607d26f96')throw Error('Replay data integrity mismatch');
+ const data=JSON.parse(new TextDecoder().decode(payload)), wanted=['../attempt01/attempted-manifest.json.gz','../attempt01/manifest.json','../attempt01/result-index.json'];
+ if(data.stage!=='mechanical-pcb8-local-trim-070'||data.native_run!==47936545214||data.eligible_final_verdict!==false||data.rows.length!==8||data.raw_sources.length!==3||!data.raw_sources.every((r,i)=>r.href===wanted[i]))throw Error('Unexpected replay identity');
+ for(const s of data.raw_sources){await verify(s);const li=el('li',''),a=el('a',s.label);a.href=s.href;li.append(a,' · SHA-256 ',el('code',s.sha256));id('sources').append(li);}
+ id('analysis').href=data.raw_base_url+'analysis/closure-diagnosis.md';
+ const select=id('observation');for(const r of data.rows)select.add(new Option(r.unit,r.unit));
+ function show(){const rs=data.rows.filter(r=>!select.value||select.value===r.unit);id('rows').replaceChildren();id('pointers').replaceChildren();
+ for(const r of rs){const tr=el('tr',''),th=el('th',r.unit);th.scope='row';tr.append(th,el('td',r.state),el('td',r.finding));id('rows').append(tr);
+ for(const s of data.row_evidence[r.unit]){const li=el('li',r.unit+' · '),a=el('a',s.member?'Provider stage ZIP':s.path.split('/').at(-1));a.href=data.raw_base_url+s.path;li.append(a,' ',el('code',(s.member||'')+'#'+s.pointer),' · SHA-256 ',el('code',s.sha256));id('pointers').append(li);}}
+ id('status').textContent='Verified replay data · '+rs.length+' of '+data.rows.length+' observations';}
+ select.addEventListener('change',show);const btn=id('verify-proof'),out=id('proof-status');let serial=0;
+ function proof(state,text,item){out.dataset.state=state;delete out.dataset.bytes;delete out.dataset.sha256;if(item){out.dataset.bytes=String(item.size);out.dataset.sha256=item.digest;}out.textContent=text;}
+ id('reset').addEventListener('click',()=>{select.value='';show();select.focus();serial++;btn.disabled=false;proof('idle','Ready to re-fetch the original gzip.');});
+ btn.addEventListener('click',async()=>{const n=++serial;btn.disabled=true;proof('verifying','Fetching original attempted-manifest gzip…');
+ try{const got=await verify(data.raw_sources[0]);if(n===serial)proof('verified','Verified original attempted manifest · '+got.size+' bytes · SHA-256 '+got.digest,got);}
+ catch(e){if(n===serial)proof('failed','Proof failed · '+e.message);}finally{if(n===serial)btn.disabled=false;}});
+ show();id('results').hidden=false;
+}catch(e){id('status').textContent='Unable to display replay · '+e.message;}
+</script></body></html>
