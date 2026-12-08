@@ -1,0 +1,80 @@
+{
+  "authored_utc": "2026-12-08T04:06:05.214734+00:00",
+  "diagnosis": [
+    {
+      "bytes": 2280,
+      "path": ".tools/pv071-native-cast-diagnosis.md",
+      "sha256": "f7a4849b37c8604b51118df83c892269c1d0b16deb5c45648871d6f433b33fc7"
+    },
+    {
+      "bytes": 6398,
+      "path": ".tools/pv071-native-cast-diagnosis.json",
+      "sha256": "241866fe510069bd0c1c76d542e3767150ebbc3ca3809f56d9beebc13c6968cc"
+    }
+  ],
+  "exact_change": {
+    "after": "self._b[\"TopoDS\"].Vertex(vertex)",
+    "before": "self._b[\"TopoDS\"].Vertex_s(vertex)",
+    "byte_delta": -2,
+    "line": 444,
+    "occurrences": 1
+  },
+  "next_step": "Root independent review, versioned one-call native-test probe correction and helper/native-test literal pins, ordinary hosted GREEN, then a NEW immutable A/B native qualifier. Never retry/reuse B1 or B2.",
+  "not_owned_or_edited": [
+    "tests",
+    "CI runner",
+    "workflow",
+    "registry",
+    "pure helper",
+    "prior diagnosis/fix reports"
+  ],
+  "ownership": [
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    ".tools/pv071-native-cast-fix.md",
+    ".tools/pv071-native-cast-fix.json"
+  ],
+  "prior_source": {
+    "bytes": 32424,
+    "producer": "e0b3a8f97ef468939e48ff5140cb4613abfbf664",
+    "sha256": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1"
+  },
+  "qualification": {
+    "native_green": false,
+    "software_green": false,
+    "target_fit_or_collector_retention_credit": false
+  },
+  "resources": {
+    "backend": "stdlib source/AST/hash only",
+    "cleanup": "No child processes or temporary artifact downloads created",
+    "execution_handle": null,
+    "local_default_admission": "DENIED",
+    "local_tests": 0,
+    "native_imports": 0,
+    "network_bytes": 0,
+    "new_jobs": 0
+  },
+  "schema_version": 1,
+  "source": {
+    "bytes": 32422,
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "sha256": "b14b4a8a5fa356e48818304e5142bf2b7eab4a9177e15c3a0e0d2d1f5646e466"
+  },
+  "static_verification": {
+    "Pnt_s_unchanged": true,
+    "ast_parse": true,
+    "byte_reversal_exact_to_verified_prior_digest": true,
+    "byte_reversal_sha256": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
+    "import_asts_unchanged": true,
+    "other_bytes_unchanged": true
+  },
+  "status": "FROZEN_SOURCE_CANDIDATE; INDEPENDENT_REVIEW_AND_HOSTED_VALIDATION_PENDING",
+  "unchanged": [
+    "public API",
+    "lazy native loading and source/runtime/thread gates",
+    "seed, four-corner, four-edge, closed-wire and connectivity proofs",
+    "no builder LastVertex equals FirstVertex assumption after Close",
+    "geometry/math/1e-6 thresholds",
+    "positive Common and directed Cut controls",
+    "all source beyond the single cast name"
+  ]
+}

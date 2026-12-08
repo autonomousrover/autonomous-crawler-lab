@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "status": "Source/API map only; no native qualification or implementation",
+  "base_head": "9628a295d0e775790bb11cbecc4debeade5ba340",
+  "execution": {
+    "local_admission": "DENIED",
+    "jobs": false,
+    "handles": null,
+    "tests": false,
+    "native_imports": false,
+    "network": false,
+    "installation": false,
+    "source_edits": false,
+    "delegation": false
+  },
+  "prior_closure": ".tools/pv071-source-closure.json (authoritative, not re-audited)",
+  "files": [
+    {
+      "path": "experiments/mechanical_r2_routing.py",
+      "bytes": 56967,
+      "sha256": "1808e4ee1e384dde9d1dcf8fda50d452c8fe2518a8480900aa4f81a8455553dc"
+    },
+    {
+      "path": "experiments/mechanical_r2_routing_support.py",
+      "bytes": 77290,
+      "sha256": "e642405e831508ee67bc2ad961d85daad109e03d9387236c4644de0eb7c6ce6c"
+    },
+    {
+      "path": "experiments/mechanical_r2_pcb8_topology_native_069.py",
+      "bytes": 24540,
+      "sha256": "b551ebe8594d8b37db0812620ced54afb79380782d1592b64749cf4c6ac97dbb"
+    },
+    {
+      "path": "experiments/mechanical_r2_pcb8_local_trim_native_070.py",
+      "bytes": 28535,
+      "sha256": "0d79afa93def9537e34f701e53222c0c5a9d181b045e31cd63f6df21ea8c0494"
+    },
+    {
+      "path": "experiments/mechanical_r2_system_cad.py",
+      "bytes": 48316,
+      "sha256": "449753f98e930d96d2990e71280525e4e12278bdc9d803402c8fbfca9781df83"
+    },
+    {
+      "path": "experiments/mechanical_r2_boolean.py",
+      "bytes": 1682,
+      "sha256": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b"
+    },
+    {
+      "path": "experiments/mechanical_r2_ligaments.py",
+      "bytes": 15382,
+      "sha256": "9e8d71d34cd96e1dde4a5b4865af05acc4285bf200422d15cfe6a31245c76f9b"
+    },
+    {
+      "path": ".tools/pcb8-070-binding-review.md",
+      "bytes": 9388,
+      "sha256": "ed5dd4d19caa14772abf2be03bc3ff48eef3a9a58b9fb94d7c2465e494cf4967"
+    },
+    {
+      "path": ".tools/pcb8-070-binding-review.json",
+      "bytes": 4639,
+      "sha256": "0247a4af9d1ffbeb6107a0582e0968b6086ae7314afbf7dcebeac1f52113c407"
+    },
+    {
+      "path": "results/mechanical-r2/056-run-01/runtime.json",
+      "bytes": 99060,
+      "sha256": "f65582e0dcd027c1f98ffd597db8e346323d01063d02659c55f0cfc451fdc033"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/input-verification.json",
+      "bytes": 6275,
+      "sha256": "048e217216fe00a79c328bcfc371086e1445c2a5382fa0579c0a7dda30eee20e"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-topology-069/attempt01/verified-terminal.json",
+      "bytes": 4191,
+      "sha256": "985d66f346a10c0adf333a6cf0cadae2f31c2b69816f36e33eb57c2f7188ff6c"
+    },
+    {
+      "path": "research/evidence/mechanical-pcb8-local-trim-070/attempt01/verified-terminal.json",
+      "bytes": 5754,
+      "sha256": "2d4682867ba0daf6c00f81f21f85d1fcd454529aebd6c14b4ce271c294dc5ede"
+    },
+    {
+      "path": "research/sources/mechanical-r2-2026-12-05/native-runtime-probe/toolchain-check.json",
+      "bytes": 220,
+      "sha256": "c40cd1f70adf7f6d0144ee4ffded2d9f12b81fecdb2c5dadab3a9de7dd8f0653"
+    }
+  ],
+  "symbols": {
+    "experiments/mechanical_r2_routing.py": {
+      "cut": {
+        "line": 72,
+        "end_line": 75
+      },
+      "segment_solid": {
+        "line": 512,
+        "end_line": 522
+      },
+      "tube": {
+        "line": 524,
+        "end_line": 534
+      },
+      "build": {
+        "line": 536,
+        "end_line": 540
+      },
+      "properties": {
+        "line": 542,
+        "end_line": 551
+      }
+    },
+    "experiments/mechanical_r2_routing_support.py": {
+      "checked_volume": {
+        "line": 628,
+        "end_line": 645
+      },
+      "boolean_volume": {
+        "line": 647,
+        "end_line": 649
+      },
+      "band_properties": {
+        "line": 776,
+        "end_line": 790
+      },
+      "build": {
+        "line": 1058,
+        "end_line": 1085
+      }
+    },
+    "experiments/mechanical_r2_pcb8_topology_native_069.py": {
+      "_measure": {
+        "line": 110,
+        "end_line": 113
+      },
+      "_props": {
+        "line": 116,
+        "end_line": 123
+      },
+      "snapshot": {
+        "line": 137,
+        "end_line": 168
+      },
+      "_edge": {
+        "line": 220,
+        "end_line": 230
+      },
+      "_face": {
+        "line": 265,
+        "end_line": 310
+      },
+      "_polygon": {
+        "line": 347,
+        "end_line": 358
+      },
+      "_raw_query": {
+        "line": 405,
+        "end_line": 423
+      },
+      "_query": {
+        "line": 426,
+        "end_line": 445
+      }
+    },
+    "experiments/mechanical_r2_pcb8_local_trim_native_070.py": {
+      "snapshot": {
+        "line": 90,
+        "end_line": 92
+      },
+      "_face": {
+        "line": 250,
+        "end_line": 272
+      },
+      "_make_control_faces": {
+        "line": 292,
+        "end_line": 348
+      }
+    },
+    "experiments/mechanical_r2_system_cad.py": {
+      "bounds": {
+        "line": 16,
+        "end_line": 31
+      },
+      "properties": {
+        "line": 33,
+        "end_line": 42
+      }
+    },
+    "experiments/mechanical_r2_boolean.py": {
+      "raw": {
+        "line": 11,
+        "end_line": 26
+      },
+      "operate": {
+        "line": 31,
+        "end_line": 37
+      },
+      "common": {
+        "line": 39,
+        "end_line": 39
+      },
+      "cut": {
+        "line": 40,
+        "end_line": 40
+      },
+      "volume": {
+        "line": 43,
+        "end_line": 43
+      }
+    },
+    "experiments/mechanical_r2_ligaments.py": {
+      "section": {
+        "line": 54,
+        "end_line": 56
+      }
+    }
+  },
+  "api_checks": [
+    {
+      "check": "a_circle_disk_face_XY",
+      "minimal_calls": [
+        "b.Plane(origin=(cx,cy,z), z_dir=(0,0,1))",
+        "b.Wire.make_circle(radius, plane)",
+        "b.Face(outer_wire, [])",
+        "disk_face.wrapped # TopoDS_Face input to low-level prism"
+      ],
+      "source": "experiments/mechanical_r2_routing.py:512-519",
+      "classification": "Project source and historical056 routing execution corroboration; no dedicated standalone disk control or retained build123d0.13 implementation/stub inspected.",
+      "limits": "Source uses Face(outer,holes), with holes=[] for filled disk. Positive finite radius and native planar face/validity require observation. Do not treat a cylinder/3D solid as the prism base. No retained gp_Circ low-level disk binding source was found."
+    },
+    {
+      "check": "b_face_linear_prism_arbitrary_vector",
+      "minimal_calls": [
+        "BRepPrimAPI_MakePrism(base_topods_face, gp_Vec(0.0,dy,dz)).Shape()"
+      ],
+      "existing_exact_call": "BRepPrimAPI_MakePrism(base, gp_Vec(0.,0.,height)).Shape()",
+      "source": "experiments/mechanical_r2_pcb8_topology_native_069.py:525; base from _polygon:347-358",
+      "classification": "Two-argument constructor and Face input are project-source usage only. Arbitrary non-Z vector is the intended gp_Vec substitution, not an already tested binding/control.",
+      "limits": "No BRepPrimAPI stub, pinned MakePrism source or no-VTK dynamic prism observation is retained in the inspected trees.069 failed before body operations/controls. Do not claim exact constructor defaults or four-argument Copy/Canonize overload from this evidence. A builder return is not validity/solid/sweep certification."
+    },
+    {
+      "check": "c_YZ_polygon_face_extruded_X",
+      "minimal_calls": [
+        "polygon=BRepBuilderAPI_MakePolygon(); polygon.Add(gp_Pnt(x0,y,z)) for each ordered point; polygon.Close(); check polygon.IsDone(); polygon.Wire()",
+        "plane=gp_Pln(gp_Ax3(gp_Pnt(x0,y0,z0),gp_Dir(1,0,0),gp_Dir(0,1,0)))",
+        "maker=BRepBuilderAPI_MakeFace(plane,closed_wire,True); check maker.IsDone(); face=maker.Face()",
+        "BRepPrimAPI_MakePrism(face,gp_Vec(dx,0,0)).Shape()"
+      ],
+      "source": "Polygon builder:069 _polygon347-358; actual YZ gp_Ax3/face:070 _make_control_faces292-348 (plane306, MakeFace337).",
+      "classification": "MakeFace(gp_Pln,wire,True) has retained exact-version stub-review evidence. YZ plane and manual vertex/edge/wire/face construction were exercised by five070 native controls. MakePolygon only has project-source example; X-direction prism composition remains unobserved.",
+      "limits": "The070 example deliberately preserves shared vertices/edges using MakeVertex/MakeEdge/MakeWire; it is not a reason to import the frozen070 module. A new minimal helper may use the source-supported sequence, with its own identity/topology checks. No low-level prism binding proof is added by native YZ face controls."
+    },
+    {
+      "check": "d_native_volume_bounds_sections_checked_common_cut",
+      "minimal_calls": [
+        "props=GProp_GProps(); BRepGProp.VolumeProperties_s(raw_topods_shape,props); volume=props.Mass()",
+        "box=Bnd_Box(); BRepBndLib.AddOptimal_s(raw_topods_shape,box,False,True); box.CornerMin()/CornerMax()",
+        "BRepCheck_Analyzer(raw_shape).IsValid(); raw_shape.IsNull(); ShapeType()/native solid census",
+        "BRepAlgoAPI_Common()/BRepAlgoAPI_Cut(); SetNonDestructive(True); SetRunParallel(False); SetArguments(List_TopoDS_Shape); SetTools(...); Build(); IsDone(); Shape()",
+        "BRepGProp.SurfaceProperties_s(section_face_or_compound,props); props.Mass() # area, not volume",
+        "BRepAdaptor_Surface(face,True).GetType()/Plane(); BRepAdaptor_Curve(edge).FirstParameter()/LastParameter()/Value(t)"
+      ],
+      "sources": [
+        "experiments/mechanical_r2_system_cad.py:16-42",
+        "experiments/mechanical_r2_routing_support.py:628-649,776-790",
+        "experiments/mechanical_r2_boolean.py:11-43",
+        "experiments/mechanical_r2_pcb8_topology_native_069.py:110-168,220-310,405-445"
+      ],
+      "classification": "Native volume/bounds/validity APIs were executed on archived069 owners before its later failure; Common/Cut and planar face controls also have070 runtime evidence. No dedicated native solid/plane Section API example or retained BRepAlgoAPI_Section binding evidence was found.",
+      "limits": "Exact here means direct analytic BRep/native numerical doubles, not mathematically exact arithmetic. Bounds include existing entity tolerances. Surface/edge/point contact may have zero volume without being empty; require dimension/census and area/length as applicable. A finite-plane-face Common section is a possible composition of existing APIs, but is not an already verified section recipe. ligaments.section54 samples a path and is not a CAD cross-section. No BRepAlgoAPI_Section overload may be claimed verified."
+    }
+  ],
+  "retained_binding_review": {
+    "path": ".tools/pcb8-070-binding-review.json",
+    "stub_wheel": {
+      "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+      "bytes": 2668105,
+      "provider_sha256": "e04f54e6f286b38422c5ab9240e3de9e5a484fc76b400a399c19df5b670581ed",
+      "scope": "HTTP range reads with selected ZIP CRC verification, no whole archive download",
+      "checked_members": [
+        {
+          "path": "OCP-stubs/BRep/__init__.pyi",
+          "bytes": 150634,
+          "sha256": "6fd1d8453b85381c65e28adaac903fd2a396c012f94a79510a1a62e3a98999b7"
+        },
+        {
+          "path": "OCP-stubs/BRepAdaptor/__init__.pyi",
+          "bytes": 32450,
+          "sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+        },
+        {
+          "path": "OCP-stubs/BRepBuilderAPI/__init__.pyi",
+          "bytes": 108615,
+          "sha256": "150c1534f65df8662a4f208b96c8dea822777ba33b48c89dbfbb81e1a50513c4"
+        },
+        {
+          "path": "OCP-stubs/BRepClass/__init__.pyi",
+          "bytes": 14052,
+          "sha256": "9d2c52dc81de85aacfe52b7d1b0e146f9bb545b5e822e2aff7d7ef17ebd69ae6"
+        },
+        {
+          "path": "OCP-stubs/BRepTools/__init__.pyi",
+          "bytes": 69336,
+          "sha256": "354baff4251f4de69c56282f1e3bcf7e1c04db00071624cb6451351a4ec6bc12"
+        }
+      ]
+    },
+    "makeface_source": {
+      "url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/b8f597c677811d1f9f4d8a97f5ae2825c0353a42/src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_MakeFace.cxx",
+      "bytes": 12998,
+      "sha256": "f3e40693f1763f076bbea4997a5ab83a854bd31fff0bc5ddb4bbdea55e748e09"
+    },
+    "status": "This retained review records prior CRC/type-parsed selected .pyi members and immutable OCCT8.0.1 source hashes. Raw selected stub/source files were not found in current checkout .tools or original workspace .tools; no whole wheel rehash or new verification here.",
+    "not_checked_members": [
+      "OCP-stubs/BRepPrimAPI/__init__.pyi",
+      "OCP-stubs/BRepAlgoAPI/__init__.pyi",
+      "OCP-stubs/BRepGProp/__init__.pyi",
+      "OCP-stubs/BRepBndLib/__init__.pyi",
+      "build123d0.13 topology implementation"
+    ]
+  },
+  "historical_api_evidence": {
+    "routing056": {
+      "source_hash_matches": true,
+      "source_sha256": "1808e4ee1e384dde9d1dcf8fda50d452c8fe2518a8480900aa4f81a8455553dc",
+      "runtime_tools": {
+        "python": "3.11.15",
+        "build123d": "0.13.0",
+        "cadquery-ocp-novtk": "8.0.1.1.0"
+      },
+      "scope": "Complete prepared/native record includes176 routing owners. Prior source closure supplies design/native-property hash. Disk/Face\u2192straight extrusion is routing source, not a dedicated oblique low-level prism control."
+    },
+    "native069": {
+      "run": 47899067762,
+      "source_native_hash_matches_verified_inputs": true,
+      "runtime": {
+        "python": "3.11.15",
+        "build123d": "0.13.0",
+        "cadquery-ocp-novtk": "8.0.1.1.0",
+        "verified_locked_packages": 58,
+        "threads": 1
+      },
+      "collector_error": "ValueError: Unqualified or ambiguous retained seam incidence",
+      "body_operations": [],
+      "qualified_controls": [],
+      "readback": {
+        "band-0-entire-tray-intersection": {
+          "changed": [],
+          "historically_comparable": true,
+          "strict_properties": true
+        },
+        "band-0-oracle": {
+          "changed": [],
+          "historically_comparable": true,
+          "strict_properties": true
+        }
+      },
+      "implication": "Native readback/property observation executed; proposed prism branch did not run."
+    },
+    "native070": {
+      "run": 47936545214,
+      "qualified_controls": [
+        "stepped",
+        "notch",
+        "overlap",
+        "off-plane",
+        "reversed"
+      ],
+      "scientific_error": "ValueError: Exact UV wire closure failed",
+      "terminal_error": "Manifest overflow",
+      "implication": "YZ planar control construction and checked planar Booleans executed; no prism or Section evidence. Overall failed and remains failed."
+    }
+  },
+  "missing_evidence": [
+    "Exact pinned BRepPrimAPI_MakePrism Python constructor stub/source and dedicated no-VTK face-prism control, especially oblique gp_Vec and X extrusion.",
+    "Retained build123d0.13 implementation or exact-version stub signature for Wire.make_circle/Face/Solid.extrude; historical successful routing source is corroboration only.",
+    "Native cross-section builder/Section signature and behavior; no native CAD section example found.",
+    "Any new071 numerical/native sweep result; this task supplies only navigation/API provenance."
+  ],
+  "next_step": "Parent chooses minimal versioned construction after pure GREEN; preserve source pins/resource guards. Before claiming binding or native sweep success, run only the separately admitted bounded hosted native controls, preserving failure. No new run was started by this source task."
+}

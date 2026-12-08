@@ -1,0 +1,80 @@
+{
+  "authored_utc": "2026-12-08T04:23:30.811473+00:00",
+  "diagnosis": [
+    {
+      "bytes": 1911,
+      "path": ".tools/pv071-driver-clip-diagnosis.md",
+      "sha256": "eb64c2df578bdbdaa794ca3a40d0627cd6f603a59e0a93d22bb8983970bde7a0"
+    },
+    {
+      "bytes": 4978,
+      "path": ".tools/pv071-driver-clip-diagnosis.json",
+      "sha256": "c452d8c9a2b20017942160a03e7cdb6cc9c9fb1460fa360ee6fcc7ee9f3fd4c1"
+    }
+  ],
+  "exact_change": {
+    "appended_JSON_fields": [
+      "kind",
+      "has_errors",
+      "has_warnings",
+      "report_type",
+      "raw_errors_b64",
+      "raw_warnings_b64"
+    ],
+    "encoding": "RFC4648 standard base64, ASCII, complete getvalue() bytes, no truncation",
+    "exception_type": "NativeFailure (unchanged)",
+    "existing_rejection_condition": "if errors or warnings (unchanged)",
+    "message_prefix": "Whole Boolean reported errors or warnings",
+    "stdlib_import": "base64",
+    "stream_limit_bytes_unchanged": 65536,
+    "two_streams_encoded_max_bytes": 174768
+  },
+  "next_step": "Root independent review and literal source-pin update, full ordinary hosted GREEN, then NEW immutable v4 one-time diagnostic qualifier; preserve and decode actual status bytes before any geometry proposal. Never retry B1/B2/B3.",
+  "ownership": [
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    ".tools/pv071-native-diagnostic-fix.md",
+    ".tools/pv071-native-diagnostic-fix.json"
+  ],
+  "prior_source": {
+    "bytes": 32422,
+    "sha256": "b14b4a8a5fa356e48818304e5142bf2b7eab4a9177e15c3a0e0d2d1f5646e466"
+  },
+  "qualification": {
+    "native_GREEN": false,
+    "scientific_collector_retention_credit": false,
+    "target_fit_credit": false
+  },
+  "resources": {
+    "backend": "source-only stdlib reads/AST/hash/arithmetic",
+    "cleanup": "No processes or temporary downloads created",
+    "local_default_admission": "DENIED",
+    "local_tests": 0,
+    "native_imports": 0,
+    "network_bytes": 0,
+    "new_execution_handle": null,
+    "new_jobs": 0
+  },
+  "schema_version": 1,
+  "source": {
+    "bytes": 32843,
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "sha256": "9f9d5d0a288e67cfcb67a84a4ad8c4ad79fe833730dd5d2c7868567d57ebe9d8"
+  },
+  "static_verification": {
+    "all_other_bytes_unchanged": true,
+    "ast_parse": true,
+    "exact_two_hunk_reversal": true,
+    "native_imports_unchanged": true,
+    "no_stdout_or_BREP_export_added": true
+  },
+  "status": "FROZEN_DIAGNOSTIC_SOURCE; INDEPENDENT_REVIEW_AND_HOSTED_VALIDATION_PENDING",
+  "unchanged": [
+    "geometry/math and all 1e-6 criteria",
+    "public API and native lazy-loading gates",
+    "Perform and status/report/dump return/type checks",
+    "diagnostic size checks and over-limit rejection",
+    "error-or-warning rejection",
+    "shape validity/material/operand readback",
+    "tests, runner, workflow, registry and pure helper"
+  ]
+}

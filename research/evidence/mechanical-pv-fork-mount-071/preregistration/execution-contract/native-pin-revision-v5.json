@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "revision": 5,
+  "state": "Reviewed direct nonzero-dy driver correction; ordinary/native hosted verification pending",
+  "observed_at": "2026-12-08T05:04:01.454201+00:00",
+  "prior_pin_revision": {
+    "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-pin-revision-v4.json",
+    "sha256": "b9b6de2a6e540b5cea4183d29d6b5818db9413053a9320f9323685ab48e343a6"
+  },
+  "preserved_prior_source": "4ac0ffc8358188e6e7c160485ff53924c194b5e4",
+  "native_helper": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "old_sha256": "9f9d5d0a288e67cfcb67a84a4ad8c4ad79fe833730dd5d2c7868567d57ebe9d8",
+    "new_sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "delta": "Reviewed direct shrinking union only for nonzero-dy driver; genuine five-piece witness and real clip metadata; strict3/4corner factoring; unchanged axial/reference/diagnostic gates"
+  },
+  "authenticity_only_edits": {
+    "tools/pv071_native_ci.py": {
+      "old_sha256": "66a8f65cea77b754c1400d971e1f864331c9b0bd65f345b203c938a5ba5c5f86",
+      "new_sha256": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
+      "bytes": 41032,
+      "delta": "One expected helper digest literal only; exact reverse restores prior source"
+    },
+    "tests/test_mechanical_r2_pv_fork_ci_071.py": {
+      "old_sha256": "3e83ab47ffc313576532d8368a6744c93db7a225130551da5c638044c75f5459",
+      "new_sha256": "3abcdc92ba528e4fe48d0fbf2280ad13f287ae9c6f0b0ffe9f4e848ff879e898",
+      "bytes": 21958,
+      "delta": "One expected helper digest literal only; exact reverse restores prior source"
+    }
+  },
+  "fixed_input_sha256": {
+    "experiments/mechanical_r2_cad.py": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d",
+    "experiments/mechanical_r2_boolean.py": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b",
+    "configs/mechanical-r2/cad-requirements-lock.txt": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "tests/test_mechanical_r2_pv_fork_native_071.py": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94",
+    "tools/dispatch-mechanical-r2/install_native_python.py": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+    "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a"
+  },
+  "dynamic_producer_inputs": {
+    "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
+    "configs/mechanical-r2/pv071-native-ci-closure.json": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+  },
+  "expected_native_methods": [
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_axial_and_zero_travel_reduce_to_independent_positive_cylinders",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_fixed_plane_clip_matches_independent_reference_and_end_state",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_rejects_wrong_initial_plane_and_travel_beyond_ending",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_independent_boundary_parts_have_expected_volume_and_disjoint_interiors",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material",
+    "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_known_closure_validates_fixed_sources_without_loading_native",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_missing_unknown_and_partial_closure_fail_before_native_loading",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_segment_preserves_exact_signed_inputs_and_zero_motion",
+    "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_segment_rejects_invalid_or_out_of_domain_motion"
+  ],
+  "native_test_sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94",
+  "all_method_assertions_cases_numericlimits_unchanged": true,
+  "representation_changed": true,
+  "source_proof": "driver-direct-construction.md/json",
+  "plan": "driver-integration-plan.md/json",
+  "source_review": "native-direct-driver-fix-review.md/json",
+  "purpose": "Correct rejected primary driver representation under the same fixed-plane swept-set contract; preserve independent reference and full original acceptance gates",
+  "workflow_sha256": "c57c7ee82b289527366b267385b55d695ba92d067618239a9faf465e049fb317",
+  "resource_policy_sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+  "prior_native_runs": [
+    47979026169,
+    47982505624,
+    47985182514,
+    47987890025
+  ],
+  "prior_controllers": "All permanent observe-only; new A5/B5 only after full ordinary GREEN, launch review and new intent",
+  "native_qualified": false,
+  "whole_hardware_qualified": false,
+  "whole_vehicle_qualified": false
+}

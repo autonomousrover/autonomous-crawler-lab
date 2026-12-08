@@ -3951,7 +3951,7 @@
       "created_at": "2026-12-02T02:37:50.597770Z",
       "updated_at": "2026-12-02T03:20:16.562379Z",
       "question": "Can a complete candidate wiring and power design meet declared rail and lifecycle constraints under faults?",
-      "outcome": "Executed nine ngspice 47 circuits, 20 host lifecycle scenarios and six observation checks. All host properties and observation contracts were accepted. The low-tolerance rail, source-sag rail and 6800 µF passive-discharge cases failed their declared criteria. Full 132-reference BOM, 429-pin map and 81 logical buses are preserved. These are generic circuit and host-model results, not assembled hardware validation.",
+      "outcome": "Executed nine ngspice 47 circuits, 20 host lifecycle scenarios and six observation checks. All host properties and observation contracts were accepted. The low-tolerance rail, source-sag rail and 6800 \u00b5F passive-discharge cases failed their declared criteria. Full 132-reference BOM, 429-pin map and 81 logical buses are preserved. These are generic circuit and host-model results, not assembled hardware validation.",
       "notebook": "research/notebooks/integrated-electronics-009.md",
       "software": [
         {
@@ -4641,7 +4641,7 @@
       "created_at": "2026-12-02T02:37:53.404944Z",
       "updated_at": "2026-12-02T03:21:10.159778Z",
       "question": "Can all candidate navigation electronics fit a declared custom carriage, and what payload mass and CG follow?",
-      "outcome": "Executed all three native CAD cases. The 165 × 100 mm legacy carrier failed the compact shell. The original custom carriage passed allocated hard-part clearance but failed two service-zone intersections. Its modeled payload is 413.1757 g, or 516.469625 g with 25% contingency. Actual stock-box fit and mounting remain unmeasured.",
+      "outcome": "Executed all three native CAD cases. The 165 \u00d7 100 mm legacy carrier failed the compact shell. The original custom carriage passed allocated hard-part clearance but failed two service-zone intersections. Its modeled payload is 413.1757 g, or 516.469625 g with 25% contingency. Actual stock-box fit and mounting remain unmeasured.",
       "notebook": "research/notebooks/enclosure-fit-010.md",
       "software": [
         {
@@ -5083,7 +5083,7 @@
       "created_at": "2026-12-02T02:37:53.447858Z",
       "updated_at": "2026-12-02T03:21:10.226846Z",
       "question": "How does the CAD-derived payload change modeled motion across uncertain base mass, terrain and friction?",
-      "outcome": "Executed all 336 cases with the original EXP-010 payload: 234 positive command-progress outcomes, 57 sustained inversions and 45 rollback/reverse outcomes. No execution errors. The highlighted 20° case gained 0.759 m during drive but ended the zero-torque coast at −3.835 m net progress and 4.250 m/s. This does not establish controlled stopping or real carrying capability. The later CAD revision was not rerun.",
+      "outcome": "Executed all 336 cases with the original EXP-010 payload: 234 positive command-progress outcomes, 57 sustained inversions and 45 rollback/reverse outcomes. No execution errors. The highlighted 20\u00b0 case gained 0.759 m during drive but ended the zero-torque coast at \u22123.835 m net progress and 4.250 m/s. This does not establish controlled stopping or real carrying capability. The later CAD revision was not rerun.",
       "notebook": "research/notebooks/loaded-crawler-011.md",
       "software": [
         {
@@ -7608,7 +7608,7 @@
       "created_at": "2026-12-02T20:09:53.041431Z",
       "updated_at": "2026-12-02T20:32:57.060660+00:00",
       "question": "What size, component-level mass and CG result when the full solar and protected compute system is packaged?",
-      "outcome": "Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190×130×100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
+      "outcome": "Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190\u00d7130\u00d7100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
       "notebook": "research/notebooks/solar-assembly-017.md",
       "software": [
         {
@@ -8289,8 +8289,8 @@
         {
           "kind": "figure",
           "artifact": "results/solar-packaging/expanded-solar-custom-P126/dimensions-top.svg",
-          "alt": "Retained result figure with units and model boundaries. Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190×130×100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
-          "caption": "Retained result figure with units and model boundaries. Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190×130×100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
+          "alt": "Retained result figure with units and model boundaries. Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190\u00d7130\u00d7100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
+          "caption": "Retained result figure with units and model boundaries. Four native CAD cases retain fit failures. Expanded P126 payload: 886.00652g nominal, 1031.40152g high. P105: 1003.78476g nominal, 1160.07976g high. The expanded shell is 190\u00d7130\u00d7100mm. Service conflicts, native boolean limitations, unrouted leads and actual chassis fit remain unresolved.",
           "raw_artifacts": [
             "results/solar-packaging/run-manifest.json",
             "results/solar-packaging/summary.json"
@@ -10899,8 +10899,8 @@
         {
           "kind": "screenshot",
           "artifact": "results/visual-captures-solar-20261202/full-collision.jpg",
-          "alt": "Actual desktop replay of the full-geometry 20° hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis.",
-          "caption": "Actual desktop replay of the full-geometry 20° hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis.",
+          "alt": "Actual desktop replay of the full-geometry 20\u00b0 hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis.",
+          "caption": "Actual desktop replay of the full-geometry 20\u00b0 hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis.",
           "raw_artifacts": [
             "results/solar-dynamics/run-manifest.json",
             "results/solar-dynamics/summary.json",
@@ -10919,7 +10919,7 @@
               "version": null,
               "unknown_reason": "Capture API does not expose browserengine or screenshotAPIversion"
             },
-            "context": "Actual desktop replay of the full-geometry 20° hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis."
+            "context": "Actual desktop replay of the full-geometry 20\u00b0 hill at the final frame. Total modeled mass is1.486kg. Mount/tire contact restricts motion; labels use the corrected trace analysis."
           }
         }
       ]
@@ -12830,7 +12830,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -15515,7 +15515,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -16711,7 +16711,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -19573,7 +19573,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -24386,7 +24386,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -24625,7 +24625,7 @@
         {
           "path": "results/afton/captures/route-mobile.png",
           "sha256": "231d43d717e8d408c1e0db7c1203da83c601e4fe2cac7db836aa0748a6fc9d85",
-          "description": "Actual390×844 mobile-emulated Chromium viewport. Source frame61; Next and seek operated, photo loaded, no horizontal overflow. Source-image replay, not a mobile field capture."
+          "description": "Actual390\u00d7844 mobile-emulated Chromium viewport. Source frame61; Next and seek operated, photo loaded, no horizontal overflow. Source-image replay, not a mobile field capture."
         },
         {
           "path": "results/afton/captures/capture-manifest.json",
@@ -25394,12 +25394,12 @@
         {
           "path": "results/afton/captures/mission-mobile.png",
           "sha256": "c893d87d122cac57ff4d6ef4c6a5b0cb3f27b7203cca0e056961f4c92b67ee70",
-          "description": "Actual390×844 mobile-emulated Chromium full-page screenshot at frame375, follow view. Both WebGL canvases and source photo loaded; no horizontal overflow. Recorded ideal kinematic replay."
+          "description": "Actual390\u00d7844 mobile-emulated Chromium full-page screenshot at frame375, follow view. Both WebGL canvases and source photo loaded; no horizontal overflow. Recorded ideal kinematic replay."
         },
         {
           "path": "results/afton/captures/mission-mobile-viewport.png",
           "sha256": "10df046babc53aee3bc8dae7f4e8e2c27b7c432c661ecae8a9baddbb7570969b",
-          "description": "Actual scrolled390×844 mobile-emulated viewport at the third-person mission canvas, paused frame375. Native browser screenshot."
+          "description": "Actual scrolled390\u00d7844 mobile-emulated viewport at the third-person mission canvas, paused frame375. Native browser screenshot."
         },
         {
           "path": "results/afton/captures/capture-manifest.json",
@@ -25578,7 +25578,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -25829,7 +25829,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -26114,7 +26114,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -26614,7 +26614,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -27203,7 +27203,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -28001,7 +28001,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -29434,7 +29434,7 @@
           "manual_url": "https://maxtenawwwstorage.blob.core.windows.net/products/5%2Fdoc%2F100-00028-07.pdf"
         },
         {
-          "name": "Official Raspberry Pi Camera Cable, Standard–Mini, 500 mm",
+          "name": "Official Raspberry Pi Camera Cable, Standard\u2013Mini, 500 mm",
           "revision": "15-pin camera to 22-pin Zero 2 W; 5 g complete-cable allocation, not manufacturer mass. Bend/twist and actual connectors unqualified.",
           "product_url": "https://www.raspberrypi.com/products/camera-cable/",
           "manual_url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
@@ -33402,7 +33402,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-01",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-01",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -33981,7 +33981,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-02",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-02",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -34629,7 +34629,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-03",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-03",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -35299,7 +35299,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-04",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-04",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -36035,7 +36035,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-05",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-05",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -36771,7 +36771,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-06",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-06",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -37516,7 +37516,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-07",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-07",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -38261,7 +38261,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-08",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-08",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -39020,7 +39020,7 @@
       ]
     },
     {
-      "title": "Complete solar-rover electrical schematic and interfaces — run-09",
+      "title": "Complete solar-rover electrical schematic and interfaces \u2014 run-09",
       "question": "Are all assemblies, custom support circuits, native interfaces and protection/control connections represented in a reconciled schematic and bill of materials?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -39779,7 +39779,7 @@
       ]
     },
     {
-      "title": "Open-source rover breadboard layout and electrical checks — run-01",
+      "title": "Open-source rover breadboard layout and electrical checks \u2014 run-01",
       "question": "Can the entire rover be reviewed in an editable breadboard layout with off-board power boundaries and bounded fault/rail simulations?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -41010,7 +41010,7 @@
         {
           "kind": "figure",
           "artifact": "results/rover-breadboard/run-01/electrical-results.png",
-          "alt": "Open-source rover breadboard layout and electrical checks — run-01 recorded results",
+          "alt": "Open-source rover breadboard layout and electrical checks \u2014 run-01 recorded results",
           "caption": "Recorded desktop evidence; no physical acceptance.",
           "raw_artifacts": [
             "results/rover-breadboard/run-01/manifest.json"
@@ -41044,7 +41044,7 @@
       ]
     },
     {
-      "title": "Open-source rover breadboard layout and electrical checks — run-02",
+      "title": "Open-source rover breadboard layout and electrical checks \u2014 run-02",
       "question": "Can the entire rover be reviewed in an editable breadboard layout with off-board power boundaries and bounded fault/rail simulations?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -42292,7 +42292,7 @@
         {
           "kind": "figure",
           "artifact": "results/rover-breadboard/run-02/electrical-results.png",
-          "alt": "Open-source rover breadboard layout and electrical checks — run-02 recorded results",
+          "alt": "Open-source rover breadboard layout and electrical checks \u2014 run-02 recorded results",
           "caption": "Recorded desktop evidence; no physical acceptance.",
           "raw_artifacts": [
             "results/rover-breadboard/run-02/manifest.json"
@@ -42326,7 +42326,7 @@
       ]
     },
     {
-      "title": "Open-source rover breadboard layout and electrical checks — run-03",
+      "title": "Open-source rover breadboard layout and electrical checks \u2014 run-03",
       "question": "Can the entire rover be reviewed in an editable breadboard layout with off-board power boundaries and bounded fault/rail simulations?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43609,7 +43609,7 @@
         {
           "kind": "figure",
           "artifact": "results/rover-breadboard/run-03/electrical-results.png",
-          "alt": "Open-source rover breadboard layout and electrical checks — run-03 recorded results",
+          "alt": "Open-source rover breadboard layout and electrical checks \u2014 run-03 recorded results",
           "caption": "Recorded desktop evidence; no physical acceptance.",
           "raw_artifacts": [
             "results/rover-breadboard/run-03/manifest.json"
@@ -43643,7 +43643,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — routing-01",
+      "title": "Routed junction carrier and final harness comparison \u2014 routing-01",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43696,7 +43696,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — routing-02",
+      "title": "Routed junction carrier and final harness comparison \u2014 routing-02",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43775,7 +43775,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — routing-03",
+      "title": "Routed junction carrier and final harness comparison \u2014 routing-03",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43854,7 +43854,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-01",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-01",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -43891,7 +43891,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-02",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-02",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -44556,7 +44556,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-03",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-03",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -45413,7 +45413,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-04",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-04",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -46275,7 +46275,7 @@
       ]
     },
     {
-      "title": "Routed junction carrier and final harness comparison — run-05",
+      "title": "Routed junction carrier and final harness comparison \u2014 run-05",
       "question": "Which complete harness and PCB alternatives remain preferable after native routing, fabrication rules, one/five procurement and installed mass accounting?",
       "next_steps": "Qualify supported pack/charging, actual power/reserve/shutdown, motor payload/thermal/stop and physical fit before autonomous use.",
       "parts": [],
@@ -47164,7 +47164,7 @@
       "created_at": "2026-12-05T16:15:25.094306Z",
       "updated_at": "2026-12-06T04:27:00.105470Z",
       "question": "Which larger2S pack and exact retention parts define a complete realistic mechanical revision?",
-      "outcome": "Completed baseline source selection and reference accounting documentation: selected one GEA352S60X6GT 3500 mAh 2S pack; retained 520 harness / 509 carrier references, quantities, units and included-parent boundaries. Dated 2026-12-05 price/specification arithmetic only; no CAD fit, load or physical qualification. Later stages 051–055 refine final stock, sheet and retention.",
+      "outcome": "Completed baseline source selection and reference accounting documentation: selected one GEA352S60X6GT 3500 mAh 2S pack; retained 520 harness / 509 carrier references, quantities, units and included-parent boundaries. Dated 2026-12-05 price/specification arithmetic only; no CAD fit, load or physical qualification. Later stages 051\u2013055 refine final stock, sheet and retention.",
       "notebook": "research/notebooks/mechanical-sourcing-047.md",
       "software": [
         {
@@ -47499,8 +47499,8 @@
           "description": "Actual source documentation or separate browser attempt evidence"
         }
       ],
-      "metadata_notes": "Documentation closure verifies retained dated manufacturer inputs, reference accounting and calculations. Source input commit15ca65b... is separate from later committed browser consumer 4e8ea7cada1948bdb45dbc7817c173f33a060e12. Actual capture-04 passed3screenshots/5controls/9served-byte checks and mobile390px; desktop/adverse/mobile images inspected. Captures01–03 preserve stopped-server, mobile-overflow and HTTP-charset failures; no CAD/native/bench/purchase claim. source-record.json remains the original pre-capture verification edition.",
-      "next_steps": "Complete actual source-viewer capture and integrated validation/publication; continue later stages 051–055 final stock, station, routing, fit and load work under separate records. JP201 remains open and research-pack charging inhibited.",
+      "metadata_notes": "Documentation closure verifies retained dated manufacturer inputs, reference accounting and calculations. Source input commit15ca65b... is separate from later committed browser consumer 4e8ea7cada1948bdb45dbc7817c173f33a060e12. Actual capture-04 passed3screenshots/5controls/9served-byte checks and mobile390px; desktop/adverse/mobile images inspected. Captures01\u201303 preserve stopped-server, mobile-overflow and HTTP-charset failures; no CAD/native/bench/purchase claim. source-record.json remains the original pre-capture verification edition.",
+      "next_steps": "Complete actual source-viewer capture and integrated validation/publication; continue later stages 051\u2013055 final stock, station, routing, fit and load work under separate records. JP201 remains open and research-pack charging inhibited.",
       "visuals": [
         {
           "kind": "figure",
@@ -47563,7 +47563,7 @@
         {
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-sourcing-047/capture-04/sourcing-reference-mobile.png",
-          "alt": "Actual historical source record viewer at 390 × 844; tables scroll inside their containers",
+          "alt": "Actual historical source record viewer at 390 \u00d7 844; tables scroll inside their containers",
           "caption": "Actual historical sourcing record replay; selected3500mAh pack and distinct comparison identities. No CAD, load or physical result.",
           "raw_artifacts": [
             "research/evidence/mechanical-sourcing-047/capture-04/capture-audit.json",
@@ -48710,7 +48710,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-subassemblies-048/native-screen-summary.svg",
           "alt": "First native screen passed its declared tests but five independent review findings reject retention",
-          "caption": "31 isolated assemblies,1244 solids; 1e-6mm³ intersection and1e-9mm AABB thresholds. Counts derive from the native report. Review failure is separate; no physical acceptance.",
+          "caption": "31 isolated assemblies,1244 solids; 1e-6mm\u00b3 intersection and1e-9mm AABB thresholds. Counts derive from the native report. Review failure is separate; no physical acceptance.",
           "raw_artifacts": [
             "results/mechanical-r2/048-run-01/manifest.json",
             "results/mechanical-r2/048-run-01/subassemblies/report.json",
@@ -52126,7 +52126,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-subassemblies-retention-051/native-screen-summary.svg",
           "alt": "Corrected local native screen passes 384 bearings and 38 motions, with no physical acceptance",
-          "caption": "31 isolated assemblies and 1,524 solids; 1e-6 mm³ intersection and 1e-9 mm AABB thresholds, with ≤0.5 mm motion sampling. Actual counts compared with the retained 048 first screen. Finished fitted local geometry only.",
+          "caption": "31 isolated assemblies and 1,524 solids; 1e-6 mm\u00b3 intersection and 1e-9 mm AABB thresholds, with \u22640.5 mm motion sampling. Actual counts compared with the retained 048 first screen. Finished fitted local geometry only.",
           "raw_artifacts": [
             "results/mechanical-r2/051-run-01/manifest.json",
             "results/mechanical-r2/051-run-01/subassemblies/report.json",
@@ -54027,7 +54027,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-interface-probe-058/visualization/summary.svg",
           "alt": "Interface and panel replay; verified diagnostic observations and open fit gates",
-          "caption": "Execution terminated · 720 s budget. The timeout left no final diagnostic manifest. Fit and historical junction identity remain unresolved. This derived result diagram is separate from the pending actual screenshot.",
+          "caption": "Execution terminated \u00b7 720 s budget. The timeout left no final diagnostic manifest. Fit and historical junction identity remain unresolved. This derived result diagram is separate from the pending actual screenshot.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-probe-058/visualization/data.json",
             "research/evidence/mechanical-interface-probe-058/hosted-probe02/execution-checkpoint.json",
@@ -54043,7 +54043,7 @@
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-interface-probe-058/visualization/desktop.png",
           "alt": "Actual browser screenshot of the recorded Bounded native interface and STEP correspondence probe observations and evidence links",
-          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm³ where shown. No new native experiment or physical measurement ran.",
+          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm\u00b3 where shown. No new native experiment or physical measurement ran.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/capture-audit.json",
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/manifest.json",
@@ -54333,7 +54333,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-native-controls-059/visualization/summary.svg",
           "alt": "Analytic Common controls; verified diagnostic observations and open fit gates",
-          "caption": "Execution failed · disjoint operand state. An empty result failed the operand-state check. Analytic controls establish no STEP or assembly fit. This derived result diagram is separate from the pending actual screenshot.",
+          "caption": "Execution failed \u00b7 disjoint operand state. An empty result failed the operand-state check. Analytic controls establish no STEP or assembly fit. This derived result diagram is separate from the pending actual screenshot.",
           "raw_artifacts": [
             "research/evidence/mechanical-native-controls-059/visualization/data.json",
             "research/evidence/mechanical-native-controls-059/attempt01/box.json",
@@ -54346,7 +54346,7 @@
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-native-controls-059/visualization/desktop.png",
           "alt": "Actual browser screenshot of the recorded Pinned native shape inspection and analytic controls observations and evidence links",
-          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm³ where shown. No new native experiment or physical measurement ran.",
+          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm\u00b3 where shown. No new native experiment or physical measurement ran.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/capture-audit.json",
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/manifest.json",
@@ -54696,7 +54696,7 @@
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-operand-state-localization-060/visualization/desktop.png",
           "alt": "Actual browser screenshot of the recorded Localize analytic operand serialization and query-state changes observations and evidence links",
-          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm³ where shown. No new native experiment or physical measurement ran.",
+          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm\u00b3 where shown. No new native experiment or physical measurement ran.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/capture-audit.json",
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/manifest.json",
@@ -55075,7 +55075,7 @@
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-owned-context-controls-061/visualization/desktop.png",
           "alt": "Actual browser screenshot of the recorded Direct and parent-held analytic operand controls observations and evidence links",
-          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm³ where shown. No new native experiment or physical measurement ran.",
+          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm\u00b3 where shown. No new native experiment or physical measurement ran.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/capture-audit.json",
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/manifest.json",
@@ -55449,7 +55449,7 @@
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-source-interface-062/visualization/desktop.png",
           "alt": "Actual browser screenshot of the recorded Source-only own-jacket reference and persistent interface diagnostic observations and evidence links",
-          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm³ where shown. No new native experiment or physical measurement ran.",
+          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm\u00b3 where shown. No new native experiment or physical measurement ran.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/capture-audit.json",
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/manifest.json",
@@ -55845,7 +55845,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-pair-local-interface-063/visualization/summary.svg",
           "alt": "Comparison of the archived invalid global Common and the valid-empty pair-local Common with verified positions and stable operands",
-          "caption": "Recorded source coordinates compared with a verified common rigid translation in millimetres. Both admitted volumes remain null. The pair threshold remains 1e-6 mm³. The result applies to one diagnostic pair and does not establish physical fit.",
+          "caption": "Recorded source coordinates compared with a verified common rigid translation in millimetres. Both admitted volumes remain null. The pair threshold remains 1e-6 mm\u00b3. The result applies to one diagnostic pair and does not establish physical fit.",
           "raw_artifacts": [
             "research/evidence/mechanical-pair-local-interface-063/visualization/data.json",
             "research/evidence/mechanical-pair-local-interface-063/attempt01/pair-local.json",
@@ -55857,7 +55857,7 @@
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-pair-local-interface-063/visualization/desktop.png",
           "alt": "Actual browser screenshot of the recorded Persistent source interface in a verified pair-local frame observations and evidence links",
-          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm³ where shown. No new native experiment or physical measurement ran.",
+          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm\u00b3 where shown. No new native experiment or physical measurement ran.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/capture-audit.json",
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/manifest.json",
@@ -56307,7 +56307,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-interface-corpus-064/visualization/summary.svg",
           "alt": "Only the first direct Solid-root disjoint control ran. A verified rigid translation preceded operand-state failure and rejection of the valid-empty result.",
-          "caption": "Recorded direct Solid-root disjoint control. Both source and translated endpoints changed the root Free flag after the query. The valid-empty result has null accepted volume in mm³. Six remaining cases did not run.",
+          "caption": "Recorded direct Solid-root disjoint control. Both source and translated endpoints changed the root Free flag after the query. The valid-empty result has null accepted volume in mm\u00b3. Six remaining cases did not run.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-corpus-064/visualization/data.json",
             "research/evidence/mechanical-interface-corpus-064/attempt01/analytic-disjoint.json",
@@ -56319,7 +56319,7 @@
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-interface-corpus-064/visualization/desktop.png",
           "alt": "Actual browser screenshot of the recorded Bounded local-frame transfer to real overlap and printed-parent interfaces observations and evidence links",
-          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm³ where shown. No new native experiment or physical measurement ran.",
+          "caption": "Actual recorded diagnostic replay screenshot, with original failed or bounded findings preserved. Volumes are in mm\u00b3 where shown. No new native experiment or physical measurement ran.",
           "raw_artifacts": [
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/capture-audit.json",
             "research/evidence/mechanical-interface-corpus-064/capture-attempt01/manifest.json",
@@ -57045,7 +57045,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-source-positive-065/visualization/summary.svg",
           "alt": "Recorded PCB8 Common volume compared with the archived value, with translation and native endpoint checks",
-          "caption": "The frozen PCB8 tray and screw retained a modeled Common of 0.011918107088027126 mm³. The archived difference was 3.74e-14 mm³ against a 1.1191810708798972e-07 mm³ preservation limit. Original and translated endpoint states were unchanged. The stage 064 analytic gate remains failed and vehicle fit is unverified.",
+          "caption": "The frozen PCB8 tray and screw retained a modeled Common of 0.011918107088027126 mm\u00b3. The archived difference was 3.74e-14 mm\u00b3 against a 1.1191810708798972e-07 mm\u00b3 preservation limit. Original and translated endpoint states were unchanged. The stage 064 analytic gate remains failed and vehicle fit is unverified.",
           "raw_artifacts": [
             "research/evidence/mechanical-source-positive-065/attempt01/manifest.json",
             "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-query-ready.json",
@@ -57056,7 +57056,7 @@
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-source-positive-065/capture-attempt03/065-desktop.png",
           "alt": "The PCB8 native result replay showing all five observations, including the preserved positive overlap and unresolved collision",
-          "caption": "Recorded PCB8 tray and screw replay. The modeled positive Common volume remained 0.011918107088027126 mm³ and the collision still needs redesign. Vehicle fit and final verdict remain open.",
+          "caption": "Recorded PCB8 tray and screw replay. The modeled positive Common volume remained 0.011918107088027126 mm\u00b3 and the collision still needs redesign. Vehicle fit and final verdict remain open.",
           "raw_artifacts": [
             "research/evidence/mechanical-source-positive-065/attempt01/manifest.json",
             "research/evidence/mechanical-source-positive-065/attempt01/pcb8-positive-query-ready.json",
@@ -57201,7 +57201,7 @@
       "created_at": "2026-12-07T13:45:54.028340+00:00",
       "updated_at": "2026-12-07T15:28:04.582470+00:00",
       "question": "Does only the frozen GNSS native strip match the independent finished dimensions while stock stays unchanged?",
-      "outcome": "One valid native Solid met the independent29×7.75×1.6mm nominal target (Euclidean error5.196152737260453e-7mm≤0.002mm), stock29×9×1.6mm unchanged. Native47842641817 archived/audited; separate actual screenshot47853626206 passed independent visual/control/hash audit. Nominal CAD extent only; physical fit/manufacturing remain open.",
+      "outcome": "One valid native Solid met the independent29\u00d77.75\u00d71.6mm nominal target (Euclidean error5.196152737260453e-7mm\u22640.002mm), stock29\u00d79\u00d71.6mm unchanged. Native47842641817 archived/audited; separate actual screenshot47853626206 passed independent visual/control/hash audit. Nominal CAD extent only; physical fit/manufacturing remain open.",
       "next_steps": "Continue PCB8 native protected-material/clearance, tolerance-qualified PV/PCB10 redesign, complete wired service, strict STEP identity, manufacturing exports, production review and loaded-platform gates. Never rerun executed native/capture controllers.",
       "notebook": "research/notebooks/mechanical-gnss-finish-067.md",
       "software": [
@@ -58530,7 +58530,7 @@
           "kind": "figure",
           "artifact": "research/evidence/mechanical-pcb8-relief-068/visualization/summary.svg",
           "alt": "PCB8 failure sequence from three passed distance controls to the first nominal band stop at z 141 mm",
-          "caption": "The three containment-aware distance controls passed. The nominal Ø6 arm stopped at an internal vertex at z = 141 mm in the 138–141.1 mm band. The matched partial volumes and valid empty directed differences do not certify full topology. Target screw clearance, the adverse arm and whole-tray delta were not reached.",
+          "caption": "The three containment-aware distance controls passed. The nominal \u00d86 arm stopped at an internal vertex at z = 141 mm in the 138\u2013141.1 mm band. The matched partial volumes and valid empty directed differences do not certify full topology. Target screw clearance, the adverse arm and whole-tray delta were not reached.",
           "raw_artifacts": [
             "research/evidence/mechanical-pcb8-relief-068/attempt01/observations.json",
             "research/evidence/mechanical-pcb8-relief-068/attempt01/manifest.json",
@@ -58573,11 +58573,11 @@
       "evidence_kind": "simulation",
       "created_at": "2026-12-07T17:37:37.277604+00:00",
       "updated_at": "2026-12-07T20:27:57.635144+00:00",
-      "question": "Do actual serialized first-band vertices at z141 have a supported incident-face interpretation, and do two leaf solids split only at the independently frozen foot-to-tower plane meet with complete bidirectional 54.64 mm² L-face coverage?",
+      "question": "Do actual serialized first-band vertices at z141 have a supported incident-face interpretation, and do two leaf solids split only at the independently frozen foot-to-tower plane meet with complete bidirectional 54.64 mm\u00b2 L-face coverage?",
       "outcome": "Native47899067762 failed the frozen seam classifier: whole-face minimum138 vs141mm at E5 leavesV5 unmatched. Both retained readbacks and stable censuses passed; parent/body/leaf/cap controls/coverage and targetclearance unreached. Later real capture47910739988 passed desktop/mobile filter/reset/freshrawproof and was independently viewed. Failure preserved; no originalsystemgatepassed.",
       "next_steps": "Preregister separate local signed trim-sidedness diagnostic070 on retained E5/E6, with complete interval proof and adverse controls; do not rerun069 or relax its predicate. All original fit/service/strictSTEP/manufacturing/production/loaded-platform/finalPages gates remain open.",
       "notebook": "research/notebooks/mechanical-pcb8-topology-069.md",
-      "metadata_notes": "Terminal FAILED native execution archived with distinct raw-driven figure and actual independently inspected later screenshot. No native retry or threshold change. Actual capture60170B/sixassets and7rows; desktop1440x1040→1440x2036PNG/mobile390x844controls+overflow, no mobilePNG. Owner/edge/details controls not exercised. EndpointRSS not peak; independent cleanup inventory unrecorded. Both native/capture controllers observe-only forever. Root metadata history is Git; no fabricated CLI event.",
+      "metadata_notes": "Terminal FAILED native execution archived with distinct raw-driven figure and actual independently inspected later screenshot. No native retry or threshold change. Actual capture60170B/sixassets and7rows; desktop1440x1040\u21921440x2036PNG/mobile390x844controls+overflow, no mobilePNG. Owner/edge/details controls not exercised. EndpointRSS not peak; independent cleanup inventory unrecorded. Both native/capture controllers observe-only forever. Root metadata history is Git; no fabricated CLI event.",
       "software": [
         {
           "name": "Python",
@@ -60710,7 +60710,7 @@
         {
           "kind": "screenshot",
           "artifact": "research/evidence/mechanical-pcb8-local-trim-070/capture-attempt01/070-desktop.png",
-          "alt": "PCB8 replay with the E6 wall outline and E7–E8 endpoint offset. Eight rows show five qualified controls, partial E5, failed E6 closure and manifest overflow.",
+          "alt": "PCB8 replay with the E6 wall outline and E7\u2013E8 endpoint offset. Eight rows show five qualified controls, partial E5, failed E6 closure and manifest overflow.",
           "caption": "Hosted Chromium replay of native070. At sharedV7, the E7 end and E8 start differed by13/2^50mm along the E6 upper-face coordinate, so exact closure failed before E6 strip classification. The proof footer verifies47775originalgzipbytes. Physical clearance remains unmeasured.",
           "raw_artifacts": [
             "research/evidence/mechanical-pcb8-local-trim-070/attempt01/provider-stage.zip",
@@ -60741,19 +60741,48 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-08T00:25:03.915929+00:00",
-      "updated_at": "2026-12-08T00:48:33.650464+00:00",
+      "updated_at": "2026-12-08T05:23:14.656689+00:00",
       "question": "Can relocated paired PV fork/lid mounts remove the rigid fastener clash while preserving upper material and both specified continuous bolt service paths?",
-      "outcome": "All 19 new pure contracts passed on hosted CI. Full validation found a historical mutable-artifact reference in070; its original bytes are now pinned to an immutable snapshot. Full validation remains pending. No native fit or hardware qualification.",
-      "next_steps": "Revalidate the full guarded hosted pipeline after the historical locator correction. Then freeze native continuous sweep APIs and controls under the existing071 protocol; no native request exists.",
+      "outcome": "Direct-driver source passed full ordinary47991603596. Actual native47992809093 independently verified all10frozen helper methods passing with zero skips/failures/errors; exact source/runtime/retained archive preserved. C00-C09 target study remains unexecuted and no source mounting/stack/fit result is inferred.",
+      "next_steps": "Complete reviewed source-bound empty-safe native observer and query/frame/mask scope; qualify retention and implement actual C00-C09 collector before original mechanical/system acceptance gates.",
       "notebook": "research/notebooks/mechanical-pv-fork-mount-071.md",
-      "metadata_notes": "Work package 4 remains open. Source archives retain their authorship statuses. Hosted run 47954521431 tested merge 4c5cb440e3b5c814de2c6c019441348eff14c412: seven wrapper controls passed; the combined 132 tests had 111 prior passes, two existing skips and 19 new missing-module assertion failures, with zero errors. Original provider archive preserved. Pure helper passed independent source review; hosted GREEN is unobserved. Existing PCB models and the single 3500 mAh standard 2S battery are retained. Minimum-nut engagement remains failed; no whole-hardware or vehicle eligibility.",
+      "metadata_notes": "Helper fixture qualification is separate from target/physical results. All earlier failures and exact ten native test bytes remain retained; analytic-volume/complementary branch tests were not silently added. Source code, selected battery/PCB geometry and all limits remain unchanged in this evidence publication.",
       "software": [
         {
-          "name": "Python native target",
-          "version": null,
-          "unknown_reason": "No 071 execution yet; intended3.11.15",
-          "role": "planned native runtime",
-          "evidence": "Protocol target only; actual runtime and full58pins must be recorded after execution."
+          "name": "Python (native method CI)",
+          "version": "3.11.15",
+          "role": "Actual pinned helper method tests; v1-v4failed, v5passed",
+          "evidence": "Run47992809093 and native-qualification-v5-success receipt retain source/runtime/child/all10test outcomes; targetC00-C09 remains unexecuted."
+        },
+        {
+          "name": "Python (pure software validation)",
+          "version": "3.12.3",
+          "role": "hosted software validation",
+          "evidence": "Run47957295152 original provider archive and receipt in native-method/pure-software-full-green files; distinct from unexecuted3.11.15 native target."
+        },
+        {
+          "name": "cadquery-ocp-novtk",
+          "version": "8.0.1.1.0",
+          "role": "actual native kernel package",
+          "evidence": "Verified source/runtime/dispatcher reports for run47979026169; target fit not qualified."
+        },
+        {
+          "name": "cadquery-ocp-proxy",
+          "version": "8.0.1.1.0",
+          "role": "pinned native kernel proxy",
+          "evidence": "Verified source/runtime/dispatcher reports for run47979026169; target fit not qualified."
+        },
+        {
+          "name": "build123d",
+          "version": "0.13.0",
+          "role": "installed environment pin; no claim of import by this OCP-only helper",
+          "evidence": "Verified source/runtime/dispatcher reports for run47979026169; target fit not qualified."
+        },
+        {
+          "name": "Research Workflow dispatcher",
+          "version": "0.8.0",
+          "role": "guarded hosted install and native-test phases",
+          "evidence": "Verified source/runtime/dispatcher reports for run47979026169; target fit not qualified."
         }
       ],
       "parts": [
@@ -60775,6 +60804,26 @@
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
           "commit": "9b43244e47c9a54e21bfa90ebb64a8c6ceba9e56",
           "path": "research/registry.json"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
+          "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "e0b3a8f97ef468939e48ff5140cb4613abfbf664",
+          "path": "tests/test_mechanical_r2_pv_fork_native_071.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "4ac0ffc8358188e6e7c160485ff53924c194b5e4",
+          "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "09314ab11acb8343ea33fd7fd849eb6f6d637966",
+          "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py"
         }
       ],
       "artifacts": [
@@ -60870,12 +60919,12 @@
         },
         {
           "path": "tools/dispatch_research_history.py",
-          "sha256": "eeb0ba523feaf24c770cd4de9148a16a758b7b6c767baaef36feee08ccba6e9c",
-          "description": "Prospective071pure software contract/test-only or additive hostedCI selection; no observed software or native result."
+          "sha256": "a6702aca8226beb92edb62f59036ca38a77d5f8dadbbc49cb353d74567451dea",
+          "description": "Guarded ordinary hosted inclusion of fixed pure/native and prospective CI/evidence infrastructure tests; native skips carry no CAD credit."
         },
         {
           "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
-          "sha256": "e4b24a8a9813cc6151982889b8245807784af1572db5581b24b11e43611d466d",
+          "sha256": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
           "description": "Pure071source/independentreview or originalsoftwareRED evidence. Nativecoupon unexecuted; no physicalorwholevehiclequalification."
         },
         {
@@ -60917,6 +60966,846 @@
           "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/software-first-full-failure.json",
           "sha256": "d2a89ed7efe40cfa1779cb3240a41ecc09bffce6b435d8b8fae994447b3f161c",
           "description": "Original hosted full-pipeline failure after19purecontracts passed; historical artifact locator issue, no native result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/binding-source.zip",
+          "sha256": "3bd3ac2e6620627ef9645a1084f60c4f4569132447066f6fb8264022711594bd",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/boolean-binding-map.json",
+          "sha256": "9208b0970e0205e42ce15b4dda2f8142e7ac4b9722e87e27c0b0c4f8eb4b3967",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/boolean-binding-map.md",
+          "sha256": "6c5c69beef0856c20ce68ba9ab5c48e3f9167507f8b153121d6f0ba3c017dee5",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2-review.json",
+          "sha256": "7c24bc3c5f4b885d9b96fa4e3de128203e50373ab2d88e49533e17a0885e6cc3",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2-review.md",
+          "sha256": "4a1c31da1ec94bf8681982d848e84ff8e37ab575bbee1c8f3f24775dadb5a18b",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2.json",
+          "sha256": "da9df6608fcc0d91d7611a4ab7c6f68ac7052dac9b4432a25228da2a43ae580e",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2.md",
+          "sha256": "2de7b3a2adaf186a72e95bbf0acbbe7aee7adb1a6f5fa0e9e986d35a879cdd31",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/prism-api-map.json",
+          "sha256": "2748ba39802ee3dc566d699f10950c595c551549c4fb71138db50ece164ed51a",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/prism-api-map.md",
+          "sha256": "359ee4c2b388ed94357ca5f28569b4f09f8d45cfb06e8d8b7cf4cf0dfe77312e",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/pure-final-review.json",
+          "sha256": "996d86d2f801fdf09c42fcc56b40db8b5fb8379909af80437560978fc2f5d3a9",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/pure-final-review.md",
+          "sha256": "861901039e685913235651b100666472e052c2e7b7b97c050d329f31905144ff",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/pure-software-full-green-provider.zip",
+          "sha256": "0d57af1dc73ec873dc60eaee86156ad6d3f3a9cc09864aa56d99083b7901ed2e",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/pure-software-full-green.json",
+          "sha256": "7b83d8015f5eca5fe69e9bbd31b1d05dea1b3b1162932bbf19c36bdedef1b2ff",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/scope.json",
+          "sha256": "c9eb3c15607d38a4bb6bc75db6033a2186a6006cb67a0e4777347be5e7b4d2b6",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-construction.json",
+          "sha256": "a3c28e6d8dde03685660df30e9cbb638223ba4ee62a21d602ddd76bff3b6e7c8",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-construction.md",
+          "sha256": "1656134debc6f5a91af627c406790f7feef2d163b703949b4a3948e5d6c4b8ad",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-review.json",
+          "sha256": "575103811140f19167fa3a64e957a40e493341427a00cd8e43e942fc5c96cc79",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-review.md",
+          "sha256": "7e8500b8f6c095fec32a97dd8d236a8ca1e66e79c64459bed0416db5bffb8e27",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/unexecuted-v1-hold.zip",
+          "sha256": "11d391bdc2dc21d58553ccf6ac903c22252b757aa092e8510dd2e33d5af37bed",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+          "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+          "sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/initial-red-provider.zip",
+          "sha256": "3491ffa44d56bcd92f1398e829b312f351c29d9735ec4e266bf161ee330cc1b3",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/initial-red.json",
+          "sha256": "6845ae69487cbe1295498ec1debe4d4875784585d7f9d67e0938f2d7ce8e2959",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation.md",
+          "sha256": "22bec041f66942c5c13a5af2a65bd57bc6802627ebf50348cf81d04ba43bb561",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation.json",
+          "sha256": "398fcee37f1a7a04aa472700272ac294af5ff966d6d5026fad9eb519422b514a",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation-review.md",
+          "sha256": "8b029968f75560bc9fe960d700f102b3cea37f08b0e57c75b5b52517caaa182e",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation-review.json",
+          "sha256": "129025c9f05a30d685198b872671e3d1650a5acf6134916a39b410f639fbb556",
+          "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/collector-contract-v2-review.json",
+          "sha256": "49c53e95fbf1bb5628a9db851f51d9188236639b58a7eeef7e4d3eff4b01942b",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/collector-contract-v2-review.md",
+          "sha256": "9f2981026e16413589ee44d85508c5cc60081aab93bfaea6c7571bcdcf5fab6a",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/collector-contract-v2.json",
+          "sha256": "69c5148d89792519abc5f632a0f4ed84e9fcd9e97ba7e1e977ef8124dbc2f381",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/collector-contract-v2.md",
+          "sha256": "3b35d769215e14e9d099bdcb2fe267e255c7dd3a67e82b22e2e89d287d8a5b8b",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/dispatch-seams.json",
+          "sha256": "de11c4bcbfcc4b20f64ccae13099080af2cb6d06701adc074bf71451c7e3b4f2",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/dispatch-seams.md",
+          "sha256": "2b76c007dfcbb54874c05d1449916dad56834f89d49c509e77c942e10372f1e0",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-test-contract-review.json",
+          "sha256": "db4fbbec4eb664028e1ac897f549b746502991358df8e4c415f5f0db26b57260",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-test-contract-review.md",
+          "sha256": "88363abde8302c66f87f651aa17a4e33787c5d16edcd44f854e7374e3726d9e2",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-test-contract.json",
+          "sha256": "22f637c4bde63af1b7b5fa48e324cd41c46ddb9b531c1c925ab6cf1e2f5f013b",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-test-contract.md",
+          "sha256": "d20cc7bdaea482e1e3d0e8015eb6ed88b3c1dcd4e949515e7714c7e37cd7ce56",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract-review.json",
+          "sha256": "560ca2f7c78fbb5df2476528c472dbfd00a07804625de6b5faf46b793bd862c3",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract-review.md",
+          "sha256": "3dcf3b00e6d813e4665bdd9869d5e311f71f3465c2bdb2fba9f6ee592ce85753",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract.json",
+          "sha256": "91e51762518f9c9e82a637abe5b4b6ea57ff5ad4bb5028acea4ca24510bfc227",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract.md",
+          "sha256": "af4867ccd200359fc7f4d111fde3d84b9525ad83afdd214b3abeba2d9d1b69a1",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-helper-software-green-provider.zip",
+          "sha256": "b3e5b76f25cadbb413b0eb26396c55ee1c173bf1ab097918719c0892da9642b0",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-helper-software-green.json",
+          "sha256": "25bc366ace55dd9b8cdf1bda7a8a3886e80adf7c7b4dcd933ec69c0c2eb4c5be",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/scope.json",
+          "sha256": "0a8b2ef2e1d6078f876e2d93a06384c29f4dfa380b381a2bbb822a61cce5b3d6",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/unexecuted-collector-v1-hold.zip",
+          "sha256": "cfb45c0a24fc2e930beb944cec591b176ec84714fa768323329619bbda67b372",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+          "sha256": "3abcdc92ba528e4fe48d0fbf2280ad13f287ae9c6f0b0ffe9f4e848ff879e898",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "tests/test_mechanical_r2_pv_fork_evidence_071.py",
+          "sha256": "b7cb96419817e08a96e89724bc0f58b37e7ad0d902ad0f2aaf7ce0aa60aef8ba",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/initial-red-provider.zip",
+          "sha256": "b259360fc820c441c9ec7da4ae2214d00083241f23b9c4b2ae1a507bd5296684",
+          "description": "Original hosted26missing-API software baseline; no native geometry or fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/initial-red.json",
+          "sha256": "3bb176542e702d97648be69f3f347210e737d734ec08ba822f1ced39a0a0ed17",
+          "description": "Independently verified26missing-API software baseline receipt; no native geometry or fit credit."
+        },
+        {
+          "path": "configs/mechanical-r2/pv071-native-ci-closure.json",
+          "sha256": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a",
+          "description": "Exact reviewed source/runtime closure for prospective native helper method qualification; no native execution yet."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-hold-v1/review.json",
+          "sha256": "3e50b95a10f1908a19a608629339d10b621a844f5d4290bd4ad54883e932dc8e",
+          "description": "Preserved unexecuted native-CI implementation and independent timeout HOLD; no native method or fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-hold-v1/review.md",
+          "sha256": "1e4b6c6d7512078cef51ac96ff7394adf1901b603b778d0e8c2fe682bdb4adc2",
+          "description": "Preserved unexecuted native-CI implementation and independent timeout HOLD; no native method or fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-hold-v1/runner.py.txt",
+          "sha256": "c1af1d7211d38e9ae0e8e41452c2ca25aa78b24485337219d2d193845ca63eb6",
+          "description": "Preserved unexecuted native-CI implementation and independent timeout HOLD; no native method or fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-hold-v1/scope.json",
+          "sha256": "599a044c580e004f8f6dd07eec144994ffb65d8589289ee144088d33339f3418",
+          "description": "Preserved unexecuted native-CI implementation and independent timeout HOLD; no native method or fit credit."
+        },
+        {
+          "path": "tools/pv071_native_ci.py",
+          "sha256": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-implementation.md",
+          "sha256": "84544712f7d11fd8f3963936f4015392f6cbb15be2dd778d4961db6c9fabc02b",
+          "description": "Guarded native-CI runner source, branch-only template or independent source review. No actual native qualification or C00-C09 fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-implementation.json",
+          "sha256": "945ac478e98f336152d481d6da2d851a1d1ec333183995edefbf6fd2c2846e8b",
+          "description": "Guarded native-CI runner source, branch-only template or independent source review. No actual native qualification or C00-C09 fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-implementation-review.md",
+          "sha256": "ad91e2100fa162393f825e2fdfc4ca24107dd053edd2f91e83e57b8a728769d0",
+          "description": "Guarded native-CI runner source, branch-only template or independent source review. No actual native qualification or C00-C09 fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-implementation-review.json",
+          "sha256": "638fe2d9a3b05325a966b60088ee8b5e5d00386d2259ac239d8a56f59bc34c03",
+          "description": "Guarded native-CI runner source, branch-only template or independent source review. No actual native qualification or C00-C09 fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-workflow.yml.txt",
+          "sha256": "c57c7ee82b289527366b267385b55d695ba92d067618239a9faf465e049fb317",
+          "description": "Guarded native-CI runner source, branch-only template or independent source review. No actual native qualification or C00-C09 fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-hold-v1/helper.py.txt",
+          "sha256": "4dceb26d2b85c08bb0c2b6e2fa255895a86d61028de47b08a66f1933b82bcdcc",
+          "description": "Preserved unexecuted evidence-store implementation HOLD and exact independent source review; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-hold-v1/scope.json",
+          "sha256": "b4e7c4e8ce631245bc077865f52fcf8d060c00b193bc53787de4602b75cd4cce",
+          "description": "Preserved unexecuted evidence-store implementation HOLD and exact independent source review; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-hold-v1/review.md",
+          "sha256": "16691065ced858fd161561d6b2e5bed44540a2b7b7eb3191e9cd80d75cc73fcd",
+          "description": "Preserved unexecuted evidence-store implementation HOLD and exact independent source review; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-hold-v1/review.json",
+          "sha256": "b7a7b4fd79777327402cf0a989ca3ec70f134f0e74aac5b755361b144857d3d8",
+          "description": "Preserved unexecuted evidence-store implementation HOLD and exact independent source review; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-implementation.md",
+          "sha256": "c2a602bbae214bdb57a771effd1ef3d3dcaae860c88625cd8e970606bc1f0b51",
+          "description": "Reviewed execution infrastructure source/coverage/retention implementation; no hostedGREEN/native/fit credit yet."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-implementation.json",
+          "sha256": "1807fa41184f77a85fb22a607d1cc997704f003c61f7d7e2124103be0a61de8a",
+          "description": "Reviewed execution infrastructure source/coverage/retention implementation; no hostedGREEN/native/fit credit yet."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-implementation-review.md",
+          "sha256": "b2aa4f182937ccecf62de4cb49c1f6436cb14f075d7c298f97d593c74110d926",
+          "description": "Reviewed execution infrastructure source/coverage/retention implementation; no hostedGREEN/native/fit credit yet."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-implementation-review.json",
+          "sha256": "288eb06e07e6ac60175a2cc8ec38fd05a365b35bdc5b56577dd62c50e1741353",
+          "description": "Reviewed execution infrastructure source/coverage/retention implementation; no hostedGREEN/native/fit credit yet."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/implementation-scope.json",
+          "sha256": "c05ce2cbd55586b0682ef36edafb693a8f11c0775124f6f0cc2b700fd9b1c5f0",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/terminal-counter-fix-review.md",
+          "sha256": "5700e65a2778bee224a4fde993a4feda8e27ff408ae5b05b8d51945ed36ffe39",
+          "description": "Preserved actual hosted software failure or reviewed minimal counter fix; native/fit qualification remains false."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/terminal-counter-fix-review.json",
+          "sha256": "4bd98a7e6a48f61d4f0919bc462d21866f0fcfce8745748ffc4f43d98b953f25",
+          "description": "Preserved actual hosted software failure or reviewed minimal counter fix; native/fit qualification remains false."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/first-implementation-failure-provider.zip",
+          "sha256": "b6cde7129200a1e9ab384080204d625bddfe38c168126e208b913e96da6c7d16",
+          "description": "Preserved actual hosted software failure or reviewed minimal counter fix; native/fit qualification remains false."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/first-implementation-failure.json",
+          "sha256": "175174f532ff45cb74fc451c4aa3341dcc02cf69d91cebedf4898076494dccb4",
+          "description": "Preserved actual hosted software failure or reviewed minimal counter fix; native/fit qualification remains false."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/readback-fix-review.md",
+          "sha256": "0f82fa0e0e46e62a1f67e8e99d2434326ec2255df00fd5f8061c0b5a2cce2ad6",
+          "description": "Preserved actual hosted assertion failure or independently reviewed bounded same-FD readback fix; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/readback-fix-review.json",
+          "sha256": "b91e7cc86daf671e89260a11d2f99331f98783785ea0cae3d1f5e3a515af4e50",
+          "description": "Preserved actual hosted assertion failure or independently reviewed bounded same-FD readback fix; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/second-implementation-failure-provider.zip",
+          "sha256": "2468fecad02eddeca2b3fd5ed7ee80dbba0b56993778d642288a869079eb88c5",
+          "description": "Preserved actual hosted assertion failure or independently reviewed bounded same-FD readback fix; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/second-implementation-failure.json",
+          "sha256": "dd814c7c3caa4c2062d85e6ed97168b4e8e7a9cc4d487cc13d6b3c395de72ec9",
+          "description": "Preserved actual hosted assertion failure or independently reviewed bounded same-FD readback fix; no native/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/polygon-source-check.json",
+          "sha256": "537b2dcf70b48a0996b43c9caa9d76aa7224fc498b51c7db2e8a1cff098e20ae",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-diagnosis.md",
+          "sha256": "d7c9b4050d7690fc64a8b2ea8a88547fb76926957bec3233cb4d724a9548b218",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-diagnosis.json",
+          "sha256": "d95ef9d9af2fb18bbcfe9070732d556396b6edf41354d7636d5f0819a7f86def",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-polygon-fix.md",
+          "sha256": "e66b46cbcf3b5483930b6d4e2cb8b21ff9d7923ed2adf15999566092c28f4e6a",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-polygon-fix.json",
+          "sha256": "4885261ebe36d3c1e34d64d3750ab5334df72990fa797d0cefff4f24cda2c6d4",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-polygon-fix-review.md",
+          "sha256": "516d35d6829a2566a7135197da0e0eb0a94d3b4e5e97f45c8a7f7b3052f2a154",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-polygon-fix-review.json",
+          "sha256": "8fb3477c5baeb0406de0a9bcab043701abd65fc2545bb963bc1bd0f13a094053",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-pin-revision.json",
+          "sha256": "130b0125aa908effc007bbf8481b1f2fd1b861d2ed5b1cc6d7d17bace276f46a",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-launch-profile.json",
+          "sha256": "656427670c10e029fa915576d49ec8c8d47ce061e68c5e2df716909a5558c86b",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-launch-review.md",
+          "sha256": "4d5818cee0c2870c9ce77ce60ed84f07640d3c1632b7fdbf061ee590dc4e51ac",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-launch-review.json",
+          "sha256": "73d9987250fb4cc534e4d378fbe80e6ccca10dfd9e446a2223040867d6d0eef2",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-launch-intent.json",
+          "sha256": "d4b1c98bb7dc57585c5e359739c585d27406803e16c2dc81085df6c78922c9f5",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-observed.json",
+          "sha256": "625d51074e6f2edb4015b22822b8a4894d712556ed2b0d3cf1e2db1a8912a0f4",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-first-published.json",
+          "sha256": "d9300122cdb8885b6bbbec0e8d796b0e16ace865263054e8d6cc194b65d50f59",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/infrastructure-software-green-provider.zip",
+          "sha256": "9c36a7d5674052e473612c6dd560696aa3b5605b682b7209f0ef900e346b6380",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/infrastructure-software-green.json",
+          "sha256": "37e9eb0b46d2e6a45af9aec074d0316e4c7d2192e169f039b6f146a2c69096e7",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-first-failure-provider.zip",
+          "sha256": "a966d719d8b73c587b4146f348e78d1644d973c65aa18e53695a2baf5933551d",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-first-failure.json",
+          "sha256": "a5c69a82923843293f67ef4fd976e54806f9ad6ad8ed792178af03ed74a789a5",
+          "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-diagnosis.md",
+          "sha256": "f7a4849b37c8604b51118df83c892269c1d0b16deb5c45648871d6f433b33fc7",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-diagnosis.json",
+          "sha256": "241866fe510069bd0c1c76d542e3767150ebbc3ca3809f56d9beebc13c6968cc",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-fix.md",
+          "sha256": "0897abc47d12cb6df6ced2e69affd8eaf130e8493c95753bfe1992a9e85868df",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-fix.json",
+          "sha256": "4f220e4119a13b047f4354d4e162385f69cec822db2cb1788a3679f26bffc228",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-fix-review.md",
+          "sha256": "4d720e35d039ee99773f8e626161b02777e19e61d3cd4d2ea6a7bb7dbcaa090d",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-fix-review.json",
+          "sha256": "06a806eb4596b21f1f1eef0f7a5bb4001a9dbd2bf1a631a2e6b14c356b2c2ef2",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-probe-revision.json",
+          "sha256": "5c77c900d941d2b0219811c8c4fb30274c9088a4fcf8ef494a47f32575d48336",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-pin-revision-v3.json",
+          "sha256": "25e909cdc8ccbdc53ac930d5a9f14f6a6ca4f0bdafdb2a783c7eb625cae75d81",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-launch-profile.json",
+          "sha256": "1b0cd5b13f9372cf8fdc02468e324dc088094a39ff5033e4b12637367b739c75",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-launch-review.md",
+          "sha256": "dd76a80e061893c6ba0c9e1f1285d373f131c7304f6407afb5e464afc45098ae",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-launch-review.json",
+          "sha256": "e1a84e354238f90fafd4d3bada13fec81bd99567b59798815216b9ecf1b5b851",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-launch-intent.json",
+          "sha256": "89f2181a2139f000efc2d753d2706b9435b8b501e020bd8eba1a361a860c2399",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-observed.json",
+          "sha256": "b5418ca267ec485e83d12c23f676ba39f1649a13698760e9572bd1fea79744da",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-published.json",
+          "sha256": "72fc903708dd8957c3800c7efe7e7cff184ac899c87fe7e3697f3d81b8f597be",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/polygon-software-green-provider.zip",
+          "sha256": "edb98e6ec362207074148f116a125f188b9bc7c5bd8055af6dda75f3d06e3514",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/polygon-software-green.json",
+          "sha256": "4d32be3f19f698a515c695a5efb31203c0827b2e8733a5c36f1742b0a44d9590",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v2-failure-provider.zip",
+          "sha256": "0439d7ccb3a42835a6eadec6507daa400394c96a000978146af1f56c35b96576",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v2-failure.json",
+          "sha256": "e515026445d5ed0eba79e2e9a866792f122ccfd9616876405efd9c4f16ae71c4",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-binding-source.zip",
+          "sha256": "4e03393f1e0c41bec51d674c25537ecb946e412fd5a1e05438193f62517a4470",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-binding-source.json",
+          "sha256": "036ea463fb4695c3ffbbc29bcca30dd00126f4ea3e44c0e2867e35ad1cb6f54a",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-clip-diagnosis.md",
+          "sha256": "eb64c2df578bdbdaa794ca3a40d0627cd6f603a59e0a93d22bb8983970bde7a0",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-clip-diagnosis.json",
+          "sha256": "c452d8c9a2b20017942160a03e7cdb6cc9c9fb1460fa360ee6fcc7ee9f3fd4c1",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-diagnostic-fix.md",
+          "sha256": "ea8223694a9d83b07d1e9838007e4b076a189e8ee2e5ba8364199fa8a530f3a3",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-diagnostic-fix.json",
+          "sha256": "40a2c26fc7ab8747f4bbae336fa9a67995e13a3fe5be1fd53159f27cf60d4ff4",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-diagnostic-fix-review.md",
+          "sha256": "33cf91e6f584b0fd1b79b2e2b9830be469625b74ca90500edac07e4636343750",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-diagnostic-fix-review.json",
+          "sha256": "599f5e32243c0650c05c74cac2ca528bc9602bb0920589e70c58f77e7262942b",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-pin-revision-v4.json",
+          "sha256": "b9b6de2a6e540b5cea4183d29d6b5818db9413053a9320f9323685ab48e343a6",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v3-launch-profile.json",
+          "sha256": "55900d536c1a602630fc35bbf0b8f41c371a44378afc9962aa59a6cc373f7ba8",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v3-launch-review.md",
+          "sha256": "9dca5ed21f751f6035bf35425eeb73b3991abf8103c7b2714c88edfe62595f0f",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v3-launch-review.json",
+          "sha256": "5870de731544f91d2a73ff6221f65cb291a5cd0a26f767dc8488c5b264f5d480",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v3-launch-intent.json",
+          "sha256": "0dec21e88ce4e7d2122beef77c7614ca6fff7ad9f6a42e93b91bd0d84e70e6a2",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v3-observed.json",
+          "sha256": "e8ccc4583b7b3a980c23c9c15d8fe7578e59d5c940e07e7db7bc52eae15f350a",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v3-published.json",
+          "sha256": "e3d71dc5769076b77c30f80846e9c5d631577e516e691ea0cef6093b299dbb84",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/cast-software-green-provider.zip",
+          "sha256": "0c37b7fb209cecfc2613419a37471dacb7547c001afb8d571973626993ee7d7b",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/cast-software-green.json",
+          "sha256": "d464bb2bb6cf44bd84799aee4a4da165e955b0844d4f6d3f63161000504cdb1c",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v3-failure-provider.zip",
+          "sha256": "1e76f813cd031c5581fc3da92150f4f5eccaaa0bad432787f864cd0fda242426",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v3-failure.json",
+          "sha256": "2c99c2e81a4e61be6dc7991120c669378de5982192e372ec346bf6e9f14d97e9",
+          "description": "Verified ordinary success, third actual native failure/launch provenance, or reviewed bounded diagnostic-only instrumentation. No acceptance or geometry change."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-direct-construction.md",
+          "sha256": "19f1a249138b179af838f6057f7dbe3c0cfa2b204a9c244b68a1d27efd7bf5d0",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-direct-construction.json",
+          "sha256": "451e54883e4952867745e4050076fb1a243f81a3fa5d255c13f913fc5a904f0c",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-integration-plan.md",
+          "sha256": "01361e50de289b936d012471ca29ec5ecd64d4868b2f5413b06bc2c93795f84f",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-integration-plan.json",
+          "sha256": "09c602b6ddb8a17f62c6806771679a73c9e977b7ea9cce77fdc1ef8f4617cb4a",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-integration-plan-review.md",
+          "sha256": "c229707c73431e9744357c2fdbb7827b67ece87312e2f81672654e110e3aba71",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-integration-plan-review.json",
+          "sha256": "c7de6937441f9f987e47abe82c95a8a585ea0327a9583e5de08ea3e0f8484641",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-direct-driver-fix.md",
+          "sha256": "ae31104a5dde6b40bc4e6bd054435d209f100f4808ea870c822bca401fc98807",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-direct-driver-fix.json",
+          "sha256": "1f6192d93704a9602be27043050cc366a84bd07fd77034b6add93499d480a122",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-direct-driver-fix-review.md",
+          "sha256": "23ee8b4d1e27a0749993c815a8bb40b350ced047018418db58c1d841f93c2b24",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-direct-driver-fix-review.json",
+          "sha256": "4c59b7e915d3c551a870fbc63ece6ae508c54d55612375e6fd63a9e6cfdc89ab",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-pin-revision-v5.json",
+          "sha256": "bdd9dc887702369a3518a439186d6280c15544c9b17f9ef0380f37d671a880a0",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v4-launch-profile.json",
+          "sha256": "6c00f1264f931e9dbd15b4615aa0c868e9a6abfaed20af6baf0c3ff219a48ff0",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v4-launch-review.md",
+          "sha256": "9d7abc8cf1463faeee71b22d9598faeaf1c4c63f24e017fedb6cd7ed19c624a1",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v4-launch-review.json",
+          "sha256": "4b5fb8ac8b4debe675526fcff9f12a3f8fc8deb02a7ead075960b6dfde4d5905",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v4-observed.json",
+          "sha256": "638eec71f051856da349379cf57d59988f8ca24ee3c1b1c072503c7271cd51be",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/driver-plan-adoption.json",
+          "sha256": "abf810680cd985a552b0aa1840cc95a4fbb14c1cc2bcb5576753ac6a9bc740a1",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/diagnostic-software-green-provider.zip",
+          "sha256": "0e322547d126b82c2c221d9b27fee888c27d56ad7058e5b96d102bf87e3b523c",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/diagnostic-software-green.json",
+          "sha256": "2a01fa2dbe984ff30693f24d78e453c54cf6823f83248622138ffda082088d5f",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v4-failure-provider.zip",
+          "sha256": "fdef82af97d2f0aa07aa4fbac98deca1cec59c4410de42f944b39455c984346c",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v4-failure.json",
+          "sha256": "2e1c4ff03c6f7877a2c1cf844531271675cfe0c30c94be4be0946e551e6ad814",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v4-evidence-review.md",
+          "sha256": "121182a647d5bd64ee136f8e37aac7192c3a3f1a3b87a7cdf13e3f5cdce1d99e",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v4-evidence-review.json",
+          "sha256": "cb648c6140eb13c3a9d5e343b568b17cd906df71e4d55cf5115e7bbc081f9a21",
+          "description": "Preserved actual diagnostic failure/ordinary software result, exact-set plan/proof or reviewed direct-driver source correction. Target study remains unexecuted."
+        },
+        {
+          "path": "research/notebooks/mechanical-pv-fork-mount-071.md",
+          "sha256": "a1728d673ce7d4ddfec97e72ce820647795fbf9d86d81f4cbdd3eda9f744aac8",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-launch-profile.json",
+          "sha256": "c6614c7b53a037a1eec6481474cf07caaf51593512b2abbf992e0b26eb0f7705",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-launch-review.md",
+          "sha256": "5d81ced34c63ac0b135965c56a7e9b5891b3848fdf2c0f9fee51867f04e0ebe1",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-launch-review.json",
+          "sha256": "4e95c3205cb717dc39b282879fb904b32788ec1ec91092ad22a1aacc38ff2586",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-launch-intent.json",
+          "sha256": "a649973ee72335e24e0dfc2c6237b03628c12f17ca2b7edad133d53d99acc20d",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-observed.json",
+          "sha256": "b7c610db52760b969d4b4cdb5793d501f0ce235116672e9fd04698b2e53841e8",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-published.json",
+          "sha256": "a52a2edf90a24c4558e7b227d9bb52983632ca979e9d09e2003078aa7af1f9c6",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-prelaunch.json",
+          "sha256": "7f88b85ee97ba3455e004bb11e04f48b5084a568cb8f0257bb26fb7da3e4d480",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/direct-driver-software-green-provider.zip",
+          "sha256": "5e7967363a286691b1f0f2d568b7cc4e43167126d440901579a08567afd35c84",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/direct-driver-software-green.json",
+          "sha256": "43a55a640f5643052f6b7090b1e6c7804f60c8406255cff19a902901fd8dd60e",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v5-success-provider.zip",
+          "sha256": "e046b3afb83a6e139aaf2830707d59c275eb4bd40cfedb0fe985d60dacd623ba",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v5-success.json",
+          "sha256": "a69259cd76f3360d51e29833c20e11900ac844e90e8a4ec5e923b76b7490efff",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-evidence-review.md",
+          "sha256": "36f13591c1a12d1ded53bd6086150d16266874ac350fbd670fda0bcdc81cedcc",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v5-evidence-review.json",
+          "sha256": "f61ac0f2b6c4968b80b32c043532722abdaac05fd9da2e178c223f284655a60e",
+          "description": "Verified full ordinary/native-helper method CI, preserved immutable source/launch/evidence and scoped qualification. C00-C09 target remains unexecuted."
         }
       ],
       "links": [
@@ -60927,6 +61816,66 @@
         {
           "label": "Pure contracts passed; historical reference audit failed",
           "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47956344597"
+        },
+        {
+          "label": "Initial native-helper software baseline",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47962157864"
+        },
+        {
+          "label": "Native helper ordinary software checks; six native skips",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47964937575"
+        },
+        {
+          "label": "Verified26missing-API software baseline",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47971103453"
+        },
+        {
+          "label": "First actual infrastructure execution; preserved storage TypeError",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47976119685"
+        },
+        {
+          "label": "Second actual infrastructure execution; fsync observer assertion preserved",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47977118537"
+        },
+        {
+          "label": "Full ordinary infrastructure software validation",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47978088062"
+        },
+        {
+          "label": "First actual pinned native qualification; failed and preserved",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47979026169"
+        },
+        {
+          "label": "Corrected polygon source full ordinary validation",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47981748697"
+        },
+        {
+          "label": "Second actual native qualifier; namespace failure preserved",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47982505624"
+        },
+        {
+          "label": "Namespace compatibility full ordinary validation",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47984335808"
+        },
+        {
+          "label": "Third native qualifier: nine methods succeeded; driver diagnostic gate unresolved",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47985182514"
+        },
+        {
+          "label": "Diagnostic-source full ordinary validation",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47986747826"
+        },
+        {
+          "label": "Fourth native qualifier; actual owned COMMON warning preserved",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47987890025"
+        },
+        {
+          "label": "Reviewed direct-driver full ordinary software validation",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47991603596"
+        },
+        {
+          "label": "Native helper all10methods passed with zero skips; target remains open",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47992809093"
         }
       ],
       "visuals": []

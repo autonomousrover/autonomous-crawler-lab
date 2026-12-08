@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "status": "Read-only route map, no implementation/compression/run",
+  "source_head": "36fbc7ef263c9544c0f198bdfed90bb2d505bbe9",
+  "execution": {
+    "local_expensive_admission": "DENIED",
+    "tests": false,
+    "source_imports": false,
+    "native_imports": false,
+    "CAD": false,
+    "compression": false,
+    "input_writes": false,
+    "network": false,
+    "downloads": false,
+    "jobs": false,
+    "handles": null,
+    "delegation": false
+  },
+  "files": [
+    {
+      "path": "tools/dispatch-mechanical-r2/hosted_dispatch.py",
+      "bytes": 79762,
+      "sha256": "dd0751ae7797203e59428898e5b787453d0d09b97669c0434eb9229ea4e0ff5b"
+    },
+    {
+      "path": "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py",
+      "bytes": 22623,
+      "sha256": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    },
+    {
+      "path": "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json",
+      "bytes": 246,
+      "sha256": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398"
+    },
+    {
+      "path": "tools/dispatch-mechanical-r2/vendor/provenance.json",
+      "bytes": 363,
+      "sha256": "a989f70372398f53dd729a994ff3f30a2e474cadacf81eb76ff5a57f3e853bb9"
+    },
+    {
+      "path": "tools/dispatch-mechanical-r2/install_native_python.py",
+      "bytes": 7481,
+      "sha256": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677"
+    },
+    {
+      "path": "tools/dispatch-mechanical-r2/select_hosted_python.sh",
+      "bytes": 1630,
+      "sha256": "d3d4525eeb804ef8e6fe79cd75db276998f0a8fe295e8ddcf6ece48b9fa5860d"
+    },
+    {
+      "path": "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json",
+      "bytes": 245,
+      "sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a"
+    },
+    {
+      "path": "configs/dispatch/native-pcb8-local-trim070-attempt01-inputs.json",
+      "bytes": 3269,
+      "sha256": "1a9bfba15cd7269491c02976fd23c8dad7ed9d426321217209da620faea5d40a"
+    },
+    {
+      "path": "configs/mechanical-r2/cad-requirements-lock.txt",
+      "bytes": 1064,
+      "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b"
+    },
+    {
+      "path": ".github/workflows/mechanical-r2-dispatch.yml",
+      "bytes": 11785,
+      "sha256": "42cf0d7c0d5eb3d0b98e883ee68c6a19f0d53432ca0fb68c38704facf2441d10"
+    },
+    {
+      "path": "experiments/mechanical_r2_pcb8_local_trim_070.py",
+      "bytes": 56208,
+      "sha256": "e20a6b52f23474758995f1042f117f78af225f1811a3331d48dd94a1d6d52203"
+    },
+    {
+      "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+      "bytes": 21121,
+      "sha256": "e4b24a8a9813cc6151982889b8245807784af1572db5581b24b11e43611d466d"
+    },
+    {
+      "path": "tests/test_mechanical_r2_dispatch.py",
+      "bytes": 209661,
+      "sha256": "ff12213acf439556f9e816542835e676360ef5aa67772c0e8f0153167f0a5a73"
+    },
+    {
+      "path": "tests/test_mechanical_r2_pcb8_local_trim_070.py",
+      "bytes": 54858,
+      "sha256": "f58d071bbe9dbeb42452963e6112d4a92bca29c6e19ba59ce7b80cfe374f232c"
+    },
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_071.py",
+      "bytes": 16412,
+      "sha256": "14f3c52af16c2655f43f1868dfb244211f9eb05577a1e74fb073a40bb173610a"
+    },
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+      "bytes": 25979,
+      "sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2"
+    },
+    {
+      "path": ".tools/pv071-protocol.json",
+      "bytes": 51973,
+      "sha256": "c8459584be502662b24e6a8e625a27afd50d5005a116872b3421f1f33a5af7de"
+    }
+  ],
+  "symbols": {
+    "tools/dispatch-mechanical-r2/hosted_dispatch.py": {
+      "marker_subject": {
+        "line": 203,
+        "end_line": 204
+      },
+      "request_path": {
+        "line": 207,
+        "end_line": 208
+      },
+      "request_mode": {
+        "line": 211,
+        "end_line": 226
+      },
+      "validate_marker": {
+        "line": 229,
+        "end_line": 237
+      },
+      "read_run_history": {
+        "line": 255,
+        "end_line": 357
+      },
+      "runner_image": {
+        "line": 360,
+        "end_line": 365
+      },
+      "verify_vendor": {
+        "line": 385,
+        "end_line": 395
+      },
+      "check_policy": {
+        "line": 398,
+        "end_line": 403
+      },
+      "fetch_blob_paths": {
+        "line": 410,
+        "end_line": 417
+      },
+      "gnss_environment": {
+        "line": 587,
+        "end_line": 591
+      },
+      "hydrate_pcb8_local_trim070": {
+        "line": 704,
+        "end_line": 751
+      },
+      "hydrate": {
+        "line": 754,
+        "end_line": 837
+      },
+      "install": {
+        "line": 840,
+        "end_line": 898
+      },
+      "verify_python": {
+        "line": 902,
+        "end_line": 911
+      },
+      "run_pcb8_local_trim_native": {
+        "line": 932,
+        "end_line": 935
+      },
+      "verified_native_child": {
+        "line": 938,
+        "end_line": 948
+      },
+      "dispatch": {
+        "line": 1154,
+        "end_line": 1172
+      },
+      "summarize": {
+        "line": 1175,
+        "end_line": 1202
+      },
+      "main": {
+        "line": 1205,
+        "end_line": 1310
+      }
+    },
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": {
+      "load_policy": {
+        "line": 34,
+        "end_line": 49
+      },
+      "telemetry": {
+        "line": 57,
+        "end_line": 92
+      },
+      "default_state_root": {
+        "line": 141,
+        "end_line": 143
+      },
+      "reservation": {
+        "line": 252,
+        "end_line": 276
+      },
+      "run_job": {
+        "line": 334,
+        "end_line": 466
+      },
+      "main": {
+        "line": 469,
+        "end_line": 499
+      }
+    },
+    "tools/dispatch-mechanical-r2/install_native_python.py": {},
+    "experiments/mechanical_r2_pcb8_local_trim_070.py": {
+      "checkout": {
+        "line": 761,
+        "end_line": 764
+      },
+      "verify_member": {
+        "line": 778,
+        "end_line": 792
+      },
+      "expand": {
+        "line": 795,
+        "end_line": 799
+      },
+      "verify_inputs": {
+        "line": 802,
+        "end_line": 895
+      },
+      "verify_runtime": {
+        "line": 898,
+        "end_line": 907
+      },
+      "load_native": {
+        "line": 910,
+        "end_line": 938
+      },
+      "EvidenceStore": {
+        "line": 945,
+        "end_line": 1005
+      },
+      "main": {
+        "line": 1078,
+        "end_line": 1100
+      },
+      "finish": {
+        "line": 985,
+        "end_line": 1005
+      }
+    },
+    "experiments/mechanical_r2_pv_fork_mount_071.py": {
+      "strict_json": {
+        "line": 65,
+        "end_line": 84
+      },
+      "_source_check": {
+        "line": 87,
+        "end_line": 97
+      },
+      "verified_source": {
+        "line": 100,
+        "end_line": 109
+      },
+      "Journal": {
+        "line": 286,
+        "end_line": 466
+      },
+      "append": {
+        "line": 352,
+        "end_line": 403
+      },
+      "finish": {
+        "line": 438,
+        "end_line": 466
+      }
+    },
+    "tests/test_mechanical_r2_dispatch.py": {
+      "test_pcb8_local_trim_replay_keeps_existing_routes_and_requires_exact_first_push": {
+        "line": 889,
+        "end_line": 909
+      },
+      "test_pcb8_local_trim_replay_manifest_binds_six_exact_assets_and_rejects_scope_drift": {
+        "line": 911,
+        "end_line": 982
+      },
+      "test_pcb8_local_trim_replay_hydrates_only_the_explicit_static_closure": {
+        "line": 984,
+        "end_line": 1001
+      },
+      "test_pcb8_local_trim_replay_uses_authenticated_history_and_three_guarded_capture_phases": {
+        "line": 1003,
+        "end_line": 1020
+      },
+      "test_pcb8_local_trim_replay_capture_proof_rejects_wrong_run_controls_and_image": {
+        "line": 1022,
+        "end_line": 1074
+      },
+      "test_pcb8_local_trim_keeps_existing_modes_and_requires_first_push_native_policy": {
+        "line": 1910,
+        "end_line": 1927
+      },
+      "test_pcb8_local_trim_history_only_authentication_and_three_guarded_phases": {
+        "line": 1929,
+        "end_line": 1932
+      },
+      "test_pcb8_local_trim_install_is_clean_verified_native_install": {
+        "line": 1934,
+        "end_line": 1936
+      },
+      "test_pcb8_local_trim_hydrates_exact_head_and_checks_complete_preflight_receipts": {
+        "line": 1938,
+        "end_line": 2024
+      },
+      "test_pcb8_local_trim_native_timeout_is_240_seconds_and_keeps_partial_output": {
+        "line": 2026,
+        "end_line": 2070
+      }
+    },
+    "tests/test_mechanical_r2_pcb8_local_trim_070.py": {
+      "test_source_and_runtime_gate_precede_native_loading": {
+        "line": 932,
+        "end_line": 940
+      },
+      "test_existing_output_does_not_overwrite_or_verify_inputs": {
+        "line": 942,
+        "end_line": 949
+      },
+      "test_member_path_size_sha_and_crc_are_checked": {
+        "line": 953,
+        "end_line": 967
+      },
+      "test_physical_reserve_and_deduplicated_bytes_preserve_prior_partial": {
+        "line": 995,
+        "end_line": 1005
+      },
+      "test_expansion_limit_rejects_tiny_but_overexpanded_gzip": {
+        "line": 1007,
+        "end_line": 1016
+      },
+      "test_manifest_overflow_cannot_publish_a_truncated_success": {
+        "line": 1018,
+        "end_line": 1027
+      }
+    },
+    "tests/test_mechanical_r2_pv_fork_071.py": {},
+    "tests/test_mechanical_r2_pv_fork_native_071.py": {}
+  },
+  "entrypoint": {
+    "nonexistent_requested_path": "tools/dispatch-mechanical-r2/dispatch.py",
+    "actual": "tools/dispatch-mechanical-r2/hosted_dispatch.py",
+    "engine": "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py",
+    "launcher": "tools/dispatch-mechanical-r2/select_hosted_python.sh"
+  },
+  "policy": {
+    "path": "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json",
+    "sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "values": {
+      "schema_version": 1,
+      "min_free_disk_gib": 6,
+      "min_available_memory_mib": 2048,
+      "max_concurrent_jobs": 1,
+      "memory_limit_mib": 4096,
+      "scratch_limit_mib": 1536,
+      "timeout_seconds": 720,
+      "poll_seconds": 2,
+      "output_limit_mib": 4
+    },
+    "collector_timeout_seconds": 240,
+    "default_state": "XDG_STATE_HOME/autonomousrover-dispatch, default ~/.local/state/autonomousrover-dispatch; no --state-root override",
+    "thread_variables": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS"
+    ],
+    "threads_each": "1"
+  },
+  "runtime": {
+    "image": "ubuntu-24.04",
+    "python": "3.11.15",
+    "package_count": 58,
+    "lock_sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+    "key_pins": {
+      "build123d": "0.13.0",
+      "cadquery-ocp-novtk": "8.0.1.1.0",
+      "cadquery-ocp-proxy": "8.0.1.1.0"
+    },
+    "checks": "Install and native child verify private prefix,mapped libpython,exact lock; collector repeats package/thread/runtime gate before native load."
+  },
+  "minimal_files": [
+    {
+      "path": "tools/dispatch-mechanical-r2/hosted_dispatch.py",
+      "seams": [
+        "Add explicit071 mode,module,pinset and reviewed pinset SHA constants; append AUTH_HISTORY_MODES/RUNNER_IMAGES24.04 preserving old mode sequence and REPLAY_MODES.",
+        "Add narrow hydrate_pv_fork071(head,parent,summary) and run_pv_fork071_native(tools,summary,out,parent),include clean_native install and native070policy byte comparison.",
+        "Add main inputs/execution selectors and CLI action handlers; reuse gnss_environment,verified_native_child and240s timeout. Do not call generic hydrate,old070hydrator/controller or old scene builders."
+      ]
+    },
+    {
+      "path": ".github/workflows/mechanical-r2-dispatch.yml",
+      "seams": [
+        "Add exact071branch/request path triggers,creation-push/attempt1/exactmarker predicate,history-token condition and071stage artifact path.",
+        "Retain current concurrency group,cancel-in-progress:false,contents/actions read-only,source-bound checkout andUbuntu24.04native runner. No browser/capture path."
+      ]
+    },
+    {
+      "path": "configs/dispatch/native-pv-fork071-attempt01-policy.json",
+      "seams": [
+        "New file byte-identical to070policy. No old policy or limit changes."
+      ]
+    },
+    {
+      "path": "configs/dispatch/native-pv-fork071-attempt01-inputs.json",
+      "seams": [
+        "New exact source pinset plus literal digest in dispatch; fixed roster of new collector/nativehelper,pure071helper,frozen cad/boolean,58-package lock,adopted071scope/protocol/source metadata and chosen raw/derivative inputs. No wildcards or070archival closure.",
+        "Bind historical inputs to repository/full commit/path/Git blob/raw size+SHA; gzip option additionally pins actual compressed size+SHA and decode bounds."
+      ]
+    },
+    {
+      "path": "new071collector CLI module, final name parent-owned",
+      "seams": [
+        "Separate stdlib-first source/auth/runtime/receipt wrapper. Existing pure helper is mechanical_r2_pv_fork_mount_071.py; worker-owned geometry helper is mechanical_r2_pv_fork_mount_native_071.py.",
+        "Pattern: mutually exclusive --verify-inputs-only/--out,required --source-commit/--pinset-sha256. Verify marker,parent,one-request diff,source/pinset/scope/protocol and both raw inputs before native import. Outer hydrator compares complete preflight receipt.",
+        "Execution repeats gates,then verified absolute source-byte private loading; no namespace fallback/preloaded module. Use existing071Journal instead of importing070EvidenceStore. Input/decode copies stay outside science output in bounded memory/dispatcher scratch. eligible_final_verdict staysfalse."
+      ]
+    },
+    {
+      "path": "tests/test_mechanical_r2_dispatch.py plus new071collector-contract tests",
+      "seams": [
+        "Append route tests matching070first-push/policy/history/install/exacthydration/240s timeout families; preserve all old modes/tests.",
+        "Cover source/runtime denial before native import,full preflightreceipt identity,exact bothrawSHA+JSONequality,tampered paths/sizes/hashes,optionalgzip overflow/truncation,private-origin/preload denial,create-only output,partial retention and unchanged science/terminal caps. Existing pure/native helper tests keep separate responsibilities."
+      ]
+    }
+  ],
+  "auth": {
+    "branch": "dispatch/mechanical-r2/native-pv-fork071-attempt01",
+    "subject": "Dispatch mechanical R2 native-pv-fork071-attempt01",
+    "request_path": "configs/dispatch/native-pv-fork071-attempt01-request.json",
+    "request": {
+      "schema_version": 1,
+      "mode": "native-pv-fork071-attempt01",
+      "event": "push",
+      "source_commit": "<full marker sole-parent SHA>"
+    },
+    "requirements": "Exact newcreationpush/attempt1/repository/githubhosted/head/soleparent; marker adds only request. Authenticated complete exactworkflow/branch history requires currenthead/run and oldestrecordedrun; bounded validemptyvisibility wait only. Preserve oldfailed branches/history.",
+    "token": "History token hidden during launcher probes,popped by main,removed from child env; PYTHON* scrub,user-site/pyc disabled,lazyGitfetch/replacements disabled. No broader permission or token use.",
+    "preflight_receipt": "Validate exact mode,head,parent,pinset,current-source/raw/derivative hashes and scope/protocol identities,eligible_final_verdict:false; not just success status."
+  },
+  "inputs": {
+    "originals": [
+      {
+        "at_refs": {
+          "current": "6cab2dc8d21dfaa470411001c1c83c061e790c2f",
+          "packet056": "6cab2dc8d21dfaa470411001c1c83c061e790c2f"
+        },
+        "bytes": 8048838,
+        "git_blob_sha1": "6cab2dc8d21dfaa470411001c1c83c061e790c2f",
+        "path": "results/mechanical-r2/056-run-01/design.json",
+        "sha256": "9fa98b2ddb1a23d902db9586552d776d8ca4072fb6f6261acdc574f2203a4d31"
+      },
+      {
+        "at_refs": {
+          "current": "5f967eed5836ccd0123f980bdb884b54cff87126",
+          "packet056": "5f967eed5836ccd0123f980bdb884b54cff87126",
+          "producer056": "5f967eed5836ccd0123f980bdb884b54cff87126"
+        },
+        "bytes": 15029673,
+        "git_blob_sha1": "5f967eed5836ccd0123f980bdb884b54cff87126",
+        "path": "configs/mechanical-r2/system-placement-056-freeze.json",
+        "sha256": "639919f1a41ae89abcbb000d000f21ed815f01c41d20ba7abfe77813c0c4e4e0"
+      }
+    ],
+    "total_raw_bytes": 23078511,
+    "prior_semantic_equality_verified": true,
+    "raw_option": "Smallest existingcontract new071hydrator fetches only two exact historical rawGitblobs plus narrowcurrentfiles. Current source hydration has no generic4MiBfile gate;23,078,511hosted bytes needs no compression/newlarge duplicate science source and no P126/scene/STEP/mesh/oldproviderarchives.",
+    "gzip": {
+      "status": "Conditional format-compatible option. No compression or size measurements performed.",
+      "construct": "Lossless gzip originalrawbytes,not normalized JSON. Pin final compressed bytes/SHA plus rawbytes/SHA/origincommit/path/Gitblob and deterministic method/runtime. mtime0 alone is not claimed crossruntime determinism.",
+      "compressed_gate": "If new071contract chooses existing4MiB compressed/member ceiling,measure each actual derivative<=4,194,304B. Actual sizes unknown; no guaranteed worstcase fit for15MB/8MBrawfiles under4MiB.",
+      "expanded_gate": "Bounded decode under existing32MiB ceiling with exact expected rawlengths15,029,673/8,048,838,CRC/eof integrity and rawSHA. Each and combined23,078,511B fit32MiB. No unbounded decompress/trust in length declarations.",
+      "auth": "Bind freeze to ec3613b07d71b56f0af1f5e352ff44840919b4ca and emitted to3c6a9e56c2b2158010849db401d04a96ad3782e5 at exact paths/blobs in priorclosure. If runtime independentGit membership needed,fetch only commit/tree metadata and compare computed rawGitblobIDs,not fullscene.",
+      "content": "Pass BOTH exact decoded rawbytes to existing pure071verified_source: two rawSHA checks,strict no-duplicate/nonfiniteJSON,fullJSONequality,canonical whole descriptor/owner/feature roster. Canonicalequality alone cannot substitute byteauth."
+    }
+  },
+  "cap_scope": {
+    "stdout": "Policy4MiB cap is combined stdout/stderr perphase,not inputtransfer.",
+    "git": "070checkout safe-path/existence then read_bytes; no generic source-file4MiBcap. fetch_blob_paths exactlistedGitblobs without genericfilesizecap.",
+    "zip": "070verify_member selecteduncompressedZIPmember<=4MiB. It cannot directly accept originals15MB/8MB.",
+    "gzip": "070expand has32MiBdecodedlimit. Sourcepattern only,do notimportfrozen070controller.",
+    "science": "Existing071Journal:SCIENCE_MAX8MiB,terminalreserve128KiB,targetterminal8KiB,row64KiB,gzip4MiB,caseexpanded32MiB,aggregate96MiB,48totalshards/max8percase. Keep sourceinputs outside newscienceoutput; no whole descriptors in receipts/stdout.",
+    "summary": "Only.json<=1MiBeach and<=8MiBtotal copiedtosummary. Other/larger stagefiles retain indexSHA/size/omission. Compact preflight/terminal/index receipts.",
+    "resources": "4GiBRSS/1536MiBscratch/onejob/thread unchanged.23MBraw doesnotprove JSON/native totalmemory; actualhost telemetry/admissionstillrequired.",
+    "time": "720s per guardedphase,240scollectorsubprocess;workflow44min envelope is not a ceilingoverride."
+  },
+  "unresolved": [
+    "No actualgzip sizes or hashes; no derivative created.",
+    "071route/CLI/pinset/source registration not implemented here.",
+    "Nativehelper is anotherworker task; final closure must bind reviewed committedsource,notmovingworkingtree.",
+    "All original final acceptance gates remain open; diagnostic completion is not fullgoal acceptance."
+  ],
+  "next": "Parent selects exactraw or reviewedgzip route,completes new071collector/route tests,pins reviewed committedsource/pinset,then requests freshsharedstate hosted admission via existingone-shotguards. No run started."
+}

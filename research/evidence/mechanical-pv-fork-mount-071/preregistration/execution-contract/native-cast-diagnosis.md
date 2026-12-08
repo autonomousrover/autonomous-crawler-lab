@@ -1,0 +1,11 @@
+# PV071 native cast diagnosis — source supported, runtime unresolved
+
+The second native qualifier (run 47982505624, job 147194931430) reached all ten methods: seven succeeded and three errored in ten subcases, with zero skips or assertion failures. Every error stops at helper line 444 because `OCP.OCP.TopoDS.TopoDS` has no `Vertex_s`. This is a cast namespace error before the first corner readback, not a geometric finding. The child was reaped normally; it did not time out.
+
+The exact cadquery-ocp-novtk 8.0.1.1.0 namespace stub exports `TopoDS.Vertex(shape)` at line 55. In contrast, `BRep_Tool` is a class whose `Pnt_s` is an actual staticmethod (BRep.pyi line 4465); that spelling must stay. Shape inheritance, IsNull/IsSame/ShapeType/Closed, iterator traversal, and all polygon accessors used by the wire proof are present in the exact stubs. The JSON records precise lines and receipts. This audits the affected wire/edge traversal rather than guessing only the first failing call.
+
+The historical native test driver has the same unsupported cast at line 426 and needs a separately versioned, root-owned one-call correction. Its `.Z()` probe remains unreached. The new TopoDS/BRep stubs do not establish gp projection definitions; Coord already ran in snapshot paths. Stub declarations are source evidence, not dynamic qualification of the complete wire/driver path. The complete wheel/binary was not acquired or imported; the binary's underlying OCCT commit is not independently established.
+
+The permitted correction changes only the helper cast to `Vertex`, preserving Pnt_s, corner/edge/connectivity proof, lazy bindings, geometry and tolerances. The failed A2/B2 and first failed A1/B1 remain permanently observe-only. Root must review and version both source pins and the test probe, obtain ordinary hosted GREEN, and use a fresh immutable native qualifier before claiming native success. C00–C09, fit and retention gates remain open.
+
+Local admission remained DENIED. This diagnosis used small source reads, AST/hash inspection and retained traces; no test, native import, installation, network operation, new job or process handle was started. Source receipts and failed-run artifact references are in [the diagnosis JSON](pv071-native-cast-diagnosis.json).

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "revision": 4,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "Exact readback correction SPEC/QUALITY PASS; all owned files frozen for publication and fresh guarded ordinary CI; no full GREEN/native qualification",
+  "ownership": [
+    "experiments/mechanical_r2_pv_fork_mount_071.py",
+    ".tools/pv071-evidence-implementation.md",
+    ".tools/pv071-evidence-implementation.json"
+  ],
+  "source": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+    "bytes": 76462,
+    "sha256": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
+    "original_prefix_bytes": 21121,
+    "original_prefix_sha256": "e4b24a8a9813cc6151982889b8245807784af1572db5581b24b11e43611d466d",
+    "original_functions_and_Journal_byte_unchanged": true
+  },
+  "human_report": {
+    "path": ".tools/pv071-evidence-implementation.md",
+    "bytes": 9664,
+    "sha256": "c2a602bbae214bdb57a771effd1ef3d3dcaae860c88625cd8e970606bc1f0b51"
+  },
+  "base": {
+    "remote": "2d46c53391393ad0ad1167845c726a8d775cbafe",
+    "local": "4c1dcc3d861ece7d2f9a10f598dab686931d6cf8"
+  },
+  "verified_RED": {
+    "run_id": 47971103453,
+    "job_id": 147157126872,
+    "combined": 168,
+    "prior_PASS": 134,
+    "prior_SKIP": 8,
+    "new_CI_missing_runner_FAIL": 8,
+    "new_evidence_missing_API_FAIL": 18,
+    "ERROR": 0,
+    "wrapper_PASS": 7,
+    "provider_zip_bytes": 15931,
+    "provider_zip_sha256": "b259360fc820c441c9ec7da4ae2214d00083241f23b9c4b2ae1a507bd5296684",
+    "receipt": {
+      "path": ".tools/pv071-execution-tests-red-terminal/root-verified-red.json",
+      "bytes": 5331,
+      "sha256": "3bb176542e702d97648be69f3f347210e737d734ec08ba822f1ced39a0a0ed17"
+    },
+    "interpretation": "Observed initial implementation precondition; later ordinary-CI failure retained separately below."
+  },
+  "held_v1": {
+    "source_bytes": 75319,
+    "source_sha256": "4dceb26d2b85c08bb0c2b6e2fa255895a86d61028de47b08a66f1933b82bcdcc",
+    "root_owned_archive": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-hold-v1",
+    "archive_confirmed_before_revision": true,
+    "independent_review": "Spec HOLD / Quality HOLD on exact v1",
+    "fixes": [
+      "Nonempty authenticated result/diagnostic references required before commit and for parsed RESULT frames",
+      "Completed terminal requires valid+complete recovered storage; completed-invalid/incomplete terminal rejected on creation/readback"
+    ],
+    "frozen_tests_changed": false,
+    "revised_PASS_claimed": false
+  },
+  "public_API": [
+    "EvidenceStore",
+    "compile_case_plan(source,candidate,relocation_receipt)",
+    "validate_coverage(plan)"
+  ],
+  "implemented": {
+    "storage": [
+      "Typed content-addressed raw blobs with separate raw/compressed digests and lengths",
+      "Bounded fixed-MTIME gzip accumulation, exact readback, contained nonsymlink paths",
+      "Immutable DAG and physical/expanded/logical accounting including operation consumption and transitive case references",
+      "Packed BEGIN/RESULT frames; original frozen Journal composed only for counted summaries",
+      "Synchronous fsynced ledger/current RUNNING and COMMITTED; audited require_committed gate",
+      "Fresh/rotated indivisible BEGIN+maximum RESULT forecast using75-byte IDs and actual next frame sequence width",
+      "Exact prior metadata generations retained through both promotions; charged overlap and cleanup after fsync",
+      "Byte-preserving seal/readback followed by index/current promotion before redundant raw removal",
+      "Read-only torn/unadvertised-tail recovery; corrupt prefix or generation ambiguity fails closed",
+      "Reserved compact terminal after science I/O failure; no native/hardware/vehicle credit"
+    ],
+    "coverage": [
+      "Full authenticated source/candidate/restoration and exact19-change conservation",
+      "Independent59-feature source/candidate bounds and closed-ROI exclusion certificates",
+      "Six fixed permanent owner IDs",
+      "64 independent supplier corners with2.15mm nut engagement FAIL",
+      "Standalone validator reconstructs full expected plan from exact fixed dual inputs; caller-rehashed forgeries rejected"
+    ]
+  },
+  "caps": {
+    "science_total_bytes": 8388608,
+    "terminal_reserve_bytes": 131072,
+    "science_available_bytes": 8257536,
+    "terminal_target_bytes": 8192,
+    "gzip_bytes": 4194304,
+    "detail_shard_expanded_bytes": 65536,
+    "detail_shards_per_case": 8,
+    "detail_shards_global": 48,
+    "case_expanded_bytes": 33554432,
+    "aggregate_expanded_bytes": 100663296,
+    "collector_seconds": 240,
+    "outer_seconds": 720,
+    "jobs": 1,
+    "threads": 1,
+    "RSS_MiB": 4096,
+    "scratch_MiB": 1536,
+    "raw_input_bytes": 23078511,
+    "completion_hold_scientific_bytes": 16384,
+    "hold_note": "Conservative RUNNING completion hold, never terminal allowance; no extra frame/shard; no resource relaxation"
+  },
+  "frozen_test_receipts": [
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_evidence_071.py",
+      "bytes": 30326,
+      "sha256": "b7cb96419817e08a96e89724bc0f58b37e7ad0d902ad0f2aaf7ce0aa60aef8ba",
+      "methods": 18
+    },
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_071.py",
+      "bytes": 16412,
+      "sha256": "14f3c52af16c2655f43f1868dfb244211f9eb05577a1e74fb073a40bb173610a",
+      "methods": 19
+    }
+  ],
+  "verification": {
+    "source_AST_parsed": true,
+    "duplicate_top_level_definitions": false,
+    "prefix_hash_verified": true,
+    "test_hashes_unchanged": true,
+    "production_functions_executed": false,
+    "tests_run": false,
+    "native_imports": false,
+    "CAD": false,
+    "compression_executed": false,
+    "network": false,
+    "installs": false,
+    "jobs": false,
+    "delegation": false,
+    "backend": "Local source-only",
+    "local_admission": "DENIED remains in force",
+    "run_handle": null,
+    "reservation": null,
+    "scratch": null,
+    "cleanup": "No process/job/dependency/scratch created",
+    "scope": "This bounded source-fix assignment; actual earlier hosted execution is recorded separately.",
+    "minimal_three_line_rename_only": false,
+    "terminal_payload_single_assignment_AST": true,
+    "current_change_only_two_readable_modes_and_two_bounded_readback_blocks": true
+  },
+  "limitations": [
+    "Native observer/collector not implemented by this assignment",
+    "No hosted GREEN or native/retention/runtime feasibility result yet",
+    "Current/index generation ambiguity remains incomplete pending independent reconciliation; no automatic rollback/native retry",
+    "Terminal write failure still requires durable outer-dispatch fallback",
+    "Conservative forecasts can hold before caps; no coverage or budget relaxation"
+  ],
+  "next": "Root integrates exact frozen source/reports and authorizes fresh guarded ordinary CI. Actual last run remains159 PASS/8 SKIP/1 FAIL/0 ERROR; no full GREEN. Native qualification requires separate later admission.",
+  "whole_hardware_qualified": false,
+  "whole_vehicle_qualified": false,
+  "original_goal_open": true,
+  "revised_independent_review": {
+    "spec": "PASS",
+    "quality": "PASS",
+    "scope": "Guarded hosted pure software verification",
+    "source_sha256": "c568de90017d5e06d5ce42636188e96f5e4cff5d5dd73de6dba32c90c1c09f72",
+    "executed": false,
+    "files": [
+      {
+        "path": ".tools/pv071-evidence-implementation-review.md",
+        "bytes": 1067,
+        "sha256": "b2aa4f182937ccecf62de4cb49c1f6436cb14f075d7c298f97d593c74110d926"
+      },
+      {
+        "path": ".tools/pv071-evidence-implementation-review.json",
+        "bytes": 224,
+        "sha256": "288eb06e07e6ac60175a2cc8ec38fd05a365b35bdc5b56577dd62c50e1741353"
+      }
+    ]
+  },
+  "all_owned_files_frozen": true,
+  "ordinary_CI_failure": {
+    "run_id": 47976119685,
+    "provider_job_id": 147173781725,
+    "reported_head": "8b4ca8af...",
+    "tested_merge": "c9b2ac0e2bcc727ea4e0fbf4fcc4ee9cf4d2a0cd",
+    "terminal": "FAIL",
+    "provider_artifact_id": 16130436406,
+    "artifact": {
+      "path": ".tools/pv071-infrastructure-first-terminal/artifact.zip",
+      "bytes": 16387,
+      "sha256": "b6cde7129200a1e9ab384080204d625bddfe38c168126e208b913e96da6c7d16"
+    },
+    "reported_error_records": 18,
+    "affected_storage_methods": 16,
+    "assertion_failures": 0,
+    "evidence_limit_and_compiler_methods_PASS": 2,
+    "CI_runner_methods_PASS": 8,
+    "prior_passes_preserved": true,
+    "native_geometry_methods_SKIPPED": 6,
+    "diagnosis": "EvidenceStore._verify unpacked integer terminal byte count into terminal, shadowing terminal JSON payload; terminal['status'] then raised TypeError.",
+    "fix": "Exactly3 changed source lines: use terminal_bytes at inventory unpack, reserve comparison and terminal_physical_bytes report; preserve terminal dict/status checks.",
+    "previous_source_sha256": "c568de90017d5e06d5ce42636188e96f5e4cff5d5dd73de6dba32c90c1c09f72",
+    "reverse_rename_exactly_restores_previous_source": true,
+    "old_handle_rerun": false,
+    "runtime_fix_verification": "Not run locally; root-owned new hosted verification required"
+  },
+  "second_ordinary_CI_failure": {
+    "run_id": 47977118537,
+    "provider_job_id": 147177130089,
+    "reported_head": "a765...",
+    "tested_merge": "6c05dffc6366fdfcd1ed5daa3ce5c7a8522bb6cd",
+    "terminal": "FAIL",
+    "provider_artifact_id": 16129808621,
+    "artifact": {
+      "path": ".tools/pv071-infrastructure-second-terminal/artifact.zip",
+      "bytes": 15672,
+      "sha256": "2468fecad02eddeca2b3fd5ed7ee80dbba0b56993778d642288a869079eb88c5"
+    },
+    "method_count": 168,
+    "PASS": 159,
+    "SKIP": 8,
+    "assertion_FAIL": 1,
+    "ERROR": 0,
+    "CI_runner_PASS": 8,
+    "evidence_PASS": 17,
+    "failed_method": "test_fsynced_current_receipts_gate_any_dependent_verdict",
+    "diagnosis": "Real fsync existed. Observer os.pread received EBADF from xb/ab write-only descriptors and discarded snapshots as OSError, leaving synced empty.",
+    "fix": "x+b preserves exclusive creation with readable FD; a+b preserves O_APPEND with readable FD. After flush/before fsync, bounded same-FD reads compare exact new bytes or full expected ledger prefix; mismatch raises OSError before credit.",
+    "previous_source_sha256": "ccfa3a7796bd5f77f85ea8661f41bfb4fa19a91163e399b344ed30d359924022",
+    "reverse_modes_and_readback_blocks_restores_previous_source": true,
+    "caps_exclusivity_append_atomic_order_preserved": true,
+    "frozen_tests_changed": false,
+    "old_handle_rerun": false,
+    "local_test_execution": false
+  },
+  "readback_fix_independent_review": {
+    "spec": "PASS",
+    "quality": "PASS",
+    "scope": "Exact readback fix for ordinary guarded software validation",
+    "source_sha256": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
+    "executed": false,
+    "files": [
+      {
+        "path": ".tools/pv071-readback-fix-review.md",
+        "bytes": 1217,
+        "sha256": "0f82fa0e0e46e62a1f67e8e99d2434326ec2255df00fd5f8061c0b5a2cce2ad6"
+      },
+      {
+        "path": ".tools/pv071-readback-fix-review.json",
+        "bytes": 435,
+        "sha256": "b91e7cc86daf671e89260a11d2f99331f98783785ea0cae3d1f5e3a515af4e50"
+      }
+    ]
+  }
+}

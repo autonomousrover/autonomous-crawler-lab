@@ -1,0 +1,9 @@
+# PV071 driver clip — actual rejection, missing raw cause
+
+Native run 47985182514 / job 147203769411 completed ten methods with nine successes, one errored subcase, zero skips and zero assertion failures in 16.65 seconds. The remaining case (height 6, dy 3, dz 2) reaches `_driver` clipping COMMON and rejects at `_bop` with “Whole Boolean reported errors or warnings”. The signed/rectangle controls now pass; the other driver subcase completes. This is progress in software controls, not target-fit acceptance.
+
+The trace reaches the same owner Boolean's Perform, flags, report and both raw dumps, then the strict return/type/report and 65,536-byte-per-stream checks, before the error-or-warning rejection. It does not establish which flag is true or what message was emitted. The private `_observations` contains that information, but the unit CI exports traceback/exception text rather than private observations. The published generic exception therefore cannot diagnose the Boolean cause. No geometric defect or permissible warning is established.
+
+The minimal instrumentation appends actual owner kind, flags, report type and both complete base64 dumps to the existing NativeFailure. The existing size limits bound the two encoded raw streams to 174,768 bytes combined; no raw BREP, operand snapshots, truncation, invented flag or warning waiver is added. All operation callers retain the same status and geometry criteria.
+
+B1, B2 and B3 remain permanently observe-only. Root must review the diagnostic source, version its integrity pin, obtain ordinary hosted GREEN, then create a fresh one-time diagnostic qualifier. Review the actual owner diagnostics before considering any geometric change. Local admission stayed DENIED; no native imports, tests, network, installation or jobs were performed. Exact evidence receipts and source-gap details are in [the JSON](pv071-driver-clip-diagnosis.json).

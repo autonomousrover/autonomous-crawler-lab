@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "SOURCE-ONLY helper integration PLAN; adoption HOLD pending root independent review",
+  "ownership": [
+    ".tools/pv071-driver-integration-plan.md",
+    ".tools/pv071-driver-integration-plan.json"
+  ],
+  "human_plan": {
+    "path": ".tools/pv071-driver-integration-plan.md",
+    "bytes": 13169,
+    "sha256": "01361e50de289b936d012471ca29ec5ecd64d4868b2f5413b06bc2c93795f84f"
+  },
+  "actual_diagnostic": {
+    "run_id": 47987890025,
+    "job_id": 147212692674,
+    "operation": "COMMON",
+    "has_errors": false,
+    "has_warnings": true,
+    "raw_errors": "",
+    "raw_warnings": "BOPAlgo_AlertFaceBuilderUnusedEdges\n",
+    "raw_warning_bytes": 36,
+    "report_type": "OCP.OCP.Message.Message_Report",
+    "receipt": {
+      "path": ".tools/pv071-native-qualification-v4-terminal/root-decoded-boolean.json",
+      "bytes": 219,
+      "sha256": "eb0f86de2bff9a5073459a233ba91aa0c5c20874c7170d16729b6ca3fce69dcc"
+    },
+    "interpretation": "Warning remains disqualifying. Alert alone does not establish geometry cause, benignity or that a direct FUSE/reference COMMON will pass."
+  },
+  "source_inputs": [
+    {
+      "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+      "bytes": 32843,
+      "sha256": "9f9d5d0a288e67cfcb67a84a4ad8c4ad79fe833730dd5d2c7868567d57ebe9d8"
+    },
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+      "bytes": 25977,
+      "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
+    },
+    {
+      "path": ".tools/pv071-driver-direct-construction.md",
+      "bytes": 9217,
+      "sha256": "19f1a249138b179af838f6057f7dbe3c0cfa2b204a9c244b68a1d27efd7bf5d0"
+    },
+    {
+      "path": ".tools/pv071-driver-direct-construction.json",
+      "bytes": 9980,
+      "sha256": "451e54883e4952867745e4050076fb1a243f81a3fa5d255c13f913fc5a904f0c"
+    }
+  ],
+  "helper_only_dispatch": {
+    "driver_sweep": "Validate _spec; ifdy==0 call unchanged _driver(spec,self.five_piece); otherwise _driver_direct(spec)",
+    "dy_zero": "Preserve existing stationary/axial driver+COMMON behavior; mathematical direct initial-cylinder reduction NOT adopted without separate native driver controls",
+    "driver_reference": "Keep function and _driver byte-identical: boundary_reference plus real checked COMMON",
+    "five_piece": "Unchanged genuine auxiliary bundle and its failure gates",
+    "boundary_reference": "Unchanged independent boundary-face decomposition",
+    "public_segment": "Exact existing stationary/positive-Z signed-Y domain; no horizontal-only/negative-Z expansion",
+    "tests": "No edits; exact ten-method roster unchanged"
+  },
+  "return_keys": [
+    "shape",
+    "unclipped",
+    "clip_box",
+    "end_tool",
+    "zero_height_end"
+  ],
+  "return_mapping": {
+    "shape": "Actual nonzero-dy direct shrinking-cylinder union; legacy result fordy0",
+    "unclipped": "Real self.five_piece(spec) bundle as-returned, never direct pieces relabeled",
+    "clip_box": "Actual verified top250 box; nonzero-dy primary enclosure metadata only, not an executed COMMON",
+    "end_tool": "Actual positive end cylinder heightH-dz;None onlyexactdz=H",
+    "zero_height_end": "Exact rationalH-dz==0"
+  },
+  "proposed_private_seams": [
+    "_yz_prism(spec,vertices,expected_corner_count,role): bounded3/4-corner validator; no genericframework",
+    "_rectangle(spec): unchanged four-corner geometry/criteria via explicit expected_corner_count=4",
+    "_driver_clip_metadata(spec): copies real current top-anchored box recipe; reference code untouched",
+    "_driver_direct(spec): nonzero-dy only, checked direct union plus genuine auxiliary witness and exact return contract"
+  ],
+  "direct_nonzero_construction": {
+    "preconditions": "Existing _spec;z0+H=250;0<dz<=H;dy!=0",
+    "sequence": [
+      "Begin construction observation",
+      "Genuine five_piece witness",
+      "Real clip metadata",
+      "Actual end tool ifpositive",
+      "Fresh initial cylinder",
+      "Fresh bottom-disk Face prism",
+      "Driver YZ web via strict3/4 validator",
+      "FUSE deterministic ordered pieces",
+      "Snapshot result and returned witness/endpoint before-after states",
+      "Complete observation then return five keys"
+    ],
+    "pieces_order": [
+      "initial",
+      "end ifH-dz>0",
+      "bottom_prism",
+      "web"
+    ],
+    "end_reuse": "B is the same actual end_tool shape with identical pose/material; FUSE non-destructive state guards protect returned endpoint operand",
+    "full_travel": "Remove only exact p3=p2 duplicate before conversion;triangle;end solid omitted withreason;bottom-prism cap retains closed endpoint disk",
+    "winding": "Original signed area=-dy*(H-dz/2);reversecyclefordy>0,keepfordy<0 for+X",
+    "volume": "pi*r^2*H+2*r*abs(dy)*(H-dz/2);not sumof overlapping pieces",
+    "no_direct_PRIMARY_COMMON": true,
+    "failure": "Preserve partial observations and actual diagnostics,raise;no retry/fallback/healing/statuswaiver"
+  },
+  "shared_polygon_contract": {
+    "counts": [
+      3,
+      4
+    ],
+    "old_rectangle_explicit_count": 4,
+    "checks": [
+      "n exact andn native distinctfinitecorners",
+      "positive exactYZsignedarea/+Xnormal",
+      "strictseed AddedFalse/IsDoneFalse",
+      "each laterAdd AddedTrue/IsDoneTrue + exact lastvertex/edgeendpoints",
+      "genuineClose edge last-to-first",
+      "validclosedwire withnuniqueedges/nuniquevertices",
+      "exact adjacentedgepairs, no repeats/selfloops/unexpectededges",
+      "oneconnecteddegree-two cycle",
+      "raw wireBREP/hash/topology",
+      "validpositive planarface andpositive one-solid+X Faceprism"
+    ],
+    "no_general_duplicate_pruning": true,
+    "no_coordinate_perturbation": true
+  },
+  "observation_contract": {
+    "kind": "driver-construction",
+    "construction_id": "direct-shrinking-union-v1",
+    "role": "primary",
+    "only_for": "dy!=0 direct branch",
+    "primary_common_executed": false,
+    "fields": [
+      "exactspec/topplane",
+      "closedendpointpolicy",
+      "q=H orq<H branch",
+      "namedpieces/omissionreasons",
+      "genuineunclipped witnesssnapshots/rawidentity",
+      "actualclip metadata purpose",
+      "end/result snapshots",
+      "directFUSEoperandorder",
+      "existingobservationindices/ranges",
+      "before-afterstate guards",
+      "completion orfailure"
+    ],
+    "extra_return_keys": false,
+    "cylinder_capture": "Explicit driver snapshots because _cylinder/_solid do not append standalone observations",
+    "durable_retention": "Still an in-memory helper observation,not a durable archive;packet must separately pin algorithm/source/closure/tests and retain evidence beforetargetcredit",
+    "legacy_dy0": "No false non-COMMON provenance assertion; unchanged delegated COMMON observations remain actual"
+  },
+  "existing_frozen_dynamic_controls": {
+    "driver_fixtures": [
+      {
+        "r": 1,
+        "H": 6,
+        "dy": 3,
+        "dz": 2,
+        "volume": "6*pi+30",
+        "web_corners": 4,
+        "end_height": 4
+      },
+      {
+        "r": 1,
+        "H": 3,
+        "dy": -3,
+        "dz": 3,
+        "volume": "3*pi+9",
+        "web_corners": 3,
+        "end_height": 0
+      }
+    ],
+    "required": [
+      "Exact five return keys",
+      "Real five-piece actual.unclipped and boundary-face reference.unclipped",
+      "Actual clip topvertices250",
+      "Independent generous knownbox COMMON onreferenceunclipped",
+      "Positive/missing end state asappropriate",
+      "Initial/end containment",
+      "No positivematerialabove250",
+      "Bothdirected actual/reference materialdifferences<=absolute1e-6mm3",
+      "Readback materialequivalence",
+      "Allprior signed-oblique/partition four-corner controls"
+    ]
+  },
+  "separately_proposed_discriminators": [
+    "Inspect actual3/4wire topology and signedpositive piecevolumes inobservations",
+    "Known web-only interior/outside/tangent witnesses and extremezeroheight cap point",
+    "Complementary nonzero-dy branches: positivefulltravel andnegativepartialtravel",
+    "No primaryCOMMON provenance and genuine remaining reference/testCOMMONs"
+  ],
+  "deferred_dy0_tests": "Before any future directdy0 adoption separately test axialpartial/full andstationary driver equality. Existing sweep axialtests do not provide that coverage. Thisplan preserves existingdy0 implementation.",
+  "adoption_gates": [
+    "Independent exactplan/proof/interface review",
+    "Explicit roothelper-source authorization",
+    "Frozennew helperhash/algorithm/packet provenance witholdv4failure preserved",
+    "Guarded ordinary/native verification underunchangedtests+limits",
+    "Stop andretain ifunchangedreferenceCOMMON/newFUSE/anyindependentcomparisonfails"
+  ],
+  "fixed_constraints": "No EPS/healing/tolerance/statuswaiver/relativewidening/caprelaxation/coverage deletion;240s native720souter andexisting science/terminal/shard/expansion caps. Genuine witnesscost isretained;feasibilityunknown.",
+  "verification": {
+    "source_reads_and_small_stdlib_hash_decode_only": true,
+    "code_edits": false,
+    "test_edits": false,
+    "production_imports": false,
+    "CAD": false,
+    "tests": false,
+    "network": false,
+    "compression": false,
+    "jobs": false,
+    "delegation": false,
+    "registry_workflow_edits": false,
+    "local_admission": "DENIED",
+    "run_handle": null,
+    "reservation": null,
+    "scratch": null
+  },
+  "next": "Root independent reviewer examines this helper-only plan; no adoption/code/run authorized by this report.",
+  "native_qualified": false,
+  "whole_hardware_qualified": false,
+  "whole_vehicle_qualified": false
+}

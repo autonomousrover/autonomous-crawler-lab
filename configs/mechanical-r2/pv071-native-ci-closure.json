@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "legacy_producer": {
+    "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+    "commit": "ec3613b07d71b56f0af1f5e352ff44840919b4ca"
+  },
+  "legacy_sources": [
+    {
+      "path": "experiments/mechanical_r2_cad.py",
+      "sha256": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d"
+    },
+    {
+      "path": "experiments/mechanical_r2_boolean.py",
+      "sha256": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b"
+    }
+  ],
+  "runtime": {
+    "python": "3.11.15",
+    "system": "Linux",
+    "machine": "x86_64",
+    "packages": {
+      "build123d": "0.13.0",
+      "cadquery-ocp-novtk": "8.0.1.1.0",
+      "cadquery-ocp-proxy": "8.0.1.1.0"
+    },
+    "lock": {
+      "path": "configs/mechanical-r2/cad-requirements-lock.txt",
+      "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b"
+    },
+    "threads": 1,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "native_policy": {
+    "healing": false,
+    "run_parallel": false,
+    "material_threshold_mm3": 1e-06
+  }
+}
