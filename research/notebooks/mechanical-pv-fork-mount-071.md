@@ -1,0 +1,49 @@
+# PV fork paired mounting correction
+
+**PLANNED — no native execution or fit result.** This is a conditional local mechanical study within work package 4. Existing PCB mechanical geometry is reused. Neither PCB electrical layout nor full vehicle acceptance is part of this coupon.
+
+## Question
+
+Can relocating the two fork mount axes by -4 mm X and +7.5 mm Y remove the recorded rigid screw/fork clash while preserving the upper fork and permitting both modeled bolts to withdraw and reseat?
+
+## Hypothesis
+
+The wider lower foot and relocated matching lid bosses should clear the two specified vertical guided paths. The [protocol](../evidence/mechanical-pv-fork-mount-071/preregistration/protocol.md) freezes ten cases, source conservation, actual native material comparisons, continuous sweeps, named contact masks and an absolute outside-volume threshold of 1e-6 mm3. Intentional adverse cases must demonstrate their stated rejection. These are predictions.
+
+## Inputs and assumptions
+
+The [scope](../evidence/mechanical-pv-fork-mount-071/preregistration/scope.json) binds planning source 9b43244e47c9a54e21bfa90ebb64a8c6ceba9e56, original 056 producer ec3613b07d71b56f0af1f5e352ff44840919b4ca and emitted packet 3c6a9e56c2b2158010849db401d04a96ad3782e5. The 15 MB freeze and 8 MB emitted descriptor are authenticated and equal when decoded; canonical SHA-256 is 6a734ad39a4118c799b2bcf0a7c9aa6ab534c2aeada9fcefffef0e00c77a836c. The complete lid roster has 19 additive and 40 subtractive features. Only unions 8/9 and cuts 15-18 meet the declared local ROI. See [source closure](../evidence/mechanical-pv-fork-mount-071/preregistration/source-closure.md).
+
+Dimensions are millimetres. Nominal and coupled offsets are synthetic model inputs, not measured fabrication capability. Preserve upper members, bearing geometry, part types/quantities and all unlisted descriptor records. Selected hardware is the existing SSCF-M3-10-A2 screw and HPN-M3-A2 nut, with archived manufacturer observations and explicit unavailable drawing/length-tolerance gaps. Keep the single approved GEA352S60X6GT 3500 mAh standard 2S battery and JP201 open. Redcat Ascent-18 HS brushed remains provisional and unmeasured.
+
+## Procedure
+
+First qualify the new pure descriptor/path/journal module in hosted test-first software checks. Then independently freeze exact primitive/sweep builders, sources, inputs, runtime/wheel hashes, phase memberships and reviewed dispatch policy. The proposed collector is python3 -m experiments.mechanical_r2_pv_fork_mount_071 --scope <frozen-scope> --output <empty-attempt-directory>; it does not yet exist. No legacy one-shot controller is reusable.
+
+Native work, exports, full builds and browser captures run only on GitHub-hosted runners under the default shared v0.8.0 dispatcher state, fresh admission and locked reservation. Native target: Ubuntu 24.04, Python 3.11.15, build123d 0.13.0, cadquery-ocp-novtk 8.0.1.1.0 and the complete 58-pin environment, one thread. Target versions are not execution observations. Fixed limits include 240 s collector, 720 s outer phase, 4096 MiB RSS, 1536 MiB scratch, 8 MiB science, 4 MiB per gzip, 128 KiB terminal reserve and an 8 KiB compact terminal target. No local expensive work follows from denied admission.
+
+## Observations and raw results
+
+No software or native result exists at registration. The [independent protocol review](../evidence/mechanical-pv-fork-mount-071/preregistration/protocol-review.md) passes planned registration only. Source arithmetic and prior 056 results motivate the test; they are not new native observations. Runtime, provider run IDs, manifests, actual raw geometry, results and cleanup receipts must be recorded after execution.
+
+The visual recorder will derive a source-linked result figure and a separate actual hosted Chromium screenshot only after results exist. No capture or fabricated geometry is claimed here.
+
+## Failures and exclusions
+
+The original 056 fork-1 screw clash is 0.22600683544026162 mm3 outside the permitted contact region; C00 must reproduce it within 1e-6 mm3. Failed 070 remains unchanged and supplies no PV cutting dimension.
+
+The existing minimum-height 2.15 mm nut falls 0.25 mm short of the inherited 2.4 mm engagement gate. C07 must retain this engineering failure even if the nominal coupon clears. Alternate hardware leads are unselected. Physical adoption remains on hold.
+
+Exclude whole vehicle/roof execution, PCB8/PCB10 corrections, P126 STEP hydration, dynamic wires, manufacturing release and physical proof loading. No exclusion converts an invalid Boolean to zero or a sampled path to a continuous clearance proof.
+
+## Interpretation
+
+No result claimed. A successful local discriminator could justify carrying the altered fork/lid into a separately registered integrated check. It would not qualify all supplier corners, printed fit, physical joint strength, delivered plug retention, tool manipulation or the complete vehicle.
+
+## Limitations
+
+Vertical guided trajectories do not bound real tilt or handling. Actual finished dimensions, thread length/chamfer, torque, creep, increased clamp moment arm, donor mount/suspension geometry and payload remain unverified. Flexible harness simplification belongs to a separate versioned routing/support change; rigid connectors, exposed terminations and fixed restraints retain hard fit constraints.
+
+## Next steps
+
+Freeze minimal meaningful software contracts, record actual hosted RED before implementation, then independently review software GREEN and native continuous-envelope/retention coverage. Only then prepare a new source-bound route and single guarded hosted native request. Preserve failed evidence and compact durable checkpoints. Work packages 4-6 and the original manufacturing, production-review, loaded-platform and final publication gates remain open.

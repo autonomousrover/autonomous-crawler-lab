@@ -1,0 +1,13 @@
+# PV fork071 pure software contract
+
+**Test-only candidate. No software RED/GREEN, native result or physical qualification exists.**
+
+The19 tests in `tests/test_mechanical_r2_pv_fork_071.py` target the absent `experiments/mechanical_r2_pv_fork_mount_071.py`. They authenticate the existing raw source files, conserve all unrelated descriptor records, restore exact saved values, preserve upper world geometry and check signed guidance at inclusive mating boundaries. The2.15mm nut remains below the inherited2.4mm initial engagement gate. Exact path arithmetic is not continuous native collision evidence.
+
+The companion JSON freezes the small API: `strict_json`, `verified_source`, `relocate`, `restore`, `guided_pose`, `guidance_check` and `Journal` with `append`/`finish`. No CAD import, whole-vehicle constructor, native sweep builder or general-purpose collector is added. The19 allowlisted descriptor subrecords include the complete fork record and only named companion geometry/axis/contact origins; the entire canonical baseline and complete lid feature counts remain guarded.
+
+The journal keeps a fixed128KiB terminal reserve **inside** the total8MiB scientific limit. A test may tighten the total cap only above that reservation. Unique compressed blobs plus actual index/journal sidecars count against the unreserved remainder. Preflight overflow keeps prior raw evidence and reports the next row unreached. The reduced-budget fixture uses a57.6KiB deterministic high-entropy row: it stays below the64KiB row limit while exceeding16KiB compressed space, so it tests the scientific budget rather than only the row cap. Logical and physical deduplicated counts stay separate: per-case expansion charges a unique payload once in each referencing case, and aggregate expansion charges it once across all cases. Logical reference byte totals remain an additional reported metric. Finalization rechecks retained raw bytes. The compact root manifest target is8KiB inside the unchanged128KiB reservation.
+
+Only source reads, AST parsing and small file/hash operations were performed. The expected hosted RED is an explicit assertion that the absent module is unimplemented, before any import. Root must observe all19 intended failures on the actual hosted run before authorizing implementation. No local tests, native imports, CAD, browser, install, network submission or research run occurred. No files outside this assignment were changed.
+
+Native geometry, continuous sweep/material/section acceptance, supplier corner qualification, full scene service and final hardware/vehicle gates remain separate reviewed work. Passing this subset cannot complete071 or the original goal.
