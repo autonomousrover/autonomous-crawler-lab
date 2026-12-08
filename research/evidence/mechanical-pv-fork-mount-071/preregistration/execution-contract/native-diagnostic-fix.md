@@ -1,0 +1,7 @@
+# PV071 Boolean diagnostics — frozen instrumentation candidate
+
+Added only stdlib `base64` and details to the existing error-or-warning NativeFailure message. The generic prefix stays. Appended JSON preserves the actual failing owner's kind, HasErrors/HasWarnings booleans, report type, and complete raw error/warning bytes as `raw_errors_b64` / `raw_warnings_b64`. Both existing 65,536-byte limits execute before encoding; combined base64 is at most 174,768 bytes. No operands, BREPs, truncation or invented flags are exported.
+
+The helper is 32,843 bytes, SHA256 `9f9d5d0a288e67cfcb67a84a4ad8c4ad79fe833730dd5d2c7868567d57ebe9d8`. Reversing exactly the import and message hunks restores 32,422 bytes and SHA256 `b14b4a8a5fa356e48818304e5142bf2b7eab4a9177e15c3a0e0d2d1f5646e466`. AST parsing and readback only; no module was executed. All geometry, tolerances, status conditions, diagnostics limits, rejection paths and shape/operand checks remain unchanged.
+
+Independent review and root-owned source-pin revision, ordinary hosted GREEN, and a fresh v4 native diagnostic qualifier remain required. The actual clipping cause is still unknown. This patch supplies source instrumentation, not fit acceptance or a scientific retention collector. B1/B2/B3 remain permanently observe-only. Local DENIED; no tests, native imports, network, installation, children or jobs, and no new execution handle. Exact evidence and recovery pointers are in [the fix JSON](pv071-native-diagnostic-fix.json) and [diagnosis](pv071-driver-clip-diagnosis.md).

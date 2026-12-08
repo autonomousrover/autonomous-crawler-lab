@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "Exact-version namespace compatibility correction reviewed; new ordinary and native qualification pending",
-  "base_source": "e0b3a8f97ef468939e48ff5140cb4613abfbf664",
-  "base_tree": "3ec1c8c927b8a1a32a213aa07a8047da7f258641",
+  "state": "Nine native methods succeeded; one driver COMMON rejected at diagnostic gate. Diagnostic-only source revision reviewed; new execution pending.",
+  "base_source": "0f81bff217dfdda68fb07e9929941a3ddc8d033f",
+  "base_tree": "a3eef4d2b8d1da476f0656668c633f2998ba8d32",
   "source_sha256": {
-    "tools/pv071_native_ci.py": "761e669ad5ff055689b00ca6e5344c3dece1cc33546d1b0a6a9a968992b7b599",
+    "tools/pv071_native_ci.py": "66a8f65cea77b754c1400d971e1f864331c9b0bd65f345b203c938a5ba5c5f86",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
-    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "b14b4a8a5fa356e48818304e5142bf2b7eab4a9177e15c3a0e0d2d1f5646e466",
-    "tests/test_mechanical_r2_pv_fork_ci_071.py": "3853b81328151da1d7b8832ed1a39e5a24ae38a9386312340fb8046bb7ca70a3",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "9f9d5d0a288e67cfcb67a84a4ad8c4ad79fe833730dd5d2c7868567d57ebe9d8",
+    "tests/test_mechanical_r2_pv_fork_ci_071.py": "3e83ab47ffc313576532d8368a6744c93db7a225130551da5c638044c75f5459",
     "tests/test_mechanical_r2_pv_fork_native_071.py": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
   },
   "pure_original_prefix": {
@@ -35,8 +35,8 @@
     "Native observer/retained C00-C09 collector source freeze and new one-shot research run",
     "Original fit/manufacturing/production-review/loaded-platform/finalpublication gates"
   ],
-  "assembled_at": "2026-12-08T04:08:47.811568+00:00",
-  "revision": 5,
+  "assembled_at": "2026-12-08T04:27:25.464885+00:00",
+  "revision": 6,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -110,5 +110,32 @@
     "ci_pins": "Exactlytwo expected source digest literals changed inrunner andeight-testfixture; no other bytes changed",
     "contract": "native-pin-revision-v3.json",
     "review": "SPEC/QUALITYPASS for ordinaryverification only"
+  },
+  "compatibility_ordinary_green": {
+    "run": 47984335808,
+    "source": "0f81bff217dfdda68fb07e9929941a3ddc8d033f",
+    "pass": 160,
+    "skip": 8,
+    "new_pass": 26,
+    "receipt": "cast-software-green.json"
+  },
+  "third_native_qualification": {
+    "run": 47985182514,
+    "producer_A": "0f81bff217dfdda68fb07e9929941a3ddc8d033f",
+    "execution_B": "a39d1a36b597e84699faf71d92845cd546d73c42",
+    "success": 9,
+    "errored_methods": 1,
+    "skips": 0,
+    "receipt": "native-qualification-v3-failure.json",
+    "case": "driver H6/dy3/dz2 COMMON",
+    "unknown": "Actual error/warning flags/dumps not in this original artifact",
+    "reuse": "FORBIDDEN permanentlyobserve-only"
+  },
+  "diagnostic_revision": {
+    "geometry_and_rejection": "Unchanged; existing raise before result extraction remains",
+    "details": "Actual owned operation kind/flags/report type/full bounded raw errors and warnings encoded as base64 in failure message",
+    "bounds": "Two raw streams each at most65536bytes, combined base64 at most174768bytes; existing4MiBstdout policy unchanged",
+    "tests": "Native ten assertions/cases/limits unchanged; only one expected helper digest changes in runner/CI fixture",
+    "purpose": "Observe exact diagnostic, not bypass it or claim qualification"
   }
 }

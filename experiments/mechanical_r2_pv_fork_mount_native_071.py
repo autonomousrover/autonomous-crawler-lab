@@ -8,6 +8,7 @@ from copy import deepcopy
 from fractions import Fraction
 from importlib import metadata
 from io import BytesIO
+import base64
 import hashlib
 import json
 import math
@@ -407,7 +408,12 @@ class _Kernel:
                 raise NativeFailure("Whole Boolean diagnostic capture exceeded limit")
             record["diagnostics_available"] = True
             if errors or warnings:
-                raise NativeFailure("Whole Boolean reported errors or warnings")
+                raise NativeFailure("Whole Boolean reported errors or warnings: " + json.dumps({
+                    "kind": kind, "has_errors": errors, "has_warnings": warnings,
+                    "report_type": record["report_type"],
+                    "raw_errors_b64": base64.b64encode(record["raw_errors"]).decode("ascii"),
+                    "raw_warnings_b64": base64.b64encode(record["raw_warnings"]).decode("ascii"),
+                }, sort_keys=True, separators=(",", ":")))
             result = operation.Shape()
             record["result"], record["result_brep"] = self._snapshot(result)
             after = [self._snapshot(shape) for shape in operands]

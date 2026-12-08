@@ -1,0 +1,109 @@
+{
+  "authored_utc": "2026-12-08T04:23:30.811473+00:00",
+  "evidence": [
+    {
+      "bytes": 22607,
+      "path": ".tools/pv071-native-qualification-v3-terminal/artifact.zip",
+      "sha256": "1e76f813cd031c5581fc3da92150f4f5eccaaa0bad432787f864cd0fda242426"
+    },
+    {
+      "bytes": 5810,
+      "path": ".tools/pv071-native-qualification-v3-terminal/reports/tests.json",
+      "sha256": "fe917b7b7aee248db5f5977a5849e1412d05b2f9b6fe395acf9c68009cc30c83"
+    },
+    {
+      "bytes": 2246,
+      "path": ".tools/pv071-native-qualification-v3-terminal/reports/source-verification.json",
+      "sha256": "bf6aa4eedc53952775fef7e4d68ec4be233bd4369f9cdbd6cbf83ee4dd13fb3e"
+    },
+    {
+      "bytes": 321,
+      "path": ".tools/pv071-native-qualification-v3-terminal/reports/native-child-terminal.json",
+      "sha256": "6b3f89e67a9ede5c085a45d5f8a895a0ce539df0a45fe78b3d58792f18077ba4"
+    },
+    {
+      "bytes": 4868,
+      "path": ".tools/pv071-native-qualification-v3-terminal/logs/native-tests.log",
+      "sha256": "93ef88b09d8e7fdff6acf8fc7532c05ccfff7e6da86e88d18fc0c51d63730e68"
+    }
+  ],
+  "failed_execution": {
+    "artifact_id": 16133298909,
+    "assertion_failures": 0,
+    "error_records": 1,
+    "execution": "a39d1a36b597e84699faf71d92845cd546d73c42",
+    "execution_tree": "efe26a1d653d26ef71ad6124f33556b547f559c5",
+    "helper_input": {
+      "bytes": 32422,
+      "sha256": "b14b4a8a5fa356e48818304e5142bf2b7eab4a9177e15c3a0e0d2d1f5646e466"
+    },
+    "job_id": 147203769411,
+    "native_tests_input": {
+      "bytes": 25977,
+      "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
+    },
+    "permanently_observe_only": true,
+    "producer": "0f81bff217dfdda68fb07e9929941a3ddc8d033f",
+    "producer_tree": "a3eef4d2b8d1da476f0656668c633f2998ba8d32",
+    "run_id": 47985182514,
+    "skips": 0,
+    "success_methods": 9,
+    "suite_seconds": 16.650544337,
+    "terminal": {
+      "child_timeout_seconds": 240,
+      "cleanup_error": null,
+      "completion_observed_elapsed_seconds": 17.557834164,
+      "deadline_met": true,
+      "elapsed_seconds": 17.558385754,
+      "kill_sent": false,
+      "output_eof": true,
+      "pid": 2484,
+      "reaped": true,
+      "returncode": 1,
+      "termination_sent": false,
+      "timed_out": false
+    },
+    "tests_started": 10
+  },
+  "observed": {
+    "case": "driver fixed-plane clip height=6,dy=3,dz=2",
+    "exception": "NativeFailure: Whole Boolean reported errors or warnings",
+    "path": "driver_sweep -> _driver -> _bop(COMMON)",
+    "reached": "Perform, owned HasErrors/HasWarnings, GetReport and both Dump methods, strict return/type/report checks and both diagnostic size checks all completed before rejection.",
+    "unknown": "The artifact does not say which owner flag is true or which diagnostic message was emitted. No Boolean cause or geometric defect is established."
+  },
+  "ownership": [
+    ".tools/pv071-driver-clip-diagnosis.md",
+    ".tools/pv071-driver-clip-diagnosis.json"
+  ],
+  "remaining": "Preserve actual owner diagnostics through a source-only message change, independently review/pin, obtain ordinary hosted GREEN, then a fresh one-time v4 diagnostic qualifier. Do not waive warnings or change geometry until actual diagnostics are reviewed. C00-C09/fit/collector-retention gates remain open.",
+  "resources": {
+    "backend": "source-only stdlib reads/AST/hash/arithmetic",
+    "cleanup": "No processes or temporary downloads created",
+    "local_default_admission": "DENIED",
+    "local_tests": 0,
+    "native_imports": 0,
+    "network_bytes": 0,
+    "new_execution_handle": null,
+    "new_jobs": 0
+  },
+  "retention_gap": {
+    "bounded_existing_dumps": {
+      "base64_max_bytes_each": 87384,
+      "both_base64_max_bytes": 174768,
+      "each_raw_limit_bytes": 65536,
+      "raw_BREP_export": false,
+      "truncation": false
+    },
+    "helper": "Private _observations holds actual owner kind/flags/report_type/raw_errors/raw_warnings; generic exception drops these details.",
+    "unit_CI": "Unit result preserves traceback/exception text; tests and runner do not export private observations. The retained tests.json/native-tests.log thus preserve only the generic owner rejection."
+  },
+  "schema_version": 1,
+  "source_audit": {
+    "binding": "The exact-version Boolean binding map supports HasErrors, HasWarnings, GetReport, DumpErrors(BytesIO), DumpWarnings(BytesIO); v3 reached their captured contract.",
+    "calls_affected": "All _bop rejection callers (COMMON/CUT/FUSE) gain message details only; _fuse and _driver acceptance/geometry remain identical.",
+    "diagnostic_extraction_failure": "Existing contract-unavailable and diagnostic-over-limit failures still reject independently; no fabricated diagnostics are added.",
+    "owner": "The same BOPAlgo_BOP instance performs the operation and supplies all flags/report/dumps; not a filler or precheck."
+  },
+  "status": "OBSERVED_OWNER_BOOLEAN_REJECTION; RAW_CAUSE_NOT_YET_PUBLISHED"
+}
