@@ -1,0 +1,98 @@
+{
+  "stage": "mechanical-pv-fork-mount-071",
+  "kind": "Pure software implementation candidate after hosted initial RED; not executed",
+  "observed_at": "2026-12-08T00:40:49.119140+00:00",
+  "base_local": "9628a295d0e775790bb11cbecc4debeade5ba340",
+  "base_canonical": "9b43244e47c9a54e21bfa90ebb64a8c6ceba9e56",
+  "feature_branch": "research/pv-fork-mount071",
+  "ownership": [
+    "experiments/mechanical_r2_pv_fork_mount_071.py",
+    ".tools/pv071-pure-implementation.md",
+    ".tools/pv071-pure-implementation.json"
+  ],
+  "prior_red": {
+    "run": 47954521431,
+    "job": 147100947256,
+    "head": "2463ea19c08f347c3fb24388b6e240f35e72f291",
+    "tested_merge": "4c5cb440e3b5c814de2c6c019441348eff14c412",
+    "root_receipt": ".tools/pv071-test-red-terminal/root-verified-red.json",
+    "root_receipt_sha256": "59212213cc462995587e86ee31ea10698d527f84c5bc020ba428b35ffd1d892b",
+    "interpretation": "19explicitmissing-modulepreconditionfailures,0errors; not19nativefitobservations"
+  },
+  "candidate": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+    "bytes": 21121,
+    "sha256": "e4b24a8a9813cc6151982889b8245807784af1572db5581b24b11e43611d466d",
+    "imports": [
+      "from copy import deepcopy",
+      "from fractions import Fraction",
+      "import gzip",
+      "import hashlib",
+      "import json",
+      "import math",
+      "import os",
+      "from pathlib import Path",
+      "import zlib"
+    ],
+    "public_api": [
+      "strict_json",
+      "verified_source",
+      "relocate",
+      "restore",
+      "guided_pose",
+      "guidance_check",
+      "BudgetExceeded",
+      "Journal"
+    ]
+  },
+  "frozen_tests": {
+    "path": "tests/test_mechanical_r2_pv_fork_071.py",
+    "bytes": 16412,
+    "sha256": "14f3c52af16c2655f43f1868dfb244211f9eb05577a1e74fb073a40bb173610a",
+    "unchanged": true,
+    "count": 19
+  },
+  "source_binding": {
+    "baseline_canonical_sha256": "6a734ad39a4118c799b2bcf0a7c9aa6ab534c2aeada9fcefffef0e00c77a836c",
+    "owner_signatures": 6,
+    "changed_subrecords": 19,
+    "lid_roster": {
+      "union": 19,
+      "cuts": 40
+    },
+    "restoration": "savedexactoldvalues; checkknownbaselineandregenerateapprovedcandidate/receipt"
+  },
+  "journal": {
+    "science_limit_max": 8388608,
+    "terminal_reserved": 131072,
+    "terminal_manifest_target": 8192,
+    "row_expanded_max": 65536,
+    "gzip_max": 4194304,
+    "case_expanded_max": 33554432,
+    "aggregate_unique_expanded_max": 100663296,
+    "case_shards_max": 8,
+    "total_shards_max": 48,
+    "accounting": "uniquecompressedblob+currentliveindex+pendingatomicindex<=unreservedsciencebeforeappend; indexwrittenoneachsuccessfulappend; finalmanifestinsidefixedreserve",
+    "readback": "retainedindexexactbytes; boundedgzipdecodeandCRC,declaredlengths/compressed+expandedSHA; preserveoriginalsonfailure",
+    "dedup": "contentaddressedgzipmtime0; uniquepersourcecase/aggregateexpansion; separatelyreportedlogicalrefbytes"
+  },
+  "verification": {
+    "AST_parsed": true,
+    "production_module_imported": false,
+    "tests_executed": false,
+    "native_imports": false,
+    "network_or_jobs": false,
+    "local_resource_admission": "DENIED; inherited default sharedstate, no override",
+    "reservation": null,
+    "run_handle": null,
+    "cleanup": "no workers/processes/dependencies/scratch created"
+  },
+  "limitations": [
+    "No observed softwareGREEN; independentreviewandguardedhostedtestsrequired",
+    "No native material/primitive/planar or continuoussweep proof",
+    "Native071collector/dispatchsourceclosure/runtimefreeze remainunimplemented",
+    "Purearithmeticonly,wholehardware/vehicle/continuousqualificationflagsfalse",
+    "Supplierminimumnutstillfails2.4engagementgate; nohardwareselectedorreplaced"
+  ],
+  "next": "Independent source review; root publishes candidate through guarded existing hostedsoftwareCI and observes same returnedrun. Preserve actualfailureevidence beforeanyfix; neverclaimnativefitfrompureGREEN."
+}

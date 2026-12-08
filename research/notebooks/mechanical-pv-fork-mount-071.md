@@ -47,3 +47,12 @@ Vertical guided trajectories do not bound real tilt or handling. Actual finished
 ## Next steps
 
 Freeze minimal meaningful software contracts, record actual hosted RED before implementation, then independently review software GREEN and native continuous-envelope/retention coverage. Only then prepare a new source-bound route and single guarded hosted native request. Preserve failed evidence and compact durable checkpoints. Work packages 4-6 and the original manufacturing, production-review, loaded-platform and final publication gates remain open.
+
+
+## Pure software checkpoint
+
+The initial hosted check [47954521431](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47954521431), job 147100947256, tested merge 4c5cb440e3b5c814de2c6c019441348eff14c412. Its tree matches source 2463ea19c08f347c3fb24388b6e240f35e72f291. Seven dispatcher controls passed. The combined 132 tests had 111 prior passes, two existing native-fixture skips and 19 new failures at the explicit absent-module assertion, with zero errors. This is the expected test-first precondition baseline, not 19 observed fit failures.
+
+The [original 14,489-byte provider archive](../evidence/mechanical-pv-fork-mount-071/preregistration/software-red-provider.zip) and [verification receipt](../evidence/mechanical-pv-fork-mount-071/preregistration/software-red.json) preserve exact evidence. Actual software Python 3.12.3 on Linux X64 is separate from the future native target. Both phases passed fresh shared resource admission. Guarded hydration succeeded; validation exited 1 without a resource stop. Later research checks and the site build were unreached. Cleanup was not independently inventoried.
+
+The new pure standard-library helper authenticates the two existing descriptor serializations, changes only the approved 19 subrecords, restores exact saved source values and checks signed analytic guidance plus bounded JSON evidence journaling. It imports no CAD and provides no native collector or CLI. The [independent source review](../evidence/mechanical-pv-fork-mount-071/preregistration/pure-review.md) passes hosted software validation only. The frozen 19 tests are unchanged. Software GREEN, continuous native geometry, native BREP retention, full fit and every hardware gate remain unverified at this checkpoint.
