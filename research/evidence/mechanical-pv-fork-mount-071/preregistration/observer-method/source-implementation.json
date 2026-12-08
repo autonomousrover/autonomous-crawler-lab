@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "saved_at": "2026-12-08T08:15:00.958016+00:00",
+  "state": "SOURCE_ASSEMBLED_ORDINARY_HOSTED_VERIFICATION_PENDING",
+  "native_helper": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "bytes": 221003,
+    "sha256": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752"
+  },
+  "original_prefix": {
+    "bytes": 42423,
+    "sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "byte_identical": true
+  },
+  "forecast": {
+    "bytes": 46281,
+    "sha256": "eaf2d095d415405f41ec6b847d5b2e259cb21fe64f0b039b3b61d1f352c958a6",
+    "auth_rebind_receipt": ".tools/pv071-observer-forecast-pin-v4-revision.json"
+  },
+  "native_fragment": {
+    "bytes": 132295,
+    "sha256": "220bbab83158b471574783b562cd92a032d3ccdac7fed682391d232d116fa155",
+    "review": ".tools/pv071-observer-native-v2-review.json"
+  },
+  "ci_pin_revision": 6,
+  "ci_source_auth_only": [
+    {
+      "path": "tools/pv071_native_ci.py",
+      "bytes": 41032,
+      "before_sha256": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
+      "after_sha256": "34d0b2ae37b053f2627b9b24945051b88e51e6d79b5f7bdea81a6b961c9492d1",
+      "exact_literal_replacements": 1,
+      "reverse_exact_bytes": true
+    },
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+      "bytes": 21958,
+      "before_sha256": "3abcdc92ba528e4fe48d0fbf2280ad13f287ae9c6f0b0ffe9f4e848ff879e898",
+      "after_sha256": "22f7574b0ca92d6957c5ce6eda5ef9ff7dfaafdd3feea76a7744efe7b89b82b2",
+      "exact_literal_replacements": 1,
+      "reverse_exact_bytes": true
+    }
+  ],
+  "no_original_definition_shadowed": true,
+  "AST_only": true,
+  "tests_executed": false,
+  "native_imports": false,
+  "native_template_gate": "HOLD; unchanged conservative refusal and actualcapturecaps",
+  "observer_native_qualified": false,
+  "target_qualified": false,
+  "method_tests_unchanged": "existing10 +new17/V4sourcebyteidentical",
+  "policies_unchanged": true
+}

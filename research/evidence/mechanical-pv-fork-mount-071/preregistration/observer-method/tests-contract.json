@@ -31,9 +31,9 @@
       "sha256": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d"
     },
     {
-      "bytes": 42423,
+      "bytes": 221003,
       "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
-      "sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8"
+      "sha256": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752"
     }
   ],
   "authored_utc": "2026-12-08T07:43:53.994309+00:00",
@@ -69,6 +69,18 @@
       "path": ".tools/pv071-boolean-binding-source/BOPAlgo.pyi",
       "sha256": "c769d0e5b20a8b27528697e372b8ebd176ff19ca53f1dfdad283abdf6b749c47"
     }
+  },
+  "current_draft_implementation": {
+    "full_target_qualified": false,
+    "native_qualification": "HOLD completeboundarytemplate; required27methodnativeprofile notyetimplemented/executed",
+    "ordinary_verification": "pending exactnextsource",
+    "source": {
+      "bytes": 221003,
+      "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+      "sha256": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752"
+    },
+    "source_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/source-implementation-review.json",
+    "target_observer_implemented": false
   },
   "current_source_review": {
     "bytes": 698,
@@ -204,7 +216,13 @@
     ],
     "ObserverSubject": []
   },
-  "next_exact_operation": "Finalsource/manifest review, publish explicitprereg/testrevision to existingdraftPR40, observe distinctguardedmissingAPIbaseline forcurrenttest/scope; retain originalRED andallHOLDs. Onlythen integrate independentlyreviewedobserverimplementation and prepare guardednativeprofile; no targetcredit.",
+  "next_exact_operation": "Publishrevieweddraftimplementation/authpins/evidence andobserveguardedordinarysoftwareCI; do notinfernativebehaviorfromskips. Resolvecompleteboundarytemplatewithsourceprooforadmittedmetadata characterization beforedistinctimmutable27methodrequirednativequalification; originaltargetgatespending.",
+  "original_qualified_native_prefix": {
+    "bytes": 42423,
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "recovery": "source-holds-v1.zip memberqualified-native-prefix.py",
+    "sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8"
+  },
   "ownership": [
     "tests/test_mechanical_r2_pv_fork_observer_071.py",
     "configs/mechanical-r2/pv071-observer-qualification-scope.json",
@@ -320,11 +338,26 @@
       "sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
     }
   ],
-  "status": "V4_SOURCE_FEASIBILITY_REVISION_PEER_REVIEWED; FINAL_PUBLICATION_PACKET_AND_NEW_HOSTED_RED_PENDING",
+  "status": "V4_TEST_FIRST_RED_VERIFIED; DRAFT_SOURCE_INTEGRATED_ORDINARY_PENDING_NATIVE_HOLD",
   "test_count": {
     "gated_native": 11,
     "pure": 6,
     "total": 17
+  },
+  "v4_actual_test_first_baseline": {
+    "audits_build_reached": false,
+    "counts": {
+      "errors": 0,
+      "new_missing_api_fail": 17,
+      "prior_pass": 160,
+      "prior_skip": 8,
+      "wrapper_pass": 7
+    },
+    "job": 147297844911,
+    "receipt": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/v4-red.json",
+    "run": 48013800776,
+    "sha256": "6472e3ca828e3d7ba473265829ef950060f84ff36c2e8aa28262ec65c5a03634",
+    "source": "e0b80537ce0b5aa5c01888e0c36679d604ec7c16"
   },
   "v4_feasibility_revision": {
     "fixture_revision": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/fixture-v4-revision.json",

@@ -1,0 +1,335 @@
+{
+  "saved_at": "2026-12-08T07:52:39.369242+00:00",
+  "run_id": 48013800776,
+  "job_id": 147297844911,
+  "provider_observation": {
+    "status": "completed",
+    "conclusion": "failure",
+    "attempt": 1,
+    "source": "ActualActionsrun/jobmetadata;no duplicateddispatch"
+  },
+  "source": "e0b80537ce0b5aa5c01888e0c36679d604ec7c16",
+  "tested_merge": "cadf14087fd2c8f1e26c042bbda03ba7a8bfc1da",
+  "tree": "dcc2404803231fb8d5fae7ec32a4adfde1a97b2e",
+  "tested_merge_parents": [
+    "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+    "e0b80537ce0b5aa5c01888e0c36679d604ec7c16"
+  ],
+  "artifact": {
+    "id": 16146497567,
+    "bytes": 16618,
+    "sha256": "a629583306f846e229f2113758318cdc9fb9df7c7b194880cc27183f6b54f5e9",
+    "original": ".tools/pv071-observer-v4-red-terminal/artifact.zip"
+  },
+  "original_members": {
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "163a9f54d69df22d272e3429f16f9c58fd1a3f0ed17e162c03d56a35ec66ce69"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "e9c5f5eb5d56c270f58089ec5ca795c93905c5d9a64200fb09fecce2d49a39b7"
+    },
+    "hydrate-output.log": {
+      "bytes": 11152,
+      "sha256": "3e159de4a0cafd5f9595d8ba75153d9f437522c0cfe60bdb0a7bb216d8ef304f"
+    },
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "9d6230d1c793b1348f5ccecf3791b3346cada554e91d30bfb82e5eab29ec4dd2"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "81adf66016e40e8e0f3dfe95cd2d0dcbd7316bc04ce66cceeb940ac86e455c0d"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "a80164b5c27dc28f01ed1c02da6d92d966bb5d3fa746926ba7b1b07f47a5aeb6"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "a80164b5c27dc28f01ed1c02da6d92d966bb5d3fa746926ba7b1b07f47a5aeb6"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "81d72c9b240ed7d136dd6a0c2a80cf24a17f1d3f93dfad73958cb5f265f8d4f2"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "3841b92e0541e5030c542f6f20b34c56635a99983fd58768ca535c41512b7449"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1532,
+      "sha256": "25f12bcf461b36604e98d6e8b3882f41f3b4e43019e0a16666613edeadc086a7"
+    },
+    "validate-output.log": {
+      "bytes": 57169,
+      "sha256": "e9e9aaf1f1c516a141745074fb2c2d681c8ebe7bac643988d9cf6a38b742413e"
+    },
+    "validate-terminal.json": {
+      "bytes": 1933,
+      "sha256": "750c645be641e84b567f4d30b0c5e1672eacb41bfd6178ba2c84cd525249bf6e"
+    }
+  },
+  "phases": {
+    "hydrate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 94443618304,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 94443618304,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 94443618304,
+          "errors": [],
+          "memory_available_bytes": 15526109184,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464273408,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48013800776-1-hydrate/checkpoint.json",
+        "checkpoint_sha256": "e9c5f5eb5d56c270f58089ec5ca795c93905c5d9a64200fb09fecce2d49a39b7",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "hydrate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "cadf14087fd2c8f1e26c042bbda03ba7a8bfc1da"
+        ],
+        "exit_code": 0,
+        "finished_at": 1796716173.7319093,
+        "group_rss_bytes": 488964096,
+        "heartbeat_at": 1796716173.1257632,
+        "job_id": "research-48013800776-1-hydrate",
+        "launcher_exit": 0,
+        "log_sha256": "3e159de4a0cafd5f9595d8ba75153d9f437522c0cfe60bdb0a7bb216d8ef304f",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2275,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48013800776-1-hydrate/scratch-gsy_m9n6",
+        "started_at": 1796716110.051701,
+        "status": "succeeded",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 81864511488,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 81864511488,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 81864511488,
+          "errors": [],
+          "memory_available_bytes": 15073349632,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464273408
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    },
+    "validate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 81737486336,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 81737486336,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 81737486336,
+          "errors": [],
+          "memory_available_bytes": 15074910208,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464273408,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48013800776-1-validate/checkpoint.json",
+        "checkpoint_sha256": "25f12bcf461b36604e98d6e8b3882f41f3b4e43019e0a16666613edeadc086a7",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "validate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "cadf14087fd2c8f1e26c042bbda03ba7a8bfc1da"
+        ],
+        "exit_code": 1,
+        "finished_at": 1796716198.9591835,
+        "group_rss_bytes": 150507520,
+        "heartbeat_at": 1796716198.6179185,
+        "job_id": "research-48013800776-1-validate",
+        "launcher_exit": 2,
+        "log_sha256": "e9e9aaf1f1c516a141745074fb2c2d681c8ebe7bac643988d9cf6a38b742413e",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2405,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48013800776-1-validate/scratch-_y5tuzjl",
+        "started_at": 1796716173.8480332,
+        "status": "failed",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 81737420800,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 81737420800,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 81737420800,
+          "errors": [],
+          "memory_available_bytes": 15183286272,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464273408
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    }
+  },
+  "runtime": {
+    "python_executable": "/usr/bin/python3",
+    "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "runner_os": "Linux",
+    "runner_arch": "X64"
+  },
+  "source_request": {
+    "docs_ref": "refs/heads/main",
+    "docs_sha": "9dad7e7b019543994313461eb296a08590bf6bbe",
+    "docs_url": "https://github.com/pwdel/autonomous-crawler-docs",
+    "lab_sha": "cadf14087fd2c8f1e26c042bbda03ba7a8bfc1da"
+  },
+  "counts": {
+    "total": 185,
+    "prior_pass": 160,
+    "prior_skip": 8,
+    "new_missing_api_fail": 17,
+    "errors": 0,
+    "wrapper_pass": 7
+  },
+  "failure": "All17newtestsfailat explicit missingload_comparison_observer API beforeOCPskip; notobserver/nativebehavior",
+  "observer_failure_ids": [
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_direction_and_automatic_readback_lineage_bind_real_proofs",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_postperform_retention_failure_preserves_begin_and_no_eligible_result",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_three_real_operations_commit_before_readback_children_and_one_summary",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_complete_forecast_equality_admits_and_one_byte_short_refuses",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_full_fifteen_blob_packing_is_forecast_for_one_and_three_nodes",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_invalid_mode_and_control_target_plan_fail_before_native_import",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_nonzero_real_headroom_is_not_the_small_begin_completion_hold",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_rotation_expansion_slots_and_component_caps_are_counted",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_running_operation_and_missing_source_query_refuse"
+  ],
+  "downstream_audit_build_reached": false,
+  "frozen_observer_inputs": {
+    "tests/test_mechanical_r2_pv_fork_observer_071.py": {
+      "bytes": 47785,
+      "sha256": "5c177ba824f83c2412260f62fc200303b4f7801a55c36a1a1f81bf51047e3790"
+    },
+    "configs/mechanical-r2/pv071-observer-qualification-scope.json": {
+      "bytes": 65330,
+      "sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
+    }
+  },
+  "unchanged_native_v5_inputs": {
+    "experiments/mechanical_r2_cad.py": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d",
+    "experiments/mechanical_r2_boolean.py": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b",
+    "configs/mechanical-r2/cad-requirements-lock.txt": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "tests/test_mechanical_r2_pv_fork_native_071.py": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94",
+    "tools/dispatch-mechanical-r2/install_native_python.py": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+    "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
+    "configs/mechanical-r2/pv071-native-ci-closure.json": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+  },
+  "observer_qualified": false,
+  "target_qualified": false,
+  "cleanup_independently_inventoried": false
+}

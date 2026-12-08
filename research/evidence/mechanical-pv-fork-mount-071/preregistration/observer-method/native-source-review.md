@@ -1,0 +1,9 @@
+# Corrected PV071 native observer source review
+
+**Spec PASS. Quality PASS for ordinary draft integration only**, once the integration plan explicitly binds the pure forecast to the adopted scope. Functional native qualification stays on HOLD.
+
+The exact ProofBinding field list now avoids legacy extra tags in both generated records and sizing. Owner Shape access, primary retention and readback are distinct. Accessible primary evidence reaches result/Boolean/RESULT despite a later readback failure, and partially retained raw refs remain linked. Actual store validity and current-state guards run before native imports and before registration. The consuming profile checks actual first-push source/admission reports, live shared checkpoint, private venv, runtime RECORD ownership, fixed and active import origins, and checked preloads. The guarded outer supervisor remains the provenance authority for the numeric provider job.
+
+Actual exact world intervals now derive from retained Cartesian vertices, six side planes and exact edge endpoint/support joins before the containment decision. Readback flags are recomputed from original/readback stream bytes and retained full state and boundary facts; null in a precommit envelope cannot become an equality assertion. SOLID occurrence counts must equal the native unique count, actual positive component masses must conserve aggregate signed mass within the bounded binary64 check, and disjoint component enclosures remain mandatory. The partial DAG accounts for the already-planned capture slots and 56–60 logical entries under 64 without borrowing dedup credit.
+
+The complete boundary-template/source-domain gate remains independently unresolved. Runtime aliases and actual capture sizes still require the guarded profile and all 27 methods. No subject imports, tests, native work, network or jobs ran.
