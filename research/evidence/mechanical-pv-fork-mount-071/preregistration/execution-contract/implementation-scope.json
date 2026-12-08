@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "First pinned native method execution preserved as failed; corrected polygon helper and versioned authenticity pins reviewed, new verification pending",
-  "base_source": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
-  "base_tree": "27574af96523563f1788158223698f1a20594e45",
+  "state": "Exact-version namespace compatibility correction reviewed; new ordinary and native qualification pending",
+  "base_source": "e0b3a8f97ef468939e48ff5140cb4613abfbf664",
+  "base_tree": "3ec1c8c927b8a1a32a213aa07a8047da7f258641",
   "source_sha256": {
-    "tools/pv071_native_ci.py": "ff7ffdc9112acf1a3cca0df7ca7dfb35fe81b16bec01948a34ee80e0eb32372b",
+    "tools/pv071_native_ci.py": "761e669ad5ff055689b00ca6e5344c3dece1cc33546d1b0a6a9a968992b7b599",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
-    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
-    "tests/test_mechanical_r2_pv_fork_ci_071.py": "51d5cfa2d92ba57716d2898cc8347fa886eab390a43b6492cb064d944cc28fe8"
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "b14b4a8a5fa356e48818304e5142bf2b7eab4a9177e15c3a0e0d2d1f5646e466",
+    "tests/test_mechanical_r2_pv_fork_ci_071.py": "3853b81328151da1d7b8832ed1a39e5a24ae38a9386312340fb8046bb7ca70a3",
+    "tests/test_mechanical_r2_pv_fork_native_071.py": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
   },
   "pure_original_prefix": {
     "bytes": 21121,
@@ -34,8 +35,8 @@
     "Native observer/retained C00-C09 collector source freeze and new one-shot research run",
     "Original fit/manufacturing/production-review/loaded-platform/finalpublication gates"
   ],
-  "assembled_at": "2026-12-08T03:47:59.059403+00:00",
-  "revision": 4,
+  "assembled_at": "2026-12-08T04:08:47.811568+00:00",
+  "revision": 5,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -77,10 +78,37 @@
     "receipt": "native-qualification-first-failure.json",
     "controller": "EXECUTED; permanent observe-only"
   },
-  "corrective_revision": {
+  "prior_polygon_revision": {
     "helper": "Seed, real edges and exact four-corner closed-wire validation; same geometry",
     "authenticity": "One helper digest literal changed in runner and CI fixture; all assertions/control flow unchanged; old source retained at A7423207",
     "native_ten_tests_sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
     "review": "SPEC/QUALITY PASS for source, not dynamic qualification"
+  },
+  "polygon_ordinary_green": {
+    "run": 47981748697,
+    "source": "e0b3a8f97ef468939e48ff5140cb4613abfbf664",
+    "pass": 160,
+    "skip": 8,
+    "new_pass": 26,
+    "receipt": "polygon-software-green.json"
+  },
+  "second_native_qualification": {
+    "run": 47982505624,
+    "producer_A": "e0b3a8f97ef468939e48ff5140cb4613abfbf664",
+    "execution_B": "ebca50ef21d016e6fee451c3e6c899c514470cbc",
+    "success": 7,
+    "errored_methods": 3,
+    "error_records": 10,
+    "skips": 0,
+    "receipt": "native-qualification-v2-failure.json",
+    "reuse": "FORBIDDEN permanentlyobserve-only"
+  },
+  "compatibility_revision": {
+    "helper": "One namespace call Vertex_s\u2192Vertex",
+    "independent_probe": "One identical API spelling correction, exact reversebytes restores original9525. All methods/assertions/cases/controlflow/numericlimits unchanged.",
+    "class_static_call": "BRep_Tool.Pnt_s retained per exactversion declarations",
+    "ci_pins": "Exactlytwo expected source digest literals changed inrunner andeight-testfixture; no other bytes changed",
+    "contract": "native-pin-revision-v3.json",
+    "review": "SPEC/QUALITYPASS for ordinaryverification only"
   }
 }

@@ -60741,12 +60741,12 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-08T00:25:03.915929+00:00",
-      "updated_at": "2026-12-08T03:47:59.059403+00:00",
+      "updated_at": "2026-12-08T04:08:47.811568+00:00",
       "question": "Can relocated paired PV fork/lid mounts remove the rigid fastener clash while preserving upper material and both specified continuous bolt service paths?",
-      "outcome": "Ordinary software validation 47978088062 passed all 26 new infrastructure checks and the full audit/build. First pinned native method run 47979026169 started all ten methods with zero skips: seven succeeded; three errored at the polygon seed/edge status guard. Full evidence is preserved. The corrected four-corner wire validation and digest-only CI revision passed source review; fresh verification remains pending. C00-C09 and vehicle fit are unqualified.",
-      "next_steps": "Verify corrected source in guarded ordinary CI, then freeze a new immutable producer A and create a new one-time native qualification B. Require ten method passes with zero skips. Never reuse the executed first branch. Native observer/collector, C00-C09 and original product gates remain later.",
+      "outcome": "Corrected polygon source passed full ordinary validation47981748697. Native qualification47982505624 again ran all ten methods without skips: seven succeeded and three errored, now at an unsupported TopoDS.Vertex_s namespace call. Full raw evidence is preserved. Exact-version stubs support TopoDS.Vertex and retain classstatic BRep_Tool.Pnt_s. Minimal helper/independent-probe API spelling corrections and two authenticity pin updates passed source review; new verification is pending. Geometry, assertions and limits are unchanged.",
+      "next_steps": "Validate compatibility revision in guarded ordinary CI, then create a new immutable v3 A/B qualification profile after fullGREEN. Require all ten native methods successful with zero skips. Both earlier execution branches remain permanently observe-only; C00-C09 observer/collector and original product gates remain open.",
       "notebook": "research/notebooks/mechanical-pv-fork-mount-071.md",
-      "metadata_notes": "Work package 4 remains open. Existing PCB models, one 3500 mAh standard 2S battery, all prior failed evidence and the minimum-nut engagement rejection remain preserved. Software/CI results are separate from fit, manufacturing and vehicle acceptance. The native ten tests are unchanged; the eight CI tests changed only their expected helper digest.",
+      "metadata_notes": "The ten native methods/cases/geometric assertions remain intact. Its independent driver readback has one versioned namespace spelling correction; exact reversebytes restores9525. The eight CI tests change only the two expected source digests. No numerical limit, material threshold, geometry, source-data requirement or resource policy is relaxed.",
       "software": [
         {
           "name": "Python (native method CI)",
@@ -60809,6 +60809,11 @@
           "repository": "https://github.com/pwdel/autonomous-crawler-lab",
           "commit": "7423207b54bb51eac70fa5d8dbd13cc942e7d8d4",
           "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py"
+        },
+        {
+          "repository": "https://github.com/pwdel/autonomous-crawler-lab",
+          "commit": "e0b3a8f97ef468939e48ff5140cb4613abfbf664",
+          "path": "tests/test_mechanical_r2_pv_fork_native_071.py"
         }
       ],
       "artifacts": [
@@ -61049,12 +61054,12 @@
         },
         {
           "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
-          "sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+          "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94",
           "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
         },
         {
           "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
-          "sha256": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
+          "sha256": "b14b4a8a5fa356e48818304e5142bf2b7eab4a9177e15c3a0e0d2d1f5646e466",
           "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
         },
         {
@@ -61179,7 +61184,7 @@
         },
         {
           "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
-          "sha256": "51d5cfa2d92ba57716d2898cc8347fa886eab390a43b6492cb064d944cc28fe8",
+          "sha256": "3853b81328151da1d7b8832ed1a39e5a24ae38a9386312340fb8046bb7ca70a3",
           "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
         },
         {
@@ -61224,7 +61229,7 @@
         },
         {
           "path": "tools/pv071_native_ci.py",
-          "sha256": "ff7ffdc9112acf1a3cca0df7ca7dfb35fe81b16bec01948a34ee80e0eb32372b",
+          "sha256": "761e669ad5ff055689b00ca6e5344c3dece1cc33546d1b0a6a9a968992b7b599",
           "description": "Guarded native-CI runner source, branch-only template or independent source review. No actual native qualification or C00-C09 fit credit."
         },
         {
@@ -61294,7 +61299,7 @@
         },
         {
           "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/implementation-scope.json",
-          "sha256": "ad39bedbca172e65d918376bfddd39a0513387b11bcabf4708c30f61c05d111e",
+          "sha256": "958351936f67febc0920161447cfc205dd38a5566806abf2524aa6a62cbc76d7",
           "description": "Reviewed execution infrastructure source/coverage/retention implementation; no hostedGREEN/native/fit credit yet."
         },
         {
@@ -61426,6 +61431,106 @@
           "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-first-failure.json",
           "sha256": "a5c69a82923843293f67ef4fd976e54806f9ad6ad8ed792178af03ed74a789a5",
           "description": "Verified ordinary software success, preserved actual pinned native-method failure, exact launch/source provenance, or reviewed polygon/authenticity correction. No C00-C09/fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-diagnosis.md",
+          "sha256": "f7a4849b37c8604b51118df83c892269c1d0b16deb5c45648871d6f433b33fc7",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-diagnosis.json",
+          "sha256": "241866fe510069bd0c1c76d542e3767150ebbc3ca3809f56d9beebc13c6968cc",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-fix.md",
+          "sha256": "0897abc47d12cb6df6ced2e69affd8eaf130e8493c95753bfe1992a9e85868df",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-fix.json",
+          "sha256": "4f220e4119a13b047f4354d4e162385f69cec822db2cb1788a3679f26bffc228",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-fix-review.md",
+          "sha256": "4d720e35d039ee99773f8e626161b02777e19e61d3cd4d2ea6a7bb7dbcaa090d",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-fix-review.json",
+          "sha256": "06a806eb4596b21f1f1eef0f7a5bb4001a9dbd2bf1a631a2e6b14c356b2c2ef2",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-probe-revision.json",
+          "sha256": "5c77c900d941d2b0219811c8c4fb30274c9088a4fcf8ef494a47f32575d48336",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-pin-revision-v3.json",
+          "sha256": "25e909cdc8ccbdc53ac930d5a9f14f6a6ca4f0bdafdb2a783c7eb625cae75d81",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-launch-profile.json",
+          "sha256": "1b0cd5b13f9372cf8fdc02468e324dc088094a39ff5033e4b12637367b739c75",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-launch-review.md",
+          "sha256": "dd76a80e061893c6ba0c9e1f1285d373f131c7304f6407afb5e464afc45098ae",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-launch-review.json",
+          "sha256": "e1a84e354238f90fafd4d3bada13fec81bd99567b59798815216b9ecf1b5b851",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-launch-intent.json",
+          "sha256": "89f2181a2139f000efc2d753d2706b9435b8b501e020bd8eba1a361a860c2399",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-observed.json",
+          "sha256": "b5418ca267ec485e83d12c23f676ba39f1649a13698760e9572bd1fea79744da",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-v2-published.json",
+          "sha256": "72fc903708dd8957c3800c7efe7e7cff184ac899c87fe7e3697f3d81b8f597be",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/polygon-software-green-provider.zip",
+          "sha256": "edb98e6ec362207074148f116a125f188b9bc7c5bd8055af6dda75f3d06e3514",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/polygon-software-green.json",
+          "sha256": "4d32be3f19f698a515c695a5efb31203c0827b2e8733a5c36f1742b0a44d9590",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v2-failure-provider.zip",
+          "sha256": "0439d7ccb3a42835a6eadec6507daa400394c96a000978146af1f56c35b96576",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-qualification-v2-failure.json",
+          "sha256": "e515026445d5ed0eba79e2e9a866792f122ccfd9616876405efd9c4f16ae71c4",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-binding-source.zip",
+          "sha256": "4e03393f1e0c41bec51d674c25537ecb946e412fd5a1e05438193f62517a4470",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-cast-binding-source.json",
+          "sha256": "036ea463fb4695c3ffbbc29bcca30dd00126f4ea3e44c0e2867e35ad1cb6f54a",
+          "description": "Verified corrected-source software success, second actual native failure and exact declaration/launch evidence, or reviewed namespace compatibility correction. No target-fit credit."
         }
       ],
       "links": [
@@ -61464,6 +61569,14 @@
         {
           "label": "First actual pinned native qualification; failed and preserved",
           "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47979026169"
+        },
+        {
+          "label": "Corrected polygon source full ordinary validation",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47981748697"
+        },
+        {
+          "label": "Second actual native qualifier; namespace failure preserved",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47982505624"
         }
       ],
       "visuals": []

@@ -1,0 +1,156 @@
+{
+  "authored_utc": "2026-12-08T04:06:05.214734+00:00",
+  "binding_audit": [
+    {
+      "absent_name": "Vertex_s",
+      "api": "TopoDS.Vertex(shape)",
+      "evidence": "TopoDS-namespace.pyi:55",
+      "returns": "TopoDS_Vertex",
+      "supported": true
+    },
+    {
+      "api": "BRep_Tool.Pnt_s(vertex)",
+      "evidence": "BRep.pyi:4294,4465",
+      "kind": "class staticmethod; keep _s",
+      "supported": true
+    },
+    {
+      "api": "TopoDS_Shape.IsNull/IsSame/ShapeType/Closed",
+      "evidence": "TopoDS.pyi:393,403,503,305",
+      "inheritance": "TopoDS_Vertex:3851, TopoDS_Edge:799, TopoDS_Wire:4106 inherit TopoDS_Shape",
+      "supported": true
+    },
+    {
+      "api": "TopoDS_Iterator(S,cumOri=True,cumLoc=True); More/Next/Value",
+      "evidence": "TopoDS.pyi:1445,1426,1431,1436",
+      "supported": true
+    },
+    {
+      "api": "BRepBuilderAPI_MakePolygon Add/Added/Close/Edge/FirstVertex/IsDone/LastVertex/Wire",
+      "evidence": "BRepBuilderAPI.pyi:1122,1128,1130,1145,1150,1155,1167,1172,1187",
+      "supported": true
+    },
+    {
+      "api": "BRepCheck_Analyzer.IsValid, serializer, gp_Pnt.Coord",
+      "boundary": "Wire-specific composition has not passed. New TopoDS/BRep stubs do not define gp projection methods.",
+      "evidence": "Existing frozen bindings and retained successful native controls; Coord used in snapshot paths"
+    },
+    {
+      "api": "native test driver vertex cast/projection",
+      "boundary": "Probe remained unreached. .Z() is not verified by these three newly acquired stubs; no new gp API is introduced.",
+      "evidence": "tests/test_mechanical_r2_pv_fork_native_071.py:426 historical 9525ef7b source",
+      "required": "Root-owned versioned one-call Vertex_s to Vertex correction; retain Pnt_s and .Z()"
+    }
+  ],
+  "evidence": [
+    {
+      "bytes": 23551,
+      "path": ".tools/pv071-native-qualification-v2-terminal/artifact.zip",
+      "sha256": "0439d7ccb3a42835a6eadec6507daa400394c96a000978146af1f56c35b96576"
+    },
+    {
+      "bytes": 18876,
+      "path": ".tools/pv071-native-qualification-v2-terminal/reports/tests.json",
+      "sha256": "b2740e363d0c078cc09483b5cbe5bbef7827b2e8d0ca5d054638de77d4894e0f"
+    },
+    {
+      "bytes": 2738,
+      "path": ".tools/pv071-native-qualification-v2-terminal/reports/runtime.json",
+      "sha256": "a73edbf0b1bec429994e9fa7208d8ee77898a8fdd32379bb698a23fd160ae4fd"
+    },
+    {
+      "bytes": 2246,
+      "path": ".tools/pv071-native-qualification-v2-terminal/reports/source-verification.json",
+      "sha256": "bd69157c6c09c3f4ab805d90ed6da212fe48f2d316b8542f8993ed7371123449"
+    },
+    {
+      "bytes": 331,
+      "path": ".tools/pv071-native-qualification-v2-terminal/reports/native-child-terminal.json",
+      "sha256": "0f855a9100d2bd50d23578b2f2592e7562bd36f215bd166cbb645cf6208a0e9a"
+    },
+    {
+      "bytes": 21802,
+      "path": ".tools/pv071-native-qualification-v2-terminal/logs/native-tests.log",
+      "sha256": "095c35bd6e76f135e2ba0cca4a57e905aed2d20970f945b266f2af484e5f2709"
+    }
+  ],
+  "failed_execution": {
+    "artifact_id": 16132577592,
+    "errored_methods": 3,
+    "execution": "ebca50ef21d016e6fee451c3e6c899c514470cbc",
+    "failures": 0,
+    "job_id": 147194931430,
+    "methods_started": 10,
+    "permanently_observe_only": true,
+    "producer": "e0b3a8f97ef468939e48ff5140cb4613abfbf664",
+    "run_id": 47982505624,
+    "skips": 0,
+    "source_helper_sha256": "adef5cbd721d5fd0f18941a3c1f16c3547f1bfb8b45c37883ca1ad7f926cd4a1",
+    "subcase_errors": 10,
+    "success_methods": 7,
+    "suite_seconds": 4.3996459560000005,
+    "timed_out": false
+  },
+  "historical_preservation": {
+    "first_run": 47979026169,
+    "first_run_and_second_run": "permanently observe-only; never retry/reuse",
+    "native10_historical_sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+    "prior_polygon_diagnosis_and_fix": "unchanged"
+  },
+  "next_step": "Independent source review of one-call helper correction; root owns versioned test-probe correction and both authenticity pins. Then ordinary guarded hosted GREEN and a new immutable A/B native qualification profile. No C00-C09/fit/retention credit.",
+  "ownership": [
+    ".tools/pv071-native-cast-diagnosis.md",
+    ".tools/pv071-native-cast-diagnosis.json"
+  ],
+  "resources": {
+    "backend": "source-only stdlib reads/AST/hash",
+    "local_default_admission": "DENIED",
+    "native_imports": 0,
+    "network_bytes": 0,
+    "new_execution_handle": null,
+    "new_jobs": 0,
+    "tests_run_locally": 0
+  },
+  "root_cause": {
+    "exception": "AttributeError: module 'OCP.OCP.TopoDS.TopoDS' has no attribute 'Vertex_s'",
+    "location": "experiments/mechanical_r2_pv_fork_mount_native_071.py:444",
+    "not_established": "No missing-corner, geometry, tolerance or mechanical-fit finding follows from this exception.",
+    "reason": "TopoDS is the binding namespace submodule; its exact-version stub exports Vertex, not Vertex_s. The argument cast fails before BRep_Tool.Pnt_s is called."
+  },
+  "schema_version": 1,
+  "status": "SOURCE_SUPPORTED_DIAGNOSIS; CORRECTED_RUNTIME_UNEXECUTED",
+  "stub_provenance": {
+    "binary_downloaded_or_imported": false,
+    "dynamic_api_qualification": false,
+    "receipts": [
+      {
+        "bytes": 2143,
+        "path": ".tools/pv071-native-cast-binding-source/TopoDS-namespace.pyi",
+        "sha256": "b893b0d32e55146c54495b32a99a6c6948f434dfbe603575866287a69c1ece83"
+      },
+      {
+        "bytes": 126588,
+        "path": ".tools/pv071-native-cast-binding-source/TopoDS.pyi",
+        "sha256": "6e827f5f603a97851b26478cff6ed1b0559d488b23a95005916a140d6bb53484"
+      },
+      {
+        "bytes": 150634,
+        "path": ".tools/pv071-native-cast-binding-source/BRep.pyi",
+        "sha256": "6fd1d8453b85381c65e28adaac903fd2a396c012f94a79510a1a62e3a98999b7"
+      },
+      {
+        "bytes": 3843,
+        "path": ".tools/pv071-native-cast-binding-source/acquisition.json",
+        "sha256": "f2e67e1cb67cc09310848985ecd6ae3816b0512356d5ea6f1101229a66a94ce9"
+      },
+      {
+        "bytes": 108615,
+        "path": ".tools/pv071-boolean-binding-source/BRepBuilderAPI.pyi",
+        "sha256": "150c1534f65df8662a4f208b96c8dea822777ba33b48c89dbfbb81e1a50513c4"
+      }
+    ],
+    "root_acquisition_new_http_body_bytes": 17064,
+    "underlying_occt_binary_commit_independently_established": false,
+    "whole_wheel_rehashed": false
+  }
+}

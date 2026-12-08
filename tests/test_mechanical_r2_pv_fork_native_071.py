@@ -423,7 +423,7 @@ class NativeConstructionTests(SubjectCase):
                     self.volume(bundle["shape"], positive=True)
                     self.volume(bundle["clip_box"], positive=True)
                     # Actual clip-box top vertices, not tolerance-padded AABBs.
-                    vertices = [self.native["BRep_Tool"].Pnt_s(self.native["TopoDS"].Vertex_s(node)).Z()
+                    vertices = [self.native["BRep_Tool"].Pnt_s(self.native["TopoDS"].Vertex(node)).Z()
                                 for node in self.walk(bundle["clip_box"]) if node.ShapeType().name == "TopAbs_VERTEX"]
                     self.assertTrue(vertices)
                     self.assertEqual(max(vertices), 250)

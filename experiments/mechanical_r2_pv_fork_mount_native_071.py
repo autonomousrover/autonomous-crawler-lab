@@ -441,7 +441,7 @@ class _Kernel:
         def point(vertex):
             if vertex.IsNull() or vertex.ShapeType().name != "TopAbs_VERTEX":
                 raise NativeFailure("YZ polygon has a missing native vertex")
-            native = self._b["BRep_Tool"].Pnt_s(self._b["TopoDS"].Vertex_s(vertex))
+            native = self._b["BRep_Tool"].Pnt_s(self._b["TopoDS"].Vertex(vertex))
             coords = tuple(float(value) for value in native.Coord())
             if not all(math.isfinite(value) for value in coords):
                 raise NativeFailure("YZ polygon has a nonfinite native corner")
