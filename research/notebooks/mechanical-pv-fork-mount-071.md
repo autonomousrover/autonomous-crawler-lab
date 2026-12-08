@@ -118,3 +118,12 @@ Both source candidates now passed independent SPEC/QUALITY review: [native-CI ru
 The CI path authenticates an immutable producerA and single-workflow executionB before two serial shared-state guarded phases. It validates actual pinned runtime identity and ten required-native unit methods with zero skips; canonical workflows remain unchanged. The pure store packs fsynced BEGIN/RESULT frames, authenticates committed receipts and fixed source coverage, charges physical overlap and per-case DAG references, and preserves incomplete evidence under the fixed terminal reserve. Storage completion grants no native or fit qualification.
 
 No implementation code or CAD was executed locally. Full ordinary hosted verification remains pending at this source checkpoint. The native observer, complete target BREP retention, C00-C09 study and all original vehicle acceptance gates remain open.
+
+
+## First infrastructure execution and narrow correction
+
+Hosted [47976119685](https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47976119685), job147173781725, tested head8b4ca8af353702f9968d9208559dbea3363613b1 through mergec9b2ac0e2bcc727ea4e0fbf4fcc4ee9cf4d2a0cd, identical tree13c0c8ba4e0e2dd37a5a8853ecda7f289e4d456f. Seven wrapper controls passed. The168combined methods had144passes/eightskips and16errored methods yielding18errorrecords, with zero assertion failures. All eight CIrunner tests and the two evidence limit/coverage methods passed; six native geometry methods were still skipped.
+
+The [original16,387-byte provider archive](../evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/first-implementation-failure-provider.zip) and [verified receipt](../evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/first-implementation-failure.json) preserve the failure. Both fresh shared admissions were ready; hydration succeeded, validation exited1 without a resource stop, and later audit/build were unreached. Cleanup was not independently inventoried.
+
+An inventory bytecount reused the terminal JSON variable name, raising TypeError before storage operations. The [independently reviewed three-line fix](../evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/terminal-counter-fix-review.md) renames that counter at unpack/cap/report only, preserving completion safeguards, originalprefix and frozen tests. Guarded revalidation is pending. No native method or target fit qualification is inferred.

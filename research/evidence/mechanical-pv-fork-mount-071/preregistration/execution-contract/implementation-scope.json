@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "Reviewed source implementation; hosted ordinary verification and actual native qualification pending",
-  "base_source": "2d46c53391393ad0ad1167845c726a8d775cbafe",
-  "base_tree": "858df7b99092c6036ed734393a6c184ab3147cfa",
+  "state": "Narrow three-line fix after preserved actual hosted storage error; guarded revalidation pending",
+  "base_source": "8b4ca8af353702f9968d9208559dbea3363613b1",
+  "base_tree": "13c0c8ba4e0e2dd37a5a8853ecda7f289e4d456f",
   "source_sha256": {
     "tools/pv071_native_ci.py": "e32257abd12abfef7df916f3365523f2e603a6f45e29aa94d0a5b11be4b6985d",
-    "experiments/mechanical_r2_pv_fork_mount_071.py": "c568de90017d5e06d5ce42636188e96f5e4cff5d5dd73de6dba32c90c1c09f72"
+    "experiments/mechanical_r2_pv_fork_mount_071.py": "ccfa3a7796bd5f77f85ea8661f41bfb4fa19a91163e399b344ed30d359924022"
   },
   "pure_original_prefix": {
     "bytes": 21121,
@@ -32,5 +32,14 @@
     "Native observer/retained C00-C09 collector source freeze and new one-shot research run",
     "Original fit/manufacturing/production-review/loaded-platform/finalpublication gates"
   ],
-  "assembled_at": "2026-12-08T03:04:40.925401+00:00"
+  "assembled_at": "2026-12-08T03:13:07.231425+00:00",
+  "revision": 2,
+  "first_implementation_failure": {
+    "run": 47976119685,
+    "receipt": "first-implementation-failure.json",
+    "cause": "terminal payload shadowed by inventory bytecount",
+    "fix": "Onlythreecountervariablenames at unpack/cap/report; completion checks unchanged",
+    "independent_source_review": "SPEC/QUALITYPASS",
+    "new_hosted_execution": "pending"
+  }
 }

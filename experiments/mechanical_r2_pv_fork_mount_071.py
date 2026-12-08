@@ -1235,8 +1235,8 @@ class EvidenceStore:
                 # generation; its unindexed backup still marks the run incomplete.
             expected.add(ref["path"])
         counts, expanded = self._bounds(index)
-        total, science, terminal, paths = self._inventory()
-        if science > self.limits["science_bytes"] - Journal.TERMINAL_RESERVE or terminal > Journal.TERMINAL_RESERVE:
+        total, science, terminal_bytes, paths = self._inventory()
+        if science > self.limits["science_bytes"] - Journal.TERMINAL_RESERVE or terminal_bytes > Journal.TERMINAL_RESERVE:
             raise ValueError("Retained evidence budget exceeded")
         extras = sorted(paths - expected)
         incomplete = bool(extras or tail["bytes"] or any(s["state"] == "ACTIVE" for s in index["shards"]))
@@ -1247,7 +1247,7 @@ class EvidenceStore:
                 "whole_hardware_qualified": False, "whole_vehicle_qualified": False,
                 "shards": deepcopy(index["shards"]), "current": deepcopy(current),
                 "detail_shards": len(index["shards"]), "per_case_shards": counts,
-                "physical_bytes": total, "science_bytes": science, "terminal_physical_bytes": terminal,
+                "physical_bytes": total, "science_bytes": science, "terminal_physical_bytes": terminal_bytes,
                 "peak_physical_bytes": max(self._peak, total),
                 "peak_science_bytes": max(self._peak_science, science),
                 "blob_count": len(index["blobs"]), "unique_compressed_bytes": sum(compressed.values()),
