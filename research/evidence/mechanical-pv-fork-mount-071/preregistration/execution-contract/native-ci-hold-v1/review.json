@@ -1,0 +1,21 @@
+{
+  "spec": "HOLD",
+  "quality": "HOLD",
+  "scope": "Frozen PV 071 native CI source",
+  "blockers": [
+    {
+      "path": "tools/pv071_native_ci.py",
+      "lines": [
+        533,
+        535,
+        598,
+        609
+      ],
+      "issue": "A child observed to have exited after the supervisor deadline can bypass timed_out and qualify when internal suite elapsed is below 240 s.",
+      "fix": "Timestamp first supervisor-observed child exit and disallow success for any late or unobserved completion. Retain partial logs, report and reaping outcome."
+    }
+  ],
+  "runner_sha256": "c1af1d7211d38e9ae0e8e41452c2ca25aa78b24485337219d2d193845ca63eb6",
+  "workflow_sha256": "c57c7ee82b289527366b267385b55d695ba92d067618239a9faf465e049fb317",
+  "executed": false
+}

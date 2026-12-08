@@ -1,0 +1,110 @@
+{
+  "verified_at": "2026-12-08T02:37:29.126515+00:00",
+  "kind": "Batched software API initialRED; no production infrastructure or native geometry",
+  "run_id": 47971103453,
+  "job_id": 147157126872,
+  "head_source": "2d46c53391393ad0ad1167845c726a8d775cbafe",
+  "tested_merge": "9172d43958ef127d8c84221ab0c92c713c615214",
+  "tree": "858df7b99092c6036ed734393a6c184ab3147cfa",
+  "artifact": {
+    "id": 16126769851,
+    "bytes": 15931,
+    "sha256": "b259360fc820c441c9ec7da4ae2214d00083241f23b9c4b2ae1a507bd5296684",
+    "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/initial-red-provider.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "18b5bf10dd40433887ce04fc6771106bbb1b0a306f081faf76ffcfb41efd62d5"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "3e4434166b7fd7ff25c14dba73a1ac52388d5f2ab7b64178f0c3e5d33f6f085e"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1531,
+      "sha256": "528f64f6b689fb9ecba991c30b918db45410e658581272e085c032a3d11a67ac"
+    },
+    "hydrate-output.log": {
+      "bytes": 10334,
+      "sha256": "8e4ce401df99f5d3f80a706d30a1621014151e113548312bcaed838d39908344"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1932,
+      "sha256": "8f09184c9e29dba6070fd06793890f2506c838b0b45048650dc90c4031085a0f"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "1e0100500cd828e3f7fbbd5210435443a7fbb7f44ecbc7eea120a1a39fbba12d"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "1e0100500cd828e3f7fbbd5210435443a7fbb7f44ecbc7eea120a1a39fbba12d"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "0396b1f6eff4344f18b6736d41ae4e51b9006d7a86c182b1db63a0160d24e87b"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "1bf7dca5f75e9689f1f345c66a9f9b72a4c4042658d1776625b11996d60daf84"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1532,
+      "sha256": "3ed5af51267dff975d3a06a7b69ac4c85e8a8d2ad36a75c51ba9f3950ab5d667"
+    },
+    "validate-output.log": {
+      "bytes": 57330,
+      "sha256": "cd65ca5bdf75745d910ea9a0ae450e00c06c0c9735dc58e2682b18395175f0fc"
+    },
+    "validate-terminal.json": {
+      "bytes": 1933,
+      "sha256": "487a53392d398b0750e0560009d4ce276731517834df9473db53bfefe3faec9f"
+    }
+  },
+  "counts": {
+    "wrapper_pass": 7,
+    "combined_total": 168,
+    "prior_pass": 134,
+    "prior_skip": 8,
+    "new_ci_missing_runner_fail": 8,
+    "new_evidence_missing_api_fail": 18,
+    "errors": 0
+  },
+  "failure_methods": {
+    "test_mechanical_r2_pv_fork_ci_071": [
+      "test_denied_admission_launches_no_install_or_native_test_child",
+      "test_exact_ten_results_use_two_fresh_guarded_phases_and_preserve_source_identity",
+      "test_failed_native_output_stays_full_and_terminal_only_references_reports",
+      "test_fixed_input_or_workflow_drift_rejects_before_install",
+      "test_reaped_child_timeout_preserves_partial_report_and_does_not_retry",
+      "test_result_set_requires_exact_ten_unique_successes_and_zero_skips",
+      "test_wrong_runtime_or_package_pin_blocks_native_test_phase",
+      "test_wrong_source_or_marker_rejects_before_admission_and_install"
+    ],
+    "test_mechanical_r2_pv_fork_evidence_071": [
+      "test_32_committed_operations_are_64_frames_in_one_detail_slot",
+      "test_active_sealed_summary_and_external_details_share_8_and_48_limits",
+      "test_corrupt_raw_and_escaping_or_unknown_blob_references_are_rejected",
+      "test_cycles_unknown_source_and_operation_blob_relabeling_write_nothing",
+      "test_fsynced_current_receipts_gate_any_dependent_verdict",
+      "test_interrupted_index_promotion_preserves_raw_prefix_and_prior_blobs",
+      "test_limit_overrides_only_tighten_and_cannot_spend_terminal_reserve",
+      "test_operation_replay_unknown_case_and_missing_result_cannot_gain_credit",
+      "test_oversize_refusal_happens_before_any_write_and_keeps_prior_evidence",
+      "test_real_source_compiler_conserves_59_19_6_64_and_rejects_missing_duplicates",
+      "test_recovery_rejects_corrupt_committed_prefix_and_foreign_current_generation",
+      "test_reserved_terminal_survives_fsync_fault_without_claiming_native_success",
+      "test_rotation_charges_real_raw_gzip_index_and_current_overlap",
+      "test_seal_retains_exact_raw_framed_bytes_and_the_same_logical_slot",
+      "test_shared_blob_counts_physical_per_case_aggregate_and_logical_bytes",
+      "test_storage_completion_does_not_qualify_native_geometry_or_vehicle",
+      "test_tighter_expansion_caps_charge_shared_payload_once_per_case",
+      "test_torn_and_valid_unadvertised_result_tails_are_preserved_not_promoted"
+    ]
+  },
+  "actual_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "interpretation": "New methods fail at explicit absent-file/API preconditions before intended behavior. Existing eight skips include six native geometry checks, which remain unexecuted.",
+  "limits": "Fresh shared hosted admissions ready; hydration succeeded, validateexit1 with noresource stop; sourceaudit/buildunreached. Cleanupnotindependentlyinventoried.",
+  "next": "Implement disjointCIrunner andpureevidence/coverage APIsunderfrozen tests; do notlaunch actualnativequalifier untilsource/runner validation andseparate profileadmission."
+}

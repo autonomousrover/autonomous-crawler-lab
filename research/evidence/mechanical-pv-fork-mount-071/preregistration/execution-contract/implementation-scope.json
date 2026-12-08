@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "Reviewed source implementation; hosted ordinary verification and actual native qualification pending",
+  "base_source": "2d46c53391393ad0ad1167845c726a8d775cbafe",
+  "base_tree": "858df7b99092c6036ed734393a6c184ab3147cfa",
+  "source_sha256": {
+    "tools/pv071_native_ci.py": "e32257abd12abfef7df916f3365523f2e603a6f45e29aa94d0a5b11be4b6985d",
+    "experiments/mechanical_r2_pv_fork_mount_071.py": "c568de90017d5e06d5ce42636188e96f5e4cff5d5dd73de6dba32c90c1c09f72"
+  },
+  "pure_original_prefix": {
+    "bytes": 21121,
+    "sha256": "e4b24a8a9813cc6151982889b8245807784af1572db5581b24b11e43611d466d"
+  },
+  "verified_baseline": {
+    "run": 47971103453,
+    "wrapper_pass": 7,
+    "combined_total": 168,
+    "prior_pass": 134,
+    "prior_skip": 8,
+    "new_missing_api_fail": 26,
+    "errors": 0
+  },
+  "reviews": "Independent source SPEC/QUALITY PASS for both implementations; prior unexecuted HOLDs preserved",
+  "native_qualified": false,
+  "whole_hardware_qualified": false,
+  "whole_vehicle_qualified": false,
+  "scope_boundary": "Native helper CI and pure EvidenceStore/coverage only; C00-C09 observer/collector not implemented or executed. No canonical workflow override. Runtime closure exact reviewed schema; actual A/B refs are external launch receipts, never self-containing scope.",
+  "pending": [
+    "Guarded full ordinary hosted software validation",
+    "Freeze immutable producer A; branch-only B qualification with all10native methods passing and zero skips",
+    "Native observer/retained C00-C09 collector source freeze and new one-shot research run",
+    "Original fit/manufacturing/production-review/loaded-platform/finalpublication gates"
+  ],
+  "assembled_at": "2026-12-08T03:04:40.925401+00:00"
+}
