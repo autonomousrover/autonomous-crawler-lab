@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "DraftsourcepurechecksPASS; ordinarypipelinebookkeepinghashcorrectedandguardedrevalidationpending. NativeboundarytemplateHOLDandfulltargetunexecuted",
-  "base_source": "9d311a2f08c22d60ba3513582a34018d5c1a527d",
-  "base_tree": "eee7f52f4a816fc495c3142e250410ca09a44a4d",
+  "state": "Observer draft ordinary GREEN; native boundary template HOLD; metadata test-only prerequisite frozen, implementations and baseline absent.",
+  "base_source": "ea40a1a8bb504a7b83a5090deaa02487d4bcce75",
+  "base_tree": "36921292a46a6c8fd5fedef4c5a0eb515d0f5156",
   "source_sha256": {
     "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
@@ -29,13 +29,14 @@
   "whole_vehicle_qualified": false,
   "scope_boundary": "Native helper CI and pure EvidenceStore/coverage only; C00-C09 observer/collector not implemented or executed. No canonical workflow override. Runtime closure exact reviewed schema; actual A/B refs are external launch receipts, never self-containing scope.",
   "pending": [
-    "Actualguardedordinarysoftwareverificationofcurrentreviewedappendedsource",
-    "Completeaccepted-nativeboundarytemplate sourceprooforboundedhostedmetadata characterization,includingunsupportedtopology/gauges/readbacks/duplicates",
-    "Separatereviewedimmutable27methodzero-skipnativeobserverqualification afterrealouterproducer/runtime/sourceclosure",
-    "Fullreal6owner/query/frame/maskscopeandC00-C09collector; alloriginalengineeringgates"
+    "Preserve actual guarded hosted test-first missing-controller baseline.",
+    "Implement bounded controller/reader after reviewed meaningful RED, then ordinary verification.",
+    "First immutable metadata execution only after exact source/runtime/provider/budget readiness; preserve actual metadata/failures.",
+    "Complete source-bound templates and new zero-skip observer native qualification.",
+    "Complete actual target owner/query/frame/mask scope, C00-C09 collector and all original engineering/publication gates."
   ],
-  "assembled_at": "2026-12-08T06:57:55.141401+00:00",
-  "revision": 9,
+  "assembled_at": "2026-12-08T09:46:40.982168+00:00",
+  "revision": 10,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -219,7 +220,7 @@
     "this_publication": "Evidence and metadata only; no repeated native run needed for unchanged tested inputs"
   },
   "native_observer_qualified": false,
-  "observer_implementation": false,
+  "observer_implementation": true,
   "observer_test_contract_frozen": true,
   "observer_tests": {
     "path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
@@ -294,5 +295,33 @@
     "root_cause_fix": "../observer-method/notebook-artifact-pin-fix.json",
     "full_pipeline_green": false,
     "native_qualified": false
+  },
+  "metadata_prerequisite": {
+    "profile": {
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "bytes": 26972,
+      "sha256": "98c0b3cbdab3dfe10833f710908149d523ee7af18f32c06a91b22b630ee0f4bf"
+    },
+    "test": {
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "bytes": 54420,
+      "sha256": "6e714f41dcd3f4a4d0de3bbe09260bb5147605b42638d6e944eefcca4f2a6ba2"
+    },
+    "workflow_template": {
+      "path": "configs/mechanical-r2/pv071-metadata-workflow.yml",
+      "bytes": 3305,
+      "sha256": "62703468305805dd8b1c050186aa06ad9d5bb15932e7e3b26515c8f4f0482923"
+    },
+    "methods": 10,
+    "captures": 66,
+    "owning_operations": 6,
+    "diagnostic_streams": 12,
+    "implementation": false,
+    "actual_baseline_observed": false,
+    "expected_missing_controller_failures": 10,
+    "engineering_credit": false,
+    "science_limit_bytes": 8388608,
+    "fixed_future_reserve_bytes": 8135680,
+    "max_B0_bytes": 252928
   }
 }

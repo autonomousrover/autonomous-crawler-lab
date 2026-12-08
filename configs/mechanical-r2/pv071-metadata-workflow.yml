@@ -1,0 +1,73 @@
+name: Characterize PV071 software metadata
+on:
+  push:
+    branches: ['ci/pv071-metadata-*']
+permissions:
+  contents: read
+jobs:
+  metadata-profile:
+    name: metadata-profile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/workflows/mechanical-r2.yml
+            tools/pv071_metadata_ci.py
+            experiments/pv071_metadata_071.py
+            tests/test_mechanical_r2_pv_fork_metadata_ci_071.py
+            configs/mechanical-r2/pv071-metadata-profile.json
+            configs/mechanical-r2/pv071-metadata-workflow.yml
+            tools/pv071_native_ci.py
+            tools/dispatch-mechanical-r2/install_native_python.py
+            tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py
+            tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json
+            configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json
+            configs/mechanical-r2/cad-requirements-lock.txt
+            configs/mechanical-r2/pv071-native-ci-closure.json
+            experiments/mechanical_r2_cad.py
+            experiments/mechanical_r2_boolean.py
+            experiments/mechanical_r2_pv_fork_mount_native_071.py
+            experiments/mechanical_r2_pv_fork_mount_071.py
+            tests/test_mechanical_r2_pv_fork_native_071.py
+            tests/test_mechanical_r2_pv_fork_ci_071.py
+            tests/test_mechanical_r2_pv_fork_observer_071.py
+            configs/mechanical-r2/pv071-observer-qualification-scope.json
+            research/evidence/mechanical-pv-fork-mount-071/preregistration/protocol.json
+            research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/bindings-source.zip
+      - name: Run the guarded finite metadata profile
+        run: python3 -B tools/pv071_metadata_ci.py orchestrate --out .tools/pv071-metadata-evidence
+      - uses: actions/upload-artifact@v7.0.2
+        id: full
+        if: always()
+        with:
+          name: pv071-metadata-full-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .tools/pv071-metadata-evidence/
+            !.tools/pv071-metadata-evidence/toolchain/**
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Bind the returned full artifact identity
+        if: always() && steps.full.outcome == 'success'
+        run: >-
+          python3 -B tools/pv071_metadata_ci.py transport
+          --out .tools/pv071-metadata-evidence
+          --artifact-id '${{ steps.full.outputs.artifact-id }}'
+          --artifact-digest '${{ steps.full.outputs.artifact-digest }}'
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: pv071-metadata-terminal-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .tools/pv071-metadata-evidence/summary/
+            .tools/pv071-metadata-evidence/index.json
+            .tools/pv071-metadata-evidence/status.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

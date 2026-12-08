@@ -1,0 +1,1127 @@
+{
+  "author_source_head": "2da64f1235c657a61dcdae1a84035a85c687247b",
+  "author_time_inputs_not_future_approved_pins": {
+    ".tools/pv071-metadata-api-map.json": {
+      "bytes": 71099,
+      "sha256": "4c6c2ab78dec567a2578dbb947107eda7d4eb49a05432249e675caf2ec66ce65"
+    },
+    ".tools/pv071-metadata-api-map.md": {
+      "bytes": 10710,
+      "sha256": "7f69ba3d77d0ce5929bc14eb049711a94ede64f5e1fbffe435930ac704c11861"
+    },
+    ".tools/pv071-observer-binding-source/api-index.json": {
+      "bytes": 19981,
+      "sha256": "1c7896989a5eb8e34a18e9d23f5ace4d48d9ba940e6ebbea1b24b40f119b0c5e"
+    },
+    ".tools/pv071-observer-bindings-source-v1.zip": {
+      "bytes": 147105,
+      "sha256": "1da6977b8bb1b416f5d69a64fbd11d258b978c9101f3455ac75ad1252af09177"
+    },
+    ".tools/pv071-observer-native-template-review.md": {
+      "bytes": 4193,
+      "sha256": "13092f6c4d0d3d9460414c484e05f9888a1ac32619ec72665d134307685c3ca1"
+    },
+    "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json": {
+      "bytes": 245,
+      "sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a"
+    },
+    "configs/mechanical-r2/cad-requirements-lock.txt": {
+      "bytes": 1064,
+      "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b"
+    },
+    "configs/mechanical-r2/pv071-native-ci-closure.json": {
+      "bytes": 1265,
+      "sha256": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+    },
+    "configs/mechanical-r2/pv071-observer-qualification-scope.json": {
+      "bytes": 65330,
+      "sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
+    },
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": {
+      "bytes": 221003,
+      "sha256": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752"
+    },
+    "tests/test_mechanical_r2_pv_fork_ci_071.py": {
+      "bytes": 21958,
+      "sha256": "22f7574b0ca92d6957c5ce6eda5ef9ff7dfaafdd3feea76a7744efe7b89b82b2"
+    },
+    "tests/test_mechanical_r2_pv_fork_native_071.py": {
+      "bytes": 25977,
+      "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
+    },
+    "tests/test_mechanical_r2_pv_fork_observer_071.py": {
+      "bytes": 47785,
+      "sha256": "5c177ba824f83c2412260f62fc200303b4f7801a55c36a1a1f81bf51047e3790"
+    },
+    "tools/dispatch-mechanical-r2/install_native_python.py": {
+      "bytes": 7481,
+      "sha256": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677"
+    },
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": {
+      "bytes": 246,
+      "sha256": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398"
+    },
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": {
+      "bytes": 22623,
+      "sha256": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    },
+    "tools/pv071_native_ci.py": {
+      "bytes": 41032,
+      "sha256": "34d0b2ae37b053f2627b9b24945051b88e51e6d79b5f7bdea81a6b961c9492d1"
+    }
+  },
+  "authorization": "Design only; no implementation, tests, native import, install, network, jobs, delegation or source edits.",
+  "budget": {
+    "admission_formula": "existing_control_bytes + 8135680 <= 8388608",
+    "all_new_reports_logs_index_and_temp_counted": true,
+    "compact_terminal_target_bytes": 8192,
+    "computed_index_template_bytes": 81408,
+    "dedupe_or_future_deletion_credit": false,
+    "equality_admits": true,
+    "excluded": "Only separately inventoried retained toolchain; original policy separately monitors owned TMPDIR.",
+    "fixed_reserved_bytes": 8135680,
+    "future_control_partition_bytes": {
+      "check_run_json": 16384,
+      "check_run_stdout_stderr": 32768,
+      "child_stdout": 49152,
+      "dispatcher_copy": 16384,
+      "intent_checkpoint_supervisor": 16384
+    },
+    "max_index_entries": 151,
+    "max_index_header_bytes": 4096,
+    "max_index_row_bytes": 512,
+    "max_live_prepared_files": 1,
+    "max_measured_post_install_control_bytes": 252928,
+    "one_byte_over_refuses_before_native_capture": true,
+    "parts": [
+      {
+        "charged_bytes": 4392960,
+        "count": 66,
+        "gzip_cap_each": 66560,
+        "name": "metadata",
+        "raw_cap_each": 65536
+      },
+      {
+        "charged_bytes": 2230272,
+        "count": 66,
+        "gzip_cap_each": 33792,
+        "name": "brep",
+        "raw_cap_each": 32768
+      },
+      {
+        "charged_bytes": 811008,
+        "count": 12,
+        "gzip_cap_each": 67584,
+        "name": "diagnostic_stream",
+        "raw_framed_cap_each": 65553,
+        "raw_payload_cap_each": 65536
+      },
+      {
+        "charged_bytes": 30720,
+        "count": 6,
+        "gzip_cap_each": 5120,
+        "name": "operation_status",
+        "raw_cap_each": 4096
+      },
+      {
+        "charged_bytes": 33792,
+        "count": 1,
+        "gzip_cap_each": 33792,
+        "name": "context",
+        "raw_cap_each": 32768
+      },
+      {
+        "cap_each": 98304,
+        "charged_bytes": 294912,
+        "count": 3,
+        "name": "index_current_previous_candidate"
+      },
+      {
+        "cap_each": 4096,
+        "charged_bytes": 12288,
+        "count": 3,
+        "name": "status_current_previous_candidate"
+      },
+      {
+        "cap_each": 67584,
+        "charged_bytes": 67584,
+        "count": 1,
+        "name": "one_prepared_gzip_overlap"
+      },
+      {
+        "cap_each": 131072,
+        "charged_bytes": 131072,
+        "count": 1,
+        "name": "capture_control_plane_future"
+      },
+      {
+        "cap_each": 131072,
+        "charged_bytes": 131072,
+        "count": 1,
+        "name": "terminal_reservation"
+      }
+    ],
+    "science_limit_bytes": 8388608,
+    "terminal_reserve_bytes": 131072
+  },
+  "capture_count": 66,
+  "capture_io_contract": {
+    "copy": "Open nofollow regular descriptor; fstat/size/hash/stability and full destination reservation before owned bounded copy.",
+    "forward_native_child_bytes": false,
+    "inner_combined_stdout_stderr_cap_bytes": 49152,
+    "outer_forwarded_compact_cap_bytes": 16384,
+    "oversize": "Explicit partial prefix with retained SHA/count; terminate/reap and refuse dependent credit.",
+    "pipe_per_channel_cap_bytes": 8192,
+    "shared_external_pointer_not_durable": true
+  },
+  "capture_roster": [
+    {
+      "id": "source.A",
+      "kind": "source",
+      "source_operand": "A"
+    },
+    {
+      "id": "source.A.readback",
+      "kind": "retained-readback",
+      "parent": "source.A"
+    },
+    {
+      "id": "source.A2",
+      "kind": "source",
+      "source_operand": "A2"
+    },
+    {
+      "id": "source.A2.readback",
+      "kind": "retained-readback",
+      "parent": "source.A2"
+    },
+    {
+      "id": "source.BIG",
+      "kind": "source",
+      "source_operand": "BIG"
+    },
+    {
+      "id": "source.BIG.readback",
+      "kind": "retained-readback",
+      "parent": "source.BIG"
+    },
+    {
+      "id": "source.BOVER",
+      "kind": "source",
+      "source_operand": "BOVER"
+    },
+    {
+      "id": "source.BOVER.readback",
+      "kind": "retained-readback",
+      "parent": "source.BOVER"
+    },
+    {
+      "id": "source.BSEP",
+      "kind": "source",
+      "source_operand": "BSEP"
+    },
+    {
+      "id": "source.BSEP.readback",
+      "kind": "retained-readback",
+      "parent": "source.BSEP"
+    },
+    {
+      "id": "source.BSEP2",
+      "kind": "source",
+      "source_operand": "BSEP2"
+    },
+    {
+      "id": "source.BSEP2.readback",
+      "kind": "retained-readback",
+      "parent": "source.BSEP2"
+    },
+    {
+      "id": "source.FACE",
+      "kind": "source",
+      "source_operand": "FACE"
+    },
+    {
+      "id": "source.FACE.readback",
+      "kind": "retained-readback",
+      "parent": "source.FACE"
+    },
+    {
+      "id": "source.FRAG",
+      "kind": "source",
+      "source_operand": "FRAG"
+    },
+    {
+      "id": "source.FRAG.readback",
+      "kind": "retained-readback",
+      "parent": "source.FRAG"
+    },
+    {
+      "id": "source.HIGH",
+      "kind": "source",
+      "source_operand": "HIGH"
+    },
+    {
+      "id": "source.HIGH.readback",
+      "kind": "retained-readback",
+      "parent": "source.HIGH"
+    },
+    {
+      "id": "source.LOW",
+      "kind": "source",
+      "source_operand": "LOW"
+    },
+    {
+      "id": "source.LOW.readback",
+      "kind": "retained-readback",
+      "parent": "source.LOW"
+    },
+    {
+      "id": "source.ROTA",
+      "kind": "source",
+      "source_operand": "ROTA"
+    },
+    {
+      "id": "source.ROTA.readback",
+      "kind": "retained-readback",
+      "parent": "source.ROTA"
+    },
+    {
+      "id": "source.ROTB",
+      "kind": "source",
+      "source_operand": "ROTB"
+    },
+    {
+      "id": "source.ROTB.readback",
+      "kind": "retained-readback",
+      "parent": "source.ROTB"
+    },
+    {
+      "id": "source.TINY",
+      "kind": "source",
+      "source_operand": "TINY"
+    },
+    {
+      "id": "source.TINY.readback",
+      "kind": "retained-readback",
+      "parent": "source.TINY"
+    },
+    {
+      "id": "source.UNIT",
+      "kind": "source",
+      "source_operand": "UNIT"
+    },
+    {
+      "id": "source.UNIT.readback",
+      "kind": "retained-readback",
+      "parent": "source.UNIT"
+    },
+    {
+      "id": "QSEP.argument.before",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QSEP",
+      "slot": "argument",
+      "when": "before"
+    },
+    {
+      "id": "QSEP.tool.before",
+      "kind": "operation-input",
+      "operand": "BSEP",
+      "operation_id": "QSEP",
+      "slot": "tool",
+      "when": "before"
+    },
+    {
+      "id": "QSEP.argument.after",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QSEP",
+      "slot": "argument",
+      "when": "after"
+    },
+    {
+      "id": "QSEP.tool.after",
+      "kind": "operation-input",
+      "operand": "BSEP",
+      "operation_id": "QSEP",
+      "slot": "tool",
+      "when": "after"
+    },
+    {
+      "id": "QSEP.result",
+      "kind": "operation-result",
+      "operation_id": "QSEP"
+    },
+    {
+      "id": "QSEP.result.readback",
+      "kind": "retained-readback",
+      "parent": "QSEP.result"
+    },
+    {
+      "id": "QCUTF.argument.before",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QCUTF",
+      "slot": "argument",
+      "when": "before"
+    },
+    {
+      "id": "QCUTF.tool.before",
+      "kind": "operation-input",
+      "operand": "BOVER",
+      "operation_id": "QCUTF",
+      "slot": "tool",
+      "when": "before"
+    },
+    {
+      "id": "QCUTF.argument.after",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QCUTF",
+      "slot": "argument",
+      "when": "after"
+    },
+    {
+      "id": "QCUTF.tool.after",
+      "kind": "operation-input",
+      "operand": "BOVER",
+      "operation_id": "QCUTF",
+      "slot": "tool",
+      "when": "after"
+    },
+    {
+      "id": "QCUTF.result",
+      "kind": "operation-result",
+      "operation_id": "QCUTF"
+    },
+    {
+      "id": "QCUTF.result.readback",
+      "kind": "retained-readback",
+      "parent": "QCUTF.result"
+    },
+    {
+      "id": "QEMPTY.argument.before",
+      "kind": "operation-input",
+      "operand": "QSEP.result",
+      "operation_id": "QEMPTY",
+      "slot": "argument",
+      "when": "before"
+    },
+    {
+      "id": "QEMPTY.tool.before",
+      "kind": "operation-input",
+      "operand": "UNIT",
+      "operation_id": "QEMPTY",
+      "slot": "tool",
+      "when": "before"
+    },
+    {
+      "id": "QEMPTY.argument.after",
+      "kind": "operation-input",
+      "operand": "QSEP.result",
+      "operation_id": "QEMPTY",
+      "slot": "argument",
+      "when": "after"
+    },
+    {
+      "id": "QEMPTY.tool.after",
+      "kind": "operation-input",
+      "operand": "UNIT",
+      "operation_id": "QEMPTY",
+      "slot": "tool",
+      "when": "after"
+    },
+    {
+      "id": "QEMPTY.result",
+      "kind": "operation-result",
+      "operation_id": "QEMPTY"
+    },
+    {
+      "id": "QEMPTY.result.readback",
+      "kind": "retained-readback",
+      "parent": "QEMPTY.result"
+    },
+    {
+      "id": "QFUSE.argument.before",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QFUSE",
+      "slot": "argument",
+      "when": "before"
+    },
+    {
+      "id": "QFUSE.tool.before",
+      "kind": "operation-input",
+      "operand": "BOVER",
+      "operation_id": "QFUSE",
+      "slot": "tool",
+      "when": "before"
+    },
+    {
+      "id": "QFUSE.argument.after",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QFUSE",
+      "slot": "argument",
+      "when": "after"
+    },
+    {
+      "id": "QFUSE.tool.after",
+      "kind": "operation-input",
+      "operand": "BOVER",
+      "operation_id": "QFUSE",
+      "slot": "tool",
+      "when": "after"
+    },
+    {
+      "id": "QFUSE.result",
+      "kind": "operation-result",
+      "operation_id": "QFUSE"
+    },
+    {
+      "id": "QFUSE.result.readback",
+      "kind": "retained-readback",
+      "parent": "QFUSE.result"
+    },
+    {
+      "id": "QPOS.argument.before",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QPOS",
+      "slot": "argument",
+      "when": "before"
+    },
+    {
+      "id": "QPOS.tool.before",
+      "kind": "operation-input",
+      "operand": "BOVER",
+      "operation_id": "QPOS",
+      "slot": "tool",
+      "when": "before"
+    },
+    {
+      "id": "QPOS.argument.after",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QPOS",
+      "slot": "argument",
+      "when": "after"
+    },
+    {
+      "id": "QPOS.tool.after",
+      "kind": "operation-input",
+      "operand": "BOVER",
+      "operation_id": "QPOS",
+      "slot": "tool",
+      "when": "after"
+    },
+    {
+      "id": "QPOS.result",
+      "kind": "operation-result",
+      "operation_id": "QPOS"
+    },
+    {
+      "id": "QPOS.result.readback",
+      "kind": "retained-readback",
+      "parent": "QPOS.result"
+    },
+    {
+      "id": "QTHREE.argument.before",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QTHREE",
+      "slot": "argument",
+      "when": "before"
+    },
+    {
+      "id": "QTHREE.tool.before",
+      "kind": "operation-input",
+      "operand": "BOVER",
+      "operation_id": "QTHREE",
+      "slot": "tool",
+      "when": "before"
+    },
+    {
+      "id": "QTHREE.argument.after",
+      "kind": "operation-input",
+      "operand": "A",
+      "operation_id": "QTHREE",
+      "slot": "argument",
+      "when": "after"
+    },
+    {
+      "id": "QTHREE.tool.after",
+      "kind": "operation-input",
+      "operand": "BOVER",
+      "operation_id": "QTHREE",
+      "slot": "tool",
+      "when": "after"
+    },
+    {
+      "id": "QTHREE.result",
+      "kind": "operation-result",
+      "operation_id": "QTHREE"
+    },
+    {
+      "id": "QTHREE.result.readback",
+      "kind": "retained-readback",
+      "parent": "QTHREE.result"
+    },
+    {
+      "id": "DUP_UNIT",
+      "kind": "duplicate-occurrence-control",
+      "source_operand": "UNIT"
+    },
+    {
+      "id": "DUP_UNIT.readback",
+      "kind": "retained-readback",
+      "parent": "DUP_UNIT"
+    }
+  ],
+  "composition": {
+    "actual_job_id_template": "pv071-native-ci-<actual GITHUB_RUN_ID>-<phase>",
+    "bounded_legacy_output_copy_required": true,
+    "default_shared_state": true,
+    "filesystem_free_check_both_phases": true,
+    "own_install_source_gate_supervisor": true,
+    "owned_phase_adapter": "_metadata_phase; actual packaged check then locked run; bounded prewrite shared report/log transfer, no legacy globals or profile impersonation",
+    "phases": [
+      "metadata-install",
+      "metadata-capture"
+    ],
+    "production_injected_adapter": false,
+    "prohibited_legacy_reuse": [
+      "_phase",
+      "_context",
+      "_source",
+      "_install",
+      "_test_supervisor",
+      "validate_results",
+      "main"
+    ],
+    "safe_legacy_functions": [
+      "_require_guard",
+      "_runtime",
+      "_recheck_runtime",
+      "_environment"
+    ],
+    "same_tmpdir_cache_toolchain_locations": true
+  },
+  "credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  },
+  "date": "2026-12-08",
+  "design_changes_v2": [
+    "Preserved exact v1+independent HOLD before edits.",
+    "Exclude legacy _phase from reusable functions; specify owned bounded shared-state phase/copy adapter.",
+    "Global prewrite all-OUT accounting during install; exact pinned installer receipt pre-render/private branch; full available4MiB dispatch log reservation.",
+    "Source proves zero retained dispatcher output overshoot; no static checkpoint cap assumed.",
+    "Freeze numeric provider-job receipt/body and writer failure ABI.",
+    "Restore identical CONTROL_BASELINE_LIMIT literal in Markdown and JSON; no roster/cap relaxation."
+  ],
+  "design_version": 2,
+  "diagnostic_frame": {
+    "empty_complete_distinct_from_unavailable": true,
+    "frame_cap_bytes": 65553,
+    "gzip_cap_bytes": 67584,
+    "length_uint32_big_endian_bytes": 4,
+    "magic_ascii": "PV071MDIAG1\n",
+    "magic_bytes": 12,
+    "overflow": "Explicit partial/incomplete HOLD; never label prefix full or waive warnings.",
+    "payload_cap_bytes": 65536,
+    "state_bytes": 1,
+    "states": {
+      "complete": 1,
+      "partial": 2,
+      "unavailable": 0
+    }
+  },
+  "diagnostic_stream_count": 12,
+  "duplicate_control": {
+    "construction": "BRep_Builder.MakeCompound then Add the SAME actual UNIT child twice",
+    "id": "DUP_UNIT",
+    "observations": [
+      "full ordered SOLID occurrences",
+      "IsSame identity classes and unique count",
+      "validity",
+      "native properties",
+      "actual BREP",
+      "retained-stream parsed readback"
+    ],
+    "readback": "DUP_UNIT.readback",
+    "runtime_assumption": "None: actual acceptance, deduplication or rejection must be retained."
+  },
+  "execution_performed": false,
+  "holds": [
+    "Actual metadata sizes, gauges, DUP_UNIT behavior not observed.",
+    "Reader source/binding implementations and meaningful TDD RED/GREEN not yet authored/executed.",
+    "Finite observations alone do not prove complete accepted-domain observer templates.",
+    "Actual pinned native runtime, six owning operations and retained readbacks not executed.",
+    "Provider artifact promotion destination/transport/durable receipt not selected or executed.",
+    "Source implementations/tests must establish owned installation/copy/writer/forward bounds; legacy _phase cannot be reused directly.",
+    "Actual provider job metadata must conform to stated discriminator ABI; missing fields or unavailable visibility deny before installation.",
+    "Capture requires actual B0<=252928; installation controls stay under global8MiB with terminal reservation from first write; no source execution has proved this yet."
+  ],
+  "install_accounting": {
+    "capture_baseline_limit_is_separate": true,
+    "checkpoint_copy": "Actual bounded full content/stat/hash/reservation before copy; dispatcher has no static checkpoint size cap.",
+    "cumulative_other_install_control_bytes": 524288,
+    "dispatcher_output_bound": {
+      "child_stream_may_be_incomplete_on_limit": true,
+      "maximum_retained_bytes": 4194304,
+      "read_chunk_bytes": 65536,
+      "retained_overshoot_bytes": 0,
+      "source_lines": [
+        404,
+        406,
+        407,
+        408
+      ]
+    },
+    "install_dispatcher_log_reservation_bytes": 4194304,
+    "normal_limit_bytes": 8257536,
+    "private_installer_branch": "Remove RUNNER_TOOL_CACHE without changing installer; exact pre-rendered native-runtime-source.json bytes reserved before native_python and verified after.",
+    "science_limit_bytes": 8388608,
+    "scope": "All OUT bytes and candidates except separately inventoried toolchain; original records never dropped to admit capture.",
+    "sole_direct_receipt": {
+      "encoding": "json.dumps(source,indent=2,sort_keys=True) plus newline",
+      "fields": [
+        "backend",
+        "archive_url",
+        "archive_bytes",
+        "archive_sha256",
+        "archive_platform",
+        "expected_prefix",
+        "library_directory"
+      ],
+      "path": "reports/native-runtime-source.json",
+      "writer_source_lines": [
+        121,
+        123
+      ]
+    },
+    "terminal_reserved_from_first_write_bytes": 131072,
+    "total_initial_install_reservation_bytes": 4849664
+  },
+  "local_admission": "DENIED",
+  "markdown": {
+    "bytes": 36980,
+    "path": ".tools/pv071-metadata-profile-contract.md",
+    "sha256": "573389b4791c3046779b73371fd9ceee0dd326853606a454d421a4a9c93cc3f0"
+  },
+  "next_step": "Root independent SPEC/QUALITY review of this design, resolve HOLDs, then a separately bounded test-only assignment; no execution.",
+  "operation_count": 6,
+  "operations": [
+    {
+      "operation": "COMMON",
+      "operation_id": "QSEP",
+      "ordered_operands": [
+        "A",
+        "BSEP"
+      ]
+    },
+    {
+      "operation": "CUT",
+      "operation_id": "QCUTF",
+      "ordered_operands": [
+        "A",
+        "BOVER"
+      ]
+    },
+    {
+      "operation": "FUSE",
+      "operation_id": "QEMPTY",
+      "ordered_operands": [
+        "QSEP.result",
+        "UNIT"
+      ]
+    },
+    {
+      "operation": "FUSE",
+      "operation_id": "QFUSE",
+      "ordered_operands": [
+        "A",
+        "BOVER"
+      ]
+    },
+    {
+      "operation": "COMMON",
+      "operation_id": "QPOS",
+      "ordered_operands": [
+        "A",
+        "BOVER"
+      ]
+    },
+    {
+      "operation": "COMMON",
+      "operation_id": "QTHREE",
+      "ordered_operands": [
+        "A",
+        "BOVER"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "finite-characterization",
+      "recommended": true,
+      "tradeoff": "Actual finite metadata and failed evidence; requires separate guarded hosted execution and later source-bound interpretation."
+    },
+    {
+      "id": "fixed-source-proof",
+      "recommended": false,
+      "tradeoff": "No native run, but incomplete gauge/topology/binary-source proof keeps current HOLD."
+    }
+  ],
+  "ownership": [
+    ".tools/pv071-metadata-profile-contract.md",
+    ".tools/pv071-metadata-profile-contract.json"
+  ],
+  "performed_checks": [
+    "Source reads",
+    "JSON parsing",
+    "Arithmetic of fixed counts and byte reservations",
+    "SHA256 input/source snapshots"
+  ],
+  "policy": {
+    "max_concurrent_jobs": 1,
+    "memory_limit_mib": 4096,
+    "min_available_memory_mib": 2048,
+    "min_free_disk_gib": 6,
+    "output_limit_mib": 4,
+    "poll_seconds": 2,
+    "schema_version": 1,
+    "scratch_limit_mib": 1536,
+    "timeout_seconds": 720
+  },
+  "process_handle": null,
+  "proposed_files": [
+    "tools/pv071_metadata_ci.py",
+    "experiments/pv071_metadata_071.py",
+    "configs/mechanical-r2/pv071-metadata-profile.json",
+    "configs/mechanical-r2/pv071-metadata-workflow.yml"
+  ],
+  "prospective_tests": [
+    {
+      "assertion": "Reject wrong repository/ref/subject/parent/tree/delta/attempt/event and changed fixed inputs before installation; no process started. Bind numeric provider job ID using the unique actual run/attempt/B/runner job and full charged bounded API bodies; absent/mismatched/oversize body refuses.",
+      "method_id": "test_profile_is_created_push_with_one_workflow_delta"
+    },
+    {
+      "assertion": "Metadata context cannot pass legacy native profile. Preserve legacy source except explicitly reviewed helper SHA literal revisions with byte-reversal proof.",
+      "method_id": "test_legacy_qualification_contract_is_not_impersonated"
+    },
+    {
+      "assertion": "Denied/unknown check or denied run creates no expensive child; require live exact workspace/policy/process group/TMPDIR and immutable own metadata source gate. No legacy _phase call: own bounded copy validates real shared checkpoint and exact source size before write.",
+      "method_id": "test_each_phase_requires_fresh_default_shared_admission"
+    },
+    {
+      "assertion": "Fixed 66/6/12 roster, all gzip/raw/index/temp/status/control/reserve charges; B0=252928 admits equality and B0=252929 refuses before native import or Perform. Reserve global8MiB/terminal before installation; pinned receipt exact-prewrite allowance; full4MiB available install log preserved; larger B0 denies capture without deletion.",
+      "method_id": "test_budget_accounts_every_slot_and_one_byte_short"
+    },
+    {
+      "assertion": "Private Python3.11.15, Linux x86_64, exact58 lock and five thread values, retained toolchain and libpython; absent/changed bindings fail, never skip actual profile.",
+      "method_id": "test_runtime_and_recheck_enforce_exact_pins"
+    },
+    {
+      "assertion": "Exact 66 capture IDs; real stream parser lineage, before/after ownership, all actual repeated SOLID occurrences and unique IsSame classes. Wrong/replayed/missing refs fail.",
+      "method_id": "test_roster_lineage_and_duplicate_occurrence_capture"
+    },
+    {
+      "assertion": "Six real whole BOP owners, both full streams and actual flags; QEMPTY warning result is failed-operation evidence. No inferred zero, warning waiver, or dependent credit.",
+      "method_id": "test_owned_status_full_streams_and_flagged_result_are_distinct"
+    },
+    {
+      "assertion": "Raw/gzip/index/stream overflow, exceptions during dump/Shape/parser/writes, interrupted candidates and mutation persist prior bytes plus exact unavailable/partial state; no dependent operation after failure. Unresolved candidate poisons writer; terminal-only sink and terminal-write failure remain truthful; no second preparation or automatic cleanup.",
+      "method_id": "test_bounds_and_atomic_failure_preserve_partial_evidence"
+    },
+    {
+      "assertion": "240s includes bootstrap/auth; even already-reaped child completed after deadline is timeout. Record real TERM/KILL/reap/EOF and preserve output; no retry.",
+      "method_id": "test_supervisor_observes_completion_by_deadline_and_reaps"
+    },
+    {
+      "assertion": "Actual compact ZIP <=256KiB before local fetch; full artifact identity/index/member verification and promotion state separate; all engineering qualification credit remains false.",
+      "method_id": "test_artifact_manifest_separates_provider_retention_and_durability"
+    }
+  ],
+  "provider_identity": {
+    "GITHUB_JOB": "metadata-profile",
+    "body_cap_bytes": 65536,
+    "endpoints": [
+      "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/<run_id>",
+      "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/<run_id>/attempts/1/jobs?per_page=100&page=1"
+    ],
+    "http_transport_fields": [
+      "url",
+      "status",
+      "observed_at",
+      "bytes",
+      "sha256",
+      "complete",
+      "error"
+    ],
+    "job_fields": {
+      "conclusion": null,
+      "head_sha": "B",
+      "html_url": "exact owner/repository/actions/runs/<run>/job/<job>",
+      "id": "positive nonbool numeric provider job ID",
+      "labels": "contains ubuntu-24.04",
+      "name": "metadata-profile",
+      "run_attempt": 1,
+      "run_id": "actual verified run id",
+      "run_url": "exact verified API run URL",
+      "runner_id": "positive nonbool int",
+      "runner_name": "exact RUNNER_NAME",
+      "status": "in_progress",
+      "url": "exact API job URL with observed numeric job ID"
+    },
+    "jobs_total_count": 1,
+    "missing_or_not_visible": "Preinstall HOLD; do not synthesize missing API fields. Real provider ABI conformance remains to be validated by later reviewed execution.",
+    "per_response_timeout_seconds": 15,
+    "raw_bodies_charged_to_install_control": true,
+    "read_limit_bytes": 65537,
+    "receipt_fields": [
+      "schema_version",
+      "repository",
+      "producer_commit",
+      "execution_commit",
+      "producer_tree",
+      "execution_tree",
+      "provider_run_id",
+      "provider_run_attempt",
+      "provider_job_id",
+      "workflow_job_key",
+      "provider_job_name",
+      "runner_id",
+      "runner_name",
+      "runner_labels",
+      "run_body_ref",
+      "jobs_body_ref",
+      "verified"
+    ],
+    "request_count": 2,
+    "run_fields": {
+      "conclusion": null,
+      "event": "push",
+      "head_branch": "ci/pv071-metadata-A",
+      "head_sha": "B",
+      "id": "positive nonbool integer == actual run_id",
+      "path": ".github/workflows/mechanical-r2.yml",
+      "repository.full_name": "pwdel/autonomous-crawler-lab",
+      "run_attempt": 1,
+      "status": "in_progress"
+    },
+    "transport": "Unauthenticated exact-host HTTPS GET; no redirect/proxy/token/encoding/pagination/retry"
+  },
+  "pure_api": {
+    "controller": "run_metadata_profile(root,out,env,*,invoke=None) -> dict",
+    "forecast_denial_reason": "CONTROL_BASELINE_LIMIT",
+    "forecast_invalid_input": "ValueError",
+    "forecast_metadata_budget": "forecast_metadata_budget(existing_control_bytes) -> dict",
+    "forecast_result_fields": [
+      "schema_version",
+      "admitted",
+      "reason",
+      "science_limit_bytes",
+      "terminal_reserve_bytes",
+      "existing_control_bytes",
+      "fixed_reserved_bytes",
+      "total_reserved_bytes",
+      "remaining_bytes"
+    ],
+    "phase_adapter": "_metadata_phase(root,out,env,phase,command,*,invoke=None) -> dict; private, no production injected checkpoint/admission",
+    "production_invoke_injection": false,
+    "reader": "capture_metadata(root,out,producer_receipt) -> dict",
+    "validate_metadata_context": "validate_metadata_context(context, producer_files, profile) -> dict"
+  },
+  "record_fields": {
+    "FileRef": [
+      "path",
+      "bytes",
+      "sha256"
+    ],
+    "ObjectRef": [
+      "path",
+      "bytes",
+      "sha256",
+      "raw_bytes",
+      "raw_sha256"
+    ],
+    "capture": [
+      "schema_version",
+      "capture_id",
+      "kind",
+      "source_recipe",
+      "lineage",
+      "availability",
+      "unavailable_reason",
+      "brep_ref",
+      "topology",
+      "geometry",
+      "properties",
+      "native_validity",
+      "readback",
+      "observation_errors",
+      "credit"
+    ],
+    "index_row": [
+      "object_id",
+      "kind",
+      "path",
+      "gzip_bytes",
+      "gzip_sha256",
+      "raw_bytes",
+      "raw_sha256",
+      "capture_id"
+    ],
+    "operation_status": [
+      "schema_version",
+      "operation_id",
+      "operation",
+      "ordered_input_ids",
+      "configuration",
+      "perform",
+      "has_errors",
+      "has_warnings",
+      "report_type",
+      "error_stream",
+      "warning_stream",
+      "input_before",
+      "input_after",
+      "result_capture",
+      "readback_capture",
+      "mutation",
+      "dependency_state",
+      "completion",
+      "credit"
+    ]
+  },
+  "record_kind": "pv071-metadata-profile-design",
+  "record_rules": {
+    "all_qualifying_outputs": false,
+    "availability": [
+      "available",
+      "unavailable",
+      "partial"
+    ],
+    "canonical": "sorted compact strict JSON UTF-8 plus newline; no duplicate keys/nonfinite literals/unknown fields/bool-as-int",
+    "qempty": "Actual owned Perform, strict actual warning/error retained. Available flagged Shape is diagnostic failure evidence; unavailable actual exception/null explicit.",
+    "readback": "Deserialize exact retained parent bytes; bind raw hash, parser identity and actual new metadata; never memory alias.",
+    "reader_seam": "Authenticated old _Kernel._topology plus exact reviewed native geometry declarations; not empty-rejecting _snapshot or blocked observer factory.",
+    "scalar": "finite canonical float.hex; nonfinite tagged actual IEEE754 big-endian bits with reason, never qualification",
+    "topology": "Lossless complete ordered occurrence rows/hash; identity classes preserve duplicate occurrences. Optional dictionary+ordered-index encoding must reconstruct original exact rows.",
+    "unavailable_flags": "null with exact status-method failure, never false",
+    "unknown_topology": "Retain unsupported facts/actual BREP within caps; no six-face predicate, healing or nominal gauge substitution."
+  },
+  "reservation_id": null,
+  "retention": {
+    "durability_state": "provider-only until actual separately reviewed/admitted hosted promotion and verified receipt",
+    "full_artifact": "All OUT evidence except retained toolchain; preserve original ZIP remotely with actual index/member/returned digest verification.",
+    "local_download_cap_bytes": 262144,
+    "must_check_actual_provider_zip_size_before_local_download": true,
+    "post_upload_receipt": "Separate compact transport artifact binds actual full artifact ID/digest if returned, source A/B and index SHA; no self-hash cycle.",
+    "promotion_hold": "Destination/authenticated hosted transfer must be selected and executed before expiry; this design creates no promise or authorization for promotion.",
+    "provider_retention_days": 14
+  },
+  "run_id": null,
+  "runtime": {
+    "archive_deleted_after_extraction": true,
+    "child_limit_seconds": 240,
+    "lock_path": "configs/mechanical-r2/cad-requirements-lock.txt",
+    "machine": "x86_64",
+    "package_count": 58,
+    "phase_limit_seconds": 720,
+    "python": "3.11.15",
+    "retained_toolchain_reported_separately": true,
+    "system": "Linux",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "workflow_limit_minutes": 30
+  },
+  "schema_version": 1,
+  "source_operand_ids": [
+    "A",
+    "A2",
+    "BIG",
+    "BOVER",
+    "BSEP",
+    "BSEP2",
+    "FACE",
+    "FRAG",
+    "HIGH",
+    "LOW",
+    "ROTA",
+    "ROTB",
+    "TINY",
+    "UNIT"
+  ],
+  "source_profile": {
+    "before": "0000000000000000000000000000000000000000",
+    "branch_prefix": "ci/pv071-metadata-",
+    "branch_suffix": "full producer A SHA",
+    "created": true,
+    "deleted": false,
+    "event": "push",
+    "forced": false,
+    "legacy_exception": "Only necessary native-helper expected-SHA literal revision in legacy runner and eight-CI-test fixture, with exact byte-reversal proof. All behaviors/assertions/method IDs preserved; no monkeypatch.",
+    "outer_authentication": "Reviewed producer A source closure and dispatch receipt; actual B/tree/run/job retained separately. No self-commit/hash cycles.",
+    "own_source_gate": true,
+    "parents": [
+      "A"
+    ],
+    "repository": "pwdel/autonomous-crawler-lab",
+    "run_attempt": "1",
+    "sole_execution_delta": ".github/workflows/mechanical-r2.yml",
+    "subject_prefix": "Characterize PV071 software metadata ",
+    "workflow_matches_committed_template": true
+  },
+  "status": "DESIGN_V2_REVIEW_REQUIRED",
+  "v1_preserved_directory": ".tools/pv071-metadata-profile-v1-hold/",
+  "writer_contract": {
+    "after_poison": "No further prepare/Perform; retain bytes; terminal-only independent sink in reserved allowance.",
+    "charge_existing_candidate_old_generation": true,
+    "failure_codes": [
+      "INSTALL_OUTPUT_LIMIT",
+      "CONTROL_BASELINE_LIMIT",
+      "CHANNEL_OUTPUT_LIMIT",
+      "WRITER_FAILED"
+    ],
+    "failure_record_fields": [
+      "path",
+      "operation",
+      "error",
+      "accepted_bytes",
+      "completeness",
+      "hash_state",
+      "cleanup"
+    ],
+    "fsync_file_then_atomic_promote_then_directory": true,
+    "one_candidate": true,
+    "poison_on": [
+      "I/O error",
+      "short or mismatched readback",
+      "fsync error",
+      "rename error",
+      "unknown or changing source",
+      "pending old/candidate metadata"
+    ],
+    "preparation_refusal_no_data_object_write": true,
+    "readback_same_readable_fd": true,
+    "states": [
+      "OPEN",
+      "PREPARED",
+      "COMMITTED",
+      "POISONED"
+    ],
+    "terminal_write_failure": "Nonzero exit; previous raw files and actual outer/shared status retained, no fabricated saved receipt."
+  }
+}
