@@ -1,0 +1,28 @@
+{
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "prospective construction only; no implementation or native result",
+  "source_protocol_sha256": "c8459584be502662b24e6a8e625a27afd50d5005a116872b3421f1f33a5af7de",
+  "constant_cylinder": {
+    "assumptions": [
+      "r>0",
+      "H>0",
+      "dz>0; reverse uses same set with matching phase semantics"
+    ],
+    "pieces": [
+      "start cylinder",
+      "end cylinder",
+      "bottom XY face prism by v",
+      "top XY face prism by v",
+      "YZ parallelogram extruded through diameter X"
+    ],
+    "volume": "pi*r^2*(H+dz)+2*r*abs(dy)*H",
+    "section": "disk radius r swept over centers [y0+dy*a,y0+dy*b], a=max(0,(z-z0-H)/dz), b=min(1,(z-z0)/dz)"
+  },
+  "driver": "constant initial cylinder sweep intersect fixed z<=250; split at37-Hhead",
+  "before_code": [
+    "Pinned Face/prism API closure",
+    "Independent construction and limiting controls/test freeze",
+    "Hosted RED before native production",
+    "Existing fixed source-bound resource guards"
+  ]
+}

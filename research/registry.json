@@ -60741,12 +60741,12 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-08T00:25:03.915929+00:00",
-      "updated_at": "2026-12-08T00:48:33.650464+00:00",
+      "updated_at": "2026-12-08T01:18:53.244233+00:00",
       "question": "Can relocated paired PV fork/lid mounts remove the rigid fastener clash while preserving upper material and both specified continuous bolt service paths?",
-      "outcome": "All 19 new pure contracts passed on hosted CI. Full validation found a historical mutable-artifact reference in070; its original bytes are now pinned to an immutable snapshot. Full validation remains pending. No native fit or hardware qualification.",
-      "next_steps": "Revalidate the full guarded hosted pipeline after the historical locator correction. Then freeze native continuous sweep APIs and controls under the existing071 protocol; no native request exists.",
+      "outcome": "The pure placement helper passed all 19 contracts and full hosted validation; PR38 is merged. Native construction remains planned. The corrected ten-test native contract is frozen for its initial missing-module baseline. No native geometry or fit result.",
+      "next_steps": "Observe ten expected missing-native-helper assertions in guarded hosted CI. Then implement the independently reviewed native API, preserve explicit optional skips and require zero skips for eventual native qualification.",
       "notebook": "research/notebooks/mechanical-pv-fork-mount-071.md",
-      "metadata_notes": "Work package 4 remains open. Source archives retain their authorship statuses. Hosted run 47954521431 tested merge 4c5cb440e3b5c814de2c6c019441348eff14c412: seven wrapper controls passed; the combined 132 tests had 111 prior passes, two existing skips and 19 new missing-module assertion failures, with zero errors. Original provider archive preserved. Pure helper passed independent source review; hosted GREEN is unobserved. Existing PCB models and the single 3500 mAh standard 2S battery are retained. Minimum-nut engagement remains failed; no whole-hardware or vehicle eligibility.",
+      "metadata_notes": "Work package 4 remains open. Full pure software run47957295152 and both earlier failed checks are preserved. The earlier unexecuted native test draft is archived with a binding HOLD. Exact-version stubs support the revised whole-operation API; dynamic behavior remains unobserved. Existing PCB models and the single 3500 mAh standard 2S battery remain. Supplier-minimum nut fails inherited engagement; no whole-hardware or vehicle eligibility.",
       "software": [
         {
           "name": "Python native target",
@@ -60754,6 +60754,12 @@
           "unknown_reason": "No 071 execution yet; intended3.11.15",
           "role": "planned native runtime",
           "evidence": "Protocol target only; actual runtime and full58pins must be recorded after execution."
+        },
+        {
+          "name": "Python (pure software validation)",
+          "version": "3.12.3",
+          "role": "hosted software validation",
+          "evidence": "Run47957295152 original provider archive and receipt in native-method/pure-software-full-green files; distinct from unexecuted3.11.15 native target."
         }
       ],
       "parts": [
@@ -60870,8 +60876,8 @@
         },
         {
           "path": "tools/dispatch_research_history.py",
-          "sha256": "eeb0ba523feaf24c770cd4de9148a16a758b7b6c767baaef36feee08ccba6e9c",
-          "description": "Prospective071pure software contract/test-only or additive hostedCI selection; no observed software or native result."
+          "sha256": "b95514ce17bad194373345754d88033b5caeba0866d42879f8d179e4a8ee5032",
+          "description": "Guarded hosted inclusion of pure and prospective native helper contracts; optional native skips are not CAD qualification."
         },
         {
           "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
@@ -60917,6 +60923,106 @@
           "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/software-first-full-failure.json",
           "sha256": "d2a89ed7efe40cfa1779cb3240a41ecc09bffce6b435d8b8fae994447b3f161c",
           "description": "Original hosted full-pipeline failure after19purecontracts passed; historical artifact locator issue, no native result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/binding-source.zip",
+          "sha256": "3bd3ac2e6620627ef9645a1084f60c4f4569132447066f6fb8264022711594bd",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/boolean-binding-map.json",
+          "sha256": "9208b0970e0205e42ce15b4dda2f8142e7ac4b9722e87e27c0b0c4f8eb4b3967",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/boolean-binding-map.md",
+          "sha256": "6c5c69beef0856c20ce68ba9ab5c48e3f9167507f8b153121d6f0ba3c017dee5",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2-review.json",
+          "sha256": "7c24bc3c5f4b885d9b96fa4e3de128203e50373ab2d88e49533e17a0885e6cc3",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2-review.md",
+          "sha256": "4a1c31da1ec94bf8681982d848e84ff8e37ab575bbee1c8f3f24775dadb5a18b",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2.json",
+          "sha256": "da9df6608fcc0d91d7611a4ab7c6f68ac7052dac9b4432a25228da2a43ae580e",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/contract-v2.md",
+          "sha256": "2de7b3a2adaf186a72e95bbf0acbbe7aee7adb1a6f5fa0e9e986d35a879cdd31",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/prism-api-map.json",
+          "sha256": "2748ba39802ee3dc566d699f10950c595c551549c4fb71138db50ece164ed51a",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/prism-api-map.md",
+          "sha256": "359ee4c2b388ed94357ca5f28569b4f09f8d45cfb06e8d8b7cf4cf0dfe77312e",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/pure-final-review.json",
+          "sha256": "996d86d2f801fdf09c42fcc56b40db8b5fb8379909af80437560978fc2f5d3a9",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/pure-final-review.md",
+          "sha256": "861901039e685913235651b100666472e052c2e7b7b97c050d329f31905144ff",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/pure-software-full-green-provider.zip",
+          "sha256": "0d57af1dc73ec873dc60eaee86156ad6d3f3a9cc09864aa56d99083b7901ed2e",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/pure-software-full-green.json",
+          "sha256": "7b83d8015f5eca5fe69e9bbd31b1d05dea1b3b1162932bbf19c36bdedef1b2ff",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/scope.json",
+          "sha256": "c9eb3c15607d38a4bb6bc75db6033a2186a6006cb67a0e4777347be5e7b4d2b6",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-construction.json",
+          "sha256": "a3c28e6d8dde03685660df30e9cbb638223ba4ee62a21d602ddd76bff3b6e7c8",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-construction.md",
+          "sha256": "1656134debc6f5a91af627c406790f7feef2d163b703949b4a3948e5d6c4b8ad",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-review.json",
+          "sha256": "575103811140f19167fa3a64e957a40e493341427a00cd8e43e942fc5c96cc79",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/sweep-review.md",
+          "sha256": "7e8500b8f6c095fec32a97dd8d236a8ca1e66e79c64459bed0416db5bffb8e27",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/unexecuted-v1-hold.zip",
+          "sha256": "11d391bdc2dc21d58553ccf6ac903c22252b757aa092e8510dd2e33d5af37bed",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
+        },
+        {
+          "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+          "sha256": "9525ef7ba788f3899e7df2e611037f2941c7c9fd86fe58eeaf6ac2d4382227a2",
+          "description": "Prospective native071 method/API/test evidence or retained software validation/unexecuted HOLD. No native construction or target fit result."
         }
       ],
       "links": [

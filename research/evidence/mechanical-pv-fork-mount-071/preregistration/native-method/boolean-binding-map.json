@@ -1,0 +1,1404 @@
+{
+  "schema_version": 1,
+  "status": "Source-supported binding map; no implementation/adoption or native qualification",
+  "source_head": "acc29e56b152bb56b092e6d70d4927828a8c6738",
+  "test_observed": {
+    "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+    "sha256": "a4c9e9e8d71a966967dd084e2aa0d19e7c90b9ed3266ece6117cc7a2e89d23ec",
+    "unsupported_import_line": 153,
+    "unsupported_boolean_calls": [
+      212,
+      213
+    ],
+    "note": "Mutable unexecuted test draft; parent owns changes."
+  },
+  "execution": {
+    "local_expensive_admission": "DENIED",
+    "native_imports": false,
+    "tests": false,
+    "jobs": false,
+    "handles": null,
+    "installation": false,
+    "source_implementation_edits": false,
+    "delegation": false
+  },
+  "acquisition": {
+    "metadata_url": "https://pypi.org/pypi/cadquery-ocp-stubs/8.0.1.1.0/json",
+    "package": "cadquery-ocp-stubs",
+    "version": "8.0.1.1.0",
+    "downloaded_body_bytes": 218089,
+    "budget_bytes": 524288,
+    "remaining_bytes": 306199,
+    "wheel": {
+      "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+      "bytes": 2668105,
+      "provider_sha256": "e04f54e6f286b38422c5ab9240e3de9e5a484fc76b400a399c19df5b670581ed",
+      "whole_archive_sha256_verified": false
+    },
+    "receipt": ".tools/pv071-boolean-binding-source/acquisition.json",
+    "verification": "HTTPS200 exact metadata; HTTP206 exact Content-Range and length; ZIP EOCD+central directory/local filename/method/flags/sizes/CRC agreement; raw member CRC32 and SHA256; AST parsed relevant source (.pyi whole members except collections class excerpt), never imported; no whole wheel downloaded or hash-verified",
+    "members": [
+      {
+        "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+        "range": [
+          295546,
+          300480
+        ],
+        "range_bytes": 4935,
+        "range_sha256": "b8318ff545e29134146d6a1369072ede8bffd037244c52086ab97bfb86f1678a",
+        "path": "OCP-stubs/BRepAlgoAPI/__init__.pyi",
+        "flags": 0,
+        "method": 8,
+        "crc32": 3393283017,
+        "compressed_bytes": 4871,
+        "bytes": 60947,
+        "local_header_offset": 295546,
+        "filename_bytes": 34,
+        "raw_sha256": "0845eff65547a1e52431f39630c4a0f41e7a585544bc4a5d94e4bcd98101b29c",
+        "local_header_verified": true,
+        "crc_verified": true,
+        "ast_parse": true,
+        "raw_path": "BRepAlgoAPI.pyi",
+        "ast_parse_scope": "complete stub member"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+        "range": [
+          437977,
+          441418
+        ],
+        "range_bytes": 3442,
+        "range_sha256": "8b39418d3e9a8b5681cd0928c5ba73f4bf39daf0d416cae78e2cfaa7def65c6e",
+        "path": "OCP-stubs/BRepPrimAPI/__init__.pyi",
+        "flags": 0,
+        "method": 8,
+        "crc32": 3262050178,
+        "compressed_bytes": 3378,
+        "bytes": 33915,
+        "local_header_offset": 437977,
+        "filename_bytes": 34,
+        "raw_sha256": "90436df63ccc91916feb1f034f5bdf0f8d3a54dc89f094bb1d969e104c0e98cf",
+        "local_header_verified": true,
+        "crc_verified": true,
+        "ast_parse": true,
+        "raw_path": "BRepPrimAPI.pyi",
+        "ast_parse_scope": "complete stub member"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+        "range": [
+          318687,
+          333424
+        ],
+        "range_bytes": 14738,
+        "range_sha256": "5576d28bd4c1d5077f94a019e36ed398f66f52a792697ca192564fbb71ea60e3",
+        "path": "OCP-stubs/BRepBuilderAPI/__init__.pyi",
+        "flags": 0,
+        "method": 8,
+        "crc32": 1805910035,
+        "compressed_bytes": 14671,
+        "bytes": 108615,
+        "local_header_offset": 318687,
+        "filename_bytes": 37,
+        "raw_sha256": "150c1534f65df8662a4f208b96c8dea822777ba33b48c89dbfbb81e1a50513c4",
+        "local_header_verified": true,
+        "crc_verified": true,
+        "ast_parse": true,
+        "raw_path": "BRepBuilderAPI.pyi",
+        "ast_parse_scope": "complete stub member"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+        "range": [
+          245880,
+          263124
+        ],
+        "range_bytes": 17245,
+        "range_sha256": "d2e4b297b0d817b8f98589b8ac660fd24d0836d48b0f7babbc36b950da893fed",
+        "path": "OCP-stubs/BOPAlgo/__init__.pyi",
+        "flags": 0,
+        "method": 8,
+        "crc32": 2909411320,
+        "compressed_bytes": 17185,
+        "bytes": 302421,
+        "local_header_offset": 245880,
+        "filename_bytes": 30,
+        "raw_sha256": "c769d0e5b20a8b27528697e372b8ebd176ff19ca53f1dfdad283abdf6b749c47",
+        "local_header_verified": true,
+        "crc_verified": true,
+        "ast_parse": true,
+        "raw_path": "BOPAlgo.pyi",
+        "ast_parse_scope": "complete stub member"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+        "range": [
+          2262114,
+          2264063
+        ],
+        "range_bytes": 1950,
+        "range_sha256": "d26a1177d2cbdc329ebad6cbda90e38f2cc2e5f65d38e784713e58c32f3366fb",
+        "path": "OCP-stubs/TopTools/__init__.pyi",
+        "flags": 0,
+        "method": 8,
+        "crc32": 2882390129,
+        "compressed_bytes": 1889,
+        "bytes": 10358,
+        "local_header_offset": 2262114,
+        "filename_bytes": 31,
+        "raw_sha256": "f13005cf3181f2ae341b8496dcfcba82c52984d15f34826d606c76e5417c329b",
+        "local_header_verified": true,
+        "crc_verified": true,
+        "ast_parse": true,
+        "raw_path": "TopTools.pyi",
+        "ast_parse_scope": "complete stub member"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/46/7f/b91cd251ad52e3540b24f5f4536681c51647376a1700fd82cbbcd6f32d02/cadquery_ocp_stubs-8.0.1.1.0-py3-none-manylinux_2_28_x86_64.whl",
+        "range": [
+          2464738,
+          2569297
+        ],
+        "range_bytes": 104560,
+        "range_sha256": "ff8897f505d4785250c1826315cba4be2a5a538ee60ed06ddbbd8a65e6a75563",
+        "path": "OCP-stubs/collections/__init__.pyi",
+        "flags": 0,
+        "method": 8,
+        "crc32": 1941864907,
+        "compressed_bytes": 104496,
+        "bytes": 3420799,
+        "local_header_offset": 2464738,
+        "filename_bytes": 34,
+        "raw_sha256": "dad4c1b7f6f942476bd77219351786f883a54cbb9163aca7f79b079f5fa2d0eb",
+        "local_header_verified": true,
+        "crc_verified": true,
+        "ast_parse": true,
+        "raw_path": null,
+        "ast_parse_scope": "extracted List_TopoDS_Shape class only"
+      }
+    ]
+  },
+  "boolean_api": {
+    "verdict": "HasErrors/HasWarnings/GetReport/DumpErrors/DumpWarnings are NOT declared/exposed by exact-version Common/Cut binding inventory or its complete declared inheritance; source predicts missing-attribute failure. Native no-VTK binary was not imported, so negative dynamic observation is not claimed.",
+    "classes": [
+      {
+        "source": "BRepAlgoAPI.pyi",
+        "line": 599,
+        "end_line": 793,
+        "bases": [
+          "BRepAlgoAPI_BooleanOperation",
+          "BRepAlgoAPI_BuilderAlgo",
+          "BRepAlgoAPI_Algo",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_MakeShape",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_Command"
+        ],
+        "methods": [
+          {
+            "name": "Build",
+            "line": 608,
+            "end_line": 611,
+            "signature": "def Build(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "Performs the Boolean operation."
+          },
+          {
+            "name": "Check",
+            "line": 613,
+            "end_line": 616,
+            "signature": "def Check(self) -> None:",
+            "doc": "Raises NotDone if done is false."
+          },
+          {
+            "name": "DSFiller",
+            "line": 623,
+            "end_line": 626,
+            "signature": "def DSFiller(self) -> OCP.BOPAlgo.BOPAlgo_PaveFiller:",
+            "doc": "Returns the Intersection tool"
+          },
+          {
+            "name": "IsDone",
+            "line": 673,
+            "end_line": 673,
+            "signature": "def IsDone(self) -> bool:",
+            "doc": null
+          },
+          {
+            "name": "Shape",
+            "line": 750,
+            "end_line": 753,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns a shape built by the shape construction algorithm. Does not check if the shape is built."
+          }
+        ]
+      },
+      {
+        "source": "BRepAlgoAPI.pyi",
+        "line": 796,
+        "end_line": 990,
+        "bases": [
+          "BRepAlgoAPI_BooleanOperation",
+          "BRepAlgoAPI_BuilderAlgo",
+          "BRepAlgoAPI_Algo",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_MakeShape",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_Command"
+        ],
+        "methods": [
+          {
+            "name": "Build",
+            "line": 805,
+            "end_line": 808,
+            "signature": "def Build(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "Performs the Boolean operation."
+          },
+          {
+            "name": "Check",
+            "line": 810,
+            "end_line": 813,
+            "signature": "def Check(self) -> None:",
+            "doc": "Raises NotDone if done is false."
+          },
+          {
+            "name": "DSFiller",
+            "line": 820,
+            "end_line": 823,
+            "signature": "def DSFiller(self) -> OCP.BOPAlgo.BOPAlgo_PaveFiller:",
+            "doc": "Returns the Intersection tool"
+          },
+          {
+            "name": "IsDone",
+            "line": 870,
+            "end_line": 870,
+            "signature": "def IsDone(self) -> bool:",
+            "doc": null
+          },
+          {
+            "name": "Shape",
+            "line": 947,
+            "end_line": 950,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns a shape built by the shape construction algorithm. Does not check if the shape is built."
+          }
+        ]
+      },
+      {
+        "source": "BRepAlgoAPI.pyi",
+        "line": 263,
+        "end_line": 451,
+        "bases": [
+          "BRepAlgoAPI_BuilderAlgo",
+          "BRepAlgoAPI_Algo",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_MakeShape",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_Command"
+        ],
+        "methods": [
+          {
+            "name": "Build",
+            "line": 272,
+            "end_line": 275,
+            "signature": "def Build(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "Performs the Boolean operation."
+          },
+          {
+            "name": "Check",
+            "line": 277,
+            "end_line": 280,
+            "signature": "def Check(self) -> None:",
+            "doc": "Raises NotDone if done is false."
+          },
+          {
+            "name": "DSFiller",
+            "line": 287,
+            "end_line": 290,
+            "signature": "def DSFiller(self) -> OCP.BOPAlgo.BOPAlgo_PaveFiller:",
+            "doc": "Returns the Intersection tool"
+          },
+          {
+            "name": "IsDone",
+            "line": 337,
+            "end_line": 337,
+            "signature": "def IsDone(self) -> bool:",
+            "doc": null
+          },
+          {
+            "name": "Shape",
+            "line": 414,
+            "end_line": 417,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns a shape built by the shape construction algorithm. Does not check if the shape is built."
+          }
+        ]
+      },
+      {
+        "source": "BRepAlgoAPI.pyi",
+        "line": 102,
+        "end_line": 260,
+        "bases": [
+          "BRepAlgoAPI_Algo",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_MakeShape",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_Command"
+        ],
+        "methods": [
+          {
+            "name": "Build",
+            "line": 111,
+            "end_line": 114,
+            "signature": "def Build(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "Performs the algorithm"
+          },
+          {
+            "name": "Check",
+            "line": 116,
+            "end_line": 119,
+            "signature": "def Check(self) -> None:",
+            "doc": "Raises NotDone if done is false."
+          },
+          {
+            "name": "DSFiller",
+            "line": 126,
+            "end_line": 129,
+            "signature": "def DSFiller(self) -> OCP.BOPAlgo.BOPAlgo_PaveFiller:",
+            "doc": "Returns the Intersection tool"
+          },
+          {
+            "name": "IsDone",
+            "line": 176,
+            "end_line": 176,
+            "signature": "def IsDone(self) -> bool:",
+            "doc": null
+          },
+          {
+            "name": "Shape",
+            "line": 238,
+            "end_line": 241,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns a shape built by the shape construction algorithm. Does not check if the shape is built."
+          }
+        ]
+      },
+      {
+        "source": "BRepAlgoAPI.pyi",
+        "line": 32,
+        "end_line": 99,
+        "bases": [
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_MakeShape",
+          "OCP.BRepBuilderAPI.BRepBuilderAPI_Command"
+        ],
+        "methods": [
+          {
+            "name": "Build",
+            "line": 36,
+            "end_line": 39,
+            "signature": "def Build(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "This is called by Shape(). It does nothing but may be redefined."
+          },
+          {
+            "name": "Check",
+            "line": 41,
+            "end_line": 44,
+            "signature": "def Check(self) -> None:",
+            "doc": "Raises NotDone if done is false."
+          },
+          {
+            "name": "IsDone",
+            "line": 61,
+            "end_line": 61,
+            "signature": "def IsDone(self) -> bool:",
+            "doc": null
+          },
+          {
+            "name": "Shape",
+            "line": 88,
+            "end_line": 91,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns a shape built by the shape construction algorithm. Does not check if the shape is built."
+          }
+        ]
+      },
+      {
+        "source": "BRepBuilderAPI.pyi",
+        "line": 194,
+        "end_line": 236,
+        "bases": [
+          "BRepBuilderAPI_Command"
+        ],
+        "methods": [
+          {
+            "name": "Build",
+            "line": 198,
+            "end_line": 201,
+            "signature": "def Build(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "This is called by Shape(). It does nothing but may be redefined."
+          },
+          {
+            "name": "Check",
+            "line": 203,
+            "end_line": 206,
+            "signature": "def Check(self) -> None:",
+            "doc": "Raises NotDone if done is false."
+          },
+          {
+            "name": "IsDone",
+            "line": 218,
+            "end_line": 218,
+            "signature": "def IsDone(self) -> bool:",
+            "doc": null
+          },
+          {
+            "name": "Shape",
+            "line": 225,
+            "end_line": 228,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns a shape built by the shape construction algorithm. Raises exception StdFail_NotDone if the shape was not built."
+          }
+        ]
+      },
+      {
+        "source": "BRepBuilderAPI.pyi",
+        "line": 174,
+        "end_line": 191,
+        "bases": [],
+        "methods": [
+          {
+            "name": "Check",
+            "line": 178,
+            "end_line": 181,
+            "signature": "def Check(self) -> None:",
+            "doc": "Raises NotDone if done is false."
+          },
+          {
+            "name": "IsDone",
+            "line": 183,
+            "end_line": 183,
+            "signature": "def IsDone(self) -> bool:",
+            "doc": null
+          }
+        ]
+      }
+    ],
+    "check_class": {
+      "source": "BRepAlgoAPI.pyi",
+      "line": 454,
+      "end_line": 596,
+      "bases": [
+        "OCP.BOPAlgo.BOPAlgo_Options"
+      ],
+      "methods": [
+        {
+          "name": "DumpErrors",
+          "line": 483,
+          "end_line": 486,
+          "signature": "def DumpErrors(self, theOS: io.BytesIO) -> None:",
+          "doc": "Dumps the error status into the given stream"
+        },
+        {
+          "name": "DumpWarnings",
+          "line": 488,
+          "end_line": 491,
+          "signature": "def DumpWarnings(self, theOS: io.BytesIO) -> None:",
+          "doc": "Dumps the warning statuses into the given stream"
+        },
+        {
+          "name": "GetReport",
+          "line": 504,
+          "end_line": 507,
+          "signature": "def GetReport(self) -> OCP.Message.Message_Report:",
+          "doc": "Returns report collecting all errors and warnings"
+        },
+        {
+          "name": "HasErrors",
+          "line": 514,
+          "end_line": 517,
+          "signature": "def HasErrors(self) -> bool:",
+          "doc": "Returns true if algorithm has failed"
+        },
+        {
+          "name": "HasWarnings",
+          "line": 524,
+          "end_line": 527,
+          "signature": "def HasWarnings(self) -> bool:",
+          "doc": "Returns true if algorithm has generated some warning alerts"
+        },
+        {
+          "name": "Perform",
+          "line": 534,
+          "end_line": 537,
+          "signature": "def Perform(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+          "doc": "Performs the check."
+        }
+      ]
+    },
+    "filler_class": {
+      "source": "BOPAlgo.pyi",
+      "line": 5748,
+      "end_line": 5916,
+      "bases": [
+        "BOPAlgo_Algo",
+        "BOPAlgo_Options"
+      ],
+      "methods": [
+        {
+          "name": "DumpErrors",
+          "line": 5791,
+          "end_line": 5794,
+          "signature": "def DumpErrors(self, theOS: io.BytesIO) -> None:",
+          "doc": "Dumps the error status into the given stream"
+        },
+        {
+          "name": "DumpWarnings",
+          "line": 5796,
+          "end_line": 5799,
+          "signature": "def DumpWarnings(self, theOS: io.BytesIO) -> None:",
+          "doc": "Dumps the warning statuses into the given stream"
+        },
+        {
+          "name": "GetReport",
+          "line": 5812,
+          "end_line": 5815,
+          "signature": "def GetReport(self) -> OCP.Message.Message_Report:",
+          "doc": "Returns report collecting all errors and warnings"
+        },
+        {
+          "name": "HasErrors",
+          "line": 5827,
+          "end_line": 5830,
+          "signature": "def HasErrors(self) -> bool:",
+          "doc": "Returns true if algorithm has failed"
+        },
+        {
+          "name": "HasWarnings",
+          "line": 5837,
+          "end_line": 5840,
+          "signature": "def HasWarnings(self) -> bool:",
+          "doc": "Returns true if algorithm has generated some warning alerts"
+        },
+        {
+          "name": "Perform",
+          "line": 5854,
+          "end_line": 5854,
+          "signature": "def Perform(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+          "doc": null
+        }
+      ]
+    },
+    "limits": "BRepAlgoAPI_Check is separate check algorithm, not completed Common/Cut operation. DSFiller status covers pave/intersection phase, not final whole-operation Boolean. No declared GetReport/Builder accessor closes this whole-operation gap. IsDone+nonnull+native validity do not prove warning absence. Missing status must be explicit unavailable/ineligible, never false/zero/pass."
+  },
+  "list_factory": {
+    "unsupported": "from OCP.TopTools import TopTools_ListOfShape is absent from full exact-version TopTools export inventory and declarations; dynamic native import not run.",
+    "toptools_declared_exports": [
+      "TopTools",
+      "TopTools_FormatVersion",
+      "TopTools_LocationSet",
+      "TopTools_ShapeMapHasher",
+      "TopTools_ShapeSet",
+      "TopTools_FormatVersion_CURRENT",
+      "TopTools_FormatVersion_LOWER",
+      "TopTools_FormatVersion_UPPER",
+      "TopTools_FormatVersion_VERSION_1",
+      "TopTools_FormatVersion_VERSION_2",
+      "TopTools_FormatVersion_VERSION_3"
+    ],
+    "supported_import": "from OCP.collections import List_TopoDS_Shape",
+    "factory": {
+      "source_member": "OCP-stubs/collections/__init__.pyi",
+      "class_name": "List_TopoDS_Shape",
+      "full_member_line": 83939,
+      "excerpt_path": "collections-List_TopoDS_Shape.pyi",
+      "excerpt_sha256": "7107deba18dd42aaa4bafea8584363afff8424d9ba04acc6b739f635b3e77490",
+      "methods": [
+        {
+          "line_in_full_member": 83949,
+          "signature": "@overload\ndef Append(self, theItem: OCP.TopoDS.TopoDS_Shape) -> OCP.TopoDS.TopoDS_Shape:"
+        },
+        {
+          "line_in_full_member": 83959,
+          "signature": "@overload\ndef Append(self, theOther: List_TopoDS_Shape) -> None:"
+        },
+        {
+          "line_in_full_member": 84028,
+          "signature": "@overload\ndef __init__(self) -> None:"
+        },
+        {
+          "line_in_full_member": 84031,
+          "signature": "@overload\ndef __init__(self, theAllocator: OCP.NCollection.NCollection_BaseAllocator) -> None:"
+        },
+        {
+          "line_in_full_member": 84034,
+          "signature": "@overload\ndef __init__(self, theOther: List_TopoDS_Shape) -> None:"
+        }
+      ]
+    },
+    "usage": "List_TopoDS_Shape() then Append(raw TopoDS_Shape), used as SetArguments/SetTools exact argument type. This matches frozen boolean.raw; no old source edits."
+  },
+  "whole_operation_alternative": {
+    "disposition": "Source-supported candidate only; parent must independently select/review before testfreeze. No implementation or adoption.",
+    "class_name": "OCP.BOPAlgo.BOPAlgo_BOP",
+    "classes": [
+      {
+        "source": "BOPAlgo.pyi",
+        "line": 8359,
+        "end_line": 8634,
+        "bases": [
+          "BOPAlgo_ToolsProvider",
+          "BOPAlgo_Builder",
+          "BOPAlgo_BuilderShape",
+          "BOPAlgo_Algo",
+          "BOPAlgo_Options"
+        ],
+        "methods": [
+          {
+            "name": "DumpErrors",
+            "line": 8424,
+            "end_line": 8427,
+            "signature": "def DumpErrors(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the error status into the given stream"
+          },
+          {
+            "name": "DumpWarnings",
+            "line": 8429,
+            "end_line": 8432,
+            "signature": "def DumpWarnings(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the warning statuses into the given stream"
+          },
+          {
+            "name": "GetReport",
+            "line": 8450,
+            "end_line": 8453,
+            "signature": "def GetReport(self) -> OCP.Message.Message_Report:",
+            "doc": "Returns report collecting all errors and warnings"
+          },
+          {
+            "name": "HasErrors",
+            "line": 8470,
+            "end_line": 8473,
+            "signature": "def HasErrors(self) -> bool:",
+            "doc": "Returns true if algorithm has failed"
+          },
+          {
+            "name": "HasWarnings",
+            "line": 8495,
+            "end_line": 8498,
+            "signature": "def HasWarnings(self) -> bool:",
+            "doc": "Returns true if algorithm has generated some warning alerts"
+          },
+          {
+            "name": "NonDestructive",
+            "line": 8520,
+            "end_line": 8523,
+            "signature": "def NonDestructive(self) -> bool:",
+            "doc": "Returns the flag that defines the mode of treatment. In non-destructive mode the argument shapes are not modified. Instead a copy of a sub-shape is created in the result if it is needed to be updated."
+          },
+          {
+            "name": "Operation",
+            "line": 8525,
+            "end_line": 8525,
+            "signature": "def Operation(self) -> BOPAlgo_Operation:",
+            "doc": null
+          },
+          {
+            "name": "Perform",
+            "line": 8542,
+            "end_line": 8542,
+            "signature": "def Perform(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": null
+          },
+          {
+            "name": "RunParallel",
+            "line": 8549,
+            "end_line": 8552,
+            "signature": "def RunParallel(self) -> bool:",
+            "doc": "Returns the flag of parallel processing"
+          },
+          {
+            "name": "SetArguments",
+            "line": 8554,
+            "end_line": 8557,
+            "signature": "def SetArguments(self, theLS: OCP.collections.List_TopoDS_Shape) -> None:",
+            "doc": "Sets the list of arguments for the operation."
+          },
+          {
+            "name": "SetNonDestructive",
+            "line": 8574,
+            "end_line": 8577,
+            "signature": "def SetNonDestructive(self, theFlag: bool) -> None:",
+            "doc": "Sets the flag that defines the mode of treatment. In non-destructive mode the argument shapes are not modified. Instead a copy of a sub-shape is created in the result if it is needed to be updated. This flag is taken into account if internal PaveFiller is used only. In the case of calling PerformWithFiller the corresponding flag of that PaveFiller is in force."
+          },
+          {
+            "name": "SetOperation",
+            "line": 8579,
+            "end_line": 8579,
+            "signature": "def SetOperation(self, theOperation: BOPAlgo_Operation) -> None:",
+            "doc": null
+          },
+          {
+            "name": "SetRunParallel",
+            "line": 8587,
+            "end_line": 8590,
+            "signature": "def SetRunParallel(self, theFlag: bool) -> None:",
+            "doc": "Set the flag of parallel processing if <theFlag> is true the parallel processing is switched on if <theFlag> is false the parallel processing is switched off"
+          },
+          {
+            "name": "SetTools",
+            "line": 8597,
+            "end_line": 8600,
+            "signature": "def SetTools(self, theShapes: OCP.collections.List_TopoDS_Shape) -> None:",
+            "doc": "Adds the Tool arguments of the operation"
+          },
+          {
+            "name": "Shape",
+            "line": 8607,
+            "end_line": 8610,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns the result of algorithm"
+          },
+          {
+            "name": "__init__",
+            "line": 8628,
+            "end_line": 8628,
+            "signature": "@overload\ndef __init__(self) -> None:",
+            "doc": null
+          },
+          {
+            "name": "__init__",
+            "line": 8631,
+            "end_line": 8631,
+            "signature": "@overload\ndef __init__(self, theAllocator: OCP.NCollection.NCollection_BaseAllocator) -> None:",
+            "doc": null
+          }
+        ]
+      },
+      {
+        "source": "BOPAlgo.pyi",
+        "line": 4837,
+        "end_line": 5111,
+        "bases": [
+          "BOPAlgo_Builder",
+          "BOPAlgo_BuilderShape",
+          "BOPAlgo_Algo",
+          "BOPAlgo_Options"
+        ],
+        "methods": [
+          {
+            "name": "DumpErrors",
+            "line": 4902,
+            "end_line": 4905,
+            "signature": "def DumpErrors(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the error status into the given stream"
+          },
+          {
+            "name": "DumpWarnings",
+            "line": 4907,
+            "end_line": 4910,
+            "signature": "def DumpWarnings(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the warning statuses into the given stream"
+          },
+          {
+            "name": "GetReport",
+            "line": 4928,
+            "end_line": 4931,
+            "signature": "def GetReport(self) -> OCP.Message.Message_Report:",
+            "doc": "Returns report collecting all errors and warnings"
+          },
+          {
+            "name": "HasErrors",
+            "line": 4948,
+            "end_line": 4951,
+            "signature": "def HasErrors(self) -> bool:",
+            "doc": "Returns true if algorithm has failed"
+          },
+          {
+            "name": "HasWarnings",
+            "line": 4973,
+            "end_line": 4976,
+            "signature": "def HasWarnings(self) -> bool:",
+            "doc": "Returns true if algorithm has generated some warning alerts"
+          },
+          {
+            "name": "NonDestructive",
+            "line": 4998,
+            "end_line": 5001,
+            "signature": "def NonDestructive(self) -> bool:",
+            "doc": "Returns the flag that defines the mode of treatment. In non-destructive mode the argument shapes are not modified. Instead a copy of a sub-shape is created in the result if it is needed to be updated."
+          },
+          {
+            "name": "Perform",
+            "line": 5018,
+            "end_line": 5021,
+            "signature": "def Perform(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "Performs the operation. The intersection will be performed also."
+          },
+          {
+            "name": "RunParallel",
+            "line": 5028,
+            "end_line": 5031,
+            "signature": "def RunParallel(self) -> bool:",
+            "doc": "Returns the flag of parallel processing"
+          },
+          {
+            "name": "SetArguments",
+            "line": 5033,
+            "end_line": 5036,
+            "signature": "def SetArguments(self, theLS: OCP.collections.List_TopoDS_Shape) -> None:",
+            "doc": "Sets the list of arguments for the operation."
+          },
+          {
+            "name": "SetNonDestructive",
+            "line": 5053,
+            "end_line": 5056,
+            "signature": "def SetNonDestructive(self, theFlag: bool) -> None:",
+            "doc": "Sets the flag that defines the mode of treatment. In non-destructive mode the argument shapes are not modified. Instead a copy of a sub-shape is created in the result if it is needed to be updated. This flag is taken into account if internal PaveFiller is used only. In the case of calling PerformWithFiller the corresponding flag of that PaveFiller is in force."
+          },
+          {
+            "name": "SetRunParallel",
+            "line": 5064,
+            "end_line": 5067,
+            "signature": "def SetRunParallel(self, theFlag: bool) -> None:",
+            "doc": "Set the flag of parallel processing if <theFlag> is true the parallel processing is switched on if <theFlag> is false the parallel processing is switched off"
+          },
+          {
+            "name": "SetTools",
+            "line": 5074,
+            "end_line": 5077,
+            "signature": "def SetTools(self, theShapes: OCP.collections.List_TopoDS_Shape) -> None:",
+            "doc": "Adds the Tool arguments of the operation"
+          },
+          {
+            "name": "Shape",
+            "line": 5084,
+            "end_line": 5087,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns the result of algorithm"
+          },
+          {
+            "name": "__init__",
+            "line": 5105,
+            "end_line": 5105,
+            "signature": "@overload\ndef __init__(self) -> None:",
+            "doc": null
+          },
+          {
+            "name": "__init__",
+            "line": 5108,
+            "end_line": 5108,
+            "signature": "@overload\ndef __init__(self, theAllocator: OCP.NCollection.NCollection_BaseAllocator) -> None:",
+            "doc": null
+          }
+        ]
+      },
+      {
+        "source": "BOPAlgo.pyi",
+        "line": 4257,
+        "end_line": 4516,
+        "bases": [
+          "BOPAlgo_BuilderShape",
+          "BOPAlgo_Algo",
+          "BOPAlgo_Options"
+        ],
+        "methods": [
+          {
+            "name": "DumpErrors",
+            "line": 4317,
+            "end_line": 4320,
+            "signature": "def DumpErrors(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the error status into the given stream"
+          },
+          {
+            "name": "DumpWarnings",
+            "line": 4322,
+            "end_line": 4325,
+            "signature": "def DumpWarnings(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the warning statuses into the given stream"
+          },
+          {
+            "name": "GetReport",
+            "line": 4343,
+            "end_line": 4346,
+            "signature": "def GetReport(self) -> OCP.Message.Message_Report:",
+            "doc": "Returns report collecting all errors and warnings"
+          },
+          {
+            "name": "HasErrors",
+            "line": 4363,
+            "end_line": 4366,
+            "signature": "def HasErrors(self) -> bool:",
+            "doc": "Returns true if algorithm has failed"
+          },
+          {
+            "name": "HasWarnings",
+            "line": 4388,
+            "end_line": 4391,
+            "signature": "def HasWarnings(self) -> bool:",
+            "doc": "Returns true if algorithm has generated some warning alerts"
+          },
+          {
+            "name": "NonDestructive",
+            "line": 4413,
+            "end_line": 4416,
+            "signature": "def NonDestructive(self) -> bool:",
+            "doc": "Returns the flag that defines the mode of treatment. In non-destructive mode the argument shapes are not modified. Instead a copy of a sub-shape is created in the result if it is needed to be updated."
+          },
+          {
+            "name": "Perform",
+            "line": 4433,
+            "end_line": 4436,
+            "signature": "def Perform(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "Performs the operation. The intersection will be performed also."
+          },
+          {
+            "name": "RunParallel",
+            "line": 4443,
+            "end_line": 4446,
+            "signature": "def RunParallel(self) -> bool:",
+            "doc": "Returns the flag of parallel processing"
+          },
+          {
+            "name": "SetArguments",
+            "line": 4448,
+            "end_line": 4451,
+            "signature": "def SetArguments(self, theLS: OCP.collections.List_TopoDS_Shape) -> None:",
+            "doc": "Sets the list of arguments for the operation."
+          },
+          {
+            "name": "SetNonDestructive",
+            "line": 4468,
+            "end_line": 4471,
+            "signature": "def SetNonDestructive(self, theFlag: bool) -> None:",
+            "doc": "Sets the flag that defines the mode of treatment. In non-destructive mode the argument shapes are not modified. Instead a copy of a sub-shape is created in the result if it is needed to be updated. This flag is taken into account if internal PaveFiller is used only. In the case of calling PerformWithFiller the corresponding flag of that PaveFiller is in force."
+          },
+          {
+            "name": "SetRunParallel",
+            "line": 4479,
+            "end_line": 4482,
+            "signature": "def SetRunParallel(self, theFlag: bool) -> None:",
+            "doc": "Set the flag of parallel processing if <theFlag> is true the parallel processing is switched on if <theFlag> is false the parallel processing is switched off"
+          },
+          {
+            "name": "Shape",
+            "line": 4494,
+            "end_line": 4497,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns the result of algorithm"
+          },
+          {
+            "name": "__init__",
+            "line": 4510,
+            "end_line": 4510,
+            "signature": "@overload\ndef __init__(self) -> None:",
+            "doc": null
+          },
+          {
+            "name": "__init__",
+            "line": 4513,
+            "end_line": 4513,
+            "signature": "@overload\ndef __init__(self, theAllocator: OCP.NCollection.NCollection_BaseAllocator) -> None:",
+            "doc": null
+          }
+        ]
+      },
+      {
+        "source": "BOPAlgo.pyi",
+        "line": 4092,
+        "end_line": 4254,
+        "bases": [
+          "BOPAlgo_Algo",
+          "BOPAlgo_Options"
+        ],
+        "methods": [
+          {
+            "name": "DumpErrors",
+            "line": 4121,
+            "end_line": 4124,
+            "signature": "def DumpErrors(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the error status into the given stream"
+          },
+          {
+            "name": "DumpWarnings",
+            "line": 4126,
+            "end_line": 4129,
+            "signature": "def DumpWarnings(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the warning statuses into the given stream"
+          },
+          {
+            "name": "GetReport",
+            "line": 4147,
+            "end_line": 4150,
+            "signature": "def GetReport(self) -> OCP.Message.Message_Report:",
+            "doc": "Returns report collecting all errors and warnings"
+          },
+          {
+            "name": "HasErrors",
+            "line": 4162,
+            "end_line": 4165,
+            "signature": "def HasErrors(self) -> bool:",
+            "doc": "Returns true if algorithm has failed"
+          },
+          {
+            "name": "HasWarnings",
+            "line": 4187,
+            "end_line": 4190,
+            "signature": "def HasWarnings(self) -> bool:",
+            "doc": "Returns true if algorithm has generated some warning alerts"
+          },
+          {
+            "name": "Perform",
+            "line": 4207,
+            "end_line": 4210,
+            "signature": "def Perform(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "The main method to implement the operation Providing the range allows to enable Progress indicator User break functionalities."
+          },
+          {
+            "name": "RunParallel",
+            "line": 4212,
+            "end_line": 4215,
+            "signature": "def RunParallel(self) -> bool:",
+            "doc": "Returns the flag of parallel processing"
+          },
+          {
+            "name": "SetRunParallel",
+            "line": 4228,
+            "end_line": 4231,
+            "signature": "def SetRunParallel(self, theFlag: bool) -> None:",
+            "doc": "Set the flag of parallel processing if <theFlag> is true the parallel processing is switched on if <theFlag> is false the parallel processing is switched off"
+          },
+          {
+            "name": "Shape",
+            "line": 4243,
+            "end_line": 4246,
+            "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+            "doc": "Returns the result of algorithm"
+          }
+        ]
+      },
+      {
+        "source": "BOPAlgo.pyi",
+        "line": 3977,
+        "end_line": 4089,
+        "bases": [
+          "BOPAlgo_Options"
+        ],
+        "methods": [
+          {
+            "name": "DumpErrors",
+            "line": 4006,
+            "end_line": 4009,
+            "signature": "def DumpErrors(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the error status into the given stream"
+          },
+          {
+            "name": "DumpWarnings",
+            "line": 4011,
+            "end_line": 4014,
+            "signature": "def DumpWarnings(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the warning statuses into the given stream"
+          },
+          {
+            "name": "GetReport",
+            "line": 4027,
+            "end_line": 4030,
+            "signature": "def GetReport(self) -> OCP.Message.Message_Report:",
+            "doc": "Returns report collecting all errors and warnings"
+          },
+          {
+            "name": "HasErrors",
+            "line": 4037,
+            "end_line": 4040,
+            "signature": "def HasErrors(self) -> bool:",
+            "doc": "Returns true if algorithm has failed"
+          },
+          {
+            "name": "HasWarnings",
+            "line": 4047,
+            "end_line": 4050,
+            "signature": "def HasWarnings(self) -> bool:",
+            "doc": "Returns true if algorithm has generated some warning alerts"
+          },
+          {
+            "name": "Perform",
+            "line": 4052,
+            "end_line": 4055,
+            "signature": "def Perform(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+            "doc": "The main method to implement the operation Providing the range allows to enable Progress indicator User break functionalities."
+          },
+          {
+            "name": "RunParallel",
+            "line": 4057,
+            "end_line": 4060,
+            "signature": "def RunParallel(self) -> bool:",
+            "doc": "Returns the flag of parallel processing"
+          },
+          {
+            "name": "SetRunParallel",
+            "line": 4073,
+            "end_line": 4076,
+            "signature": "def SetRunParallel(self, theFlag: bool) -> None:",
+            "doc": "Set the flag of parallel processing if <theFlag> is true the parallel processing is switched on if <theFlag> is false the parallel processing is switched off"
+          }
+        ]
+      },
+      {
+        "source": "BOPAlgo.pyi",
+        "line": 3861,
+        "end_line": 3974,
+        "bases": [],
+        "methods": [
+          {
+            "name": "DumpErrors",
+            "line": 3890,
+            "end_line": 3893,
+            "signature": "def DumpErrors(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the error status into the given stream"
+          },
+          {
+            "name": "DumpWarnings",
+            "line": 3895,
+            "end_line": 3898,
+            "signature": "def DumpWarnings(self, theOS: io.BytesIO) -> None:",
+            "doc": "Dumps the warning statuses into the given stream"
+          },
+          {
+            "name": "GetReport",
+            "line": 3911,
+            "end_line": 3914,
+            "signature": "def GetReport(self) -> OCP.Message.Message_Report:",
+            "doc": "Returns report collecting all errors and warnings"
+          },
+          {
+            "name": "HasErrors",
+            "line": 3921,
+            "end_line": 3924,
+            "signature": "def HasErrors(self) -> bool:",
+            "doc": "Returns true if algorithm has failed"
+          },
+          {
+            "name": "HasWarnings",
+            "line": 3931,
+            "end_line": 3934,
+            "signature": "def HasWarnings(self) -> bool:",
+            "doc": "Returns true if algorithm has generated some warning alerts"
+          },
+          {
+            "name": "RunParallel",
+            "line": 3936,
+            "end_line": 3939,
+            "signature": "def RunParallel(self) -> bool:",
+            "doc": "Returns the flag of parallel processing"
+          },
+          {
+            "name": "SetRunParallel",
+            "line": 3952,
+            "end_line": 3955,
+            "signature": "def SetRunParallel(self, theFlag: bool) -> None:",
+            "doc": "Set the flag of parallel processing if <theFlag> is true the parallel processing is switched on if <theFlag> is false the parallel processing is switched off"
+          },
+          {
+            "name": "__init__",
+            "line": 3968,
+            "end_line": 3968,
+            "signature": "@overload\ndef __init__(self) -> None:",
+            "doc": null
+          },
+          {
+            "name": "__init__",
+            "line": 3971,
+            "end_line": 3971,
+            "signature": "@overload\ndef __init__(self, theAllocator: OCP.NCollection.NCollection_BaseAllocator) -> None:",
+            "doc": null
+          }
+        ]
+      }
+    ],
+    "enum": {
+      "source": "BOPAlgo.pyi",
+      "line": 6774,
+      "end_line": 6829,
+      "bases": [],
+      "methods": []
+    },
+    "enum_values": {
+      "COMMON": 0,
+      "FUSE": 1,
+      "CUT": 2
+    },
+    "enum_safe_names": [
+      "BOPAlgo_Operation.BOPAlgo_COMMON",
+      "BOPAlgo_Operation.BOPAlgo_CUT",
+      "BOPAlgo_Operation.BOPAlgo_FUSE"
+    ],
+    "contract": "Fresh BOPAlgo_BOP(); set per-instance NonDestructiveTrue and RunParallelFalse before Perform; set distinct object/tool List_TopoDS_Shape groups and explicit operation enum. Perform() returns None normally or raises; no IsDone method is declared. Then inspect this SAME whole-operation object HasErrors()/HasWarnings(), preserve GetReport()/Dump* output, and independently validate Shape() null/type/dimension/native validity/finite volume/bounds/operand state. This is a source/API contract, not proof flags or results have been observed.",
+    "report_signatures": [
+      "HasErrors(self)->bool",
+      "HasWarnings(self)->bool",
+      "GetReport(self)->OCP.Message.Message_Report",
+      "DumpErrors(self,theOS:io.BytesIO)->None",
+      "DumpWarnings(self,theOS:io.BytesIO)->None"
+    ],
+    "report_readout": "io.BytesIO is the declared stream bridge, not StringIO or stdout inference. GetReport is a typed native handle, not JSON. Capture raw stream bytes with getvalue and source/status receipts. Stream binding behavior, formatting, returned message handle and bounded warning/error capture remain native controls. No Message_Report internals were fetched/verified. Never clear warnings or ignore report exceptions.",
+    "caveats": [
+      "Perform and PerformWithFiller differ; NonDestructive setting applies to internal filler only. Do not use precomputed filler or global SetParallelMode_s as an equivalent shortcut.",
+      "No whole-operation IsDone exists in declared BOP inheritance. Completion must not be copied from BRepAlgoAPI API.",
+      "Actual no-VTK native API and operation behavior remain unobserved; flags false are facts only after actual call; missing/call error is unavailable/failure.",
+      "A direct BOPAlgo_BOP route changes the prospective caller algorithm contract. Source legacy boolean.raw remains immutable; no equivalence or qualification is claimed."
+    ]
+  },
+  "make_prism": {
+    "class_map": {
+      "source": "BRepPrimAPI.pyi",
+      "line": 784,
+      "end_line": 859,
+      "bases": [
+        "BRepPrimAPI_MakeSweep",
+        "OCP.BRepBuilderAPI.BRepBuilderAPI_MakeShape",
+        "OCP.BRepBuilderAPI.BRepBuilderAPI_Command"
+      ],
+      "methods": [
+        {
+          "name": "Build",
+          "line": 788,
+          "end_line": 791,
+          "signature": "def Build(self, theRange: OCP.Message.Message_ProgressRange=OCP.Message.Message_ProgressRange()) -> None:",
+          "doc": "Builds the resulting shape (redefined from MakeShape)."
+        },
+        {
+          "name": "FirstShape",
+          "line": 799,
+          "end_line": 804,
+          "signature": "@overload\ndef FirstShape(self) -> OCP.TopoDS.TopoDS_Shape:",
+          "doc": "Returns the TopoDS Shape of the bottom of the prism.\n\nReturns the TopoDS Shape of the bottom of the prism. generated with theShape (subShape of the generating shape)."
+        },
+        {
+          "name": "FirstShape",
+          "line": 807,
+          "end_line": 807,
+          "signature": "@overload\ndef FirstShape(self, theShape: OCP.TopoDS.TopoDS_Shape) -> OCP.TopoDS.TopoDS_Shape:",
+          "doc": null
+        },
+        {
+          "name": "IsDone",
+          "line": 819,
+          "end_line": 819,
+          "signature": "def IsDone(self) -> bool:",
+          "doc": null
+        },
+        {
+          "name": "LastShape",
+          "line": 822,
+          "end_line": 827,
+          "signature": "@overload\ndef LastShape(self) -> OCP.TopoDS.TopoDS_Shape:",
+          "doc": "Returns the TopoDS Shape of the top of the prism. In the case of a finite prism, FirstShape returns the basis of the prism, in other words, S if Copy is false; otherwise, the copy of S belonging to the prism. LastShape returns the copy of S translated by V at the time of construction.\n\nReturns the TopoDS Shape of the top of the prism. generated with theShape (subShape of the generating shape)."
+        },
+        {
+          "name": "LastShape",
+          "line": 830,
+          "end_line": 830,
+          "signature": "@overload\ndef LastShape(self, theShape: OCP.TopoDS.TopoDS_Shape) -> OCP.TopoDS.TopoDS_Shape:",
+          "doc": null
+        },
+        {
+          "name": "Shape",
+          "line": 842,
+          "end_line": 845,
+          "signature": "def Shape(self) -> OCP.TopoDS.TopoDS_Shape:",
+          "doc": "Returns a shape built by the shape construction algorithm. Raises exception StdFail_NotDone if the shape was not built."
+        },
+        {
+          "name": "__init__",
+          "line": 853,
+          "end_line": 853,
+          "signature": "@overload\ndef __init__(self, S: OCP.TopoDS.TopoDS_Shape, D: OCP.gp.gp_Dir, Inf: bool=True, Copy: bool=False, Canonize: bool=True) -> None:",
+          "doc": null
+        },
+        {
+          "name": "__init__",
+          "line": 856,
+          "end_line": 856,
+          "signature": "@overload\ndef __init__(self, S: OCP.TopoDS.TopoDS_Shape, V: OCP.gp.gp_Vec, Copy: bool=False, Canonize: bool=True) -> None:",
+          "doc": null
+        }
+      ]
+    },
+    "doc": "Describes functions to build linear swept topologies, called prisms. A prism is defined by: - a basis shape, which is swept, and - a sweeping direction, which is: - a vector for finite prisms, or - a direction for infinite or semi-infinite prisms. The basis shape must not contain any solids. The profile generates objects according to the following rules: - Vertices generate Edges - Edges generate Faces. - Wires generate Shells. - Faces generate Solids. - Shells generate Composite Solids A MakePrism object provides a framework for: - defining the construction of a prism, - implementing the construction algorithm, and - consulting the result.",
+    "verdict": "Pinned exact stub supports finite MakePrism(S:TopoDS_Shape,V:gp_Vec,Copy=False,Canonize=True), declares IsDone and Shape. Class doc says basis contains no solids and faces generate solids. Arbitrary gp_Vec source type supports oblique/X vector choice; dynamic geometry and curved-face behavior remain untested."
+  },
+  "files": [
+    {
+      "path": ".tools/pv071-boolean-binding-source/BOPAlgo-member-range.bin",
+      "bytes": 17245,
+      "sha256": "d2e4b297b0d817b8f98589b8ac660fd24d0836d48b0f7babbc36b950da893fed"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/BOPAlgo.pyi",
+      "bytes": 302421,
+      "sha256": "c769d0e5b20a8b27528697e372b8ebd176ff19ca53f1dfdad283abdf6b749c47"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/BRepAlgoAPI-member-range.bin",
+      "bytes": 4935,
+      "sha256": "b8318ff545e29134146d6a1369072ede8bffd037244c52086ab97bfb86f1678a"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/BRepAlgoAPI.pyi",
+      "bytes": 60947,
+      "sha256": "0845eff65547a1e52431f39630c4a0f41e7a585544bc4a5d94e4bcd98101b29c"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/BRepBuilderAPI-member-range.bin",
+      "bytes": 14738,
+      "sha256": "5576d28bd4c1d5077f94a019e36ed398f66f52a792697ca192564fbb71ea60e3"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/BRepBuilderAPI.pyi",
+      "bytes": 108615,
+      "sha256": "150c1534f65df8662a4f208b96c8dea822777ba33b48c89dbfbb81e1a50513c4"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/BRepPrimAPI-member-range.bin",
+      "bytes": 3442,
+      "sha256": "8b39418d3e9a8b5681cd0928c5ba73f4bf39daf0d416cae78e2cfaa7def65c6e"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/BRepPrimAPI.pyi",
+      "bytes": 33915,
+      "sha256": "90436df63ccc91916feb1f034f5bdf0f8d3a54dc89f094bb1d969e104c0e98cf"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/TopTools-member-range.bin",
+      "bytes": 1950,
+      "sha256": "d26a1177d2cbdc329ebad6cbda90e38f2cc2e5f65d38e784713e58c32f3366fb"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/TopTools.pyi",
+      "bytes": 10358,
+      "sha256": "f13005cf3181f2ae341b8496dcfcba82c52984d15f34826d606c76e5417c329b"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/acquisition.json",
+      "bytes": 17667,
+      "sha256": "6ef987b4fe75a55c94c00670ee2c2dde5d384aa9ecb85a7abca12be98981dff5"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/collections-List_TopoDS_Shape.pyi",
+      "bytes": 2827,
+      "sha256": "7107deba18dd42aaa4bafea8584363afff8424d9ba04acc6b739f635b3e77490"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/collections-member-range.bin",
+      "bytes": 104560,
+      "sha256": "ff8897f505d4785250c1826315cba4be2a5a538ee60ed06ddbbd8a65e6a75563"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/pypi-metadata.json",
+      "bytes": 5662,
+      "sha256": "fb0a92fe2c29dfc7e94625c640017a5f5b75702580e86b333b36a55bc22cbfdb"
+    },
+    {
+      "path": ".tools/pv071-boolean-binding-source/wheel-tail.bin",
+      "bytes": 65557,
+      "sha256": "8eefce57953361767790e051168db4c520ca5e11722e2322202f5f52571ff08a"
+    }
+  ],
+  "limitations": [
+    "Typing package is exact-version upstream signature evidence, not direct import/dynamic proof of locked cadquery-ocp-novtk binary.",
+    "Per-member CRC and SHA verify range consistency/identity from HTTPS; they do not cryptographically prove selected ranges against the provider whole-wheel SHA.",
+    "Whole-wheel provider SHA e04f54e6f286b38422c5ab9240e3de9e5a484fc76b400a399c19df5b670581ed is metadata only, explicitly unverified locally.",
+    "No C++ binding implementation, Message_Report internal signatures or new native operation ran. No API gap may be recoded as zero warnings or successful geometry."
+  ],
+  "next": "Parent reviews replacing unsupported prospective test API with an explicitly selected source-supported whole-operation contract and exact list factory, then follows existing guarded hosted validation. This task starts no run."
+}
