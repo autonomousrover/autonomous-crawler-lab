@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS_SOURCE_SCHEMA_ONLY_NOT_IMPLEMENTATION_OR_RUNTIME",
+  "source_pins": [
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "bytes": 54420,
+      "sha256": "6e714f41dcd3f4a4d0de3bbe09260bb5147605b42638d6e944eefcca4f2a6ba2"
+    },
+    {
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "bytes": 26972,
+      "sha256": "98c0b3cbdab3dfe10833f710908149d523ee7af18f32c06a91b22b630ee0f4bf"
+    },
+    {
+      "path": "configs/mechanical-r2/pv071-metadata-workflow.yml",
+      "bytes": 3305,
+      "sha256": "62703468305805dd8b1c050186aa06ad9d5bb15932e7e3b26515c8f4f0482923"
+    },
+    {
+      "path": ".tools/pv071-metadata-profile-contract.md",
+      "bytes": 36980,
+      "sha256": "573389b4791c3046779b73371fd9ceee0dd326853606a454d421a4a9c93cc3f0"
+    }
+  ],
+  "actual_api_cache": [
+    {
+      "path": ".tools/pv071-metadata-provider-schema/jobs.json",
+      "bytes": 2022,
+      "sha256": "a4ddaf516d01368e7cea0527e9a260a640ce9ac24c67eef0d97ca1cd7e221bf6"
+    },
+    {
+      "path": ".tools/pv071-metadata-provider-schema/jobs.json-receipt.json",
+      "bytes": 786,
+      "sha256": "4a7ad1fa4fe2661136cf0a35906a1187dfe2d7321ea3b6e955bbf94254a37230"
+    },
+    {
+      "path": ".tools/pv071-metadata-provider-schema/run.json",
+      "bytes": 13040,
+      "sha256": "6b04fa53cb2a61b14f66fbcbf19e72e83a7390467a65d7d3e3b7666a4505deb1"
+    },
+    {
+      "path": ".tools/pv071-metadata-provider-schema/run.json-receipt.json",
+      "bytes": 752,
+      "sha256": "9bba72d390f0170f99a288ad1d546959aa8d5f9c015878802f2e6a5720ff4419"
+    }
+  ],
+  "actual_run_fields": [
+    {
+      "field": "conclusion",
+      "present": true,
+      "type": "str",
+      "actual": "success"
+    },
+    {
+      "field": "event",
+      "present": true,
+      "type": "str",
+      "actual": "push"
+    },
+    {
+      "field": "head_branch",
+      "present": true,
+      "type": "str",
+      "actual": "ci/pv071-native-09314ab11acb8343ea33fd7fd849eb6f6d637966"
+    },
+    {
+      "field": "head_sha",
+      "present": true,
+      "type": "str",
+      "actual": "20e90fece727dd658b1a16a994e4405fcee86047"
+    },
+    {
+      "field": "id",
+      "present": true,
+      "type": "int",
+      "actual": 47992809093
+    },
+    {
+      "field": "path",
+      "present": true,
+      "type": "str",
+      "actual": ".github/workflows/mechanical-r2.yml"
+    },
+    {
+      "field": "repository.full_name",
+      "present": true,
+      "type": "str",
+      "actual": "pwdel/autonomous-crawler-lab"
+    },
+    {
+      "field": "run_attempt",
+      "present": true,
+      "type": "int",
+      "actual": 1
+    },
+    {
+      "field": "status",
+      "present": true,
+      "type": "str",
+      "actual": "completed"
+    }
+  ],
+  "actual_job_fields": [
+    {
+      "field": "conclusion",
+      "present": true,
+      "type": "str",
+      "actual": "success"
+    },
+    {
+      "field": "head_sha",
+      "present": true,
+      "type": "str",
+      "actual": "20e90fece727dd658b1a16a994e4405fcee86047"
+    },
+    {
+      "field": "html_url",
+      "present": true,
+      "type": "str",
+      "actual": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47992809093/job/147228862485"
+    },
+    {
+      "field": "id",
+      "present": true,
+      "type": "int",
+      "actual": 147228862485
+    },
+    {
+      "field": "labels",
+      "present": true,
+      "type": "list",
+      "actual": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "field": "name",
+      "present": true,
+      "type": "str",
+      "actual": "native-method"
+    },
+    {
+      "field": "run_attempt",
+      "present": true,
+      "type": "int",
+      "actual": 1
+    },
+    {
+      "field": "run_id",
+      "present": true,
+      "type": "int",
+      "actual": 47992809093
+    },
+    {
+      "field": "run_url",
+      "present": true,
+      "type": "str",
+      "actual": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/47992809093"
+    },
+    {
+      "field": "runner_id",
+      "present": true,
+      "type": "int",
+      "actual": 1000000794
+    },
+    {
+      "field": "runner_name",
+      "present": true,
+      "type": "str",
+      "actual": "GitHub Actions 1000000794"
+    },
+    {
+      "field": "status",
+      "present": true,
+      "type": "str",
+      "actual": "completed"
+    },
+    {
+      "field": "url",
+      "present": true,
+      "type": "str",
+      "actual": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/jobs/147228862485"
+    }
+  ],
+  "extra_provider_fields": {
+    "run_top_level": [
+      "actor",
+      "artifacts_url",
+      "cancel_url",
+      "check_suite_id",
+      "check_suite_node_id",
+      "check_suite_url",
+      "created_at",
+      "display_title",
+      "head_commit",
+      "head_repository",
+      "html_url",
+      "jobs_url",
+      "logs_url",
+      "name",
+      "node_id",
+      "previous_attempt_url",
+      "pull_requests",
+      "referenced_workflows",
+      "rerun_url",
+      "run_number",
+      "run_started_at",
+      "triggering_actor",
+      "updated_at",
+      "url",
+      "workflow_id",
+      "workflow_url"
+    ],
+    "repository_nested": [
+      "archive_url",
+      "assignees_url",
+      "blobs_url",
+      "branches_url",
+      "collaborators_url",
+      "comments_url",
+      "commits_url",
+      "compare_url",
+      "contents_url",
+      "contributors_url",
+      "deployments_url",
+      "description",
+      "downloads_url",
+      "events_url",
+      "fork",
+      "forks_url",
+      "git_commits_url",
+      "git_refs_url",
+      "git_tags_url",
+      "hooks_url",
+      "html_url",
+      "id",
+      "issue_comment_url",
+      "issue_events_url",
+      "issues_url",
+      "keys_url",
+      "labels_url",
+      "languages_url",
+      "merges_url",
+      "milestones_url",
+      "name",
+      "node_id",
+      "notifications_url",
+      "owner",
+      "private",
+      "pulls_url",
+      "releases_url",
+      "stargazers_url",
+      "statuses_url",
+      "subscribers_url",
+      "subscription_url",
+      "tags_url",
+      "teams_url",
+      "trees_url",
+      "url"
+    ],
+    "jobs_envelope": [],
+    "job": [
+      "check_run_url",
+      "completed_at",
+      "created_at",
+      "head_branch",
+      "node_id",
+      "runner_group_id",
+      "runner_group_name",
+      "started_at",
+      "steps",
+      "workflow_name"
+    ]
+  },
+  "provider_keys_present": {
+    "run": 35,
+    "repository": 46,
+    "job": 23,
+    "jobs_envelope": 2
+  },
+  "legacy_semantics": {
+    "run_id": 47992809093,
+    "job_id": 147228862485,
+    "head_sha": "20e90fece727dd658b1a16a994e4405fcee86047",
+    "head_branch": "ci/pv071-native-09314ab11acb8343ea33fd7fd849eb6f6d637966",
+    "run_attempt": 1,
+    "job_name": "native-method",
+    "run_status": "completed",
+    "job_status": "completed",
+    "conclusion": "success",
+    "runner_id": 1000000794,
+    "runner_name": "GitHub Actions 1000000794",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "metadata_context_eligible": false,
+    "reason": "Completed legacy native-method run, not a live metadata-profile job; never relabeled or passed to the metadata source validator as eligible."
+  },
+  "source_assertions": {
+    "test_method": "test_profile_is_created_push_with_one_workflow_delta",
+    "method_lines": [
+      371,
+      419
+    ],
+    "benign_provider_extras_accepted_assertion": true,
+    "unknown_outer_context_rejection_assertion": true,
+    "all_previous_core_negative_mutations_retained": true,
+    "source_context_fields": [
+      "repository",
+      "runner_environment",
+      "runner_name",
+      "workflow_job_key",
+      "event_name",
+      "run_id",
+      "run_attempt",
+      "ref",
+      "github_sha",
+      "head",
+      "parents",
+      "producer_tree",
+      "execution_tree",
+      "message",
+      "changes",
+      "tracked_clean",
+      "workflow_sha256",
+      "event",
+      "provider_run_body",
+      "provider_jobs_body"
+    ],
+    "source_context_closed_count": 20,
+    "contract_provider_extras_line": 30,
+    "controller_present": false,
+    "test_methods": 10
+  },
+  "conclusion": "Required selected API fields exist with expected primitive types and URL/id/run relationships in this genuine completed response. Full provider key equality would reject legitimate extra fields. Final current V2 test source explicitly accepts benign extra API keys while preserving strict closed outer context and identity negatives. No remaining source mismatch in this narrow schema question.",
+  "minimal_correction": "Previously missing extra-provider positive coverage is already resolved by the independent test author. No active source edit made by this worker. Future implementation must validate required selected fields as a subset of provider payload keys while exact-closing stored receipt/context/profile/result objects; duplicate/nonfinite JSON, overflow and core mismatches still reject.",
+  "limits": {
+    "primary_api_gets": 2,
+    "downloaded_body_bytes": 15062,
+    "total_body_cap_bytes": 65536,
+    "no_retry": true,
+    "auth": "Existing authorized gh credential used only in request memory; never printed or retained.",
+    "redirects": false,
+    "proxies": false,
+    "identity_encoding": true,
+    "unauthenticated_runtime_transport_verified": false,
+    "live_RUNNER_NAME_match_verified": false,
+    "new_jobs": false,
+    "tests_run": false,
+    "native_imports": false,
+    "catalog_changed": false
+  },
+  "credit": {
+    "provider_live_metadata_authorization": false,
+    "runtime_qualified": false,
+    "native_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "whole_vehicle_qualified": false
+  }
+}

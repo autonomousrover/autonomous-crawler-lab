@@ -1,0 +1,138 @@
+{
+  "run_id": 48007239647,
+  "job_id": 147276301510,
+  "provider_observation": "Root confirmed provider terminal failure. Archive, tree, source and phase evidence independently checked.",
+  "source": "9125970c0c88fe343f25b8a4f027e87d70d0018b",
+  "tested_merge": "3b217b13121e2dcb773184463b4b155cc5904833",
+  "tree": "06b3dc3984ec7ac2d4a0fe02029c09f85d386e9b",
+  "artifact": {
+    "id": 16144350783,
+    "bytes": 16646,
+    "sha256": "f4e581793962fbb097bb15fdfd97854ee830add823d5260d028186cda33f4afb"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "aab96247eca37e885f61667d96fda117bffe1a05043559e481312d7acfe042ba"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "e42f170944ab22dbd5bf35df607bc5cd80eaf4a308d88e139a884d5db5806a54"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "6a05e890a60d7f5b3f0fafd2a78efc544fd957448d944c5d1668fe31373bc4e1"
+    },
+    "hydrate-output.log": {
+      "bytes": 11152,
+      "sha256": "0f570e076a103eeb5e29c5d602a53e40d88b3ac38126d0cedc5b34a4e9724a6d"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "8f26aed5700aa80def5b6a64dc3ea994d92c8f1503d3e1954ae42e3ec5e39242"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "15146ca2a6a5445283af93075b7f38e778b816ad33d4e94afbe2fe7b491807a7"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "15146ca2a6a5445283af93075b7f38e778b816ad33d4e94afbe2fe7b491807a7"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "b470da1466a5cd1640c73aee1f774e47b99c9875817065a944fb3c523582353b"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "76e1c6797fbac24fae776b775a694ccc419bace4ae0bb6c3a5ddbffddb344e03"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1532,
+      "sha256": "a929fe3dc4ab1ae567faa5cc73cf3669a65e2ab815808bf53378ec79d5d6edd7"
+    },
+    "validate-output.log": {
+      "bytes": 57169,
+      "sha256": "103ad3ae1f9e13f05797555ad7a6856357f2cbca0cf80b5cba2fb8ddbafebcec"
+    },
+    "validate-terminal.json": {
+      "bytes": 1933,
+      "sha256": "66d0baf15668996911b45ebdf4a4c8df4966b7fd7d19a30de959b513f7006337"
+    }
+  },
+  "phases": {
+    "hydrate": {
+      "admission": "ready",
+      "status": "succeeded",
+      "exit_code": 0,
+      "launcher_exit": 0,
+      "resource_stop_reason": null,
+      "last_sampled_group_rss_bytes": 489783296
+    },
+    "validate": {
+      "admission": "ready",
+      "status": "failed",
+      "exit_code": 1,
+      "launcher_exit": 2,
+      "resource_stop_reason": null,
+      "last_sampled_group_rss_bytes": 144650240
+    }
+  },
+  "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "source_request": {
+    "docs_ref": "refs/heads/main",
+    "docs_sha": "9dad7e7b019543994313461eb296a08590bf6bbe",
+    "docs_url": "https://github.com/pwdel/autonomous-crawler-docs",
+    "lab_sha": "3b217b13121e2dcb773184463b4b155cc5904833"
+  },
+  "counts": {
+    "wrapper_pass": 7,
+    "combined": 185,
+    "prior_pass": 160,
+    "old_skips": 8,
+    "observer_fail": 17,
+    "observer_skips": 0,
+    "errors": 0
+  },
+  "failure": "Explicit missing load_comparison_observer API assertion",
+  "observer_failure_ids": [
+    "test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+    "test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+    "test_direction_and_automatic_readback_lineage_bind_real_proofs",
+    "test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+    "test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+    "test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+    "test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+    "test_postperform_retention_failure_preserves_begin_and_no_eligible_result",
+    "test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+    "test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+    "test_three_real_operations_commit_before_readback_children_and_one_summary",
+    "test_complete_forecast_equality_admits_and_one_byte_short_refuses",
+    "test_full_fifteen_blob_packing_is_forecast_for_one_and_three_nodes",
+    "test_invalid_mode_and_control_target_plan_fail_before_native_import",
+    "test_nonzero_real_headroom_is_not_the_small_begin_completion_hold",
+    "test_rotation_expansion_slots_and_component_caps_are_counted",
+    "test_running_operation_and_missing_source_query_refuse"
+  ],
+  "downstream_audit_build_reached": false,
+  "frozen_observer_inputs": {
+    "tests/test_mechanical_r2_pv_fork_observer_071.py": "77a9ee41808cc2d18b026148ad764c4335bc2f568bb68e414fabe475cad3c7c3",
+    "configs/mechanical-r2/pv071-observer-qualification-scope.json": "5ef15f3392849eaf6e4e066ca0af33a0fba5e7412426d61139204923fac1d3b8"
+  },
+  "unchanged_native_v5_inputs": {
+    "experiments/mechanical_r2_cad.py": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d",
+    "experiments/mechanical_r2_boolean.py": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b",
+    "configs/mechanical-r2/cad-requirements-lock.txt": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "tests/test_mechanical_r2_pv_fork_native_071.py": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94",
+    "tools/dispatch-mechanical-r2/install_native_python.py": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+    "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
+    "configs/mechanical-r2/pv071-native-ci-closure.json": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+  },
+  "observer_qualified": false,
+  "target_qualified": false,
+  "cleanup_independently_inventoried": false
+}

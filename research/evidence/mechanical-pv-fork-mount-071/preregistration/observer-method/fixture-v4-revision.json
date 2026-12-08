@@ -1,0 +1,149 @@
+{
+  "authored_utc": "2026-12-08T07:43:11.639907+00:00",
+  "codec_additive_guard": {
+    "current_only_helper_changed_vs_intermediate": "ObserverNativeTests.section",
+    "guard": "After actual retained section hash verified, for native_state only assert schema_version exact int2; occurrences exact encoding/count/rows/expanded_sha256 fields; fixed tuple tag; int-notbool count1..192 equals rows length; each JSON row list exactly5; exact type/orientation enum spellings;3x4 actual finite float matrix without int/bool coercion;7 actual booleans; applicable canonical finite nonnegative binary64 hex tolerance only face/edge/vertex, null otherwise; independently reconstruct full original dict-row sequence, canonical<=65536 and exact expanded SHA.",
+    "helper_exact_reversal_restores_fa73_bytes": true,
+    "independence": "No calls to production codec/private helpers, subject functions or native APIs. Pure test helper reconstructs actual retained data using only stdlib values/float hex/hash. Existing section/blob/binding/hash assertions remain. All test method bodies/identities beyond already reviewed rotation stay byte-identical.",
+    "intermediate_only_addon_diff": "--- intermediate-test-fa73fe60.py\n+++ addon-test-5c177ba8.py\n@@ -327,6 +327,64 @@\n         value = envelope[ref[\"section\"]]\n         self.assertIsNotNone(value)\n         self.assertEqual(sha(canonical(value)), ref[\"section_sha256\"])\n+        if ref[\"section\"] == \"native_state\":\n+            # Independent retained-data decoder, never the production codec.\n+            self.assertIs(type(value[\"schema_version\"]), int)\n+            self.assertEqual(value[\"schema_version\"], 2)\n+            packed = value[\"occurrences\"]\n+            self.assertIs(type(packed), dict)\n+            self.assertEqual(set(packed), {\"encoding\", \"count\", \"rows\", \"expanded_sha256\"})\n+            self.assertIs(type(packed[\"encoding\"]), str)\n+            self.assertEqual(packed[\"encoding\"], \"pv071-topology-tuples-v1\")\n+            self.assertIs(type(packed[\"count\"]), int)\n+            self.assertGreaterEqual(packed[\"count\"], 1)\n+            self.assertLessEqual(packed[\"count\"], 192)\n+            self.assertIs(type(packed[\"rows\"]), list)\n+            self.assertEqual(len(packed[\"rows\"]), packed[\"count\"])\n+            self.assertIs(type(packed[\"expanded_sha256\"]), str)\n+            allowed_types = {\"TopAbs_\" + name for name in\n+                             (\"COMPOUND\", \"COMPSOLID\", \"SOLID\", \"SHELL\", \"FACE\", \"WIRE\", \"EDGE\", \"VERTEX\", \"SHAPE\")}\n+            allowed_orientations = {\"TopAbs_Orientation.TopAbs_\" + name for name in\n+                                    (\"FORWARD\", \"REVERSED\", \"INTERNAL\", \"EXTERNAL\")}\n+            full_rows = []\n+            for items in packed[\"rows\"]:\n+                self.assertIs(type(items), list)\n+                self.assertEqual(len(items), 5)\n+                kind, orientation, placement, flags, tolerance = items\n+                self.assertIs(type(kind), str)\n+                self.assertIs(type(orientation), str)\n+                self.assertIn(kind, allowed_types)\n+                self.assertIn(orientation, allowed_orientations)\n+                self.assertIs(type(placement), list)\n+                self.assertEqual(len(placement), 3)\n+                for line in placement:\n+                    self.assertIs(type(line), list)\n+                    self.assertEqual(len(line), 4)\n+                    for number in line:\n+                        self.assertIs(type(number), float, \"Native binary64 cannot be coerced from int/bool\")\n+                        self.assertTrue(math.isfinite(number))\n+                self.assertIs(type(flags), list)\n+                self.assertEqual(len(flags), 7)\n+                for flag in flags:\n+                    self.assertIs(type(flag), bool)\n+                full = {\"type\": kind, \"orientation\": orientation,\n+                        \"placement\": [line[:] for line in placement], \"flags\": flags[:]}\n+                if kind in (\"TopAbs_FACE\", \"TopAbs_EDGE\", \"TopAbs_VERTEX\"):\n+                    self.assertIs(type(tolerance), str)\n+                    try:\n+                        number = float.fromhex(tolerance)\n+                    except (ValueError, OverflowError):\n+                        self.fail(\"Retained native tolerance must be canonical binary64 hex\")\n+                    self.assertTrue(math.isfinite(number))\n+                    self.assertGreaterEqual(number, 0)\n+                    self.assertEqual(number.hex(), tolerance)\n+                    full[\"tolerance_mm_hex\"] = tolerance\n+                else:\n+                    self.assertIsNone(tolerance)\n+                full_rows.append(full)\n+            reconstructed = canonical(full_rows)\n+            self.assertLessEqual(len(reconstructed), 65536)\n+            self.assertEqual(sha(reconstructed), packed[\"expanded_sha256\"])\n         self.assertIs(envelope[\"binding\"][\"target_case_credit\"], False)\n         local = envelope[\"binding\"][\"native_state_section\"]\n         self.assertEqual(local[\"section_sha256\"], sha(canonical(envelope[\"native_state\"])))\n",
+    "not_a_native_oracle": "Only structural/lossless retained-data assertions; does not infer native topology identity, deduplicate occurrences or invent geometric values. Signed zero preserved by copying original float values and canonical hex strings. Native actual proof/geometry/status gates remain.",
+    "preserved_intermediate": [
+      {
+        "bytes": 44391,
+        "path": ".tools/pv071-observer-fixture-v4-before-codec-check/test_mechanical_r2_pv_fork_observer_071.py",
+        "sha256": "fa73fe603df2064d03923cc4e1ea39e560198cb2fd6ffa00ff38939aa3ce7499"
+      },
+      {
+        "bytes": 65330,
+        "path": ".tools/pv071-observer-fixture-v4-before-codec-check/pv071-observer-qualification-scope.json",
+        "sha256": "da6c66db204710354e245c272756a7868a8f65668b064f22ed97ef786128305c"
+      }
+    ],
+    "recipe_only_reversal_restores_da6_scope_bytes": true
+  },
+  "integration_handoff": {
+    "baseline": "Earlier actual17missingfactoryRED remains preserved; this revised fixture has not been executed. No success claimed.",
+    "new_scope_sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0",
+    "root_action": "Root independently reviews/publishes the test-first revision and versions forecast/native scope authenticity pins to this new committed scope before actual helper implementation integration. This worker changed no forecast/native/public metadata."
+  },
+  "method_roster": {
+    "gated_native": 11,
+    "identities_unchanged": true,
+    "method_ids": [
+      "ObserverPureTests.test_invalid_mode_and_control_target_plan_fail_before_native_import",
+      "ObserverPureTests.test_full_fifteen_blob_packing_is_forecast_for_one_and_three_nodes",
+      "ObserverPureTests.test_complete_forecast_equality_admits_and_one_byte_short_refuses",
+      "ObserverPureTests.test_nonzero_real_headroom_is_not_the_small_begin_completion_hold",
+      "ObserverPureTests.test_running_operation_and_missing_source_query_refuse",
+      "ObserverPureTests.test_rotation_expansion_slots_and_component_caps_are_counted",
+      "ObserverNativeTests.test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+      "ObserverNativeTests.test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+      "ObserverNativeTests.test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+      "ObserverNativeTests.test_direction_and_automatic_readback_lineage_bind_real_proofs",
+      "ObserverNativeTests.test_three_real_operations_commit_before_readback_children_and_one_summary",
+      "ObserverNativeTests.test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+      "ObserverNativeTests.test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+      "ObserverNativeTests.test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+      "ObserverNativeTests.test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+      "ObserverNativeTests.test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+      "ObserverNativeTests.test_postperform_retention_failure_preserves_begin_and_no_eligible_result"
+    ],
+    "pure": 6,
+    "total": 17
+  },
+  "negative_case": {
+    "expected_not_observed": "admittedFalse with SUMMARY_TEMPLATE_LIMIT; no omitted proof/state/summary data or cap enlargement",
+    "setup": "Original genuine default store: descriptor bsource-context, actual BEGIN/RESULT QPOS. Synthetic coherent selected limit remains audited ACTIVE.bytes+3*4096-1.",
+    "source_calculated_prior_active_bytes": 967,
+    "source_calculated_selected_detail_bytes": 13254,
+    "unchanged_cases": "Original component/gzip, case/global shard and case/aggregate expansion loops remain byte-identical after inserted block."
+  },
+  "next_exact_operation": "Root independent source/fixture review, publish preserved/versioned test-first packet, then root separately guarded hosted baseline/verification before claiming any implementation result. No local/native execution by this worker.",
+  "ownership": [
+    "tests/test_mechanical_r2_pv_fork_observer_071.py",
+    "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+    ".tools/pv071-observer-fixture-v4-revision.md",
+    ".tools/pv071-observer-fixture-v4-revision.json"
+  ],
+  "positive_case": {
+    "descriptor_refs": 16,
+    "distinctness": "Six-field real retained refs from16 distinct canonical JSON objects; assert16 unique expanded SHA256 values.",
+    "forecast": "Use actual fresh audit/index/metadata and16 retained input roots; expect complete QTHREE admittedTrue, rotationTrue, newledger1, rotation_bytes262144, with no mutation of the real store by the pure call.",
+    "prior_operations": "At most64 real serial BEGIN/RESULT pairs FILL00..FILL63, all16 distinct actual refs in both phases. No invented index/audit counters.",
+    "static_design_only": "PASS design source arithmetic illustrates17pairs/56151bytes; test derives actual bytes and does not hardcode either outcome.",
+    "stopping_rule": "Audit after each committed pair; stop only when actual ACTIVE.bytes>actual detail_expanded_bytes-3*4096; assert actual bytes<=actual detail cap. No illustrative count/byte value is used as observed receipt.",
+    "store": "Separate actual EvidenceStore with untouched default limits"
+  },
+  "preserved_v3_archive": {
+    "bytes": 61976,
+    "path": ".tools/pv071-observer-feasibility-v3-hold.zip",
+    "sha256": "44c9d995b69725e08536445a806ff703e49a9d73d93795214972cd8e3d51f8c0"
+  },
+  "review_inputs": [
+    {
+      "bytes": 2238,
+      "path": ".tools/pv071-observer-wire-v4-review.md",
+      "sha256": "487706d9f1cc3d2835ff0487d1341037b24afaa93d09776eb493e7d0a0186855"
+    },
+    {
+      "bytes": 680,
+      "path": ".tools/pv071-observer-wire-v4-review.json",
+      "sha256": "c2c5ec2021596f3333ad5a408607372901c0618d59513c8f988fb91cb4c6b2eb"
+    }
+  ],
+  "schema_version": 2,
+  "scope": {
+    "bytes": 65330,
+    "cap": 65536,
+    "no_self_hash_cycle": "Freeze test finalbytes, then replace only its FilePin bytes/SHA in canonical+newline scope. Test reads scope path, never embeds scope hash.",
+    "spare_bytes": 206,
+    "storage_bucket": "C03 only, no C03/C00/target completion",
+    "target_case_credit": false
+  },
+  "source_delta": {
+    "all_other_method_ASTs_byte_behavior_unchanged": true,
+    "changed_helpers": [
+      "ObserverNativeTests.section"
+    ],
+    "changed_method": "ObserverPureTests.test_rotation_expansion_slots_and_component_caps_are_counted",
+    "combined_rotation_and_helper_reversal_restores_prior_bytes": true,
+    "prior_scope_sha256": "5ef15f3392849eaf6e4e066ca0af33a0fba5e7412426d61139204923fac1d3b8",
+    "prior_test": {
+      "bytes": 42644,
+      "sha256": "77a9ee41808cc2d18b026148ad764c4335bc2f568bb68e414fabe475cad3c7c3"
+    },
+    "scope_only_recipe_fields_changed": [
+      "fixture_recipe.bytes",
+      "fixture_recipe.sha256"
+    ],
+    "unified_diff": "--- v3-test-77a9ee41.py\n+++ v4-test-5c177ba8.py\n@@ -196,10 +196,38 @@\n         envelope = self.envelope(store, [ref])\n         active = next(s for s in envelope[\"store_audit\"][\"shards\"] if s[\"state\"] == \"ACTIVE\")\n         limits = {**store.limits, \"detail_expanded_bytes\": active[\"bytes\"] + 3 * 4096 - 1}\n-        rotated = self.forecast(\"QTHREE\", self.with_limits(envelope, limits), limits)\n+        too_small = self.forecast(\"QTHREE\", self.with_limits(envelope, limits), limits)\n+        self.assertIs(too_small[\"admitted\"], False, too_small)\n+        self.assertIn(\"SUMMARY_TEMPLATE_LIMIT\", too_small[\"reason_codes\"])\n+\n+        # A real default-cap store leaves room for the complete group summary.\n+        # Fill a genuine ACTIVE ledger; no invented audit counters or observed\n+        # byte counts are substituted for actual store receipts.\n+        rotation_store = self.store()\n+        rotation_refs = [rotation_store.retain_blob(\n+            \"C03\", \"descriptor\", canonical({\"pure_rotation_ref\": i, \"target_case_credit\": False}))\n+            for i in range(16)]\n+        self.assertEqual(len({ref[\"expanded_sha256\"] for ref in rotation_refs}), 16)\n+        detail_cap = rotation_store.limits[\"detail_expanded_bytes\"]\n+        threshold = detail_cap - 3 * 4096\n+        for i in range(64):\n+            rotation_store.begin_operation(\"C03\", \"FILL\" + str(i).zfill(2), rotation_refs)\n+            rotation_store.commit_operation(\"FILL\" + str(i).zfill(2), rotation_refs)\n+            actual = rotation_store.audit()\n+            active_rotation = next(s for s in actual[\"shards\"] if s[\"state\"] == \"ACTIVE\")\n+            if active_rotation[\"bytes\"] > threshold:\n+                break\n+        else:\n+            self.fail(\"64 bounded prior operations did not create the required real rotation baseline\")\n+        self.assertGreater(active_rotation[\"bytes\"], threshold)\n+        self.assertLessEqual(active_rotation[\"bytes\"], detail_cap)\n+        rotation_envelope = self.envelope(rotation_store, rotation_refs)\n+        rotated = self.forecast(\"QTHREE\", rotation_envelope, rotation_store.limits)\n         self.assertIs(rotated[\"admitted\"], True, rotated)\n         self.assertIs(rotated[\"rotation\"], True)\n+        self.assertEqual(rotated[\"new_ledger_slots\"], 1)\n         self.assertEqual(rotated[\"terms\"][\"rotation_bytes\"], 262144)\n+        self.assertEqual(self.envelope(rotation_store, rotation_refs), rotation_envelope)\n         for key, value, code in ((\"case_shards\", 1, \"CASE_SHARDS\"),\n                                  (\"total_shards\", 1, \"GLOBAL_SHARDS\"),\n                                  (\"gzip_bytes\", 262143, \"COMPONENT_GZIP_LIMIT\")):\n@@ -299,6 +327,64 @@\n         value = envelope[ref[\"section\"]]\n         self.assertIsNotNone(value)\n         self.assertEqual(sha(canonical(value)), ref[\"section_sha256\"])\n+        if ref[\"section\"] == \"native_state\":\n+            # Independent retained-data decoder, never the production codec.\n+            self.assertIs(type(value[\"schema_version\"]), int)\n+            self.assertEqual(value[\"schema_version\"], 2)\n+            packed = value[\"occurrences\"]\n+            self.assertIs(type(packed), dict)\n+            self.assertEqual(set(packed), {\"encoding\", \"count\", \"rows\", \"expanded_sha256\"})\n+            self.assertIs(type(packed[\"encoding\"]), str)\n+            self.assertEqual(packed[\"encoding\"], \"pv071-topology-tuples-v1\")\n+            self.assertIs(type(packed[\"count\"]), int)\n+            self.assertGreaterEqual(packed[\"count\"], 1)\n+            self.assertLessEqual(packed[\"count\"], 192)\n+            self.assertIs(type(packed[\"rows\"]), list)\n+            self.assertEqual(len(packed[\"rows\"]), packed[\"count\"])\n+            self.assertIs(type(packed[\"expanded_sha256\"]), str)\n+            allowed_types = {\"TopAbs_\" + name for name in\n+                             (\"COMPOUND\", \"COMPSOLID\", \"SOLID\", \"SHELL\", \"FACE\", \"WIRE\", \"EDGE\", \"VERTEX\", \"SHAPE\")}\n+            allowed_orientations = {\"TopAbs_Orientation.TopAbs_\" + name for name in\n+                                    (\"FORWARD\", \"REVERSED\", \"INTERNAL\", \"EXTERNAL\")}\n+            full_rows = []\n+            for items in packed[\"rows\"]:\n+                self.assertIs(type(items), list)\n+                self.assertEqual(len(items), 5)\n+                kind, orientation, placement, flags, tolerance = items\n+                self.assertIs(type(kind), str)\n+                self.assertIs(type(orientation), str)\n+                self.assertIn(kind, allowed_types)\n+                self.assertIn(orientation, allowed_orientations)\n+                self.assertIs(type(placement), list)\n+                self.assertEqual(len(placement), 3)\n+                for line in placement:\n+                    self.assertIs(type(line), list)\n+                    self.assertEqual(len(line), 4)\n+                    for number in line:\n+                        self.assertIs(type(number), float, \"Native binary64 cannot be coerced from int/bool\")\n+                        self.assertTrue(math.isfinite(number))\n+                self.assertIs(type(flags), list)\n+                self.assertEqual(len(flags), 7)\n+                for flag in flags:\n+                    self.assertIs(type(flag), bool)\n+                full = {\"type\": kind, \"orientation\": orientation,\n+                        \"placement\": [line[:] for line in placement], \"flags\": flags[:]}\n+                if kind in (\"TopAbs_FACE\", \"TopAbs_EDGE\", \"TopAbs_VERTEX\"):\n+                    self.assertIs(type(tolerance), str)\n+                    try:\n+                        number = float.fromhex(tolerance)\n+                    except (ValueError, OverflowError):\n+                        self.fail(\"Retained native tolerance must be canonical binary64 hex\")\n+                    self.assertTrue(math.isfinite(number))\n+                    self.assertGreaterEqual(number, 0)\n+                    self.assertEqual(number.hex(), tolerance)\n+                    full[\"tolerance_mm_hex\"] = tolerance\n+                else:\n+                    self.assertIsNone(tolerance)\n+                full_rows.append(full)\n+            reconstructed = canonical(full_rows)\n+            self.assertLessEqual(len(reconstructed), 65536)\n+            self.assertEqual(sha(reconstructed), packed[\"expanded_sha256\"])\n         self.assertIs(envelope[\"binding\"][\"target_case_credit\"], False)\n         local = envelope[\"binding\"][\"native_state_section\"]\n         self.assertEqual(local[\"section_sha256\"], sha(canonical(envelope[\"native_state\"])))\n",
+    "whole_scope_reverse_recipe_restores_prior_canonical_bytes": true,
+    "whole_test_exact_reverse_block_restores_prior_bytes": false
+  },
+  "source_files": [
+    {
+      "bytes": 47785,
+      "path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+      "sha256": "5c177ba824f83c2412260f62fc200303b4f7801a55c36a1a1f81bf51047e3790"
+    },
+    {
+      "bytes": 65330,
+      "path": "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+      "sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
+    }
+  ],
+  "status": "FROZEN_V4_ROTATION_PLUS_ADDITIVE_RETAINED_CODEC_GUARD; RE_REVIEW_AND_HOSTED_VERIFICATION_PENDING",
+  "verification": {
+    "AST_parse_hash_and_static_source_arithmetic_only": true,
+    "default_shared_admission": "DENIED",
+    "delegation": false,
+    "jobs": false,
+    "network": false,
+    "oldtests_helpers_forecast_policy_registry_workflow_publicmetadata_untouched": true,
+    "process_or_run_handle": null,
+    "reservation": null,
+    "scratch": null,
+    "subject_or_native_imports": false,
+    "tests_executed": false
+  }
+}

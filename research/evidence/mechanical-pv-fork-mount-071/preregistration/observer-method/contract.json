@@ -1,0 +1,675 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "UNIMPLEMENTED prospective observer contract v2; exact v1 HOLD preserved; independent re-review pending",
+  "ownership": [
+    ".tools/pv071-native-observer-contract.md",
+    ".tools/pv071-native-observer-contract.json",
+    ".tools/pv071-native-observer-contract-v1-hold.md",
+    ".tools/pv071-native-observer-contract-v1-hold.json",
+    ".tools/pv071-native-observer-contract-v1-hold-review.md",
+    ".tools/pv071-native-observer-contract-v1-hold-review.json"
+  ],
+  "human_contract": {
+    "path": ".tools/pv071-native-observer-contract.md",
+    "bytes": 35114,
+    "sha256": "c47168c664a0476b00bfa27469051912b5a07ebccd838b3365cf385080b6450e"
+  },
+  "scope": "Binary native Boolean observation and retention only; not collector/target geometry/service design or dispatch infrastructure",
+  "proposed_implementation": {
+    "module": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "factory": "load_comparison_observer(closure_path, *, store, mode, observer_scope, producer_receipt, case_plan=None)",
+    "methods": [
+      "register_operand(operand_id,native_shape) -> OperandRef",
+      "observe_boolean(query_id) -> recorded ObservationRef",
+      "qualify_volume(observation_ref,proof_refs) -> eligible-or-incomplete MeasurementRef; no hidden native calls"
+    ],
+    "preserve": [
+      "Existing four constructors and positive-only _snapshot/_solid/_bop",
+      "Frozen native ten tests",
+      "Existing EvidenceStore18-test behavior",
+      "All registered C00-C09 source/mask/service/corner/material criteria"
+    ],
+    "tentative_future_test_file": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+    "implementation_or_tests_created": false
+  },
+  "source_receipts": [
+    {
+      "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+      "bytes": 42423,
+      "sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8"
+    },
+    {
+      "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+      "bytes": 76462,
+      "sha256": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d"
+    },
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+      "bytes": 25977,
+      "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
+    },
+    {
+      "path": "tests/test_mechanical_r2_pv_fork_evidence_071.py",
+      "bytes": 30326,
+      "sha256": "b7cb96419817e08a96e89724bc0f58b37e7ad0d902ad0f2aaf7ce0aa60aef8ba"
+    },
+    {
+      "path": ".tools/pv071-collector-contract.md",
+      "bytes": 17297,
+      "sha256": "3b35d769215e14e9d099bdcb2fe267e255c7dd3a67e82b22e2e89d287d8a5b8b"
+    },
+    {
+      "path": ".tools/pv071-collector-contract.json",
+      "bytes": 16889,
+      "sha256": "69c5148d89792519abc5f632a0f4ed84e9fcd9e97ba7e1e977ef8124dbc2f381"
+    },
+    {
+      "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/protocol.md",
+      "bytes": 33902,
+      "sha256": "7c70cbe6356cfcb2e86652bdcb4fd54fd92eee44deb9df24cd9b86d3e68d0489"
+    },
+    {
+      "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/protocol.json",
+      "bytes": 51973,
+      "sha256": "c8459584be502662b24e6a8e625a27afd50d5005a116872b3421f1f33a5af7de"
+    }
+  ],
+  "authority": {
+    "factory_gate": "Both modes authenticate exact closure/runtime58packages/thread policy, fixed071 scope and external producer receipt before native import; target additionally validates full real-source case_plan.",
+    "external_only": [
+      "Actual execution commit/tree",
+      "Scope self digest",
+      "Actual helper/test/observer bytes",
+      "Actual launcher/run/admission identity"
+    ],
+    "query_scope": "Committed bounded source-derived operand/query map; no arbitrary import/root/callback/binding injection",
+    "query_spec_fields": [
+      "query_id",
+      "case/subcase/role",
+      "COMMON|CUT|FUSE",
+      "exactly one ordered argument and one tool",
+      "physical owner pair",
+      "arm/bolt/corner/frame/world transform",
+      "path segment/direction/live membership/phase",
+      "mask policy",
+      "expected independent proof types/dependencies"
+    ],
+    "source_gap": "Current compile_case_plan proves59/19/6/64 but has no full per-query frame/mask/motion roster. A missing authenticated binding holds rather than substitutes smaller coverage.",
+    "control_scope": "Explicit authenticated qualification mode; controls have target_case_credit=false throughout. No control record completes any C00-C09 criterion."
+  },
+  "records": {
+    "OperandBinding": [
+      "operand_id",
+      "physical_owner_ids",
+      "source/subfeature/mask/probe/sweep/derived/readback/control role",
+      "immutable source repository/commit/path/subrecord hash",
+      "source/candidate identity",
+      "occurrence and expected multiplicity",
+      "exact rational rigid placement/world frame",
+      "case/arm/bolt/corner/segment/direction/live-state/phase",
+      "parent DAG refs",
+      "required-positive or qualified-derived-empty"
+    ],
+    "MaskBinding": [
+      "none or exactly one frozen pair mask",
+      "original contact row/pair/reason/dimensions",
+      "single source/candidate relocation",
+      "host N_j/thread,L/shoulder,F/headseat",
+      "exact phase activity and actual native placement"
+    ],
+    "ShapeState": [
+      "raw BREP ref/hash/length",
+      "actual type/null/validity",
+      "occurrence and unique topology/multiplicity",
+      "orientation/placement/flags/tolerances",
+      "signed volume/effective dimension",
+      "appropriate finite bounds/COM/inertia/native feature dimensions",
+      "undefined-property reasons",
+      "before/after stability",
+      "retained-byte readback and separate serialized identity"
+    ],
+    "BooleanState": [
+      "actual BOPAlgo_BOP object/type",
+      "enum and non-destructive/serial readback",
+      "Perform return availability",
+      "exact boolean HasErrors/HasWarnings",
+      "typed Message_Report",
+      "both dump return/availability states",
+      "raw diagnostics/partial exceptions"
+    ],
+    "ObservationRef": "Query/ledger receipt/ordered registered operands/result/readback refs/native-state+diagnostic refs/unresolved proof requirements; storage-recorded, not qualified",
+    "MeasurementRef": "Eligibility or failure/incomplete, observed class and signed finite volume only when eligible, immutable proof/receipt refs and predicate scope; no full case/hardware/vehicle pass"
+  },
+  "owning_operation": {
+    "kinds": [
+      "COMMON",
+      "CUT",
+      "FUSE"
+    ],
+    "binary": true,
+    "API": "Fresh BOPAlgo_BOP; collections.List_TopoDS_Shape; explicit enums; SetNonDestructive(True),SetRunParallel(False) plus readback; internal-filler Perform normalNone",
+    "no_IsDone": true,
+    "forbidden": [
+      "DSFiller/precheck/other-object diagnostics",
+      "Precomputed/reused filler",
+      "Global parallel mode",
+      "Missing-status-to-zero",
+      "Retry/fallback/healing/tolerance/statuswaiver"
+    ],
+    "warning_policy": "Any actual error/warning/unavailable or inconsistent report state is unqualified, including unused-edges warning",
+    "failure_capture": "Attempt bounded read-only result/operand-after snapshots and both streams when accessible even after warning/error/dump failure; retain unavailable states distinctly; crash boundary remains prior durable BEGIN"
+  },
+  "diagnostics": {
+    "container": "One nonempty fixed diagnostic blob with each stream availability/raw length/SHA/losslessbase64; no operation chronology/verdict rows",
+    "empty_available_stream": "length0,SHA(empty),base64 empty; never unavailable-to-empty conversion",
+    "reason": "EvidenceStore rejects naked zero-byte blobs",
+    "per_stream_max_bytes": 65536,
+    "limit_caveat": "BytesIO limit checked after capture,not an OS hard memory guarantee"
+  },
+  "material_classes": [
+    {
+      "name": "positive_3D",
+      "volume": "Finite signedV>0,includingV<=1e-6;never clamp",
+      "topology": "Single or consistently disjoint multiple solids; unproved overlapping-compound sums unqualified"
+    },
+    {
+      "name": "valid_empty_material",
+      "volume": 0,
+      "topology": "Non-null valid empty COMPOUND with no children",
+      "undefined": "bounds/COM/inertia null withreason",
+      "eligibility": "Requires independent consistent scoped separation/identity/containment witness"
+    },
+    {
+      "name": "boundary_only",
+      "volume": 0,
+      "topology": "Valid nonempty face/edge/vertex,zero solids;actual dimension/area/length/point retained",
+      "eligibility": "No automatic clearance/positive bearing; actual regularized empty versus boundary result preserved with independent contact evidence"
+    },
+    {
+      "name": "failed",
+      "volume_eligible": null,
+      "causes": [
+        "Null/missing/invalid",
+        "Expected-positive empty/lower-dimensional",
+        "Degenerate zero-mass SOLID",
+        "Negative/nonfinite signed measure",
+        "Unstable owner/state/serialization",
+        "Unavailable operation proof"
+      ]
+    }
+  ],
+  "independent_empty_witness": {
+    "accepted": [
+      "Only the three typed qualification seed validators initially"
+    ],
+    "not_sufficient": [
+      "A few vertices in arbitrary nonconvex target",
+      "Equal volume/bounds/COM",
+      "Second same Boolean",
+      "Failed distance query",
+      "Expected-zero label or64hex assertion"
+    ],
+    "unknown": "Generic nonconvex/target/boundary certificate validators remain future scope; no implicit promotion from seed controls.",
+    "derived_empty_input": "Preserve parent proof and execute actual next Boolean; kernel rejection stops with no tiny shape/algebra fallback"
+  },
+  "readback": {
+    "method": "Deserialize exact EvidenceStore.read_blob bytes through pinned native parser,then remeasure complete actual state and preserve independent raw/readback hashes",
+    "binding_gap": "Constructor bindings lack all required deserializer/linear/contact/distance APIs; exact-version source/dynamic review required",
+    "nonsuspect": "Identical retained serialization plus complete stable native readout",
+    "suspect": "Changed serialized bytes/material/topology/dimensions or uncertain class requires scoped both directed material differences<=absolute1e-6",
+    "independent_constructions": "Always both directed comparisons,never coarse properties alone",
+    "bounded_depth": "Auxiliary comparison results require stable retained readbacks or structurally certified empty-to-empty representation plus required witness; suspect auxiliary/missing witness holds instead of recursive expansion"
+  },
+  "durable_flow": [
+    "Retain authenticated query identity, operand bindings/raw before-state",
+    "EvidenceStore BEGIN/currentRUNNING fsynced",
+    "Execute exactly one owning Boolean",
+    "Capture actual diagnostics/result-or-failure/operand-after/readback where obtainable",
+    "Retain complete nonempty RESULT refs and commit/currentCOMMITTED",
+    "Execute separately scoped auxiliary comparisons only after parentcommit",
+    "qualify_volume checks actual DAG/proofs without hidden nativecalls",
+    "Group operation outcome/proof rows into counted bounded per-case summary/detail shards"
+  ],
+  "store_integration": {
+    "max_refs_per_frame_or_node": 16,
+    "one_live_operation": true,
+    "op_id_max_chars": 64,
+    "mapping": "Packed ledger queryID maps to committed immutable QuerySpec; raw state/BREP/diagnostic DAG preserves actual source/native data",
+    "no_hidden_operations": "No operation-row arrays/pass ledgers in shared raw blobs; no one-summary-per-operation accounting loophole",
+    "counts": "Physical dedup separate from per-case/aggregate expansion and logical references; all transitive cross-case uses charged",
+    "completion_hold_gap": "16KiB hold remains only completion bookkeeping. Complete fixture forecast below gates Perform and includes all promised native output/readback proof nodes; no new reservation API.",
+    "retention": "In-memory constructor observations and pure18PASS are not native raw-retention qualification"
+  },
+  "focused_test_groups": [
+    "Strict source/owner/frame/mask/query/order/control-to-target rejection before native work Explicit qualification/target modes reject mixed scopes/credit; controls never complete C00.",
+    "Real overlapping2x1x1 boxes Common1/Cuts1/Fuse3;always-empty observer fails",
+    "Valid QSEP/QCUT/self-cut proof seeds; genuine wrong operand/frame/direction/derived/readback proof bindings and caller rehash reject; real empty-input behavior remains native-gated.",
+    "Face/edge/point contacts:actual representation plus independent contact,no clearance/bearing shortcut",
+    "Disjointmulti-solid fragments and positive residual0.5e-6/1.5e-6 without floor",
+    "Warnings/errors/missingstatus/dumps/null/invalid/nonfinite/degenerate/mutation retainfailure anddenyeligibility",
+    "Retained-byte corruption/differentmaterial/suspect auxiliary readback/missingemptyproof failclosed",
+    "Three explicit grossCommon/inmaskCommon/outsideCut DAG nodes with correct sourcepair/host/phase",
+    "Complete positive forecast, equality/one-byte-short, nonzero-free-insufficient capacity, expansion/slot/rotation shortage, stale audit and output overrun; zeroPerform onrefusal andnoqualifiedmeasure afteroverrun; fsync/partial/crosscase evidence preserved."
+  ],
+  "fixed_limits": {
+    "science_bytes": 8388608,
+    "terminal_reserve_bytes": 131072,
+    "terminal_target_bytes": 8192,
+    "gzip_bytes": 4194304,
+    "case_expanded_bytes": 33554432,
+    "aggregate_expanded_bytes": 100663296,
+    "detail_shard_bytes": 65536,
+    "case_shards": 8,
+    "total_shards": 48,
+    "collector_s": 240,
+    "outer_s": 720,
+    "jobs": 1,
+    "threads": 1,
+    "RSS_MiB": 4096,
+    "scratch_MiB": 1536,
+    "no_relaxation_or_sampling_substitute": true
+  },
+  "unimplemented_unknowns": [
+    "Exact new bindings and whole-box/readback conformance implementation",
+    "Target-source/query/frame/mask scope and nonconvex/boundary proof rules",
+    "Actual qualification output sizes/compression/RSS/time within prospective fixture caps",
+    "Bounded readback proof closure and full retained DAG under real native outcomes",
+    "Full C00-C09 target raw retention feasibility; no smaller substitute"
+  ],
+  "verification": {
+    "source_read_hash_only": true,
+    "code_edits": false,
+    "test_edits": false,
+    "registry_workflow_edits": false,
+    "production_imports": false,
+    "CAD": false,
+    "network": false,
+    "compression": false,
+    "jobs": false,
+    "delegation": false,
+    "local_admission": "DENIED",
+    "run_handle": null,
+    "reservation": null,
+    "process": null,
+    "scratch": null,
+    "archive_exact_bytes_verified": true,
+    "code_or_tests_executed": false
+  },
+  "next": "Independent v2 contract re-review, then exact qualification-only source/test freeze and hosted behavioralRED before authorized implementation. Strict real-source target path and all original criteria remain future gates.",
+  "native_qualified": false,
+  "whole_hardware_qualified": false,
+  "whole_vehicle_qualified": false,
+  "revision": 2,
+  "v1_hold_archive": {
+    "create_only": true,
+    "exact_bytes_verified": true,
+    "files": [
+      {
+        "path": ".tools/pv071-native-observer-contract-v1-hold.md",
+        "bytes": 19509,
+        "sha256": "af0791d52100014426ee4dace20b67d331875439bb0cb234dd7e8466bef309e5"
+      },
+      {
+        "path": ".tools/pv071-native-observer-contract-v1-hold.json",
+        "bytes": 14556,
+        "sha256": "7c5edefbc950bf1f8912642dff15a6d74ab8be22264370019df9bf0de9c977e7"
+      },
+      {
+        "path": ".tools/pv071-native-observer-contract-v1-hold-review.md",
+        "bytes": 1125,
+        "sha256": "134d10e895c8ec6cda2b810f19b7f750b8a9505f227cb5f9d487bf59df4700e5"
+      },
+      {
+        "path": ".tools/pv071-native-observer-contract-v1-hold-review.json",
+        "bytes": 1243,
+        "sha256": "a4a2d614a4153bd367a20fe789c0f65cd2f49b90a5fc2bc8967eab79edb77069"
+      }
+    ],
+    "blockers": [
+      "Exact typed ordered operand/frame/role/direction proof binding",
+      "Complete pre-Perform fixture storage forecast with nonzero-insufficient-capacity refusal"
+    ]
+  },
+  "reported_constructor_status": "Actual V5 all10 native helper methods PASS; observer and C00-C09 targets remain unexecuted/unqualified.",
+  "factory_modes": {
+    "qualification": {
+      "mode": "qualification",
+      "scope_kind": "observer-qualification-v1",
+      "case_plan": "MUST beNone",
+      "evidence_role": "observer-qualification",
+      "target_case_credit": false,
+      "geometry": "Producer-pinned committed small box/readback fixture recipes and temporary namespaces, not source-owner identities",
+      "storage_bucket": "C03 artifact container only; never completes C03, C00 or any target criterion",
+      "source_anchor": "Existing EvidenceStore fixed071 project source anchor is bookkeeping, not proof that a control box is a source owner",
+      "reject": [
+        "Target plan",
+        "Target owner label",
+        "Mixed-mode dependency",
+        "Any target-credit flag"
+      ],
+      "requires_target_collector": false
+    },
+    "target": {
+      "mode": "target",
+      "scope_kind": "observer-target-v1",
+      "case_plan": "Required real-source plan; validate_coverage mandatory",
+      "scope": "Actual six-owner/subfeature/frame/mask/query bindings and existing native qualification prerequisites",
+      "reject": "Qualification controls/proofs presented as target evidence even with matching geometry bytes",
+      "unproven_target_rules": "Future-gated; not supplied by small qualification fixture rules"
+    }
+  },
+  "typed_proof_ref": {
+    "schema_version": 1,
+    "record_kind": "pv071-proof-ref",
+    "required_fields": [
+      "schema_version",
+      "proof_rule",
+      "source_proof_spec_ref",
+      "binding",
+      "fact_refs",
+      "proof_ref_sha256"
+    ],
+    "source_proof_spec_ref": {
+      "fields": [
+        "proof_spec_id",
+        "scope_path",
+        "subrecord_sha256"
+      ],
+      "authority": "Resolved within producer-authenticated committed scope; actual executing commit/self digest remain external, not a self-reference"
+    },
+    "binding_fields": [
+      "mode",
+      "evidence_role",
+      "target_case_credit",
+      "observer_scope_sha256",
+      "case_plan_sha256",
+      "case_plan_absence_reason",
+      "case_id",
+      "query_id",
+      "operation",
+      "query_role",
+      "direction",
+      "argument_state_key",
+      "tool_state_key",
+      "world_frame_key",
+      "phase_key",
+      "parent_observation_id",
+      "producer_receipt_ref",
+      "owning_boolean_state_ref",
+      "operation_receipt_ref"
+    ],
+    "operand_state_key_fields": [
+      "operand_id",
+      "registration_id",
+      "source_record_ref",
+      "native_state_ref",
+      "raw_brep_ref",
+      "lineage"
+    ],
+    "lineage_variants": {
+      "source": "Authenticated recipe/source registration",
+      "derived": "parent_query_id and result_operand_id with actual committed parent state",
+      "readback": "parent_query_id,original_registration_id,exact retained input BREP ref"
+    },
+    "identity": "Separate readback/derived registrations remain distinct even if raw/state blobs physically deduplicate",
+    "direction": "Explicit scoped forward/reverse ordered CUT or ordered COMMON/FUSE relation; symmetry does not permit certificate reuse",
+    "frame": "Full canonical rational transform plus arm/phase/direction/live membership, re-resolved from registry/scope",
+    "digest": "Integrity only; no caller-rehashed record authenticates its own facts",
+    "verification": "Resolve actual query, ordered registered native states, role, mode, frame, phase, lineage and all fact refs; recompute rule rather than trust a supplied scalar gap/boolean.",
+    "persistence": "Deterministic proof binding/outcome rows grouped into counted per-case summary/detail; raw native facts are not hidden proof logs",
+    "operation_receipt_fields": [
+      "attempt_id",
+      "case_id",
+      "op_id",
+      "shard_id",
+      "frame_seq",
+      "committed_bytes",
+      "prefix_sha256"
+    ],
+    "source_proof_spec_fields": [
+      "proof_spec_id",
+      "proof_rule",
+      "allowed_mode",
+      "query_id",
+      "operation",
+      "query_role",
+      "direction",
+      "ordered_operand_ids",
+      "frame_key",
+      "phase_key",
+      "parameters"
+    ],
+    "strict_rule_parameters": {
+      "strict_axis_separation_v1": {
+        "parameters": [
+          "axis:X|Y|Z",
+          "order:argument_before_tool|tool_before_argument",
+          "padding_scope_ref"
+        ],
+        "fact_roles": [
+          "argument_bounds_state_ref",
+          "tool_bounds_state_ref"
+        ]
+      },
+      "box_containment_v1": {
+        "parameters": [
+          "argument_recipe_ref",
+          "tool_recipe_ref",
+          "inclusive:True"
+        ],
+        "fact_roles": [
+          "argument_box_conformance_ref",
+          "tool_box_conformance_ref"
+        ]
+      },
+      "same_registered_instance_v1": {
+        "parameters": [
+          "required_same_registration:True"
+        ],
+        "fact_roles": [
+          "argument_native_state_ref",
+          "tool_native_state_ref"
+        ]
+      }
+    },
+    "validation_extras": "Resolve exact owning committed receipt and producer/attempt, not only queryID; unknown rule parameters/fact roles reject. State/registration/frame/direction binding applies even when bytes deduplicate."
+  },
+  "qualification_proof_rules": [
+    {
+      "id": "strict_axis_separation_v1",
+      "operation": "COMMON",
+      "predicate": "Actual conservative enclosure argument/tool strict positive axis gap including registered padding; actual ordered states/frame bound"
+    },
+    {
+      "id": "box_containment_v1",
+      "operation": "CUT",
+      "predicate": "Argument subset of tool using authenticated whole-boundary axis_aligned_box_v1 conformance and exact interval containment",
+      "not": "AABB/vertex-only claim about arbitrary nonconvex shape"
+    },
+    {
+      "id": "same_registered_instance_v1",
+      "operation": "CUT",
+      "predicate": "Same actual registered native instance/state,orientation/location/frame/raw identity",
+      "not": "Separate readback merely with equal bytes"
+    }
+  ],
+  "proof_seed_tests": {
+    "QSEP": {
+      "A": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "B": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          1
+        ]
+      ],
+      "operation": "COMMON",
+      "role": "empty-control-common",
+      "frame": "identity control-world",
+      "rule": "strict_axis_separation_v1",
+      "expected": "Actual clean native empty result plus bound proof"
+    },
+    "QCUT": {
+      "A": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "B": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "operation": "CUT",
+      "direction": "forward A-minus-B",
+      "role": "empty-control-containment",
+      "rule": "box_containment_v1",
+      "expected": "Actual clean native empty result plus whole-box proof"
+    },
+    "genuine_but_wrong": [
+      "QSEP proof presented for another valid registered A2/B2, even if geometry bytes match",
+      "Valid proof presented for another valid world transform/frame/phase",
+      "QCUT forward proof presented for reverse B-minus-A (actual residual26mm3)",
+      "Original registration proof presented for separately registered derived/readback instance",
+      "Forward A-minus-Ar readback proof reused for reverse Ar-minus-A; both can be genuine empty but require distinct bindings",
+      "Correctly recomputed caller digest on wrong binding still rejected by source/registry/rule checks"
+    ]
+  },
+  "fixture_forecast": {
+    "profile": "observer-box-qualification-v1",
+    "applies_to": "Only authenticated small qualification fixture recipes; not arbitrary target geometry",
+    "real_apis": [
+      "store.audit()",
+      "store.limits",
+      "audited fixed files understore.root",
+      "begin_operation",
+      "retain_blob",
+      "read_blob",
+      "commit_operation",
+      "require_committed",
+      "append_summary"
+    ],
+    "existing_preparation_helper": "Fixed-source _pv071_gzip(raw,profile_cap), which alreadyexists; no new store API assumed",
+    "preconditions": [
+      "Valid audited storage",
+      "No RUNNING operation",
+      "Exclusive observer writer",
+      "Matching source/profile hashes",
+      "Complete static query/proof closure"
+    ],
+    "output_components": [
+      {
+        "kind": "native_BREP_before_after_result_readback",
+        "count": 6,
+        "expanded_cap_bytes": 65536,
+        "gzip_cap_bytes": 131072
+      },
+      {
+        "kind": "native_ShapeState",
+        "count": 6,
+        "expanded_cap_bytes": 65536,
+        "gzip_cap_bytes": 131072
+      },
+      {
+        "kind": "BooleanState",
+        "count": 1,
+        "expanded_cap_bytes": 8192,
+        "gzip_cap_bytes": 73728
+      },
+      {
+        "kind": "two_stream_diagnostic_bundle",
+        "count": 1,
+        "expanded_cap_bytes": 196608,
+        "gzip_cap_bytes": 262144
+      },
+      {
+        "kind": "overflow_failure_note",
+        "count": 1,
+        "expanded_cap_bytes": 8192,
+        "gzip_cap_bytes": 16384
+      }
+    ],
+    "per_node_blob_count": 15,
+    "per_node_expanded_bytes": 999424,
+    "per_node_gzip_bytes": 1925120,
+    "proof_closure": "Conservative n=3 includes primary+up to2directed readback comparisons; n=1 onlyif source profile forbids escalation and holds on suspicion; no further recursive work.",
+    "metadata": {
+      "I0": "Current index bytes",
+      "J0": "Current receipt bytes",
+      "K0": "Inner Journal index bytes or0",
+      "per_node_index_growth_cap_bytes": 65536,
+      "growth_template": "15nodes*2048 +64logicalrefs*256 +8192operation/shard/counter bytes=55296bytes,within64KiB",
+      "Imax": "I0+n*65536+16384",
+      "Jmax": 4096,
+      "Kmax": "K0+4096",
+      "require": "Source-bound serialized worst-case templatesfit; J0<=Jmax;otherwise profile refuses"
+    },
+    "ledger": {
+      "pair_growth_cap_bytes": 4096,
+      "growth": "n*4096 +10header bytes ifnew active ledger",
+      "new_slots": "0if existing case active ledger fits whole closure;else1new ledger; plus1final summary slot",
+      "rotation_gzip_temp_bytes": 262144,
+      "summary_expanded_cap_bytes": 65536,
+      "summary_gzip_cap_bytes": 131072,
+      "no_new_methods_or_unindexed_staging": true
+    },
+    "physical_formula": "P=n*1925120+131072+rotation(262144or0)+ledger_growth+2*Imax+2*Jmax+2*Kmax",
+    "physical_admission": [
+      "S+P<=limits.science_bytes-131072",
+      "T+P+8192<=limits.science_bytes",
+      "terminal_physical_bytes+8192<=131072",
+      "Existingcase/global slots+newledger(0or1)+summary1<=8/48 and tighter selected limits"
+    ],
+    "expanded_admission": [
+      "Caseexisting +n*999424+ledger_growth+65536+all distinct reachable input/proof expanded bytes <=casecap",
+      "Aggregateexisting+n*999424+ledger_growth+65536<=aggregatecap",
+      "Cross-case known inputs charged to consuming case; no duplicate aggregate charge for already retained content"
+    ],
+    "example": {
+      "illustrative_not_telemetry": true,
+      "S": 262144,
+      "I0": 16384,
+      "K0": 0,
+      "R": 1024,
+      "rotation": true,
+      "P_n1_bytes": 2535434,
+      "P_n3_bytes": 6656010,
+      "default_science_available_bytes": 8257536
+    },
+    "refusal_test": "Second real store tightened to science_bytes=131072+524288 with fixture S<524288 has nonzero free bytes but less than completeP; noPerform, priorbytespreserved. Pure formula equality/one-byte-short boundaries also frozen.",
+    "not_atomic_reservation": "Re-audit immediately before BEGIN/Perform andeach child; baselinechange recomputes fullremainingforecast. Existing store enforces actualper-write caps.",
+    "overrun": "Checkrawlength and bounded preparedgzip before retention. Unknown oversized output stops with retainedBEGIN/beforestate/availablediagnostics/boundedfailure; prefix explicitlypartial, no completeBREPref/noqualifiedmeasure/no retry/capchange.",
+    "unknowns": "Native serializer allocation/result size and fulltargetretention/runtime are unobserved; RSS/time outercheckpoint remains fallback."
+  }
+}

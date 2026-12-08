@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_FROZEN_AWAITING_INDEPENDENT_REVIEW_AND_HOSTED_GREEN",
+  "ownership": [
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py appended shared-origin region only",
+    ".tools/pv071-import-guard-implementation.md",
+    ".tools/pv071-import-guard-implementation.json",
+    ".tools/pv071-import-guard-before/ create-only snapshot"
+  ],
+  "helper": {
+    "bytes": 240918,
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "sha256": "4f2c5a042fcafbb1b0ae28f0c5738274dd37d8db900e5207f0b0956f828d2c04"
+  },
+  "old_helper": {
+    "bytes": 221003,
+    "sha256": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752"
+  },
+  "signature": "_obs_native_origins(expected_paths, site, native=None) -> None",
+  "qualified_prefix": {
+    "bytes": 42423,
+    "sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8"
+  },
+  "changed_region": {
+    "bytes": 24117,
+    "end": 124649,
+    "sha256": "21124926a868548260138e1710b4274b34baf70740e7b22fe86b9c571492c2f3",
+    "start": 100532
+  },
+  "outside_region": {
+    "prefix": {
+      "bytes": 100532,
+      "sha256": "bee647f04cfaab113de40bd65cf3dea624de237fa585ffaabc4edaf3959f879b"
+    },
+    "suffix": {
+      "bytes": 116269,
+      "sha256": "59035e848133bc95b82fddfec75adab1a021b819eb1485786477130f2d388c98"
+    },
+    "byte_exact": true
+  },
+  "inverse": {
+    "replace_new_region_with": ".tools/pv071-import-guard-before/original-guard.py",
+    "old_region_bytes": 4202,
+    "old_region_sha256": "207ddb26185979ec90575928f1655949ce34d478ca63d0da74d7d7b969458617",
+    "restores_exact_old_helper": true,
+    "restored_bytes": 221003,
+    "restored_sha256": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752"
+  },
+  "snapshot": {
+    "path": ".tools/pv071-import-guard-before/",
+    "index_sha256": "5723acd43402fadd2b1de3232815fed439d683d3420177105a0be9d6c436caa5",
+    "create_only": true,
+    "readback_equal": true
+  },
+  "function_lines": {
+    "_obs_native_import_module071": 1792,
+    "_obs_native_import_spec071": 1771,
+    "_obs_native_origin_path071": 1754,
+    "_obs_native_origins": 1910,
+    "_obs_native_wrapper_exports071": 1861,
+    "_obs_native_wrapper_ownership071": 1808
+  },
+  "new_private_functions": [
+    "_obs_native_import_module071",
+    "_obs_native_import_spec071",
+    "_obs_native_origin_path071",
+    "_obs_native_wrapper_exports071",
+    "_obs_native_wrapper_ownership071"
+  ],
+  "actual_red": {
+    "run_id": 48064748251,
+    "job_id": 147471711657,
+    "attempt": 1,
+    "methods": 195,
+    "pass": 175,
+    "skip": 19,
+    "fail": 1,
+    "error": 0,
+    "semantic_failure": "unchanged guard rejects otherwise valid separate public BRep wrapper",
+    "later_negative_controls_reached": false,
+    "independent_review": "PASS for actual test-first RED only"
+  },
+  "evidence_inputs": [
+    {
+      "bytes": 15365,
+      "path": ".tools/pv071-import-ownership-design.md",
+      "sha256": "6fdba5b84ed2f254543cfd7a4b01476253291bc4c2da541b80e41cdebc3a703c"
+    },
+    {
+      "bytes": 27235,
+      "path": ".tools/pv071-import-ownership-design.json",
+      "sha256": "7976a3515e6a16dc2f011668500d4808703a62a9be19fd7deddc454d097b6e45"
+    },
+    {
+      "bytes": 683,
+      "path": ".tools/pv071-import-ownership-design-review.json",
+      "sha256": "418d05a0bcb6de12381ef49d3bcf660d10ccf42c75ffb6544a505089619ec9de"
+    },
+    {
+      "bytes": 71415,
+      "path": ".tools/pv071-import-regression-red-terminal/root-verified-red.json",
+      "sha256": "4f52bbb81f0f867d3b0a5c40d0deee7c8a4db6cbe482ba54387ef9643221550d"
+    },
+    {
+      "bytes": 803,
+      "path": ".tools/pv071-import-regression-red-review.json",
+      "sha256": "4d49c95c6104c0bde76334845c6cb128f08d4c3eebebb3d06a8b58819dfbafa3"
+    }
+  ],
+  "source_domain": {
+    "supported_public_packages": 318,
+    "first_level_packages": 317,
+    "source_bytes": 9395,
+    "recipe_manifest_bytes": 39253,
+    "recipe_manifest_sha256": "10ee5b69448031a32cc597b04cb86c056f9282da590e0f7b4572bd2b05b84668",
+    "manifest_regenerated_from_AST_literals": true,
+    "top_source": {
+      "bytes": 55,
+      "sha256": "1f8f924a37102913fb09252f8289977ca1adfc9d284f36e5b7170df5e7b840bd"
+    },
+    "brep_source": {
+      "bytes": 25,
+      "sha256": "0b31d5a192a36f2cc4d6c06eb44269a736ca4f9a3c0f7d53dc44a20305fc458c"
+    },
+    "all_source_bodies_locally_acquired": false,
+    "actual_complete_source_bytes_and_hash_required_at_runtime": true
+  },
+  "ownership_checks": {
+    "enumeration": "actual importlib.metadata.distributions(path=[trusted_site]) and each real files RECORD row",
+    "source_size_and_sha256": "matches exact complete template bytes and actual file",
+    "canonical_extension": "unique private cadquery-ocp-novtk8.0.1.1.0 owner row, exact path and actual size, well-formed sha256; no binary hash read here",
+    "row_or_owner_deduplication": false,
+    "missing_records_or_duplicate_native_distributions": "reject",
+    "full_RECORD_acquired_or_dumped": false
+  },
+  "origin_checks": [
+    "canonical private site and no symlink component",
+    "fixed/active specs name/origin/location/loader/file and package search roots",
+    "loaded module name/package/spec/loader/file/path",
+    "canonical extension exact loaded handle",
+    "existing build123d private-file/ownership check",
+    "existing optional callable-binding module/object identity check"
+  ],
+  "graph_exports": {
+    "canonical_identity_branch": "preserved including nested compiled namespaces",
+    "separate_wrapper": "only finite first-level source/ownership/spec-valid package with exact relative target",
+    "all_exports": "actual canonical __all__ finite unique string sequence or nonunderscore dictionary keys; every exported callable/noncallable/private-explicit value by identity",
+    "root_version": "explicit __version__ identity",
+    "root_extension_edge": "exact checked OCP.OCP handle, conflicting canonical export refuses",
+    "parent_child_edge": "only finite checked immediate public child attachment with exact sys.modules object/canonical target; classify graph before validating exports",
+    "other_public_keys": "reject",
+    "graph_mutation": "none; recheck unchanged graph on successful exit"
+  },
+  "nested": {
+    "known_separate_public_wrappers": 14,
+    "status": "HOLD wrong/unsupported standard relative target even if source/exports match",
+    "canonical_nested_identity_branch": "unchanged",
+    "repair_or_alias_rewrite": false
+  },
+  "unchanged_inputs": [
+    {
+      "bytes": 94676,
+      "path": "experiments/pv071_metadata_071.py",
+      "sha256": "b20d7391b473ee138a3c15b33524343c2f6fb1438dd550eb086f2419487e2885"
+    },
+    {
+      "bytes": 86718,
+      "path": "tools/pv071_metadata_ci.py",
+      "sha256": "adb0e54cd2256d7f1a0cacea6bab2e6fe58068bbe48fd3435d0ab5dd8aff707c"
+    },
+    {
+      "bytes": 84576,
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7"
+    },
+    {
+      "bytes": 26972,
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "sha256": "cc5d6bd2d64a02027b1c994195130b072802b7174affe87e231eb8f424294635"
+    },
+    {
+      "bytes": 41032,
+      "path": "tools/pv071_native_ci.py",
+      "sha256": "34d0b2ae37b053f2627b9b24945051b88e51e6d79b5f7bdea81a6b961c9492d1"
+    },
+    {
+      "bytes": 21958,
+      "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+      "sha256": "22f7574b0ca92d6957c5ce6eda5ef9ff7dfaafdd3feea76a7744efe7b89b82b2"
+    },
+    {
+      "bytes": 25977,
+      "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+      "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
+    },
+    {
+      "bytes": 47785,
+      "path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+      "sha256": "5c177ba824f83c2412260f62fc200303b4f7801a55c36a1a1f81bf51047e3790"
+    },
+    {
+      "bytes": 65330,
+      "path": "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+      "sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
+    },
+    {
+      "bytes": 1265,
+      "path": "configs/mechanical-r2/pv071-native-ci-closure.json",
+      "sha256": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+    },
+    {
+      "bytes": 1064,
+      "path": "configs/mechanical-r2/cad-requirements-lock.txt",
+      "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b"
+    },
+    {
+      "bytes": 3305,
+      "path": "configs/mechanical-r2/pv071-metadata-workflow.yml",
+      "sha256": "62703468305805dd8b1c050186aa06ad9d5bb15932e7e3b26515c8f4f0482923"
+    },
+    {
+      "bytes": 245,
+      "path": "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json",
+      "sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a"
+    },
+    {
+      "bytes": 7481,
+      "path": "tools/dispatch-mechanical-r2/install_native_python.py",
+      "sha256": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677"
+    },
+    {
+      "bytes": 76462,
+      "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+      "sha256": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d"
+    }
+  ],
+  "all_other_profile_fixed_inputs": [
+    {
+      "bytes": 245,
+      "path": "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json",
+      "sha256": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a"
+    },
+    {
+      "bytes": 1064,
+      "path": "configs/mechanical-r2/cad-requirements-lock.txt",
+      "sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b"
+    },
+    {
+      "bytes": 1265,
+      "path": "configs/mechanical-r2/pv071-native-ci-closure.json",
+      "sha256": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+    },
+    {
+      "bytes": 65330,
+      "path": "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+      "sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
+    },
+    {
+      "bytes": 1682,
+      "path": "experiments/mechanical_r2_boolean.py",
+      "sha256": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b"
+    },
+    {
+      "bytes": 82251,
+      "path": "experiments/mechanical_r2_cad.py",
+      "sha256": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d"
+    },
+    {
+      "bytes": 76462,
+      "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+      "sha256": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d"
+    },
+    {
+      "bytes": 147105,
+      "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/bindings-source.zip",
+      "sha256": "1da6977b8bb1b416f5d69a64fbd11d258b978c9101f3455ac75ad1252af09177"
+    },
+    {
+      "bytes": 51973,
+      "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/protocol.json",
+      "sha256": "c8459584be502662b24e6a8e625a27afd50d5005a116872b3421f1f33a5af7de"
+    },
+    {
+      "bytes": 21958,
+      "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+      "sha256": "22f7574b0ca92d6957c5ce6eda5ef9ff7dfaafdd3feea76a7744efe7b89b82b2"
+    },
+    {
+      "bytes": 25977,
+      "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+      "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
+    },
+    {
+      "bytes": 47785,
+      "path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+      "sha256": "5c177ba824f83c2412260f62fc200303b4f7801a55c36a1a1f81bf51047e3790"
+    },
+    {
+      "bytes": 7481,
+      "path": "tools/dispatch-mechanical-r2/install_native_python.py",
+      "sha256": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677"
+    },
+    {
+      "bytes": 246,
+      "path": "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json",
+      "sha256": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398"
+    },
+    {
+      "bytes": 22623,
+      "path": "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py",
+      "sha256": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+    },
+    {
+      "bytes": 41032,
+      "path": "tools/pv071_native_ci.py",
+      "sha256": "34d0b2ae37b053f2627b9b24945051b88e51e6d79b5f7bdea81a6b961c9492d1"
+    }
+  ],
+  "fixture": {
+    "bytes": 84576,
+    "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+    "sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7"
+  },
+  "authentication_rebinds": {
+    "performed_by_this_worker": false,
+    "pending_owner": "root",
+    "current_profile_pins_old_helper_intentionally": true,
+    "next": "root exact helper-digest literal rebinds legacy runner/8CI; fixed-input FilePins then controller/reader profile-literal rebinds with inverses"
+  },
+  "verification": {
+    "AST": "PASS",
+    "outside_region_exact": "PASS",
+    "qualified_prefix_exact": "PASS",
+    "inverse": "PASS",
+    "finite_roster_manifest": "PASS",
+    "unchanged_snapshot_inputs": 15,
+    "other_fixed_inputs": 16,
+    "frozen_negative_loop_cases": 38,
+    "separate_preimport_drift_case": 1,
+    "regression_execution_by_author": false,
+    "subject_imports": false,
+    "native_imports": false,
+    "tests": false,
+    "network": false,
+    "install": false,
+    "jobs": false,
+    "publication": false,
+    "delegation": false
+  },
+  "budgets": {
+    "new_disk_evidence_paths": false,
+    "new_blobs_or_captures": false,
+    "profile_manifest_embedding": false,
+    "geometry_numeric_warning_limits_changed": false,
+    "source_file_below_existing_1MiB_cap": true,
+    "failure_output": "bounded discriminators, no full module graph/RECORD dump",
+    "metadata_capture_roster": "66/6BOP/12streams/151objects unchanged",
+    "hosted_time_memory_IO": "unmeasured; existing guards unchanged"
+  },
+  "remaining_gates": [
+    "independent source review",
+    "root authenticated pin rebinds and ordinary hosted full GREEN including all38 negatives and pre-import drift",
+    "actual installed source bodies and unique RECORD ownership/hash rows",
+    "actual loaded module/package/spec/loader and export mechanics",
+    "unsupported nested separate wrappers remain HOLD",
+    "actual fresh native capture/readiness/cleanup and component/time/memory sizes",
+    "durable evidence promotion and original whole-vehicle target gates"
+  ],
+  "credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  }
+}

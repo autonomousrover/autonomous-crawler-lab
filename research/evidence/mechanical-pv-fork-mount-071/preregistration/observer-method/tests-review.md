@@ -1,0 +1,7 @@
+# PV071 observer V4 codec guard review
+
+**Spec PASS. Quality PASS for the additive test guard.** Byte ranges outside the existing section helper match the archived intermediate test exactly. All 17 test methods and their bodies are identical to that intermediate freeze. The new 47,785-byte test is the only changed scope recipe pin, and the scope remains 65,330 bytes with no reverse hash reference. Formal V4 wire bytes match the prior review.
+
+The section reader independently verifies the retained native_state section and requires schema version 2. Its closed packed object and ordered five-item rows are checked for exact count, member types and dimensions, constructor-compatible type/orientation values, finite binary64 placement floats and seven actual booleans. Canonical nonnegative hexadecimal tolerance is required exactly for face, edge and vertex, with null elsewhere. It reconstructs without coercing numeric values or losing signed zero, enforces the 64 KiB expanded canonical row limit and compares the reconstructed digest. No production codec or native call participates in this test decoder. This checks stored encoding and internal mapping integrity; actual capture completeness and the encoded 40 KiB production partition still require the production gates and guarded native tests.
+
+Refresh current metadata and verify the exact publication manifest. Preserve both earlier frozen source versions and their prior receipts. No tests, imports, native execution, network or jobs ran during this review.

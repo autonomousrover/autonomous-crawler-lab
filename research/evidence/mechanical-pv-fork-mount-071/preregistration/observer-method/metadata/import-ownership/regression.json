@@ -1,0 +1,347 @@
+{
+  "auth_handoff": {
+    "helper_and_legacy_stay_old_for_RED": true,
+    "implementation_authorized": false,
+    "new_profile_sha256": "cc5d6bd2d64a02027b1c994195130b072802b7174affe87e231eb8f424294635",
+    "old_profile_sha256": "def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648",
+    "root_owned_literal_rebinds": [
+      "tools/pv071_metadata_ci.py PROFILE_SHA",
+      "experiments/pv071_metadata_071.py _PROFILE_SHA"
+    ]
+  },
+  "author_date": "2026-12-08",
+  "before_sources": [
+    {
+      "bytes": 56803,
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "sha256": "c492121b2e5c440d00aa7d0fd001487a87062774d794a55887cb3c34302dfa13"
+    },
+    {
+      "bytes": 26972,
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "sha256": "def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648"
+    }
+  ],
+  "change": {
+    "canonical_profile": "UTF-8 sorted-key compact JSON,allow_nan=False,one final LF",
+    "imports_outside_changed_method_unchanged": true,
+    "inserted_bytes": 27773,
+    "inserted_sha256": "f7cd5d7eaf1a177e8657d52e847037527f86feee04d2ae056407e0f176fa71d2",
+    "nine_other_methods_byte_identical": true,
+    "only_test_method": "test_runtime_and_recheck_enforce_exact_pins",
+    "original_statement_count": 25,
+    "original_statements_unchanged": true,
+    "profile_only_field": "fixture_recipe",
+    "test_frozen_before_profile": true
+  },
+  "design_review": {
+    "bytes": 683,
+    "path": ".tools/pv071-import-ownership-design-review.json",
+    "sha256": "418d05a0bcb6de12381ef49d3bcf660d10ccf42c75ffb6544a505089619ec9de"
+  },
+  "expected_red": {
+    "ERROR": 0,
+    "FAIL": 1,
+    "PASS": 175,
+    "SKIP": 19,
+    "actual_observed": false,
+    "backend": "root-owned guarded GitHub-hosted ordinary CI after independent review and controller/reader literal rebinds",
+    "existing_skip_count_unchanged": 19,
+    "metadata_method_count": 10,
+    "method_count": 195,
+    "no_new_native_skip": true,
+    "reason": "current helper4a2 rejects valid separate wrapper; caught ValueError becomes explicit self.fail outside subTest"
+  },
+  "fixture": {
+    "additional_negative": {
+      "ValueError_regex": "(?i)(wrapper.*source|source.*wrapper)",
+      "empty_graph": true,
+      "mutation": "pre-import-source-drift"
+    },
+    "callbacks_added_to_production": false,
+    "fake_runtime_admission": false,
+    "guard_mocked": false,
+    "independent_manifest_sha256": "10ee5b69448031a32cc597b04cb86c056f9282da590e0f7b4572bd2b05b84668",
+    "metadata": "real stdlib PathDistribution reads synthetic METADATA/RECORD files; mocked distribution enumeration/selection, not invented production schema",
+    "modules": "synthetic ModuleType handles with coherent ModuleSpec/loader/path fields; sentinel exports; placeholder extension file never loaded",
+    "native_credit": false,
+    "native_imports_blocked": true,
+    "negative_controls": [
+      {
+        "ValueError_regex": "(?i)(wrapper.*source|source.*wrapper)",
+        "mutation": "missing-source"
+      },
+      {
+        "ValueError_regex": "(?i)(wrapper.*source|source.*wrapper)",
+        "mutation": "altered-source"
+      },
+      {
+        "ValueError_regex": "(?i)(source|symlink)",
+        "mutation": "symlink-source"
+      },
+      {
+        "ValueError_regex": "(?i)(origin|path|pinned runtime module)",
+        "mutation": "foreign-wrapper-file"
+      },
+      {
+        "ValueError_regex": "(?i)(name|spec)",
+        "mutation": "wrong-module-name"
+      },
+      {
+        "ValueError_regex": "(?i)(name|spec)",
+        "mutation": "wrong-spec-name"
+      },
+      {
+        "ValueError_regex": "(?i)package",
+        "mutation": "wrong-package"
+      },
+      {
+        "ValueError_regex": "(?i)(package|path)",
+        "mutation": "wrong-package-path"
+      },
+      {
+        "ValueError_regex": "(?i)(active|origin|loader)",
+        "mutation": "wrong-active-resolution"
+      },
+      {
+        "ValueError_regex": "(?i)(origin|pinned runtime module)",
+        "mutation": "wrong-canonical-origin"
+      },
+      {
+        "ValueError_regex": "(?i)(name|spec)",
+        "mutation": "wrong-canonical-spec"
+      },
+      {
+        "ValueError_regex": "(?i)origin",
+        "mutation": "wrong-fixed-extension-origin"
+      },
+      {
+        "ValueError_regex": "(?i)(canonical|extension)",
+        "mutation": "missing-canonical"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "missing-ownership"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "wrong-owner"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "extension-wrong-owner"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "extension-duplicate-owner"
+      },
+      {
+        "ValueError_regex": "(?i)(wrapper.*source|source.*wrapper)",
+        "mutation": "unloaded-source-drift"
+      },
+      {
+        "ValueError_regex": "(?i)(ownership|version)",
+        "mutation": "wrong-owner-version"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "duplicate-row"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "duplicate-owner"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "duplicate-same-name-owner"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "missing-record"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "record-hash-drift"
+      },
+      {
+        "ValueError_regex": "(?i)(RECORD|ownership)",
+        "mutation": "record-size-drift"
+      },
+      {
+        "ValueError_regex": "(?i)export",
+        "mutation": "extra-export"
+      },
+      {
+        "ValueError_regex": "(?i)export",
+        "mutation": "missing-export"
+      },
+      {
+        "ValueError_regex": "(?i)export",
+        "mutation": "wrong-export"
+      },
+      {
+        "ValueError_regex": "(?i)export",
+        "mutation": "wrong-callable-export"
+      },
+      {
+        "ValueError_regex": "(?i)export",
+        "mutation": "missing-private-all-export"
+      },
+      {
+        "ValueError_regex": "(?i)export",
+        "mutation": "root-extra-export"
+      },
+      {
+        "ValueError_regex": "(?i)(extension|export)",
+        "mutation": "wrong-extension-child"
+      },
+      {
+        "ValueError_regex": "(?i)(version|export)",
+        "mutation": "wrong-version-export"
+      },
+      {
+        "ValueError_regex": "(?i)(child|export)",
+        "mutation": "wrong-parent-child"
+      },
+      {
+        "ValueError_regex": "(?i)alias",
+        "mutation": "unexplained-alias"
+      },
+      {
+        "ValueError_regex": "(?i)(relative.*target|target.*relative)",
+        "mutation": "nested-relative-target"
+      },
+      {
+        "ValueError_regex": "(?i)binding",
+        "mutation": "bad-native-declaration"
+      },
+      {
+        "ValueError_regex": "(?i)binding",
+        "mutation": "bad-native-identity"
+      }
+    ],
+    "nested": "exact acquired47B two-dot vendor literal/SHA with otherwise correct canonical exports, owner and source facts must still reject mismatched relative target",
+    "positive_controls": [
+      "unimported graph with no canonical extension",
+      "old exact canonical alias graph including nested alias",
+      "nonidentical source/ownership-valid BRep public wrapper",
+      "root OCP.OCP extension attachment even absent from canonical wildcard names",
+      "root BRep attachment to independently checked public child",
+      "root explicit __version__ identity",
+      "canonical __all__ includes explicit private symbol and omits another public symbol",
+      "default wildcard public names; callable and equal-valued noncallable export identity"
+    ],
+    "private_tools_dependency": false,
+    "production_guard_called_directly": true,
+    "restoration": "patch.dict(sys.modules) and sys.path context; importlib/metadata/builtins mocks scoped; finally compare native graph, namespace object identities, path/meta_path and source bytes",
+    "roster_independent_of_helper": true,
+    "source_recipe_bytes": 9395,
+    "source_roster_count": 318
+  },
+  "guards": {
+    "geometry_or_numerics_change": false,
+    "new_research_run": false,
+    "policies_or_limits_change": false,
+    "qualified_prefix_bytes": 42423,
+    "qualified_prefix_sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "template_change": false,
+    "unchanged_sources": [
+      {
+        "bytes": 221003,
+        "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+        "sha256": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752"
+      },
+      {
+        "bytes": 41032,
+        "path": "tools/pv071_native_ci.py",
+        "sha256": "34d0b2ae37b053f2627b9b24945051b88e51e6d79b5f7bdea81a6b961c9492d1"
+      },
+      {
+        "bytes": 21958,
+        "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+        "sha256": "22f7574b0ca92d6957c5ce6eda5ef9ff7dfaafdd3feea76a7744efe7b89b82b2"
+      },
+      {
+        "bytes": 25977,
+        "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+        "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
+      },
+      {
+        "bytes": 47785,
+        "path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+        "sha256": "5c177ba824f83c2412260f62fc200303b4f7801a55c36a1a1f81bf51047e3790"
+      },
+      {
+        "bytes": 65330,
+        "path": "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+        "sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
+      }
+    ]
+  },
+  "inverse": {
+    "end_byte": 70370,
+    "end_marker": "\n    def test_roster_lineage_and_duplicate_occurrence_capture(self):",
+    "profile": "replace only fixture_recipe with preserved original, then canonical compact JSON plus LF",
+    "restored_profile_sha256": "def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648",
+    "restored_test_sha256": "c492121b2e5c440d00aa7d0fd001487a87062774d794a55887cb3c34302dfa13",
+    "start_byte": 42597,
+    "start_marker": "\n        # SYNTHETIC SOURCE/IDENTITY CONTROLS",
+    "test": "remove exactly the inserted byte span between the recorded markers; all remaining bytes equal original",
+    "verified_source_only": true
+  },
+  "limitations": [
+    "tests have not executed; expected counts are predictions",
+    "synthetic graph/source data is not provider/native/package-ownership attestation",
+    "installed RECORD and actual wrapper/loader behavior still require a fresh guarded native capture",
+    "fourteen nested separate public wrappers remain HOLD; no vendor alias/source patch",
+    "source-auth literal rebindings are root-owned and required before hosted test attempt"
+  ],
+  "method_count": 10,
+  "method_ids": [
+    "test_profile_is_created_push_with_one_workflow_delta",
+    "test_legacy_qualification_contract_is_not_impersonated",
+    "test_each_phase_requires_fresh_default_shared_admission",
+    "test_budget_accounts_every_slot_and_one_byte_short",
+    "test_runtime_and_recheck_enforce_exact_pins",
+    "test_roster_lineage_and_duplicate_occurrence_capture",
+    "test_owned_status_full_streams_and_flagged_result_are_distinct",
+    "test_bounds_and_atomic_failure_preserve_partial_evidence",
+    "test_supervisor_observes_completion_by_deadline_and_reaps",
+    "test_artifact_manifest_separates_provider_retention_and_durability"
+  ],
+  "next": "Root independently reviews frozen test/profile/report, rebinds only controller/reader profile SHA with reversal receipts, publishes guarded test-only candidate and verifies actual semantic RED before any implementation.",
+  "owned_outputs": [
+    {
+      "bytes": 84576,
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7"
+    },
+    {
+      "bytes": 26972,
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "sha256": "cc5d6bd2d64a02027b1c994195130b072802b7174affe87e231eb8f424294635"
+    }
+  ],
+  "record_kind": "pv071-import-ownership-regression",
+  "resource": {
+    "backend_this_task": "source/AST/JSON/hash only",
+    "local_admission": "DENIED",
+    "no_tests_imports_installs_network_jobs": true,
+    "research_process": null,
+    "reservation": null,
+    "run_id": null,
+    "scratch": null
+  },
+  "schema_version": 1,
+  "snapshot_index": {
+    "bytes": 2189,
+    "path": ".tools/pv071-import-ownership-regression-before/index.json",
+    "sha256": "635fae18b48a7512c4f527f78484db0b14dd1e19641889d0d0dc8789c1b6f48d"
+  },
+  "source_base": {
+    "local": "4a75288535197cf60eea016833e79c1d2bf32204",
+    "producer": "a86a7a1730d5203d3a9443772814390842b9c91e",
+    "tree": "d63c0e53d84e5d77dc706cecd68677417f067fe2"
+  },
+  "status": "FROZEN_SOURCE_ONLY_UNEXECUTED_PENDING_REVIEW"
+}

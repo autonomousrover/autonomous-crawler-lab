@@ -1,0 +1,531 @@
+{
+  "saved_at": "2026-12-08T08:49:27.477932+00:00",
+  "run_id": 48021770200,
+  "job_id": 147324349593,
+  "provider_observation": {
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1
+  },
+  "source": "ea40a1a8bb504a7b83a5090deaa02487d4bcce75",
+  "tested_merge": "7e8a893f3ae6665188da53e30304d2fbc0846dbb",
+  "tree": "36921292a46a6c8fd5fedef4c5a0eb515d0f5156",
+  "parents": [
+    "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+    "ea40a1a8bb504a7b83a5090deaa02487d4bcce75"
+  ],
+  "artifact": {
+    "id": 16149219702,
+    "bytes": 203946,
+    "sha256": "9d37cd40d139deb732aadd72af16c973f0e776a0d0fcc9b827f22e86ea42c3ab",
+    "original": ".tools/pv071-observer-software-green-terminal/artifact.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "1f0d40805f32816999dfcda5a44ab865170006e785e606bf922c1af5eb21c461"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "22daefbd8867e66af8a5b4e0b5d393db7050a38f0d3fd688cffbd5edd1d725e5"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "f5de10471e57b1ebb0cfeb32f9b68711e5de2b56d25f8bebde22e94c3ff3a2e1"
+    },
+    "hydrate-output.log": {
+      "bytes": 11152,
+      "sha256": "d5442c2720909c4cd8575d5b6f313291d83ac29dcab6afd52f97e6eaad9e9bb0"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "6cbf85e517e2823a83202925199accccb317fe37217500aaacf6a1a72a767aaf"
+    },
+    "site-sha256.json": {
+      "bytes": 746076,
+      "sha256": "a780825dbb756ec4cc7f761a37c6b50234a79437149252f71e4c8912416aacd6"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "43546d0e58196f1d688b3e9a744a3b7392eb0a72bad0ad04cd5adb4d6a313e4f"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "43546d0e58196f1d688b3e9a744a3b7392eb0a72bad0ad04cd5adb4d6a313e4f"
+    },
+    "summary.json": {
+      "bytes": 1970,
+      "sha256": "ff0e22f02e5b1f9d080a68e20c827cec909573db66461b986d1fcc3ecb344863"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "9c4e1199194c540e08865c8028918a95baae645149c4840863d3d80af978844f"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1534,
+      "sha256": "1ee0a256a39af45e6c9144966fd7537ceed17c9ebd1d298f2fead00498e02d68"
+    },
+    "validate-output.log": {
+      "bytes": 112462,
+      "sha256": "ab165253fb7badd0e94bbc5bdfee3bf1dd6e4e84771919d97c47a0bb353c27f1"
+    },
+    "validate-terminal.json": {
+      "bytes": 1935,
+      "sha256": "ce6209ec85abf23e5ffb21d0b78b500bd1bfe8441c78769fb9406a8817a13a62"
+    }
+  },
+  "phases": {
+    "hydrate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 90999046144,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 90999046144,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 90999046144,
+          "errors": [],
+          "memory_available_bytes": 15721676800,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16759279616,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48021770200-1-hydrate/checkpoint.json",
+        "checkpoint_sha256": "22daefbd8867e66af8a5b4e0b5d393db7050a38f0d3fd688cffbd5edd1d725e5",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "hydrate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "7e8a893f3ae6665188da53e30304d2fbc0846dbb"
+        ],
+        "exit_code": 0,
+        "finished_at": 1796719284.737656,
+        "group_rss_bytes": 428638208,
+        "heartbeat_at": 1796719283.2800176,
+        "job_id": "research-48021770200-1-hydrate",
+        "launcher_exit": 0,
+        "log_sha256": "d5442c2720909c4cd8575d5b6f313291d83ac29dcab6afd52f97e6eaad9e9bb0",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2360,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48021770200-1-hydrate/scratch-o5tjcnva",
+        "started_at": 1796719214.2945104,
+        "status": "succeeded",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 78937911296,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 78937911296,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 78937911296,
+          "errors": [],
+          "memory_available_bytes": 15353139200,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16759279616
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    },
+    "validate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 78292099072,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 78292099072,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 78292099072,
+          "errors": [],
+          "memory_available_bytes": 15371296768,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16759279616,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48021770200-1-validate/checkpoint.json",
+        "checkpoint_sha256": "1ee0a256a39af45e6c9144966fd7537ceed17c9ebd1d298f2fead00498e02d68",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "validate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "7e8a893f3ae6665188da53e30304d2fbc0846dbb"
+        ],
+        "exit_code": 0,
+        "finished_at": 1796719422.1509635,
+        "group_rss_bytes": 26705920,
+        "heartbeat_at": 1796719420.9016516,
+        "job_id": "research-48021770200-1-validate",
+        "launcher_exit": 0,
+        "log_sha256": "ab165253fb7badd0e94bbc5bdfee3bf1dd6e4e84771919d97c47a0bb353c27f1",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2506,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48021770200-1-validate/scratch-fdmp4d4s",
+        "started_at": 1796719284.8369534,
+        "status": "succeeded",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 76985511936,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 76985511936,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 76985511936,
+          "errors": [],
+          "memory_available_bytes": 15683284992,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16759279616
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    }
+  },
+  "source_request": {
+    "docs_ref": "refs/heads/main",
+    "docs_sha": "9dad7e7b019543994313461eb296a08590bf6bbe",
+    "docs_url": "https://github.com/pwdel/autonomous-crawler-docs",
+    "lab_sha": "7e8a893f3ae6665188da53e30304d2fbc0846dbb"
+  },
+  "runtime": {
+    "python_executable": "/usr/bin/python3",
+    "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "runner_os": "Linux",
+    "runner_arch": "X64"
+  },
+  "node_version": [
+    "v22.23.5"
+  ],
+  "combined": {
+    "tests": 185,
+    "pass": 166,
+    "explicit_native_skip": 19,
+    "fail": 0,
+    "error": 0,
+    "new_pure_pass": 6,
+    "new_native_skip": 11
+  },
+  "new_pure_pass_ids": [
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_complete_forecast_equality_admits_and_one_byte_short_refuses",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_full_fifteen_blob_packing_is_forecast_for_one_and_three_nodes",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_invalid_mode_and_control_target_plan_fail_before_native_import",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_nonzero_real_headroom_is_not_the_small_begin_completion_hold",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_rotation_expansion_slots_and_component_caps_are_counted",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_running_operation_and_missing_source_query_refuse"
+  ],
+  "new_native_skip_ids": [
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_direction_and_automatic_readback_lineage_bind_real_proofs",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_postperform_retention_failure_preserves_begin_and_no_eligible_result",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_three_real_operations_commit_before_readback_children_and_one_summary"
+  ],
+  "wrapper_pass": 7,
+  "actual_python_suite_counts": [
+    [
+      "7",
+      "0.009"
+    ],
+    [
+      "185",
+      "36.952"
+    ],
+    [
+      "4",
+      "0.005"
+    ],
+    [
+      "13",
+      "0.139"
+    ],
+    [
+      "10",
+      "0.036"
+    ],
+    [
+      "9",
+      "0.016"
+    ],
+    [
+      "8",
+      "0.067"
+    ],
+    [
+      "6",
+      "0.033"
+    ],
+    [
+      "8",
+      "0.027"
+    ],
+    [
+      "135",
+      "0.734"
+    ],
+    [
+      "21",
+      "0.131"
+    ],
+    [
+      "6",
+      "75.334"
+    ],
+    [
+      "2",
+      "0.058"
+    ]
+  ],
+  "node_tests": {
+    "test_mechanical_r2_replay_capture.cjs": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skip": 0
+    },
+    "test_mechanical_r2_viewer.cjs": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0
+    },
+    "test_pi_policy_guide.cjs": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "source_audit": {
+    "executed": true,
+    "success": "Guardphaseexit0followingactualscripts/check_research.py source-repoaudit; noerrorrecords"
+  },
+  "visual_audit": {
+    "policy_enabled": true,
+    "nodes": 109,
+    "missing": [],
+    "remote_asset_flags": {
+      "lab-mechanics-v1": [
+        "results/mechanics/mechanics.png",
+        "results/visual-captures-20261202/mechanics.jpg"
+      ],
+      "lab-drive-navigation-v1": [
+        "results/drive_navigation/drive-navigation.png",
+        "results/visual-captures-20261202/drive-navigation.jpg"
+      ],
+      "lab-energy-compute-v1": [
+        "results/energy_compute/battery_runtime.png",
+        "results/energy_compute/cpu_deadlines.png",
+        "results/energy_compute/solar_and_pi_cycles.png",
+        "results/energy_compute/supervisor_states.png",
+        "results/visual-captures-20261202/energy-compute.jpg"
+      ],
+      "lab-electrical-v1": [
+        "results/electrical/electrical-transients.png",
+        "results/visual-captures-20261202/electrical.jpg"
+      ],
+      "lab-mission-replay-v1": [
+        "results/mission/mission.png",
+        "results/visual-captures-20261202/mission.jpg"
+      ],
+      "lab-recorded-replays-v1": [
+        "visuals/posters/crawler.png",
+        "results/visual-captures-20261202/recorded-replays.jpg"
+      ],
+      "controller-command-replay-001": [
+        "controller/assets/results/startup.svg",
+        "review/screenshots/case-startup.jpg",
+        "controller/assets/results/neutral-synchronization.svg",
+        "review/screenshots/case-neutral-synchronization.jpg",
+        "controller/assets/results/throttle-and-release.svg",
+        "review/screenshots/case-throttle-and-release.jpg",
+        "controller/assets/results/link-loss.svg",
+        "review/screenshots/case-link-loss.jpg",
+        "controller/assets/results/late-receive.svg",
+        "review/screenshots/case-late-receive.jpg",
+        "controller/assets/results/physical-stop.svg",
+        "review/screenshots/case-physical-stop.jpg",
+        "controller/assets/results/soft-stop.svg",
+        "review/screenshots/case-soft-stop.jpg",
+        "controller/assets/results/invalid-traffic.svg",
+        "review/screenshots/case-invalid-traffic.jpg"
+      ],
+      "integrated-electronics-009": [
+        "results/integrated-electronics/integrated-electronics.png",
+        "results/visual-captures-integrated-20261202/electronics-workbench.jpg",
+        "results/visual-captures-integrated-20261202/electronics-results.jpg",
+        "results/visual-captures-integrated-20261202/full-bom.jpg",
+        "results/visual-captures-integrated-20261202/logical-breadboard.jpg"
+      ],
+      "enclosure-fit-010": [
+        "results/packaging/custom-two-level-125/dimensions-top.svg",
+        "results/visual-captures-integrated-20261202/cad-compact-failure.jpg",
+        "results/visual-captures-integrated-20261202/cad-large-comparison.jpg",
+        "results/visual-captures-integrated-20261202/cad-original-010.jpg"
+      ],
+      "loaded-crawler-011": [
+        "results/loaded-crawler/loaded-crawler.png",
+        "results/visual-captures-integrated-20261202/loaded-coast-end.jpg",
+        "results/visual-captures-integrated-20261202/loaded-results.jpg"
+      ],
+      "enclosure-service-revision-012": [
+        "results/packaging-service-v2/custom-two-level-service-v2/dimensions-top.svg",
+        "results/visual-captures-integrated-20261202/cad-service-v2.jpg"
+      ],
+      "enclosure-complete-opening-013": [
+        "results/packaging-complete-openings/custom-two-level-service-v3/dimensions-top.svg",
+        "results/visual-captures-integrated-20261202/cad-service-v3.jpg",
+        "results/visual-captures-integrated-20261202/cad-complete-assembly.jpg"
+      ],
+      "solar-hardware-014": [
+        "results/solar-packaging/expanded-solar-custom-P126/dimensions-top.svg",
+        "results/visual-captures-solar-20261202/native-cad-P126.jpg"
+      ],
+      "solar-powerpath-015": [
+        "results/solar-power/reserve.svg",
+        "results/visual-captures-solar-20261202/shutdown-reserve.jpg"
+      ],
+      "solar-energy-016": [
+        "results/solar-energy/energy-comparison.png",
+        "results/visual-captures-solar-20261202/daily-energy.jpg"
+      ],
+      "solar-assembly-017": [
+        "results/solar-packaging/expanded-solar-custom-P126/dimensions-top.svg",
+        "results/visual-captures-solar-20261202/native-cad-P126.jpg"
+      ],
+      "solar-loaded-018": [
+        "results/solar-dynamics/dynamics.svg",
+        "results/visual-captures-solar-20261202/full-collision.jpg"
+      ],
+      "solar-isolated-load-020": [
+        "results/solar-dynamics-isolated/dynamics.svg",
+        "results/visual-captures-solar-20261202/mass-only-obstacle.jpg"
+      ],
+      "solar-trace-adjudication-021": [
+        "results/solar-adjudication/comparison.svg",
+        "results/visual-captures-solar-20261202/mass-only-obstacle.jpg"
+      ],
+      "solar-feasibility-022": [
+        "results/solar-adjudication/comparison.svg",
+        "results/visual-captures-solar-20261202/native-cad-P105.jpg"
+      ],
+      "mechanical-checkpointed-system-056": [
+        "research/evidence/mechanical-checkpointed-system-056/native-case-summary.svg"
+      ]
+    },
+    "note": "Visual-audit remote-asset classifications preserved; visual-audit alone is not a fresh remote bytehash proof."
+  },
+  "build": {
+    "stage_pages": 109,
+    "success": true,
+    "site_manifest": {
+      "path": ".tools/pv071-observer-software-green-terminal/site-sha256.json",
+      "bytes": 746076,
+      "sha256": "a780825dbb756ec4cc7f761a37c6b50234a79437149252f71e4c8912416aacd6",
+      "file_count": 4696
+    },
+    "current_source_hashes_in_site": {
+      "sources/experiments/mechanical_r2_pv_fork_mount_native_071.py": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752",
+      "sources/tools/pv071_native_ci.py": "34d0b2ae37b053f2627b9b24945051b88e51e6d79b5f7bdea81a6b961c9492d1",
+      "sources/tests/test_mechanical_r2_pv_fork_observer_071.py": "5c177ba824f83c2412260f62fc200303b4f7801a55c36a1a1f81bf51047e3790",
+      "sources/configs/mechanical-r2/pv071-observer-qualification-scope.json": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
+    },
+    "deployment": false
+  },
+  "observer_native_qualified": false,
+  "target_qualified": false,
+  "native_gate": "HOLDcompleteboundarytemplates; nineteenOCPskipsareordinarysoftwareevidenceonly",
+  "cleanup_independently_inventoried": false
+}

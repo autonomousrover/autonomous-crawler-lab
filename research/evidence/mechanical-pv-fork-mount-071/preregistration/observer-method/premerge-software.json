@@ -1,0 +1,132 @@
+{
+  "run_id": 47994221859,
+  "job_id": 147233514809,
+  "head_source": "3527e8caed4e8732bc61fe1a7ce17fbef516b830",
+  "tested_merge": "030e21dc2e59765529d1bd017edc270ca615a076",
+  "tree": "eee7f52f4a816fc495c3142e250410ca09a44a4d",
+  "artifact": {
+    "id": 16138072345,
+    "bytes": 200737,
+    "sha256": "243588d3d7980cb00f7c740dcf385000975de5a4ea1d12c2e163ea7a69acb145"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "50db065e24e6a853a215d1565297eaa4f96577b247dc980294fe5ff7523e9bc0"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "496cc61dfea1ffe591a44732d862e375977256ffbdfa3981b8a45c44f57ed49e"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "d7f4e9a9433a96003c0f66f607719f1f33292eaaeca08c06e80d13b477d8dc2c"
+    },
+    "hydrate-output.log": {
+      "bytes": 11059,
+      "sha256": "c74394a635a7b20393b67fb8a4e0874867ab4e53ca5ec6247646519b9f580a58"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "75b03bfd002c747b4562b5569c1d490b5d66f753199726069203c22113545d7c"
+    },
+    "site-sha256.json": {
+      "bytes": 735698,
+      "sha256": "437e6e7b33d921dd3978e3cde0a852e98b9aee5381a8b7b35b74606467ec9577"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "4341a195bd6bdc4ad3aed8a9de8fa769e858c13d473d176a95083c0e81d50a53"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "4341a195bd6bdc4ad3aed8a9de8fa769e858c13d473d176a95083c0e81d50a53"
+    },
+    "summary.json": {
+      "bytes": 1970,
+      "sha256": "5098432c42fb454d6a6842c2cc0f1b56b2529614c9cd221dd0169ae8f415269f"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "64ac60ca416081bd8b12b55bcee0dba9011d9bb2e6942b5dc11975b2deda987d"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1534,
+      "sha256": "48f75edce4289878a76e9804f4d187e144758df3b3da8128a4cc91249efdbd95"
+    },
+    "validate-output.log": {
+      "bytes": 108065,
+      "sha256": "77a037a055669ee04957077f254d73b0231f041c077ca0fb320fe242a9067b46"
+    },
+    "validate-terminal.json": {
+      "bytes": 1935,
+      "sha256": "724390fa36742308a5e3b4b194d82a9a711540091d7bf649865fbcca021ebbd0"
+    }
+  },
+  "counts": {
+    "wrapper_pass": 7,
+    "combined_total": 168,
+    "combined_pass": 160,
+    "native_skips": 6,
+    "old_skips": 2,
+    "pv_ci_pass": 8,
+    "pv_evidence_pass": 18,
+    "dispatcher_pass": 135,
+    "replay_node_pass": 16
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "runner": {
+    "os": "Linux",
+    "architecture": "X64"
+  },
+  "source_audit": {
+    "covered_sources": 5466,
+    "verified_artifacts": 3536,
+    "nodes": 109,
+    "edges": 163,
+    "research_workflow": "0.6.0",
+    "engineering_story": "0.3.1"
+  },
+  "dispatcher": "0.8.0",
+  "dispatch_sha256": {
+    "configs/dispatch/research-history-policy.json": "3f2bf619e9f5d15a329d93e813958444811609b2bce6855b914f3798da411244",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+  },
+  "sources": {
+    "docs_ref": "refs/heads/main",
+    "docs_sha": "9dad7e7b019543994313461eb296a08590bf6bbe",
+    "docs_url": "https://github.com/pwdel/autonomous-crawler-docs",
+    "lab_sha": "030e21dc2e59765529d1bd017edc270ca615a076"
+  },
+  "build_stage_pages": 109,
+  "visual_audit": "completed before successful build",
+  "cleanup_independently_inventoried": false,
+  "provider_observation": "Root reported terminal success and PR39 clean/mergeable with sole research check successful. Producer and tested-merge trees independently matched using retained API responses and the local equivalent tree.",
+  "prior_native_method_qualification": {
+    "run_id": 47992809093,
+    "producer": "09314ab11acb8343ea33fd7fd849eb6f6d637966",
+    "same_pinned_committed_source_inputs": 11,
+    "ordinary_ci_grants_native_qualification": false,
+    "eligible_research_collector": false,
+    "eligible_target_fit": false
+  },
+  "phases": {
+    "hydrate": {
+      "admission": "ready",
+      "status": "succeeded",
+      "exit_code": 0,
+      "launcher_reason": null,
+      "seconds": 86.47439670562744,
+      "last_sampled_group_rss_bytes": 477343744
+    },
+    "validate": {
+      "admission": "ready",
+      "status": "succeeded",
+      "exit_code": 0,
+      "launcher_reason": null,
+      "seconds": 102.47307825088501,
+      "last_sampled_group_rss_bytes": 26726400
+    }
+  }
+}

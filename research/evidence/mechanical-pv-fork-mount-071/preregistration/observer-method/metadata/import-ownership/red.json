@@ -1,0 +1,1518 @@
+{
+  "verified_at": "2026-12-08T13:01:27.211341+00:00",
+  "run": 48064748251,
+  "job": 147471711657,
+  "attempt": 1,
+  "source": "f7248cef012deae6f10f3c4d36573f1f236fb2f5",
+  "tested_merge": "a66ed2ddc39a1dfa3dfee7be67619417f5fabbc5",
+  "tree": "8b4f417320624fdc17a5185c3ddba6096e722380",
+  "parents": [
+    "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+    "f7248cef012deae6f10f3c4d36573f1f236fb2f5"
+  ],
+  "provider_status": "completed",
+  "provider_conclusion": "failure",
+  "artifact": {
+    "id": 16169466938,
+    "bytes": 16995,
+    "sha256": "22b823a2b5c71d5a4ebcb31cb713247b6f5cddcbd7df791f8cf0320b935641ae",
+    "original": ".tools/pv071-import-regression-red-terminal/artifact.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "c4c2ca7cd70b731f67c527dd517dabc1d4f74b7feeaf5c506ca70eabdc00e4e6"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "2136a446706860134ff7e3f6388e201d6945b9f7d08f500299263f4d05d0c763"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1529,
+      "sha256": "3805ef1de43e8a3a444f22e4a88a46163b0b58258dd1c99b6b195f263f82035a"
+    },
+    "hydrate-output.log": {
+      "bytes": 11450,
+      "sha256": "9e97842e16a17338833c255152835ff6ba70d3d485a9df06799b80a345de09c9"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1930,
+      "sha256": "55a958669648e9c7806694ba4ea5d1361623f706c5d95d52c9372c06a5fae868"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "0a0aac773d3d2f995ac17de6071c3d1ce0a353bd431bf9dfc7eeaecfc9622595"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "0a0aac773d3d2f995ac17de6071c3d1ce0a353bd431bf9dfc7eeaecfc9622595"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "818d24f64fa102b0ed5ec1df84290b8043772f38477549afc6b184693a913c74"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "d91cac10a910d9e327f1c4347366460dca3db91c0e6490d38e2df48a06d31e73"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1531,
+      "sha256": "b23d1d316bf4c389bd55cba96a38d356f5138b3ebb11dcc47b027960f0350422"
+    },
+    "validate-output.log": {
+      "bytes": 47312,
+      "sha256": "cf46a0b0b94ac76d079e60973efe0afdbe75a35564571adf68ca7f4c06b49a3d"
+    },
+    "validate-terminal.json": {
+      "bytes": 1932,
+      "sha256": "e781cb75e12615c0b2be7cb8a98355efaf6fa4dbbd3085492615e090f420ed2f"
+    }
+  },
+  "summary_evidence_hash_count": 11,
+  "phases": {
+    "hydrate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 91004096512,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 91004096512,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 91004096512,
+          "errors": [],
+          "memory_available_bytes": 15843602432,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16760320000,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48064748251-1-hydrate/checkpoint.json",
+        "checkpoint_sha256": "3805ef1de43e8a3a444f22e4a88a46163b0b58258dd1c99b6b195f263f82035a",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "hydrate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "a66ed2ddc39a1dfa3dfee7be67619417f5fabbc5"
+        ],
+        "exit_code": 0,
+        "finished_at": 1796734627.915919,
+        "group_rss_bytes": 489549824,
+        "heartbeat_at": 1796734626.5484324,
+        "job_id": "research-48064748251-1-hydrate",
+        "launcher_exit": 0,
+        "log_sha256": "9e97842e16a17338833c255152835ff6ba70d3d485a9df06799b80a345de09c9",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2436,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48064748251-1-hydrate/scratch-hjbnz1dm",
+        "started_at": 1796734571.399912,
+        "status": "succeeded",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 78862757888,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 78862757888,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 78862757888,
+          "errors": [],
+          "memory_available_bytes": 15201566720,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16760320000
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    },
+    "validate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 78292930560,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 78292930560,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 78292930560,
+          "errors": [],
+          "memory_available_bytes": 15227219968,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16760320000,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48064748251-1-validate/checkpoint.json",
+        "checkpoint_sha256": "b23d1d316bf4c389bd55cba96a38d356f5138b3ebb11dcc47b027960f0350422",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "validate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "a66ed2ddc39a1dfa3dfee7be67619417f5fabbc5"
+        ],
+        "exit_code": 1,
+        "finished_at": 1796734670.9757783,
+        "group_rss_bytes": 161988608,
+        "heartbeat_at": 1796734668.887783,
+        "job_id": "research-48064748251-1-validate",
+        "launcher_exit": 2,
+        "log_sha256": "cf46a0b0b94ac76d079e60973efe0afdbe75a35564571adf68ca7f4c06b49a3d",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2586,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48064748251-1-validate/scratch-6ftxjx9v",
+        "started_at": 1796734627.9944346,
+        "status": "failed",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 78291529728,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 78291529728,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 78291529728,
+          "errors": [],
+          "memory_available_bytes": 15570296832,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16760320000
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    }
+  },
+  "combined": {
+    "total": 195,
+    "pass": 175,
+    "explicit_skip": 19,
+    "fail": 1,
+    "error": 0,
+    "results": [
+      {
+        "method": "test_all_materials_fit_blanks_and_nominal_parts",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_all_materials_fit_blanks_and_nominal_parts",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_gnss_audit_keeps_full_stock_reservation_after_trim",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_gnss_audit_keeps_full_stock_reservation_after_trim",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_gnss_audit_rejects_wrong_finished_width_even_with_correct_blank",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_gnss_audit_rejects_wrong_finished_width_even_with_correct_blank",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_gnss_descriptor_keeps_trim_and_bore_geometry",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_gnss_descriptor_keeps_trim_and_bore_geometry",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_gnss_finish_and_purchased_blank_have_independent_dimensions",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_gnss_finish_and_purchased_blank_have_independent_dimensions",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_lap_tin_envelope_has_continuity_and_resin_cover",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_lap_tin_envelope_has_continuity_and_resin_cover",
+        "outcome": "skipped",
+        "raw_status": "skipped 'Hosted source-derived splice fixture'"
+      },
+      {
+        "method": "test_overlapping_or_missized_stock_fails",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_overlapping_or_missized_stock_fails",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_sensor_cap_nested_in_socket_recess_without_overlap",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_sensor_cap_nested_in_socket_recess_without_overlap",
+        "outcome": "skipped",
+        "raw_status": "skipped 'Hosted source-derived fixture'"
+      },
+      {
+        "method": "test_sensor_joint_stops_on_the_removable_cap",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_sensor_joint_stops_on_the_removable_cap",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_three_small_inserts_use_oversized_workholding_coupons",
+        "owner": "test_mechanical_r2_material_plan.Stock.test_three_small_inserts_use_oversized_workholding_coupons",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_driver_and_moving_wire_assignment",
+        "owner": "test_mechanical_r2_system_docking.Dock.test_driver_and_moving_wire_assignment",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_independent_field_service_population",
+        "owner": "test_mechanical_r2_system_docking.Dock.test_independent_field_service_population",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_native_depth_uses_geometry_and_rejects_eccentricity",
+        "owner": "test_mechanical_r2_system_docking.Dock.test_native_depth_uses_geometry_and_rejects_eccentricity",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_pcb8_corner_relief_remains_world_aligned_in_tray_relative_coordinates",
+        "owner": "test_mechanical_r2_system_docking.Dock.test_pcb8_corner_relief_remains_world_aligned_in_tray_relative_coordinates",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_pcb8_relief_changes_only_the_tray_corner_descriptor",
+        "owner": "test_mechanical_r2_system_docking.Dock.test_pcb8_relief_changes_only_the_tray_corner_descriptor",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_plates_have_positive_attachment_and_both_contact_sides",
+        "owner": "test_mechanical_r2_system_docking.Dock.test_plates_have_positive_attachment_and_both_contact_sides",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_provisional_pin_does_not_silently_qualify",
+        "owner": "test_mechanical_r2_system_docking.Dock.test_provisional_pin_does_not_silently_qualify",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_solder_rows_become_stationary_terminals",
+        "owner": "test_mechanical_r2_system_docking.Dock.test_solder_rows_become_stationary_terminals",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_existing_output_is_rejected_before_verification",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSCollectorTests.test_existing_output_is_rejected_before_verification",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_failed_hash_gate_preserves_partial_receipts_and_never_reaches_runtime",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSCollectorTests.test_failed_hash_gate_preserves_partial_receipts_and_never_reaches_runtime",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_failed_runtime_gate_preserves_observed_identity_and_never_measures",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSCollectorTests.test_failed_runtime_gate_preserves_observed_identity_and_never_measures",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_only_frozen_strip_is_measured_against_independent_material_target",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSCollectorTests.test_only_frozen_strip_is_measured_against_independent_material_target",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_rejects_invalid_disconnected_nonfinite_or_wrong_extent_and_retains_measurement",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSCollectorTests.test_rejects_invalid_disconnected_nonfinite_or_wrong_extent_and_retains_measurement",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_archive_and_executing_successor_maps_are_independent",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSSourceProofTests.test_archive_and_executing_successor_maps_are_independent",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_expected_pinset_cannot_substitute_an_inherited_source_path",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSSourceProofTests.test_expected_pinset_cannot_substitute_an_inherited_source_path",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_rejects_archived_sibling_replacement_and_wrong_packet_identity",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSSourceProofTests.test_rejects_archived_sibling_replacement_and_wrong_packet_identity",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_rejects_missing_or_extra_paths_even_with_same_cardinality",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSSourceProofTests.test_rejects_missing_or_extra_paths_even_with_same_cardinality",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_rejects_old_or_unreviewed_local_hashes_and_inherited_changes",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSSourceProofTests.test_rejects_old_or_unreviewed_local_hashes_and_inherited_changes",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_supplement_cannot_override_inherited_or_add_arbitrary_paths",
+        "owner": "test_mechanical_r2_gnss_finish_probe.GNSSSourceProofTests.test_supplement_cannot_override_inherited_or_add_arbitrary_paths",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_bad_root_closedness_or_owner_stops_before_loading",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.DistanceAdapterTests.test_bad_root_closedness_or_owner_stops_before_loading",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_bridge_retains_complete_rejected_native_state_records",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.DistanceAdapterTests.test_bridge_retains_complete_rejected_native_state_records",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_calls_actual_adapter_in_order_on_exact_roots",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.DistanceAdapterTests.test_calls_actual_adapter_in_order_on_exact_roots",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_completion_failure_skips_all_distance_getters",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.DistanceAdapterTests.test_completion_failure_skips_all_distance_getters",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_missing_containment_status_and_solution_inconsistency_fail",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.DistanceAdapterTests.test_missing_containment_status_and_solution_inconsistency_fail",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_state_or_brep_change_after_distance_denies",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.DistanceAdapterTests.test_state_or_brep_change_after_distance_denies",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_adverse_failure_preserves_completed_nominal_and_partial_raw",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_adverse_failure_preserves_completed_nominal_and_partial_raw",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_each_arm_rejects_missing_witnesses_and_fake_external_native_seats",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_each_arm_rejects_missing_witnesses_and_fake_external_native_seats",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_existing_output_stops_before_source_verification",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_existing_output_stops_before_source_verification",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_independent_nominal_and_adverse_pairs_preserve_raw_evidence",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_independent_nominal_and_adverse_pairs_preserve_raw_evidence",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_missing_or_failed_native_delta_preserves_both_earlier_raw_results",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_missing_or_failed_native_delta_preserves_both_earlier_raw_results",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_nominal_rejects_null_without_certificate_and_bad_raw_common",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_nominal_rejects_null_without_certificate_and_bad_raw_common",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_raw_report_expanded_cap_preserves_earlier_lossless_receipt",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_raw_report_expanded_cap_preserves_earlier_lossless_receipt",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_requires_both_containment_orders_before_target",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_requires_both_containment_orders_before_target",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_reused_operand_or_empty_witness_does_not_qualify",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_reused_operand_or_empty_witness_does_not_qualify",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_source_and_runtime_failures_never_begin_native_work",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_source_and_runtime_failures_never_begin_native_work",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_terminal_manifest_overflow_fails_and_preserves_attempted_manifest",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.ReliefOrchestrationTests.test_terminal_manifest_overflow_fails_and_preserves_attempted_manifest",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_verified_real_scope_translates_screw_membership_for_both_arms",
+        "owner": "test_mechanical_r2_pcb8_relief_probe.VerifiedContextAssemblyTests.test_verified_real_scope_translates_screw_membership_for_both_arms",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_false_member_or_broken_archive_state_provenance_denies_preflight",
+        "owner": "test_mechanical_r2_pcb8_topology_069.ArchiveContract.test_false_member_or_broken_archive_state_provenance_denies_preflight",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_only_selected_records_and_their_actual_bytes_are_returned",
+        "owner": "test_mechanical_r2_pcb8_topology_069.ArchiveContract.test_only_selected_records_and_their_actual_bytes_are_returned",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_actual_caps_require_plane_normal_and_coherent_empty_topology",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_actual_caps_require_plane_normal_and_coherent_empty_topology",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_equal_failed_snapshots_are_retained_before_rejecting_native_queries",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_equal_failed_snapshots_are_retained_before_rejecting_native_queries",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_every_source_member_is_cut_against_complete_target_and_persisted",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_every_source_member_is_cut_against_complete_target_and_persisted",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_expected_negative_controls_measure_all_directions_and_tile_overlaps",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_expected_negative_controls_measure_all_directions_and_tile_overlaps",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_no_result_unfinished_missing_brep_and_nonempty_point_deny_after_retention",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_no_result_unfinished_missing_brep_and_nonempty_point_deny_after_retention",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_rejects_missing_members_and_aliases_including_reference_alias",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_rejects_missing_members_and_aliases_including_reference_alias",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_restored_endpoint_mutation_denies_even_with_empty_results",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_restored_endpoint_mutation_denies_even_with_empty_results",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_shifted_cap_cannot_pass_by_equal_scalar_area",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_shifted_cap_cannot_pass_by_equal_scalar_area",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_short_leaf_cannot_loosen_fixed_cap_area_tolerance",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_short_leaf_cannot_loosen_fixed_cap_area_tolerance",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_wrong_native_control_geometry_cannot_qualify_on_matching_area",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_wrong_native_control_geometry_cannot_qualify_on_matching_area",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_wrong_shift_directions_fail_with_same_residual_count_and_sum",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CapSetContract.test_wrong_shift_directions_fail_with_same_residual_count_and_sum",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_bad_parent_count_owner_or_census_stops_before_classification",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_bad_parent_count_owner_or_census_stops_before_classification",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_body_roster_window_source_and_state_defects_deny",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_body_roster_window_source_and_state_defects_deny",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_classification_sees_durable_both_parent_censuses_before_it_raises",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_classification_sees_durable_both_parent_censuses_before_it_raises",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_complete_caps_censuses_and_required_controls_cannot_be_omitted",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_complete_caps_censuses_and_required_controls_cannot_be_omitted",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_complete_synthetic_path_requires_all_controls_and_actual_caps",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_complete_synthetic_path_requires_all_controls_and_actual_caps",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_emitted_body_operations_survive_later_helper_exception",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_emitted_body_operations_survive_later_helper_exception",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_existing_destination_is_create_only_before_verification",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_existing_destination_is_create_only_before_verification",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_late_leaf_and_control_failures_do_not_publish_historical_interpretation",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_late_leaf_and_control_failures_do_not_publish_historical_interpretation",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_leaves_are_fixed_same_profile_and_stop_preserves_parent_evidence",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_leaves_are_fixed_same_profile_and_stop_preserves_parent_evidence",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_preflight_and_runtime_fail_before_loading_kernel_but_leave_receipt",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_preflight_and_runtime_fail_before_loading_kernel_but_leave_receipt",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_readback_drift_is_inconclusive_and_blocks_leaf_queries",
+        "owner": "test_mechanical_r2_pcb8_topology_069.CollectorContract.test_readback_drift_is_inconclusive_and_blocks_leaf_queries",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_helper_resolution_rejects_wrong_namespace_or_spec_before_execution",
+        "owner": "test_mechanical_r2_pcb8_topology_069.NativeImportContract.test_helper_resolution_rejects_wrong_namespace_or_spec_before_execution",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_tensor_metric_is_mandatory_and_nonfinite_values_deny",
+        "owner": "test_mechanical_r2_pcb8_topology_069.ReadbackContract.test_tensor_metric_is_mandatory_and_nonfinite_values_deny",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_toleranced_properties_and_exact_readback_state_are_distinct",
+        "owner": "test_mechanical_r2_pcb8_topology_069.ReadbackContract.test_toleranced_properties_and_exact_readback_state_are_distinct",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_compressible_report_cannot_bypass_expanded_case_limit",
+        "owner": "test_mechanical_r2_pcb8_topology_069.RetentionContract.test_compressible_report_cannot_bypass_expanded_case_limit",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_overlarge_manifest_cannot_leave_a_truncated_success",
+        "owner": "test_mechanical_r2_pcb8_topology_069.RetentionContract.test_overlarge_manifest_cannot_leave_a_truncated_success",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_physical_reserve_and_lossless_reuse_keep_existing_evidence_on_cap_failure",
+        "owner": "test_mechanical_r2_pcb8_topology_069.RetentionContract.test_physical_reserve_and_lossless_reuse_keep_existing_evidence_on_cap_failure",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_expansion_limit_rejects_tiny_but_overexpanded_gzip",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ArchiveAndRetentionContract.test_expansion_limit_rejects_tiny_but_overexpanded_gzip",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_manifest_overflow_cannot_publish_a_truncated_success",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ArchiveAndRetentionContract.test_manifest_overflow_cannot_publish_a_truncated_success",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_member_path_size_sha_and_crc_are_checked",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ArchiveAndRetentionContract.test_member_path_size_sha_and_crc_are_checked",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_physical_reserve_and_deduplicated_bytes_preserve_prior_partial",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ArchiveAndRetentionContract.test_physical_reserve_and_deduplicated_bytes_preserve_prior_partial",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_provider_summary_root_index_is_canonical_unique_and_content_checked",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ArchiveAndRetentionContract.test_provider_summary_root_index_is_canonical_unique_and_content_checked",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_classifier_raw_receipts_survive_pre_and_post_snapshot_failures",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_classifier_raw_receipts_survive_pre_and_post_snapshot_failures",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_complete_synthetic_path_uses_one_p_owner_and_all_twenty_four_classifications",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_complete_synthetic_path_uses_one_p_owner_and_all_twenty_four_classifications",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_coordinate_copy_is_not_a_shared_topological_edge",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_coordinate_copy_is_not_a_shared_topological_edge",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_emitted_bundle_survives_later_exception_with_exact_raw_receipt",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_emitted_bundle_survives_later_exception_with_exact_raw_receipt",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_existing_output_does_not_overwrite_or_verify_inputs",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_existing_output_does_not_overwrite_or_verify_inputs",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_missing_or_duplicate_wire_members_and_oriented_aliases_deny",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_missing_or_duplicate_wire_members_and_oriented_aliases_deny",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_native_state_flags_packing_and_clearance_are_all_mandatory",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_native_state_flags_packing_and_clearance_are_all_mandatory",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_negative_control_may_not_qualify_from_arbitrary_error",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_negative_control_may_not_qualify_from_arbitrary_error",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_no_target_after_failed_control_and_raw_evaluation_is_durable",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_no_target_after_failed_control_and_raw_evaluation_is_durable",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_notch_and_overlap_retain_specific_witness_despite_central_membership",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_notch_and_overlap_retain_specific_witness_despite_central_membership",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_offplane_and_reversed_controls_require_specific_native_gate_evidence",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_offplane_and_reversed_controls_require_specific_native_gate_evidence",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_returned_bundle_is_durable_before_evaluation_without_observer_emission",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_returned_bundle_is_durable_before_evaluation_without_observer_emission",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_source_and_runtime_gate_precede_native_loading",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_source_and_runtime_gate_precede_native_loading",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_whole_p_roster_and_source_binding_fail_before_target_qualification",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.CollectorContract.test_whole_p_roster_and_source_binding_fail_before_target_qualification",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_chart_rejects_non_orthogonal_or_non_signed_permutation_axes",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ExactMathContract.test_chart_rejects_non_orthogonal_or_non_signed_permutation_axes",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_continuous_crossing_reports_strict_interval",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ExactMathContract.test_continuous_crossing_reports_strict_interval",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_exact_sub_ulp_offset_from_translated_plane_does_not_snap",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ExactMathContract.test_exact_sub_ulp_offset_from_translated_plane_does_not_snap",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_final_uv_only_packed_after_exact_world_inverse",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ExactMathContract.test_final_uv_only_packed_after_exact_world_inverse",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_interior_endpoint_is_included_even_for_a_tiny_segment",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ExactMathContract.test_interior_endpoint_is_included_even_for_a_tiny_segment",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_on_boundary_and_corner_only_do_not_intersect",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ExactMathContract.test_on_boundary_and_corner_only_do_not_intersect",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_point_of_a_degenerate_segment_is_not_erased_by_interval_clipping",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.ExactMathContract.test_point_of_a_degenerate_segment_is_not_erased_by_interval_clipping",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_E7_odd_ratio_and_bounded_synthetic_relation_retain_old_failed_equality",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_E7_odd_ratio_and_bounded_synthetic_relation_retain_old_failed_equality",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_affine_slope_mismatch_cannot_be_fit_from_endpoint_samples",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_affine_slope_mismatch_cannot_be_fit_from_endpoint_samples",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_associated_native_affine_is_accepted_with_unknown_storage",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_associated_native_affine_is_accepted_with_unknown_storage",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_matched_native_vertex_identity_does_not_excuse_missing_raw_samples",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_matched_native_vertex_identity_does_not_excuse_missing_raw_samples",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_nonfinite_binary_or_contradictory_scalar_receipt_denies",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_nonfinite_binary_or_contradictory_scalar_receipt_denies",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_rounded_world_values_cannot_hide_exact_uv_seam_offset",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_rounded_world_values_cannot_hide_exact_uv_seam_offset",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_squared_norm_uses_inclusive_limit_and_rejects_componentwise_only_check",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_squared_norm_uses_inclusive_limit_and_rejects_componentwise_only_check",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_tolerance_minimum_zero_missing_negative_nonfinite_and_vertex_cap",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_tolerance_minimum_zero_missing_negative_nonfinite_and_vertex_cap",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_wrong_adaptor_face_or_edge_association_denies",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_wrong_adaptor_face_or_edge_association_denies",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_wrong_directed_parameter_sense_and_shortened_bounds_deny",
+        "owner": "test_mechanical_r2_pcb8_local_trim_070.NativeCoedgeContract.test_wrong_directed_parameter_sense_and_shortened_bounds_deny",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_bounded_journal_retains_original_bytes_and_compact_terminal_reference",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_bounded_journal_retains_original_bytes_and_compact_terminal_reference",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_coupled_path_has_exact_signed_breakpoints_and_fixed_frames",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_coupled_path_has_exact_signed_breakpoints_and_fixed_frames",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_eccentric_thread_is_rejected_independently_of_any_contact_mask",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_eccentric_thread_is_rejected_independently_of_any_contact_mask",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_exact_restoration_recovers_canonical_source_and_rejects_changed_candidate",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_exact_restoration_recovers_canonical_source_and_rejects_changed_candidate",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_journal_counts_reused_blob_once_physically_and_twice_logically",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_journal_counts_reused_blob_once_physically_and_twice_logically",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_journal_overflow_keeps_prior_raw_and_never_lifts_budgets",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_journal_overflow_keeps_prior_raw_and_never_lifts_budgets",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_journal_rechecks_retained_raw_before_publishing_terminal",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_journal_rechecks_retained_raw_before_publishing_terminal",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_journal_rejects_unknown_case_nonfinite_and_path_escape",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_journal_rejects_unknown_case_nonfinite_and_path_escape",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_last_tip_tangencies_still_enforce_each_engaged_member",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_last_tip_tangencies_still_enforce_each_engaged_member",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_minimum_nut_fails_inherited_initial_engagement_without_rejecting_release",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_minimum_nut_fails_inherited_initial_engagement_without_rejecting_release",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_nominal_pose_and_inclusive_terminal_plane",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_nominal_pose_and_inclusive_terminal_plane",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_pose_rejects_unknown_frames_axes_ranges_and_nonfinite_travel",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_pose_rejects_unknown_frames_axes_ranges_and_nonfinite_travel",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_relocation_conserves_every_unlisted_record_and_source_input",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_relocation_conserves_every_unlisted_record_and_source_input",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_relocation_moves_only_matching_axes_hardware_and_contact_regions",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_relocation_moves_only_matching_axes_hardware_and_contact_regions",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_relocation_preserves_upper_world_material_recipe",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_relocation_preserves_upper_world_material_recipe",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_relocation_rejects_full_source_drift_even_outside_coupon",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_relocation_rejects_full_source_drift_even_outside_coupon",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_source_authentication_accepts_both_historical_serializations",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_source_authentication_accepts_both_historical_serializations",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_source_authentication_rejects_raw_hash_drift",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_source_authentication_rejects_raw_hash_drift",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_strict_json_rejects_duplicate_keys_and_nonfinite_numbers",
+        "owner": "test_mechanical_r2_pv_fork_071.ContractTests.test_strict_json_rejects_duplicate_keys_and_nonfinite_numbers",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_axial_and_zero_travel_reduce_to_independent_positive_cylinders",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_axial_and_zero_travel_reduce_to_independent_positive_cylinders",
+        "outcome": "skipped",
+        "raw_status": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "method": "test_driver_fixed_plane_clip_matches_independent_reference_and_end_state",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_fixed_plane_clip_matches_independent_reference_and_end_state",
+        "outcome": "skipped",
+        "raw_status": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "method": "test_driver_rejects_wrong_initial_plane_and_travel_beyond_ending",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_driver_rejects_wrong_initial_plane_and_travel_beyond_ending",
+        "outcome": "skipped",
+        "raw_status": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "method": "test_independent_boundary_parts_have_expected_volume_and_disjoint_interiors",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_independent_boundary_parts_have_expected_volume_and_disjoint_interiors",
+        "outcome": "skipped",
+        "raw_status": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "method": "test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_rectangle_witness_end_cylinders_and_inclusive_caps_are_real_material",
+        "outcome": "skipped",
+        "raw_status": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "method": "test_signed_oblique_sweeps_cover_height_regimes_and_independent_material",
+        "owner": "test_mechanical_r2_pv_fork_native_071.NativeConstructionTests.test_signed_oblique_sweeps_cover_height_regimes_and_independent_material",
+        "outcome": "skipped",
+        "raw_status": "skipped 'Native OCP unavailable in software CI; native qualification unreached'"
+      },
+      {
+        "method": "test_known_closure_validates_fixed_sources_without_loading_native",
+        "owner": "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_known_closure_validates_fixed_sources_without_loading_native",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_missing_unknown_and_partial_closure_fail_before_native_loading",
+        "owner": "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_missing_unknown_and_partial_closure_fail_before_native_loading",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_segment_preserves_exact_signed_inputs_and_zero_motion",
+        "owner": "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_segment_preserves_exact_signed_inputs_and_zero_motion",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_segment_rejects_invalid_or_out_of_domain_motion",
+        "owner": "test_mechanical_r2_pv_fork_native_071.SegmentContractTests.test_segment_rejects_invalid_or_out_of_domain_motion",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_denied_admission_launches_no_install_or_native_test_child",
+        "owner": "test_mechanical_r2_pv_fork_ci_071.NativeCIContractTests.test_denied_admission_launches_no_install_or_native_test_child",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_exact_ten_results_use_two_fresh_guarded_phases_and_preserve_source_identity",
+        "owner": "test_mechanical_r2_pv_fork_ci_071.NativeCIContractTests.test_exact_ten_results_use_two_fresh_guarded_phases_and_preserve_source_identity",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_failed_native_output_stays_full_and_terminal_only_references_reports",
+        "owner": "test_mechanical_r2_pv_fork_ci_071.NativeCIContractTests.test_failed_native_output_stays_full_and_terminal_only_references_reports",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_fixed_input_or_workflow_drift_rejects_before_install",
+        "owner": "test_mechanical_r2_pv_fork_ci_071.NativeCIContractTests.test_fixed_input_or_workflow_drift_rejects_before_install",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_reaped_child_timeout_preserves_partial_report_and_does_not_retry",
+        "owner": "test_mechanical_r2_pv_fork_ci_071.NativeCIContractTests.test_reaped_child_timeout_preserves_partial_report_and_does_not_retry",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_result_set_requires_exact_ten_unique_successes_and_zero_skips",
+        "owner": "test_mechanical_r2_pv_fork_ci_071.NativeCIContractTests.test_result_set_requires_exact_ten_unique_successes_and_zero_skips",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_wrong_runtime_or_package_pin_blocks_native_test_phase",
+        "owner": "test_mechanical_r2_pv_fork_ci_071.NativeCIContractTests.test_wrong_runtime_or_package_pin_blocks_native_test_phase",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_wrong_source_or_marker_rejects_before_admission_and_install",
+        "owner": "test_mechanical_r2_pv_fork_ci_071.NativeCIContractTests.test_wrong_source_or_marker_rejects_before_admission_and_install",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_32_committed_operations_are_64_frames_in_one_detail_slot",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_32_committed_operations_are_64_frames_in_one_detail_slot",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_active_sealed_summary_and_external_details_share_8_and_48_limits",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_active_sealed_summary_and_external_details_share_8_and_48_limits",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_corrupt_raw_and_escaping_or_unknown_blob_references_are_rejected",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_corrupt_raw_and_escaping_or_unknown_blob_references_are_rejected",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_cycles_unknown_source_and_operation_blob_relabeling_write_nothing",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_cycles_unknown_source_and_operation_blob_relabeling_write_nothing",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_fsynced_current_receipts_gate_any_dependent_verdict",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_fsynced_current_receipts_gate_any_dependent_verdict",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_interrupted_index_promotion_preserves_raw_prefix_and_prior_blobs",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_interrupted_index_promotion_preserves_raw_prefix_and_prior_blobs",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_limit_overrides_only_tighten_and_cannot_spend_terminal_reserve",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_limit_overrides_only_tighten_and_cannot_spend_terminal_reserve",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_operation_replay_unknown_case_and_missing_result_cannot_gain_credit",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_operation_replay_unknown_case_and_missing_result_cannot_gain_credit",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_oversize_refusal_happens_before_any_write_and_keeps_prior_evidence",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_oversize_refusal_happens_before_any_write_and_keeps_prior_evidence",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_real_source_compiler_conserves_59_19_6_64_and_rejects_missing_duplicates",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_real_source_compiler_conserves_59_19_6_64_and_rejects_missing_duplicates",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_recovery_rejects_corrupt_committed_prefix_and_foreign_current_generation",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_recovery_rejects_corrupt_committed_prefix_and_foreign_current_generation",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_reserved_terminal_survives_fsync_fault_without_claiming_native_success",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_reserved_terminal_survives_fsync_fault_without_claiming_native_success",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_rotation_charges_real_raw_gzip_index_and_current_overlap",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_rotation_charges_real_raw_gzip_index_and_current_overlap",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_seal_retains_exact_raw_framed_bytes_and_the_same_logical_slot",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_seal_retains_exact_raw_framed_bytes_and_the_same_logical_slot",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_shared_blob_counts_physical_per_case_aggregate_and_logical_bytes",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_shared_blob_counts_physical_per_case_aggregate_and_logical_bytes",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_storage_completion_does_not_qualify_native_geometry_or_vehicle",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_storage_completion_does_not_qualify_native_geometry_or_vehicle",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_tighter_expansion_caps_charge_shared_payload_once_per_case",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_tighter_expansion_caps_charge_shared_payload_once_per_case",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_torn_and_valid_unadvertised_result_tails_are_preserved_not_promoted",
+        "owner": "test_mechanical_r2_pv_fork_evidence_071.EvidenceContractTests.test_torn_and_valid_unadvertised_result_tails_are_preserved_not_promoted",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_direction_and_automatic_readback_lineage_bind_real_proofs",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_direction_and_automatic_readback_lineage_bind_real_proofs",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_postperform_retention_failure_preserves_begin_and_no_eligible_result",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_postperform_retention_failure_preserves_begin_and_no_eligible_result",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_three_real_operations_commit_before_readback_children_and_one_summary",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_three_real_operations_commit_before_readback_children_and_one_summary",
+        "outcome": "skipped",
+        "raw_status": "skipped 'OCP unavailable; observer native qualification remains unexecuted'"
+      },
+      {
+        "method": "test_complete_forecast_equality_admits_and_one_byte_short_refuses",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_complete_forecast_equality_admits_and_one_byte_short_refuses",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_full_fifteen_blob_packing_is_forecast_for_one_and_three_nodes",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_full_fifteen_blob_packing_is_forecast_for_one_and_three_nodes",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_invalid_mode_and_control_target_plan_fail_before_native_import",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_invalid_mode_and_control_target_plan_fail_before_native_import",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_nonzero_real_headroom_is_not_the_small_begin_completion_hold",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_nonzero_real_headroom_is_not_the_small_begin_completion_hold",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_rotation_expansion_slots_and_component_caps_are_counted",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_rotation_expansion_slots_and_component_caps_are_counted",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_running_operation_and_missing_source_query_refuse",
+        "owner": "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_running_operation_and_missing_source_query_refuse",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_artifact_manifest_separates_provider_retention_and_durability",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_artifact_manifest_separates_provider_retention_and_durability",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_bounds_and_atomic_failure_preserve_partial_evidence",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_bounds_and_atomic_failure_preserve_partial_evidence",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_budget_accounts_every_slot_and_one_byte_short",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_budget_accounts_every_slot_and_one_byte_short",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_each_phase_requires_fresh_default_shared_admission",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_each_phase_requires_fresh_default_shared_admission",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_legacy_qualification_contract_is_not_impersonated",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_legacy_qualification_contract_is_not_impersonated",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_owned_status_full_streams_and_flagged_result_are_distinct",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_owned_status_full_streams_and_flagged_result_are_distinct",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_profile_is_created_push_with_one_workflow_delta",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_profile_is_created_push_with_one_workflow_delta",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_roster_lineage_and_duplicate_occurrence_capture",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_roster_lineage_and_duplicate_occurrence_capture",
+        "outcome": "ok",
+        "raw_status": "ok"
+      },
+      {
+        "method": "test_runtime_and_recheck_enforce_exact_pins",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_runtime_and_recheck_enforce_exact_pins",
+        "outcome": "FAIL",
+        "raw_status": "FAIL"
+      },
+      {
+        "method": "test_supervisor_observes_completion_by_deadline_and_reaps",
+        "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_supervisor_observes_completion_by_deadline_and_reaps",
+        "outcome": "ok",
+        "raw_status": "ok"
+      }
+    ],
+    "new_metadata_pure_pass": 9,
+    "new_metadata_parent_fail": 1,
+    "interleaved_unit_control_messages": [
+      {
+        "method": "test_supervisor_observes_completion_by_deadline_and_reaps",
+        "controlled_unit_messages": [
+          {
+            "log_bytes": 30,
+            "metadata_child_status": "completed",
+            "reaped": true,
+            "stdout_eof": true
+          },
+          {
+            "log_bytes": 30,
+            "metadata_child_status": "timed_out",
+            "reaped": true,
+            "stdout_eof": true
+          },
+          {
+            "log_bytes": 49152,
+            "metadata_child_status": "output_limit",
+            "reaped": true,
+            "stdout_eof": true
+          }
+        ],
+        "not_production_native": true
+      }
+    ]
+  },
+  "wrapper_pass": 7,
+  "semantic_failure": {
+    "method": {
+      "method": "test_runtime_and_recheck_enforce_exact_pins",
+      "owner": "test_mechanical_r2_pv_fork_metadata_ci_071.MetadataCIContractTests.test_runtime_and_recheck_enforce_exact_pins",
+      "outcome": "FAIL",
+      "raw_status": "FAIL"
+    },
+    "actual_trace_message": "AssertionError: RED: source/ownership-valid separate public BRep wrapper rejected: Observer preloaded OCP alias is outside the pinned extension: OCP.BRep",
+    "unchanged_actual_guard_called": true,
+    "helper_sha256": "4a2c545cf723b996ce1e5847055625f6f02c9d9ca4f5d6deb5cbcb76b10ac752",
+    "failure_kind": "explicitparentAssertionErroraftervalidseparatewrapperpositive; notmissingAPI/discovery/nativeavailability",
+    "future_negative_controls_after_first_fail": "Notreachedinthismethod; fullGREENlaterrequired"
+  },
+  "frozen_source_files": {
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py": {
+      "bytes": 84576,
+      "sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7"
+    },
+    "configs/mechanical-r2/pv071-metadata-profile.json": {
+      "bytes": 26972,
+      "sha256": "cc5d6bd2d64a02027b1c994195130b072802b7174affe87e231eb8f424294635"
+    },
+    "tools/pv071_metadata_ci.py": {
+      "bytes": 86718,
+      "sha256": "adb0e54cd2256d7f1a0cacea6bab2e6fe58068bbe48fd3435d0ab5dd8aff707c"
+    },
+    "experiments/pv071_metadata_071.py": {
+      "bytes": 94676,
+      "sha256": "b20d7391b473ee138a3c15b33524343c2f6fb1438dd550eb086f2419487e2885"
+    }
+  },
+  "source_identity_basis": "Actualworkflowcheckout/verify_head+testedmergeGittreeequalsfeaturetree; nobuilt-sourcemanifestbecausebuildunreached",
+  "runtime": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "os": "Linux",
+    "arch": "X64"
+  },
+  "no_resource_stop": true,
+  "cleanup_independently_inventoried": false,
+  "later_audits_and_build_reached": false,
+  "new_native_run": false,
+  "native_or_target_qualified": false,
+  "engineering_credit": false,
+  "interpretation": "Verifiedmeaningful test-firstRED of unchangedimportguard againstexplicitlysynthetic stdlibwrapperfixture. Allowsreviewedimplementation; no nativepackage/geometry attestation."
+}

@@ -1,0 +1,736 @@
+{
+  "saved_at": "2026-12-08T11:44:03.881633+00:00",
+  "source_A": "01f9affce60c405e8e4a7a758214c654a35744ad",
+  "A_tree": "e21034a2fbb95c737d1146f2d9cee9f65f35aa67",
+  "execution_B": "7906dd4d935f1eef8a954635202985eb3534264e",
+  "B_tree": "3cdad40dfdf5b4e07df1d0ea2cbf6e3c8934c5cf",
+  "run_id": 48051590717,
+  "job_id": 147426394743,
+  "attempt": 1,
+  "provider_status": "completed",
+  "provider_conclusion": "failure",
+  "source": {
+    "credit": {
+      "c00_control_credit": false,
+      "hardware_validated": false,
+      "native_operator_qualified": false,
+      "observer_qualified": false,
+      "target_case_credit": false,
+      "vehicle_validated": false
+    },
+    "execution": "7906dd4d935f1eef8a954635202985eb3534264e",
+    "execution_tree": "3cdad40dfdf5b4e07df1d0ea2cbf6e3c8934c5cf",
+    "producer": "01f9affce60c405e8e4a7a758214c654a35744ad",
+    "producer_tree": "e21034a2fbb95c737d1146f2d9cee9f65f35aa67",
+    "provider_job_id": 147426394743,
+    "provider_run_id": 48051590717,
+    "schema_version": 1
+  },
+  "artifacts": [
+    {
+      "kind": "full",
+      "artifact": 16163207500,
+      "bytes": 24073,
+      "sha256": "ccb557d1759bfa83e04085c3dfa2b0ed3475bad53d95ad637d76866c49778fe0",
+      "original": ".tools/pv071-metadata-native-v1-terminal/full-original.zip",
+      "expanded_bytes": 84091,
+      "members": {
+        ".metadata-writer.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/metadata-capture-check.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/metadata-capture-check.stdout": {
+          "bytes": 833,
+          "sha256": "cf0f9cd067372fd5c98a4cda4dda9ea20e844c64db95eb0cb6f7e6cda5889d12"
+        },
+        "logs/metadata-capture-dispatcher.log": {
+          "bytes": 240,
+          "sha256": "505b2a4bd1e552cb1ccfde7c6ab8820dae59544b20134d99315848d6bd553587"
+        },
+        "logs/metadata-capture-run.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/metadata-capture-run.stdout": {
+          "bytes": 1747,
+          "sha256": "cf0b8040b8d0946640ccef84620ebd9385e1ceaaea5bebfb294e9aa5575fbb0c"
+        },
+        "logs/metadata-install-check.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/metadata-install-check.stdout": {
+          "bytes": 833,
+          "sha256": "779538f84d8a1b7bee6831be868be98e201074161a9acb60db692f519f7e3142"
+        },
+        "logs/metadata-install-dispatcher.log": {
+          "bytes": 26408,
+          "sha256": "096abf3b4362f61d9826bcc478c32607e62c6810bcaef05eb297aea65dec4818"
+        },
+        "logs/metadata-install-run.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/metadata-install-run.stdout": {
+          "bytes": 1650,
+          "sha256": "e0fad0d0ae4144ed49f95466667447442c588573010e3242a68d4583d59ffefd"
+        },
+        "reports/capture-admission.json": {
+          "bytes": 2917,
+          "sha256": "5e9de0fb12906da19ee344acb87279beb4c064105ba33fbc84c5b7489e58f534"
+        },
+        "reports/metadata-capture-check.json": {
+          "bytes": 781,
+          "sha256": "5d5cf4adedeb9c147ca9975d4173e761b2190c78d589d43634c30b07c0a263cf"
+        },
+        "reports/metadata-capture-checkpoint.json": {
+          "bytes": 1747,
+          "sha256": "cf0b8040b8d0946640ccef84620ebd9385e1ceaaea5bebfb294e9aa5575fbb0c"
+        },
+        "reports/metadata-capture-intent.json": {
+          "bytes": 601,
+          "sha256": "1f11025b17fc16030567e672610b38353cbecafe1f0f1802e5a4958f286db413"
+        },
+        "reports/metadata-capture-run.json": {
+          "bytes": 1670,
+          "sha256": "b3b8c39b3c42e27e287ac8a8fa16cf49edf6d7bb520f28940e0b6568c783613c"
+        },
+        "reports/metadata-install-check.json": {
+          "bytes": 781,
+          "sha256": "0ef640cbd4a8397994d0ebfebfadcc8f4ca82fa27f74cef87de7c52393cde1ed"
+        },
+        "reports/metadata-install-checkpoint.json": {
+          "bytes": 1650,
+          "sha256": "e0fad0d0ae4144ed49f95466667447442c588573010e3242a68d4583d59ffefd"
+        },
+        "reports/metadata-install-intent.json": {
+          "bytes": 497,
+          "sha256": "662a862407b2453293d1f5b4d9d776e300cd393bda0194c9a21f0f40a35e433e"
+        },
+        "reports/metadata-install-run.json": {
+          "bytes": 1573,
+          "sha256": "8cc19056854f42d72353f39e7e85d7f82b25b2f1eddec6cad9b764122c4227e8"
+        },
+        "reports/native-python.json": {
+          "bytes": 1257,
+          "sha256": "55c7433a38daeb665489f27e5e8670feb3fb27986acfe1cfe79837e11721d442"
+        },
+        "reports/native-runtime-source.json": {
+          "bytes": 658,
+          "sha256": "6032a9ae911fc4427541f7f4c06627b839092c2befaa3cbd28ba5b0cbd198358"
+        },
+        "reports/provider-jobs-http.json": {
+          "bytes": 309,
+          "sha256": "7e32ae3107f5144a05f9fe0095644424aef0310137a27dc74304c84739a98bd4"
+        },
+        "reports/provider-jobs.json": {
+          "bytes": 2023,
+          "sha256": "7b684d536b9bb50e2991c1c94930a58a60ec36c8c9d3894fa1c1c67ea07aa660"
+        },
+        "reports/provider-run-http.json": {
+          "bytes": 274,
+          "sha256": "dc21bb052daa6bfb00cfc100aca708814931e92ff5ba158f33f35f0c1e971f26"
+        },
+        "reports/provider-run.json": {
+          "bytes": 13055,
+          "sha256": "59f798e2159ad2610e0f8c8cbc07fe925e5c5db28e82e1cd8cd1da1a0a669246"
+        },
+        "reports/runtime-sources.json": {
+          "bytes": 9451,
+          "sha256": "d31f7ea9078107d7824f9092f5d9d837d249b6560c8bfe65da04d9a5a09a1db5"
+        },
+        "reports/runtime.json": {
+          "bytes": 2272,
+          "sha256": "160f11108dcb184eb9465e1b55484530c4a42f47961ea6d44ab75f257129eaa0"
+        },
+        "reports/source-authentication.json": {
+          "bytes": 3404,
+          "sha256": "e46ac0e483f840f5566e86ce1a667eebff82690dfcc065cc4965158a4c0e8b03"
+        },
+        "reports/source.json": {
+          "bytes": 489,
+          "sha256": "4785fc76aba3008f12e9c0aabecbf377da5ce63227ed7bdc5c6acbd7071e2036"
+        },
+        "summary/manifest.json": {
+          "bytes": 6971,
+          "sha256": "a385d2be731125b7138fb56fd6194d631cfaac6a485e5a5cb3730a5c88fdcca8"
+        }
+      }
+    },
+    {
+      "kind": "terminal",
+      "artifact": 16162174887,
+      "bytes": 2751,
+      "sha256": "c4027efe20369681a6b2dc4dadce65617e147fa9d66d82ca3f15e7544783d900",
+      "original": ".tools/pv071-metadata-native-v1-terminal/terminal-original.zip",
+      "expanded_bytes": 7658,
+      "members": {
+        "summary/manifest.json": {
+          "bytes": 6971,
+          "sha256": "a385d2be731125b7138fb56fd6194d631cfaac6a485e5a5cb3730a5c88fdcca8"
+        },
+        "summary/transport.json": {
+          "bytes": 687,
+          "sha256": "799a26060335f63c009f46cf685d84bea403a9a37025663e0093dd75b61e9adf"
+        }
+      }
+    }
+  ],
+  "provider_artifacts": [
+    {
+      "id": 16163207500,
+      "bytes": 24073,
+      "sha256": "sha256:ccb557d1759bfa83e04085c3dfa2b0ed3475bad53d95ad637d76866c49778fe0",
+      "created_at": "2026-12-08T11:38:18Z",
+      "expires_at": "2026-12-22T11:38:17Z"
+    },
+    {
+      "id": 16162174887,
+      "bytes": 2751,
+      "sha256": "sha256:c4027efe20369681a6b2dc4dadce65617e147fa9d66d82ca3f15e7544783d900",
+      "created_at": "2026-12-08T11:38:18Z",
+      "expires_at": "2026-12-22T11:38:18Z"
+    }
+  ],
+  "full_manifest_file_refs_verified": 29,
+  "phases": {
+    "metadata-install": {
+      "admission": {
+        "active_jobs": [],
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 4096,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 1536,
+          "timeout_seconds": 720
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 91002687488,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 91002687488,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 91002687488,
+          "errors": [],
+          "memory_available_bytes": 15728386048,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16760320000,
+          "process_rss_available": true
+        }
+      },
+      "checkpoint": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48051590717-metadata-install/checkpoint.json",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/pv071_metadata_ci.py",
+          "install",
+          "--root",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab",
+          "--out",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence"
+        ],
+        "exit_code": 0,
+        "finished_at": 1796729894.970906,
+        "group_rss_bytes": 90673152,
+        "heartbeat_at": 1796729894.3481355,
+        "job_id": "pv071-native-ci-48051590717-metadata-install",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 4096,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 1536,
+          "timeout_seconds": 720
+        },
+        "process_group": 2315,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48051590717-metadata-install/scratch-w16xa5lh",
+        "started_at": 1796729867.9779923,
+        "status": "succeeded",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 89598312448,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 89598312448,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 89598312448,
+          "errors": [],
+          "memory_available_bytes": 15588343808,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16760320000
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    },
+    "metadata-capture": {
+      "admission": {
+        "active_jobs": [],
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 4096,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 1536,
+          "timeout_seconds": 720
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 89598255104,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 89598255104,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 89598255104,
+          "errors": [],
+          "memory_available_bytes": 15650603008,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16760320000,
+          "process_rss_available": true
+        }
+      },
+      "checkpoint": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48051590717-metadata-capture/checkpoint.json",
+        "command": [
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/bin/python",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/pv071_metadata_ci.py",
+          "capture",
+          "--root",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab",
+          "--out",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence"
+        ],
+        "exit_code": 127,
+        "finished_at": 1796729895.1386278,
+        "group_rss_bytes": 0,
+        "heartbeat_at": 1796729895.1308365,
+        "job_id": "pv071-native-ci-48051590717-metadata-capture",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 4096,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 1536,
+          "timeout_seconds": 720
+        },
+        "process_group": 2602,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48051590717-metadata-capture/scratch-oevwe78b",
+        "started_at": 1796729895.1073296,
+        "status": "failed",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 89598230528,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 89598230528,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 89598230528,
+          "errors": [],
+          "memory_available_bytes": 15648874496,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16760320000
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    }
+  },
+  "runtime": {
+    "lock_sha256": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+    "machine": "x86_64",
+    "pins": {
+      "Deprecated": "1.3.1",
+      "Pygments": "2.21.0",
+      "anytree": "2.13.0",
+      "asttokens": "3.0.2",
+      "bd_materials": "0.2.6",
+      "build123d": "0.13.0",
+      "cadquery-ocp-novtk": "8.0.1.1.0",
+      "cadquery-ocp-proxy": "8.0.1.1.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "dataclasses-json": "0.6.7",
+      "executing": "2.3.0",
+      "ezdxf": "1.4.5",
+      "fonttools": "4.69.1",
+      "idna": "3.21",
+      "ipython": "9.19.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "jedi": "0.20.1",
+      "joblib": "1.6.0",
+      "lib3mf": "2.5.0",
+      "marshmallow": "3.26.2",
+      "matplotlib-inline": "0.2.2",
+      "mpmath": "1.3.0",
+      "mypy_extensions": "1.2.0",
+      "narwhals": "2.30.0",
+      "numpy": "2.4.6",
+      "ocp_gordon": "0.3.1",
+      "ocpsvg": "0.7.0",
+      "packaging": "26.4",
+      "parso": "0.8.7",
+      "pexpect": "4.9.0",
+      "pillow": "13.0.0",
+      "platformdirs": "4.14.9",
+      "prompt_toolkit": "3.0.53",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.4",
+      "pygltflib": "1.16.5",
+      "pyparsing": "3.3.3",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "stack-data": "0.6.3",
+      "svgelements": "1.9.6",
+      "svgpathtools": "1.8.0",
+      "svgwrite": "1.4.3",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "threejs-materials": "1.2.5",
+      "traitlets": "5.16.1",
+      "trianglesolver": "1.2",
+      "typing-inspect": "0.9.0",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0",
+      "wcwidth": "0.9.6",
+      "webcolors": "24.8.0",
+      "wrapt": "2.5.2"
+    },
+    "python": "3.11.15",
+    "runtime_identity": {
+      "base_prefix": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/Python/3.11.15/x64",
+      "mapped_libpython": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/Python/3.11.15/x64/lib/libpython3.11.so.1.0",
+      "pip": "24.0",
+      "prefix": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv",
+      "version": "3.11.15"
+    },
+    "schema_version": 1,
+    "scratch_accounting": "dispatcher-owned TMPDIR only; retained toolchain reported separately",
+    "system": "Linux",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "toolchain_bytes": 1310104482,
+    "toolchain_path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain"
+  },
+  "runtime_sources": {
+    "package_origins": {
+      "Deprecated": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "Pygments": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "anytree": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "asttokens": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "bd_materials": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "build123d": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "cadquery-ocp-novtk": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "cadquery-ocp-proxy": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "certifi": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "charset-normalizer": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "cloudpickle": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "dataclasses-json": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "executing": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "ezdxf": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "fonttools": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "idna": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "ipython": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "ipython_pygments_lexers": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "jedi": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "joblib": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "lib3mf": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "marshmallow": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "matplotlib-inline": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "mpmath": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "mypy_extensions": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "narwhals": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "numpy": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "ocp_gordon": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "ocpsvg": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "packaging": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "parso": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "pexpect": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "pillow": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "platformdirs": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "prompt_toolkit": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "psutil": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "ptyprocess": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "pure_eval": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "pygltflib": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "pyparsing": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "requests": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "scikit-learn": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "scipy": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "stack-data": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "svgelements": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "svgpathtools": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "svgwrite": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "sympy": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "threadpoolctl": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "threejs-materials": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "traitlets": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "trianglesolver": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "typing-inspect": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "typing_extensions": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "urllib3": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "wcwidth": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "webcolors": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages",
+      "wrapt": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages"
+    },
+    "persistence": {
+      "bytes": 4610,
+      "distribution": "build123d",
+      "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/lib/python3.11/site-packages/build123d/persistence.py",
+      "sha256": "46710a5031bd65c8a33d4d91a90205fb9628e13341643235f2c3b352f2a68951",
+      "version": "0.13.0"
+    },
+    "python_executable": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/Python/3.11.15/x64/bin/python3.11",
+    "schema_version": 1
+  },
+  "capture_admission": {
+    "baseline_bytes": 66584,
+    "baseline_files": [
+      {
+        "bytes": 0,
+        "path": ".metadata-writer.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "logs/metadata-install-check.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 833,
+        "path": "logs/metadata-install-check.stdout",
+        "sha256": "779538f84d8a1b7bee6831be868be98e201074161a9acb60db692f519f7e3142"
+      },
+      {
+        "bytes": 26408,
+        "path": "logs/metadata-install-dispatcher.log",
+        "sha256": "096abf3b4362f61d9826bcc478c32607e62c6810bcaef05eb297aea65dec4818"
+      },
+      {
+        "bytes": 0,
+        "path": "logs/metadata-install-run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 1650,
+        "path": "logs/metadata-install-run.stdout",
+        "sha256": "e0fad0d0ae4144ed49f95466667447442c588573010e3242a68d4583d59ffefd"
+      },
+      {
+        "bytes": 781,
+        "path": "reports/metadata-install-check.json",
+        "sha256": "0ef640cbd4a8397994d0ebfebfadcc8f4ca82fa27f74cef87de7c52393cde1ed"
+      },
+      {
+        "bytes": 1650,
+        "path": "reports/metadata-install-checkpoint.json",
+        "sha256": "e0fad0d0ae4144ed49f95466667447442c588573010e3242a68d4583d59ffefd"
+      },
+      {
+        "bytes": 497,
+        "path": "reports/metadata-install-intent.json",
+        "sha256": "662a862407b2453293d1f5b4d9d776e300cd393bda0194c9a21f0f40a35e433e"
+      },
+      {
+        "bytes": 1573,
+        "path": "reports/metadata-install-run.json",
+        "sha256": "8cc19056854f42d72353f39e7e85d7f82b25b2f1eddec6cad9b764122c4227e8"
+      },
+      {
+        "bytes": 1257,
+        "path": "reports/native-python.json",
+        "sha256": "55c7433a38daeb665489f27e5e8670feb3fb27986acfe1cfe79837e11721d442"
+      },
+      {
+        "bytes": 658,
+        "path": "reports/native-runtime-source.json",
+        "sha256": "6032a9ae911fc4427541f7f4c06627b839092c2befaa3cbd28ba5b0cbd198358"
+      },
+      {
+        "bytes": 309,
+        "path": "reports/provider-jobs-http.json",
+        "sha256": "7e32ae3107f5144a05f9fe0095644424aef0310137a27dc74304c84739a98bd4"
+      },
+      {
+        "bytes": 2023,
+        "path": "reports/provider-jobs.json",
+        "sha256": "7b684d536b9bb50e2991c1c94930a58a60ec36c8c9d3894fa1c1c67ea07aa660"
+      },
+      {
+        "bytes": 274,
+        "path": "reports/provider-run-http.json",
+        "sha256": "dc21bb052daa6bfb00cfc100aca708814931e92ff5ba158f33f35f0c1e971f26"
+      },
+      {
+        "bytes": 13055,
+        "path": "reports/provider-run.json",
+        "sha256": "59f798e2159ad2610e0f8c8cbc07fe925e5c5db28e82e1cd8cd1da1a0a669246"
+      },
+      {
+        "bytes": 9451,
+        "path": "reports/runtime-sources.json",
+        "sha256": "d31f7ea9078107d7824f9092f5d9d837d249b6560c8bfe65da04d9a5a09a1db5"
+      },
+      {
+        "bytes": 2272,
+        "path": "reports/runtime.json",
+        "sha256": "160f11108dcb184eb9465e1b55484530c4a42f47961ea6d44ab75f257129eaa0"
+      },
+      {
+        "bytes": 3404,
+        "path": "reports/source-authentication.json",
+        "sha256": "e46ac0e483f840f5566e86ce1a667eebff82690dfcc065cc4965158a4c0e8b03"
+      },
+      {
+        "bytes": 489,
+        "path": "reports/source.json",
+        "sha256": "4785fc76aba3008f12e9c0aabecbf377da5ce63227ed7bdc5c6acbd7071e2036"
+      }
+    ],
+    "forecast": {
+      "admitted": true,
+      "existing_control_bytes": 66584,
+      "fixed_reserved_bytes": 8135680,
+      "reason": null,
+      "remaining_bytes": 186344,
+      "schema_version": 1,
+      "science_limit_bytes": 8388608,
+      "terminal_reserve_bytes": 131072,
+      "total_reserved_bytes": 8202264
+    },
+    "schema_version": 1
+  },
+  "cleanup_reported": [
+    {
+      "complete": true,
+      "dispatcher_job_id": "pv071-native-ci-48051590717-metadata-install",
+      "group_observation": "absent",
+      "observed_at": "2026-12-08T11:38:15.188486+00:00",
+      "phase": "metadata-install",
+      "process_group": 2315,
+      "recorded_cleanup_errors": [],
+      "run_attempted": true,
+      "scratch_observation": "absent",
+      "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48051590717-metadata-install/scratch-w16xa5lh",
+      "shared_checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48051590717-metadata-install/checkpoint.json",
+      "state": "PASS"
+    },
+    {
+      "complete": true,
+      "dispatcher_job_id": "pv071-native-ci-48051590717-metadata-capture",
+      "group_observation": "absent",
+      "observed_at": "2026-12-08T11:38:15.188599+00:00",
+      "phase": "metadata-capture",
+      "process_group": 2602,
+      "recorded_cleanup_errors": [],
+      "run_attempted": true,
+      "scratch_observation": "absent",
+      "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48051590717-metadata-capture/scratch-oevwe78b",
+      "shared_checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48051590717-metadata-capture/checkpoint.json",
+      "state": "PASS"
+    }
+  ],
+  "no_resource_stop": true,
+  "failure": {
+    "stage": "Private interpreter dynamic loader before capture Python entry",
+    "exit_code": 127,
+    "actual_log": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/bin/python: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory\n",
+    "hypothesis_from_source": "Parent validates installed runtime but reuses host child_env without applying pinned installer.loader_environment before launching private capture interpreter.",
+    "source_location": "tools/pv071_metadata_ci.py run_metadata_profile capture dispatch",
+    "CAD_reader_started": false,
+    "science_objects": 0,
+    "metadata_captures": 0
+  },
+  "transport": {
+    "artifact_bytes": null,
+    "artifact_id": 16163207500,
+    "artifact_sha256": "ccb557d1759bfa83e04085c3dfa2b0ed3475bad53d95ad637d76866c49778fe0",
+    "credit": {
+      "c00_control_credit": false,
+      "hardware_validated": false,
+      "native_operator_qualified": false,
+      "observer_qualified": false,
+      "target_case_credit": false,
+      "vehicle_validated": false
+    },
+    "execution": "7906dd4d935f1eef8a954635202985eb3534264e",
+    "local_download_allowed": false,
+    "producer": "01f9affce60c405e8e4a7a758214c654a35744ad",
+    "promotion_verified": false,
+    "provider_job_id": 147426394743,
+    "provider_run_id": 48051590717,
+    "schema_version": 1,
+    "size_observation": "not returned by upload action; inspect actual provider ZIP size before retrieval",
+    "state": "provider-only"
+  },
+  "durability": {
+    "original_small_zip_locally_verified": true,
+    "public_git_evidence_promotion": "pending next source publication",
+    "provider_retention_until": "2026-12-22T11:38:17Z",
+    "larger_hosted_promotion_not_needed_for_this_24073B_original": true
+  },
+  "B_observe_only_never_retry": true,
+  "native_metadata_complete": false,
+  "native_observer_qualified": false,
+  "target_qualified": false,
+  "deployment": false
+}

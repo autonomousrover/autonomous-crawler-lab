@@ -1,0 +1,507 @@
+{
+  "binding_limits": {
+    "actual_installed_source_hash_verified": false,
+    "new_native_metadata_executed": false,
+    "package_source_pin_expected": {
+      "build123d.persistence": {
+        "distribution": "build123d",
+        "sha256": "46710a5031bd65c8a33d4d91a90205fb9628e13341643235f2c3b352f2a68951",
+        "source_bytes": 4610,
+        "source_commit": "38effd343e1508964673faf59300a5cc68fbedc1",
+        "version": "0.13.0"
+      }
+    },
+    "prior_legacy_native10_roundtrip": "Root reports successful round_trip calls executed in all10PASS; no inference about new empty/boundary/duplicate/observer/error paths."
+  },
+  "budget": {
+    "capture_B0_max": 252928,
+    "capture_fixed_reserved": 8135680,
+    "install_initial_reserved": 4849664,
+    "science_bytes": 8388608,
+    "source_policy_changed": false,
+    "terminal_reserved": 131072
+  },
+  "canonical_json": {
+    "allow_nan": false,
+    "definition": "json.dumps(value,sort_keys=True,separators=(comma,colon),allow_nan=False).encode(utf-8) + one LF",
+    "encoding": "UTF-8",
+    "scope": "Metadata JSON records/index/receipts/hash input sections. Pinned installer source receipt alone keeps its original indent2+LF bytes; old observer canonical encoding is unchanged.",
+    "separators": [
+      ",",
+      ":"
+    ],
+    "sort_keys": true,
+    "trailing_newline_bytes": 1
+  },
+  "canonical_workflow_changed": false,
+  "capture_count": 66,
+  "capture_result_fields": [
+    "schema_version",
+    "status",
+    "profile_ref",
+    "source_ref",
+    "context_ref",
+    "runtime_ref",
+    "index_ref",
+    "capture_ids",
+    "operation_ids",
+    "stream_ids",
+    "warning_owners",
+    "unavailable_capture_ids",
+    "credit"
+  ],
+  "context_fix_reversal": {
+    "preserved_directory": ".tools/pv071-metadata-tests-v2-context-hold/",
+    "production_API_changed": false,
+    "profile_prior_sha256": "5a7a4330926220d12b02b934bd7c002c035fca58064a5abf788cbbad6b0f46dc",
+    "profile_reverse_sha256": "5a7a4330926220d12b02b934bd7c002c035fca58064a5abf788cbbad6b0f46dc",
+    "test_prior_sha256": "a8c0746c3cadbd8efc8d46f423389ee64f64f97d7a4ae665e7fad6a45f103789",
+    "test_reverse_sha256": "a8c0746c3cadbd8efc8d46f423389ee64f64f97d7a4ae665e7fad6a45f103789",
+    "test_unified_diff": "--- hold/test_mechanical_r2_pv_fork_metadata_ci_071.py\n+++ tests/test_mechanical_r2_pv_fork_metadata_ci_071.py\n@@ -212,7 +212,8 @@\n                     self.assertTrue(job_id.endswith(\"-metadata-capture\"))\n                     self.assertFalse(wrong_runtime or over_baseline, \"invalid install state must prevent capture\")\n                     self.assertTrue((reports / \"runtime.json\").is_file())\n-                    packet = self.packet()\n+                    packet = self.packet(source_receipt=source_path.read_bytes())\n+                    self.assertEqual(packet[\"objects\"][packet[\"source_ref\"][\"path\"]][\"raw\"], source_path.read_bytes())\n                     validated = self.reader._validate_metadata_packet(packet, self.profile)\n                     refs = {}; kinds = {}; capture_ids = {}\n                     for wrapped in packet[\"captures\"]:\n@@ -251,7 +252,7 @@\n             return guarded(argv, cwd=cwd, env=env)\n         return Mock(side_effect=invoke), calls\n \n-    def packet(self):\n+    def packet(self, *, source_receipt=None):\n         \"\"\"In-memory hash/lineage fixture. Its BREP bytes are NOT native geometry.\"\"\"\n         profile_ref = file_ref(PROFILE, (ROOT / PROFILE).read_bytes())\n         objects = {}\n@@ -261,8 +262,10 @@\n             ref = {**file_ref(path, stored), \"raw_bytes\": len(raw), \"raw_sha256\": sha(raw)}\n             objects[path] = {\"raw\": raw, \"stored\": stored}\n             return ref\n-        source_ref = obj(canonical({\"fixture\": \"SYNTHETIC; no source/runtime/native attestation\", \"producer\": PRODUCER,\n-                                    \"execution\": EXECUTION, \"run_id\": RUN_ID, \"job_id\": JOB_ID}))\n+        if source_receipt is None:\n+            source_receipt = canonical({\"fixture\": \"SYNTHETIC; no source/runtime/native attestation\", \"producer\": PRODUCER,\n+                                        \"execution\": EXECUTION, \"run_id\": RUN_ID, \"job_id\": JOB_ID})\n+        source_ref = obj(source_receipt)\n         source_file_ref = {key: source_ref[key] for key in (\"path\", \"bytes\", \"sha256\")}\n         scope_path = \"configs/mechanical-r2/pv071-observer-qualification-scope.json\"\n         scope_pin = self.profile[\"fixed_inputs\"][scope_path]\n@@ -485,6 +488,11 @@\n                     self.assertEqual(len(capture[\"capture_ids\"]), 66)\n                     self.assertEqual(capture[\"runtime_ref\"], file_ref(\"reports/runtime.json\", (self.out / \"reports/runtime.json\").read_bytes()))\n                     self.assertEqual(capture[\"credit\"], self.profile[\"credit\"])\n+                    context_raw = gzip.decompress((self.out / capture[\"context_ref\"][\"path\"]).read_bytes())\n+                    self.assertEqual(context_raw, (self.out / capture[\"source_ref\"][\"path\"]).read_bytes())\n+                    emitted_source = json.loads(context_raw)\n+                    self.assertEqual(emitted_source[\"provider_run_id\"], RUN_ID + offset)\n+                    self.assertEqual(emitted_source[\"provider_job_id\"], JOB_ID + offset)\n                 else:\n                     self.assertEqual(actions, [\"check\", \"run\"])\n                     self.assertEqual(entry[\"status\"], \"failed\" if mode == \"wrong-runtime\" else \"denied\")\n"
+  },
+  "data_maps": {
+    "nested_fields": {
+      "configuration": [
+        "algorithm",
+        "list_binding",
+        "operation_enum",
+        "non_destructive",
+        "run_parallel"
+      ],
+      "geometry": [
+        "vertices",
+        "edges",
+        "faces",
+        "adjacency",
+        "unsupported"
+      ],
+      "lineage": [
+        "source_receipt_ref",
+        "input_capture_ids",
+        "operation_id",
+        "slot",
+        "when",
+        "parent_brep_ref",
+        "parser_ref"
+      ],
+      "mutation": [
+        "changed",
+        "reason"
+      ],
+      "perform": [
+        "called",
+        "returned_none",
+        "exception"
+      ],
+      "properties": [
+        "volume_mm3_hex",
+        "area_mm2_hex",
+        "length_mm_hex",
+        "com_mm_hex",
+        "inertia_hex",
+        "bounds_mm_hex",
+        "bounds_void",
+        "errors"
+      ],
+      "readback": [
+        "parent_capture_id",
+        "parent_brep_sha256",
+        "parser_ref"
+      ],
+      "source_recipe": [
+        "scope_ref",
+        "recipe_id",
+        "frame_id",
+        "construction"
+      ],
+      "supervisor": [
+        "status",
+        "child_timeout_seconds",
+        "elapsed_seconds",
+        "completion_observed_seconds",
+        "returncode",
+        "term_sent",
+        "kill_sent",
+        "reaped",
+        "stdout_eof",
+        "log_ref",
+        "output_complete"
+      ],
+      "topology": [
+        "occurrences",
+        "occurrences_sha256",
+        "identity_class_ids",
+        "solid_occurrences",
+        "unique_solids"
+      ],
+      "transport_input": [
+        "artifact_id",
+        "artifact_bytes",
+        "artifact_sha256",
+        "run_id",
+        "job_id",
+        "producer",
+        "execution",
+        "index_ref",
+        "retention_days"
+      ],
+      "transport_output": [
+        "state",
+        "artifact_id",
+        "artifact_sha256",
+        "local_download_allowed",
+        "promotion_verified",
+        "credit"
+      ]
+    },
+    "object_buffer_fields": [
+      "raw",
+      "stored"
+    ],
+    "packet_fields": [
+      "schema_version",
+      "profile_ref",
+      "source_ref",
+      "captures",
+      "operations",
+      "streams",
+      "objects",
+      "credit"
+    ],
+    "packet_result_fields": [
+      "schema_valid",
+      "capture_ids",
+      "operation_ids",
+      "warning_owners",
+      "unavailable_capture_ids",
+      "credit"
+    ],
+    "packet_wrapper_fields": [
+      "ref",
+      "record"
+    ],
+    "record_fields": {
+      "FileRef": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "ObjectRef": [
+        "path",
+        "bytes",
+        "sha256",
+        "raw_bytes",
+        "raw_sha256"
+      ],
+      "capture": [
+        "schema_version",
+        "capture_id",
+        "kind",
+        "source_recipe",
+        "lineage",
+        "availability",
+        "unavailable_reason",
+        "brep_ref",
+        "topology",
+        "geometry",
+        "properties",
+        "native_validity",
+        "readback",
+        "observation_errors",
+        "credit"
+      ],
+      "index_row": [
+        "object_id",
+        "kind",
+        "path",
+        "gzip_bytes",
+        "gzip_sha256",
+        "raw_bytes",
+        "raw_sha256",
+        "capture_id"
+      ],
+      "operation_status": [
+        "schema_version",
+        "operation_id",
+        "operation",
+        "ordered_input_ids",
+        "configuration",
+        "perform",
+        "has_errors",
+        "has_warnings",
+        "report_type",
+        "error_stream",
+        "warning_stream",
+        "input_before",
+        "input_after",
+        "result_capture",
+        "readback_capture",
+        "mutation",
+        "dependency_state",
+        "completion",
+        "credit"
+      ]
+    },
+    "run_result_fields": [
+      "schema_version",
+      "status",
+      "reason",
+      "source_ref",
+      "manifest_ref",
+      "credit"
+    ],
+    "source_context_fields": [
+      "repository",
+      "runner_environment",
+      "runner_name",
+      "workflow_job_key",
+      "event_name",
+      "run_id",
+      "run_attempt",
+      "ref",
+      "github_sha",
+      "head",
+      "parents",
+      "producer_tree",
+      "execution_tree",
+      "message",
+      "changes",
+      "tracked_clean",
+      "workflow_sha256",
+      "event",
+      "provider_run_body",
+      "provider_jobs_body"
+    ],
+    "source_result_fields": [
+      "schema_version",
+      "producer",
+      "execution",
+      "producer_tree",
+      "execution_tree",
+      "provider_run_id",
+      "provider_job_id",
+      "credit"
+    ],
+    "stream_record_fields": [
+      "stream_id",
+      "operation_id",
+      "kind",
+      "state",
+      "payload_bytes",
+      "payload_sha256",
+      "ref",
+      "dump_return_is_none",
+      "dump_error"
+    ]
+  },
+  "date": "2026-12-08",
+  "duplicate_control": {
+    "additions": 2,
+    "child_instance": "dedicated fresh genuine UNIT-recipe box, isolated from all six BOP source instances",
+    "extra_named_captures": 0,
+    "native_outcome": "Observe actual occurrence/IsSame/flags/validity/readback; do not assume deduplication or runtime acceptance.",
+    "same_child_for_both_additions": true,
+    "source_recipe_operand_id": "UNIT"
+  },
+  "execution": {
+    "compression": false,
+    "delegation": false,
+    "install": false,
+    "job": false,
+    "local_shared_admission": "DENIED",
+    "native_CAD": false,
+    "native_import": false,
+    "network": false,
+    "process": null,
+    "reservation": null,
+    "run_handle": null,
+    "scratch": null,
+    "subject_import": false,
+    "tests": false
+  },
+  "expected_red": {
+    "actual_observed": false,
+    "expected_errors": 0,
+    "expected_failures": 10,
+    "expected_skips": 0,
+    "order": [
+      "assert controller file exists",
+      "assert reader file exists",
+      "import subjects/check callable API",
+      "read fixed profile and verify fixture recipe",
+      "execute pure/mocked behavioral assertions"
+    ],
+    "precondition": "071 metadata controller is unimplemented; explicit hosted RED expected"
+  },
+  "files": {
+    "configs/mechanical-r2/pv071-metadata-profile.json": {
+      "bytes": 26972,
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "sha256": "98c0b3cbdab3dfe10833f710908149d523ee7af18f32c06a91b22b630ee0f4bf"
+    },
+    "configs/mechanical-r2/pv071-metadata-workflow.yml": {
+      "bytes": 3305,
+      "path": "configs/mechanical-r2/pv071-metadata-workflow.yml",
+      "sha256": "62703468305805dd8b1c050186aa06ad9d5bb15932e7e3b26515c8f4f0482923"
+    },
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py": {
+      "bytes": 54420,
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "sha256": "6e714f41dcd3f4a4d0de3bbe09260bb5147605b42638d6e944eefcca4f2a6ba2"
+    }
+  },
+  "future_producer_authentication": "External reviewed committed producerA/outer source closure; actual executionB/tree/run/job/runtime receipts, no self-reference.",
+  "hosted_private_tools_dependency": false,
+  "index_fields": [
+    "schema_version",
+    "objects"
+  ],
+  "markdown": {
+    "bytes": 15449,
+    "path": ".tools/pv071-metadata-tests-contract.md",
+    "sha256": "70830f5603577e813341bc3d546f627d8dbac1c6473648d2d9ff3c4fb702fcc6"
+  },
+  "methods": [
+    "test_profile_is_created_push_with_one_workflow_delta",
+    "test_legacy_qualification_contract_is_not_impersonated",
+    "test_each_phase_requires_fresh_default_shared_admission",
+    "test_budget_accounts_every_slot_and_one_byte_short",
+    "test_runtime_and_recheck_enforce_exact_pins",
+    "test_roster_lineage_and_duplicate_occurrence_capture",
+    "test_owned_status_full_streams_and_flagged_result_are_distinct",
+    "test_bounds_and_atomic_failure_preserve_partial_evidence",
+    "test_supervisor_observes_completion_by_deadline_and_reaps",
+    "test_artifact_manifest_separates_provider_retention_and_durability"
+  ],
+  "next_step": "Root independent SPEC/QUALITY review, then guarded hosted test-only baseline; no production implementation before actual verified RED.",
+  "operation_count": 6,
+  "ownership": [
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+    "configs/mechanical-r2/pv071-metadata-profile.json",
+    "configs/mechanical-r2/pv071-metadata-workflow.yml",
+    ".tools/pv071-metadata-tests-contract.md",
+    ".tools/pv071-metadata-tests-contract.json"
+  ],
+  "performed_checks": [
+    "ast.parse(test bytes)",
+    "JSON parse/fixed-field arithmetic",
+    "SHA256 source/readback",
+    "exact old observer/native/CI test and helper hashes unchanged"
+  ],
+  "preserved_v1": ".tools/pv071-metadata-tests-v1-hold",
+  "private_api": {
+    "context": "_metadata_context(root,env)->(context,producer_files); real Git/event/public-transport boundary, patched only in synthetic unit tests",
+    "packet": "_validate_metadata_packet(packet,profile)->dict",
+    "phase": "_metadata_phase(root,out,env,phase,command,*,invoke=None)->dict",
+    "phase_result_fields": [
+      "status",
+      "reason",
+      "phase",
+      "dispatcher_job_id",
+      "checkpoint_ref",
+      "log_ref",
+      "external_ref"
+    ],
+    "supervisor": "_supervise_metadata(root,out,env,*,command)->dict",
+    "supervisor_io": "Private process loop uses stdlib selectors readiness and bounded os.read; unit patches only Popen/monotonic/selectors/os.read/set_blocking/killpg, never production callbacks or native bindings.",
+    "transport": "_metadata_transport(full_artifact,terminal,*,promoted=None)->dict",
+    "writer": "_MetadataWriter(out,*,profile,science_limit_bytes=8388608)",
+    "writer_audit_fields": [
+      "state",
+      "owned_bytes",
+      "reserved_bytes",
+      "terminal_reserve_bytes",
+      "pending_path"
+    ],
+    "writer_candidate_suffix": ".candidate",
+    "writer_categories": [
+      "install-control",
+      "capture-control",
+      "terminal",
+      "metadata",
+      "brep",
+      "diagnostic-stream",
+      "operation-status",
+      "context"
+    ],
+    "writer_methods": {
+      "audit": "audit()->dict",
+      "commit": "commit()->FileRef",
+      "commit_external": "commit_external()->FileRef",
+      "prepare": "prepare(relative_path,raw,*,category)->FileRef",
+      "reserve_external": "reserve_external(relative_path,expected,*,category)->dict",
+      "reserve_installation": "reserve_installation()->dict",
+      "write_terminal": "write_terminal(raw)->FileRef"
+    },
+    "writer_prepare_bytes": "raw argument means exact destination bytes; control bytes remain plain, scientific object bytes are already-gzip. Before writing check gzip stored length and bounded decompressed raw cap per selected fixed category. Semantic record checks are separate in packet validator.",
+    "writer_terminal_path": "summary/failure.json"
+  },
+  "profile_sha_not_embedded_in_test": true,
+  "public_api": [
+    "validate_metadata_context(context,producer_files,profile)->dict",
+    "forecast_metadata_budget(existing_control_bytes)->dict",
+    "run_metadata_profile(root,out,env,*,invoke=None)->dict",
+    "capture_metadata(root,out,producer_receipt)->dict"
+  ],
+  "qualification_credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  },
+  "recipe_pin_filled_after_test_freeze": true,
+  "record_kind": "pv071-metadata-test-freeze",
+  "remaining_gates": [
+    "Independent source review of current test/profile/template",
+    "Actual guarded hosted RED; both production files remain absent",
+    "Minimal source implementation only after actual RED",
+    "Actual private pinned runtime/source/origin/admission and finite metadata capture",
+    "Source-bound sizing/proof review; finite observations alone cannot qualify observer",
+    "Verified durable original-artifact promotion",
+    "Original fit/manufacturing/production-review/loaded-platform/publication completion"
+  ],
+  "revision": 2,
+  "schema_version": 1,
+  "source_only_reversal": {
+    "profile_added_closed_clarification_keys": [
+      "canonical_json",
+      "capture_result_fields",
+      "capture_result_path",
+      "index_fields",
+      "source_receipt_path"
+    ],
+    "profile_after_bytes": 26972,
+    "profile_after_sha256": "98c0b3cbdab3dfe10833f710908149d523ee7af18f32c06a91b22b630ee0f4bf",
+    "profile_before_bytes": 26200,
+    "profile_before_sha256": "728993c9bd2178b8aafac1cb391f49506bfb71a68f30449e0e71446bf45f7d7b",
+    "profile_existing_changed_keys": [
+      "fixture_recipe"
+    ],
+    "profile_reverse_sha256": "728993c9bd2178b8aafac1cb391f49506bfb71a68f30449e0e71446bf45f7d7b",
+    "test_after_bytes": 54420,
+    "test_after_sha256": "6e714f41dcd3f4a4d0de3bbe09260bb5147605b42638d6e944eefcca4f2a6ba2",
+    "test_before_bytes": 44071,
+    "test_before_sha256": "afa7f1046a0a69aea62e32726225b101c07f7b2b806ce2ee75b3c492259e7eb6",
+    "test_inverse_diff_sha256": "afa7f1046a0a69aea62e32726225b101c07f7b2b806ce2ee75b3c492259e7eb6",
+    "test_unified_diff": "--- hold/test_mechanical_r2_pv_fork_metadata_ci_071.py\n+++ tests/test_mechanical_r2_pv_fork_metadata_ci_071.py\n@@ -119,24 +119,24 @@\n                     \"XDG_STATE_HOME\": str(self.work / \"shared-user-state\")}\n         self.context, self.producer_files = self.source_context()\n \n-    def source_context(self):\n+    def source_context(self, *, run_id=RUN_ID, job_id=JOB_ID):\n         \"\"\"Structurally eligible SYNTHETIC bytes, not authenticated Git/provider evidence.\"\"\"\n         branch = \"ci/pv071-metadata-\" + PRODUCER\n-        run_url = f\"https://api.github.com/repos/{REPOSITORY}/actions/runs/{RUN_ID}\"\n-        run = {\"id\": RUN_ID, \"run_attempt\": 1, \"head_sha\": EXECUTION, \"head_branch\": branch,\n+        run_url = f\"https://api.github.com/repos/{REPOSITORY}/actions/runs/{run_id}\"\n+        run = {\"id\": run_id, \"run_attempt\": 1, \"head_sha\": EXECUTION, \"head_branch\": branch,\n                \"event\": \"push\", \"path\": WORKFLOW, \"repository\": {\"full_name\": REPOSITORY},\n                \"status\": \"in_progress\", \"conclusion\": None}\n-        job = {\"id\": JOB_ID, \"run_id\": RUN_ID, \"run_attempt\": 1, \"head_sha\": EXECUTION,\n+        job = {\"id\": job_id, \"run_id\": run_id, \"run_attempt\": 1, \"head_sha\": EXECUTION,\n                \"name\": \"metadata-profile\", \"status\": \"in_progress\", \"conclusion\": None,\n                \"runner_id\": 1001, \"runner_name\": \"synthetic-hosted-runner\", \"labels\": [\"ubuntu-24.04\"],\n-               \"url\": f\"https://api.github.com/repos/{REPOSITORY}/actions/jobs/{JOB_ID}\",\n+               \"url\": f\"https://api.github.com/repos/{REPOSITORY}/actions/jobs/{job_id}\",\n                \"run_url\": run_url,\n-               \"html_url\": f\"https://github.com/{REPOSITORY}/actions/runs/{RUN_ID}/job/{JOB_ID}\"}\n+               \"html_url\": f\"https://github.com/{REPOSITORY}/actions/runs/{run_id}/job/{job_id}\"}\n         pins = {name: pin[\"sha256\"] for name, pin in self.profile[\"fixed_inputs\"].items()}\n         pins.update({name: sha((self.work / name).read_bytes())\n                      for name in self.profile[\"external_execution_paths\"]})\n         context = {\"repository\": REPOSITORY, \"runner_environment\": \"github-hosted\", \"runner_name\": job[\"runner_name\"],\n-                   \"workflow_job_key\": \"metadata-profile\", \"event_name\": \"push\", \"run_id\": str(RUN_ID),\n+                   \"workflow_job_key\": \"metadata-profile\", \"event_name\": \"push\", \"run_id\": str(run_id),\n                    \"run_attempt\": \"1\", \"ref\": \"refs/heads/\" + branch, \"github_sha\": EXECUTION,\n                    \"head\": EXECUTION, \"parents\": [PRODUCER], \"producer_tree\": PTREE, \"execution_tree\": ETREE,\n                    \"message\": \"Characterize PV071 software metadata \" + PRODUCER,\n@@ -191,7 +191,68 @@\n             return subprocess.CompletedProcess(argv, 0, canonical(response), b\"\")\n         return Mock(side_effect=invoke), calls\n \n-    def packet(self):\n+    def orchestration_fixture(self, *, wrong_runtime=False, over_baseline=False):\n+        \"\"\"A synthetic child-process transport; no real interpreter/native execution.\"\"\"\n+        guarded, calls = self.phase_fixture()\n+        def invoke(argv, *, cwd, env):\n+            argv = list(map(str, argv))\n+            if argv[3] == \"run\":\n+                job_id = argv[argv.index(\"--job-id\") + 1]\n+                reports = self.out / \"reports\"; reports.mkdir(parents=True, exist_ok=True)\n+                source_path = reports / \"source.json\"\n+                self.assertTrue(source_path.is_file(), \"public source gate must persist its receipt before installation\")\n+                if job_id.endswith(\"-metadata-install\"):\n+                    record = self.runtime_record()\n+                    if wrong_runtime:\n+                        record[\"pins\"][\"build123d\"] = \"0.12.0\"\n+                    (reports / \"runtime.json\").write_bytes(canonical(record))\n+                    if over_baseline:\n+                        (reports / \"retained-install-control.bin\").write_bytes(b\"i\" * 252929)\n+                else:\n+                    self.assertTrue(job_id.endswith(\"-metadata-capture\"))\n+                    self.assertFalse(wrong_runtime or over_baseline, \"invalid install state must prevent capture\")\n+                    self.assertTrue((reports / \"runtime.json\").is_file())\n+                    packet = self.packet(source_receipt=source_path.read_bytes())\n+                    self.assertEqual(packet[\"objects\"][packet[\"source_ref\"][\"path\"]][\"raw\"], source_path.read_bytes())\n+                    validated = self.reader._validate_metadata_packet(packet, self.profile)\n+                    refs = {}; kinds = {}; capture_ids = {}\n+                    for wrapped in packet[\"captures\"]:\n+                        record = wrapped[\"record\"]; cid = record[\"capture_id\"]\n+                        for ref, kind in ((wrapped[\"ref\"], \"metadata\"), (record[\"brep_ref\"], \"brep\")):\n+                            refs[ref[\"path\"]] = ref; kinds[ref[\"path\"]] = kind; capture_ids.setdefault(ref[\"path\"], cid)\n+                    for wrapped in packet[\"operations\"]:\n+                        refs[wrapped[\"ref\"][\"path\"]] = wrapped[\"ref\"]; kinds[wrapped[\"ref\"][\"path\"]] = \"operation-status\"\n+                    for stream in packet[\"streams\"]:\n+                        refs[stream[\"ref\"][\"path\"]] = stream[\"ref\"]; kinds[stream[\"ref\"][\"path\"]] = \"diagnostic-stream\"\n+                    refs[packet[\"source_ref\"][\"path\"]] = packet[\"source_ref\"]\n+                    kinds[packet[\"source_ref\"][\"path\"]] = \"context\"\n+                    rows = []\n+                    for path, buffers in sorted(packet[\"objects\"].items()):\n+                        target = self.out / path; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(buffers[\"stored\"])\n+                        ref = refs[path]\n+                        rows.append({\"object_id\": Path(path).stem, \"kind\": kinds[path], \"path\": path,\n+                                     \"gzip_bytes\": ref[\"bytes\"], \"gzip_sha256\": ref[\"sha256\"],\n+                                     \"raw_bytes\": ref[\"raw_bytes\"], \"raw_sha256\": ref[\"raw_sha256\"],\n+                                     \"capture_id\": capture_ids.get(path)})\n+                    index = canonical({\"schema_version\": 1, \"objects\": rows})\n+                    (self.out / \"index.json\").write_bytes(index)\n+                    result = {\"schema_version\": 1, \"status\": \"diagnostics-recorded\",\n+                              \"profile_ref\": file_ref(PROFILE, (self.work / PROFILE).read_bytes()),\n+                              \"source_ref\": file_ref(\"reports/source.json\", source_path.read_bytes()),\n+                              \"context_ref\": packet[\"source_ref\"],\n+                              \"runtime_ref\": file_ref(\"reports/runtime.json\", (reports / \"runtime.json\").read_bytes()),\n+                              \"index_ref\": file_ref(\"index.json\", index), \"capture_ids\": validated[\"capture_ids\"],\n+                              \"operation_ids\": validated[\"operation_ids\"],\n+                              \"stream_ids\": [stream[\"stream_id\"] for stream in packet[\"streams\"]],\n+                              \"warning_owners\": validated[\"warning_owners\"],\n+                              \"unavailable_capture_ids\": validated[\"unavailable_capture_ids\"],\n+                              \"credit\": deepcopy(self.profile[\"credit\"])}\n+                    self.assertEqual(set(result), set(self.profile[\"capture_result_fields\"]))\n+                    (reports / \"metadata.json\").write_bytes(canonical(result))\n+            return guarded(argv, cwd=cwd, env=env)\n+        return Mock(side_effect=invoke), calls\n+\n+    def packet(self, *, source_receipt=None):\n         \"\"\"In-memory hash/lineage fixture. Its BREP bytes are NOT native geometry.\"\"\"\n         profile_ref = file_ref(PROFILE, (ROOT / PROFILE).read_bytes())\n         objects = {}\n@@ -201,8 +262,10 @@\n             ref = {**file_ref(path, stored), \"raw_bytes\": len(raw), \"raw_sha256\": sha(raw)}\n             objects[path] = {\"raw\": raw, \"stored\": stored}\n             return ref\n-        source_ref = obj(canonical({\"fixture\": \"SYNTHETIC; no source/runtime/native attestation\", \"producer\": PRODUCER,\n-                                    \"execution\": EXECUTION, \"run_id\": RUN_ID, \"job_id\": JOB_ID}))\n+        if source_receipt is None:\n+            source_receipt = canonical({\"fixture\": \"SYNTHETIC; no source/runtime/native attestation\", \"producer\": PRODUCER,\n+                                        \"execution\": EXECUTION, \"run_id\": RUN_ID, \"job_id\": JOB_ID})\n+        source_ref = obj(source_receipt)\n         source_file_ref = {key: source_ref[key] for key in (\"path\", \"bytes\", \"sha256\")}\n         scope_path = \"configs/mechanical-r2/pv071-observer-qualification-scope.json\"\n         scope_pin = self.profile[\"fixed_inputs\"][scope_path]\n@@ -231,8 +294,9 @@\n                 rows[0][\"type\"] = \"TopAbs_COMPOUND\"\n             duplicate = cid.startswith(\"DUP_UNIT\")\n             if duplicate:\n-                rows = rows * 2\n-            brep = obj((\"SYNTHETIC-NONNATIVE-BREP:\" + cid).encode())\n+                compound = deepcopy(rows[0]); compound[\"type\"] = \"TopAbs_COMPOUND\"\n+                rows = [compound, rows[0], deepcopy(rows[0])]\n+            identity_ids = [0, 1, 1] if duplicate else [0]\n             parents = []\n             if operation_id:\n                 if slot[\"kind\"] == \"operation-result\":\n@@ -242,6 +306,11 @@\n                     parents = [source_id if slot[\"when\"] == \"before\" else operation_id + \".\" + slot[\"slot\"] + \".before\"]\n             if parent:\n                 parents = [parent]\n+            if parent or slot[\"kind\"] == \"operation-input\":\n+                unchanged = by_id[parents[0]][\"record\"][\"brep_ref\"]\n+                brep = obj(objects[unchanged[\"path\"]][\"raw\"])\n+            else:\n+                brep = obj((\"SYNTHETIC-NONNATIVE-BREP:\" + cid).encode())\n             record = {\"schema_version\": 1, \"capture_id\": cid, \"kind\": slot[\"kind\"],\n                       \"source_recipe\": {\"scope_ref\": scope_pin, \"recipe_id\": recipe, \"frame_id\": frame,\n                                         \"construction\": \"duplicate\" if duplicate else slot[\"kind\"]},\n@@ -251,8 +320,9 @@\n                                   \"parser_ref\": deepcopy(parser) if parent else None},\n                       \"availability\": \"available\", \"unavailable_reason\": None, \"brep_ref\": brep,\n                       \"topology\": {\"occurrences\": rows, \"occurrences_sha256\": sha(canonical(rows)),\n-                                   \"identity_class_ids\": [0] * len(rows), \"solid_occurrences\": 0 if empty_seed else len(rows),\n-                                   \"unique_solids\": 0 if empty_seed else 1},\n+                                   \"identity_class_ids\": identity_ids,\n+                                   \"solid_occurrences\": sum(row[\"type\"] == \"TopAbs_SOLID\" for row in rows),\n+                                   \"unique_solids\": len({identity for row, identity in zip(rows, identity_ids) if row[\"type\"] == \"TopAbs_SOLID\"})},\n                       \"geometry\": {\"vertices\": [], \"edges\": [], \"faces\": [], \"adjacency\": [],\n                                    \"unsupported\": [\"SYNTHETIC wire fixture; not a native shape\"]},\n                       \"properties\": {\"volume_mm3_hex\": None if empty_seed else \"0x1.0000000000000p+0\", \"area_mm2_hex\": None,\n@@ -302,8 +372,18 @@\n         result = self.validate_source()\n         self.assertEqual((result[\"producer\"], result[\"execution\"], result[\"provider_job_id\"]), (PRODUCER, EXECUTION, JOB_ID))\n         self.assertEqual(result[\"credit\"], self.profile[\"credit\"])\n+        expanded = deepcopy(self.context)\n+        run = json.loads(expanded[\"provider_run_body\"])\n+        run.update(url=f\"https://api.github.com/repos/{REPOSITORY}/actions/runs/{RUN_ID}\", created_at=\"2026-12-08T12:00:00Z\")\n+        run[\"repository\"][\"id\"] = 1478831484\n+        jobs = json.loads(expanded[\"provider_jobs_body\"])\n+        jobs[\"provider_extra\"] = {\"observation\": \"benign fixture metadata\"}\n+        jobs[\"jobs\"][0].update(steps=[{\"number\": 1, \"name\": \"Run finite metadata\", \"status\": \"in_progress\", \"conclusion\": None}],\n+                                check_run_url=f\"https://api.github.com/repos/{REPOSITORY}/check-runs/123456\")\n+        expanded[\"provider_run_body\"] = canonical(run); expanded[\"provider_jobs_body\"] = canonical(jobs)\n+        self.assertEqual(self.validate_source(expanded)[\"provider_job_id\"], JOB_ID)\n         variants = []\n-        for key, value in ((\"repository\", \"unreviewed/repo\"), (\"run_attempt\", \"2\"), (\"event_name\", \"workflow_dispatch\"),\n+        for key, value in ((\"unexpected_context_authority\", True), (\"repository\", \"unreviewed/repo\"), (\"run_attempt\", \"2\"), (\"event_name\", \"workflow_dispatch\"),\n                            (\"tracked_clean\", False), (\"ref\", \"refs/heads/main\"), (\"parents\", [\"e\" * 40]),\n                            (\"message\", \"reuse old marker\"), (\"workflow_sha256\", \"0\" * 64),\n                            (\"changes\", [\"M\\t\" + WORKFLOW, \"M\\tunreviewed.py\"])):\n@@ -387,6 +467,41 @@\n         for argv in calls:\n             self.assertNotIn(\"--state-root\", argv)\n             self.assertEqual(argv[argv.index(\"--policy\") + 1], str(self.work / self.profile[\"policy_path\"]))\n+        # The public entry must also route an eligible synthetic run through both phases.\n+        for offset, mode in enumerate((\"accepted\", \"wrong-runtime\", \"over-baseline\"), start=100):\n+            with self.subTest(public_path=mode):\n+                self.out = self.work / (\"public-\" + mode)\n+                env = {**self.env, \"GITHUB_RUN_ID\": str(RUN_ID + offset)}\n+                context, producer_files = self.source_context(run_id=RUN_ID + offset, job_id=JOB_ID + offset)\n+                invoke, public_calls = self.orchestration_fixture(wrong_runtime=mode == \"wrong-runtime\",\n+                                                                over_baseline=mode == \"over-baseline\")\n+                with patch.object(self.subject, \"_metadata_context\", return_value=(context, producer_files)):\n+                    entry = self.subject.run_metadata_profile(self.work, self.out, env, invoke=invoke)\n+                actions = [argv[3] for argv in public_calls]\n+                if mode == \"accepted\":\n+                    self.assertEqual(entry[\"status\"], \"diagnostics-recorded\")\n+                    self.assertEqual(actions, [\"check\", \"run\", \"check\", \"run\"])\n+                    jobs = [argv[argv.index(\"--job-id\") + 1] for argv in public_calls if argv[3] == \"run\"]\n+                    self.assertEqual(jobs, [f\"pv071-native-ci-{RUN_ID + offset}-metadata-install\",\n+                                            f\"pv071-native-ci-{RUN_ID + offset}-metadata-capture\"])\n+                    capture = json.loads((self.out / \"reports/metadata.json\").read_bytes())\n+                    self.assertEqual(len(capture[\"capture_ids\"]), 66)\n+                    self.assertEqual(capture[\"runtime_ref\"], file_ref(\"reports/runtime.json\", (self.out / \"reports/runtime.json\").read_bytes()))\n+                    self.assertEqual(capture[\"credit\"], self.profile[\"credit\"])\n+                    context_raw = gzip.decompress((self.out / capture[\"context_ref\"][\"path\"]).read_bytes())\n+                    self.assertEqual(context_raw, (self.out / capture[\"source_ref\"][\"path\"]).read_bytes())\n+                    emitted_source = json.loads(context_raw)\n+                    self.assertEqual(emitted_source[\"provider_run_id\"], RUN_ID + offset)\n+                    self.assertEqual(emitted_source[\"provider_job_id\"], JOB_ID + offset)\n+                else:\n+                    self.assertEqual(actions, [\"check\", \"run\"])\n+                    self.assertEqual(entry[\"status\"], \"failed\" if mode == \"wrong-runtime\" else \"denied\")\n+                    self.assertFalse((self.out / \"reports/metadata.json\").exists())\n+                    if mode == \"over-baseline\":\n+                        self.assertEqual(entry[\"reason\"], \"CONTROL_BASELINE_LIMIT\")\n+                        self.assertEqual((self.out / \"reports/retained-install-control.bin\").read_bytes(), b\"i\" * 252929)\n+                self.assertEqual(set(entry), set(self.profile[\"run_result_fields\"]))\n+                self.assertEqual(entry[\"credit\"], self.profile[\"credit\"])\n         wrong, _ = self.phase_fixture(wrong_workspace=True)\n         wrong_env = {**self.env, \"GITHUB_RUN_ID\": str(RUN_ID + 2)}\n         with self.assertRaises(ValueError):\n@@ -473,7 +588,10 @@\n         self.assertEqual(result[\"credit\"], self.profile[\"credit\"])\n         dup = next(x for x in packet[\"captures\"] if x[\"record\"][\"capture_id\"] == \"DUP_UNIT\")\n         self.assertEqual((dup[\"record\"][\"topology\"][\"solid_occurrences\"], dup[\"record\"][\"topology\"][\"unique_solids\"]), (2, 1))\n-        for mutation in (\"missing\", \"duplicate\", \"wrong-parent\", \"collapsed-occurrence\", \"parser-drift\", \"stored-corruption\", \"extra-field\"):\n+        self.assertEqual([row[\"type\"] for row in dup[\"record\"][\"topology\"][\"occurrences\"]],\n+                         [\"TopAbs_COMPOUND\", \"TopAbs_SOLID\", \"TopAbs_SOLID\"])\n+        self.assertEqual(dup[\"record\"][\"topology\"][\"identity_class_ids\"], [0, 1, 1])\n+        for mutation in (\"missing\", \"duplicate\", \"wrong-parent\", \"collapsed-occurrence\", \"parser-drift\", \"stored-corruption\", \"rehashed-raw-drift\", \"extra-field\"):\n             changed = deepcopy(packet)\n             if mutation == \"missing\": changed[\"captures\"].pop()\n             elif mutation == \"duplicate\": changed[\"captures\"][-1] = deepcopy(changed[\"captures\"][0])\n@@ -485,6 +603,15 @@\n             elif mutation == \"collapsed-occurrence\":\n                 wrapped = next(x for x in changed[\"captures\"] if x[\"record\"][\"capture_id\"] == \"DUP_UNIT\")\n                 wrapped[\"record\"][\"topology\"][\"solid_occurrences\"] = 1; self.rebind_record(changed, wrapped)\n+            elif mutation == \"rehashed-raw-drift\":\n+                wrapped = next(x for x in changed[\"captures\"] if x[\"record\"][\"capture_id\"] == \"QPOS.argument.after\")\n+                old_ref = wrapped[\"record\"][\"brep_ref\"]\n+                raw = changed[\"objects\"][old_ref[\"path\"]][\"raw\"] + b\":actual-byte-drift\"\n+                stored = gzip.compress(raw, mtime=0); path = \"objects/\" + sha(stored) + \".gz\"\n+                changed[\"objects\"][path] = {\"raw\": raw, \"stored\": stored}\n+                wrapped[\"record\"][\"brep_ref\"] = {**file_ref(path, stored), \"raw_bytes\": len(raw), \"raw_sha256\": sha(raw)}\n+                self.rebind_record(changed, wrapped)\n+                self.assertFalse(next(x for x in changed[\"operations\"] if x[\"record\"][\"operation_id\"] == \"QPOS\")[\"record\"][\"mutation\"][\"changed\"])\n             elif mutation == \"stored-corruption\":\n                 path = changed[\"captures\"][0][\"ref\"][\"path\"]; changed[\"objects\"][path][\"stored\"] += b\"drift\"\n             else: changed[\"unexpected_attestation\"] = True\n@@ -513,17 +640,18 @@\n         # An unavailable native result is explicit; it never becomes an empty BREP/zero measure.\n         changed = deepcopy(packet)\n         wrapped = next(x for x in changed[\"captures\"] if x[\"record\"][\"capture_id\"] == \"QEMPTY.result\")\n-        changed[\"objects\"].pop(wrapped[\"record\"][\"brep_ref\"][\"path\"])\n+        unused_brep_path = wrapped[\"record\"][\"brep_ref\"][\"path\"]\n         wrapped[\"record\"].update(availability=\"unavailable\", unavailable_reason=\"synthetic actual Shape() exception\",\n                                  brep_ref=None, topology=None, geometry=None, properties=None, native_validity=None)\n         self.rebind_record(changed, wrapped)\n         readback = next(x for x in changed[\"captures\"] if x[\"record\"][\"capture_id\"] == \"QEMPTY.result.readback\")\n-        changed[\"objects\"].pop(readback[\"record\"][\"brep_ref\"][\"path\"])\n         readback[\"record\"].update(availability=\"unavailable\", unavailable_reason=\"parent Shape unavailable\",\n                                   brep_ref=None, topology=None, geometry=None, properties=None, native_validity=None)\n         readback[\"record\"][\"lineage\"][\"parent_brep_ref\"] = None\n         readback[\"record\"][\"readback\"][\"parent_brep_sha256\"] = None\n         self.rebind_record(changed, readback)\n+        if not any(x[\"record\"][\"brep_ref\"] and x[\"record\"][\"brep_ref\"][\"path\"] == unused_brep_path for x in changed[\"captures\"]):\n+            changed[\"objects\"].pop(unused_brep_path)\n         result = self.reader._validate_metadata_packet(changed, self.profile)\n         self.assertIn(\"QEMPTY.result\", result[\"unavailable_capture_ids\"])\n         self.assertEqual(result[\"credit\"], self.profile[\"credit\"])\n",
+    "workflow_unchanged": true
+  },
+  "status": "UNEXECUTED_TEST_FIRST_V2_REVIEW_REQUIRED",
+  "stream_count": 12,
+  "synthetic_only": true,
+  "synthetic_wire_acceptance_is_not_native_attestation": true,
+  "test_class": "MetadataCIContractTests",
+  "test_count": 10,
+  "v2_changes": [
+    "Reuse exact synthetic source/before/after/readback/derived seed BREP bytes; keep distinct metadata wrappers/IDs.",
+    "DUP structural COMPOUND root +two SOLID occurrences with identity classes[0,1,1], solid count2/unique1.",
+    "Correctly rehashed immutable-after raw drift negative with mutation=false.",
+    "Positive public orchestration plus otherwise-valid wrong-runtime and oversized-baseline gates.",
+    "Explicit compact process receipt/index/canonical-newline clarification; no cap/roster/method/policy weakening.",
+    "Required-field projection accepts benign extra raw GitHub provider fields while external context remains closed.",
+    "Public retained context is exact parent source receipt bytes; verify selected run/job IDs after source-bound gzip readback."
+  ],
+  "workflow_is_template_only": true
+}

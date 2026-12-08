@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "revision": 4,
+  "state": "PROPOSAL_SOURCE_ONLY_REVIEW_REQUIRED",
+  "saved_at": "2026-12-08T07:32:05.880956+00:00",
+  "old_wire_revision": 3,
+  "old_fullrow_template": {
+    "path": ".tools/pv071-observer-full-row-template-v1.json",
+    "bytes": 43225,
+    "sha256": "fd6511ce059c99926483317af403fa0593cfbd406525d792f118b8f7856ffdf1",
+    "observed_native_geometry": false
+  },
+  "proposed_tuple_template": {
+    "path": ".tools/pv071-observer-tuple-template-v1.json",
+    "bytes": 33397,
+    "sha256": "90f21bf325efe1498a523802340d9d62cc79c1cce0549a538296d7edc306905b",
+    "occurrences": 173,
+    "decoded_occurrences_sha256": "5b9b2a13d3c7f2fbb7ab486bc7e8b7d0c71bf9b36a70b000bfdbe13c1ed33a18",
+    "roundtrip_canonical_bytes_equal": true,
+    "observed_native_geometry": false
+  },
+  "representation": {
+    "native_shape_state_schema_version": 2,
+    "occurrences_fields": {
+      "encoding": "pv071-topology-tuples-v1",
+      "count": "int excludes bool; exactly len(rows), <=192",
+      "expanded_sha256": "SHA256 of canonical exact full existing constructor topology row list reconstructed below",
+      "rows": "ordered complete row tuples; each exactly[type,orientation,placement,flags,tolerance_mm_hex_or_null]"
+    },
+    "reconstruction": "Reconstruct original full row dict in its original sequence. type/orientation/placement/flags retained exactly, optional tolerance_mm_hex included iff tuple item5 is nonnull and type is FACE/EDGE/VERTEX. No coercion or float rounding; preserve finite binary64 values/sign-of-zero and exact hex tolerances. Validate enum types/shape, 3x4 matrix,7bool flags, tolerance applicability/hash/count. Reconstruct before comparisons/proofs; unique_topology_counts stays independently native IsSame-derived. Do not deduplicate occurrences or infer native topology identity from equal rows.",
+    "same_budgets": "40KiB native state,64KiB envelope,6envelopes/15slots/999424raw/1925120gzip per node unchanged; no extra blobs or decodes outside same envelope bound",
+    "preflight": "Native accepted-fixture template must include complete worst-case wrapper/refs/components/rows and independently check all sections before Perform. This sample establishes encoding feasibility only for stated source template; no observed behavior or target credit."
+  },
+  "rotation_fixture": {
+    "evidence": ".tools/pv071-observer-summary-template-interpretation.md",
+    "old_selected_cap_bytes": 13254,
+    "mandatory_summary_lower_bound_bytes": 14430,
+    "action": "Preserve exact originaltest/scope/RED. Keep old too-small setup as explicit SUMMARY_TEMPLATE_LIMIT refusal assertion in same method; use real default-limit EvidenceStore with actual committed active ledger >65536-3*4096 bytes and <=65536 for positiveQTHREE rotation. Fill with bounded <=64 legitimate prior operations using16distinct real refs, never fictitious audits or changed caps. Verify actual audited baseline, admittedTrue,rotationTrue,262144rotationbytes. Scope fixture_recipe pin changes only for exact updatedtest bytes; alloriginalgeometry/proofcases/17methodcount unchanged."
+  },
+  "alternatives": [
+    {
+      "choice": "Positional row tuples",
+      "decision": "recommended; lossless ordered records, deterministic bounded size, no new identity semantics"
+    },
+    {
+      "choice": "Whole-row dictionary plus occurrence refs",
+      "decision": "rejected; worst-case unique rows may retain original excessive size and extra indirection"
+    },
+    {
+      "choice": "Increase cap or omit topology facts",
+      "decision": "rejected; violates retained evidence/resource invariants"
+    }
+  ],
+  "implementation": "After independentproposalreview, publish explicit wire revision4 and preservedHOLD. Nativeworker adapts state capture/resolution/template gate; root orassignedtestworker revises rotationfixture with reverse provenance; noassertion/numericalthresholdweakening. Guarded hosted testbaseline/implementationverification remain required."
+}

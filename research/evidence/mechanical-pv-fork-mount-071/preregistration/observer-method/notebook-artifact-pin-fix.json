@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "saved_at": "2026-12-08T08:36:40.837238+00:00",
+  "state": "METADATA_CORRECTION_HOSTED_REVALIDATION_PENDING",
+  "source_before": "5ed3fb3c1b26933b356f55a67fb18ef2213396de",
+  "failure_receipt": "draft-ordinary-failure.json",
+  "failure_sha256": "88b4158869988532bf188705c7f31c1b3a3d0d79af210df0863a241955ec05a4",
+  "registry_before_sha256": "2c0626b3660d224a9e30565247309a189429507f3ffba53f458c77dd75bbc5d5",
+  "correction": {
+    "path": "research/notebooks/mechanical-pv-fork-mount-071.md",
+    "registered_before": "7c51ed92111711a60f813d6db8144786f5102faabe8ca0431b01120d5cda2909",
+    "registered_after": "64ffc58e73a81382fa039b182f6403d3f8faf2b9a0073213e43856e2658a580d",
+    "notebook_content_changed": false
+  },
+  "cause": "Preparationexcludednotebookfromregfiles andleftanexistingartifactpin stale; fullhostedresearch_historytestcorrectlyrejectedthismetadata.",
+  "regression": "Existingtest_registered_history_and_snapshot_evidence fails onoriginalsource; revalidationmustpasswithouttestorvalidatorchanges.",
+  "verified_partial_results": {
+    "run": 48019422698,
+    "job": 147316498630,
+    "combined_pass": 166,
+    "combined_native_skip": 19,
+    "new_pure_pass": 6,
+    "new_native_skip": 11,
+    "errors": 0,
+    "wrapper_pass": 7
+  },
+  "downstream": "Remainingdirectaudits/viewer/buildunreached, nofullsoftwarepass/native/targetcredit",
+  "code_controls_policies": "Unchanged helper4a2c/legacy34d0/CItest22f75/V4test5c177/scope0da5; nogeometry/numericthreshold/resourcecapchanges"
+}

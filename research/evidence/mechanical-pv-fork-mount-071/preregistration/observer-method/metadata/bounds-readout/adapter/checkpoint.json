@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "state": "REVIEWED_ONE_EXPRESSION_ADAPTER_FULL_ORDINARY_PENDING",
+  "prepared_at": "2026-12-08T14:40:36.338444+00:00",
+  "base_source": "d9b3ee4761214dbddb0ff5942d2ba6a0c2eaff47",
+  "local_base": "ac727865da13769060d7967e402e446145dac53f",
+  "base_tree": "f9e6fd8af516db69b5d9cd801de73d4414272865",
+  "reader": {
+    "path": "experiments/pv071_metadata_071.py",
+    "bytes": 94694,
+    "sha256": "ea3d4390b8434720c96fdb11b4a2160f2dc65dc47ce0180407da3cc17184e0e2"
+  },
+  "reader_before_sha256": "7fa068a04ea502a1ded44a50eabd27698861a0aa0c50201cc6bbccdc45306a4c",
+  "exact_inverse_sha256": "7fa068a04ea502a1ded44a50eabd27698861a0aa0c50201cc6bbccdc45306a4c",
+  "changed_expression": "Same Bnd_Box Add_s/False and IsVoid; replace unsupported Get with existing _xyz(CornerMin)+_xyz(CornerMax)",
+  "testfirst_red": {
+    "run": 48082183941,
+    "job": 147532935034,
+    "source": "d9b3ee4761214dbddb0ff5942d2ba6a0c2eaff47",
+    "tested_merge": "b4cd6a7f3b1017919ad8aa318aea89804979f897",
+    "tree": "f9e6fd8af516db69b5d9cd801de73d4414272865",
+    "pass": 175,
+    "skip": 19,
+    "fail": 1,
+    "error": 0,
+    "reason": "Explicit errors==[] assertion rejects actual function's captured synthetic Get conversion TypeError",
+    "root_receipt": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/adapter/testfirst-red.json",
+    "independent_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/adapter/testfirst-red-review.json",
+    "original": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/adapter/testfirst-red-provider.zip"
+  },
+  "expected_ordinary": {
+    "methods": 195,
+    "pass": 176,
+    "explicit_skip": 19,
+    "fail": 0,
+    "error": 0,
+    "metadata_methods": 10,
+    "wrapper_methods": 7,
+    "full_audits_build_required": true,
+    "observed": false
+  },
+  "unchanged": "Ten test IDs and all frozen assertions,38importcontrols,profile/controller/helper/qualifiedprefix/native10/observer17/scope/geometry/numerics/gap/tolerances/source/readiness/error/finite gates/policies/limits/template unchanged",
+  "no_local_tests_imports_jobs": true,
+  "new_native_run": false,
+  "engineering_credit": false,
+  "next": "Publish reviewed adapter and preserve RED original. Verify full ordinaryGREEN/allcontrols/audits/build then independent audit before any fresh immutable nativeV4 launch; neverretryB1/B2/B3."
+}

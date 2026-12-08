@@ -1,0 +1,816 @@
+{
+  "verified_at": "2026-12-08T14:17:17.373539+00:00",
+  "run": 48078830817,
+  "job": 147520997279,
+  "attempt": 1,
+  "source_A": "a2b1aa1df5c9c71767eec83cf805181a16bad981",
+  "A_tree": "1eac5de356df1e8b59fb2fade50b6b485818f893",
+  "execution_B": "56da16cdbd1668a688d81b83ab55cd2c266f1395",
+  "B_tree": "36d44f574cd43c6b03094e4ac33012bbbd1df85d",
+  "provider_status": "completed",
+  "provider_conclusion": "failure",
+  "artifacts": [
+    {
+      "kind": "terminal",
+      "artifact": 16175936210,
+      "bytes": 10630,
+      "sha256": "0770daa897b24150455f902ef490a9c8ddaba298783e7f56cbeb4d2f85cffa91",
+      "original": ".tools/pv071-metadata-native-v3-terminal/terminal-original.zip",
+      "expanded_bytes": 36281,
+      "extracted": true,
+      "members": {
+        "summary/manifest.json": {
+          "bytes": 8112,
+          "sha256": "cb277e86118b0586cc1f708b57e9c083a057f2eb203b7c7b9622ba5c08e6a0e2"
+        },
+        "summary/failure.json": {
+          "bytes": 7391,
+          "sha256": "7accec4eaddcc4e3fa400efc6fe27a7ae09f1b3d32f6a5558b7044226e39e22f"
+        },
+        "summary/transport.json": {
+          "bytes": 687,
+          "sha256": "b2202e3526dafbb361a0f524e1c630f4b70b4b30e243284bf94723623d35379b"
+        },
+        "index.json": {
+          "bytes": 19670,
+          "sha256": "acc7eb755e7c92d4645981cc01cc344639f625dcf8bd284efcce80cee8ec1e8c"
+        },
+        "status.json": {
+          "bytes": 421,
+          "sha256": "79eac0519ce82ecfb2560f2e1c7a41d846952503ac131555aba0773833e5d364"
+        }
+      }
+    },
+    {
+      "kind": "full",
+      "artifact": 16176555442,
+      "bytes": 140806,
+      "sha256": "45b0f598b787d74931adca6cdf33317a6066c1f00fb2444aa977e8152ba4c00c",
+      "original": ".tools/pv071-metadata-native-v3-terminal/full-original.zip",
+      "expanded_bytes": 225689,
+      "extracted": true,
+      "members": {
+        ".metadata-writer.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "index.json": {
+          "bytes": 19670,
+          "sha256": "acc7eb755e7c92d4645981cc01cc344639f625dcf8bd284efcce80cee8ec1e8c"
+        },
+        "index.previous.json": {
+          "bytes": 19255,
+          "sha256": "5405eaa9748fa26c353a1407ac9bc5d3cb3e71fddbb7c4948821209d184fbc02"
+        },
+        "logs/metadata-capture-check.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/metadata-capture-check.stdout": {
+          "bytes": 833,
+          "sha256": "5dfe70101f7e10c42fabf29f70f7eb827cac5812a0d0c78641df1182425791b9"
+        },
+        "logs/metadata-capture-dispatcher.log": {
+          "bytes": 83,
+          "sha256": "7c612056d1369b04cdd1b74a5d03f0672d82436fa5e69ee5e6a0a6606222a982"
+        },
+        "logs/metadata-capture-run.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/metadata-capture-run.stdout": {
+          "bytes": 1753,
+          "sha256": "1762b815b95b4608c3a895c0afcb03aa1db4de6690194216b58d3d33dad9f5d7"
+        },
+        "logs/metadata-child.log": {
+          "bytes": 237,
+          "sha256": "d1bb66bb8b827b9355fb76158972349b20489c9896c975755971c366a480c25c"
+        },
+        "logs/metadata-install-check.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/metadata-install-check.stdout": {
+          "bytes": 833,
+          "sha256": "f4606105e8e1eea2aa76c4445ffbbfc11877048c1dac4e399c39f0f8b39bf41e"
+        },
+        "logs/metadata-install-dispatcher.log": {
+          "bytes": 26646,
+          "sha256": "2ba8c549971e8d11140a978004a6c0fbfa700952da7b34571d9fd79756878174"
+        },
+        "logs/metadata-install-run.stdout": {
+          "bytes": 1649,
+          "sha256": "89ce4d4e35f7c345e28ef09c8292be72917ff995587205e6e32ebc9fe4042773"
+        },
+        "logs/metadata-install-run.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "objects/0041d014888ad226fd93ccfa581a89d2fe388de1766ddc38c0ae608f9d372e5d.gz": {
+          "bytes": 654,
+          "sha256": "0041d014888ad226fd93ccfa581a89d2fe388de1766ddc38c0ae608f9d372e5d"
+        },
+        "objects/0250c7f54fbd47866cb3904c4c0822469d23b537634e5744fc4e2bae37f55b59.gz": {
+          "bytes": 301,
+          "sha256": "0250c7f54fbd47866cb3904c4c0822469d23b537634e5744fc4e2bae37f55b59"
+        },
+        "objects/1ca7ef2abfa6441d9ffdaa43b1dceacddf0460c21871d877f10c7c396849c4fe.gz": {
+          "bytes": 2413,
+          "sha256": "1ca7ef2abfa6441d9ffdaa43b1dceacddf0460c21871d877f10c7c396849c4fe"
+        },
+        "objects/0a5eece966792e3f475368d6585e5d2d05991cdfa5f05d65e2eb14107c42fe6d.gz": {
+          "bytes": 707,
+          "sha256": "0a5eece966792e3f475368d6585e5d2d05991cdfa5f05d65e2eb14107c42fe6d"
+        },
+        "objects/1eceaf8ff377e84bea0f2e9140595bc6b2f063d13b40ff076beb24915cda5d3c.gz": {
+          "bytes": 2481,
+          "sha256": "1eceaf8ff377e84bea0f2e9140595bc6b2f063d13b40ff076beb24915cda5d3c"
+        },
+        "objects/2070229986e5bd06b8d95a489216589cbf87df64311f498cacc8da213bee4ca9.gz": {
+          "bytes": 2530,
+          "sha256": "2070229986e5bd06b8d95a489216589cbf87df64311f498cacc8da213bee4ca9"
+        },
+        "objects/21e9330461b59981725ae10ef5fad3e008103e2422d02caa763df2d289152f52.gz": {
+          "bytes": 2530,
+          "sha256": "21e9330461b59981725ae10ef5fad3e008103e2422d02caa763df2d289152f52"
+        },
+        "objects/22eced991b1766b43059e869ac0dd395aa82c1dc9dbb329806e44c90695a9529.gz": {
+          "bytes": 2524,
+          "sha256": "22eced991b1766b43059e869ac0dd395aa82c1dc9dbb329806e44c90695a9529"
+        },
+        "objects/2aa02ee3ed37dfb86b48a243d7c7d619565c89ed4acf3d7ce3c71f29ef24bb0f.gz": {
+          "bytes": 2455,
+          "sha256": "2aa02ee3ed37dfb86b48a243d7c7d619565c89ed4acf3d7ce3c71f29ef24bb0f"
+        },
+        "objects/46bf9c39a9f936a109f11347051ee3d4401fed9eb7d33b65808884627e76db5b.gz": {
+          "bytes": 2424,
+          "sha256": "46bf9c39a9f936a109f11347051ee3d4401fed9eb7d33b65808884627e76db5b"
+        },
+        "objects/4c2f678ae02cc2448ba12c0b9f8d5703e0e59ee4bad0ac3115ddfb9fd09026f2.gz": {
+          "bytes": 2502,
+          "sha256": "4c2f678ae02cc2448ba12c0b9f8d5703e0e59ee4bad0ac3115ddfb9fd09026f2"
+        },
+        "objects/51d3aa7c5f72dc6b1e4723f7ca7d9695fd651a4e064190e8156cbac39b82f689.gz": {
+          "bytes": 681,
+          "sha256": "51d3aa7c5f72dc6b1e4723f7ca7d9695fd651a4e064190e8156cbac39b82f689"
+        },
+        "objects/52d942d9eeb3f8a80c9865bfa246b5e2d9576557c81a4aab3058e3373e701f80.gz": {
+          "bytes": 699,
+          "sha256": "52d942d9eeb3f8a80c9865bfa246b5e2d9576557c81a4aab3058e3373e701f80"
+        },
+        "objects/52ad391ca4e6ce99404f903fea68c6019b780bad09399e0aa37f14783e34aad0.gz": {
+          "bytes": 2473,
+          "sha256": "52ad391ca4e6ce99404f903fea68c6019b780bad09399e0aa37f14783e34aad0"
+        },
+        "objects/54a3d9235e97ede798aaf1cd6d6e8f0150136a5ba6f4430f6b8ab4dc0241a3b7.gz": {
+          "bytes": 689,
+          "sha256": "54a3d9235e97ede798aaf1cd6d6e8f0150136a5ba6f4430f6b8ab4dc0241a3b7"
+        },
+        "objects/556a01254b459be41e912555daae5f0e5fb90aa799ed94842a0664108cb5e94f.gz": {
+          "bytes": 2616,
+          "sha256": "556a01254b459be41e912555daae5f0e5fb90aa799ed94842a0664108cb5e94f"
+        },
+        "objects/5c577390de3388d18b11240fbdc9fddae54dea0f10e7a65f0df125ddd603cb71.gz": {
+          "bytes": 2535,
+          "sha256": "5c577390de3388d18b11240fbdc9fddae54dea0f10e7a65f0df125ddd603cb71"
+        },
+        "objects/5ef6518b1f5c0c47c3de0342416e4f397b93cfb756eb872c9f99d648159805a9.gz": {
+          "bytes": 2527,
+          "sha256": "5ef6518b1f5c0c47c3de0342416e4f397b93cfb756eb872c9f99d648159805a9"
+        },
+        "objects/603baccfa55427bd79a888a54e5b76b575de8725e75ba0d05222c0ac6020000d.gz": {
+          "bytes": 2494,
+          "sha256": "603baccfa55427bd79a888a54e5b76b575de8725e75ba0d05222c0ac6020000d"
+        },
+        "objects/62b280c38971c434d4b7659872efb1fe046373c8c49d6c619e62b705b3185d85.gz": {
+          "bytes": 2442,
+          "sha256": "62b280c38971c434d4b7659872efb1fe046373c8c49d6c619e62b705b3185d85"
+        },
+        "objects/6daf7d15f027041e8dd371d88990d171d0768426ddf2b33d1842482030041690.gz": {
+          "bytes": 2529,
+          "sha256": "6daf7d15f027041e8dd371d88990d171d0768426ddf2b33d1842482030041690"
+        },
+        "objects/7267c28e31f8fb925298464793454cadd114e143590035c0d7ea6008446040bb.gz": {
+          "bytes": 962,
+          "sha256": "7267c28e31f8fb925298464793454cadd114e143590035c0d7ea6008446040bb"
+        },
+        "objects/715aad613c84b9938bde5e753d46528ebf2d31e5649f506c322b8ede7391c314.gz": {
+          "bytes": 2437,
+          "sha256": "715aad613c84b9938bde5e753d46528ebf2d31e5649f506c322b8ede7391c314"
+        },
+        "objects/77341574c8a0474ef63679695b338837d2d3ca5b78cb170849a4e83fd9c40a0b.gz": {
+          "bytes": 2435,
+          "sha256": "77341574c8a0474ef63679695b338837d2d3ca5b78cb170849a4e83fd9c40a0b"
+        },
+        "objects/7da83d9e5e7fb116eeffcceaef54cbedd75e4786d55ecda121a8d157c0d0cb49.gz": {
+          "bytes": 2447,
+          "sha256": "7da83d9e5e7fb116eeffcceaef54cbedd75e4786d55ecda121a8d157c0d0cb49"
+        },
+        "objects/7e4d4770ab77efcec07aec5bccf5ef20aad39acd72e347d83b7bdd184a9d5aae.gz": {
+          "bytes": 2514,
+          "sha256": "7e4d4770ab77efcec07aec5bccf5ef20aad39acd72e347d83b7bdd184a9d5aae"
+        },
+        "objects/85df0f7b8b253f3a611bcd1c582c0dabb789d5ef946908f383040042e02ade3e.gz": {
+          "bytes": 2434,
+          "sha256": "85df0f7b8b253f3a611bcd1c582c0dabb789d5ef946908f383040042e02ade3e"
+        },
+        "objects/8cbd54479d10c29f3e63691eaf013e00b56877a7040884dc6ee1afc59a0bb94e.gz": {
+          "bytes": 707,
+          "sha256": "8cbd54479d10c29f3e63691eaf013e00b56877a7040884dc6ee1afc59a0bb94e"
+        },
+        "objects/964491aa467cfc1ec357b32b8827c2b2798d2c85c3247c92ed7408f906e8400e.gz": {
+          "bytes": 2625,
+          "sha256": "964491aa467cfc1ec357b32b8827c2b2798d2c85c3247c92ed7408f906e8400e"
+        },
+        "objects/979a3c0122c28658c2e47e5558f45d5e8e692f3b0de5efd1ffaf44ad49c65999.gz": {
+          "bytes": 2425,
+          "sha256": "979a3c0122c28658c2e47e5558f45d5e8e692f3b0de5efd1ffaf44ad49c65999"
+        },
+        "objects/9d968594688221df0454d1e8acf1c9cb212f79ed7a164d76bb748a9a2bc59f1f.gz": {
+          "bytes": 2476,
+          "sha256": "9d968594688221df0454d1e8acf1c9cb212f79ed7a164d76bb748a9a2bc59f1f"
+        },
+        "objects/aced18621d956e2440d25dacf283f291d9a7369788b7221f07e47c7dc55ee8ad.gz": {
+          "bytes": 2535,
+          "sha256": "aced18621d956e2440d25dacf283f291d9a7369788b7221f07e47c7dc55ee8ad"
+        },
+        "objects/adb3d2a2896252d78bea79a83bb31a90cac5bd1d8ca68b1e77e45acdf2343a72.gz": {
+          "bytes": 2535,
+          "sha256": "adb3d2a2896252d78bea79a83bb31a90cac5bd1d8ca68b1e77e45acdf2343a72"
+        },
+        "objects/af869254f3b31e4b8ca0827b7b0c8512c5b8a4bc7313d4f942c51286b93371e5.gz": {
+          "bytes": 2571,
+          "sha256": "af869254f3b31e4b8ca0827b7b0c8512c5b8a4bc7313d4f942c51286b93371e5"
+        },
+        "objects/b0ed7f67a6326d3cbf1631207a6cfc37986b6bc51437e36ca3480880482b3850.gz": {
+          "bytes": 34,
+          "sha256": "b0ed7f67a6326d3cbf1631207a6cfc37986b6bc51437e36ca3480880482b3850"
+        },
+        "objects/b264f78cde74bdc7874a35de6368acaefd3d8045ada570c4c7cb0ae9bb9e57df.gz": {
+          "bytes": 700,
+          "sha256": "b264f78cde74bdc7874a35de6368acaefd3d8045ada570c4c7cb0ae9bb9e57df"
+        },
+        "objects/bc1d43a03bec92678a0df11e14a08606e34b29d2921fcbb4667b5da177a0f778.gz": {
+          "bytes": 2514,
+          "sha256": "bc1d43a03bec92678a0df11e14a08606e34b29d2921fcbb4667b5da177a0f778"
+        },
+        "objects/c0c26187bf761da0bcf1b4aca6849ca01de5d84f990610e9375b5321543882b6.gz": {
+          "bytes": 693,
+          "sha256": "c0c26187bf761da0bcf1b4aca6849ca01de5d84f990610e9375b5321543882b6"
+        },
+        "objects/cb513eef69109d2294e857af3a8fccee7e7493869cc64b6d672598b23b9eb901.gz": {
+          "bytes": 2441,
+          "sha256": "cb513eef69109d2294e857af3a8fccee7e7493869cc64b6d672598b23b9eb901"
+        },
+        "objects/cd784d2eb0349e28878fc199caa57d0fca45b6200bded3741b66ffa0de4f450a.gz": {
+          "bytes": 2403,
+          "sha256": "cd784d2eb0349e28878fc199caa57d0fca45b6200bded3741b66ffa0de4f450a"
+        },
+        "objects/df1eae715fb527bc9de5ad5dab2fdb4c875914549921d7c3b3d55e9ae5c4a236.gz": {
+          "bytes": 741,
+          "sha256": "df1eae715fb527bc9de5ad5dab2fdb4c875914549921d7c3b3d55e9ae5c4a236"
+        },
+        "objects/df3d19a8e3b570ade49ea573b4dfc8cfd7a7700577dabf07f6f5e94a5b3f1dc9.gz": {
+          "bytes": 742,
+          "sha256": "df3d19a8e3b570ade49ea573b4dfc8cfd7a7700577dabf07f6f5e94a5b3f1dc9"
+        },
+        "objects/e5b139ff6ed0d464f66e531fc56d873473d9109bf45e94d54dbf6b3aa29102b4.gz": {
+          "bytes": 2447,
+          "sha256": "e5b139ff6ed0d464f66e531fc56d873473d9109bf45e94d54dbf6b3aa29102b4"
+        },
+        "objects/e82c43298f9554b07640836a6df2466ae90810af401cd89529305168c70f76f8.gz": {
+          "bytes": 2454,
+          "sha256": "e82c43298f9554b07640836a6df2466ae90810af401cd89529305168c70f76f8"
+        },
+        "objects/e824caf61dd8a1461a669c9e72aa94f22192b1a5eb773cb0e2033c8b470f4b07.gz": {
+          "bytes": 2523,
+          "sha256": "e824caf61dd8a1461a669c9e72aa94f22192b1a5eb773cb0e2033c8b470f4b07"
+        },
+        "objects/ef9ba3214ec549bb36ba3017080b917131a8d720dea156bf04ea40aaf6bdd12f.gz": {
+          "bytes": 722,
+          "sha256": "ef9ba3214ec549bb36ba3017080b917131a8d720dea156bf04ea40aaf6bdd12f"
+        },
+        "objects/f141407f13560fb0d2d57a8757ea098b77a5b3da7248156d77c5042721cad0ce.gz": {
+          "bytes": 708,
+          "sha256": "f141407f13560fb0d2d57a8757ea098b77a5b3da7248156d77c5042721cad0ce"
+        },
+        "objects/fa3c11fa491d543b3f0437c2f6358beeb6400bde91303d19e1b1eaf11182e361.gz": {
+          "bytes": 723,
+          "sha256": "fa3c11fa491d543b3f0437c2f6358beeb6400bde91303d19e1b1eaf11182e361"
+        },
+        "reports/capture-admission.json": {
+          "bytes": 2917,
+          "sha256": "72d7c54eecd1b96d98647a8473069e95939abe56427bdb4ed77436d51fdb5a24"
+        },
+        "reports/metadata-capture-check.json": {
+          "bytes": 781,
+          "sha256": "c68f74dc3db6e75f515fb6a19b65064018de734d9d2bd86c9917e85fbd6c8f8d"
+        },
+        "reports/metadata-capture-checkpoint.json": {
+          "bytes": 1753,
+          "sha256": "1762b815b95b4608c3a895c0afcb03aa1db4de6690194216b58d3d33dad9f5d7"
+        },
+        "reports/metadata-capture-intent.json": {
+          "bytes": 601,
+          "sha256": "a75c6359ee8ed82cc6b051847f62bdb957ce9205dffd01b8001a6c1d0e0ababf"
+        },
+        "reports/metadata-capture-run.json": {
+          "bytes": 1676,
+          "sha256": "226793e1477c40ca215a8af331d4a846cc9e93b9b0042232b7252efca11892c4"
+        },
+        "reports/metadata-install-check.json": {
+          "bytes": 781,
+          "sha256": "20bc9eaedebfdbfd8ca3e1a1b4722b580ef0f37f9ac486ff8844945574456967"
+        },
+        "reports/metadata-install-checkpoint.json": {
+          "bytes": 1649,
+          "sha256": "89ce4d4e35f7c345e28ef09c8292be72917ff995587205e6e32ebc9fe4042773"
+        },
+        "reports/metadata-install-intent.json": {
+          "bytes": 497,
+          "sha256": "c217965c724c29bd6ef22621192358d88ad8b5c5abfc7239ba08251f093baaad"
+        },
+        "reports/metadata-install-run.json": {
+          "bytes": 1572,
+          "sha256": "76477ad1291b033ce4ef8c554630e2125dd74c83a9c97ad8f232b833e36d15d2"
+        },
+        "reports/metadata-supervisor.json": {
+          "bytes": 371,
+          "sha256": "cf1a3e86357e18cbe5f7e8930ea589f148247c9cd1281d67ead62fa498956c78"
+        },
+        "reports/metadata.json": {
+          "bytes": 2450,
+          "sha256": "7b786b5d9fc8c72f1e851810fc1e47dede53d923921b70c577aabd4f32f80d93"
+        },
+        "reports/native-python.json": {
+          "bytes": 1257,
+          "sha256": "55c7433a38daeb665489f27e5e8670feb3fb27986acfe1cfe79837e11721d442"
+        },
+        "reports/native-runtime-source.json": {
+          "bytes": 658,
+          "sha256": "6032a9ae911fc4427541f7f4c06627b839092c2befaa3cbd28ba5b0cbd198358"
+        },
+        "reports/provider-jobs-http.json": {
+          "bytes": 309,
+          "sha256": "db835a0c7293044d1d89d8e5def35abbb5cc8fed7ba31f77e79b0b51d0cfddcf"
+        },
+        "reports/provider-jobs.json": {
+          "bytes": 2023,
+          "sha256": "73d56ca213779a1f76dba0d176efd562513840695176741b1ef80bf6c95467f7"
+        },
+        "reports/provider-run-http.json": {
+          "bytes": 274,
+          "sha256": "8236a5e9c4499383b248f62ddaff0a126c88830f5f5313b4839f21dfb7b646ff"
+        },
+        "reports/provider-run.json": {
+          "bytes": 13055,
+          "sha256": "2cd75b554cbf521a3b0e9be22a6028624ee91446f42fa0c73dfb5324f72c2f8c"
+        },
+        "reports/runtime-sources.json": {
+          "bytes": 9451,
+          "sha256": "d31f7ea9078107d7824f9092f5d9d837d249b6560c8bfe65da04d9a5a09a1db5"
+        },
+        "reports/runtime.json": {
+          "bytes": 2272,
+          "sha256": "160f11108dcb184eb9465e1b55484530c4a42f47961ea6d44ab75f257129eaa0"
+        },
+        "reports/source-authentication.json": {
+          "bytes": 3404,
+          "sha256": "bbfe0a029cd29acfe9282190d59c972d1de59a08c8e3cbd6685f22fa156a4093"
+        },
+        "reports/source.json": {
+          "bytes": 489,
+          "sha256": "b73a354a58f97312d5c8ed091560d51f07160a2756e2eef5ae458cd6ca560d5e"
+        },
+        "status.json": {
+          "bytes": 421,
+          "sha256": "79eac0519ce82ecfb2560f2e1c7a41d846952503ac131555aba0773833e5d364"
+        },
+        "status.previous.json": {
+          "bytes": 412,
+          "sha256": "a6339a907195664a079cf48d8244552edb1552b67f7cba0245ffabb8d5c34ee4"
+        },
+        "summary/failure.json": {
+          "bytes": 7391,
+          "sha256": "7accec4eaddcc4e3fa400efc6fe27a7ae09f1b3d32f6a5558b7044226e39e22f"
+        },
+        "summary/manifest.json": {
+          "bytes": 8112,
+          "sha256": "cb277e86118b0586cc1f708b57e9c083a057f2eb203b7c7b9622ba5c08e6a0e2"
+        }
+      }
+    }
+  ],
+  "manifest_report_refs_verified": 37,
+  "source_auth_current_files": 22,
+  "cached_provider_identity_verified": true,
+  "runtime": {
+    "python": "3.11.15",
+    "pins": {
+      "Deprecated": "1.3.1",
+      "Pygments": "2.21.0",
+      "anytree": "2.13.0",
+      "asttokens": "3.0.2",
+      "bd_materials": "0.2.6",
+      "build123d": "0.13.0",
+      "cadquery-ocp-novtk": "8.0.1.1.0",
+      "cadquery-ocp-proxy": "8.0.1.1.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "dataclasses-json": "0.6.7",
+      "executing": "2.3.0",
+      "ezdxf": "1.4.5",
+      "fonttools": "4.69.1",
+      "idna": "3.21",
+      "ipython": "9.19.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "jedi": "0.20.1",
+      "joblib": "1.6.0",
+      "lib3mf": "2.5.0",
+      "marshmallow": "3.26.2",
+      "matplotlib-inline": "0.2.2",
+      "mpmath": "1.3.0",
+      "mypy_extensions": "1.2.0",
+      "narwhals": "2.30.0",
+      "numpy": "2.4.6",
+      "ocp_gordon": "0.3.1",
+      "ocpsvg": "0.7.0",
+      "packaging": "26.4",
+      "parso": "0.8.7",
+      "pexpect": "4.9.0",
+      "pillow": "13.0.0",
+      "platformdirs": "4.14.9",
+      "prompt_toolkit": "3.0.53",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.4",
+      "pygltflib": "1.16.5",
+      "pyparsing": "3.3.3",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "stack-data": "0.6.3",
+      "svgelements": "1.9.6",
+      "svgpathtools": "1.8.0",
+      "svgwrite": "1.4.3",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "threejs-materials": "1.2.5",
+      "traitlets": "5.16.1",
+      "trianglesolver": "1.2",
+      "typing-inspect": "0.9.0",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0",
+      "wcwidth": "0.9.6",
+      "webcolors": "24.8.0",
+      "wrapt": "2.5.2"
+    },
+    "identity": {
+      "base_prefix": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/Python/3.11.15/x64",
+      "mapped_libpython": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/Python/3.11.15/x64/lib/libpython3.11.so.1.0",
+      "pip": "24.0",
+      "prefix": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv",
+      "version": "3.11.15"
+    },
+    "toolchain_bytes_separately_reported": 1310104482
+  },
+  "phases": {
+    "metadata-install": {
+      "admission": {
+        "active_jobs": [],
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 4096,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 1536,
+          "timeout_seconds": 720
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 94442119168,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 94442119168,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 94442119168,
+          "errors": [],
+          "memory_available_bytes": 15529607168,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464265216,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48078830817-metadata-install/checkpoint.json",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/pv071_metadata_ci.py",
+          "install",
+          "--root",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab",
+          "--out",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence"
+        ],
+        "exit_code": 0,
+        "finished_at": 1796739235.934805,
+        "group_rss_bytes": 97226752,
+        "heartbeat_at": 1796739234.994479,
+        "job_id": "pv071-native-ci-48078830817-metadata-install",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 4096,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 1536,
+          "timeout_seconds": 720
+        },
+        "process_group": 2330,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48078830817-metadata-install/scratch-nuboj1le",
+        "started_at": 1796739206.7076292,
+        "status": "succeeded",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 93037740032,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 93037740032,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 93037740032,
+          "errors": [],
+          "memory_available_bytes": 15312310272,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464265216
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    },
+    "metadata-capture": {
+      "admission": {
+        "active_jobs": [],
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 4096,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 1536,
+          "timeout_seconds": 720
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 93037682688,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 93037682688,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 93037682688,
+          "errors": [],
+          "memory_available_bytes": 15398998016,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464265216,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48078830817-metadata-capture/checkpoint.json",
+        "command": [
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/bin/python",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/pv071_metadata_ci.py",
+          "capture",
+          "--root",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab",
+          "--out",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence"
+        ],
+        "exit_code": 1,
+        "finished_at": 1796739243.7547376,
+        "group_rss_bytes": 470319104,
+        "heartbeat_at": 1796739242.1347518,
+        "job_id": "pv071-native-ci-48078830817-metadata-capture",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 4096,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 1536,
+          "timeout_seconds": 720
+        },
+        "process_group": 2603,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48078830817-metadata-capture/scratch-ika7cmut",
+        "started_at": 1796739236.0692086,
+        "status": "failed",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 93037641728,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 93037641728,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 93037641728,
+          "errors": [],
+          "memory_available_bytes": 15171825664,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16464265216
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    }
+  },
+  "B0": 66819,
+  "supervisor": {
+    "child_timeout_seconds": 240,
+    "completion_observed_seconds": 7.412151152999996,
+    "elapsed_seconds": 7.412569723999994,
+    "kill_sent": false,
+    "log_ref": {
+      "bytes": 237,
+      "path": "logs/metadata-child.log",
+      "sha256": "d1bb66bb8b827b9355fb76158972349b20489c9896c975755971c366a480c25c"
+    },
+    "output_complete": true,
+    "reaped": true,
+    "returncode": 2,
+    "status": "failed",
+    "stdout_eof": true,
+    "term_sent": false
+  },
+  "child_output": {
+    "captures": 34,
+    "credit": {
+      "c00_control_credit": false,
+      "hardware_validated": false,
+      "native_operator_qualified": false,
+      "observer_qualified": false,
+      "target_case_credit": false,
+      "vehicle_validated": false
+    },
+    "operations": 0,
+    "status": "diagnostic-HOLD"
+  },
+  "index_rows_verified": 48,
+  "index_kind_counts": {
+    "context": 1,
+    "brep": 12,
+    "metadata": 34,
+    "diagnostic-stream": 1
+  },
+  "gzip_and_raw_hashes_verified": 48,
+  "metadata_record_states": {
+    "partial": 32,
+    "unavailable": 2
+  },
+  "native_property_errors": [
+    {
+      "stage": "native-bounds",
+      "type": "TypeError",
+      "message": "Unable to convert function return value to a Python type! The signature was\n\t(self: OCP.OCP.Bnd.Bnd_Box) -> Bnd_Box::Limits",
+      "count": 32
+    }
+  ],
+  "capture_ids": [
+    "source.A",
+    "source.A.readback",
+    "source.A2",
+    "source.A2.readback",
+    "source.BIG",
+    "source.BIG.readback",
+    "source.BOVER",
+    "source.BOVER.readback",
+    "source.BSEP",
+    "source.BSEP.readback",
+    "source.BSEP2",
+    "source.BSEP2.readback",
+    "source.FACE",
+    "source.FACE.readback",
+    "source.FRAG",
+    "source.FRAG.readback",
+    "source.HIGH",
+    "source.HIGH.readback",
+    "source.LOW",
+    "source.LOW.readback",
+    "source.ROTA",
+    "source.ROTA.readback",
+    "source.ROTB",
+    "source.ROTB.readback",
+    "source.TINY",
+    "source.TINY.readback",
+    "source.UNIT",
+    "source.UNIT.readback",
+    "QSEP.argument.before",
+    "QSEP.tool.before",
+    "QSEP.argument.after",
+    "QSEP.tool.after",
+    "QSEP.result",
+    "QSEP.result.readback"
+  ],
+  "operations_completed": 0,
+  "owning_boolean_constructed": false,
+  "perform_called": false,
+  "failure_stage": "actual-input-preflight",
+  "failure_reason": "actual source/seed recheck failed; Perform withheld and operation-status not committed",
+  "stream_records_unavailable": 2,
+  "streams_are_owning_BOP_dumps": false,
+  "cleanup_observations": [
+    {
+      "complete": true,
+      "dispatcher_job_id": "pv071-native-ci-48078830817-metadata-install",
+      "group_observation": "absent",
+      "observed_at": "2026-12-08T14:14:03.828674+00:00",
+      "phase": "metadata-install",
+      "process_group": 2330,
+      "recorded_cleanup_errors": [],
+      "run_attempted": true,
+      "scratch_observation": "absent",
+      "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48078830817-metadata-install/scratch-nuboj1le",
+      "shared_checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48078830817-metadata-install/checkpoint.json",
+      "state": "PASS"
+    },
+    {
+      "complete": true,
+      "dispatcher_job_id": "pv071-native-ci-48078830817-metadata-capture",
+      "group_observation": "absent",
+      "observed_at": "2026-12-08T14:14:03.828805+00:00",
+      "phase": "metadata-capture",
+      "process_group": 2603,
+      "recorded_cleanup_errors": [],
+      "run_attempted": true,
+      "scratch_observation": "absent",
+      "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48078830817-metadata-capture/scratch-ika7cmut",
+      "shared_checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/pv071-native-ci-48078830817-metadata-capture/checkpoint.json",
+      "state": "PASS"
+    }
+  ],
+  "no_resource_stop": true,
+  "science_storage": {
+    "owned_bytes": 201863,
+    "pending_path": null,
+    "reserved_bytes": 131072,
+    "state": "COMMITTED",
+    "terminal_reserve_bytes": 131072
+  },
+  "old_import_error_recurred": false,
+  "raw_alias_roster_or_RECORD_receipt_retained": false,
+  "source_order_guard_execution_inference": "Native source observations were reached after import checks in the frozen reader; no standalone complete module ownership/alias inventory was emitted.",
+  "native_readiness_checked": false,
+  "production_completion": false,
+  "credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  },
+  "B_permanently_observe_only_never_retry": true,
+  "durable_public_promotion": "Pending reviewed source publication; originals fit approved bounded Git-data path",
+  "interpretation": "Verified actual failed partial native metadata evidence only. Raw BREP/metadata records are retained; all34 metadata records unavailable/partial. No owning Boolean or engineering qualification. Source diagnosis is separate."
+}

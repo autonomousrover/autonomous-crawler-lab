@@ -1,0 +1,9 @@
+# PV071 Free trace design and 072 draft review
+
+**Spec PASS. Quality PASS for test-first source preparation.**
+
+The 24 checkpoint labels follow the actual reader order: four around the final guarded serializations, one after Perform, three after status/report calls, two after dumps, and seven in each input-after capture. The final guard point is followed by the actual Perform without another native call apart from the added getter observations. Binding only the existing QSEP A/BSEP operands avoids a factory or invocation bypass. A complete trace can contain at most 48 getter events and one summary, at most 25,088 bytes at the per-line cap. Its conservative 32,768-byte envelope leaves 16,384 bytes of the existing 49,152-byte child log. The ordinary supervisor retains the entire byte stream under its existing cap.
+
+Freeze tests that reach the actual operation and distinguish both operand values, exact order, unavailable observations, and short-write/flush failures. Require trace retention errors to propagate before broad Perform, topology and stability handlers and preserve the flag-only and changed-BREP HOLD. A skipped point must remain an explicit gap. Causal claims should describe intervals between actual typed observations, including any added observation itself and any intervening unobserved work. The trace cannot independently prove its own lack of native side effects or establish internal C++ causality.
+
+Draft 072 is planned and unexecuted, with the forward 071→072 informs edge, a separate diagnostic hypothesis, and no new product milestone or engineering credit. Actual figure and screenshot work remain planned. Registration and guarded execution require their separate reviewed steps. This review approves test preparation only. No execution or implementation occurred.

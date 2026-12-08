@@ -1,0 +1,255 @@
+{
+  "actual_failure": {
+    "B_permanent_observe_only": true,
+    "actual_native_qualification": false,
+    "execution_B": "56da16cdbd1668a688d81b83ab55cd2c266f1395",
+    "job": 147520997279,
+    "property_error": {
+      "count": 32,
+      "message": "Unable to convert function return value to a Python type! The signature was\n\t(self: OCP.OCP.Bnd.Bnd_Box) -> Bnd_Box::Limits",
+      "stage": "native-bounds",
+      "type": "TypeError"
+    },
+    "review": {
+      "bytes": 1302,
+      "path": ".tools/pv071-metadata-native-v3-evidence-review.json",
+      "sha256": "f30629c6144bf8613a591b4b4129f41dcaeda9785129fe1f2e66a0a2b29bd65b"
+    },
+    "root_receipt": {
+      "bytes": 33116,
+      "path": ".tools/pv071-metadata-native-v3-terminal/root-verified-failure.json",
+      "sha256": "9f287bdb909064ff2c5e3c3deb6e5a9a1c1d838dff453af92ad3cf02e8a59876"
+    },
+    "run": 48078830817
+  },
+  "author_date": "2026-12-08",
+  "before_sources": [
+    {
+      "bytes": 84576,
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7"
+    },
+    {
+      "bytes": 26972,
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "sha256": "b9e2fc91ee5117fe773ec4ec57e84466e6634b1d7fcf7776383b66cb4ad008be"
+    }
+  ],
+  "delta": {
+    "all_original_statements_preserved": true,
+    "end_byte": 79181,
+    "end_marker": "\n    def test_owned_status_full_streams_and_flagged_result_are_distinct(self):",
+    "import_ownership_38_controls_unchanged": true,
+    "inserted_bytes": 5574,
+    "inserted_sha256": "9daeaa0cf2c3452b7e3f848c2ba3eff814d7c9f24fe374613f120104857a8f06",
+    "metadata_method_count": 10,
+    "method_ids": [
+      "test_profile_is_created_push_with_one_workflow_delta",
+      "test_legacy_qualification_contract_is_not_impersonated",
+      "test_each_phase_requires_fresh_default_shared_admission",
+      "test_budget_accounts_every_slot_and_one_byte_short",
+      "test_runtime_and_recheck_enforce_exact_pins",
+      "test_roster_lineage_and_duplicate_occurrence_capture",
+      "test_owned_status_full_streams_and_flagged_result_are_distinct",
+      "test_bounds_and_atomic_failure_preserve_partial_evidence",
+      "test_supervisor_observes_completion_by_deadline_and_reaps",
+      "test_artifact_manifest_separates_provider_retention_and_durability"
+    ],
+    "nine_other_method_bodies_byte_identical": true,
+    "original_ast_statements": 12,
+    "profile_only_field": "fixture_recipe",
+    "start_byte": 73607,
+    "start_marker": "\n        # Actual properties() path with SYNTHETIC native binding substitutes.",
+    "test_frozen_before_profile": true,
+    "test_method": "test_roster_lineage_and_duplicate_occurrence_capture"
+  },
+  "exact_inverse": {
+    "profile": "restore preserved fixture_recipe and canonical compact sorted JSON with final LF",
+    "profile_sha256": "b9e2fc91ee5117fe773ec4ec57e84466e6634b1d7fcf7776383b66cb4ad008be",
+    "test": "delete the single recorded insertion; restored entire previous bytes",
+    "test_sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7",
+    "verified_by_source_hash_only": true
+  },
+  "execution": {
+    "delegation": false,
+    "git": false,
+    "installs": false,
+    "jobs": false,
+    "local_admission": "DENIED",
+    "native_imports": false,
+    "network": false,
+    "process": null,
+    "reservation": null,
+    "run_handle": null,
+    "source_AST_JSON_hash_only": true,
+    "subject_imports": false,
+    "tests": false
+  },
+  "expected_hosted_red": {
+    "ERROR": 0,
+    "FAIL": 1,
+    "PASS": 175,
+    "SKIP": 19,
+    "actual_tests_executed_by_author": false,
+    "backend": "root-owned guarded GitHub-hosted ordinary run after review/auth literal rebinds",
+    "method_count": 195,
+    "observed": false,
+    "reason": "unchanged properties calls mocked unsupported Get; catches exact observed TypeError; outside-subTest errors==[] fails once"
+  },
+  "frozen_outputs": [
+    {
+      "bytes": 90150,
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "sha256": "800608e56958c4e1c28a7936c5a0e1312fa2adc8971ddb012d6c837e702da68f"
+    },
+    {
+      "bytes": 26972,
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "sha256": "3d48153b678d66d34c1a19e15c01501ec45fd759308aabfcb84dbb9744341f97"
+    }
+  ],
+  "limits": {
+    "cap_change": false,
+    "geometry_change": false,
+    "policy_change": false,
+    "schema_change": false,
+    "source_failure_or_readiness_waiver": false
+  },
+  "next": "Root independently reviews frozen regression/profile, rebinds literals and publishes guarded test-only candidate for actual semantic RED; no production change by this worker.",
+  "ownership": [
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+    "configs/mechanical-r2/pv071-metadata-profile.json",
+    ".tools/pv071-native-bounds-regression.md",
+    ".tools/pv071-native-bounds-regression.json",
+    ".tools/pv071-native-bounds-regression-before/"
+  ],
+  "production_properties": {
+    "line": 916,
+    "path": "experiments/pv071_metadata_071.py",
+    "source_function_sha256": "5bb2d841c7b354a1c25bc13e05b293af5c9327e737326f2d5e322a4d1192cfe2",
+    "still_calls_Get": true
+  },
+  "protected_sources": [
+    {
+      "bytes": 94676,
+      "path": "experiments/pv071_metadata_071.py",
+      "sha256": "f17b7a84712bfea6796136758006a074995cfc482be6a4caa21cf48b7da5fa24"
+    },
+    {
+      "bytes": 240916,
+      "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+      "sha256": "99812fc7eaa1f5db3f4911699a8aae0e86531eb8d6c65c2c6bc986a008fbb067"
+    },
+    {
+      "bytes": 86718,
+      "path": "tools/pv071_metadata_ci.py",
+      "sha256": "d8010691b2983b3044b2dbf05d5ce9bd4fe15df13ad34581788b5bfdadf8761c"
+    },
+    {
+      "bytes": 41032,
+      "path": "tools/pv071_native_ci.py",
+      "sha256": "7e6739dc9931d1bb30e58bb7cf9be585177c0ff2fb85abd6596a072ca8ae72cb"
+    },
+    {
+      "bytes": 21958,
+      "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+      "sha256": "c670ce35189587e6dbd8d7ed5f3965de871b5f7473fe9dc4b126011c00b87760"
+    },
+    {
+      "bytes": 25977,
+      "path": "tests/test_mechanical_r2_pv_fork_native_071.py",
+      "sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94"
+    },
+    {
+      "bytes": 47785,
+      "path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+      "sha256": "5c177ba824f83c2412260f62fc200303b4f7801a55c36a1a1f81bf51047e3790"
+    },
+    {
+      "bytes": 65330,
+      "path": "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+      "sha256": "0da5bcebd1ab790273b3e9a387f4fa0d84491ea7d2b351ab76cb38249c585dc0"
+    },
+    {
+      "bytes": 3305,
+      "path": "configs/mechanical-r2/pv071-metadata-workflow.yml",
+      "sha256": "62703468305805dd8b1c050186aa06ad9d5bb15932e7e3b26515c8f4f0482923"
+    }
+  ],
+  "qualified_prefix": {
+    "bytes": 42423,
+    "sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8"
+  },
+  "record_kind": "pv071-native-bounds-regression",
+  "remaining": [
+    "independent source/fixture review",
+    "root auth-only literal rebindings",
+    "actual meaningful hosted ordinary RED",
+    "separately authorized minimal bounds adapter after RED",
+    "new ordinary GREEN and fresh native profile after review; no B3 retry",
+    "actual native/observer/target/retention gates still open"
+  ],
+  "root_auth_handoff": {
+    "literal_only_rebindings": [
+      "tools/pv071_metadata_ci.py PROFILE_SHA",
+      "experiments/pv071_metadata_071.py _PROFILE_SHA"
+    ],
+    "new_profile_sha256": "3d48153b678d66d34c1a19e15c01501ec45fd759308aabfcb84dbb9744341f97",
+    "old_profile_sha256": "b9e2fc91ee5117fe773ec4ec57e84466e6634b1d7fcf7776383b66cb4ad008be",
+    "owned_by_root": true,
+    "production_adapter_not_authorized_before_actual_hosted_semantic_RED": true
+  },
+  "schema_version": 1,
+  "snapshot_index": {
+    "bytes": 2397,
+    "path": ".tools/pv071-native-bounds-regression-before/index.json",
+    "sha256": "7111776dea12fcfff17c63ffbd74bc0f96defe23d311390fe3926e9c98e073d8"
+  },
+  "source_base": {
+    "producer": "a2b1aa1df5c9c71767eec83cf805181a16bad981",
+    "tree": "1eac5de356df1e8b59fb2fade50b6b485818f893"
+  },
+  "status": "FROZEN_TEST_ONLY_UNEXECUTED",
+  "synthetic_controls": {
+    "Get": "Mock raises the exact captured TypeError message; must be unused after future adapter",
+    "actual_subject": "self.reader._Recorder.properties(shape)",
+    "all_credit_false": true,
+    "coordinate_stub_support": [
+      "X/Y/Z",
+      "Coord"
+    ],
+    "corner_throw": [
+      "CornerMin",
+      "CornerMax",
+      "coordinate"
+    ],
+    "corner_throw_record": {
+      "bounds_mm_hex": null,
+      "bounds_void": false,
+      "stage": "native-bounds",
+      "type": "RuntimeError"
+    },
+    "finite_positive": "no errors; exact6 ordered float.hex values minXYZ then maxXYZ; nonvoid; CornerMin/CornerMax used; Get not called",
+    "maximum": [
+      4.75,
+      5.625,
+      6.875
+    ],
+    "minimum": [
+      -3.125,
+      -2.25,
+      -1.5
+    ],
+    "no_production_callback": true,
+    "nonfinite": "minimum Z positive infinity retains exact ieee754_be7ff0000000000000+reason; errors unchanged empty; actual _nonfinite(properties)True",
+    "nonfinite_policy_unchanged": "_float preserves diagnostics, existing real readiness rejects _nonfinite; no new exception/tolerance/zero/waiver",
+    "recorder_setup": "object.__new__ only in test; assign actual profile and synthetic kernel/binding substitutes; no source/runtime/admission/native claim",
+    "subject_replaced_or_patched": false,
+    "unchanged_native_calls": [
+      "one Bnd_Box constructor",
+      "BRepBndLib.Add_s(shape,bounds,False)",
+      "one IsVoid"
+    ],
+    "void": "bounds_voidTrue/bounds_mm_hexNone/errors[]; Get and both corner methods not called"
+  }
+}

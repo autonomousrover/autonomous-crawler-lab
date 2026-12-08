@@ -1,0 +1,139 @@
+{
+  "actual_failure": {
+    "baseline_bytes": 66584,
+    "effective_capture_env_logged": false,
+    "execution_B": "7906dd4d935f1eef8a954635202985eb3534264e",
+    "failure_stage": "Private interpreter dynamic loader before capture Python entry",
+    "job_id": 147426394743,
+    "log": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/venv/bin/python: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory\n",
+    "mapped_libpython": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/Python/3.11.15/x64/lib/libpython3.11.so.1.0",
+    "old_B_observe_only": true,
+    "parser_sha256": "46710a5031bd65c8a33d4d91a90205fb9628e13341643235f2c3b352f2a68951",
+    "phases": {
+      "metadata-capture": {
+        "admission": "ready",
+        "exit_code": 127,
+        "reason": null,
+        "status": "failed"
+      },
+      "metadata-install": {
+        "admission": "ready",
+        "exit_code": 0,
+        "reason": null,
+        "status": "succeeded"
+      }
+    },
+    "reader_started": false,
+    "receipt_path": ".tools/pv071-metadata-native-v1-terminal/root-verified-failure.json",
+    "receipt_sha256": "02c7582b6b9ed4d5be061c041cdb5e1e5039d6826c64e3a87f4ea63c121b353b",
+    "reported_cleanup_complete": true,
+    "resource_stop": false,
+    "run_id": 48051590717,
+    "runtime_base_prefix": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/.tools/pv071-metadata-evidence/toolchain/Python/3.11.15/x64",
+    "runtime_pins": 58,
+    "runtime_python": "3.11.15",
+    "science_objects": 0,
+    "source_A": "01f9affce60c405e8e4a7a758214c654a35744ad"
+  },
+  "assertions_removed": false,
+  "cause": "Validated install-child loader environment was local to that subprocess; parent capture reused host env without prepending private base_prefix/lib.",
+  "controller_diff": {
+    "after_bytes": 86718,
+    "after_sha256": "168e103ce35343ed1b65babf706c20b2c8871da7d7608faaa68337f894c150d4",
+    "before_bytes": 86453,
+    "before_sha256": "746aa40ddbbb47b485f83f0c3b8268a7db73e4c136a8613af99c46869d07f482",
+    "inverse_sha256": "746aa40ddbbb47b485f83f0c3b8268a7db73e4c136a8613af99c46869d07f482",
+    "unified_diff": "--- before-fix/pv071_metadata_ci.py\n+++ tools/pv071_metadata_ci.py\n@@ -27,7 +27,7 @@\n import urllib.request\n \n PROFILE = \"configs/mechanical-r2/pv071-metadata-profile.json\"\n-PROFILE_SHA = \"e699ff5b93700af4c443e37ce250f2c37b1b555bd1470a3017787ecdfd2584fa\"\n+PROFILE_SHA = \"def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648\"\n CONTROLLER = \"tools/pv071_metadata_ci.py\"\n READER = \"experiments/pv071_metadata_071.py\"\n WORKFLOW = \".github/workflows/mechanical-r2.yml\"\n@@ -1342,7 +1342,9 @@\n         phase = _metadata_phase(root, out, child_env, \"metadata-install\", command, invoke=invoke)\n         phase_receipts.append(phase)\n         if phase[\"status\"] != \"succeeded\": return finish(phase[\"status\"], phase[\"reason\"], source_ref)\n-        try: _runtime(root, out, _json(_read(out / \"reports/runtime.json\", 65536)))\n+        try:\n+            runtime_record = _json(_read(out / \"reports/runtime.json\", 65536))\n+            _runtime(root, out, runtime_record)\n         except (ValueError, KeyError, OSError): return finish(\"failed\", \"RUNTIME_INVALID\", source_ref)\n         # Complete install evidence stays in place even when this denies capture.\n         baseline = _MetadataWriter(out, profile=profile)\n@@ -1352,12 +1354,14 @@\n         if not forecast[\"admitted\"]: return finish(\"denied\", \"CONTROL_BASELINE_LIMIT\", source_ref)\n         _store(out, profile, \"reports/capture-admission.json\", {\"schema_version\": 1, \"baseline_bytes\": baseline_bytes,\n                \"baseline_files\": baseline_files, \"forecast\": forecast}, \"capture-control\")\n+        installer = _load_pinned(root, INSTALLER, profile[\"fixed_inputs\"][INSTALLER])\n+        capture_env = installer.loader_environment(Path(runtime_record[\"runtime_identity\"][\"base_prefix\"]), child_env)\n         command = [str(out / \"toolchain/venv/bin/python\"), \"-B\", str(root / CONTROLLER), \"capture\", \"--root\", str(root), \"--out\", str(out)]\n-        phase = _metadata_phase(root, out, child_env, \"metadata-capture\", command, invoke=invoke)\n+        phase = _metadata_phase(root, out, capture_env, \"metadata-capture\", command, invoke=invoke)\n         phase_receipts.append(phase)\n         if phase[\"status\"] != \"succeeded\": return finish(phase[\"status\"], phase[\"reason\"], source_ref)\n         if not synthetic_transport:\n-            _require_production_terminals(root, out, child_env, profile, phase_receipts)\n+            _require_production_terminals(root, out, capture_env, profile, phase_receipts)\n         _validate_capture_result(root, out, profile, source_ref, synthetic_transport=synthetic_transport)\n         production_verified = not synthetic_transport\n         return finish(\"diagnostics-recorded\", None, source_ref)\n"
+  },
+  "controller_profile_rebind_count": 1,
+  "execution": {
+    "delegation": false,
+    "install": false,
+    "jobs": false,
+    "local_admission": "DENIED",
+    "native_import": false,
+    "network": false,
+    "new_run_id": null,
+    "publication": false,
+    "subject_import": false,
+    "tests": false
+  },
+  "fake_lib_contents": "Only an empty expected private lib directory; no binary/interpreter/install/native execution",
+  "global_loader_env_changed": false,
+  "legacy_helper_template_changed": false,
+  "limits_or_gates_changed": false,
+  "markdown": {
+    "bytes": 3618,
+    "path": ".tools/pv071-metadata-loader-env-fix.md",
+    "sha256": "df9a0500980175c514e435af9c4175e8ad03e538d5d2d44e119df62d0139756d"
+  },
+  "next": "Independent fix/regression/auth-pin review; root guarded ordinary CI then separately reviewed NEWA/NEWB only after actualGREEN.",
+  "ownership": [
+    "tools/pv071_metadata_ci.py",
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+    "configs/mechanical-r2/pv071-metadata-profile.json",
+    ".tools/pv071-metadata-loader-env-fix.md",
+    ".tools/pv071-metadata-loader-env-fix.json"
+  ],
+  "preserved_before": ".tools/pv071-metadata-loader-env-before-fix",
+  "profile_changed_keys": [
+    "fixture_recipe"
+  ],
+  "profile_inverse_sha256": "e699ff5b93700af4c443e37ce250f2c37b1b555bd1470a3017787ecdfd2584fa",
+  "reader_rebind_receipt": {
+    "bytes": 2777,
+    "path": ".tools/pv071-metadata-loader-reader-rebind.json",
+    "sha256": "dbf85c01d1463231f445438f43be7c63fd2aaafd40ed49519c5e3b07f62f49a4"
+  },
+  "regression_before_functional": {
+    "actual_native_red_is_bootstrap_repro": true,
+    "auth_only_controller_sha256": "c4343e24885c7f94283e9e9d09a68aca04e39fd01b9ea35662fa9780ff3cca81",
+    "auth_only_controller_snapshot": ".tools/pv071-metadata-loader-env-before-fix/controller-profile-only-before-functional.py",
+    "auth_only_inverse_original": "746aa40ddbbb47b485f83f0c3b8268a7db73e4c136a8613af99c46869d07f482",
+    "new_regression_executed": false,
+    "new_unit_red_claimed": false,
+    "profile_snapshot": ".tools/pv071-metadata-loader-env-before-fix/regression-profile-before-functional.json",
+    "test_snapshot": ".tools/pv071-metadata-loader-env-before-fix/regression-test-before-functional.py"
+  },
+  "schema_version": 1,
+  "source_files": {
+    "configs/mechanical-r2/pv071-metadata-profile.json": {
+      "bytes": 26972,
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "sha256": "def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648"
+    },
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py": {
+      "bytes": 56803,
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "sha256": "c492121b2e5c440d00aa7d0fd001487a87062774d794a55887cb3c34302dfa13"
+    },
+    "tools/pv071_metadata_ci.py": {
+      "bytes": 86718,
+      "path": "tools/pv071_metadata_ci.py",
+      "sha256": "168e103ce35343ed1b65babf706c20b2c8871da7d7608faaa68337f894c150d4"
+    }
+  },
+  "status": "SOURCE_ONLY_LOADER_FIX_REVIEW_REQUIRED",
+  "system_runtime_fallback": false,
+  "test_count": 10,
+  "test_diff": {
+    "after_bytes": 56803,
+    "after_sha256": "c492121b2e5c440d00aa7d0fd001487a87062774d794a55887cb3c34302dfa13",
+    "before_bytes": 55515,
+    "before_sha256": "38ea27b7889b9c3f227d4a70785b72198ab8d0aedd4d6d40f3240df2e1dce5b3",
+    "inverse_sha256": "38ea27b7889b9c3f227d4a70785b72198ab8d0aedd4d6d40f3240df2e1dce5b3",
+    "unified_diff": "--- before-fix/test_mechanical_r2_pv_fork_metadata_ci_071.py\n+++ tests/test_mechanical_r2_pv_fork_metadata_ci_071.py\n@@ -194,7 +194,9 @@\n     def orchestration_fixture(self, *, wrong_runtime=False, over_baseline=False):\n         \"\"\"A synthetic child-process transport; no real interpreter/native execution.\"\"\"\n         guarded, calls = self.phase_fixture()\n+        install_env = None\n         def invoke(argv, *, cwd, env):\n+            nonlocal install_env\n             argv = list(map(str, argv))\n             if argv[3] == \"run\":\n                 job_id = argv[argv.index(\"--job-id\") + 1]\n@@ -202,7 +204,11 @@\n                 source_path = reports / \"source.json\"\n                 self.assertTrue(source_path.is_file(), \"public source gate must persist its receipt before installation\")\n                 if job_id.endswith(\"-metadata-install\"):\n+                    install_env = dict(env)\n                     record = self.runtime_record()\n+                    # Only an empty lib directory for the real pure loader helper;\n+                    # no fake interpreter/binary, installation or native import.\n+                    (Path(record[\"runtime_identity\"][\"base_prefix\"]) / \"lib\").mkdir(parents=True, exist_ok=True)\n                     if wrong_runtime:\n                         record[\"pins\"][\"build123d\"] = \"0.12.0\"\n                     (reports / \"runtime.json\").write_bytes(canonical(record))\n@@ -212,6 +218,14 @@\n                     self.assertTrue(job_id.endswith(\"-metadata-capture\"))\n                     self.assertFalse(wrong_runtime or over_baseline, \"invalid install state must prevent capture\")\n                     self.assertTrue((reports / \"runtime.json\").is_file())\n+                    runtime = json.loads((reports / \"runtime.json\").read_bytes())\n+                    installer = load_subject(\"tools/dispatch-mechanical-r2/install_native_python.py\", \"pv071_metadata_loader_regression_installer\")\n+                    expected_env = installer.loader_environment(Path(runtime[\"runtime_identity\"][\"base_prefix\"]), install_env)\n+                    self.assertEqual(env, expected_env, \"private capture must receive the validated pinned loader environment\")\n+                    self.assertEqual(env[\"XDG_STATE_HOME\"], install_env[\"XDG_STATE_HOME\"])\n+                    self.assertTrue(all(env[name] == \"1\" for name in self.profile[\"runtime\"][\"threads\"]))\n+                    self.assertEqual(env[\"PV071_REQUIRE_NATIVE\"], \"1\")\n+                    self.assertNotIn(\"RUNNER_TOOL_CACHE\", env)\n                     packet = self.packet(source_receipt=source_path.read_bytes())\n                     self.assertEqual(packet[\"objects\"][packet[\"source_ref\"][\"path\"]][\"raw\"], source_path.read_bytes())\n                     validated = self.reader._validate_metadata_packet(packet, self.profile)\n@@ -482,7 +496,8 @@\n         for offset, mode in enumerate((\"accepted\", \"wrong-runtime\", \"over-baseline\"), start=100):\n             with self.subTest(public_path=mode):\n                 self.out = self.work / (\"public-\" + mode)\n-                env = {**self.env, \"GITHUB_RUN_ID\": str(RUN_ID + offset)}\n+                env = {**self.env, \"GITHUB_RUN_ID\": str(RUN_ID + offset),\n+                       \"LD_LIBRARY_PATH\": str(self.work / \"existing-host-library-search\")}\n                 context, producer_files = self.source_context(run_id=RUN_ID + offset, job_id=JOB_ID + offset)\n                 invoke, public_calls = self.orchestration_fixture(wrong_runtime=mode == \"wrong-runtime\",\n                                                                 over_baseline=mode == \"over-baseline\")\n"
+  },
+  "test_methods": [
+    "test_profile_is_created_push_with_one_workflow_delta",
+    "test_legacy_qualification_contract_is_not_impersonated",
+    "test_each_phase_requires_fresh_default_shared_admission",
+    "test_budget_accounts_every_slot_and_one_byte_short",
+    "test_runtime_and_recheck_enforce_exact_pins",
+    "test_roster_lineage_and_duplicate_occurrence_capture",
+    "test_owned_status_full_streams_and_flagged_result_are_distinct",
+    "test_bounds_and_atomic_failure_preserve_partial_evidence",
+    "test_supervisor_observes_completion_by_deadline_and_reaps",
+    "test_artifact_manifest_separates_provider_retention_and_durability"
+  ]
+}

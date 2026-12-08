@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "state": "REVIEWED_TEST_ONLY_BOUNDS_REGRESSION; hosted semantic RED unobserved",
+  "prepared_at": "2026-12-08T14:28:09.894795+00:00",
+  "base_source": "a2b1aa1df5c9c71767eec83cf805181a16bad981",
+  "local_base": "f89ba5bc880b716fd07160e3bd007e966098d372",
+  "base_tree": "1eac5de356df1e8b59fb2fade50b6b485818f893",
+  "changed_files": {
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py": {
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "bytes": 90150,
+      "sha256": "800608e56958c4e1c28a7936c5a0e1312fa2adc8971ddb012d6c837e702da68f"
+    },
+    "configs/mechanical-r2/pv071-metadata-profile.json": {
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "bytes": 26972,
+      "sha256": "3d48153b678d66d34c1a19e15c01501ec45fd759308aabfcb84dbb9744341f97"
+    },
+    "tools/pv071_metadata_ci.py": {
+      "path": "tools/pv071_metadata_ci.py",
+      "bytes": 86718,
+      "sha256": "2a892f1d46dbd22f7d14a9fc7508291cdeab5bbf4dd15e130f715a7dc30ceaae"
+    },
+    "experiments/pv071_metadata_071.py": {
+      "path": "experiments/pv071_metadata_071.py",
+      "bytes": 94676,
+      "sha256": "7fa068a04ea502a1ded44a50eabd27698861a0aa0c50201cc6bbccdc45306a4c"
+    }
+  },
+  "source_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/source-review.json",
+  "regression": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/regression.json",
+  "diagnosis": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/diagnosis.json",
+  "authentication_only": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/auth-rebind.json",
+  "unchanged": "Actual properties still calls Get; helper/qualifiedprefix/legacy/native10/observer17/scope/geometry/numerics/limits/policies/installer/lock/template unchanged.",
+  "previous_ordinary": {
+    "run": 48074397302,
+    "job": 147505415683,
+    "source": "a2b1aa1df5c9c71767eec83cf805181a16bad981",
+    "tree": "1eac5de356df1e8b59fb2fade50b6b485818f893",
+    "tested_merge": "627f726d0dc8c4603d815f91d60eb90d88524726",
+    "total": 195,
+    "pass": 176,
+    "explicit_skip": 19,
+    "fail": 0,
+    "error": 0,
+    "pages": 109,
+    "site_files": 4807,
+    "receipt": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/previous-ordinary.json",
+    "independent_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/previous-ordinary-review.json",
+    "original": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/bounds-readout/previous-ordinary-provider.zip"
+  },
+  "actual_native_failure": {
+    "run": 48078830817,
+    "job": 147520997279,
+    "A": "a2b1aa1df5c9c71767eec83cf805181a16bad981",
+    "B": "56da16cdbd1668a688d81b83ab55cd2c266f1395",
+    "capture_exit": 1,
+    "child_exit": 2,
+    "retained_metadata": 34,
+    "partial_shape_records": 32,
+    "unavailable_results": 2,
+    "completed_operations": 0,
+    "owning_boolean_constructed": false,
+    "perform_called": false,
+    "B0": 66819,
+    "cleanup": "BothactualobservationsPASS/scratchandgroupsabsent",
+    "no_resource_stop": true,
+    "permanent_observe_only_never_retry": true,
+    "evidence_directory": "research/evidence/mechanical-pv-fork-mount-071/metadata-first-native/56da16cdbd1668a688d81b83ab55cd2c266f1395/run-48078830817-attempt-1/",
+    "root_receipt": "research/evidence/mechanical-pv-fork-mount-071/metadata-first-native/56da16cdbd1668a688d81b83ab55cd2c266f1395/run-48078830817-attempt-1/root-verified-failure.json",
+    "error": "Bnd_Box.Get return conversion to Bnd_Box::Limits TypeError on32partialvalidsource/input observations; strict preflight correctly withheld owner and Perform",
+    "unavailable_streams": "Two logical references share one17Bstate0placeholder; not owning BOP dumps",
+    "alias_inventory_limit": "Old import rejection didnotrecur; no standalone rawalias/RECORD inventory attestation"
+  },
+  "expected_ordinary": {
+    "methods": 195,
+    "pass": 175,
+    "explicit_skip": 19,
+    "fail": 1,
+    "error": 0,
+    "parent": "test_roster_lineage_and_duplicate_occurrence_capture",
+    "observed": false,
+    "reason": "Actual unchanged properties catches synthetic exact Get conversion TypeError; outside-subTest errors==[] assertion must fail"
+  },
+  "implementation": false,
+  "new_native_run": false,
+  "engineering_credit": false,
+  "next": "Verify expected semantic RED on one guarded hosted ordinary run; preserve outcome. Only then minimal chosen same-box corner-coordinate adapter, full ordinaryGREEN and separate fresh immutable native launchreview."
+}

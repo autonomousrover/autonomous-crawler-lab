@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "source-only-preregistration-feasibility-HOLD",
+  "saved_at": "2026-12-08T07:33:46.386044+00:00",
+  "observed_native_geometry": false,
+  "original_baseline": {
+    "run": 48007239647,
+    "job": 147276301510,
+    "receipt_sha256": "c74860e09a7a1ca3aedb3b8d7dec1ceebb315c28019109347bb3e259820e2609"
+  },
+  "members": {
+    "test.py": {
+      "source_path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+      "bytes": 42644,
+      "sha256": "77a9ee41808cc2d18b026148ad764c4335bc2f568bb68e414fabe475cad3c7c3"
+    },
+    "scope.json": {
+      "source_path": "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+      "bytes": 65330,
+      "sha256": "5ef15f3392849eaf6e4e066ca0af33a0fba5e7412426d61139204923fac1d3b8"
+    },
+    "wire-schema-v3.md": {
+      "source_path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/wire-schema.md",
+      "bytes": 21097,
+      "sha256": "80ecb2e9ce2bcd200f86f966e3f3c317469558b3fa7fcfc70ff0507fe33618ec"
+    },
+    "wire-schema-v3.json": {
+      "source_path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/wire-schema.json",
+      "bytes": 58919,
+      "sha256": "af4f63594b445b4f26b465eb1c8929275e232ee776104f8e7d7aba0c9303f7c5"
+    },
+    "forecast-v1.py": {
+      "source_path": ".tools/pv071-observer-forecast-fragment-v1-hold.py",
+      "bytes": 46233,
+      "sha256": "add90dc17b30cacfb566c3652a39c919d57364c9c679cd64b81cf4ac35e9e979"
+    },
+    "forecast-v1-review.md": {
+      "source_path": ".tools/pv071-observer-forecast-review.md",
+      "bytes": 1999,
+      "sha256": "f1a16e871269e50360c5493175c6b043744919dab61df883c8c0b726f1628fb5"
+    },
+    "forecast-v1-review.json": {
+      "source_path": ".tools/pv071-observer-forecast-review.json",
+      "bytes": 899,
+      "sha256": "e996a1255b09d71f1007072e908a6473c7a0f81381c5f861efbac1b5a79b9fbf"
+    },
+    "summary-template-interpretation.md": {
+      "source_path": ".tools/pv071-observer-summary-template-interpretation.md",
+      "bytes": 2746,
+      "sha256": "7dfec6bdf445e245d2bd83095a74f43cac12e850f250cafcc4dcd6bcfc89684a"
+    },
+    "summary-template-interpretation.json": {
+      "source_path": ".tools/pv071-observer-summary-template-interpretation.json",
+      "bytes": 683,
+      "sha256": "4d9d24c2b5f33f90ee462faa28f3ac3e82b9565a9e4bf42335878dfa11f2ec56"
+    },
+    "full-row-template-v1.json": {
+      "source_path": ".tools/pv071-observer-full-row-template-v1.json",
+      "bytes": 43225,
+      "sha256": "fd6511ce059c99926483317af403fa0593cfbd406525d792f118b8f7856ffdf1"
+    },
+    "template-interpretation.md": {
+      "source_path": ".tools/pv071-observer-template-interpretation.md",
+      "bytes": 2443,
+      "sha256": "5995059d5789d93110932d233697f70d34401cadefb5e19b8172246007a9d92b"
+    },
+    "template-interpretation.json": {
+      "source_path": ".tools/pv071-observer-template-interpretation.json",
+      "bytes": 570,
+      "sha256": "81f1d3bab0446e2bc02c886106dd43d79812fd349a8dfc713086f98cb58ceb18"
+    }
+  },
+  "reasons": [
+    "Complete full-row sizing template exceeds unchanged40KiB state partition",
+    "Old positive rotation fixture summarycap13254belowmandatoryreferences14430",
+    "Original forecast candidate used default instead of selected caps; sourceHOLD assignedcorrection"
+  ],
+  "preserve": "Old tests/scope/contract remain recoverable; no failed native experiment invented.",
+  "archive": {
+    "path": ".tools/pv071-observer-feasibility-v3-hold.zip",
+    "bytes": 61976,
+    "sha256": "44c9d995b69725e08536445a806ff703e49a9d73d93795214972cd8e3d51f8c0"
+  }
+}

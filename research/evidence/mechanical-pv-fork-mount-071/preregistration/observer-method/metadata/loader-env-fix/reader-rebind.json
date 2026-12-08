@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "AUTH_PIN_ONLY_SOURCE_REBOUND_UNEXECUTED",
+  "scope": "Single reader _PROFILE_SHA literal; no reader body, geometry, schema, API, native helper or CLI change",
+  "old_reader": {
+    "path": "experiments/pv071_metadata_071.py",
+    "bytes": 94676,
+    "sha256": "6feb9798bbe46ed6e809f994dc1a15f10291ca27f73a57bd2612ae9c092b0c16"
+  },
+  "preserved_reader": {
+    "path": ".tools/pv071-metadata-loader-reader-before.py",
+    "bytes": 94676,
+    "sha256": "6feb9798bbe46ed6e809f994dc1a15f10291ca27f73a57bd2612ae9c092b0c16",
+    "create_only": true,
+    "exact_readback_verified": true
+  },
+  "old_profile_sha256": "e699ff5b93700af4c443e37ce250f2c37b1b555bd1470a3017787ecdfd2584fa",
+  "new_profile": {
+    "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+    "bytes": 26972,
+    "sha256": "def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648"
+  },
+  "new_fixture": {
+    "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+    "bytes": 56803,
+    "sha256": "c492121b2e5c440d00aa7d0fd001487a87062774d794a55887cb3c34302dfa13"
+  },
+  "new_reader": {
+    "path": "experiments/pv071_metadata_071.py",
+    "bytes": 94676,
+    "sha256": "85da0d99d9c4425c9bf55c593102d1e80d4c635669f89b83e7f66e6405ebb0b7"
+  },
+  "verification": {
+    "AST": "PASS",
+    "exactly_one_old_literal_in_preserved_source": true,
+    "exactly_one_new_literal_in_updated_source": true,
+    "updated_source_equals_one_literal_replacement": true,
+    "reversing_that_one_literal_restores_exact_preserved_bytes": true,
+    "reversed_bytes": 94676,
+    "reversed_sha256": "6feb9798bbe46ed6e809f994dc1a15f10291ca27f73a57bd2612ae9c092b0c16",
+    "actual_new_profile_and_fixture_size_hash_checked": true,
+    "tests_executed": false,
+    "subject_imports_executed": false,
+    "native_imports_executed": false,
+    "network_executed": false,
+    "jobs_launched": false,
+    "delegation": false
+  },
+  "context": {
+    "reason": "Controller owner froze the narrow loader-environment regression fixture and new fixture_recipe authentication pin before its functional handoff fix; reader only accepts the newly pinned source profile.",
+    "prior_run_id": "48051590717",
+    "prior_run_state": "Root-reviewed capture bootstrap exit127 before reader/CAD; original execution remains observe-only and is not retried by this action",
+    "native_qualification_added": false,
+    "remaining_gates": ["independent source review", "ordinary regression execution", "separately authenticated and admitted native metadata execution"]
+  },
+  "credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  }
+}

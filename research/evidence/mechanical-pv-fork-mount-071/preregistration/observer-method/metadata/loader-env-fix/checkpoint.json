@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "state": "Narrow loader environment fix reviewed; guarded ordinary verification pending",
+  "prepared_at": "2026-12-08T11:59:43.705605+00:00",
+  "base_source": "01f9affce60c405e8e4a7a758214c654a35744ad",
+  "base_tree": "e21034a2fbb95c737d1146f2d9cee9f65f35aa67",
+  "current_files": {
+    "tools/pv071_metadata_ci.py": {
+      "path": "tools/pv071_metadata_ci.py",
+      "bytes": 86718,
+      "sha256": "168e103ce35343ed1b65babf706c20b2c8871da7d7608faaa68337f894c150d4"
+    },
+    "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py": {
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "bytes": 56803,
+      "sha256": "c492121b2e5c440d00aa7d0fd001487a87062774d794a55887cb3c34302dfa13"
+    },
+    "configs/mechanical-r2/pv071-metadata-profile.json": {
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "bytes": 26972,
+      "sha256": "def99ee84fffad3226d103c2351719465c52d82cf0bb55fef07b9ab6ea235648"
+    },
+    "experiments/pv071_metadata_071.py": {
+      "path": "experiments/pv071_metadata_071.py",
+      "bytes": 94676,
+      "sha256": "85da0d99d9c4425c9bf55c593102d1e80d4c635669f89b83e7f66e6405ebb0b7"
+    }
+  },
+  "source_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/loader-env-fix/source-review.json",
+  "previous_ordinary": {
+    "run": 48046933583,
+    "job": 147410395984,
+    "source": "01f9affce60c405e8e4a7a758214c654a35744ad",
+    "tested_merge": "cb7f716511b600f5c84e6c568884caf9bdf63c55",
+    "tree": "e21034a2fbb95c737d1146f2d9cee9f65f35aa67",
+    "combined": 195,
+    "pass": 176,
+    "explicit_skip": 19,
+    "fail": 0,
+    "error": 0,
+    "metadata_pure_pass": 10,
+    "wrapper_pass": 7,
+    "stage_pages": 109,
+    "site_files": 4742,
+    "receipt": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/loader-env-fix/previous-ordinary.json",
+    "source_audit_version": "0.6.0",
+    "installed_dispatch_skill_version": "0.8.0"
+  },
+  "actual_first_native": {
+    "run": 48051590717,
+    "job": 147426394743,
+    "source_A": "01f9affce60c405e8e4a7a758214c654a35744ad",
+    "execution_B": "7906dd4d935f1eef8a954635202985eb3534264e",
+    "status": "failed before CAD",
+    "install_exit": 0,
+    "capture_exit": 127,
+    "reason": "Private capture interpreter could not locate libpython3.11.so.1.0; parent omitted the already pinned loader environment.",
+    "private_python": "3.11.15",
+    "exact_pins": 58,
+    "B0": 66584,
+    "both_admissions": "ready",
+    "resource_stop": false,
+    "cleanup": "Both actual scratch/group observations reported absent; PASS",
+    "reader_started": false,
+    "science_objects": 0,
+    "receipt": "research/evidence/mechanical-pv-fork-mount-071/metadata-first-native/7906dd4d935f1eef8a954635202985eb3534264e/run-48051590717-attempt-1/root-verified-failure.json",
+    "original_full_zip": {
+      "path": "research/evidence/mechanical-pv-fork-mount-071/metadata-first-native/7906dd4d935f1eef8a954635202985eb3534264e/run-48051590717-attempt-1/provider-full.zip",
+      "bytes": 24073,
+      "sha256": "ccb557d1759bfa83e04085c3dfa2b0ed3475bad53d95ad637d76866c49778fe0"
+    },
+    "original_terminal_zip": {
+      "path": "research/evidence/mechanical-pv-fork-mount-071/metadata-first-native/7906dd4d935f1eef8a954635202985eb3534264e/run-48051590717-attempt-1/provider-terminal.zip",
+      "bytes": 2751,
+      "sha256": "c4027efe20369681a6b2dc4dadce65617e147fa9d66d82ca3f15e7544783d900"
+    },
+    "old_B_permanently_observe_only": true
+  },
+  "fix": "Reuse the pinned installer loader_environment for the validated runtime base_prefix and private capture/terminal probes; preserve inherited env. Reader only rebinds expected profile SHA.",
+  "test_order": "Real prior native bootstrap failure is the executed RED. Regression source was authored before functional fix, remains unexecuted until hosted ordinary CI. Same ten test method IDs and all prior assertions; adds forwarded-path checks using only an empty fake lib directory.",
+  "expected_ordinary": {
+    "total": 195,
+    "pass": 176,
+    "explicit_skip": 19,
+    "fail": 0,
+    "error": 0,
+    "observed": false
+  },
+  "native_metadata_complete": false,
+  "native_observer_qualified": false,
+  "target_qualified": false,
+  "engineering_credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  },
+  "unchanged": "Helper geometry, constructor prefix, legacy/native tests and policies, inert template, numerical/fit gates, fixed roster/caps, PCB geometry, battery, demonstrations/archives and canonical/Docs selections.",
+  "next": "Publish this exact source packet to draft PR40; observe its single actual guarded ordinary run. Only full ordinary PASS and a separate fresh immutable launch review can authorize a new A/B native attempt. Never rerun failed B7906."
+}

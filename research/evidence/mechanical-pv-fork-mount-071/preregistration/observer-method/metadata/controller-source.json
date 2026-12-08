@@ -1,0 +1,523 @@
+{
+  "authoring_execution": {
+    "ast_parse": true,
+    "install": false,
+    "job": false,
+    "local_admission": "DENIED",
+    "native_import": false,
+    "network": false,
+    "publication": false,
+    "reservation": null,
+    "run_handle": null,
+    "scratch": null,
+    "source_hash": true,
+    "subject_import": false,
+    "tests": false
+  },
+  "classes": [
+    {
+      "line": 271,
+      "methods": [
+        {
+          "line": 273,
+          "name": "__init__"
+        },
+        {
+          "line": 292,
+          "name": "_acquire"
+        },
+        {
+          "line": 302,
+          "name": "_release"
+        },
+        {
+          "line": 307,
+          "name": "_files"
+        },
+        {
+          "line": 326,
+          "name": "audit"
+        },
+        {
+          "line": 335,
+          "name": "reserve_installation"
+        },
+        {
+          "line": 342,
+          "name": "_ready"
+        },
+        {
+          "line": 350,
+          "name": "_special"
+        },
+        {
+          "line": 359,
+          "name": "_category_paths"
+        },
+        {
+          "line": 374,
+          "name": "_capture_group"
+        },
+        {
+          "line": 384,
+          "name": "_capacity"
+        },
+        {
+          "line": 435,
+          "name": "_target"
+        },
+        {
+          "line": 440,
+          "name": "prepare"
+        },
+        {
+          "line": 475,
+          "name": "commit"
+        },
+        {
+          "line": 501,
+          "name": "reserve_external"
+        },
+        {
+          "line": 520,
+          "name": "commit_external"
+        },
+        {
+          "line": 536,
+          "name": "_terminal"
+        },
+        {
+          "line": 551,
+          "name": "write_terminal"
+        }
+      ],
+      "name": "_MetadataWriter"
+    },
+    {
+      "line": 591,
+      "methods": [
+        {
+          "line": 592,
+          "name": "redirect_request"
+        }
+      ],
+      "name": "_NoRedirect"
+    },
+    {
+      "line": 596,
+      "methods": [
+        {
+          "line": 597,
+          "name": "__init__"
+        }
+      ],
+      "name": "_ProviderReadError"
+    },
+    {
+      "line": 761,
+      "methods": [
+        {
+          "line": 762,
+          "name": "__init__"
+        }
+      ],
+      "name": "_SpoolRetentionFailure"
+    },
+    {
+      "line": 1140,
+      "methods": [],
+      "name": "_ProductionHold"
+    }
+  ],
+  "cleanup": "Independent read-only process-group/scratch observations in reserved manifest; unknown/present/unsafe/error=>cleanup_gate HOLD, not inferred exit.",
+  "coordination": {
+    "child_helper": "_authenticate_child(root,out,env,phase)->(profile,source,runtime_record)",
+    "child_terminal_preserved": true,
+    "parent_full_packet_revalidation": true,
+    "reader_cli": "capture --root ROOT --out OUT --source-receipt OUT/reports/source.json",
+    "reader_controls_extra_paths": false,
+    "reader_path": "experiments/pv071_metadata_071.py",
+    "same_owner_stream_provenance_retained": true,
+    "writer_current_previous_candidate_owned": true,
+    "writer_prepare_input": "already-gzip stored bytes for scientific categories; plain controls"
+  },
+  "credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  },
+  "current_fixture_unexecuted": {
+    "profile_bytes": 26972,
+    "profile_sha256": "e699ff5b93700af4c443e37ce250f2c37b1b555bd1470a3017787ecdfd2584fa",
+    "revision_report": ".tools/pv071-metadata-stream-fixture-revision.json",
+    "test_bytes": 55515,
+    "test_sha256": "38ea27b7889b9c3f227d4a70785b72198ab8d0aedd4d6d40f3240df2e1dce5b3"
+  },
+  "functions": [
+    {
+      "end_line": 52,
+      "line": 51,
+      "name": "_sha"
+    },
+    {
+      "end_line": 56,
+      "line": 55,
+      "name": "_canonical"
+    },
+    {
+      "end_line": 65,
+      "line": 59,
+      "name": "_pairs"
+    },
+    {
+      "end_line": 85,
+      "line": 68,
+      "name": "_json"
+    },
+    {
+      "end_line": 90,
+      "line": 88,
+      "name": "_closed"
+    },
+    {
+      "end_line": 94,
+      "line": 93,
+      "name": "_positive"
+    },
+    {
+      "end_line": 99,
+      "line": 97,
+      "name": "_credit"
+    },
+    {
+      "end_line": 106,
+      "line": 102,
+      "name": "_validate_profile"
+    },
+    {
+      "end_line": 120,
+      "line": 109,
+      "name": "_read"
+    },
+    {
+      "end_line": 126,
+      "line": 123,
+      "name": "_relative"
+    },
+    {
+      "end_line": 137,
+      "line": 129,
+      "name": "_file"
+    },
+    {
+      "end_line": 142,
+      "line": 140,
+      "name": "_ref"
+    },
+    {
+      "end_line": 152,
+      "line": 145,
+      "name": "_verify_ref"
+    },
+    {
+      "end_line": 159,
+      "line": 155,
+      "name": "_profile"
+    },
+    {
+      "end_line": 171,
+      "line": 162,
+      "name": "_load_pinned"
+    },
+    {
+      "end_line": 176,
+      "line": 174,
+      "name": "_legacy"
+    },
+    {
+      "end_line": 180,
+      "line": 179,
+      "name": "_runtime"
+    },
+    {
+      "end_line": 191,
+      "line": 183,
+      "name": "forecast_metadata_budget"
+    },
+    {
+      "end_line": 268,
+      "line": 194,
+      "name": "validate_metadata_context"
+    },
+    {
+      "end_line": 562,
+      "line": 557,
+      "name": "_put"
+    },
+    {
+      "end_line": 566,
+      "line": 565,
+      "name": "_store"
+    },
+    {
+      "end_line": 570,
+      "line": 569,
+      "name": "_state_root"
+    },
+    {
+      "end_line": 579,
+      "line": 573,
+      "name": "_environment"
+    },
+    {
+      "end_line": 588,
+      "line": 582,
+      "name": "_git"
+    },
+    {
+      "end_line": 618,
+      "line": 602,
+      "name": "_public_body"
+    },
+    {
+      "end_line": 652,
+      "line": 621,
+      "name": "_context_from_bodies"
+    },
+    {
+      "end_line": 660,
+      "line": 655,
+      "name": "_metadata_context"
+    },
+    {
+      "end_line": 689,
+      "line": 663,
+      "name": "_invoke_dispatch"
+    },
+    {
+      "end_line": 697,
+      "line": 692,
+      "name": "_external_ref"
+    },
+    {
+      "end_line": 758,
+      "line": 700,
+      "name": "_metadata_phase"
+    },
+    {
+      "end_line": 781,
+      "line": 767,
+      "name": "_terminal_append"
+    },
+    {
+      "end_line": 830,
+      "line": 784,
+      "name": "_append_control"
+    },
+    {
+      "end_line": 914,
+      "line": 833,
+      "name": "_supervise_metadata"
+    },
+    {
+      "end_line": 938,
+      "line": 917,
+      "name": "_persistence_sources"
+    },
+    {
+      "end_line": 986,
+      "line": 941,
+      "name": "_authenticate_child"
+    },
+    {
+      "end_line": 1014,
+      "line": 989,
+      "name": "_install"
+    },
+    {
+      "end_line": 1030,
+      "line": 1017,
+      "name": "_record_runtime"
+    },
+    {
+      "end_line": 1137,
+      "line": 1033,
+      "name": "_validate_capture_result"
+    },
+    {
+      "end_line": 1195,
+      "line": 1144,
+      "name": "_cleanup_observations"
+    },
+    {
+      "end_line": 1248,
+      "line": 1198,
+      "name": "_require_production_terminals"
+    },
+    {
+      "end_line": 1305,
+      "line": 1251,
+      "name": "_finish"
+    },
+    {
+      "end_line": 1375,
+      "line": 1308,
+      "name": "run_metadata_profile"
+    },
+    {
+      "end_line": 1396,
+      "line": 1378,
+      "name": "_metadata_transport"
+    },
+    {
+      "end_line": 1430,
+      "line": 1399,
+      "name": "main"
+    }
+  ],
+  "known_unverified": [
+    "No ordinary tests ran for current implementation or amended fixture.",
+    "Actual public provider bodies/runtime/module source/58pins require guarded host observations.",
+    "Finite native metadata and all original target/fit/manufacturing/production/loaded-platform/publication gates remain open.",
+    "Actual timeout/cleanup/error-path behavior requires review and hosted validation.",
+    "Artifact ZIPsize/durable promotion not executed."
+  ],
+  "markdown": {
+    "bytes": 12033,
+    "path": ".tools/pv071-metadata-controller-implementation.md",
+    "sha256": "60375811ddf60a783042da5bcca8a5c5b984e0a0f7e07e68930a85723db33881"
+  },
+  "next": "Independent controllerV2+readerV4+unchanged38ea/e699 fixture pair review, then root guarded ordinary CI only; no native metadata dispatch.",
+  "original_verified_red": {
+    "counts": {
+      "combined": 195,
+      "error": 0,
+      "explicit_missing_controller_fail": 10,
+      "pass": 166,
+      "skip": 19,
+      "wrapper_pass": 7
+    },
+    "job_id": 147363912030,
+    "profile_sha256": "98c0b3cbdab3dfe10833f710908149d523ee7af18f32c06a91b22b630ee0f4bf",
+    "run_id": 48033399053,
+    "source": "0878296bff86d81ff559e6ba0ee10b49d59a7cf0",
+    "test_sha256": "6e714f41dcd3f4a4d0de3bbe09260bb5147605b42638d6e944eefcca4f2a6ba2",
+    "tree": "87ee6d81701c1141fa55f27ffec85a9a32316594"
+  },
+  "ownership": [
+    "tools/pv071_metadata_ci.py",
+    ".tools/pv071-metadata-controller-implementation.md",
+    ".tools/pv071-metadata-controller-implementation.json"
+  ],
+  "resource_contract": {
+    "baseline_max_inclusive": 252928,
+    "capture_child_seconds": 240,
+    "capture_fixed_reserved": 8135680,
+    "child_remains_in_dispatch_group": true,
+    "default_shared_state": true,
+    "install_controls_cap": 524288,
+    "install_initial_reserved": 4849664,
+    "install_log_cap": 4194304,
+    "local_download_max": 262144,
+    "outer_phase_seconds": 720,
+    "parent_manifest_headroom": 8192,
+    "science_bytes": 8388608,
+    "terminal_reserved": 131072,
+    "unchanged_policy": true,
+    "workflow_minutes": 30
+  },
+  "retention": "Provider-only; returned upload digest/ID retained, ZIPsize unknown until independently queried; no durable promotion verifier/claim.",
+  "revision": 2,
+  "schema_version": 1,
+  "shared_readiness": {
+    "default_missing_or_failed_gate": "HOLD/nonzero, never fallback",
+    "function": "reader._require_complete_diagnostics(packet,profile)",
+    "production_only": true,
+    "reader_v4_bytes": 94676,
+    "reader_v4_sha256": "6feb9798bbe46ed6e809f994dc1a15f10291ca27f73a57bd2612ae9c092b0c16"
+  },
+  "source": {
+    "bytes": 86453,
+    "path": "tools/pv071_metadata_ci.py",
+    "sha256": "746aa40ddbbb47b485f83f0c3b8268a7db73e4c136a8613af99c46869d07f482"
+  },
+  "source_authentication": {
+    "cached_bodies_revalidated_in_children": true,
+    "closed_authentication_fields": [
+      "schema_version",
+      "source_ref",
+      "provider_run_ref",
+      "provider_jobs_ref",
+      "provider_transport_refs",
+      "producer_files"
+    ],
+    "external_reviewed_producer_still_required": true,
+    "no_dotted_find_spec": true,
+    "no_native_imports": true,
+    "public_request_count": 2
+  },
+  "status": "SOURCE_V2_REVIEW_REQUIRED",
+  "stdlib_top_imports": [
+    "from copy import deepcopy",
+    "from datetime import datetime, timezone",
+    "import argparse",
+    "import fcntl",
+    "import gzip",
+    "import io",
+    "import hashlib",
+    "import importlib.metadata as metadata",
+    "import importlib.util",
+    "import json",
+    "import math",
+    "import os",
+    "from pathlib import Path",
+    "import re",
+    "import selectors",
+    "import signal",
+    "import stat",
+    "import subprocess",
+    "import sys",
+    "import time",
+    "import urllib.request"
+  ],
+  "synthetic_unit_seam": {
+    "credit": {
+      "c00_control_credit": false,
+      "hardware_validated": false,
+      "native_operator_qualified": false,
+      "observer_qualified": false,
+      "target_case_credit": false,
+      "vehicle_validated": false
+    },
+    "manifest_evidence_kind": "synthetic/schema-only",
+    "native_readiness_checked": false,
+    "not_attested": [
+      "actual native execution/facts",
+      "actual supervisor completion",
+      "actual process/scratch cleanup"
+    ],
+    "production_completion": false,
+    "selector": "Explicit invoke callback only; never environment/CLI/defaultproduction",
+    "still_checked": [
+      "closed source/provider profile",
+      "fixed source/recipe hashes",
+      "full byte/schema/hash/lineage/indexrole graph",
+      "runtime record",
+      "B0/storage budgets",
+      "fresh shared check/run transport shape"
+    ]
+  },
+  "terminal_format": "summary/supervisor.json may be terminal JSON-lines on retention failure; it is a poison marker, not a complete ordinary supervisor receipt.",
+  "unified_v2_source_diff": "--- v1-source-hold/pv071_metadata_ci.py\n+++ tools/pv071_metadata_ci.py\n@@ -284,7 +284,7 @@\n         self._acquire()\n         try:\n             self._files()  # Includes all prior/current/candidate bytes; rejects aliases.\n-            if any(p.name.endswith(\".candidate\") for p in self._files()):\n+            if (self.out / \"summary/supervisor.json\").exists() or any(p.name.endswith(\".candidate\") for p in self._files()):\n                 self.state = \"POISONED\"\n         finally:\n             self._release()\n@@ -324,6 +324,8 @@\n         return files\n \n     def audit(self):\n+        if (self.out / \"summary/supervisor.json\").exists():\n+            self.state = \"POISONED\"\n         owned = sum(path.stat().st_size for path in self._files())\n         pending = self.pending[0] if self.pending else None\n         reserved = RESERVE + (self.pending[2] if self.pending and self.pending[3] == \"external\" else 0)\n@@ -340,7 +342,7 @@\n     def _ready(self):\n         if self.state == \"POISONED\" or self.pending:\n             raise RuntimeError(\"Writer poisoned or candidate unresolved\")\n-        if any(path.name.endswith(\".candidate\") for path in self._files()):\n+        if (self.out / \"summary/supervisor.json\").exists() or any(path.name.endswith(\".candidate\") for path in self._files()):\n             self.state = \"POISONED\"\n             raise RuntimeError(\"Another unresolved candidate poisons preparation\")\n \n@@ -705,12 +707,16 @@\n     result = {\"status\": \"failed\", \"reason\": None, \"phase\": phase, \"dispatcher_job_id\": job_id,\n               \"checkpoint_ref\": None, \"log_ref\": None, \"external_ref\": None}\n     category = \"install-control\" if phase == \"metadata-install\" else \"capture-control\"\n-    _store(out, profile, \"reports/\" + phase + \"-intent.json\", {\"phase\": phase, \"job_id\": job_id,\n-           \"state_root\": str(_state_root(env)), \"child_command\": command}, category)\n+    intent = {\"phase\": phase, \"job_id\": job_id, \"state_root\": str(_state_root(env)),\n+              \"child_command\": command, \"run_attempted\": True}\n     call = _invoke_dispatch if invoke is None else invoke\n     for action in (\"check\", \"run\"):\n         argv = [sys.executable, \"-B\", str(root / LAUNCHER), action, \"--workspace\", str(root), \"--policy\", str(root / profile[\"policy_path\"])]\n-        if action == \"run\": argv += [\"--job-id\", job_id, \"--\", *command]\n+        if action == \"run\":\n+            # Durable before invocation: absence of a later checkpoint is UNKNOWN,\n+            # never evidence that the run was not attempted.\n+            _store(out, profile, \"reports/\" + phase + \"-intent.json\", intent, category)\n+            argv += [\"--job-id\", job_id, \"--\", *command]\n         completed = call(argv, cwd=root, env=env)\n         overflow = bool(getattr(completed, \"output_limited\", False))\n         for channel in (\"stdout\", \"stderr\"):\n@@ -752,24 +758,76 @@\n     return result\n \n \n-def _append_control(out, profile, relative, chunk, maximum):\n-    if type(chunk) is not bytes: raise ValueError(\"Stream chunk is not bytes\")\n+class _SpoolRetentionFailure(OSError):\n+    def __init__(self, facts):\n+        super().__init__(\"Metadata stdout retention failed; terminal-only\")\n+        self.facts = facts\n+\n+\n+def _terminal_append(out, profile, relative, raw):\n+    \"\"\"Append a bounded terminal JSON line after poison, never ordinary data.\"\"\"\n     writer = _MetadataWriter(out, profile=profile)\n     writer._acquire()\n     try:\n-        writer._ready()\n+        writer._capacity(relative, raw, \"terminal\")\n         path = writer._target(relative)\n+        previous = _read(path, RESERVE) if path.exists() else b\"\"\n+        with path.open(\"a+b\") as stream:\n+            stream.write(raw); stream.flush(); stream.seek(0)\n+            if stream.read(RESERVE + 1) != previous + raw:\n+                raise OSError(\"Terminal stream readback mismatch\")\n+            os.fsync(stream.fileno())\n+    finally:\n+        writer._release()\n+\n+\n+def _append_control(out, profile, relative, chunk, maximum):\n+    writer = None; stage = \"spool-entry\"\n+    try:\n+        if type(chunk) is not bytes: raise ValueError(\"Stream chunk is not bytes\")\n+        writer = _MetadataWriter(out, profile=profile)\n+        writer._acquire(); writer._ready()\n+        path = writer._target(relative)\n+        stage = \"prefix-read\"\n         previous = _read(path, maximum) if path.exists() else b\"\"\n         if len(previous) + len(chunk) > maximum:\n             raise ValueError(\"Stream cap exceeded before append\")\n         writer._capacity(relative, chunk, \"capture-control\")\n         with path.open(\"a+b\") as stream:\n+            stage = \"append-write\"\n             stream.write(chunk); stream.flush(); stream.seek(0)\n+            stage = \"append-readback\"\n             if stream.read(maximum + 1) != previous + chunk:\n                 raise OSError(\"Stream append readback mismatch\")\n+            stage = \"append-fsync\"\n             os.fsync(stream.fileno())\n+    except BaseException as error:\n+        if writer is not None: writer.state = \"POISONED\"\n+        prefix = None\n+        try: prefix = _ref(out, relative, maximum)\n+        except (OSError, ValueError): pass\n+        facts = {\"stage\": stage, \"error_type\": type(error).__name__,\n+                 \"prefix_ref\": prefix, \"prefix_observation\": \"readable; durability unknown\" if prefix else \"unknown\",\n+                 \"output_complete\": False, \"ordinary_writes_forbidden\": True}\n+        marker = {\"schema_version\": 1, \"event\": \"stdout-retention-failure\", \"retention_failure\": True,\n+                  \"facts\": facts, \"credit\": dict(CREDIT)}\n+        try:\n+            sink = writer if writer is not None else _MetadataWriter(out, profile=profile)\n+            sink._terminal(\"summary/supervisor.json\", _canonical(marker))\n+        except BaseException:\n+            # Even if no payload fits, a zero-byte reserved terminal marker\n+            # fences later writers. If its persistence also fails, record unknown.\n+            facts[\"terminal_persistence\"] = \"unknown/failed\"\n+            try:\n+                marker_path = Path(out) / \"summary/supervisor.json\"\n+                marker_path.parent.mkdir(parents=True, exist_ok=True)\n+                with marker_path.open(\"xb\") as marker_file:\n+                    marker_file.flush(); os.fsync(marker_file.fileno())\n+            except (OSError, ValueError):\n+                pass\n+        raise _SpoolRetentionFailure(facts) from error\n     finally:\n-        writer._release()\n+        if writer is not None: writer._release()\n \n \n def _supervise_metadata(root, out, env, *, command):\n@@ -778,6 +836,7 @@\n     process = None; selector = selectors.DefaultSelector()\n     observed = None; term = kill = reaped = eof = False\n     timed_out = overflow = failed = False; returncode = None; written = 0\n+    retention_failure = None\n     relative = \"logs/metadata-child.log\"\n     # Empty file is itself a charged, durable available-empty log.\n     _put(out, profile, relative, b\"\", \"capture-control\")\n@@ -805,6 +864,8 @@\n                         if process.poll() is None and not term: process.terminate(); term = True\n                 else:\n                     selector.unregister(key.fileobj); eof = True\n+    except _SpoolRetentionFailure as error:\n+        failed = True; retention_failure = error.facts\n     except BaseException:\n         failed = True\n     finally:\n@@ -824,16 +885,31 @@\n             if process.stdout is not None: process.stdout.close()\n         selector.close()\n     status = \"output_limit\" if overflow else \"timed_out\" if timed_out else \"completed\" if not failed and reaped and returncode == 0 and eof else \"failed\"\n+    try: log_ref = _ref(out, relative, 49152)\n+    except (OSError, ValueError): log_ref = None\n     report = {\"status\": status, \"child_timeout_seconds\": 240, \"elapsed_seconds\": time.monotonic() - began,\n               \"completion_observed_seconds\": observed - began if observed is not None else None,\n               \"returncode\": returncode, \"term_sent\": term, \"kill_sent\": kill, \"reaped\": reaped,\n-              \"stdout_eof\": eof, \"log_ref\": _ref(out, relative, 49152), \"output_complete\": not overflow and eof}\n-    try:\n-        _store(out, profile, \"reports/metadata-supervisor.json\", report, \"capture-control\")\n-    except (OSError, ValueError, RuntimeError):\n+              \"stdout_eof\": eof, \"log_ref\": log_ref, \"output_complete\": not failed and not overflow and eof and log_ref is not None}\n+    if retention_failure is not None:\n+        # The first terminal line preserves the append failure/prefix; this line\n+        # adds actual termination/reap/EOF observations. No ordinary write follows.\n         report[\"status\"] = \"failed\"\n-        _MetadataWriter(out, profile=profile)._terminal(\"summary/supervisor.json\", _canonical(report))\n-    sys.stdout.write(_canonical({\"metadata_child_status\": status, \"log_bytes\": written, \"reaped\": reaped, \"stdout_eof\": eof}).decode())\n+        try:\n+            _terminal_append(out, profile, \"summary/supervisor.json\", _canonical({\n+                \"schema_version\": 1, \"event\": \"final-supervisor-observation\", \"retention_failure\": True,\n+                \"facts\": retention_failure, \"supervisor\": report, \"credit\": dict(CREDIT)}))\n+        except (OSError, ValueError, RuntimeError):\n+            pass  # Return failure; terminal persistence is explicitly unestablished.\n+    else:\n+        try:\n+            _store(out, profile, \"reports/metadata-supervisor.json\", report, \"capture-control\")\n+        except (OSError, ValueError, RuntimeError):\n+            report[\"status\"] = \"failed\"\n+            _terminal_append(out, profile, \"summary/supervisor.json\", _canonical({\n+                \"schema_version\": 1, \"event\": \"supervisor-receipt-retention-failure\", \"retention_failure\": True,\n+                \"supervisor\": report, \"credit\": dict(CREDIT)}))\n+    sys.stdout.write(_canonical({\"metadata_child_status\": report[\"status\"], \"log_bytes\": written, \"reaped\": reaped, \"stdout_eof\": eof}).decode())\n     sys.stdout.flush()  # Compact owned forwarding only; never the native log.\n     return report\n \n@@ -954,7 +1030,7 @@\n     _store(out, profile, \"reports/runtime-sources.json\", _persistence_sources(root, out, record))\n \n \n-def _validate_capture_result(root, out, profile, source_ref):\n+def _validate_capture_result(root, out, profile, source_ref, *, synthetic_transport=False):\n     raw = _read(out / profile[\"capture_result_path\"], 8192); result = _json(raw)\n     _closed(result, profile[\"capture_result_fields\"], \"metadata result\")\n     if type(result[\"schema_version\"]) is not int or result[\"schema_version\"] != 1 or result[\"status\"] != \"diagnostics-recorded\": raise ValueError(\"Metadata is incomplete\")\n@@ -974,7 +1050,7 @@\n     _closed(index, profile[\"index_fields\"], \"metadata index\")\n     if index[\"schema_version\"] != 1 or type(index[\"objects\"]) is not list or len(index[\"objects\"]) > 151:\n         raise ValueError(\"Metadata index size/version differs\")\n-    seen = set(); context_raw = None\n+    seen = set(); context_raw = None; indexed_rows = {}\n     object_buffers = {}; capture_records = {}; operation_records = {}\n     for row in index[\"objects\"]:\n         _closed(row, profile[\"wire_fields\"][\"index_row\"], \"object index row\")\n@@ -984,7 +1060,9 @@\n                 (row[\"capture_id\"] is not None and (type(row[\"capture_id\"]) is not str or len(row[\"capture_id\"]) > 64))):\n             raise ValueError(\"Invalid typed index row\")\n         if len(_canonical(row)) > 512 or row[\"path\"] in seen: raise ValueError(\"Index row cap/replay\")\n-        seen.add(row[\"path\"])\n+        seen.add(row[\"path\"]); indexed_rows[row[\"path\"]] = row\n+        if row[\"object_id\"] != Path(row[\"path\"]).stem:\n+            raise ValueError(\"Index object ID is not its content-addressed stem\")\n         caps = {\"metadata\": (66560, 65536), \"brep\": (33792, 32768), \"diagnostic-stream\": (67584, 65553),\n                 \"operation-status\": (5120, 4096), \"context\": (33792, 32768)}\n         if row[\"kind\"] not in caps or not re.fullmatch(r\"objects/[0-9a-f]{64}\\.gz\", row[\"path\"]):\n@@ -1028,9 +1106,29 @@\n         streams.extend(construction[\"stream_records\"])\n     auth = _json(_read(out / \"reports/source-authentication.json\", 16384))\n     reader = _load_pinned(root, READER, {\"sha256\": auth[\"producer_files\"][READER]})\n-    validated = reader._validate_metadata_packet({\"schema_version\": 1, \"profile_ref\": result[\"profile_ref\"],\n-        \"source_ref\": result[\"context_ref\"], \"captures\": captures, \"operations\": operations, \"streams\": streams,\n-        \"objects\": object_buffers, \"credit\": dict(CREDIT)}, profile)\n+    packet = {\"schema_version\": 1, \"profile_ref\": result[\"profile_ref\"], \"source_ref\": result[\"context_ref\"],\n+              \"captures\": captures, \"operations\": operations, \"streams\": streams, \"objects\": object_buffers, \"credit\": dict(CREDIT)}\n+    roles = {}; owners = {}\n+    def role(ref, kind, capture_id=None):\n+        roles.setdefault(ref[\"path\"], set()).add(kind)\n+        if capture_id is not None: owners.setdefault(ref[\"path\"], set()).add(capture_id)\n+    role(packet[\"source_ref\"], \"context\")\n+    for wrapped in captures:\n+        record = wrapped[\"record\"]; role(wrapped[\"ref\"], \"metadata\", record[\"capture_id\"])\n+        if record[\"brep_ref\"] is not None: role(record[\"brep_ref\"], \"brep\", record[\"capture_id\"])\n+    for wrapped in operations: role(wrapped[\"ref\"], \"operation-status\")\n+    for stream in streams: role(stream[\"ref\"], \"diagnostic-stream\")\n+    if set(roles) != set(indexed_rows): raise ValueError(\"Index and retained role graph differ\")\n+    for path, kinds in roles.items():\n+        row = indexed_rows[path]\n+        if kinds != {row[\"kind\"]} or (row[\"kind\"] in (\"metadata\", \"brep\") and row[\"capture_id\"] not in owners.get(path, set())) or (row[\"kind\"] not in (\"metadata\", \"brep\") and row[\"capture_id\"] is not None):\n+            raise ValueError(\"Index role/capture owner differs from full retained graph\")\n+    validated = reader._validate_metadata_packet(packet, profile)\n+    if not synthetic_transport:\n+        predicate = getattr(reader, \"_require_complete_diagnostics\", None)\n+        if not callable(predicate): raise ValueError(\"Shared production readiness predicate missing\")\n+        readiness = predicate(packet, profile)\n+        if readiness.get(\"status\") != \"diagnostics-recorded\": raise ValueError(\"Native diagnostic readiness HOLD\")\n     if (validated[\"capture_ids\"] != result[\"capture_ids\"] or validated[\"operation_ids\"] != result[\"operation_ids\"] or\n             validated[\"warning_owners\"] != result[\"warning_owners\"] or validated[\"unavailable_capture_ids\"] != result[\"unavailable_capture_ids\"]):\n         raise ValueError(\"Retained full graph differs from child receipt\")\n@@ -1039,80 +1137,193 @@\n     return result\n \n \n-def _cleanup_observations(out):\n-    \"\"\"Read-only post-dispatch observations, never inferred from exit status.\"\"\"\n+class _ProductionHold(ValueError):\n+    pass\n+\n+\n+def _cleanup_observations(out, *, synthetic_transport=False):\n+    \"\"\"Run intent is independent of a checkpoint; unknown is never NOT_STARTED.\"\"\"\n     observations = []\n     for phase in PHASES:\n-        path = Path(out) / \"reports\" / (phase + \"-checkpoint.json\")\n-        if not path.is_file():\n-            if (Path(out) / \"logs\" / (phase + \"-run.stdout\")).exists():\n-                observations.append({\"phase\": phase, \"process_group\": None, \"group_observation\": \"unknown\",\n-                    \"scratch_path\": None, \"scratch_observation\": \"unknown\", \"complete\": False,\n-                    \"reason\": \"No bounded retained terminal checkpoint; inspect same shared handle\"})\n-            continue\n-        record = _json(_read(path, 8192))\n-        group = record.get(\"process_group\"); scratch = record.get(\"scratch_path\")\n-        group_state = scratch_state = \"unknown\"\n-        if _positive(group):\n-            try: os.killpg(group, 0)\n-            except ProcessLookupError: group_state = \"absent\"\n-            except (PermissionError, OSError): group_state = \"unknown\"\n-            else: group_state = \"present\"\n-        if type(scratch) is str and type(record.get(\"checkpoint\")) is str:\n-            scratch_path = Path(scratch)\n-            if scratch_path.parent == Path(record[\"checkpoint\"]).parent and scratch_path.name.startswith(\"scratch-\"):\n-                try:\n-                    info = scratch_path.lstat()\n-                    scratch_state = \"present\" if stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) else \"unsafe\"\n-                except FileNotFoundError: scratch_state = \"absent\"\n-                except OSError: scratch_state = \"unknown\"\n-            else: scratch_state = \"unsafe\"\n-        errors = [key for key in (\"cleanup_error\", \"checkpoint_error\", \"reservation_error\") if key in record]\n-        complete = group_state == \"absent\" and scratch_state == \"absent\" and not errors\n-        observations.append({\"phase\": phase, \"dispatcher_job_id\": record.get(\"job_id\"), \"process_group\": group,\n-            \"group_observation\": group_state, \"scratch_path\": scratch, \"scratch_observation\": scratch_state,\n-            \"complete\": complete, \"recorded_cleanup_errors\": errors,\n-            \"observed_at\": datetime.now(timezone.utc).isoformat()})\n+        intent_path = Path(out) / \"reports\" / (phase + \"-intent.json\")\n+        attempted = intent_path.is_file()\n+        entry = {\"phase\": phase, \"run_attempted\": attempted, \"process_group\": None,\n+                 \"group_observation\": \"not-started\" if not attempted else \"unknown\",\n+                 \"scratch_path\": None, \"scratch_observation\": \"not-started\" if not attempted else \"unknown\",\n+                 \"complete\": not attempted, \"state\": \"NOT_STARTED\" if not attempted else \"HOLD\"}\n+        if not attempted:\n+            observations.append(entry); continue\n+        try:\n+            intent = _json(_read(intent_path, 8192))\n+            if intent.get(\"run_attempted\") is not True or intent.get(\"phase\") != phase:\n+                raise ValueError(\"Run intent malformed\")\n+            entry[\"shared_checkpoint\"] = str(Path(intent[\"state_root\"]) / \"jobs\" / intent[\"job_id\"] / \"checkpoint.json\")\n+            entry[\"dispatcher_job_id\"] = intent[\"job_id\"]\n+            path = Path(out) / \"reports\" / (phase + \"-checkpoint.json\")\n+            if not path.is_file():\n+                entry[\"reason\"] = \"Run attempted; no bounded retained terminal checkpoint\"\n+                observations.append(entry); continue\n+            record = _json(_read(path, 8192))\n+            group, scratch = record.get(\"process_group\"), record.get(\"scratch_path\")\n+            entry.update(process_group=group, scratch_path=scratch)\n+            if synthetic_transport:\n+                entry.update(group_observation=\"synthetic-unverified\", scratch_observation=\"synthetic-unverified\",\n+                             complete=False, state=\"SYNTHETIC_NOT_ATTESTED\")\n+                observations.append(entry); continue\n+            if _positive(group):\n+                try: os.killpg(group, 0)\n+                except ProcessLookupError: entry[\"group_observation\"] = \"absent\"\n+                except (PermissionError, OSError): entry[\"group_observation\"] = \"unknown\"\n+                else: entry[\"group_observation\"] = \"present\"\n+            if type(scratch) is str and type(record.get(\"checkpoint\")) is str:\n+                scratch_path = Path(scratch)\n+                if scratch_path.parent == Path(record[\"checkpoint\"]).parent and scratch_path.name.startswith(\"scratch-\"):\n+                    try:\n+                        info = scratch_path.lstat()\n+                        entry[\"scratch_observation\"] = \"present\" if stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode) else \"unsafe\"\n+                    except FileNotFoundError: entry[\"scratch_observation\"] = \"absent\"\n+                    except OSError: entry[\"scratch_observation\"] = \"unknown\"\n+                else: entry[\"scratch_observation\"] = \"unsafe\"\n+            errors = [key for key in (\"cleanup_error\", \"checkpoint_error\", \"reservation_error\") if key in record]\n+            entry[\"recorded_cleanup_errors\"] = errors\n+            entry[\"complete\"] = entry[\"group_observation\"] == \"absent\" and entry[\"scratch_observation\"] == \"absent\" and not errors\n+            entry[\"state\"] = \"PASS\" if entry[\"complete\"] else \"HOLD\"\n+            entry[\"observed_at\"] = datetime.now(timezone.utc).isoformat()\n+        except (OSError, ValueError, KeyError, TypeError):\n+            entry.update(complete=False, state=\"HOLD\", reason=\"Run attempted; cleanup observations unavailable\")\n+        observations.append(entry)\n     return observations\n \n \n-def _finish(out, profile, status, reason, source_ref=None):\n-    out = Path(out)\n+def _require_production_terminals(root, out, env, profile, phase_receipts):\n+    if [row[\"phase\"] for row in phase_receipts] != list(PHASES):\n+        raise _ProductionHold(\"PRODUCTION_PHASE_RECEIPTS_HOLD\")\n+    for phase, receipt in zip(PHASES, phase_receipts):\n+        _closed(receipt, profile[\"private_api\"][\"phase_result_fields\"], \"production phase receipt\")\n+        if receipt[\"status\"] != \"succeeded\" or receipt[\"external_ref\"] is not None:\n+            raise _ProductionHold(\"PRODUCTION_PHASE_RECEIPTS_HOLD\")\n+        raw = _verify_ref(out, receipt[\"checkpoint_ref\"], limit=8192)\n+        record = _json(raw)\n+        job_id = \"pv071-native-ci-\" + env[\"GITHUB_RUN_ID\"] + \"-\" + phase\n+        expected = _state_root(env) / \"jobs\" / job_id / \"checkpoint.json\"\n+        mode = \"install\" if phase == \"metadata-install\" else \"capture\"\n+        python = sys.executable if phase == \"metadata-install\" else str(out / \"toolchain/venv/bin/python\")\n+        expected_command = [python, \"-B\", str(root / CONTROLLER), mode, \"--root\", str(root), \"--out\", str(out)]\n+        if (receipt[\"phase\"] != phase or receipt[\"dispatcher_job_id\"] != job_id or\n+                receipt[\"checkpoint_ref\"][\"path\"] != \"reports/\" + phase + \"-checkpoint.json\" or\n+                receipt[\"log_ref\"][\"path\"] != \"logs/\" + phase + \"-dispatcher.log\" or\n+                record.get(\"command\") != expected_command or record.get(\"job_id\") != job_id or record.get(\"checkpoint\") != str(expected) or\n+                record.get(\"workspace\") != str(root) or record.get(\"policy\") != profile[\"policy\"] or\n+                record.get(\"status\") != \"succeeded\" or type(record.get(\"exit_code\")) is not int or record[\"exit_code\"] != 0 or\n+                record.get(\"reason\") is not None or not _positive(record.get(\"process_group\")) or _read(expected, 8192) != raw):\n+            raise _ProductionHold(\"PRODUCTION_SHARED_TERMINAL_HOLD\")\n+        for key in (\"started_at\", \"finished_at\"):\n+            if type(record.get(key)) not in (int, float) or not math.isfinite(record[key]):\n+                raise _ProductionHold(\"PRODUCTION_SHARED_TIME_HOLD\")\n+        if record[\"finished_at\"] < record[\"started_at\"]:\n+            raise _ProductionHold(\"PRODUCTION_SHARED_TIME_HOLD\")\n+        log = _verify_ref(out, receipt[\"log_ref\"], limit=INSTALL_LOG if phase == \"metadata-install\" else 16384)\n+        if _read(expected.with_name(\"output.log\"), INSTALL_LOG if phase == \"metadata-install\" else 16384) != log:\n+            raise _ProductionHold(\"PRODUCTION_SHARED_LOG_HOLD\")\n+        intent = _json(_read(out / \"reports\" / (phase + \"-intent.json\"), 8192))\n+        if intent.get(\"run_attempted\") is not True or intent.get(\"child_command\") != record.get(\"command\"):\n+            raise _ProductionHold(\"PRODUCTION_RUN_ATTEMPT_HOLD\")\n+    supervisor = _json(_read(out / \"reports/metadata-supervisor.json\", 8192))\n+    _closed(supervisor, profile[\"nested_fields\"][\"supervisor\"], \"actual supervisor receipt\")\n+    if (supervisor[\"status\"] != \"completed\" or type(supervisor[\"child_timeout_seconds\"]) is not int or\n+            supervisor[\"child_timeout_seconds\"] != 240 or type(supervisor[\"returncode\"]) is not int or supervisor[\"returncode\"] != 0 or\n+            any(supervisor[key] is not True for key in (\"reaped\", \"stdout_eof\", \"output_complete\")) or\n+            any(supervisor[key] is not False for key in (\"term_sent\", \"kill_sent\"))):\n+        raise _ProductionHold(\"PRODUCTION_SUPERVISOR_HOLD\")\n+    elapsed, observed = supervisor[\"elapsed_seconds\"], supervisor[\"completion_observed_seconds\"]\n+    if (type(elapsed) not in (int, float) or type(observed) not in (int, float) or\n+            not math.isfinite(elapsed) or not math.isfinite(observed) or not 0 <= observed <= 240 or\n+            not observed <= elapsed <= 248):\n+        raise _ProductionHold(\"PRODUCTION_SUPERVISOR_DEADLINE_HOLD\")\n+    if supervisor[\"log_ref\"][\"path\"] != \"logs/metadata-child.log\":\n+        raise _ProductionHold(\"PRODUCTION_SUPERVISOR_LOG_HOLD\")\n+    _verify_ref(out, supervisor[\"log_ref\"], limit=49152)\n+    cleanup = _cleanup_observations(out)\n+    if len(cleanup) != 2 or any(not row[\"run_attempted\"] or not row[\"complete\"] for row in cleanup):\n+        raise _ProductionHold(\"PRODUCTION_CLEANUP_HOLD\")\n+\n+\n+def _finish(out, profile, status, reason, source_ref=None, *, phase_receipts=None,\n+            synthetic_transport=False, production_verified=False):\n+    out = Path(out); phase_receipts = list(phase_receipts or [])\n     files = {}\n     for directory in (\"reports\", \"logs\", \"summary\"):\n         for path in sorted((out / directory).rglob(\"*\")):\n             if path.is_file() and path.name not in (\"manifest.json\", \"transport.json\"):\n                 relative = path.relative_to(out).as_posix()\n-                files[relative] = _ref(out, relative)\n+                try: files[relative] = _ref(out, relative)\n+                except (OSError, ValueError): files[relative] = {\"path\": relative, \"bytes\": None, \"sha256\": None, \"observation\": \"unknown\"}\n     for relative in (\"index.json\", \"index.previous.json\", \"index.json.candidate\", \"status.json\", \"status.previous.json\", \"status.json.candidate\"):\n         if (out / relative).is_file(): files[relative] = _ref(out, relative)\n-    cleanup = _cleanup_observations(out)\n-    cleanup_gate = \"NOT_STARTED\" if not cleanup else \"PASS\" if all(row[\"complete\"] for row in cleanup) else \"HOLD\"\n+    cleanup = _cleanup_observations(out, synthetic_transport=synthetic_transport)\n+    attempted = [row for row in cleanup if row[\"run_attempted\"]]\n+    cleanup_gate = (\"SYNTHETIC_NOT_ATTESTED\" if synthetic_transport else\n+                    \"NOT_STARTED\" if not attempted else \"PASS\" if all(row[\"complete\"] for row in attempted) else \"HOLD\")\n+    if status == \"diagnostics-recorded\" and not synthetic_transport and (not production_verified or\n+            len(attempted) != 2 or cleanup_gate != \"PASS\"):\n+        status, reason = \"hold\", \"PRODUCTION_COMPLETION_HOLD\"\n+    phases = [{key: row[key] for key in (\"phase\", \"status\", \"reason\", \"dispatcher_job_id\", \"external_ref\")}\n+              for row in phase_receipts]\n+    # Even when a phase raises before returning, the durable intent preserves the\n+    # original shared handle. Never mistake an unreturned receipt for no launch.\n+    for row in cleanup:\n+        if row[\"run_attempted\"] and row[\"phase\"] not in [item[\"phase\"] for item in phases]:\n+            phases.append({\"phase\": row[\"phase\"], \"status\": \"unknown\", \"reason\": \"Run attempted; receipt unavailable\",\n+                           \"dispatcher_job_id\": row.get(\"dispatcher_job_id\"),\n+                           \"external_ref\": {\"path\": row.get(\"shared_checkpoint\"), \"bytes\": None, \"sha256\": None}})\n     body = {\"schema_version\": 1, \"status\": status, \"reason\": reason, \"source_ref\": source_ref, \"reports\": files,\n-            \"cleanup\": cleanup, \"cleanup_gate\": cleanup_gate, \"credit\": dict(CREDIT)}\n-    raw = _canonical(body)\n+            \"phase_receipts\": phases, \"external_evidence_durability\": \"runner-only unless copied and independently promoted\",\n+            \"cleanup\": cleanup, \"cleanup_gate\": cleanup_gate,\n+            \"evidence_kind\": \"synthetic/schema-only\" if synthetic_transport else \"production-software-metadata\",\n+            \"native_readiness_checked\": not synthetic_transport and production_verified,\n+            \"production_completion\": not synthetic_transport and production_verified and status == \"diagnostics-recorded\",\n+            \"credit\": dict(CREDIT)}\n+    raw = _canonical(body); writer = _MetadataWriter(out, profile=profile)\n+    if len(raw) > 8192:\n+        # Reference the complete bounded table from the same existing terminal\n+        # reservation; this is not another capture-control/scientific slot.\n+        ledger_raw = _canonical({\"schema_version\": 1, \"reports\": files, \"phase_receipts\": phases, \"cleanup\": cleanup, \"credit\": dict(CREDIT)})\n+        try:\n+            ledger = writer._terminal(\"summary/control-references.json\", ledger_raw)\n+            body[\"reports\"] = {\"terminal_reference_table\": ledger}\n+            body[\"cleanup\"] = {\"evidence_ref\": ledger}\n+        except (OSError, ValueError):\n+            body[\"status\"], body[\"reason\"] = \"hold\", \"TERMINAL_REFERENCE_CAPACITY_HOLD\"\n+            body[\"production_completion\"] = False\n+            body[\"reports\"] = {\"complete_table_sha256\": _sha(ledger_raw), \"complete_table_bytes\": len(ledger_raw),\n+                               \"table_persistence\": \"unknown; original owned files preserved\"}\n+            body[\"cleanup\"] = {\"state\": cleanup_gate}\n+        raw = _canonical(body)\n     if len(raw) > 8192: raise ValueError(\"Compact manifest target exceeded\")\n-    writer = _MetadataWriter(out, profile=profile)\n     manifest = writer._terminal(\"summary/manifest.json\", raw)\n-    return {\"schema_version\": 1, \"status\": status, \"reason\": reason, \"source_ref\": source_ref,\n+    return {\"schema_version\": 1, \"status\": body[\"status\"], \"reason\": body[\"reason\"], \"source_ref\": source_ref,\n             \"manifest_ref\": manifest, \"credit\": dict(CREDIT)}\n \n \n def run_metadata_profile(root, out, env, *, invoke=None):\n     root, out = Path(root).resolve(), Path(out).resolve(); profile = _profile(root); source_ref = None\n     writer = _MetadataWriter(out, profile=profile)\n+    phase_receipts = []; synthetic_transport = invoke is not None; production_verified = False\n+    def finish(status, reason, selected_source=None):\n+        return _finish(out, profile, status, reason, selected_source, phase_receipts=phase_receipts,\n+                       synthetic_transport=synthetic_transport, production_verified=production_verified)\n     try:\n         if invoke is None and out != root / \".tools/pv071-metadata-evidence\":\n             raise ValueError(\"Production OUT differs from reviewed profile location\")\n         if not writer.reserve_installation()[\"admitted\"]:\n-            return _finish(out, profile, \"denied\", \"INSTALL_OUTPUT_LIMIT\")\n+            return finish(\"denied\", \"INSTALL_OUTPUT_LIMIT\")\n         context, producer_files = _metadata_context(root, env)\n         for key, relative in ((\"provider_run_body\", \"reports/provider-run.json\"), (\"provider_jobs_body\", \"reports/provider-jobs.json\")):\n             value = context.get(key)\n             if type(value) is bytes and len(value) <= 65536: _put(out, profile, relative, value, \"install-control\")\n         try: source = validate_metadata_context(context, producer_files, profile)\n         except (ValueError, KeyError, TypeError):\n-            return _finish(out, profile, \"rejected\", \"SOURCE_CONTEXT_INVALID\")\n+            return finish(\"rejected\", \"SOURCE_CONTEXT_INVALID\")\n         source_ref = _store(out, profile, \"reports/source.json\", source)\n         base_url = f\"https://api.github.com/repos/{REPOSITORY}/actions/runs/{source['provider_run_id']}\"\n         transport_refs = []\n@@ -1129,22 +1340,29 @@\n         child_env = _environment(root, env)\n         command = [sys.executable, \"-B\", str(root / CONTROLLER), \"install\", \"--root\", str(root), \"--out\", str(out)]\n         phase = _metadata_phase(root, out, child_env, \"metadata-install\", command, invoke=invoke)\n-        if phase[\"status\"] != \"succeeded\": return _finish(out, profile, phase[\"status\"], phase[\"reason\"], source_ref)\n+        phase_receipts.append(phase)\n+        if phase[\"status\"] != \"succeeded\": return finish(phase[\"status\"], phase[\"reason\"], source_ref)\n         try: _runtime(root, out, _json(_read(out / \"reports/runtime.json\", 65536)))\n-        except (ValueError, KeyError, OSError): return _finish(out, profile, \"failed\", \"RUNTIME_INVALID\", source_ref)\n+        except (ValueError, KeyError, OSError): return finish(\"failed\", \"RUNTIME_INVALID\", source_ref)\n         # Complete install evidence stays in place even when this denies capture.\n         baseline = _MetadataWriter(out, profile=profile)\n         baseline_files = [_ref(out, p.relative_to(out).as_posix()) for p in sorted(baseline._files())]\n         baseline_bytes = sum(ref[\"bytes\"] for ref in baseline_files)\n         forecast = forecast_metadata_budget(baseline_bytes)\n-        if not forecast[\"admitted\"]: return _finish(out, profile, \"denied\", \"CONTROL_BASELINE_LIMIT\", source_ref)\n+        if not forecast[\"admitted\"]: return finish(\"denied\", \"CONTROL_BASELINE_LIMIT\", source_ref)\n         _store(out, profile, \"reports/capture-admission.json\", {\"schema_version\": 1, \"baseline_bytes\": baseline_bytes,\n                \"baseline_files\": baseline_files, \"forecast\": forecast}, \"capture-control\")\n         command = [str(out / \"toolchain/venv/bin/python\"), \"-B\", str(root / CONTROLLER), \"capture\", \"--root\", str(root), \"--out\", str(out)]\n         phase = _metadata_phase(root, out, child_env, \"metadata-capture\", command, invoke=invoke)\n-        if phase[\"status\"] != \"succeeded\": return _finish(out, profile, phase[\"status\"], phase[\"reason\"], source_ref)\n-        _validate_capture_result(root, out, profile, source_ref)\n-        return _finish(out, profile, \"diagnostics-recorded\", None, source_ref)\n+        phase_receipts.append(phase)\n+        if phase[\"status\"] != \"succeeded\": return finish(phase[\"status\"], phase[\"reason\"], source_ref)\n+        if not synthetic_transport:\n+            _require_production_terminals(root, out, child_env, profile, phase_receipts)\n+        _validate_capture_result(root, out, profile, source_ref, synthetic_transport=synthetic_transport)\n+        production_verified = not synthetic_transport\n+        return finish(\"diagnostics-recorded\", None, source_ref)\n+    except _ProductionHold as error:\n+        return finish(\"hold\", str(error), source_ref)\n     except _ProviderReadError as error:\n         try:\n             _put(out, profile, \"reports/provider-incomplete.bin\", error.body, \"install-control\")\n@@ -1152,9 +1370,9 @@\n                    \"observed_at\": datetime.now(timezone.utc).isoformat(), \"bytes\": len(error.body), \"sha256\": _sha(error.body),\n                    \"complete\": False, \"error\": \"Public provider identity unavailable or body incomplete\"})\n         except (OSError, ValueError, RuntimeError): pass\n-        return _finish(out, profile, \"rejected\", \"PROVIDER_IDENTITY_UNAVAILABLE\", source_ref)\n+        return finish(\"rejected\", \"PROVIDER_IDENTITY_UNAVAILABLE\", source_ref)\n     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError):\n-        return _finish(out, profile, \"failed\", \"CONTROLLER_FAILED\", source_ref)\n+        return finish(\"failed\", \"CONTROLLER_FAILED\", source_ref)\n \n \n def _metadata_transport(full_artifact, terminal, *, promoted=None):\n@@ -1203,12 +1421,12 @@\n     digest = (args.artifact_digest or \"\").removeprefix(\"sha256:\")\n     if not args.artifact_id or not re.fullmatch(r\"[1-9][0-9]*\", args.artifact_id) or not SHA.fullmatch(digest):\n         raise ValueError(\"Upload action did not return an artifact identity/digest\")\n-    _store(out, profile, \"summary/transport.json\", {\"schema_version\": 1, \"state\": \"provider-only\",\n+    _MetadataWriter(out, profile=profile)._terminal(\"summary/transport.json\", _canonical({\"schema_version\": 1, \"state\": \"provider-only\",\n            \"artifact_id\": int(args.artifact_id), \"artifact_sha256\": digest, \"artifact_bytes\": None,\n            \"provider_run_id\": source[\"provider_run_id\"], \"provider_job_id\": source[\"provider_job_id\"],\n            \"producer\": source[\"producer\"], \"execution\": source[\"execution\"], \"local_download_allowed\": False,\n            \"promotion_verified\": False, \"size_observation\": \"not returned by upload action; inspect actual provider ZIP size before retrieval\",\n-           \"credit\": dict(CREDIT)}, \"terminal\")\n+           \"credit\": dict(CREDIT)}))\n     return 0\n \n \n",
+  "v1_preserved": ".tools/pv071-metadata-controller-source-v1-hold/",
+  "v1_reverse_sha256": "f904fbc90038c3feaf3e15b9996c41a603b041efe63deb5347dcfae85ea5f9e2",
+  "v2_review_closures": {
+    "attempt_vs_cleanup": "Intent before run distinguishes attempted/unknown from NOT_STARTED; production needs both actual cleanup PASS.",
+    "external_pointer": "All phase receipts/external refs in reserved terminal output; exception path uses durable run intent original handle.",
+    "production_readiness": "Both actual shared terminal/log receipts, exact commands, actual supervisor240completion/reap/EOF/log and reader shared strict full diagnostic readiness; SHA-stem/indexrole graph checks.",
+    "spool_failure": "Terminal-only poison marker and final terminal JSON line, actual prefix or explicitunknown; no ordinary control write after append retentionfailure."
+  }
+}

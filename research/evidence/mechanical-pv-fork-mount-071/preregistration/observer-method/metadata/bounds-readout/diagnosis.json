@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "status": "DIAGNOSIS_FROZEN_NO_IMPLEMENTATION",
+  "source": {
+    "credit": {
+      "c00_control_credit": false,
+      "hardware_validated": false,
+      "native_operator_qualified": false,
+      "observer_qualified": false,
+      "target_case_credit": false,
+      "vehicle_validated": false
+    },
+    "execution": "56da16cdbd1668a688d81b83ab55cd2c266f1395",
+    "execution_tree": "36d44f574cd43c6b03094e4ac33012bbbd1df85d",
+    "producer": "a2b1aa1df5c9c71767eec83cf805181a16bad981",
+    "producer_tree": "1eac5de356df1e8b59fb2fade50b6b485818f893",
+    "provider_job_id": 147520997279,
+    "provider_run_id": 48078830817,
+    "schema_version": 1
+  },
+  "root_failure_receipt": {
+    "bytes": 33116,
+    "path": ".tools/pv071-metadata-native-v3-terminal/root-verified-failure.json",
+    "sha256": "9f287bdb909064ff2c5e3c3deb6e5a9a1c1d838dff453af92ad3cf02e8a59876"
+  },
+  "pins": [
+    {
+      "bytes": 94676,
+      "path": "experiments/pv071_metadata_071.py",
+      "sha256": "f17b7a84712bfea6796136758006a074995cfc482be6a4caa21cf48b7da5fa24"
+    },
+    {
+      "bytes": 240916,
+      "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+      "sha256": "99812fc7eaa1f5db3f4911699a8aae0e86531eb8d6c65c2c6bc986a008fbb067"
+    },
+    {
+      "bytes": 38315,
+      "path": ".tools/pv071-observer-binding-source/Bnd.pyi",
+      "sha256": "a2cb301f194e0f742c82e0f053e1ecea03f744f5e58af594f9bf1b65372bb018"
+    },
+    {
+      "bytes": 638,
+      "path": ".tools/pv071-native-v5-evidence-review.json",
+      "sha256": "f61ac0f2b6c4968b80b32c043532722abdaac05fd9da2e178c223f284655a60e"
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "bytes": 140806,
+      "path": ".tools/pv071-metadata-native-v3-terminal/full-original.zip",
+      "sha256": "45b0f598b787d74931adca6cdf33317a6066c1f00fb2444aa977e8152ba4c00c"
+    },
+    {
+      "bytes": 10630,
+      "path": ".tools/pv071-metadata-native-v3-terminal/terminal-original.zip",
+      "sha256": "0770daa897b24150455f902ef490a9c8ddaba298783e7f56cbeb4d2f85cffa91"
+    },
+    {
+      "bytes": 19670,
+      "path": ".tools/pv071-metadata-native-v3-terminal/full-members/index.json",
+      "sha256": "acc7eb755e7c92d4645981cc01cc344639f625dcf8bd284efcce80cee8ec1e8c"
+    },
+    {
+      "bytes": 7391,
+      "path": ".tools/pv071-metadata-native-v3-terminal/full-members/summary/failure.json",
+      "sha256": "7accec4eaddcc4e3fa400efc6fe27a7ae09f1b3d32f6a5558b7044226e39e22f"
+    }
+  ],
+  "evidence": {
+    "index_rows": 48,
+    "physical_objects": {
+      "context": 1,
+      "brep": 12,
+      "metadata": 34,
+      "diagnostic_stream": 1,
+      "operation_status": 0
+    },
+    "metadata": {
+      "partial": 32,
+      "unavailable": 2,
+      "partial_capture_ids": [
+        "source.A",
+        "source.A.readback",
+        "source.A2",
+        "source.A2.readback",
+        "source.BIG",
+        "source.BIG.readback",
+        "source.BOVER",
+        "source.BOVER.readback",
+        "source.BSEP",
+        "source.BSEP.readback",
+        "source.BSEP2",
+        "source.BSEP2.readback",
+        "source.FACE",
+        "source.FACE.readback",
+        "source.FRAG",
+        "source.FRAG.readback",
+        "source.HIGH",
+        "source.HIGH.readback",
+        "source.LOW",
+        "source.LOW.readback",
+        "source.ROTA",
+        "source.ROTA.readback",
+        "source.ROTB",
+        "source.ROTB.readback",
+        "source.TINY",
+        "source.TINY.readback",
+        "source.UNIT",
+        "source.UNIT.readback",
+        "QSEP.argument.before",
+        "QSEP.tool.before",
+        "QSEP.argument.after",
+        "QSEP.tool.after"
+      ],
+      "unavailable_records": [
+        {
+          "availability": "unavailable",
+          "id": "QSEP.result",
+          "reason": "actual owning Shape unavailable"
+        },
+        {
+          "availability": "unavailable",
+          "id": "QSEP.result.readback",
+          "reason": "actual retained parent stream unavailable"
+        }
+      ],
+      "all_partial_native_validity": true,
+      "all_partial_brep_topology_geometry_present": true,
+      "all_partial_geometry_unsupported": [],
+      "all_partial_properties_error": {
+        "stage": "native-bounds",
+        "type": "TypeError",
+        "message": "Unable to convert function return value to a Python type! The signature was\n\t(self: OCP.OCP.Bnd.Bnd_Box) -> Bnd_Box::Limits"
+      },
+      "all_partial_bounds": {
+        "bounds_void": false,
+        "bounds_mm_hex": null
+      },
+      "nonfinite_tagged_capture_ids": [],
+      "occurrences": [
+        {
+          "captures": 32,
+          "occurrences": 86,
+          "solid_occurrences": 1,
+          "unique_entities": 34,
+          "unique_solids": 1
+        }
+      ],
+      "geometry": [
+        {
+          "adjacency_rows": 34,
+          "captures": 32,
+          "edges": 12,
+          "faces": 6,
+          "vertices": 8
+        }
+      ]
+    },
+    "unavailable_list_means": "availability != available, including32 partial; NOT34 missing shapes",
+    "operation": {
+      "id": "QSEP",
+      "owner_created": false,
+      "perform_called": false,
+      "status_committed": false,
+      "has_errors": null,
+      "has_warnings": null,
+      "completion": "unreached",
+      "first_rejection": "source.A / QSEP.argument.before before-owner-creation completeness check"
+    },
+    "diagnostics": {
+      "logical_stream_records": 2,
+      "physical_frame_objects": 1,
+      "frame_state_byte": 0,
+      "state": "unavailable",
+      "raw_frame_bytes": 17,
+      "payload_bytes": 0,
+      "native_empty_result_or_successful_empty_dump": false
+    }
+  },
+  "cause": {
+    "reader_function": "_Recorder.properties",
+    "function_line": 916,
+    "unsupported_call_line": 935,
+    "call": "bounds.Get()",
+    "actual_failure": "Pinned runtime cannot convert returned Bnd_Box::Limits to Python",
+    "source_cache": "Get annotated tuple but docs mention Limits; actual retained failure overrides annotation assumption",
+    "propagation": "properties.errors -> capture partial -> before_guard1129 rejects before owner/Perform; unavailable result/readback retained",
+    "mutation_invalid_geometry_or_nonfinite_cause_proved": false
+  },
+  "minimal_choice": {
+    "proposal_only": true,
+    "path": "Existing same Bnd_Box populated by Add_s(shape,bounds,False); retain IsVoid; read _xyz(CornerMin()) + _xyz(CornerMax())",
+    "ordering": [
+      "xmin",
+      "ymin",
+      "zmin",
+      "xmax",
+      "ymax",
+      "zmax"
+    ],
+    "cache_lines": {
+      "CornerMax": 98,
+      "CornerMin": 103,
+      "Get": 130,
+      "IsVoid": 258
+    },
+    "gap_included_by_declared_corner_API": true,
+    "qualified_prefix_reference": "_Kernel._snapshot line279 uses actual CornerMin/CornerMax; do not call positive-only _snapshot or replace Add_s",
+    "reader_xyz_line": 664,
+    "scalar_GetXMin_to_GetZMax": "Declared float alternative; choose one explicit reviewed path, no fallback roulette",
+    "unchanged": [
+      "qualified native prefix/helper",
+      "Add_s and False argument",
+      "gap/tolerances",
+      "geometry/recipe/frame",
+      "schema/field order",
+      "partial/error/finite checks and all readiness gates",
+      "caps/roster/allfalse credit"
+    ]
+  },
+  "regression_next": {
+    "root_test_author_stage": "Test-first only; no production change until independently verified hosted regression RED",
+    "exercise": "Actual reader properties function with narrow explicitly synthetic bbox surface; otherwise successful properties; Get raises retained Limits TypeError; chosen native-coordinate API supplies asymmetric signed values",
+    "positive": "Exact six ordered binary64 hex values, gap-bearing returned native points, zero errors",
+    "negative_controls": [
+      "void skips corner getters and retains bounds null",
+      "coordinate getter failure remains explicit partial/HOLD, never zero",
+      "nonfinite actual coordinate retains bits and fails readiness",
+      "no Add_s mode/gap/tolerance or source-bound substitution"
+    ],
+    "qualification": "Pure test does not qualify native behavior; new fresh guarded A/B capture still required; never retry failed B"
+  },
+  "verification": {
+    "all48_retained_gzip_raw_sizes_hashes_checked": true,
+    "all34_metadata_error_unsupported_fields_inspected": true,
+    "reader_helper_match_retained_producer_map": true,
+    "source_edits": false,
+    "tests_or_subject_native_imports": false,
+    "network_install_build_jobs": false,
+    "delegation": false
+  },
+  "limits": "Later Boolean/empty/flagged/duplicate/readback/boundary sizing/cleanup completeness beyond this failed phase remains unexecuted; root owns complete artifact/provider verification",
+  "credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  }
+}
