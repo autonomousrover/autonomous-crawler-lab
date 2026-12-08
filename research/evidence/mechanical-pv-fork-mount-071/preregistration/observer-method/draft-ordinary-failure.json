@@ -1,0 +1,372 @@
+{
+  "saved_at": "2026-12-08T08:35:25.745437+00:00",
+  "run_id": 48019422698,
+  "job_id": 147316498630,
+  "provider_observation": {
+    "status": "completed",
+    "conclusion": "failure",
+    "attempt": 1
+  },
+  "source": "5ed3fb3c1b26933b356f55a67fb18ef2213396de",
+  "tested_merge": "eb4577ee13861d89375f089baaae74d8a434347b",
+  "tree": "7309cef356bdd6a84ca0f43ef7d40dc8696d8dc9",
+  "parents": [
+    "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+    "5ed3fb3c1b26933b356f55a67fb18ef2213396de"
+  ],
+  "artifact": {
+    "id": 16148084532,
+    "bytes": 22398,
+    "sha256": "5071414719efd09723baa90faf4f5c650e9834d7a621f6619546ae76c7baf301",
+    "original": ".tools/pv071-observer-implementation-software-failure-terminal/artifact.zip"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "87fd4254da9ce0b621614c9caf493702f259425ad840b20cf0b0960b20b5df8c"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "1bacf1d732c0e530dbf04fdb91ab748dac6eca6ed9eb55f31694a961deddd6a9"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "4d421bb72d7524d0c1948b00f7e92f93e6dd2581fcfa49f163b37994b408370f"
+    },
+    "hydrate-output.log": {
+      "bytes": 11152,
+      "sha256": "66a9602cbdc88d78dc27e1d1477a6591b257320a5774b5aae5e9c664c24feb3f"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "cd5aff7ee7630e01f73f695ac3f5c0765aa80e28fd20440a31908407eef14e67"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "7b592427b0142644f4232a8d7d3c062f27dbc45d69d1c4f38fc8b963aba9eeab"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "7b592427b0142644f4232a8d7d3c062f27dbc45d69d1c4f38fc8b963aba9eeab"
+    },
+    "summary.json": {
+      "bytes": 1993,
+      "sha256": "5196401a1f3aeb9b39121acc96df50b0cd3ae4de93dc233fdf6b7bdac4b29e71"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "93b254c2e15285f54cc70fe44667a1ec29e73ea19e813b179476fa00fc6c5889"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1530,
+      "sha256": "9eaddb63937e2053b673f9bcda16ea6b50d846cc2f6d6235923557d9fec9cfe6"
+    },
+    "validate-output.log": {
+      "bytes": 90498,
+      "sha256": "3d1a8aa82d07b9ac91920cb39202b441642c3deacc9e9f7e75afbbec25f85a91"
+    },
+    "validate-terminal.json": {
+      "bytes": 1931,
+      "sha256": "cde72906f075fad0934f952bc564e8eabca002cdbf502f99a21eb33c0772a07c"
+    }
+  },
+  "phases": {
+    "hydrate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 91004059648,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 91004059648,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 91004059648,
+          "errors": [],
+          "memory_available_bytes": 15710765056,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16759275520,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48019422698-1-hydrate/checkpoint.json",
+        "checkpoint_sha256": "4d421bb72d7524d0c1948b00f7e92f93e6dd2581fcfa49f163b37994b408370f",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "hydrate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "eb4577ee13861d89375f089baaae74d8a434347b"
+        ],
+        "exit_code": 0,
+        "finished_at": 1796718416.2594888,
+        "group_rss_bytes": 492568576,
+        "heartbeat_at": 1796718416.0621128,
+        "job_id": "research-48019422698-1-hydrate",
+        "launcher_exit": 0,
+        "log_sha256": "66a9602cbdc88d78dc27e1d1477a6591b257320a5774b5aae5e9c664c24feb3f",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2427,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48019422698-1-hydrate/scratch-n7lpaedj",
+        "started_at": 1796718330.118555,
+        "status": "succeeded",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 78303817728,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 78303817728,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 78303817728,
+          "errors": [],
+          "memory_available_bytes": 15376396288,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16759275520
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    },
+    "validate": {
+      "admission": {
+        "active_jobs": [],
+        "launcher_exit": 0,
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "reasons": [],
+        "state_root": "/home/runner/.local/state/autonomousrover-dispatch",
+        "status": "ready",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 78297178112,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 78297178112,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 78297178112,
+          "errors": [],
+          "memory_available_bytes": 15379959808,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16759275520,
+          "process_rss_available": true
+        }
+      },
+      "terminal": {
+        "checkpoint": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48019422698-1-validate/checkpoint.json",
+        "checkpoint_sha256": "9eaddb63937e2053b673f9bcda16ea6b50d846cc2f6d6235923557d9fec9cfe6",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab/tools/dispatch_research_history.py",
+          "validate",
+          "/home/runner/work/_temp/research-history-dispatch",
+          "eb4577ee13861d89375f089baaae74d8a434347b"
+        ],
+        "exit_code": 1,
+        "finished_at": 1796718458.3411043,
+        "group_rss_bytes": 84824064,
+        "heartbeat_at": 1796718457.4240963,
+        "job_id": "research-48019422698-1-validate",
+        "launcher_exit": 2,
+        "log_sha256": "3d1a8aa82d07b9ac91920cb39202b441642c3deacc9e9f7e75afbbec25f85a91",
+        "policy": {
+          "max_concurrent_jobs": 1,
+          "memory_limit_mib": 2048,
+          "min_available_memory_mib": 2048,
+          "min_free_disk_gib": 6,
+          "output_limit_mib": 4,
+          "poll_seconds": 2,
+          "schema_version": 1,
+          "scratch_limit_mib": 2048,
+          "timeout_seconds": 900
+        },
+        "process_group": 2597,
+        "reason": null,
+        "schema_version": 1,
+        "scratch_path": "/home/runner/.local/state/autonomousrover-dispatch/jobs/research-48019422698-1-validate/scratch-j98b0uq3",
+        "started_at": 1796718416.382631,
+        "status": "failed",
+        "telemetry": {
+          "disk_filesystems": [
+            {
+              "free_bytes": 78297055232,
+              "path": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+            },
+            {
+              "free_bytes": 78297055232,
+              "path": "/home/runner/.local/state/autonomousrover-dispatch"
+            }
+          ],
+          "disk_free_bytes": 78297055232,
+          "errors": [],
+          "memory_available_bytes": 15609389056,
+          "memory_is_estimate": false,
+          "memory_pressure": "normal",
+          "memory_source": "/proc/meminfo",
+          "memory_total_bytes": 16759275520
+        },
+        "workspace": "/home/runner/work/autonomous-crawler-lab/autonomous-crawler-lab"
+      }
+    }
+  },
+  "runtime": {
+    "python_executable": "/usr/bin/python3",
+    "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "runner_os": "Linux",
+    "runner_arch": "X64"
+  },
+  "counts": {
+    "combined_total": 185,
+    "combined_pass": 166,
+    "combined_native_skip": 19,
+    "combined_fail": 0,
+    "combined_error": 0,
+    "new_observer_pure_pass": 6,
+    "new_observer_native_skip": 11,
+    "wrapper_pass": 7,
+    "later_research_total": 6,
+    "later_research_fail": 1,
+    "later_research_error": 0
+  },
+  "actual_suite_counts": [
+    [
+      "7",
+      "0.066"
+    ],
+    [
+      "185",
+      "35.789"
+    ],
+    [
+      "4",
+      "0.005"
+    ],
+    [
+      "13",
+      "0.130"
+    ],
+    [
+      "10",
+      "0.033"
+    ],
+    [
+      "9",
+      "0.015"
+    ],
+    [
+      "8",
+      "0.058"
+    ],
+    [
+      "6",
+      "0.029"
+    ],
+    [
+      "8",
+      "0.027"
+    ],
+    [
+      "135",
+      "0.729"
+    ],
+    [
+      "21",
+      "0.130"
+    ],
+    [
+      "6",
+      "2.100"
+    ]
+  ],
+  "pure_pass_ids": [
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_complete_forecast_equality_admits_and_one_byte_short_refuses",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_full_fifteen_blob_packing_is_forecast_for_one_and_three_nodes",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_invalid_mode_and_control_target_plan_fail_before_native_import",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_nonzero_real_headroom_is_not_the_small_begin_completion_hold",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_rotation_expansion_slots_and_component_caps_are_counted",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverPureTests.test_running_operation_and_missing_source_query_refuse"
+  ],
+  "native_skipped_ids": [
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_actual_source_geometry_and_mutated_section_refs_are_rejected",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_direction_and_automatic_readback_lineage_bind_real_proofs",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_empty_seeds_and_real_empty_input_warning_guard",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_owning_native_warning_and_error_keep_accessible_results_and_full_streams",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_postperform_retention_failure_preserves_begin_and_no_eligible_result",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_nonzero_insufficient_storage_starts_no_perform_or_begin",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer",
+    "test_mechanical_r2_pv_fork_observer_071.ObserverNativeTests.test_three_real_operations_commit_before_readback_children_and_one_summary"
+  ],
+  "failure_ids": [
+    "test_registered_history_and_snapshot_evidence (test_research_history.ResearchHistoryTests.test_registered_history_and_snapshot_evidence)"
+  ],
+  "root_cause": {
+    "kind": "stale research notebook artifact digest",
+    "path": "research/notebooks/mechanical-pv-fork-mount-071.md",
+    "registered_sha256": "7c51ed92111711a60f813d6db8144786f5102faabe8ca0431b01120d5cda2909",
+    "actual_sha256": "64ffc58e73a81382fa039b182f6403d3f8faf2b9a0073213e43856e2658a580d",
+    "authoring_cause": "Root preparation excludednotebookfromregfiles when refreshing currentartifactpins; existingnotebookartifactentry stayedstale afterprogressappend. PriorREDs stoppedbeforethischeck.",
+    "failed_test": "Existingresearch_historyregressioncorrectlydetects mismatch; no testcasechange needed.",
+    "minimal_fix": "RefreshoneexistingartifactSHA toactualfrozenNotebookbytes;preservefailedproviderdata; no validator/test/geometry/policychanges."
+  },
+  "remaining_direct_audits_viewer_build_reached": false,
+  "native_or_target_qualified": false,
+  "cleanup_independently_inventoried": false
+}
