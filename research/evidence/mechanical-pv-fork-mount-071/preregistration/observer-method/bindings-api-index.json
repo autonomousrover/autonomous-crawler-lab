@@ -1,0 +1,544 @@
+{
+  "saved_at": "2026-12-08T06:10:54.221496+00:00",
+  "package": "cadquery-ocp-stubs",
+  "version": "8.0.1.1.0",
+  "source_acquisition": ".tools/pv071-observer-binding-source/acquisition.json",
+  "source_only": true,
+  "runtime_behavior_qualified": false,
+  "members": [
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Surface",
+      "member": "__init__",
+      "line": 939,
+      "signature": "def __init__(self) -> None: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Surface",
+      "member": "__init__",
+      "line": 942,
+      "signature": "def __init__(self, F: OCP.TopoDS.TopoDS_Face, R: bool=True) -> None: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Surface",
+      "member": "GetType",
+      "line": 783,
+      "signature": "def GetType(self) -> OCP.GeomAbs.GeomAbs_SurfaceType: ...",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Surface",
+      "member": "Plane",
+      "line": 863,
+      "signature": "def Plane(self) -> OCP.gp.gp_Pln: ...",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Surface",
+      "member": "Trsf",
+      "line": 904,
+      "signature": "def Trsf(self) -> OCP.gp.gp_Trsf:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "__init__",
+      "line": 451,
+      "signature": "def __init__(self) -> None: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "__init__",
+      "line": 454,
+      "signature": "def __init__(self, E: OCP.TopoDS.TopoDS_Edge) -> None: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "__init__",
+      "line": 457,
+      "signature": "def __init__(self, E: OCP.TopoDS.TopoDS_Edge, F: OCP.TopoDS.TopoDS_Face) -> None: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "GetType",
+      "line": 316,
+      "signature": "def GetType(self) -> OCP.GeomAbs.GeomAbs_CurveType: ...",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "Line",
+      "line": 378,
+      "signature": "def Line(self) -> OCP.gp.gp_Lin: ...",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "FirstParameter",
+      "line": 304,
+      "signature": "def FirstParameter(self) -> float: ...",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "LastParameter",
+      "line": 376,
+      "signature": "def LastParameter(self) -> float: ...",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "Value",
+      "line": 445,
+      "signature": "def Value(self, theU: float) -> OCP.gp.gp_Pnt:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.BRepAdaptor",
+      "class": "BRepAdaptor_Curve",
+      "member": "Trsf",
+      "line": 440,
+      "signature": "def Trsf(self) -> OCP.gp.gp_Trsf:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepAdaptor.pyi",
+      "source_sha256": "f0e5867efbc59a41c434daa0e50f9674150e79cb9ce0afe5948cae3e8ddd1d80"
+    },
+    {
+      "module": "OCP.Bnd",
+      "class": "Bnd_Box",
+      "member": "IsVoid",
+      "line": 258,
+      "signature": "def IsVoid(self) -> bool:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/Bnd.pyi",
+      "source_sha256": "a2cb301f194e0f742c82e0f053e1ecea03f744f5e58af594f9bf1b65372bb018"
+    },
+    {
+      "module": "OCP.Bnd",
+      "class": "Bnd_Box",
+      "member": "Get",
+      "line": 130,
+      "signature": "def Get(self) -> tuple[float,float,float,float,float,float]:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/Bnd.pyi",
+      "source_sha256": "a2cb301f194e0f742c82e0f053e1ecea03f744f5e58af594f9bf1b65372bb018"
+    },
+    {
+      "module": "OCP.Bnd",
+      "class": "Bnd_Box",
+      "member": "GetGap",
+      "line": 137,
+      "signature": "def GetGap(self) -> float:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/Bnd.pyi",
+      "source_sha256": "a2cb301f194e0f742c82e0f053e1ecea03f744f5e58af594f9bf1b65372bb018"
+    },
+    {
+      "module": "OCP.BRepCheck",
+      "class": "BRepCheck_Analyzer",
+      "member": "__init__",
+      "line": 132,
+      "signature": "def __init__(self, S: OCP.TopoDS.TopoDS_Shape, GeomControls: bool=True, theIsParallel: bool=False, theIsExact: bool=False) -> None: ...",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/BRepCheck.pyi",
+      "source_sha256": "5fbe06a8dee4a58080372d888b11a61a466a15c323712774f47cc4f4b2f201e0"
+    },
+    {
+      "module": "OCP.BRepCheck",
+      "class": "BRepCheck_Analyzer",
+      "member": "IsValid",
+      "line": 110,
+      "signature": "def IsValid(self, S: OCP.TopoDS.TopoDS_Shape) -> bool:",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepCheck.pyi",
+      "source_sha256": "5fbe06a8dee4a58080372d888b11a61a466a15c323712774f47cc4f4b2f201e0"
+    },
+    {
+      "module": "OCP.BRepCheck",
+      "class": "BRepCheck_Analyzer",
+      "member": "IsValid",
+      "line": 118,
+      "signature": "def IsValid(self) -> bool: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepCheck.pyi",
+      "source_sha256": "5fbe06a8dee4a58080372d888b11a61a466a15c323712774f47cc4f4b2f201e0"
+    },
+    {
+      "module": "OCP.BRepGProp",
+      "class": "BRepGProp",
+      "member": "VolumeProperties_s",
+      "line": 69,
+      "signature": "def VolumeProperties_s(S: OCP.TopoDS.TopoDS_Shape, VProps: OCP.GProp.GProp_GProps, OnlyClosed: bool=False, SkipShared: bool=False, UseTriangulation: bool=False) -> None:",
+      "decorators": [
+        "staticmethod",
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepGProp.pyi",
+      "source_sha256": "641b8fbcd5da317d250ba32a52965ce30c01cf129a50a6a0db9dc534cc542a7d"
+    },
+    {
+      "module": "OCP.BRepGProp",
+      "class": "BRepGProp",
+      "member": "VolumeProperties_s",
+      "line": 78,
+      "signature": "def VolumeProperties_s(S: OCP.TopoDS.TopoDS_Shape, VProps: OCP.GProp.GProp_GProps, Eps: float, OnlyClosed: bool=False, SkipShared: bool=False) -> float: ...",
+      "decorators": [
+        "staticmethod",
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepGProp.pyi",
+      "source_sha256": "641b8fbcd5da317d250ba32a52965ce30c01cf129a50a6a0db9dc534cc542a7d"
+    },
+    {
+      "module": "OCP.BRepGProp",
+      "class": "BRepGProp",
+      "member": "SurfaceProperties_s",
+      "line": 45,
+      "signature": "def SurfaceProperties_s(S: OCP.TopoDS.TopoDS_Shape, SProps: OCP.GProp.GProp_GProps, SkipShared: bool=False, UseTriangulation: bool=False) -> None:",
+      "decorators": [
+        "staticmethod",
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepGProp.pyi",
+      "source_sha256": "641b8fbcd5da317d250ba32a52965ce30c01cf129a50a6a0db9dc534cc542a7d"
+    },
+    {
+      "module": "OCP.BRepGProp",
+      "class": "BRepGProp",
+      "member": "SurfaceProperties_s",
+      "line": 54,
+      "signature": "def SurfaceProperties_s(S: OCP.TopoDS.TopoDS_Shape, SProps: OCP.GProp.GProp_GProps, Eps: float, SkipShared: bool=False) -> float: ...",
+      "decorators": [
+        "staticmethod",
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepGProp.pyi",
+      "source_sha256": "641b8fbcd5da317d250ba32a52965ce30c01cf129a50a6a0db9dc534cc542a7d"
+    },
+    {
+      "module": "OCP.BRepGProp",
+      "class": "BRepGProp",
+      "member": "LinearProperties_s",
+      "line": 38,
+      "signature": "def LinearProperties_s(S: OCP.TopoDS.TopoDS_Shape, LProps: OCP.GProp.GProp_GProps, SkipShared: bool=False, UseTriangulation: bool=False) -> None:",
+      "decorators": [
+        "staticmethod"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepGProp.pyi",
+      "source_sha256": "641b8fbcd5da317d250ba32a52965ce30c01cf129a50a6a0db9dc534cc542a7d"
+    },
+    {
+      "module": "OCP.BRepBndLib",
+      "class": "BRepBndLib",
+      "member": "Add_s",
+      "line": 36,
+      "signature": "def Add_s(S: OCP.TopoDS.TopoDS_Shape, B: OCP.Bnd.Bnd_Box, useTriangulation: bool=True) -> None:",
+      "decorators": [
+        "staticmethod"
+      ],
+      "source": ".tools/pv071-observer-binding-source/BRepBndLib.pyi",
+      "source_sha256": "df85c1e8c914c848a2993408b76b735039237e49825472dcc80292b69f4981f9"
+    },
+    {
+      "module": "OCP.GProp",
+      "class": "GProp_GProps",
+      "member": "__init__",
+      "line": 95,
+      "signature": "def __init__(self) -> None: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/GProp.pyi",
+      "source_sha256": "4efb9a9a0cc865243ac35a3f7c2fd6beb94b63dd3467383c21fff551b4268b1d"
+    },
+    {
+      "module": "OCP.GProp",
+      "class": "GProp_GProps",
+      "member": "__init__",
+      "line": 98,
+      "signature": "def __init__(self, SystemLocation: OCP.gp.gp_Pnt) -> None: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/GProp.pyi",
+      "source_sha256": "4efb9a9a0cc865243ac35a3f7c2fd6beb94b63dd3467383c21fff551b4268b1d"
+    },
+    {
+      "module": "OCP.GProp",
+      "class": "GProp_GProps",
+      "member": "Mass",
+      "line": 64,
+      "signature": "def Mass(self) -> float:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/GProp.pyi",
+      "source_sha256": "4efb9a9a0cc865243ac35a3f7c2fd6beb94b63dd3467383c21fff551b4268b1d"
+    },
+    {
+      "module": "OCP.GProp",
+      "class": "GProp_GProps",
+      "member": "CentreOfMass",
+      "line": 59,
+      "signature": "def CentreOfMass(self) -> OCP.gp.gp_Pnt:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/GProp.pyi",
+      "source_sha256": "4efb9a9a0cc865243ac35a3f7c2fd6beb94b63dd3467383c21fff551b4268b1d"
+    },
+    {
+      "module": "OCP.GProp",
+      "class": "GProp_GProps",
+      "member": "MatrixOfInertia",
+      "line": 69,
+      "signature": "def MatrixOfInertia(self) -> OCP.gp.gp_Mat:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/GProp.pyi",
+      "source_sha256": "4efb9a9a0cc865243ac35a3f7c2fd6beb94b63dd3467383c21fff551b4268b1d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Pnt",
+      "member": "Coord",
+      "line": 4708,
+      "signature": "def Coord(self, theIndex: int) -> float:",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Pnt",
+      "member": "Coord",
+      "line": 4718,
+      "signature": "def Coord(self) -> tuple[float,float,float]: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Pnt",
+      "member": "Coord",
+      "line": 4721,
+      "signature": "def Coord(self) -> gp_XYZ: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Dir",
+      "member": "Coord",
+      "line": 1754,
+      "signature": "def Coord(self, theIndex: int) -> float:",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Dir",
+      "member": "Coord",
+      "line": 1762,
+      "signature": "def Coord(self) -> tuple[float,float,float]: ...",
+      "decorators": [
+        "overload"
+      ],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Ax1",
+      "member": "Location",
+      "line": 260,
+      "signature": "def Location(self) -> gp_Pnt:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Ax1",
+      "member": "Direction",
+      "line": 230,
+      "signature": "def Direction(self) -> gp_Dir:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Pln",
+      "member": "Axis",
+      "line": 4482,
+      "signature": "def Axis(self) -> gp_Ax1:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Pln",
+      "member": "Location",
+      "line": 4531,
+      "signature": "def Location(self) -> gp_Pnt:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Lin",
+      "member": "Location",
+      "line": 3460,
+      "signature": "def Location(self) -> gp_Pnt:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Lin",
+      "member": "Direction",
+      "line": 3442,
+      "signature": "def Direction(self) -> gp_Dir:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Pnt",
+      "member": "X",
+      "line": 4845,
+      "signature": "def X(self) -> float:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Pnt",
+      "member": "Y",
+      "line": 4855,
+      "signature": "def Y(self) -> float:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Pnt",
+      "member": "Z",
+      "line": 4860,
+      "signature": "def Z(self) -> float:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Dir",
+      "member": "X",
+      "line": 1915,
+      "signature": "def X(self) -> float:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Dir",
+      "member": "Y",
+      "line": 1925,
+      "signature": "def Y(self) -> float:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    },
+    {
+      "module": "OCP.gp",
+      "class": "gp_Dir",
+      "member": "Z",
+      "line": 1930,
+      "signature": "def Z(self) -> float:",
+      "decorators": [],
+      "source": ".tools/pv071-observer-binding-source/gp.pyi",
+      "source_sha256": "746b9c3f073902012e6e7b0a9c61fc2bb17ddc7478f0d9fa621052c27225b46d"
+    }
+  ],
+  "missing": [],
+  "existing_bindings": "BRep_Tool.Pnt_s/TopoDS.Vertex declarations and native10 positive execution retained in prior cast/native-method evidence",
+  "persistence": "deserialize_shape(bytes)/serialize_shape already dynamically exercised by frozennative tests; exact runtime source-file hashes still to be captured by future guarded qualifier",
+  "cautions": [
+    "Declarations are source evidence, not executed binding qualification.",
+    "gp_Dir.Coord has multiple same-arity declarations; prefer the separately declared X/Y/Z float getters until native behavior is checked.",
+    "BRepAdaptor Plane/Line/Trsf declarations do not alone prove transform composition. Actual placed/oriented face and edge fixtures must validate native frame handling before target use.",
+    "No distance-binding or arbitrary nonconvex containment certificate is qualified by this source audit.",
+    "No whole-wheel hash verification or CAD/runtime import was performed."
+  ]
+}

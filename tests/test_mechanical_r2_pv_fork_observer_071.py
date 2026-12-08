@@ -196,10 +196,38 @@ class ObserverPureTests(ObserverSubject):
         envelope = self.envelope(store, [ref])
         active = next(s for s in envelope["store_audit"]["shards"] if s["state"] == "ACTIVE")
         limits = {**store.limits, "detail_expanded_bytes": active["bytes"] + 3 * 4096 - 1}
-        rotated = self.forecast("QTHREE", self.with_limits(envelope, limits), limits)
+        too_small = self.forecast("QTHREE", self.with_limits(envelope, limits), limits)
+        self.assertIs(too_small["admitted"], False, too_small)
+        self.assertIn("SUMMARY_TEMPLATE_LIMIT", too_small["reason_codes"])
+
+        # A real default-cap store leaves room for the complete group summary.
+        # Fill a genuine ACTIVE ledger; no invented audit counters or observed
+        # byte counts are substituted for actual store receipts.
+        rotation_store = self.store()
+        rotation_refs = [rotation_store.retain_blob(
+            "C03", "descriptor", canonical({"pure_rotation_ref": i, "target_case_credit": False}))
+            for i in range(16)]
+        self.assertEqual(len({ref["expanded_sha256"] for ref in rotation_refs}), 16)
+        detail_cap = rotation_store.limits["detail_expanded_bytes"]
+        threshold = detail_cap - 3 * 4096
+        for i in range(64):
+            rotation_store.begin_operation("C03", "FILL" + str(i).zfill(2), rotation_refs)
+            rotation_store.commit_operation("FILL" + str(i).zfill(2), rotation_refs)
+            actual = rotation_store.audit()
+            active_rotation = next(s for s in actual["shards"] if s["state"] == "ACTIVE")
+            if active_rotation["bytes"] > threshold:
+                break
+        else:
+            self.fail("64 bounded prior operations did not create the required real rotation baseline")
+        self.assertGreater(active_rotation["bytes"], threshold)
+        self.assertLessEqual(active_rotation["bytes"], detail_cap)
+        rotation_envelope = self.envelope(rotation_store, rotation_refs)
+        rotated = self.forecast("QTHREE", rotation_envelope, rotation_store.limits)
         self.assertIs(rotated["admitted"], True, rotated)
         self.assertIs(rotated["rotation"], True)
+        self.assertEqual(rotated["new_ledger_slots"], 1)
         self.assertEqual(rotated["terms"]["rotation_bytes"], 262144)
+        self.assertEqual(self.envelope(rotation_store, rotation_refs), rotation_envelope)
         for key, value, code in (("case_shards", 1, "CASE_SHARDS"),
                                  ("total_shards", 1, "GLOBAL_SHARDS"),
                                  ("gzip_bytes", 262143, "COMPONENT_GZIP_LIMIT")):
@@ -299,6 +327,64 @@ class ObserverNativeTests(ObserverSubject):
         value = envelope[ref["section"]]
         self.assertIsNotNone(value)
         self.assertEqual(sha(canonical(value)), ref["section_sha256"])
+        if ref["section"] == "native_state":
+            # Independent retained-data decoder, never the production codec.
+            self.assertIs(type(value["schema_version"]), int)
+            self.assertEqual(value["schema_version"], 2)
+            packed = value["occurrences"]
+            self.assertIs(type(packed), dict)
+            self.assertEqual(set(packed), {"encoding", "count", "rows", "expanded_sha256"})
+            self.assertIs(type(packed["encoding"]), str)
+            self.assertEqual(packed["encoding"], "pv071-topology-tuples-v1")
+            self.assertIs(type(packed["count"]), int)
+            self.assertGreaterEqual(packed["count"], 1)
+            self.assertLessEqual(packed["count"], 192)
+            self.assertIs(type(packed["rows"]), list)
+            self.assertEqual(len(packed["rows"]), packed["count"])
+            self.assertIs(type(packed["expanded_sha256"]), str)
+            allowed_types = {"TopAbs_" + name for name in
+                             ("COMPOUND", "COMPSOLID", "SOLID", "SHELL", "FACE", "WIRE", "EDGE", "VERTEX", "SHAPE")}
+            allowed_orientations = {"TopAbs_Orientation.TopAbs_" + name for name in
+                                    ("FORWARD", "REVERSED", "INTERNAL", "EXTERNAL")}
+            full_rows = []
+            for items in packed["rows"]:
+                self.assertIs(type(items), list)
+                self.assertEqual(len(items), 5)
+                kind, orientation, placement, flags, tolerance = items
+                self.assertIs(type(kind), str)
+                self.assertIs(type(orientation), str)
+                self.assertIn(kind, allowed_types)
+                self.assertIn(orientation, allowed_orientations)
+                self.assertIs(type(placement), list)
+                self.assertEqual(len(placement), 3)
+                for line in placement:
+                    self.assertIs(type(line), list)
+                    self.assertEqual(len(line), 4)
+                    for number in line:
+                        self.assertIs(type(number), float, "Native binary64 cannot be coerced from int/bool")
+                        self.assertTrue(math.isfinite(number))
+                self.assertIs(type(flags), list)
+                self.assertEqual(len(flags), 7)
+                for flag in flags:
+                    self.assertIs(type(flag), bool)
+                full = {"type": kind, "orientation": orientation,
+                        "placement": [line[:] for line in placement], "flags": flags[:]}
+                if kind in ("TopAbs_FACE", "TopAbs_EDGE", "TopAbs_VERTEX"):
+                    self.assertIs(type(tolerance), str)
+                    try:
+                        number = float.fromhex(tolerance)
+                    except (ValueError, OverflowError):
+                        self.fail("Retained native tolerance must be canonical binary64 hex")
+                    self.assertTrue(math.isfinite(number))
+                    self.assertGreaterEqual(number, 0)
+                    self.assertEqual(number.hex(), tolerance)
+                    full["tolerance_mm_hex"] = tolerance
+                else:
+                    self.assertIsNone(tolerance)
+                full_rows.append(full)
+            reconstructed = canonical(full_rows)
+            self.assertLessEqual(len(reconstructed), 65536)
+            self.assertEqual(sha(reconstructed), packed["expanded_sha256"])
         self.assertIs(envelope["binding"]["target_case_credit"], False)
         local = envelope["binding"]["native_state_section"]
         self.assertEqual(local["section_sha256"], sha(canonical(envelope["native_state"])))
