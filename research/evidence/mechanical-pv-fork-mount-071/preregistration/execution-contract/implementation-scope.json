@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "Sharedimportguardimplemented/source-reviewedafterverifiedsemanticRED; fullordinaryGREENpending; native/targetgatesopen.",
-  "base_source": "f7248cef012deae6f10f3c4d36573f1f236fb2f5",
-  "base_tree": "8b4f417320624fdc17a5185c3ddba6096e722380",
+  "state": "One-wordimportdiagnosticfixafteractualimplementationfailure; fullordinaryvalidationpending.",
+  "base_source": "289b960e4a3c30f9aad3abdceb9e63489be943ae",
+  "base_tree": "7e33797338ce0b8c6f818dea74c666edc0deffeb",
   "source_sha256": {
     "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
@@ -34,8 +34,8 @@
     "Complete66/6/12metadata/readiness/cleanup/durabilitythenzero-skipobserver.",
     "Fullactualowner/query/frame/masktargetscope/C00-C09 andoriginalfit/manufacturing/production-review/loaded-platform/finalpublication."
   ],
-  "assembled_at": "2026-12-08T13:32:21.986830+00:00",
-  "revision": 14,
+  "assembled_at": "2026-12-08T13:46:56.141554+00:00",
+  "revision": 15,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -299,7 +299,7 @@
     "profile": {
       "path": "configs/mechanical-r2/pv071-metadata-profile.json",
       "bytes": 26972,
-      "sha256": "4dc96e8c640f78af1860575d7b0b6d090fc583dde77b14c387fcbe435bbfa44f"
+      "sha256": "b9e2fc91ee5117fe773ec4ec57e84466e6634b1d7fcf7776383b66cb4ad008be"
     },
     "test": {
       "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
@@ -329,12 +329,12 @@
       "tools/pv071_metadata_ci.py": {
         "path": "tools/pv071_metadata_ci.py",
         "bytes": 86718,
-        "sha256": "2031bda35c38415a75fdbddd67094f7f90958770eb0f0430fbc38167403de7df"
+        "sha256": "d8010691b2983b3044b2dbf05d5ce9bd4fe15df13ad34581788b5bfdadf8761c"
       },
       "experiments/pv071_metadata_071.py": {
         "path": "experiments/pv071_metadata_071.py",
         "bytes": 94676,
-        "sha256": "7ef294d9ea33a451d59423e0af95d096fab5a1c0d5172a9b8b96c6120623a39b"
+        "sha256": "f17b7a84712bfea6796136758006a074995cfc482be6a4caa21cf48b7da5fa24"
       }
     },
     "ordinary_current_observed": false,
@@ -589,6 +589,88 @@
       "no_new_native_run": true,
       "engineering_credit": false,
       "next": "IndependentlyreviewexactpacketthenpublishdraftPR40/observeactualfullordinaryresult. FullordinaryPASSandfreshimmutablelaunchreviewrequiredfornewnativecapture; neverretryoldB."
+    },
+    "import_diagnostic_correction": {
+      "schema_version": 1,
+      "prepared_at": "2026-12-08T13:46:56.141554+00:00",
+      "state": "One-word diagnostic correction; independent final packet/auth review and full hosted validation pending",
+      "base": "289b960e4a3c30f9aad3abdceb9e63489be943ae",
+      "local_base": "4dc39e371653370fccccdf2b7e11dda875bcbeb7",
+      "base_tree": "7e33797338ce0b8c6f818dea74c666edc0deffeb",
+      "source_files": {
+        "experiments/mechanical_r2_pv_fork_mount_native_071.py": {
+          "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+          "bytes": 240916,
+          "sha256": "99812fc7eaa1f5db3f4911699a8aae0e86531eb8d6c65c2c6bc986a008fbb067"
+        },
+        "tools/pv071_native_ci.py": {
+          "path": "tools/pv071_native_ci.py",
+          "bytes": 41032,
+          "sha256": "7e6739dc9931d1bb30e58bb7cf9be585177c0ff2fb85abd6596a072ca8ae72cb"
+        },
+        "tests/test_mechanical_r2_pv_fork_ci_071.py": {
+          "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+          "bytes": 21958,
+          "sha256": "c670ce35189587e6dbd8d7ed5f3965de871b5f7473fe9dc4b126011c00b87760"
+        },
+        "configs/mechanical-r2/pv071-metadata-profile.json": {
+          "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+          "bytes": 26972,
+          "sha256": "b9e2fc91ee5117fe773ec4ec57e84466e6634b1d7fcf7776383b66cb4ad008be"
+        },
+        "tools/pv071_metadata_ci.py": {
+          "path": "tools/pv071_metadata_ci.py",
+          "bytes": 86718,
+          "sha256": "d8010691b2983b3044b2dbf05d5ce9bd4fe15df13ad34581788b5bfdadf8761c"
+        },
+        "experiments/pv071_metadata_071.py": {
+          "path": "experiments/pv071_metadata_071.py",
+          "bytes": 94676,
+          "sha256": "f17b7a84712bfea6796136758006a074995cfc482be6a4caa21cf48b7da5fa24"
+        }
+      },
+      "frozen_test": {
+        "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+        "bytes": 84576,
+        "sha256": "f189f6ef46b63bce1d8bb976f34fb1e9eb25687487c891b3626d5c37fbf878f7"
+      },
+      "failure": {
+        "run": 48071723181,
+        "job": 147496024986,
+        "source": "289b960e4a3c30f9aad3abdceb9e63489be943ae",
+        "tested_merge": "370c437b436229b026f521d3a0184345a3a176f8",
+        "tree": "7e33797338ce0b8c6f818dea74c666edc0deffeb",
+        "total": 195,
+        "pass": 175,
+        "explicit_skip": 19,
+        "fail": 1,
+        "error": 0,
+        "wrapper_pass": 7,
+        "subtest": "wrong-fixed-extension-origin",
+        "actual_rejection": "ValueError: Observer fixed spec location/loader changed: OCP.OCP",
+        "assertion": "Frozenregex(?i)origin doesnotmatchmessage",
+        "no_resource_stop": true,
+        "later_audits_build": false,
+        "receipt": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/implementation-failure.json",
+        "original": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/implementation-failure-provider.zip"
+      },
+      "correction": "Exactlyonehelpermessagewordlocation\u2192origin; samepredicate/ValueError/rejection, no frozenassertion change. Otherchangesonlyhelper/profileauthenticationliterals/threeFilePins.",
+      "source_and_failure_review": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/diagnostic-review.json",
+      "auth_rebind": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/metadata/import-ownership/diagnostic-auth-rebind.json",
+      "expected_ordinary": {
+        "total": 195,
+        "pass": 176,
+        "explicit_skip": 19,
+        "fail": 0,
+        "error": 0,
+        "observed": false
+      },
+      "qualified_prefix_unchanged": true,
+      "geometry_policies_template_native10_observer17_unchanged": true,
+      "native_package_behavior_unverified": true,
+      "new_native_run": false,
+      "engineering_credit": false,
+      "next": "Independentexactpacket+coupledauthreview, thensourcecheckpoint/draftPR40publicationandfullhostedordinaryverification. No nativebeforefullGREEN/freshlaunchreview."
     }
   }
 }

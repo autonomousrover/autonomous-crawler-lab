@@ -1774,7 +1774,7 @@ def _obs_native_import_spec071(spec, name, path, package, extension, label):
     if spec is None or getattr(spec, "name", None) != name:
         raise ValueError("Observer " + label + " spec name changed: " + name[:160])
     if getattr(spec, "has_location", None) is not True:
-        raise ValueError("Observer " + label + " spec location/loader changed: " + name[:160])
+        raise ValueError("Observer " + label + " spec origin/loader changed: " + name[:160])
     if getattr(spec, "origin", None) is None or Path(spec.origin) != path:
         raise ValueError("Observer " + label + " origin changed: " + name[:160])
     loader = getattr(spec, "loader", None)

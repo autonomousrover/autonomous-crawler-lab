@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "DIAGNOSTIC_ONLY_SOURCE_FROZEN_UNEXECUTED",
+  "helper": {
+    "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+    "bytes": 240916,
+    "sha256": "99812fc7eaa1f5db3f4911699a8aae0e86531eb8d6c65c2c6bc986a008fbb067"
+  },
+  "old_helper": {
+    "bytes": 240918,
+    "sha256": "4f2c5a042fcafbb1b0ae28f0c5738274dd37d8db900e5207f0b0956f828d2c04"
+  },
+  "change": {
+    "function": "_obs_native_import_spec071",
+    "old_message_fragment": " spec location/loader changed: ",
+    "new_message_fragment": " spec origin/loader changed: ",
+    "occurrences": 1,
+    "branch_and_ValueError_rejection_unchanged": true,
+    "functional_predicate_change": false
+  },
+  "snapshot": {
+    "directory": ".tools/pv071-import-guard-diagnostic-before/",
+    "old_helper_file": "mechanical_r2_pv_fork_mount_native_071.py",
+    "files": 3,
+    "create_only": true,
+    "copy_readbacks_equal": true,
+    "index_sha256": "332398e10645ff53d61fcdb4266f30ed12714a0a4cb6ab00afafab07e85d523f"
+  },
+  "verification": {
+    "AST": "PASS",
+    "new_source_equals_exact_one_message_replacement": true,
+    "one_fragment_inverse_restores_original_body_and_hash": true,
+    "restored_bytes": 240918,
+    "restored_sha256": "4f2c5a042fcafbb1b0ae28f0c5738274dd37d8db900e5207f0b0956f828d2c04",
+    "qualified_prefix_bytes": 42423,
+    "qualified_prefix_sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "tests_executed": false,
+    "subject_native_imports": false,
+    "network": false,
+    "installs_jobs_publication": false,
+    "delegation": false,
+    "other_authentication_sources_edited": false
+  },
+  "root_reported_context": {
+    "run_id": 48071723181,
+    "job_id": 147496024986,
+    "sole_subtest": "wrong-fixed-extension-origin",
+    "otherwise_correct_rejection": "ValueError: Observer fixed spec location/loader changed: OCP.OCP",
+    "frozen_expected_regex": "(?i)origin",
+    "valid_public_wrapper_positive_passed": true,
+    "independent_provider_tree_audit_by_this_worker": false,
+    "later_audit_build_reached": false
+  },
+  "remaining": "Root independent evidence/source review, authentication rebinds and new guarded hosted verification; no native qualification added",
+  "credit": {"c00_control_credit": false, "hardware_validated": false, "native_operator_qualified": false, "observer_qualified": false, "target_case_credit": false, "vehicle_validated": false}
+}
