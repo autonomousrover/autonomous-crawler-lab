@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "state": "TEST-ONLY pure evidence/coverage boundary; hosted RED unobserved and implementation absent",
+  "ownership": [
+    "tests/test_mechanical_r2_pv_fork_evidence_071.py",
+    ".tools/pv071-evidence-test-contract.md",
+    ".tools/pv071-evidence-test-contract.json"
+  ],
+  "test": {
+    "path": "tests/test_mechanical_r2_pv_fork_evidence_071.py",
+    "bytes": 30326,
+    "sha256": "b7cb96419817e08a96e89724bc0f58b37e7ad0d902ad0f2aaf7ce0aa60aef8ba"
+  },
+  "human_contract": {
+    "path": ".tools/pv071-evidence-test-contract.md",
+    "bytes": 12010,
+    "sha256": "d20cc7bdaea482e1e3d0e8015eb6ed88b3c1dcd4e949515e7714c7e37cd7ce56"
+  },
+  "method_count": 18,
+  "methods": [
+    "test_32_committed_operations_are_64_frames_in_one_detail_slot",
+    "test_fsynced_current_receipts_gate_any_dependent_verdict",
+    "test_seal_retains_exact_raw_framed_bytes_and_the_same_logical_slot",
+    "test_torn_and_valid_unadvertised_result_tails_are_preserved_not_promoted",
+    "test_active_sealed_summary_and_external_details_share_8_and_48_limits",
+    "test_rotation_charges_real_raw_gzip_index_and_current_overlap",
+    "test_interrupted_index_promotion_preserves_raw_prefix_and_prior_blobs",
+    "test_reserved_terminal_survives_fsync_fault_without_claiming_native_success",
+    "test_shared_blob_counts_physical_per_case_aggregate_and_logical_bytes",
+    "test_tighter_expansion_caps_charge_shared_payload_once_per_case",
+    "test_corrupt_raw_and_escaping_or_unknown_blob_references_are_rejected",
+    "test_cycles_unknown_source_and_operation_blob_relabeling_write_nothing",
+    "test_oversize_refusal_happens_before_any_write_and_keeps_prior_evidence",
+    "test_operation_replay_unknown_case_and_missing_result_cannot_gain_credit",
+    "test_recovery_rejects_corrupt_committed_prefix_and_foreign_current_generation",
+    "test_limit_overrides_only_tighten_and_cannot_spend_terminal_reserve",
+    "test_real_source_compiler_conserves_59_19_6_64_and_rejects_missing_duplicates",
+    "test_storage_completion_does_not_qualify_native_geometry_or_vehicle"
+  ],
+  "review_basis": [
+    {
+      "path": ".tools/pv071-collector-contract-v2-review.md",
+      "bytes": 1681,
+      "sha256": "9f2981026e16413589ee44d85508c5cc60081aab93bfaea6c7571bcdcf5fab6a"
+    },
+    {
+      "path": ".tools/pv071-collector-contract-v2-review.json",
+      "bytes": 340,
+      "sha256": "49c53e95fbf1bb5628a9db851f51d9188236639b58a7eeef7e4d3eff4b01942b"
+    }
+  ],
+  "unchanged_source": {
+    "pure_helper": {
+      "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+      "bytes": 21121,
+      "sha256": "e4b24a8a9813cc6151982889b8245807784af1572db5581b24b11e43611d466d"
+    },
+    "old_pure_tests": {
+      "path": "tests/test_mechanical_r2_pv_fork_071.py",
+      "bytes": 16412,
+      "sha256": "14f3c52af16c2655f43f1868dfb244211f9eb05577a1e74fb073a40bb173610a"
+    },
+    "old_Journal_and_19_tests_edited": false,
+    "existing_native_helper": "Not read, imported, changed or executed in this assignment"
+  },
+  "public_api": {
+    "module": "experiments/mechanical_r2_pv_fork_mount_071.py",
+    "top_level": [
+      "EvidenceStore",
+      "compile_case_plan(source,candidate,relocation_receipt)",
+      "validate_coverage(plan)"
+    ],
+    "constructor": "EvidenceStore(root, *, source_sha256, attempt_id, limits=None)",
+    "methods": [
+      "retain_blob(case_id,kind,raw_bytes,*,links=()) -> BlobRef",
+      "read_blob(ref) -> bytes",
+      "begin_operation(case_id,op_id,operand_refs)",
+      "commit_operation(op_id,result_refs)",
+      "require_committed(op_id) -> bound COMMITTED receipt",
+      "seal(case_id) -> exact framed-byte BlobRef",
+      "append_summary(case_id,finite_json_object)",
+      "append_detail(case_id,strict_json_bytes)",
+      "audit() -> storage report",
+      "finish(status,reason) -> compact storage terminal",
+      "EvidenceStore.recover(root,*,source_sha256) -> read-only recovery report"
+    ],
+    "blob_ref_fields": [
+      "kind",
+      "path",
+      "sha256",
+      "compressed_bytes",
+      "expanded_sha256",
+      "expanded_bytes"
+    ],
+    "public_blob_kinds": [
+      "descriptor",
+      "state",
+      "diagnostic",
+      "brep"
+    ],
+    "operation_detail_kind_publicly_forbidden": true,
+    "limits_only_tighten": {
+      "science_bytes": 8388608,
+      "gzip_bytes": 4194304,
+      "detail_expanded_bytes": 65536,
+      "case_shards": 8,
+      "total_shards": 48,
+      "case_expanded_bytes": 33554432,
+      "aggregate_expanded_bytes": 100663296
+    },
+    "fixed_terminal_reserve_bytes": 131072,
+    "fixed_terminal_target_bytes": 8192,
+    "terminal_reserve_files": [
+      "terminal.json",
+      ".terminal.json.tmp"
+    ],
+    "current_required_fields": [
+      "state",
+      "op_id",
+      "case_id",
+      "shard_id",
+      "committed_bytes",
+      "prefix_sha256",
+      "index_generation"
+    ],
+    "audit_required_fields": [
+      "storage_valid",
+      "native_qualified",
+      "whole_hardware_qualified",
+      "whole_vehicle_qualified",
+      "shards",
+      "current",
+      "detail_shards",
+      "per_case_shards",
+      "physical_bytes",
+      "science_bytes",
+      "peak_physical_bytes",
+      "peak_science_bytes",
+      "terminal_physical_bytes",
+      "blob_count",
+      "unique_compressed_bytes",
+      "aggregate_unique_expanded_bytes",
+      "per_case_unique_expanded_bytes",
+      "logical_reference_count",
+      "logical_expanded_bytes"
+    ],
+    "shard_fields": [
+      "case_id",
+      "shard_id",
+      "kind",
+      "state",
+      "path"
+    ],
+    "recovery_required_fields": [
+      "committed_prefix_valid",
+      "incomplete",
+      "auto_resume",
+      "current",
+      "tail"
+    ],
+    "tail_exact_fields": [
+      "classification",
+      "bytes",
+      "sha256"
+    ],
+    "tail_classes": [
+      "torn",
+      "unadvertised"
+    ],
+    "terminal_required_fields": [
+      "status",
+      "reason",
+      "storage_valid",
+      "terminal_reservation_bytes",
+      "native_qualified",
+      "whole_hardware_qualified",
+      "whole_vehicle_qualified"
+    ]
+  },
+  "frame_contract": {
+    "header": "PV071OPS2\n",
+    "header_bytes": 10,
+    "length_prefix": "4-byte big-endian unsigned payload length",
+    "payload": "Canonical strict UTF-8 JSON",
+    "suffix": "32 raw SHA256 payload-digest bytes",
+    "payload_fields": [
+      "schema_version=2",
+      "stage_id",
+      "source_sha256",
+      "attempt_id",
+      "case_id",
+      "shard_id",
+      "frame_seq",
+      "op_id",
+      "phase BEGIN|RESULT",
+      "previous_frame_sha256",
+      "refs"
+    ],
+    "chain": "Previous complete frame SHA256; first frame64 zero hex. Frame sequence starts0 per shard.",
+    "begin_result_same_shard": true,
+    "expanded_shard_max_bytes": 65536,
+    "test_fixture": "32 committed C09 operations produce64 exact ordered frames in one counted detail shard",
+    "native_coverage_credit": false
+  },
+  "coverage_contract": {
+    "real_source_input_bytes": 23078511,
+    "source_sha256": "6a734ad39a4118c799b2bcf0a7c9aa6ab534c2aeada9fcefffef0e00c77a836c",
+    "plan_fields": [
+      "stage_id",
+      "source_sha256",
+      "candidate_sha256",
+      "owners",
+      "changes",
+      "lid_features",
+      "stack_rows"
+    ],
+    "features": 59,
+    "changes": 19,
+    "owners": 6,
+    "stack_rows": 64,
+    "feature_fields": [
+      "group",
+      "index",
+      "source_sha256",
+      "original_bounds_rational",
+      "included_original",
+      "included_candidate",
+      "original_exclusion_witnesses",
+      "candidate_exclusion_witnesses"
+    ],
+    "stack_fields": [
+      "arm",
+      "bolt",
+      "head_D_mm",
+      "head_H_mm",
+      "nut_AF_mm",
+      "nut_h_mm",
+      "engagement_mm",
+      "projection_mm",
+      "initial_engagement_pass"
+    ],
+    "scalar_encoding": "Decimal/rational strings; Fraction observer compares independent exact arithmetic",
+    "validation_report": {
+      "complete": true,
+      "native_qualified": false
+    },
+    "guards": "Remove or duplicate every roster category; altered real full source rejects. Compiler leaves source/candidate/receipt unchanged and exact restoration recovers baseline.",
+    "minimum_nut": "2.15 mm inherited engineering FAIL against2.4 mm; no hardware qualification"
+  },
+  "meaningful_controls": [
+    "Real filesystem fsync/current committed prefix before dependent gate; no fake geometry",
+    "Exact gzip raw-byte seal/readback and authentic committed/torn/unadvertised prefix states",
+    "Unified active/sealed/summary/external8/48 slots",
+    "Real raw/gzip/index/current overlap charged within scientific allowance before terminal reserve",
+    "Index promotion and one-shot fsync faults preserve old evidence and compact terminal",
+    "Physical/per-case/aggregate/logical shared blob accounting and tighter expansion caps",
+    "Corrupt/path/unknown refs, immutable DAG/self cycles and unknown source reject",
+    "Oversize preflight writes no files and leaves prior evidence readable",
+    "Complete real-source59/19/6/64 conservation and missing/duplicate guards",
+    "Storage completion never grants native/hardware/vehicle eligibility"
+  ],
+  "expected_initial_RED": {
+    "assertion": "071 evidence API EvidenceStore is unimplemented; hosted RED expected",
+    "failures": 18,
+    "errors": 0,
+    "skips": 0,
+    "before_new_API_call": true,
+    "before_real_source_hydration": true,
+    "observed": false,
+    "reason": "Each setUp uses explicit callable assertion before calling any absent API; no missing-attribute/loader error used as RED."
+  },
+  "verification": {
+    "AST_only": true,
+    "test_method_count": 18,
+    "new_API_absent_in_current_pure_source_AST": true,
+    "source_hashes_checked": true,
+    "tests_executed": false,
+    "native_imports": false,
+    "production_code": false,
+    "compression": false,
+    "network": false,
+    "jobs": false,
+    "delegation": false,
+    "other_worker_files_changed": false,
+    "backend": "Source-only local host",
+    "local_admission": "DENIED remains in force",
+    "run_handle": null,
+    "reservation": null,
+    "scratch": null,
+    "cleanup": "No process/job/scratch created"
+  },
+  "coordinator_report": {
+    "source_candidate": "078e076...",
+    "local": "758c663...",
+    "software_CI": 47964937575,
+    "pure_pass": 4,
+    "native_skip": 6,
+    "interpretation": "Software evidence only; no native geometry qualification"
+  },
+  "next": "Independent review/test freeze; root batches with separate native-CI runner tests into one hosted RED baseline, verifies actual failures, then authorizes disjoint implementations."
+}

@@ -60741,12 +60741,12 @@
       "status": "planned",
       "evidence_kind": "planned",
       "created_at": "2026-12-08T00:25:03.915929+00:00",
-      "updated_at": "2026-12-08T01:42:16.543301+00:00",
+      "updated_at": "2026-12-08T02:26:01.120331+00:00",
       "question": "Can relocated paired PV fork/lid mounts remove the rigid fastener clash while preserving upper material and both specified continuous bolt service paths?",
-      "outcome": "Native construction remains planned and unexecuted. Its initial software baseline produced the ten expected missing-helper failures, with prior tests preserved. The native helper implementation passed source review and awaits guarded software validation; actual geometry and fit remain unqualified.",
-      "next_steps": "Verify four pure native-helper controls and explicit six native skips in ordinary hosted CI. Then complete tested native observer and bounded evidence retention, freeze execution sources and qualify required-native controls before target credit.",
+      "outcome": "Native helper ordinary software checks passed: four pure controls and six explicit native skips, with full research validation. Two further test-only API contracts are frozen for their missing-feature baseline. Actual native behavior, C00-C09 target results and fit remain unqualified.",
+      "next_steps": "Observe the 26 expected missing-API assertions in one guarded hosted baseline. Then implement disjoint native-CI runner and evidence/coverage APIs under frozen tests. Run zero-skip native software qualification separately from the later fully retained C00-C09 collector.",
       "notebook": "research/notebooks/mechanical-pv-fork-mount-071.md",
-      "metadata_notes": "Work package 4 remains open. Pure helper and full research validation passed in PR38. Native-helper initial run47962157864 is preserved: seven wrapper passes; the combined 142 tests had 130 prior passes, two old skips and ten missing-helper assertions, with zero errors. The lazy native helper passed source review only. No actual native construction or source-bound collector/request exists. Existing PCB models, the single 3500 mAh standard 2S battery and supplier-minimum nut rejection remain.",
+      "metadata_notes": "Work package 4 remains open. Software run47964937575 passed 134 combined tests with eight skips (two old fixtures and six native geometry controls). Original archive and exact counts are preserved. The earlier unexecuted collector plan is retained with its shard-accounting HOLD; v2 and both new test contracts passed source review only. Existing PCB models, single 3500 mAh standard 2S battery, failed evidence and minimum-nut engagement rejection remain unchanged.",
       "software": [
         {
           "name": "Python native target",
@@ -60876,8 +60876,8 @@
         },
         {
           "path": "tools/dispatch_research_history.py",
-          "sha256": "b95514ce17bad194373345754d88033b5caeba0866d42879f8d179e4a8ee5032",
-          "description": "Guarded hosted inclusion of pure and prospective native helper contracts; optional native skips are not CAD qualification."
+          "sha256": "a6702aca8226beb92edb62f59036ca38a77d5f8dadbbc49cb353d74567451dea",
+          "description": "Guarded ordinary hosted inclusion of fixed pure/native and prospective CI/evidence infrastructure tests; native skips carry no CAD credit."
         },
         {
           "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
@@ -61058,6 +61058,106 @@
           "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/native-method/implementation-review.json",
           "sha256": "129025c9f05a30d685198b872671e3d1650a5acf6134916a39b410f639fbb556",
           "description": "Native helper source/independent review or original missing-helper software baseline. Native geometry, observer/retention and fit remain unqualified."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/collector-contract-v2-review.json",
+          "sha256": "49c53e95fbf1bb5628a9db851f51d9188236639b58a7eeef7e4d3eff4b01942b",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/collector-contract-v2-review.md",
+          "sha256": "9f2981026e16413589ee44d85508c5cc60081aab93bfaea6c7571bcdcf5fab6a",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/collector-contract-v2.json",
+          "sha256": "69c5148d89792519abc5f632a0f4ed84e9fcd9e97ba7e1e977ef8124dbc2f381",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/collector-contract-v2.md",
+          "sha256": "3b35d769215e14e9d099bdcb2fe267e255c7dd3a67e82b22e2e89d287d8a5b8b",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/dispatch-seams.json",
+          "sha256": "de11c4bcbfcc4b20f64ccae13099080af2cb6d06701adc074bf71451c7e3b4f2",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/dispatch-seams.md",
+          "sha256": "2b76c007dfcbb54874c05d1449916dad56834f89d49c509e77c942e10372f1e0",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-test-contract-review.json",
+          "sha256": "db4fbbec4eb664028e1ac897f549b746502991358df8e4c415f5f0db26b57260",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-test-contract-review.md",
+          "sha256": "88363abde8302c66f87f651aa17a4e33787c5d16edcd44f854e7374e3726d9e2",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-test-contract.json",
+          "sha256": "22f637c4bde63af1b7b5fa48e324cd41c46ddb9b531c1c925ab6cf1e2f5f013b",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/evidence-test-contract.md",
+          "sha256": "d20cc7bdaea482e1e3d0e8015eb6ed88b3c1dcd4e949515e7714c7e37cd7ce56",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract-review.json",
+          "sha256": "560ca2f7c78fbb5df2476528c472dbfd00a07804625de6b5faf46b793bd862c3",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract-review.md",
+          "sha256": "3dcf3b00e6d813e4665bdd9869d5e311f71f3465c2bdb2fba9f6ee592ce85753",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract.json",
+          "sha256": "91e51762518f9c9e82a637abe5b4b6ea57ff5ad4bb5028acea4ca24510bfc227",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-ci-contract.md",
+          "sha256": "af4867ccd200359fc7f4d111fde3d84b9525ad83afdd214b3abeba2d9d1b69a1",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-helper-software-green-provider.zip",
+          "sha256": "b3e5b76f25cadbb413b0eb26396c55ee1c173bf1ab097918719c0892da9642b0",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/native-helper-software-green.json",
+          "sha256": "25bc366ace55dd9b8cdf1bda7a8a3886e80adf7c7b4dcd933ec69c0c2eb4c5be",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/scope.json",
+          "sha256": "0a8b2ef2e1d6078f876e2d93a06384c29f4dfa380b381a2bbb822a61cce5b3d6",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "research/evidence/mechanical-pv-fork-mount-071/preregistration/execution-contract/unexecuted-collector-v1-hold.zip",
+          "sha256": "cfb45c0a24fc2e930beb944cec591b176ec84714fa768323329619bbda67b372",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+          "sha256": "f7a90d1e3c67d0dcbf81191c1aee7c17dbaf27810c6a565fb199453620b60745",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
+        },
+        {
+          "path": "tests/test_mechanical_r2_pv_fork_evidence_071.py",
+          "sha256": "b7cb96419817e08a96e89724bc0f58b37e7ad0d902ad0f2aaf7ce0aa60aef8ba",
+          "description": "Test-only execution contract, original software validation, reviewed prospective plan or preserved unexecuted HOLD. No target native/physical qualification."
         }
       ],
       "links": [
@@ -61072,6 +61172,10 @@
         {
           "label": "Initial native-helper software baseline",
           "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47962157864"
+        },
+        {
+          "label": "Native helper ordinary software checks; six native skips",
+          "url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/47964937575"
         }
       ],
       "visuals": []

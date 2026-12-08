@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "stage_id": "mechanical-pv-fork-mount-071",
+  "revision": 1,
+  "state": "TEST-ONLY execution infrastructure; no new production APIs or native job",
+  "authored_at": "2026-12-08T02:26:01.120331+00:00",
+  "base_source": "078e0761212985f6464d5091fdb9110dff8ef9d1",
+  "base_tree": "96a9fe0e87d31264e29bad41c957681dc1358da8",
+  "tests": {
+    "native_ci": {
+      "path": "tests/test_mechanical_r2_pv_fork_ci_071.py",
+      "sha256": "f7a90d1e3c67d0dcbf81191c1aee7c17dbaf27810c6a565fb199453620b60745",
+      "methods": 8,
+      "runner_absent": true
+    },
+    "evidence": {
+      "path": "tests/test_mechanical_r2_pv_fork_evidence_071.py",
+      "sha256": "b7cb96419817e08a96e89724bc0f58b37e7ad0d902ad0f2aaf7ce0aa60aef8ba",
+      "methods": 18,
+      "new_apis_absent": [
+        "EvidenceStore",
+        "compile_case_plan",
+        "validate_coverage"
+      ]
+    }
+  },
+  "expected_initial_red": {
+    "combined_total": 168,
+    "prior_pass": 134,
+    "prior_skip": 8,
+    "new_precondition_fail": 26,
+    "errors": 0,
+    "wrapper_pass": 7
+  },
+  "separate_gates": {
+    "native_ci": "A future immutable PUSH-only validation branch must use the existing guarded native070 resource policy and exact pinned runtime; ten required-native unit methods, zero skips. It gives no C00-C09 target or physical qualification. Canonical workflows unchanged.",
+    "evidence": "Packed per-operation ledger and coverage compiler must satisfy exact source coverage and unified storage limits before collector implementation. Native observer/readback remains separate.",
+    "collector": "C00-C09 remains planned. No native research source freeze, controller, request or execution exists."
+  },
+  "input_strategy": {
+    "kind": "exact raw historical JSON on hosted runner",
+    "frozen_bytes": 15029673,
+    "emitted_bytes": 8048838,
+    "aggregate_bytes": 23078511,
+    "local_download": false,
+    "new_gzip_input_copies": false,
+    "science_output_allowance_bytes": 8388608,
+    "terminal_reserved_bytes": 131072,
+    "data_allowance_bytes": 8257536
+  },
+  "preserved_v1": {
+    "HOLD.md": {
+      "bytes": 902,
+      "sha256": "267eadbe155a8ebbb38a9362f80bd9fbe7c8e894630fb17ed26dc38b8ca4e4c9"
+    },
+    "pv071-collector-contract-review.json": {
+      "bytes": 552,
+      "sha256": "cc298fc6d6236d0cd1f108862783e30221a89381b72cd0b863bb9a8b7197d98a"
+    },
+    "pv071-collector-contract-review.md": {
+      "bytes": 2333,
+      "sha256": "11dd701c8a23b20fcebb2545274de4e006c48b88731f4695aa5dd2d6b3291471"
+    },
+    "pv071-collector-contract.json": {
+      "bytes": 19952,
+      "sha256": "5d6d764307372274f2cc25063dff6d4f53f25e787860ed2a9579c9d484616983"
+    },
+    "pv071-collector-contract.md": {
+      "bytes": 27364,
+      "sha256": "ab1a4ef8060e7f6d97588034320fd50bff1daf65bb5304790fb71f3551730fc2"
+    }
+  },
+  "packaging_python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "native_target_qualified": false,
+  "hardware_qualified": false,
+  "whole_vehicle_qualified": false
+}
