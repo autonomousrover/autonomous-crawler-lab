@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "status": "DIAGNOSIS_FROZEN_CAUSAL_ACTOR_UNRESOLVED_NO_IMPLEMENTATION",
+  "source": {
+    "credit": {
+      "c00_control_credit": false,
+      "hardware_validated": false,
+      "native_operator_qualified": false,
+      "observer_qualified": false,
+      "target_case_credit": false,
+      "vehicle_validated": false
+    },
+    "execution": "220d99f16f7a7fbf5a5f4c36e396e10a48db10da",
+    "execution_tree": "bc7f5ef6d24c8c52d537002231975e61f49bd26e",
+    "producer": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+    "producer_tree": "787b38a7260c2b93572d2606ccfba52bfe6146bd",
+    "provider_job_id": 147551060644,
+    "provider_run_id": 48087272753,
+    "schema_version": 1
+  },
+  "root_verified_receipt": {
+    "bytes": 45070,
+    "path": ".tools/pv071-metadata-native-v4-terminal/root-verified-failure.json",
+    "sha256": "bb2c5dc558379b6ebb1d14968fb1303567c95e8165f0457ac92dbd57697f73ba"
+  },
+  "pins": [
+    {
+      "bytes": 94694,
+      "path": "experiments/pv071_metadata_071.py",
+      "sha256": "ea3d4390b8434720c96fdb11b4a2160f2dc65dc47ce0180407da3cc17184e0e2"
+    },
+    {
+      "bytes": 240916,
+      "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+      "sha256": "99812fc7eaa1f5db3f4911699a8aae0e86531eb8d6c65c2c6bc986a008fbb067"
+    },
+    {
+      "bytes": 126588,
+      "path": ".tools/pv071-native-cast-binding-source/TopoDS.pyi",
+      "sha256": "6e827f5f603a97851b26478cff6ed1b0559d488b23a95005916a140d6bb53484"
+    },
+    {
+      "bytes": 302421,
+      "path": ".tools/pv071-boolean-binding-source/BOPAlgo.pyi",
+      "sha256": "c769d0e5b20a8b27528697e372b8ebd176ff19ca53f1dfdad283abdf6b749c47"
+    },
+    {
+      "bytes": 210792,
+      "path": ".tools/pv071-metadata-native-v4-terminal/full-original.zip",
+      "sha256": "39fd34d6618e099909f9471e69065784ec87af40ea2defac85e530e35206d033"
+    },
+    {
+      "bytes": 14017,
+      "path": ".tools/pv071-metadata-native-v4-terminal/terminal-original.zip",
+      "sha256": "0fcad1d29a964327b3a722fae57ca54d62bf5c32c0122e74e3470d669ca2ab39"
+    },
+    {
+      "bytes": 36966,
+      "path": ".tools/pv071-metadata-native-v4-terminal/full-members/index.json",
+      "sha256": "20e59fb443f1d2037b9fc574464f3cc5cd57d26540edd4a8011ff7b96e6274d4"
+    },
+    {
+      "bytes": 10723,
+      "path": ".tools/pv071-metadata-native-v4-terminal/full-members/summary/failure.json",
+      "sha256": "c4519c5a49393780f8c0335a62076cd801f5bfe5dafe9fbef49abcf2c623ea74"
+    }
+  ],
+  "evidence": {
+    "stored_rows": 90,
+    "objects": {
+      "context": 1,
+      "brep": 15,
+      "metadata": 66,
+      "diagnostic_stream": 2,
+      "operation_status": 6
+    },
+    "availability": {
+      "available": 54,
+      "unavailable": 12
+    },
+    "actual_perform_count": 1,
+    "performed_owner": "QSEP",
+    "later_owners_constructed": 0,
+    "QSEP": {
+      "operation": "COMMON",
+      "non_destructive": true,
+      "run_parallel": false,
+      "perform_return_is_none": true,
+      "has_errors": false,
+      "has_warnings": false,
+      "report": "OCP.OCP.Message.Message_Report",
+      "two_streams": "complete empty actual owner dumps",
+      "completion": "failed",
+      "mutation_changed": true
+    },
+    "later_statuses": "QCUTF/QEMPTY/QFUSE/QPOS/QTHREE unreached, called=false, no owner, null native flags;10 unavailable placeholder streams",
+    "DUP": "capture stopped, additions_attempted0, no actual constructor/readback",
+    "bounds_Get_error_present": false,
+    "cleanup_retained_manifest": "PASS",
+    "root_audit": "independent PASS supplied; no resource stop/B066585",
+    "supervisor": {
+      "child_timeout_seconds": 240,
+      "completion_observed_seconds": 8.521597076000006,
+      "elapsed_seconds": 8.521973143000011,
+      "kill_sent": false,
+      "log_ref": {
+        "bytes": 237,
+        "path": "logs/metadata-child.log",
+        "sha256": "82d574b8b3d446a9ba3bc121428873e3972d97f42d8b0ec4295f16eda1e00a7d"
+      },
+      "output_complete": true,
+      "reaped": true,
+      "returncode": 2,
+      "status": "failed",
+      "stdout_eof": true,
+      "term_sent": false
+    }
+  },
+  "exact_diffs": {
+    "flag_order": [
+      "Free",
+      "Modified",
+      "Checked",
+      "Orientable",
+      "Closed",
+      "Infinite",
+      "Convex"
+    ],
+    "common_root_flags_before": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "common_root_flags_after": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "raw_schema_leaf_changes": [
+      {
+        "after": "QSEP.argument.after",
+        "before": "QSEP.argument.before",
+        "diff": [
+          {
+            "after": 692,
+            "before": 693,
+            "path": "/brep_ref/bytes"
+          },
+          {
+            "after": "objects/07a29c8f719a6c593cb8872214be896367703a88569d552e0e9e393bfc9909f7.gz",
+            "before": "objects/c0c26187bf761da0bcf1b4aca6849ca01de5d84f990610e9375b5321543882b6.gz",
+            "path": "/brep_ref/path"
+          },
+          {
+            "after": "f25ffb7e80692dd2b0a7ea3c99909cce3b012d1db2453ccac1322f7e4aa35e64",
+            "before": "e45e51d4158d565f71cdc2b3854f41b7d9376da53b4fbd316a8a4d34a7ccb070",
+            "path": "/brep_ref/raw_sha256"
+          },
+          {
+            "after": "07a29c8f719a6c593cb8872214be896367703a88569d552e0e9e393bfc9909f7",
+            "before": "c0c26187bf761da0bcf1b4aca6849ca01de5d84f990610e9375b5321543882b6",
+            "path": "/brep_ref/sha256"
+          },
+          {
+            "after": false,
+            "before": true,
+            "path": "/topology/occurrences/dictionary/0/flags/0"
+          },
+          {
+            "after": "02f51f4e0affcb9040be610ac1604f38be97c364526c0728d340125f0c110486",
+            "before": "ad3282ad5f6b1344acfa825f71f1ede7e59aba37a68cf7cbe5d6893dca6d956a",
+            "path": "/topology/occurrences_sha256"
+          }
+        ]
+      },
+      {
+        "after": "QSEP.tool.after",
+        "before": "QSEP.tool.before",
+        "diff": [
+          {
+            "after": "objects/d7db05671998a8d4e0a2ced783f025de9725ae0e5e0731dd886d685062c1709e.gz",
+            "before": "objects/0a5eece966792e3f475368d6585e5d2d05991cdfa5f05d65e2eb14107c42fe6d.gz",
+            "path": "/brep_ref/path"
+          },
+          {
+            "after": "984e923e8c795ca5071518f12f8d53f14b9692bf91dbf53630696dfc9f5d92b4",
+            "before": "9a8dd74746f52d48998e4013571efe1489888635e4d40b8bc24b21262fc3bbfb",
+            "path": "/brep_ref/raw_sha256"
+          },
+          {
+            "after": "d7db05671998a8d4e0a2ced783f025de9725ae0e5e0731dd886d685062c1709e",
+            "before": "0a5eece966792e3f475368d6585e5d2d05991cdfa5f05d65e2eb14107c42fe6d",
+            "path": "/brep_ref/sha256"
+          },
+          {
+            "after": false,
+            "before": true,
+            "path": "/topology/occurrences/dictionary/0/flags/0"
+          },
+          {
+            "after": "02f51f4e0affcb9040be610ac1604f38be97c364526c0728d340125f0c110486",
+            "before": "ad3282ad5f6b1344acfa825f71f1ede7e59aba37a68cf7cbe5d6893dca6d956a",
+            "path": "/topology/occurrences_sha256"
+          }
+        ]
+      }
+    ],
+    "expanded_leaf": "/topology/expanded_occurrences/0/flags/0 true->false only",
+    "binary": [
+      {
+        "before": "QSEP.argument.before",
+        "after": "QSEP.argument.after",
+        "after_bytes": 4494,
+        "after_sha256": "f25ffb7e80692dd2b0a7ea3c99909cce3b012d1db2453ccac1322f7e4aa35e64",
+        "before_bytes": 4494,
+        "before_sha256": "e45e51d4158d565f71cdc2b3854f41b7d9376da53b4fbd316a8a4d34a7ccb070",
+        "byte_changes": [
+          {
+            "after": 0,
+            "before": 1,
+            "offset": 4468
+          }
+        ],
+        "offsets_changed": [
+          4468
+        ]
+      },
+      {
+        "before": "QSEP.tool.before",
+        "after": "QSEP.tool.after",
+        "after_bytes": 4494,
+        "after_sha256": "984e923e8c795ca5071518f12f8d53f14b9692bf91dbf53630696dfc9f5d92b4",
+        "before_bytes": 4494,
+        "before_sha256": "9a8dd74746f52d48998e4013571efe1489888635e4d40b8bc24b21262fc3bbfb",
+        "byte_changes": [
+          {
+            "after": 0,
+            "before": 1,
+            "offset": 4468
+          }
+        ],
+        "offsets_changed": [
+          4468
+        ]
+      }
+    ],
+    "unchanged_in_both_pairs": [
+      "all geometry point/edge/face/gauge/transform/incidence leaves",
+      "all properties including bounds/COM/inertia",
+      "placement/orientation/tolerance and other6 flags",
+      "86occurrences/1solid/1uniqueSolid/34class-layout",
+      "native_validity and observation errors"
+    ],
+    "other10_before_after_pairs_equal": true,
+    "source_to_QSEP_before_exact": true,
+    "source_readbacks_equal": 14,
+    "QSEP_empty_readback_equal": true
+  },
+  "provenance": {
+    "source_argument": "source.A / recipeR0 / IDENTITY",
+    "source_tool": "source.BSEP / recipeR9 / IDENTITY",
+    "before_lineage": [
+      "source.A",
+      "source.BSEP"
+    ],
+    "after_lineage": [
+      "QSEP.argument.before",
+      "QSEP.tool.before"
+    ],
+    "intentional_capture_id_and_lineage_differences_not_in_mutation_fields": true,
+    "identity_class_ids_are_per_capture_not_global_native_identity_proof": true,
+    "raw_byte4468_correlates_with_Free_but_binary_layout_not_independently_decoded": true
+  },
+  "cascade": {
+    "set_stopped_after_QSEP_change": true,
+    "later_before_source_mismatches": [
+      {
+        "id": "QCUTF.argument.before",
+        "source": "source.A"
+      },
+      {
+        "id": "QFUSE.argument.before",
+        "source": "source.A"
+      },
+      {
+        "id": "QPOS.argument.before",
+        "source": "source.A"
+      },
+      {
+        "id": "QTHREE.argument.before",
+        "source": "source.A"
+      }
+    ],
+    "reused_A_raw_sha256": "f25ffb7e80692dd2b0a7ea3c99909cce3b012d1db2453ccac1322f7e4aa35e64",
+    "authoritative_A_raw_sha256": "e45e51d4158d565f71cdc2b3854f41b7d9376da53b4fbd316a8a4d34a7ccb070",
+    "final_failure": "ValueError: Operation input is not the immutable actual source/seed",
+    "first_validator_failure": "QCUTF.argument.before",
+    "DUP_skipped_due_to_global_stop": true
+  },
+  "QSEP_result": {
+    "availability": "available",
+    "actual_valid_empty_compound": true,
+    "occurrences": 1,
+    "solids": 0,
+    "direct_children": 0,
+    "measures": "actual0",
+    "bounds_void": true,
+    "bounds": null,
+    "COM_inertia": null,
+    "readback_same_raw_and_physical": true,
+    "does_not_mean": "QEMPTY performed or native immutable operation qualified"
+  },
+  "source_support": {
+    "reader_functions": {
+      "_validate_packet": 219,
+      "before_guard": 1129,
+      "capture": 940,
+      "operation": 1175,
+      "run": 1267,
+      "topology": 829
+    },
+    "helper_topology_flags": "_Kernel._topology235 and reader.topology829 same7 getter order",
+    "cache_Free": {
+      "file": ".tools/pv071-native-cast-binding-source/TopoDS.pyi",
+      "Shape_lines": [
+        362,
+        370
+      ],
+      "TShape_lines": [
+        2303,
+        2311
+      ],
+      "meaning": "return/set free flag; no cached implementation explains this transition"
+    },
+    "cache_non_destructive": {
+      "file": ".tools/pv071-boolean-binding-source/BOPAlgo.pyi",
+      "lines": [
+        4413,
+        4468
+      ],
+      "meaning": "mode documentation says argument shapes not modified and result subshapes copied as needed; does not isolate actor or explicitly define acceptable serialized flag mutation"
+    }
+  },
+  "causality": {
+    "proved": "real retained native Free flag and raw serialized-state change, while reported geometry/property trees are identical",
+    "not_proved": [
+      "geometric mutation",
+      "precise native method causing transition",
+      "bookkeeping-only acceptability",
+      "observation-induced versus Perform-induced change",
+      "global native identity unchanged",
+      "binary byte-field meaning from formal layout"
+    ],
+    "interval": "last prePerform fresh-state/serialization through Perform,status/report/dumps,and first after-capture serializer/topology; no immediate public-boundary Free checkpoint",
+    "owner_Shape_result_readback": "occur after input-after captures, so cannot explain the first stored before/after difference",
+    "signature_bug": "no evidence of codec/hash/lineage mixup; current full-native-state rule genuinely includes changed flag and raw hash",
+    "waiver_or_flag_reset": false
+  },
+  "next_decision_critical_trace": {
+    "proposal_only": true,
+    "stages": [
+      "Free getter immediately before/after final prePerform serialization",
+      "before/after owner setup setters and retained config getters",
+      "immediately before/after direct Perform",
+      "after HasErrors/HasWarnings/GetReport",
+      "before/after each Dump",
+      "before/after first after-capture serializer and topology/geometry/validity/properties/second serializer",
+      "before/after owning Shape/result/readback as subsequent-state checks"
+    ],
+    "bind": "actual A/BSEP identities by existing source/capture IDs, typed native Free bool; no setter/reset/normalization",
+    "bounds": "fixed compact checkpoint lines within existing49152B childlog/240s and66-scope; no callback/new file/unbounded roster/cap",
+    "gates": "current all-fields and raw-hash immutability remain, fail/HOLD evidence retained",
+    "regression": "pure flag-only/raw-byte-change fixture with unchanged geometry must preserve current HOLD and retention/cascade; any future admin-vs-geometric policy requires explicit versioned provenance decision after actor evidence",
+    "execution": false
+  },
+  "verification": {
+    "all90_stored_raw_size_hashes": true,
+    "expanded_topology_hashes_for_compared_records": true,
+    "reader_helper_match_retained_producer_map": true,
+    "source_changes": false,
+    "tests_subject_native_imports": false,
+    "network_jobs_build_install_git_sharedledger": false,
+    "delegation": false
+  },
+  "credit": {
+    "c00_control_credit": false,
+    "hardware_validated": false,
+    "native_operator_qualified": false,
+    "observer_qualified": false,
+    "target_case_credit": false,
+    "vehicle_validated": false
+  }
+}

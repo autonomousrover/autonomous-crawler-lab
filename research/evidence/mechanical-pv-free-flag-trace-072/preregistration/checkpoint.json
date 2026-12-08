@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "state": "TEST_FIRST_SOURCE_ONLY; HOSTED_RED_PENDING",
+  "prepared_at": "2026-12-08T15:54:11.707951+00:00",
+  "base_source": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+  "base_tree": "787b38a7260c2b93572d2606ccfba52bfe6146bd",
+  "local_base": "68879e7160183f5c1ba548afca5e9b5f0038e162",
+  "diagnostic_stage": "mechanical-pv-free-flag-trace-072",
+  "design_review": {
+    "spec": "PASS",
+    "quality": "PASS",
+    "scope": "test-first preparation and planned node draft only",
+    "design_md_sha256": "85368a2b95d443145c8d657d8091f4666b0644eb332142dde77d392a75915972",
+    "design_json_sha256": "c40e9421586436b2bb2c4f7b99cc35d5b00eb0b7b4787520356e475f6c10c7de",
+    "node_proposal_sha256": "3ff2488b552d505591ac40e59087093fc51b1c4fd2aae91018758285fc14d887",
+    "notebook_draft_sha256": "cc4bcb2a36e41a874833ef2be299e710d5110f8d991292af0f03256e6807ae25",
+    "checkpoints": 24,
+    "getter_events_max": 48,
+    "summary_lines_max": 1,
+    "worst_trace_line_total_bytes": 25088,
+    "conservative_trace_cap": 32768,
+    "existing_aggregate_cap": 49152,
+    "reader_scope_unchanged": true,
+    "original_HOLD_preserved": true,
+    "registered": false,
+    "tests_executed": false,
+    "native_authorized": false
+  },
+  "authentication": {
+    "profile_only_fixture_recipe": true,
+    "profile": {
+      "path": "configs/mechanical-r2/pv071-metadata-profile.json",
+      "bytes": 26973,
+      "sha256": "de0e2b94c00dfe1e87cb964fb2c412b16692b473d42d1f8c722b5f9b71311f44"
+    },
+    "test": {
+      "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
+      "bytes": 104369,
+      "sha256": "d908c27da323c9bd7466dd8f0090635ba91bb97e414a2822b87c9c98555ae786"
+    },
+    "changes": {
+      "experiments/pv071_metadata_071.py": {
+        "before_sha256": "ea3d4390b8434720c96fdb11b4a2160f2dc65dc47ce0180407da3cc17184e0e2",
+        "after": {
+          "path": "experiments/pv071_metadata_071.py",
+          "bytes": 94694,
+          "sha256": "6077bc484aef8f79ef9eeb3d00eebb33fc3298c883aef605e8d3c0948129df4f"
+        },
+        "only_profile_sha_literal": true
+      },
+      "tools/pv071_metadata_ci.py": {
+        "before_sha256": "2a892f1d46dbd22f7d14a9fc7508291cdeab5bbf4dd15e130f715a7dc30ceaae",
+        "after": {
+          "path": "tools/pv071_metadata_ci.py",
+          "bytes": 86718,
+          "sha256": "0a7fdba7325700af53dfee0bdcd0acfc1a4125f291d67e6cb21336f13b728486"
+        },
+        "only_profile_sha_literal": true
+      }
+    },
+    "test_method_ids": [
+      "test_profile_is_created_push_with_one_workflow_delta",
+      "test_legacy_qualification_contract_is_not_impersonated",
+      "test_each_phase_requires_fresh_default_shared_admission",
+      "test_budget_accounts_every_slot_and_one_byte_short",
+      "test_runtime_and_recheck_enforce_exact_pins",
+      "test_roster_lineage_and_duplicate_occurrence_capture",
+      "test_owned_status_full_streams_and_flagged_result_are_distinct",
+      "test_bounds_and_atomic_failure_preserve_partial_evidence",
+      "test_supervisor_observes_completion_by_deadline_and_reaps",
+      "test_artifact_manifest_separates_provider_retention_and_durability"
+    ],
+    "original_statements_preserved": true,
+    "tests_executed_locally": false
+  },
+  "prior_ordinary": {
+    "run": 48084649264,
+    "job": 147541746725,
+    "source": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+    "tested_merge": "0822abd28e2eb93f5f354e779452e507e9a2bb0b",
+    "tree": "787b38a7260c2b93572d2606ccfba52bfe6146bd",
+    "pass": 176,
+    "explicit_native_skip": 19,
+    "fail": 0,
+    "error": 0,
+    "metadata": 10,
+    "wrappers": 7,
+    "pages": 109,
+    "files": 4838,
+    "original": "research/evidence/mechanical-pv-free-flag-trace-072/preregistration/ordinary-baseline-provider.zip",
+    "provider": {
+      "provider-run.json": {
+        "id": 48084649264,
+        "name": "Validate research history",
+        "node_id": "WFR_kwLOWCUtfM8AAAALMhGFMA",
+        "head_branch": "research/pv-native-observer071",
+        "head_sha": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+        "path": ".github/workflows/research.yml",
+        "display_title": "Draft comparison observer and bounded metadata characterization",
+        "run_number": 271,
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 437617603,
+        "check_suite_id": 129990819487,
+        "check_suite_node_id": "CS_kwDOWCUtfM8AAAAeRA5-nw",
+        "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/48084649264",
+        "html_url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/48084649264",
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/pulls/40",
+            "id": 5707480887,
+            "number": 40,
+            "head": {
+              "ref": "research/pv-native-observer071",
+              "sha": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+              "repo": {
+                "id": 1478831484,
+                "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab",
+                "name": "autonomous-crawler-lab"
+              }
+            },
+            "base": {
+              "ref": "design/mechanical-r2",
+              "sha": "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+              "repo": {
+                "id": 1478831484,
+                "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab",
+                "name": "autonomous-crawler-lab"
+              }
+            }
+          }
+        ],
+        "created_at": "2026-12-08T14:42:41Z",
+        "updated_at": "2026-12-08T14:46:16Z",
+        "actor": {
+          "login": "pwdel",
+          "id": 13304149,
+          "node_id": "MDQ6VXNlcjEzMzA0MTQ5",
+          "avatar_url": "https://avatars.githubusercontent.com/u/13304149?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/pwdel",
+          "html_url": "https://github.com/pwdel",
+          "followers_url": "https://api.github.com/users/pwdel/followers",
+          "following_url": "https://api.github.com/users/pwdel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pwdel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pwdel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pwdel/subscriptions",
+          "organizations_url": "https://api.github.com/users/pwdel/orgs",
+          "repos_url": "https://api.github.com/users/pwdel/repos",
+          "events_url": "https://api.github.com/users/pwdel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pwdel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-08T14:42:41Z",
+        "triggering_actor": {
+          "login": "pwdel",
+          "id": 13304149,
+          "node_id": "MDQ6VXNlcjEzMzA0MTQ5",
+          "avatar_url": "https://avatars.githubusercontent.com/u/13304149?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/pwdel",
+          "html_url": "https://github.com/pwdel",
+          "followers_url": "https://api.github.com/users/pwdel/followers",
+          "following_url": "https://api.github.com/users/pwdel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pwdel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pwdel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pwdel/subscriptions",
+          "organizations_url": "https://api.github.com/users/pwdel/orgs",
+          "repos_url": "https://api.github.com/users/pwdel/repos",
+          "events_url": "https://api.github.com/users/pwdel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pwdel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/48084649264/jobs",
+        "logs_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/48084649264/logs",
+        "check_suite_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/check-suites/129990819487",
+        "artifacts_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/48084649264/artifacts",
+        "cancel_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/48084649264/cancel",
+        "rerun_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/48084649264/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/workflows/437617603",
+        "head_commit": {
+          "id": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+          "tree_id": "787b38a7260c2b93572d2606ccfba52bfe6146bd",
+          "message": "Read native bounds through existing box corners after verified regression",
+          "timestamp": "2026-12-08T14:42:31Z",
+          "author": {
+            "name": "Patrick Delaney",
+            "email": "patrick.del@gmail.com"
+          },
+          "committer": {
+            "name": "Patrick Delaney",
+            "email": "patrick.del@gmail.com"
+          }
+        },
+        "repository": {
+          "id": 1478831484,
+          "node_id": "R_kgDOWCUtfA",
+          "name": "autonomous-crawler-lab",
+          "full_name": "pwdel/autonomous-crawler-lab",
+          "private": false,
+          "owner": {
+            "login": "pwdel",
+            "id": 13304149,
+            "node_id": "MDQ6VXNlcjEzMzA0MTQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/13304149?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/pwdel",
+            "html_url": "https://github.com/pwdel",
+            "followers_url": "https://api.github.com/users/pwdel/followers",
+            "following_url": "https://api.github.com/users/pwdel/following{/other_user}",
+            "gists_url": "https://api.github.com/users/pwdel/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/pwdel/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/pwdel/subscriptions",
+            "organizations_url": "https://api.github.com/users/pwdel/orgs",
+            "repos_url": "https://api.github.com/users/pwdel/repos",
+            "events_url": "https://api.github.com/users/pwdel/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/pwdel/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/pwdel/autonomous-crawler-lab",
+          "description": "Reproducible crawler simulations: vehicle mechanics, motor controls, solar energy, ESP32 supervision, GNSS, and PCB integration.",
+          "fork": false,
+          "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab",
+          "forks_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/forks",
+          "keys_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/teams",
+          "hooks_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/hooks",
+          "issue_events_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/events",
+          "assignees_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/tags",
+          "blobs_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/languages",
+          "stargazers_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/stargazers",
+          "contributors_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/contributors",
+          "subscribers_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/subscribers",
+          "subscription_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/subscription",
+          "commits_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/merges",
+          "archive_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/downloads",
+          "issues_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/labels{/name}",
+          "releases_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/deployments"
+        },
+        "head_repository": {
+          "id": 1478831484,
+          "node_id": "R_kgDOWCUtfA",
+          "name": "autonomous-crawler-lab",
+          "full_name": "pwdel/autonomous-crawler-lab",
+          "private": false,
+          "owner": {
+            "login": "pwdel",
+            "id": 13304149,
+            "node_id": "MDQ6VXNlcjEzMzA0MTQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/13304149?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/pwdel",
+            "html_url": "https://github.com/pwdel",
+            "followers_url": "https://api.github.com/users/pwdel/followers",
+            "following_url": "https://api.github.com/users/pwdel/following{/other_user}",
+            "gists_url": "https://api.github.com/users/pwdel/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/pwdel/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/pwdel/subscriptions",
+            "organizations_url": "https://api.github.com/users/pwdel/orgs",
+            "repos_url": "https://api.github.com/users/pwdel/repos",
+            "events_url": "https://api.github.com/users/pwdel/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/pwdel/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/pwdel/autonomous-crawler-lab",
+          "description": "Reproducible crawler simulations: vehicle mechanics, motor controls, solar energy, ESP32 supervision, GNSS, and PCB integration.",
+          "fork": false,
+          "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab",
+          "forks_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/forks",
+          "keys_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/teams",
+          "hooks_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/hooks",
+          "issue_events_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/events",
+          "assignees_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/tags",
+          "blobs_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/languages",
+          "stargazers_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/stargazers",
+          "contributors_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/contributors",
+          "subscribers_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/subscribers",
+          "subscription_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/subscription",
+          "commits_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/merges",
+          "archive_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/downloads",
+          "issues_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/labels{/name}",
+          "releases_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/deployments"
+        }
+      },
+      "provider-jobs.json": {
+        "total_count": 1,
+        "jobs": [
+          {
+            "id": 147541746725,
+            "run_id": 48084649264,
+            "workflow_name": "Validate research history",
+            "head_branch": "research/pv-native-observer071",
+            "run_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/runs/48084649264",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOWCUtfM8AAAAiWixkJQ",
+            "head_sha": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+            "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/jobs/147541746725",
+            "html_url": "https://github.com/pwdel/autonomous-crawler-lab/actions/runs/48084649264/job/147541746725",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-08T14:42:42Z",
+            "started_at": "2026-12-08T14:42:44Z",
+            "completed_at": "2026-12-08T14:46:15Z",
+            "name": "research",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1,
+                "started_at": "2026-12-08T14:42:45Z",
+                "completed_at": "2026-12-08T14:42:45Z"
+              },
+              {
+                "name": "Initialize run evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2,
+                "started_at": "2026-12-08T14:42:45Z",
+                "completed_at": "2026-12-08T14:42:45Z"
+              },
+              {
+                "name": "Run actions/checkout@v7.0.1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3,
+                "started_at": "2026-12-08T14:42:45Z",
+                "completed_at": "2026-12-08T14:42:48Z"
+              },
+              {
+                "name": "Guard full history hydration, research checks and site build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4,
+                "started_at": "2026-12-08T14:42:48Z",
+                "completed_at": "2026-12-08T14:46:11Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7.0.2",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5,
+                "started_at": "2026-12-08T14:46:11Z",
+                "completed_at": "2026-12-08T14:46:13Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7.0.1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10,
+                "started_at": "2026-12-08T14:46:13Z",
+                "completed_at": "2026-12-08T14:46:13Z"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11,
+                "started_at": "2026-12-08T14:46:13Z",
+                "completed_at": "2026-12-08T14:46:13Z"
+              }
+            ],
+            "check_run_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/check-runs/147541746725",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 1000000814,
+            "runner_name": "GitHub Actions 1000000814",
+            "runner_group_id": 0,
+            "runner_group_name": "GitHub Actions"
+          }
+        ]
+      },
+      "provider-artifacts.json": {
+        "total_count": 1,
+        "artifacts": [
+          {
+            "id": 16180065299,
+            "node_id": "MDg6QXJ0aWZhY3QxNjE4MDA2NTI5OQ==",
+            "name": "research-history-48084649264-1",
+            "size_in_bytes": 210951,
+            "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/artifacts/16180065299",
+            "archive_download_url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/actions/artifacts/16180065299/zip",
+            "expired": false,
+            "digest": "sha256:99a66dbc8643d230fd9d4a4dddf05d339b8393a2eb4fc89b9f39e49738c239b5",
+            "created_at": "2026-12-08T14:46:13Z",
+            "updated_at": "2026-12-08T14:46:13Z",
+            "expires_at": "2027-01-07T14:46:12Z",
+            "workflow_run": {
+              "id": 48084649264,
+              "repository_id": 1478831484,
+              "head_repository_id": 1478831484,
+              "head_branch": "research/pv-native-observer071",
+              "head_sha": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3"
+            }
+          }
+        ]
+      },
+      "provider-tested-commit.json": {
+        "sha": "0822abd28e2eb93f5f354e779452e507e9a2bb0b",
+        "node_id": "C_kwDOWCUtfNoAKDA4MjJhYmQyOGUyZWI5M2Y1ZjM1NGU3Nzk0NTJlNTA3ZTlhMmJiMGI",
+        "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/0822abd28e2eb93f5f354e779452e507e9a2bb0b",
+        "html_url": "https://github.com/pwdel/autonomous-crawler-lab/commit/0822abd28e2eb93f5f354e779452e507e9a2bb0b",
+        "author": {
+          "name": "Patrick Delaney",
+          "email": "patrick.del@gmail.com",
+          "date": "2026-12-08T14:42:37Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2026-12-08T14:42:37Z"
+        },
+        "tree": {
+          "sha": "787b38a7260c2b93572d2606ccfba52bfe6146bd",
+          "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/trees/787b38a7260c2b93572d2606ccfba52bfe6146bd"
+        },
+        "message": "Merge 5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3 into 9d311a2f08c22d60ba3513582a34018d5c1a527d",
+        "parents": [
+          {
+            "sha": "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+            "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/9d311a2f08c22d60ba3513582a34018d5c1a527d",
+            "html_url": "https://github.com/pwdel/autonomous-crawler-lab/commit/9d311a2f08c22d60ba3513582a34018d5c1a527d"
+          },
+          {
+            "sha": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+            "url": "https://api.github.com/repos/pwdel/autonomous-crawler-lab/git/commits/5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+            "html_url": "https://github.com/pwdel/autonomous-crawler-lab/commit/5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3"
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrGBddCRC1aQ7uu5UhlAAA31kQAHUKUSshMOv5ln9v700ZXggH\nASYpz3gWzF7mOcRX9a4HVPq1I6khJy311N2y/BracbRHYMB3YOzvKjQjpqYWsxpS\nzfnG11kGSdpbcuSV6dVZpkAvvv80akAIDaITj1O9sIRGqyJ52PhNuvCs6gkwWG/I\nsJm9uFicGv1rnyzWqOemeXMbneGfP8zzuMgP81s3J7C3yXgPP3NuiMOteZ8V8a6F\nTlTyrzAsjkrYkNnXNxw5Ny7KihkPDZ5vh0Qp5Ai66vl8pnP0rckAD6b9JGvuMIeF\n3RqVx42jH1HiKvbBkxX33OSQs97TEDfLsUN+Na8grWr8/OJq/JJTeq66jwfzk76Z\nwLww5pVThZ2QdH70d7OF3EeZAdFa2KR83dTeVVPLbAUU3ixyjJHeYkPURNmBO3CR\nY3qiqhJvtM/Rf/+BBT/AGrSd42mIvreiE/+4jPYw/4KVbhVL2eRkDsAjHPyrV3n4\n8RW6okeKFvlZY0jjIARwJUKCdEENUhP3UZ1ePcYo+FnXj11pzdeLbSfNA66HaYqS\nyxhN0rgJt89TxgW4HEoKV9CIzAw7z34Vlm4OpItQSTkrw+lPCZcUItC4UcBrLnwR\n2SeOk9pTORBoWLp+vdQJfAlb8UC3Irt/JMJa1TgFsoRzAhr783TkKXYmwEchU73Q\nQb10vzNm+VO7dLiRUs8j\n=j5VI\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 787b38a7260c2b93572d2606ccfba52bfe6146bd\nparent 9d311a2f08c22d60ba3513582a34018d5c1a527d\nparent 5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3\nauthor Patrick Delaney <patrick.del@gmail.com> 1796740957 +0000\ncommitter GitHub <noreply@github.com> 1796740957 +0000\n\nMerge 5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3 into 9d311a2f08c22d60ba3513582a34018d5c1a527d\n",
+          "verified_at": "2026-12-08T14:42:38Z"
+        }
+      }
+    }
+  },
+  "prior_native_v4": {
+    "run": 48087272753,
+    "job": 147551060644,
+    "execution": "220d99f16f7a7fbf5a5f4c36e396e10a48db10da",
+    "available": 54,
+    "unavailable": 12,
+    "performed": 1,
+    "unreached_operations": 5,
+    "source_state_changed": true,
+    "diagnosis": "Only compared substantive native metadata difference is root Free true to false; each4494B BREP differs at one byte; actor unresolved.",
+    "preservation_tip": "f86de00cb9920c8c19bdead1324f73241308acd7",
+    "files": [
+      "CHECKPOINT.md",
+      "RECOVERY.md",
+      "diagnosis.md",
+      "diagnosis.json",
+      "diagnosis-review.md",
+      "diagnosis-review.json",
+      "provider-context.zip",
+      "provider-context.json",
+      "provider-full.zip",
+      "provider-terminal.zip",
+      "root-verified-failure.json"
+    ],
+    "native_readiness_passed": false,
+    "original_raw_bytes_unchanged": true
+  },
+  "trace_transport": {
+    "scope": "source-only transport precheck",
+    "production_requires_single_child_log_json": false,
+    "metadata_child_log": "logs/metadata-child.log",
+    "aggregate_log_cap_bytes": 49152,
+    "supervised_seconds": 240,
+    "controller_forwards_only_own_summary": true,
+    "historical_verifier_assumes_single_json": true,
+    "historical_verifiers_preserved": true,
+    "required_trace_error_isolation": true,
+    "gate_or_schema_change_required": false,
+    "native_authorized": false
+  },
+  "new_trace_implementation": false,
+  "new_trace_native_run": false,
+  "local_tests_imports_builds": false,
+  "expected_red": "Explicit missing private trace helper assertion within one existing parent test; actual provider artifacts must establish result.",
+  "original_scope": "No geometry/flag/hash/mutation/readiness/tolerance/cap/resource waiver. All qualification flags false; six original product milestones unchanged.",
+  "visual_handoff": {
+    "role": "experiment_visual_recorder",
+    "stage": "mechanical-pv-free-flag-trace-072",
+    "state": "planned; actual figure and distinct screenshot pending after new results",
+    "backend": "guarded GitHub-hosted Chromium; no Chrome",
+    "legacy_exemptions_added": false
+  },
+  "next": "Independently review this exact test-only packet, checkpoint/publish and verify actual hosted RED before implementing trace. Full ordinary GREEN and exact launch review are required before a fresh native execution; never retry B1-B4."
+}

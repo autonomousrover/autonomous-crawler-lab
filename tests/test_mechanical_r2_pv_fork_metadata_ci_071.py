@@ -1197,6 +1197,226 @@ class MetadataCIContractTests(unittest.TestCase):
         self.assertIn("QEMPTY.result", result["unavailable_capture_ids"])
         self.assertEqual(result["credit"], self.profile["credit"])
 
+        # PV072 trace controls are SYNTHETIC software observations, never native
+        # attestation. Missing implementation must be a focused assertion FAIL.
+        for name in ("_trace_free_checkpoint", "_trace_free_summary"):
+            self.assertTrue(callable(getattr(self.reader._Recorder, name, None)),
+                            "missing reviewed Free trace API: " + name)
+        points = (
+            "guard.argument.final.before", "guard.argument.final.after",
+            "guard.tool.final.before", "guard.tool.final.after", "perform.after",
+            "status.errors.after", "status.warnings.after", "status.report.after",
+            "dump.errors.after", "dump.warnings.after",
+            "argument.after.serialize.first.before", "argument.after.serialize.first.after",
+            "argument.after.topology.after", "argument.after.geometry.after",
+            "argument.after.validity.after", "argument.after.properties.after",
+            "argument.after.serialize.second.after", "tool.after.serialize.first.before",
+            "tool.after.serialize.first.after", "tool.after.topology.after",
+            "tool.after.geometry.after", "tool.after.validity.after",
+            "tool.after.properties.after", "tool.after.serialize.second.after")
+
+        class FreeHandle:
+            # Deliberately getter-only: no native setter can be called by tracing.
+            def __init__(self, value=True):
+                self.value, self.reads, self.failure = value, 0, None
+            def Free(self):
+                self.reads += 1
+                if self.failure is not None: raise self.failure
+                return self.value
+            def IsNull(self): return False
+
+        class Sink:
+            def __init__(self, failure=None):
+                self.buffer = self; self.raw = bytearray(); self.calls = 0
+                self.flushes = 0; self.failure = failure
+            def write(self, raw):
+                self.calls += 1
+                if self.failure == "write": raise OSError("synthetic trace write")
+                raw = raw.encode("ascii") if isinstance(raw, str) else raw
+                if self.failure is not None and self.failure == json.loads(raw).get("checkpoint"):
+                    raise OSError("synthetic stage-specific trace write")
+                if self.failure == "short":
+                    self.raw.extend(raw[:-1]); return len(raw)-1
+                self.raw.extend(raw); return len(raw)
+            def flush(self):
+                self.flushes += 1
+                if self.failure == "flush": raise OSError("synthetic trace flush")
+
+        def trace_recorder(a=None, b=None):
+            rec = object.__new__(self.reader._Recorder)
+            rec._trace_free_operands = (FreeHandle() if a is None else a,
+                                        FreeHandle(False) if b is None else b)
+            return rec
+
+        def records(sink):
+            lines = bytes(sink.raw).splitlines(keepends=True)
+            self.assertTrue(all(line.endswith(b"\n") and len(line) <= 512 for line in lines))
+            self.assertLessEqual(len(sink.raw), 32768)
+            decoded = [json.loads(line) for line in lines]
+            self.assertEqual(b"".join(canonical(item) for item in decoded), bytes(sink.raw))
+            return decoded
+
+        rec = trace_recorder(); sink = Sink()
+        with patch.object(self.reader.sys, "stdout", sink):
+            # A later path cannot fabricate a started guard trace.
+            rec._trace_free_checkpoint("perform.after")
+            self.assertEqual(sink.raw, b"")
+            for point in points: rec._trace_free_checkpoint(point)
+            rec._trace_free_summary()
+        observed = records(sink); getters = observed[:-1]
+        self.assertEqual(len(observed), 49)
+        self.assertEqual([x["sequence"] for x in getters], list(range(1, 49)))
+        self.assertEqual([x["checkpoint"] for x in getters], [p for p in points for _ in range(2)])
+        self.assertEqual([x["source_capture_id"] for x in getters], ["source.A", "source.BSEP"]*24)
+        self.assertEqual([x["free"] for x in getters], [True, False]*24)
+        getter_keys = {"event", "sequence", "checkpoint", "operation_id", "source_capture_id",
+                       "free", "state", "reason", "error_type"}
+        for event in getters:
+            self.assertEqual(set(event), getter_keys)
+            self.assertEqual(event["event"], "pv072-free-getter")
+            self.assertEqual(event["operation_id"], "QSEP")
+            self.assertEqual(event["state"], "available")
+            self.assertIs(type(event["free"]), bool)
+            self.assertIsNone(event["reason"]); self.assertIsNone(event["error_type"])
+        self.assertEqual(observed[-1], {"event": "pv072-free-summary", "getter_events": 48,
+            "checkpoints": 24, "unavailable": 0, "expected_getter_events": 48,
+            "expected_checkpoints": 24, "state": "complete"})
+        self.assertEqual([h.reads for h in rec._trace_free_operands], [24, 24])
+        self.assertEqual([h.value for h in rec._trace_free_operands], [True, False])
+
+        for mode in ("exception", "nonbool"):
+            with self.subTest(synthetic_free_getter=mode):
+                a = FreeHandle(1 if mode == "nonbool" else True)
+                if mode == "exception": a.failure = RuntimeError("not copied into trace: " + "x"*2048)
+                rec = trace_recorder(a); sink = Sink()
+                with patch.object(self.reader.sys, "stdout", sink):
+                    rec._trace_free_checkpoint(points[0]); rec._trace_free_summary()
+                events = records(sink)
+                self.assertIsNone(events[0]["free"])
+                self.assertEqual(events[0]["state"], "unavailable")
+                self.assertEqual(events[0]["reason"], "getter-exception" if mode == "exception" else "nonbool-result")
+                self.assertNotIn("not copied", bytes(sink.raw).decode())
+                self.assertEqual(events[-1]["state"], "unavailable")
+                self.assertEqual(events[-1]["unavailable"], 1)
+                self.assertEqual(a.reads, 1)
+
+        rec = trace_recorder(); sink = Sink()
+        with patch.object(self.reader.sys, "stdout", sink):
+            rec._trace_free_checkpoint(points[0]); rec._trace_free_checkpoint(points[4])
+            rec._trace_free_summary()
+        partial = records(sink)
+        self.assertEqual([x["checkpoint"] for x in partial[:-1]], [points[0]]*2+[points[4]]*2)
+        self.assertEqual(partial[-1]["state"], "partial")
+        self.assertEqual(partial[-1]["getter_events"], 4)
+        for invalid in (points[0], "unknown-checkpoint"):
+            rec = trace_recorder(); sink = Sink()
+            with patch.object(self.reader.sys, "stdout", sink):
+                rec._trace_free_checkpoint(points[0])
+                with self.assertRaises(self.reader._RetentionFailure): rec._trace_free_checkpoint(invalid)
+        for mode in ("write", "short", "flush"):
+            with self.subTest(synthetic_trace_io=mode):
+                rec = trace_recorder(); sink = Sink(mode)
+                with patch.object(self.reader.sys, "stdout", sink):
+                    with self.assertRaises(self.reader._RetentionFailure): rec._trace_free_checkpoint(points[0])
+                    count = (sink.calls, sink.flushes, len(sink.raw))
+                    with self.assertRaises(self.reader._RetentionFailure): rec._trace_free_checkpoint(points[1])
+                    with self.assertRaises(self.reader._RetentionFailure): rec._trace_free_summary()
+                    self.assertEqual((sink.calls, sink.flushes, len(sink.raw)), count)
+        rec = trace_recorder(); sink = Sink()
+        with patch.object(self.reader.sys, "stdout", sink), patch.object(self.reader, "_canonical", return_value=b"x"*512+b"\n"):
+            with self.assertRaises(self.reader._RetentionFailure): rec._trace_free_checkpoint(points[0])
+        self.assertEqual(sink.calls, 0)
+
+        # Actual operation/before_guard/capture/stream/retention path, with only
+        # native-facing methods replaced by explicitly SYNTHETIC dependencies.
+        # The tracer itself and its insertion points are never mocked.
+        def operation_fixture(change):
+            rec = object.__new__(self.reader._Recorder)
+            rec.root = self.work
+            rec.out = Path(self.enterContext(TemporaryDirectory(dir=self.work))) / "evidence"
+            rec.profile = self.profile
+            rec.scope = json.loads((self.work / "configs/mechanical-r2/pv071-observer-qualification-scope.json").read_bytes())
+            rec.writer = self.subject._MetadataWriter(rec.out, profile=self.profile)
+            rec.refs, rec.rows, rec.captures, rec.by_id = {}, [], [], {}
+            rec.operations, rec.streams, rec.shapes, rec.stopped = [], [], {}, False
+            rec.source_file = file_ref("reports/synthetic-source.json", b"synthetic")
+            rec.parser_ref = {"path": "runtime/build123d/persistence.py", "bytes": 4610, "sha256": PERSISTENCE_SHA}
+            a, b = FreeHandle(), FreeHandle(); a.label, b.label = "A", "BSEP"
+            rec.topology = lambda h: ({"occurrences": [{"flags": [h.value, True, False, False, False, False, False]}]}, [], [])
+            rec.geometry = lambda unused: {"unsupported": []}
+            rec.properties = lambda h: {"errors": []}
+            class ShapeList(list):
+                def Append(self, shape): self.append(shape)
+            selected = SimpleNamespace(name="BOPAlgo_COMMON")
+            class Owner:
+                def SetArguments(self, v): self.arguments = v
+                def SetTools(self, v): self.tools = v
+                def SetOperation(self, v): self.selected = v
+                def SetNonDestructive(self, v): self.nd = v
+                def SetRunParallel(self, v): self.parallel = v
+                def Operation(self): return self.selected
+                def NonDestructive(self): return self.nd
+                def RunParallel(self): return self.parallel
+                def Perform(self):
+                    if change in ("flags", "raw"): a.value = b.value = False
+                    return None
+                def HasErrors(self): return False
+                def HasWarnings(self): return False
+                def GetReport(self): return SimpleNamespace()
+                def DumpErrors(self, output): return None
+                def DumpWarnings(self, output): return None
+                def Shape(self): return None
+            rec.b = {"serialize_shape": lambda h: ("SYNTHETIC:"+h.label+":"+str(h.value if change == "raw" else True)).encode(),
+                     "BRepCheck_Analyzer": lambda h: SimpleNamespace(IsValid=lambda: True),
+                     "BOPAlgo_BOP": Owner, "List_TopoDS_Shape": ShapeList,
+                     "BOPAlgo_Operation": SimpleNamespace(BOPAlgo_COMMON=selected)}
+            for name, h in (("A", a), ("BSEP", b)):
+                slot = next(s for s in self.profile["capture_roster"] if s["id"] == "source."+name)
+                rec.capture(slot, h)
+            return rec
+
+        for change in ("none", "flags", "raw"):
+            with self.subTest(synthetic_perform_transition=change):
+                rec = operation_fixture(change); sink = Sink()
+                self.assertFalse(hasattr(rec, "_trace_free_operands"))
+                with patch.object(self.reader.sys, "stdout", sink):
+                    rec.operation(self.profile["operations"][0], self.profile["capture_roster"][28:34])
+                events = records(sink); getters = [e for e in events if e["event"] == "pv072-free-getter"]
+                self.assertEqual([e["checkpoint"] for e in getters], [p for p in points for _ in range(2)])
+                self.assertEqual(len(events), 49)
+                last_before = [e for e in getters if e["checkpoint"] == points[3]]
+                first_after = [e for e in getters if e["checkpoint"] == "perform.after"]
+                self.assertEqual([e["free"] for e in last_before], [True, True])
+                self.assertEqual([e["free"] for e in first_after], [True, True] if change == "none" else [False, False])
+                status = rec.operations[0]["record"]
+                self.assertEqual(status["perform"], {"called": True, "returned_none": True, "exception": None})
+                self.assertIs(status["mutation"]["changed"], change != "none")
+                self.assertEqual(status["completion"], "clean" if change == "none" else "failed")
+                self.assertIs(rec.stopped, change != "none")
+                before = rec.by_id["QSEP.argument.before"]["record"]
+                after = rec.by_id["QSEP.argument.after"]["record"]
+                self.assertEqual(before["brep_ref"] == after["brep_ref"], change != "raw")
+                self.assertEqual(before["topology"] == after["topology"], change == "none")
+                self.assertEqual(status["credit"], self.profile["credit"])
+
+        for point in ("perform.after", "argument.after.topology.after",
+                      "argument.after.serialize.second.after"):
+            with self.subTest(synthetic_operation_trace_retention=point):
+                rec = operation_fixture("flags"); sink = Sink(point)
+                with patch.object(self.reader.sys, "stdout", sink):
+                    with self.assertRaises(self.reader._RetentionFailure):
+                        rec.operation(self.profile["operations"][0], self.profile["capture_roster"][28:34])
+                    count = (sink.calls, sink.flushes, len(sink.raw))
+                    with self.assertRaises(self.reader._RetentionFailure): rec._trace_free_summary()
+                    self.assertEqual((sink.calls, sink.flushes, len(sink.raw)), count)
+                # Failure escapes native handlers, without a committed fake
+                # Perform.exception, partial metadata error or completed owner.
+                self.assertEqual(rec.operations, [])
+                self.assertEqual([c["record"]["capture_id"] for c in rec.captures][-2:],
+                                 ["QSEP.argument.before", "QSEP.tool.before"])
+                if point == "perform.after": self.assertEqual(rec.streams, [])
+                else: self.assertEqual(len(rec.streams), 2)
+
     def test_bounds_and_atomic_failure_preserve_partial_evidence(self):
         out = self.work / "writer"; writer = self.subject._MetadataWriter(out, profile=self.profile)
         first = b"valuable previous evidence\n"

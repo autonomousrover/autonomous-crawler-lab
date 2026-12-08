@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "MinimalnativeboundsadapterreviewedafteractualsemanticRED; fullordinaryGREENpending, nativecaptureunqualified.",
-  "base_source": "d9b3ee4761214dbddb0ff5942d2ba6a0c2eaff47",
-  "base_tree": "f9e6fd8af516db69b5d9cd801de73d4414272865",
+  "state": "PriorboundsbaselineGREEN; V4strictsource-statefailurepreserved; planned072test-firsttrace, noimplementation/nativequalification.",
+  "base_source": "5fd11411f05f7eb6e2b4ae732084a6c56bdbc8f3",
+  "base_tree": "787b38a7260c2b93572d2606ccfba52bfe6146bd",
   "source_sha256": {
     "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
@@ -29,12 +29,12 @@
   "whole_vehicle_qualified": false,
   "scope_boundary": "Native helper CI and pure EvidenceStore/coverage only; C00-C09 observer/collector not implemented or executed. No canonical workflow override. Runtime closure exact reviewed schema; actual A/B refs are external launch receipts, never self-containing scope.",
   "pending": [
-    "ActualfullhostedordinaryGREENforallfrozencontrols/audits/build afteroneexpressionadapter.",
-    "Freshimmutable66/6/12nativecaptureafterindependentGREENandlaunchreview;noB1/B2/B3retry.",
-    "Strictnative readiness/durability/observer/actualfulltargetC00-C09/alloriginalfit/manufacturing/production/loaded/finalpublication."
+    "Actual guarded hosted test-first RED for072 followed by minimal implementation/full ordinary GREEN.",
+    "Fresh exact-source native trace only after launch review; no retry of earlier native runs.",
+    "Original native readiness/observer/actual full target C00-C09/fit/manufacturing/production/loaded-platform/final publication gates."
   ],
-  "assembled_at": "2026-12-08T14:40:36.338444+00:00",
-  "revision": 17,
+  "assembled_at": "2026-12-08T15:54:11.707951+00:00",
+  "revision": 18,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -297,13 +297,13 @@
   "metadata_prerequisite": {
     "profile": {
       "path": "configs/mechanical-r2/pv071-metadata-profile.json",
-      "bytes": 26972,
-      "sha256": "3d48153b678d66d34c1a19e15c01501ec45fd759308aabfcb84dbb9744341f97"
+      "bytes": 26973,
+      "sha256": "de0e2b94c00dfe1e87cb964fb2c412b16692b473d42d1f8c722b5f9b71311f44"
     },
     "test": {
       "path": "tests/test_mechanical_r2_pv_fork_metadata_ci_071.py",
-      "bytes": 90150,
-      "sha256": "800608e56958c4e1c28a7936c5a0e1312fa2adc8971ddb012d6c837e702da68f"
+      "bytes": 104369,
+      "sha256": "d908c27da323c9bd7466dd8f0090635ba91bb97e414a2822b87c9c98555ae786"
     },
     "workflow_template": {
       "path": "configs/mechanical-r2/pv071-metadata-workflow.yml",
@@ -328,12 +328,12 @@
       "tools/pv071_metadata_ci.py": {
         "path": "tools/pv071_metadata_ci.py",
         "bytes": 86718,
-        "sha256": "2a892f1d46dbd22f7d14a9fc7508291cdeab5bbf4dd15e130f715a7dc30ceaae"
+        "sha256": "0a7fdba7325700af53dfee0bdcd0acfc1a4125f291d67e6cb21336f13b728486"
       },
       "experiments/pv071_metadata_071.py": {
         "path": "experiments/pv071_metadata_071.py",
         "bytes": 94694,
-        "sha256": "ea3d4390b8434720c96fdb11b4a2160f2dc65dc47ce0180407da3cc17184e0e2"
+        "sha256": "6077bc484aef8f79ef9eeb3d00eebb33fc3298c883aef605e8d3c0948129df4f"
       }
     },
     "ordinary_current_observed": false,
@@ -806,6 +806,43 @@
       "new_native_run": false,
       "engineering_credit": false,
       "next": "Publish reviewed adapter and preserve RED original. Verify full ordinaryGREEN/allcontrols/audits/build then independent audit before any fresh immutable nativeV4 launch; neverretryB1/B2/B3."
+    },
+    "free_flag_trace_test_first": {
+      "stage": "mechanical-pv-free-flag-trace-072",
+      "checkpoint": {
+        "path": "research/evidence/mechanical-pv-free-flag-trace-072/preregistration/checkpoint.json",
+        "bytes": 30672,
+        "sha256": "ddaedcda58dd37345b23f2c1a1515df82836f19937ca2d02e737ff03cb75dc33"
+      },
+      "implementation": false,
+      "current_hosted_result": null,
+      "prior_v4": {
+        "run": 48087272753,
+        "job": 147551060644,
+        "execution": "220d99f16f7a7fbf5a5f4c36e396e10a48db10da",
+        "available": 54,
+        "unavailable": 12,
+        "performed": 1,
+        "unreached_operations": 5,
+        "source_state_changed": true,
+        "diagnosis": "Only compared substantive native metadata difference is root Free true to false; each4494B BREP differs at one byte; actor unresolved.",
+        "preservation_tip": "f86de00cb9920c8c19bdead1324f73241308acd7",
+        "files": [
+          "CHECKPOINT.md",
+          "RECOVERY.md",
+          "diagnosis.md",
+          "diagnosis.json",
+          "diagnosis-review.md",
+          "diagnosis-review.json",
+          "provider-context.zip",
+          "provider-context.json",
+          "provider-full.zip",
+          "provider-terminal.zip",
+          "root-verified-failure.json"
+        ],
+        "native_readiness_passed": false,
+        "original_raw_bytes_unchanged": true
+      }
     }
   }
 }

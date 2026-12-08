@@ -20,7 +20,7 @@ import sys
 import zlib
 
 _PROFILE = "configs/mechanical-r2/pv071-metadata-profile.json"
-_PROFILE_SHA = "3d48153b678d66d34c1a19e15c01501ec45fd759308aabfcb84dbb9744341f97"
+_PROFILE_SHA = "de0e2b94c00dfe1e87cb964fb2c412b16692b473d42d1f8c722b5f9b71311f44"
 _PERSISTENCE_SHA = "46710a5031bd65c8a33d4d91a90205fb9628e13341643235f2c3b352f2a68951"
 _FRAME = b"PV071MDIAG1\n"
 _SCOPE_FILE_PIN={"path":"configs/mechanical-r2/pv071-observer-qualification-scope.json","bytes":65330,
