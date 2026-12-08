@@ -635,11 +635,14 @@ class EvidenceStore:
     def _new(self, relative, data):
         path = self._path(relative)
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("xb") as stream:
+        with path.open("x+b") as stream:
             if stream.write(data) != len(data):
                 raise OSError("Short evidence write")
             stream.flush()
             self._observe()
+            stream.seek(0)
+            if stream.read(len(data) + 1) != data:
+                raise OSError("Evidence same-descriptor readback changed")
             os.fsync(stream.fileno())
         self._sync_dir(path.parent)
 
@@ -920,11 +923,14 @@ class EvidenceStore:
             if not path.exists():
                 self._new(shard["path"], raw)
             else:
-                with path.open("ab") as stream:
+                with path.open("a+b") as stream:
                     if stream.write(frame) != len(frame):
                         raise OSError("Short ledger append")
                     stream.flush()
                     self._observe()
+                    stream.seek(0)
+                    if stream.read(len(raw) + 1) != raw:
+                        raise OSError("Ledger same-descriptor prefix readback changed")
                     os.fsync(stream.fileno())
         self._persist(index, current, append, len(raw) - (path.stat().st_size if path.exists() else 0), held)
 

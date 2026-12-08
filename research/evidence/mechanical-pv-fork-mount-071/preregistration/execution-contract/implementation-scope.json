@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "Narrow three-line fix after preserved actual hosted storage error; guarded revalidation pending",
-  "base_source": "8b4ca8af353702f9968d9208559dbea3363613b1",
-  "base_tree": "13c0c8ba4e0e2dd37a5a8853ecda7f289e4d456f",
+  "state": "Reviewed bounded same-descriptor readback correction after preserved fsync-observer assertion; ordinary revalidation pending",
+  "base_source": "a765555d9af3b732b112f4978e91f4627bb96ab3",
+  "base_tree": "d904c715c0b98b70deb48f5821e46dec4c5c27b1",
   "source_sha256": {
     "tools/pv071_native_ci.py": "e32257abd12abfef7df916f3365523f2e603a6f45e29aa94d0a5b11be4b6985d",
-    "experiments/mechanical_r2_pv_fork_mount_071.py": "ccfa3a7796bd5f77f85ea8661f41bfb4fa19a91163e399b344ed30d359924022"
+    "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d"
   },
   "pure_original_prefix": {
     "bytes": 21121,
@@ -32,13 +32,27 @@
     "Native observer/retained C00-C09 collector source freeze and new one-shot research run",
     "Original fit/manufacturing/production-review/loaded-platform/finalpublication gates"
   ],
-  "assembled_at": "2026-12-08T03:13:07.231425+00:00",
-  "revision": 2,
+  "assembled_at": "2026-12-08T03:20:36.011342+00:00",
+  "revision": 3,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
     "cause": "terminal payload shadowed by inventory bytecount",
     "fix": "Onlythreecountervariablenames at unpack/cap/report; completion checks unchanged",
+    "independent_source_review": "SPEC/QUALITYPASS",
+    "new_hosted_execution": "pending"
+  },
+  "second_implementation_failure": {
+    "run": 47977118537,
+    "receipt": "second-implementation-failure.json",
+    "counts": {
+      "pass": 159,
+      "skip": 8,
+      "failure": 1,
+      "error": 0
+    },
+    "cause": "pread observer cannot read write-only descriptors; actual fsync present",
+    "fix": "Exclusive readable creation/append with bounded exact same-FD readback after flush before existing fsync",
     "independent_source_review": "SPEC/QUALITYPASS",
     "new_hosted_execution": "pending"
   }
