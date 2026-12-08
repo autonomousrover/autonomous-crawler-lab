@@ -1,0 +1,135 @@
+{
+  "run_id": 47995359555,
+  "job_id": 147237274992,
+  "artifact": {
+    "id": 16139755527,
+    "bytes": 200714,
+    "sha256": "28a2e34eac9903d53bfc97bc250b93bb6dfa0097f0e979a700d5d00403b1941d"
+  },
+  "canonical_head": "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+  "tested_merge": "82753b5eb6bf9fea780c78e9151f809c0fa900c8",
+  "tree": "eee7f52f4a816fc495c3142e250410ca09a44a4d",
+  "source": {
+    "docs_ref": "refs/heads/main",
+    "docs_sha": "9dad7e7b019543994313461eb296a08590bf6bbe",
+    "docs_url": "https://github.com/pwdel/autonomous-crawler-docs",
+    "lab_sha": "82753b5eb6bf9fea780c78e9151f809c0fa900c8"
+  },
+  "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "dispatch_sha256": {
+    "configs/dispatch/research-history-policy.json": "3f2bf619e9f5d15a329d93e813958444811609b2bce6855b914f3798da411244",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604"
+  },
+  "original_members": {
+    "bootstrap.json": {
+      "bytes": 120,
+      "sha256": "9e690c05755bf054fa98b26030bc9cf3ea66bbbabb613e59dc856eaeacb45902"
+    },
+    "hydrate-output.log": {
+      "bytes": 11059,
+      "sha256": "b5002df4c3c16c8908dca44d39da8deda8338f987c7d3f8db64195ceff9629ba"
+    },
+    "hydrate-admission.json": {
+      "bytes": 1015,
+      "sha256": "78fd9efaa25b5c998f963ff7c067a11e6d956526da0aeeeb0a63581603b8d4e6"
+    },
+    "hydrate-checkpoint.json": {
+      "bytes": 1531,
+      "sha256": "9a2b3bda411f5c0ea05369e200cd2d18377d405a288be5eefad208c1ed64ae7c"
+    },
+    "hydrate-terminal.json": {
+      "bytes": 1932,
+      "sha256": "20f57d06af50a795359beddce0ca42aa7e1235f7cfdf1053db599b7b3fd9958f"
+    },
+    "site-sha256.json": {
+      "bytes": 735698,
+      "sha256": "437e6e7b33d921dd3978e3cde0a852e98b9aee5381a8b7b35b74606467ec9577"
+    },
+    "sources-request.json": {
+      "bytes": 217,
+      "sha256": "eb89fe1d39e925523b7ed02e0e7e501986a1de49fd4f66e1db0c9342d081e341"
+    },
+    "sources.json": {
+      "bytes": 217,
+      "sha256": "eb89fe1d39e925523b7ed02e0e7e501986a1de49fd4f66e1db0c9342d081e341"
+    },
+    "summary.json": {
+      "bytes": 1970,
+      "sha256": "bd1698a97250b4bdcef36a83bc6d19a2de0c17fdb62aaa12120766adc0b817a7"
+    },
+    "validate-admission.json": {
+      "bytes": 1015,
+      "sha256": "e9e4667360c93c240c03984df839a8097d1e71068810a135b2978651ace74da6"
+    },
+    "validate-checkpoint.json": {
+      "bytes": 1532,
+      "sha256": "be8b5b4ea851c9ab54857c8fd9a74d4e34117629d48db8bcdef04ca3cb1b6e9e"
+    },
+    "validate-output.log": {
+      "bytes": 108059,
+      "sha256": "4119a0497dfbd6a80cb4bb96e86c5ea432e7e9c2f81d4672b26e82725ce69a76"
+    },
+    "validate-terminal.json": {
+      "bytes": 1933,
+      "sha256": "59cd8b5bd93b2f3e39b71d28ca4c6d17e163babb3a0458deff0f48b8b4a20c1b"
+    }
+  },
+  "phases": {
+    "hydrate": {
+      "admission": "ready",
+      "status": "succeeded",
+      "exit_code": 0,
+      "launcher_reason": null,
+      "seconds": 92.17100095748901,
+      "last_sampled_group_rss_bytes": 489783296
+    },
+    "validate": {
+      "admission": "ready",
+      "status": "succeeded",
+      "exit_code": 0,
+      "launcher_reason": null,
+      "seconds": 95.77838969230652,
+      "last_sampled_group_rss_bytes": 27111424
+    }
+  },
+  "counts": {
+    "wrapper": 7,
+    "combined_pass": 160,
+    "native_skips": 6,
+    "old_skips": 2,
+    "pv_ci": 8,
+    "pv_evidence": 18,
+    "dispatcher": 135,
+    "replay": 16,
+    "build_pages": 109
+  },
+  "source_audit": {
+    "covered_sources": 5466,
+    "edges": 163,
+    "nodes": 109,
+    "plugin_versions": {
+      "engineering-story": "0.3.1",
+      "research-workflow": "0.6.0"
+    },
+    "runtime_version": "0.6.0",
+    "verified_artifacts": 3536
+  },
+  "visual_audit": "completed before successful build",
+  "same_pinned_v5_inputs": {
+    "experiments/mechanical_r2_cad.py": "4b68e80f293b57b718834b342df89efd8b122471b336434e8a7fd08f76b3e17d",
+    "experiments/mechanical_r2_boolean.py": "ac6921e3e540862207f0e4df64b48b113e4db5aa8a57a12db8807be0fff0e62b",
+    "configs/mechanical-r2/cad-requirements-lock.txt": "94ac369b53ce8f61b9443a06126d0c2315431527a06f8b9b3b42ae78051b2e4b",
+    "experiments/mechanical_r2_pv_fork_mount_native_071.py": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8",
+    "tests/test_mechanical_r2_pv_fork_native_071.py": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94",
+    "tools/dispatch-mechanical-r2/install_native_python.py": "7c79faac4191f11b6e5b46d1aa426ce3e8d692e6e496f7ad24a4d7f74afe1677",
+    "tools/dispatch-mechanical-r2/vendor/scripts/job_dispatch.py": "517c65631de83c6cda2888d627b73a36398658af0cdf1cd1ef61271d9ef1f604",
+    "tools/dispatch-mechanical-r2/vendor/references/dispatch-policy.json": "0e6312ae6049c494d58259f9f1ae59d29ccbc5a18b636dd122aa3581ee4c3398",
+    "configs/dispatch/native-pcb8-local-trim070-attempt01-policy.json": "19eb1e74d8a8f15de333dc9e35128a7d15bc3aa637218dad426a5bd1e7a66d6a",
+    "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
+    "configs/mechanical-r2/pv071-native-ci-closure.json": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+  },
+  "cleanup_independently_inventoried": false,
+  "provider_observation": "Root confirmed terminal success via provider. This review used retained archive, source API responses and local committed bytes.",
+  "scope": "Native v5 qualification is for ten tested helper methods. C00\u2013C09 remain planned and unexecuted."
+}

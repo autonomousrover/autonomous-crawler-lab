@@ -1,0 +1,13 @@
+{
+  "spec": "PASS",
+  "quality": "PASS",
+  "blockers": [],
+  "contract_md": "c47168c664a0476b00bfa27469051912b5a07ebccd838b3365cf385080b6450e",
+  "contract_json": "7ce3f7e10bae2ea33d5f3544e1952ab0e7e1ca6a36754a06f05850b1b560e2f9",
+  "findings": [
+    "Typed proofs now bind the ordered operand states and registration lineage, exact frame/phase/direction/mode/role, and owning operation and committed receipt. Native separation and containment seed expectations and valid-but-misbound proof negatives exercise the intended distinction.",
+    "The fixed box profile uses the existing audit, limits and committed receipt APIs. Component caps sum to 976 KiB expanded and 1,880 KiB compressed per operation, with a separate checked forecast for temporary/rotation/ledger/index overhead and terminal reserve. The nonzero insufficient-headroom test specifically denies Perform before the smaller BEGIN completion hold could be mistaken for capacity.",
+    "Qualification is authenticated and isolated in the storage-only C03 bucket with target credit false. The target factory still requires the full real-source scope and does not borrow box certificates."
+  ],
+  "next": "Freeze exact fixture source/binding scope and pure/gated test contract. Observe the guarded test-only baseline before implementation. Actual observer behavior, target retention capacity and C00–C09 remain unqualified."
+}

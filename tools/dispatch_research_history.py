@@ -101,7 +101,7 @@ def validate(root, evidence, lab_sha):
         "-p", "test_dispatch_research_history.py", "-v", env=environment)
     correction_tests = """import unittest
 suite = unittest.TestSuite()
-for pattern in ('test_mechanical_r2_material_plan.py', 'test_mechanical_r2_system_docking.py', 'test_mechanical_r2_gnss_finish_probe.py', 'test_mechanical_r2_pcb8_relief_probe.py', 'test_mechanical_r2_pcb8_topology_069.py', 'test_mechanical_r2_pcb8_local_trim_070.py', 'test_mechanical_r2_pv_fork_071.py', 'test_mechanical_r2_pv_fork_native_071.py', 'test_mechanical_r2_pv_fork_ci_071.py', 'test_mechanical_r2_pv_fork_evidence_071.py'):
+for pattern in ('test_mechanical_r2_material_plan.py', 'test_mechanical_r2_system_docking.py', 'test_mechanical_r2_gnss_finish_probe.py', 'test_mechanical_r2_pcb8_relief_probe.py', 'test_mechanical_r2_pcb8_topology_069.py', 'test_mechanical_r2_pcb8_local_trim_070.py', 'test_mechanical_r2_pv_fork_071.py', 'test_mechanical_r2_pv_fork_native_071.py', 'test_mechanical_r2_pv_fork_ci_071.py', 'test_mechanical_r2_pv_fork_evidence_071.py', 'test_mechanical_r2_pv_fork_observer_071.py'):
     suite.addTests(unittest.defaultTestLoader.discover('tests', pattern=pattern))
 result = unittest.TextTestRunner(verbosity=2).run(suite)
 raise SystemExit(not result.wasSuccessful())

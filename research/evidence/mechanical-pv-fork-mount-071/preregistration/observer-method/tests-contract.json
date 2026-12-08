@@ -1,0 +1,325 @@
+{
+  "adopted_inputs": [
+    {
+      "bytes": 35114,
+      "path": ".tools/pv071-native-observer-contract.md",
+      "sha256": "c47168c664a0476b00bfa27469051912b5a07ebccd838b3365cf385080b6450e"
+    },
+    {
+      "bytes": 28667,
+      "path": ".tools/pv071-native-observer-contract.json",
+      "sha256": "7ce3f7e10bae2ea33d5f3544e1952ab0e7e1ca6a36754a06f05850b1b560e2f9"
+    },
+    {
+      "bytes": 21097,
+      "path": ".tools/pv071-observer-wire-schema.md",
+      "sha256": "80ecb2e9ce2bcd200f86f966e3f3c317469558b3fa7fcfc70ff0507fe33618ec"
+    },
+    {
+      "bytes": 58919,
+      "path": ".tools/pv071-observer-wire-schema.json",
+      "sha256": "af4f63594b445b4f26b465eb1c8929275e232ee776104f8e7d7aba0c9303f7c5"
+    },
+    {
+      "bytes": 366,
+      "path": ".tools/pv071-observer-wire-schema-v2-review.json",
+      "sha256": "1ca3e1f8ed987e85af43bc15bd672cf31e95e118c92be020be0abc28927b3b7f"
+    },
+    {
+      "bytes": 1265,
+      "path": "configs/mechanical-r2/pv071-native-ci-closure.json",
+      "sha256": "264d33a79b81b606537769e019a5c23760af04e0b8416f529fcf42d52e008e6a"
+    },
+    {
+      "bytes": 76462,
+      "path": "experiments/mechanical_r2_pv_fork_mount_071.py",
+      "sha256": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d"
+    },
+    {
+      "bytes": 42423,
+      "path": "experiments/mechanical_r2_pv_fork_mount_native_071.py",
+      "sha256": "4570acdddfa4d016c15c9ac61cb06c08d583a5986db63185ee3fcfff0236f9b8"
+    }
+  ],
+  "authored_utc": "2026-12-08T06:52:07.156160+00:00",
+  "binding_source_evidence": {
+    "call_points": "ObserverNativeTests.test_owning_native_warning_and_error_keep_accessible_results_and_full_streams wraps the single declared _perform_once seam; calls real owning Perform first, then actual owner AddWarning/AddError with Alert(operation.Shape()). Failure harness only; all successful proof/native controls unpatched.",
+    "declarations": [
+      {
+        "class_line": 751,
+        "constructor_line": 834,
+        "signature": "__init__(self,theShape:OCP.TopoDS.TopoDS_Shape)",
+        "symbol": "BOPAlgo_AlertFaceBuilderUnusedEdges"
+      },
+      {
+        "line": 3865,
+        "signature": "AddError(self,theAlert:OCP.Message.Message_Alert)->None",
+        "symbol": "BOPAlgo_Options.AddError"
+      },
+      {
+        "line": 3870,
+        "signature": "AddWarning(self,theAlert:OCP.Message.Message_Alert)->None",
+        "symbol": "BOPAlgo_Options.AddWarning"
+      }
+    ],
+    "native_setup_dependency": "No private .tools binding map is read by tests. Future guarded runner supplies actual external ProducerReceipt/RuntimeBindingMap; no valid producer receipt is fabricated here.",
+    "other_api_map": {
+      "bytes": 19981,
+      "path": ".tools/pv071-observer-binding-source/api-index.json",
+      "sha256": "1c7896989a5eb8e34a18e9d23f5ace4d48d9ba940e6ebbea1b24b40f119b0c5e"
+    },
+    "planned_public_source_archive": "research/evidence/mechanical-pv-fork-mount-071/preregistration/observer-method/pv071-observer-bindings-source-v1.zip",
+    "source": {
+      "bytes": 302421,
+      "path": ".tools/pv071-boolean-binding-source/BOPAlgo.pyi",
+      "sha256": "c769d0e5b20a8b27528697e372b8ebd176ff19ca53f1dfdad283abdf6b749c47"
+    }
+  },
+  "expected_RED_only": {
+    "actual_artifact": null,
+    "actual_run": null,
+    "before_OCP_skip": true,
+    "expected_combined_if_prior_baseline_unchanged": "185 total=160 priorPASS+8 priorSKIP+17 new explicit missing-factory assertionFAIL; expected only, not observed.",
+    "expected_errors": 0,
+    "expected_native_skips_before_implementation": 0,
+    "expected_new_failures": 17,
+    "expected_new_methods": 17,
+    "first_assertion": "RED: reviewed load_comparison_observer API is absent",
+    "second_missing_API_assertion": "RED: reviewed pure forecast_observation_storage API is absent"
+  },
+  "fixture_oracles": {
+    "boundary_tiny_fragments": "Face-contact native boundary/regularized-empty representation retained and cannot qualify clearance/bearing. Actual0.5e-6 and1.5e-6 residuals remain positive; two disjoint native fragments require component count2 and observed volume2.",
+    "empty": "QSEP/QCONTAIN/QSELF are genuine eligible empty seeds. QEMPTY is an explicit real empty-input warning guard, not geometric success: qualified QSEP empty and UNIT reach exactly one unmodified owning FUSE Perform, require actual EmptyShape warning with errors=False/warnings=True and Subject NativeFailure(stage=native), full same-owner flags/report/dump cross-checks, actual accessible Shape retained or explicit native null/unavailable reason, failed/null eligible measure. Unexpected clean/other error/status is a failed discriminator with actual diagnostic context; no waiver or C00/target negative-control credit.",
+    "failure": "Genuine real owner Perform plus test-only AddWarning/AddError retains full native streams, actual flagged result and operand after-states, commits failed evidence and denies eligibility. Separate Perform exception and persistent post-Perform storage failure preserve partial/BEGIN and deny dependents. Real wrong placed box/source and mutated SectionRef reject after otherwise-valid authenticated setup.",
+    "forecast": "Actual store.audit/limits/files input plus clearly synthetic coherent pure boundary variants; full1/3-node formula, equality/one-byte-short, nonzero free real capacity below forecast, RUNNING exclusion, rotation overlap, case/global slots, gzip and expanded caps. Native tight-store spy proves no Perform/no BEGIN and exact prior-byte preservation.",
+    "frame": "Identity and explicit Rz90+translation(10,0,0) source frames. Real MakeBox(gp_Ax2(...),dx,dy,dz) produces rotated/placed controls; QROT proves separation along worldY. No claim of general target frame composition. Static FrameKey.direction=ordered/live_membership=[] bind the fixed control pose context; Boolean CUT direction=forward/reverse is a separately checked QuerySpec/ProofBinding field, not motion.",
+    "packing": "Every clean reference resolves six-field BlobRef plus exact SectionRef hash; required readback registration distinct; source/derived binding/conformance share bounded envelopes. Per observed comparison <=15 new blobs,976KiB expanded,1880KiB gzip; no extra observation/proof/binding blobs. Real3-node group commits parent before two directed readback CUTs and stores exactly one counted group summary. QTHREE explicitly selects qualification-directed-comparisons: both real directed CUTs are required after main COMMIT despite nonsuspect bytes; spy forwards real Perform unchanged and verifies COMMON/CUT/CUT owner enums/status. No suspect witness is fabricated, no extra node/slot/cap.",
+    "positive": "Actual independent overlapping2x1x1 boxes: COMMON1, both directed CUT1, FUSE3, separately deserialized and measured; positive results cannot be always-empty.",
+    "typed_negatives": "Both otherwise-valid other registration/frame observations qualify first, then reject intact original proof; caller-rehashed wrong query still rejects. Forward containment proof cannot qualify reverse residual26; original identity proof cannot qualify separately registered automatic readback."
+  },
+  "held_v1_reports": [
+    {
+      "bytes": 2666,
+      "path": ".tools/pv071-observer-tests-contract-v1-hold.md",
+      "sha256": "7678babac1e65acacff2e96f9c5167dea55225da1cbdc61b03ca3935752be992"
+    },
+    {
+      "bytes": 6427,
+      "path": ".tools/pv071-observer-tests-contract-v1-hold.json",
+      "sha256": "a46d5ad7db93727b92520d167fe73a39f4b9f0332a99af201587303e1d135dbd"
+    }
+  ],
+  "later_execution_modes": {
+    "ordinary_after_implementation": "6 pure execute;11 native may skip only when OCP unavailable after API preconditions. If OCP exists without real closure/producer receipt, fail instead of skip.",
+    "positive_controls": "Real operations unpatched; fault injection only declared failure/no-call harnesses, no target result or physical warning claim.",
+    "required_native": "PV071_REQUIRE_NATIVE=1 and actual PV071_OBSERVER_PRODUCER_RECEIPT; missing binding/source prerequisites fail; zero skips required. No runtime receipt or admission inferred from the mode flag."
+  },
+  "method_ids": {
+    "ObserverNativeTests": [
+      {
+        "line": 401,
+        "method": "test_real_positive_common_both_cuts_and_fuse_defeat_empty_observer"
+      },
+      {
+        "line": 408,
+        "method": "test_genuine_empty_seeds_and_real_empty_input_warning_guard"
+      },
+      {
+        "line": 506,
+        "method": "test_genuine_other_registration_and_placed_rotated_frame_proofs_cannot_transfer"
+      },
+      {
+        "line": 521,
+        "method": "test_direction_and_automatic_readback_lineage_bind_real_proofs"
+      },
+      {
+        "line": 539,
+        "method": "test_three_real_operations_commit_before_readback_children_and_one_summary"
+      },
+      {
+        "line": 570,
+        "method": "test_boundary_and_tiny_positive_and_disjoint_fragment_material_stay_distinct"
+      },
+      {
+        "line": 590,
+        "method": "test_real_nonzero_insufficient_storage_starts_no_perform_or_begin"
+      },
+      {
+        "line": 610,
+        "method": "test_perform_exception_keeps_actual_partial_diagnostics_and_denies_dependent"
+      },
+      {
+        "line": 636,
+        "method": "test_actual_source_geometry_and_mutated_section_refs_are_rejected"
+      },
+      {
+        "line": 653,
+        "method": "test_owning_native_warning_and_error_keep_accessible_results_and_full_streams"
+      },
+      {
+        "line": 692,
+        "method": "test_postperform_retention_failure_preserves_begin_and_no_eligible_result"
+      }
+    ],
+    "ObserverPureTests": [
+      {
+        "line": 113,
+        "method": "test_invalid_mode_and_control_target_plan_fail_before_native_import"
+      },
+      {
+        "line": 126,
+        "method": "test_full_fifteen_blob_packing_is_forecast_for_one_and_three_nodes"
+      },
+      {
+        "line": 143,
+        "method": "test_complete_forecast_equality_admits_and_one_byte_short_refuses"
+      },
+      {
+        "line": 169,
+        "method": "test_nonzero_real_headroom_is_not_the_small_begin_completion_hold"
+      },
+      {
+        "line": 180,
+        "method": "test_running_operation_and_missing_source_query_refuse"
+      },
+      {
+        "line": 191,
+        "method": "test_rotation_expansion_slots_and_component_caps_are_counted"
+      }
+    ],
+    "ObserverSubject": []
+  },
+  "next_exact_operation": "Root independently reviews these frozen test/scope/report bytes and owns combined-suite filename addition, public packet/registry and immutable test-only hosted baseline. Observe and retain actualRED before any observer implementation; no job launched here.",
+  "ownership": [
+    "tests/test_mechanical_r2_pv_fork_observer_071.py",
+    "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+    ".tools/pv071-observer-tests-contract.md",
+    ".tools/pv071-observer-tests-contract.json"
+  ],
+  "remaining_limits": [
+    "No test, ordinary RED or native observer behavior executed by this assignment.",
+    "Native whole-boundary/parser empty/fragment/frame behavior and accepted template/output sizes remain future guarded qualification.",
+    "Face contact is covered; edge/point contact, general target/nonconvex distance/mask/service predicates and full C00-C09 collector remain future gates.",
+    "Current frame control covers one exact90deg/translation, not arbitrary frame composition.",
+    "Fixed15blob/1or3node64KiB envelope/group templates and complete retention must pass under actual future implementation; no budget enlargement permitted."
+  ],
+  "revision_from_peer_HOLD": {
+    "archive_directory": ".tools/pv071-observer-test-freeze-v1-hold",
+    "archive_files": [
+      {
+        "bytes": 65327,
+        "path": ".tools/pv071-observer-test-freeze-v1-hold/pv071-observer-qualification-scope.json",
+        "sha256": "5ecb130eec180e99038cf199c0d874098826bb877367ca372f5a1729543d56ac"
+      },
+      {
+        "bytes": 13006,
+        "path": ".tools/pv071-observer-test-freeze-v1-hold/pv071-observer-tests-contract.json",
+        "sha256": "456fe2dbb45e5554eca0271de43e6aab0ed3fbff0571ad573ed7b0f4ec4d761d"
+      },
+      {
+        "bytes": 4649,
+        "path": ".tools/pv071-observer-test-freeze-v1-hold/pv071-observer-tests-contract.md",
+        "sha256": "d35313895c74fa185b964cf1f79251902d3c2dffbbf2d493c535172e869b3d0e"
+      },
+      {
+        "bytes": 790,
+        "path": ".tools/pv071-observer-test-freeze-v1-hold/pv071-observer-tests-review.json",
+        "sha256": "809b9cf8157aebe939022da81a33942f420b6cb463c94bfab6b0d0602c18d388"
+      },
+      {
+        "bytes": 1718,
+        "path": ".tools/pv071-observer-test-freeze-v1-hold/pv071-observer-tests-review.md",
+        "sha256": "05565faf5f38461261856e7dbed6cc15e6cc55f43f7f33c3ce1f324992f90b0e"
+      },
+      {
+        "bytes": 36441,
+        "path": ".tools/pv071-observer-test-freeze-v1-hold/test_mechanical_r2_pv_fork_observer_071.py",
+        "sha256": "48ab4b95d8c05a7421bc4074b57107d504dcfa533ae2cb118dba2872aed91f2e"
+      },
+      {
+        "bytes": 56521,
+        "path": ".tools/pv071-observer-test-freeze-v1-hold/wire-current-v2.json",
+        "sha256": "8d6a14cff0563412daba37486aefecdd4ecd7aaff68444ab7305ecc9408d2da1"
+      },
+      {
+        "bytes": 19146,
+        "path": ".tools/pv071-observer-test-freeze-v1-hold/wire-current-v2.md",
+        "sha256": "340a522ce3147182600f63975cafce5d2739a6036b364ac7f07c48be620e9c52"
+      }
+    ],
+    "no_new_native_result": true,
+    "previous_review": "Spec/Quality HOLD preserved; current revision awaiting re-review",
+    "scope_delta": [
+      "Only QTHREE group readback_policy changed to qualification-directed-comparisons",
+      "Only QEMPTY query_role changed to empty-input-warning-guard",
+      "QEMPTY derived/readback source subrecord hashes recomputed, final test recipeFilePin refreshed",
+      "All19queries/66operands/17groups/8proofs, fields, geometry, direction/frame/lineage and numeric gates retained; scope cap remains65536"
+    ],
+    "source_boundary": "Immutable OCCT V8_0_1 commit b8f597c677811d1f9f4d8a97f5ae2825c0353a42 source predicts CheckData EmptyShape warning at165 and TreatEmptyShape at214/447. Package underlying binary commit and actual outcome not inferred; future qualifier must observe exact actual flags/raw bytes.",
+    "source_prediction": {
+      "bytes": 1097,
+      "path": ".tools/pv071-observer-empty-input-source.json",
+      "sha256": "463274b3f586a9fbef14cbc6fe04fdb285c50eeda686a286c7ae84dcf541c70f"
+    },
+    "test_delta": [
+      "Added stdlib BytesIO for independent owning diagnostics",
+      "Renamed only empty-seed method to test_genuine_empty_seeds_and_real_empty_input_warning_guard and replaced QEMPTY positive1 assumption with actual native warning guard",
+      "Three-operation method requires source policy and spies real unchanged Perform to confirm3 actual enum operations",
+      "Only actual owner null/throwing Shape can permit truthful COMMITTED partial material capture with explicit reason; accessible Shape requires recorded-failed and real retained result. All warning/flags/diagnostics/no-credit guards stay strict."
+    ],
+    "wire_delta": "Only one qualification-only policy enum and explicit QEMPTY warning guard semantics; existing closed15slot/3node forecast/limits and target nonsuspect behavior unchanged"
+  },
+  "schema_version": 3,
+  "scope": {
+    "all_operand_records": 66,
+    "all_original_fields_and_controls_retained": true,
+    "bytes": 65330,
+    "compaction": "Canonical sorted-key separators; automatic/group/recipe/proof/subcase/occurrence IDs are compact opaque IDs. Parent/query/source refs and hashes recomputed; no geometry or case deleted and no cap raised.",
+    "fixed_cap_bytes": 65536,
+    "groups": 17,
+    "proof_specs": 8,
+    "qualification_only": true,
+    "queries": 19,
+    "recipe_order": "Final test bytes frozen first; actual FilePin filled in scope afterward. Test contains scope path but no source scope digest; current commit/tree/selfhash/runtime pins external.",
+    "source_operands": 14,
+    "spare_bytes": 206,
+    "storage_bucket": "C03 artifact bucket only, never C03/C00/target completion",
+    "target_case_credit": false
+  },
+  "source_files": [
+    {
+      "bytes": 42644,
+      "path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+      "sha256": "77a9ee41808cc2d18b026148ad764c4335bc2f568bb68e414fabe475cad3c7c3"
+    },
+    {
+      "bytes": 65330,
+      "path": "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+      "sha256": "5ef15f3392849eaf6e4e066ca0af33a0fba5e7412426d61139204923fac1d3b8"
+    }
+  ],
+  "status": "REVISED_FROZEN_TEST_SCOPE; PEER_RE_REVIEW_AND_ACTUAL_HOSTED_RED_PENDING",
+  "test_count": {
+    "gated_native": 11,
+    "pure": 6,
+    "total": 17
+  },
+  "verification": {
+    "AST_parse_only": true,
+    "all_source_subrecord_hashes_checked": true,
+    "compression": false,
+    "default_shared_admission": "DENIED",
+    "delegation": false,
+    "implementation_or_old_tests_changed": false,
+    "jobs": false,
+    "native_or_CAD_imports": false,
+    "network": false,
+    "process_or_run_handle": null,
+    "recipe_pin_matches_final_test_bytes": true,
+    "reservation": null,
+    "scope_subrecord_hashes_and_recipe_refreshed": true,
+    "scope_within_64KiB": true,
+    "scratch": null,
+    "tests_executed": false
+  }
+}

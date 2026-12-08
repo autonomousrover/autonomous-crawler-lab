@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "stage_id": "mechanical-pv-fork-mount-071",
-  "state": "All10frozen helper methods qualified in actual v5nativeCI; C00-C09 target and original system gates remain unexecuted",
-  "base_source": "09314ab11acb8343ea33fd7fd849eb6f6d637966",
-  "base_tree": "994d2f40bedbbf3288de147fc8383e557c2d7bce",
+  "state": "Observer17test-only controls frozen; first guarded missing-API baseline pending. Existing helper methods qualified; target unexecuted.",
+  "base_source": "9d311a2f08c22d60ba3513582a34018d5c1a527d",
+  "base_tree": "eee7f52f4a816fc495c3142e250410ca09a44a4d",
   "source_sha256": {
     "tools/pv071_native_ci.py": "2108df2b134bae3113cef9e9e01c787ecb88551ba551303d4c7b18b4169e2b4c",
     "experiments/mechanical_r2_pv_fork_mount_071.py": "12feb265d3808c312ec644f5f6696f458026509d42d94215642fb38630a1d29d",
@@ -29,12 +29,13 @@
   "whole_vehicle_qualified": false,
   "scope_boundary": "Native helper CI and pure EvidenceStore/coverage only; C00-C09 observer/collector not implemented or executed. No canonical workflow override. Runtime closure exact reviewed schema; actual A/B refs are external launch receipts, never self-containing scope.",
   "pending": [
-    "Source-bound empty-safe native observer/query-frame-mask schema and meaningful qualification controls",
-    "Retained C00-C09 collector/source freeze and actual immutable target study",
+    "Guarded hosted test-only missing-API baseline and retained original evidence",
+    "Observer implementation after meaningful frozen RED, then ordinary and new bounded native qualification",
+    "Source-bound full target query/owner/frame/mask scope and retained C00-C09 collector",
     "Original fit/manufacturing/production-review/loaded-platform/finalpublication gates"
   ],
-  "assembled_at": "2026-12-08T05:23:14.656689+00:00",
-  "revision": 8,
+  "assembled_at": "2026-12-08T06:57:55.141401+00:00",
+  "revision": 9,
   "first_implementation_failure": {
     "run": 47976119685,
     "receipt": "first-implementation-failure.json",
@@ -216,5 +217,23 @@
     },
     "same_native_test_sha256": "b681d010c889d4337466f234ab893df9ada5c0d28cc12b6dedc07940daea1a94",
     "this_publication": "Evidence and metadata only; no repeated native run needed for unchanged tested inputs"
+  },
+  "native_observer_qualified": false,
+  "observer_implementation": false,
+  "observer_test_contract_frozen": true,
+  "observer_tests": {
+    "path": "tests/test_mechanical_r2_pv_fork_observer_071.py",
+    "sha256": "77a9ee41808cc2d18b026148ad764c4335bc2f568bb68e414fabe475cad3c7c3",
+    "methods": 17,
+    "pure": 6,
+    "gated_native": 11,
+    "scope": "configs/mechanical-r2/pv071-observer-qualification-scope.json",
+    "scope_sha256": "5ef15f3392849eaf6e4e066ca0af33a0fba5e7412426d61139204923fac1d3b8",
+    "scope_bytes": 65330,
+    "qualification_target_credit": false,
+    "expected_missing_api_failures": 17,
+    "actual_baseline_observed": false,
+    "wire": "../observer-method/wire-schema.json",
+    "source_review": "../observer-method/tests-review.json"
   }
 }
