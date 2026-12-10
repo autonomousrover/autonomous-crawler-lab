@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/checkout@v7
         with:
-          repository: pwdel/autonomous-crawler-docs
+          repository: autonomousrover/autonomous-crawler-docs
           path: .reference/autonomous-crawler-docs
           fetch-depth: 0
       - uses: actions/setup-python@v7
@@ -25,5 +25,5 @@ jobs:
       - run: node --version
       - run: node --test tests/test_pi_policy_guide.cjs
       - run: python -m unittest discover -s tests -p test_controller_protocol.py -v
-      - run: python scripts/check_research.py --source-repo "https://github.com/pwdel/autonomous-crawler-docs=$CRAWLER_DOCS_REPO"
+      - run: python scripts/check_research.py --source-repo "https://github.com/pwdel/autonomous-crawler-docs=$CRAWLER_DOCS_REPO" --source-repo "https://github.com/pwdel/autonomous-crawler-lab=$GITHUB_WORKSPACE"
       - run: python tools/research-workflow/scripts/research.py --root . build

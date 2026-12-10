@@ -75,6 +75,10 @@ def check(root=ROOT,source_repos=None):
     own=subprocess.check_output(['git','remote','get-url','origin'],cwd=root,text=True).strip().removesuffix('.git')
     repos={own:root}
     repos.update(source_repos or {})
+    # Owner transfers preserve historical source identities and Git objects.
+    # Only aliases explicitly declared by this project may share a checkout.
+    for historical,current in project.get('repository_aliases',{}).items():
+        if current in repos: repos.setdefault(historical,repos[current])
     verified=0
     with ExitStack() as stack:
         readers={}
